@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="医学刷题">
+<title>医学刷题总目录 · med-quiz</title>
+<style>
+:root {
+  --bg: #f3f5f9;
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+  --border: #e2e8f0;
+  --text: #0f172a;
+  --muted: #64748b;
+  --primary: #2563eb;
+  --primary-soft: #eff6ff;
+  --ok: #15803d;
+  --ok-soft: #f0fdf4;
+  --radius: 16px;
+  --shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+[data-theme="dark"] {
+  --bg: #0b1120;
+  --surface: #131c2e;
+  --surface-2: #19243b;
+  --border: #27344d;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --primary: #60a5fa;
+  --primary-soft: rgba(59, 130, 246, 0.16);
+  --ok: #4ade80;
+  --ok-soft: rgba(34, 197, 94, 0.14);
+  --shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.45;
+  min-height: 100vh;
+  padding: max(18px, env(safe-area-inset-top)) 16px max(32px, env(safe-area-inset-bottom));
+}
+.wrap { max-width: 780px; margin: 0 auto; }
+
+.head {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 6px 0 18px;
+}
+.head-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.title-wrap { min-width: 0; }
+.title-wrap h1 { font-size: 21px; font-weight: 700; letter-spacing: -0.01em; }
+.title-wrap p { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+.btn-back {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 7px 12px; border-radius: 10px;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text);
+  font-size: 13px; font-weight: 600; cursor: pointer; flex-shrink: 0;
+}
+.btn-back:hover { background: var(--surface-2); border-color: var(--primary); }
+
+.icon-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 38px; height: 38px; border-radius: 10px;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text);
+  cursor: pointer; flex-shrink: 0;
+}
+.icon-btn:hover { background: var(--surface-2); }
+
+/* 学科网格 */
+.subject-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+@media (max-width: 420px) {
+  .subject-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+}
+.subject-card {
+  display: flex; flex-direction: column; justify-content: space-between;
+  min-height: 128px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 16px;
+  box-shadow: var(--shadow); cursor: pointer; text-align: left; color: inherit;
+  transition: transform 0.12s ease, border-color 0.12s ease;
+}
+.subject-card:hover { border-color: var(--primary); transform: translateY(-1px); }
+.subject-card:active { transform: translateY(0); }
+.subject-card.empty { opacity: 0.62; }
+.subject-card.empty:hover { border-color: var(--border); transform: none; }
+
+.subj-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+.subj-badge {
+  width: 36px; height: 36px; border-radius: 10px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--primary-soft); color: var(--primary);
+  font-size: 16px; font-weight: 700; flex-shrink: 0;
+}
+.subj-card-empty .subj-badge { background: var(--surface-2); color: var(--muted); }
+.subj-arrow { color: var(--muted); font-size: 16px; }
+.subj-name { font-size: 17px; font-weight: 700; margin-top: 14px; }
+.subj-sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
+.subj-prog {
+  margin-top: 10px; height: 4px; border-radius: 999px;
+  background: var(--surface-2); overflow: hidden;
+}
+.subj-prog-fill {
+  height: 100%; border-radius: 999px; background: var(--primary); width: 0%;
+}
+
+/* 章节列表 */
+.chapter-list { display: grid; gap: 12px; }
+.chapter-card {
+  display: block; text-decoration: none; color: inherit;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 16px;
+  box-shadow: var(--shadow);
+  transition: transform 0.12s ease, border-color 0.12s ease;
+}
+.chapter-card:hover { border-color: var(--primary); transform: translateY(-1px); }
+.chapter-top {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+}
+.chapter-num {
+  font-size: 12px; font-weight: 700; color: var(--primary);
+  background: var(--primary-soft); padding: 2px 8px; border-radius: 6px;
+  display: inline-block; margin-bottom: 6px;
+}
+.chapter-title { font-size: 16px; font-weight: 700; color: var(--text); }
+.chapter-slug {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px; color: var(--muted); margin-top: 3px;
+}
+.arrow { font-size: 18px; color: var(--muted); line-height: 1.2; flex-shrink: 0; }
+.meta {
+  display: flex; flex-wrap: wrap; gap: 6px; margin-top: 11px;
+}
+.pill {
+  font-size: 12px; padding: 3px 9px; border-radius: 999px;
+  background: var(--surface-2); border: 1px solid var(--border); color: var(--muted);
+}
+.pill-primary {
+  background: var(--primary-soft); border-color: transparent; color: var(--primary); font-weight: 600;
+}
+.pill-ok {
+  background: var(--ok-soft); border-color: transparent; color: var(--ok); font-weight: 600;
+}
+.prog-bar {
+  margin-top: 12px; height: 5px; border-radius: 999px;
+  background: var(--surface-2); overflow: hidden;
+}
+.prog-fill {
+  height: 100%; border-radius: 999px; background: var(--primary); width: 0%;
+  transition: width 0.25s ease;
+}
+
+.empty-box {
+  background: var(--surface); border: 1px dashed var(--border);
+  border-radius: var(--radius); padding: 34px 18px; text-align: center;
+  color: var(--muted); font-size: 14px;
+}
+.empty-box strong { color: var(--text); display: block; font-size: 15px; margin-bottom: 6px; }
+
+.footer {
+  margin-top: 28px; text-align: center; font-size: 12px; color: var(--muted);
+}
+
+/* 使用指南卡片（紧凑不抢主视觉） */
+.guide-card {
+  margin-top: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.guide-card details { width: 100%; }
+.guide-summary {
+  list-style: none;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 14px 16px;
+  cursor: pointer;
+  user-select: none;
+}
+.guide-summary::-webkit-details-marker { display: none; }
+.guide-head {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0;
+}
+.guide-title { font-size: 14px; font-weight: 700; color: var(--text); }
+.guide-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.guide-tag {
+  font-size: 11px; padding: 2px 8px; border-radius: 999px;
+  background: var(--surface-2); border: 1px solid var(--border); color: var(--muted);
+}
+.guide-chevron {
+  font-size: 12px; color: var(--muted); font-weight: 600; flex-shrink: 0;
+  transition: transform 0.18s ease;
+}
+details[open] .guide-chevron { transform: rotate(90deg); }
+.guide-body {
+  padding: 4px 16px 16px;
+  border-top: 1px solid var(--border);
+  display: grid; gap: 12px;
+}
+.guide-item {
+  display: flex; gap: 10px; align-items: flex-start;
+  padding-top: 10px;
+}
+.guide-num {
+  width: 22px; height: 22px; border-radius: 7px;
+  background: var(--primary-soft); color: var(--primary);
+  font-size: 12px; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center;
+  flex-shrink: 0; margin-top: 1px;
+}
+.guide-text { font-size: 13px; color: var(--text); line-height: 1.55; }
+.guide-text strong { font-weight: 700; }
+.guide-text .sub { color: var(--muted); display: block; margin-top: 2px; font-size: 12px; }
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="head" id="header"></header>
+  <main id="content"></main>
+  <section class="guide-card" aria-label="使用指南">
+    <details>
+      <summary class="guide-summary">
+        <div class="guide-head">
+          <span class="guide-title">使用指南</span>
+          <div class="guide-tags">
+            <span class="guide-tag">免登录直接刷</span>
+            <span class="guide-tag">邮箱跨端同步</span>
+            <span class="guide-tag">可添主屏幕</span>
+          </div>
+        </div>
+        <span class="guide-chevron">▸</span>
+      </summary>
+      <div class="guide-body">
+        <div class="guide-item">
+          <span class="guide-num">1</span>
+          <div class="guide-text">
+            <strong>打开即刷（建议用浏览器打开）</strong>
+            <span class="sub">从微信/QQ 点开时，请选右上角「在 Safari / 浏览器中打开」，避免缓存丢失。无需登录即可完整刷题，进度自动保存在本机。</span>
+          </div>
+        </div>
+        <div class="guide-item">
+          <span class="guide-num">2</span>
+          <div class="guide-text">
+            <strong>跨设备云端同步（可选，每人独立）</strong>
+            <span class="sub">进入章节后点右上角「云端登录 → 注册新账号」（邮箱 + 6 位以上密码）。换手机/电脑登录同一号自动同步；各自数据完全隔离、互不可见；忘记密码可发送重置邮件。</span>
+          </div>
+        </div>
+        <div class="guide-item">
+          <span class="guide-num">3</span>
+          <div class="guide-text">
+            <strong>添加到手机主屏幕，像 App 一样用</strong>
+            <span class="sub">iPhone Safari 点底部分享图标 →「添加到主屏幕」；安卓 Chrome 点右上角菜单 →「添加到主屏幕」。</span>
+          </div>
+        </div>
+        <div class="guide-item">
+          <span class="guide-num">4</span>
+          <div class="guide-text">
+            <strong>高效刷题与勘误提示</strong>
+            <span class="sub">支持刷题 / 背题复盘 / 错题与重点 / 名词解释 / 问答题，点选项右侧「×」可划掉干扰项。标有「【待核对】」的题目请以教材与老师标答为准，点击「改标答」即可手动校正。</span>
+          </div>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <footer class="footer">med-quiz · 离线可用 · 各学科章节进度独立保存</footer>
+</div>
+
+<script>
+// 1. 学科列表（首页按此顺序展示，随时可增删）
+const SUBJECTS = [
+  { id: "biochem", name: "生物化学", abbr: "生化", desc: "待录入章节" },
+  { id: "imm",     name: "免疫学",   abbr: "免疫", desc: "按课本章节顺序" },
+  { id: "micro",   name: "微生物学", abbr: "微生", desc: "待录入章节" },
+  { id: "para",    name: "寄生虫学", abbr: "寄生", desc: "待录入章节" }
+];
+
+// 2. 章节列表（点进学科后，自动严格按 chapterNo 课本顺序升序排列）
+// 新增章节时，只需在此数组追加一条记录并上传对应的 html 文件即可
+const CHAPTERS = [
+  {
+    subjectId: "imm",
+    chapterNo: 15,
+    title: "超敏反应",
+    slug: "imm-15-hypersensitivity",
+    file: "./imm-ch15.html",
+    storageKey: "quiz_immunology_ch15_ax_v1",
+    totalMcq: 101,
+    tags: ["A型70", "X型31", "名解8", "问答5"]
+  },
+  {
+    subjectId: "imm",
+    chapterNo: 16,
+    title: "自身免疫",
+    slug: "imm-16-autoimmunity",
+    file: "./imm-ch16.html",
+    storageKey: "quiz_immunology_ch16_ax_v1",
+    totalMcq: 63,
+    tags: ["A型43", "X型20", "名解6", "问答3"]
+  }
+];
+
+function applyTheme(t) {
+  if (t === "dark") document.documentElement.setAttribute("data-theme", "dark");
+  else document.documentElement.removeAttribute("data-theme");
+}
+try {
+  const saved = localStorage.getItem("med_quiz_hub_theme");
+  if (saved) applyTheme(saved);
+  else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) applyTheme("dark");
+} catch (_) {}
+
+function themeButtonHtml() {
+  return `<button class="icon-btn" id="btnTheme" title="切换浅色/深色模式" aria-label="切换主题">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+  </button>`;
+}
+
+function bindThemeToggle() {
+  const btn = document.getElementById("btnTheme");
+  if (!btn) return;
+  btn.addEventListener("click", () => {
+    const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    applyTheme(next);
+    try { localStorage.setItem("med_quiz_hub_theme", next); } catch (_) {}
+  });
+}
+
+function readChapterStats(key, total) {
+  try {
+    const raw = localStorage.getItem(key);
+    if (!raw) return null;
+    const s = JSON.parse(raw);
+    const round = s.currentRound || 1;
+    const ansMap = (s.roundAnswers && s.roundAnswers[round]) || s.answers || {};
+    const done = Object.values(ansMap).filter(v => v && v.submitted).length;
+    return { round, done, total };
+  } catch (_) {
+    return null;
+  }
+}
+
+function getChaptersFor(subjectId) {
+  return CHAPTERS
+    .filter(c => c.subjectId === subjectId)
+    .sort((a, b) => a.chapterNo - b.chapterNo);
+}
+
+function renderHome() {
+  const header = document.getElementById("header");
+  const content = document.getElementById("content");
+
+  header.innerHTML = `
+    <div class="title-wrap">
+      <h1>医学刷题总目录</h1>
+      <p>先选学科，再按课本顺序进入章节刷题</p>
+    </div>
+    ${themeButtonHtml()}
+  `;
+  bindThemeToggle();
+
+  const grid = document.createElement("div");
+  grid.className = "subject-grid";
+
+  SUBJECTS.filter(s => getChaptersFor(s.id).length > 0).forEach(subj => {
+    const list = getChaptersFor(subj.id);
+    const hasData = list.length > 0;
+    let totalDone = 0;
+    let totalQ = 0;
+    list.forEach(ch => {
+      totalQ += ch.totalMcq;
+      const st = readChapterStats(ch.storageKey, ch.totalMcq);
+      if (st) totalDone += Math.min(st.done, ch.totalMcq);
+    });
+    const pct = totalQ > 0 ? Math.min(100, Math.round((totalDone / totalQ) * 100)) : 0;
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "subject-card" + (hasData ? "" : " empty subj-card-empty");
+    btn.innerHTML = `
+      <div>
+        <div class="subj-top">
+          <span class="subj-badge">${subj.abbr.slice(0, 1)}</span>
+          <span class="subj-arrow">${hasData ? "→" : ""}</span>
+        </div>
+        <div class="subj-name">${subj.name}</div>
+        <div class="subj-sub">${hasData ? `${list.length} 章 · 本地已答 ${totalDone}/${totalQ}` : "暂未录入题库"}</div>
+      </div>
+      ${hasData ? `<div class="subj-prog"><div class="subj-prog-fill" style="width:${pct}%"></div></div>` : ""}
+    `;
+    btn.addEventListener("click", () => {
+      window.location.hash = subj.id;
+    });
+    grid.appendChild(btn);
+  });
+
+  content.innerHTML = "";
+  content.appendChild(grid);
+}
+
+function renderSubject(subjectId) {
+  const subj = SUBJECTS.find(s => s.id === subjectId);
+  if (!subj) {
+    renderHome();
+    return;
+  }
+
+  const header = document.getElementById("header");
+  const content = document.getElementById("content");
+  const list = getChaptersFor(subj.id);
+
+  header.innerHTML = `
+    <div class="head-left">
+      <button type="button" class="btn-back" id="btnBack">← 学科</button>
+      <div class="title-wrap">
+        <h1>${subj.name}</h1>
+        <p>${list.length > 0 ? `共 ${list.length} 章 · 按课本章节顺序排列` : "暂无已录入章节"}</p>
+      </div>
+    </div>
+    ${themeButtonHtml()}
+  `;
+  bindThemeToggle();
+  document.getElementById("btnBack").addEventListener("click", () => {
+    window.location.hash = "";
+  });
+
+  content.innerHTML = "";
+  if (list.length === 0) {
+    const empty = document.createElement("div");
+    empty.className = "empty-box";
+    empty.innerHTML = `<strong>${subj.name} 还没有录入题目</strong>发这一科的题目照片给我，生成后就会按课本章节顺序排在这里。`;
+    content.appendChild(empty);
+    return;
+  }
+
+  const wrap = document.createElement("div");
+  wrap.className = "chapter-list";
+
+  list.forEach(ch => {
+    const stats = readChapterStats(ch.storageKey, ch.totalMcq);
+    const pct = stats ? Math.min(100, Math.round((stats.done / stats.total) * 100)) : 0;
+    const statusPill = stats
+      ? `<span class="pill ${stats.done >= stats.total ? 'pill-ok' : 'pill-primary'}">第 ${stats.round} 轮 · ${stats.done}/${stats.total}</span>`
+      : `<span class="pill pill-primary">未开始</span>`;
+
+    const a = document.createElement("a");
+    a.className = "chapter-card";
+    a.href = ch.file;
+    a.innerHTML = `
+      <div class="chapter-top">
+        <div>
+          <span class="chapter-num">第 ${ch.chapterNo} 章</span>
+          <div class="chapter-title">${ch.title}</div>
+          <div class="chapter-slug">${ch.slug}</div>
+        </div>
+        <div class="arrow">→</div>
+      </div>
+      <div class="meta">
+        ${statusPill}
+        ${ch.tags.map(t => `<span class="pill">${t}</span>`).join("")}
+      </div>
+      ${stats ? `<div class="prog-bar"><div class="prog-fill" style="width:${pct}%"></div></div>` : ""}
+    `;
+    wrap.appendChild(a);
+  });
+
+  content.appendChild(wrap);
+}
+
+function route() {
+  const hash = (window.location.hash || "").replace(/^#/, "").trim();
+  if (hash && SUBJECTS.some(s => s.id === hash)) renderSubject(hash);
+  else renderHome();
+}
+
+window.addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>
