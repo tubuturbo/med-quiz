@@ -169,12 +169,111 @@ body {
 .footer {
   margin-top: 28px; text-align: center; font-size: 12px; color: var(--muted);
 }
+
+/* 使用指南卡片（紧凑不抢主视觉） */
+.guide-card {
+  margin-top: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.guide-card details { width: 100%; }
+.guide-summary {
+  list-style: none;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 14px 16px;
+  cursor: pointer;
+  user-select: none;
+}
+.guide-summary::-webkit-details-marker { display: none; }
+.guide-head {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0;
+}
+.guide-title { font-size: 14px; font-weight: 700; color: var(--text); }
+.guide-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.guide-tag {
+  font-size: 11px; padding: 2px 8px; border-radius: 999px;
+  background: var(--surface-2); border: 1px solid var(--border); color: var(--muted);
+}
+.guide-chevron {
+  font-size: 12px; color: var(--muted); font-weight: 600; flex-shrink: 0;
+  transition: transform 0.18s ease;
+}
+details[open] .guide-chevron { transform: rotate(90deg); }
+.guide-body {
+  padding: 4px 16px 16px;
+  border-top: 1px solid var(--border);
+  display: grid; gap: 12px;
+}
+.guide-item {
+  display: flex; gap: 10px; align-items: flex-start;
+  padding-top: 10px;
+}
+.guide-num {
+  width: 22px; height: 22px; border-radius: 7px;
+  background: var(--primary-soft); color: var(--primary);
+  font-size: 12px; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center;
+  flex-shrink: 0; margin-top: 1px;
+}
+.guide-text { font-size: 13px; color: var(--text); line-height: 1.55; }
+.guide-text strong { font-weight: 700; }
+.guide-text .sub { color: var(--muted); display: block; margin-top: 2px; font-size: 12px; }
+
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="head" id="header"></header>
   <main id="content"></main>
+  <section class="guide-card" aria-label="使用指南">
+    <details>
+      <summary class="guide-summary">
+        <div class="guide-head">
+          <span class="guide-title">使用指南</span>
+          <div class="guide-tags">
+            <span class="guide-tag">免登录直接刷</span>
+            <span class="guide-tag">邮箱跨端同步</span>
+            <span class="guide-tag">可添主屏幕</span>
+          </div>
+        </div>
+        <span class="guide-chevron">▸</span>
+      </summary>
+      <div class="guide-body">
+        <div class="guide-item">
+          <span class="guide-num">1</span>
+          <div class="guide-text">
+            <strong>打开即刷（建议用浏览器打开）</strong>
+            <span class="sub">从微信/QQ 点开时，请选右上角「在 Safari / 浏览器中打开」，避免缓存丢失。无需登录即可完整刷题，进度自动保存在本机。</span>
+          </div>
+        </div>
+        <div class="guide-item">
+          <span class="guide-num">2</span>
+          <div class="guide-text">
+            <strong>跨设备云端同步（可选，每人独立）</strong>
+            <span class="sub">进入章节后点右上角「云端登录 → 注册新账号」（邮箱 + 6 位以上密码）。换手机/电脑登录同一号自动同步；各自数据完全隔离、互不可见；忘记密码可发送重置邮件。</span>
+          </div>
+        </div>
+        <div class="guide-item">
+          <span class="guide-num">3</span>
+          <div class="guide-text">
+            <strong>添加到手机主屏幕，像 App 一样用</strong>
+            <span class="sub">iPhone Safari 点底部分享图标 →「添加到主屏幕」；安卓 Chrome 点右上角菜单 →「添加到主屏幕」。</span>
+          </div>
+        </div>
+        <div class="guide-item">
+          <span class="guide-num">4</span>
+          <div class="guide-text">
+            <strong>高效刷题与勘误提示</strong>
+            <span class="sub">支持刷题 / 背题复盘 / 错题与重点 / 名词解释 / 问答题，点选项右侧「×」可划掉干扰项。标有「【待核对】」的题目请以教材与老师标答为准，点击「改标答」即可手动校正。</span>
+          </div>
+        </div>
+      </div>
+    </details>
+  </section>
+
   <footer class="footer">med-quiz · 离线可用 · 各学科章节进度独立保存</footer>
 </div>
 
