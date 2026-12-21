@@ -107,11 +107,13 @@ body {
   height: 100%; background: var(--primary); width: 0%; transition: width .2s;
 }
 .top-row2 {
-  display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  overflow-x: auto; scrollbar-width: none; padding-bottom: 2px;
+  display: flex; flex-direction: column; align-items: stretch; gap: 6px;
 }
-.top-row2::-webkit-scrollbar { display: none; }
-.seg { display: inline-flex; gap: 5px; align-items: center; flex-shrink: 0; }
+.top-subrow {
+  display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
+}
+.seg { display: contents; }
+.top-row2 .btn { padding: 4px 8px; font-size: 12px; }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 4px;
   padding: 5px 10px; border-radius: var(--rs);
@@ -329,18 +331,20 @@ textarea { width: 100%; resize: vertical; min-height: 54px; }
     </div>
     <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
     <div class="top-row2">
-      <div class="seg" id="modeSeg">
-        <button class="btn btn-active" data-mode="quiz">刷题</button>
-        <button class="btn" data-mode="review">背题复盘</button>
-        <button class="btn" data-mode="focus">错题与重点</button>
-        <button class="btn" data-mode="terms">名词解释(6)</button>
-        <button class="btn" data-mode="essay">问答题(3)</button>
+      <div class="top-subrow">
+        <button class="btn" id="btnPanelStats" style="border-color:var(--primary);color:var(--primary);">题卡</button>
+        <div class="seg" id="modeSeg">
+          <button class="btn btn-active" data-mode="quiz">刷题</button>
+          <button class="btn" data-mode="review">背题复盘</button>
+          <button class="btn" data-mode="focus">错题与重点</button>
+          <button class="btn" data-mode="terms">名解(6)</button>
+          <button class="btn" data-mode="essay">问答(3)</button>
+        </div>
       </div>
-      <div class="seg">
-        <button class="btn" id="btnViewToggle">切换单题专注</button>
-        <button class="btn" id="btnPanelStats">题卡/统计</button>
+      <div class="top-subrow">
         <button class="btn btn-p" id="btnNewRound">+ 新一轮</button>
         <button class="btn" id="btnSubmitAll">整卷交卷</button>
+        <button class="btn" id="btnViewToggle">切换单题专注</button>
         <button class="btn" id="btnPanelBackup">备份/数据</button>
       </div>
     </div>
