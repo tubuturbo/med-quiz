@@ -1,0 +1,3259 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="免疫-17章-免疫缺陷">
+<title>免疫-17章-免疫缺陷</title>
+<style>
+:root {
+  --bg: #f3f5f9;
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+  --surface-3: #eef2f7;
+  --border: #dfe5ee;
+  --text: #16202e;
+  --muted: #64748b;
+  --primary: #2563eb;
+  --primary-h: #1d4ed8;
+  --primary-soft: #eff6ff;
+  --ok: #15803d;
+  --ok-bg: #dcfce7;
+  --ok-bd: #86efac;
+  --miss: #b45309;
+  --miss-bg: #fef3c7;
+  --miss-bd: #fcd34d;
+  --err: #b91c1c;
+  --err-bg: #fee2e2;
+  --err-bd: #fca5a5;
+  --star: #ca8a04;
+  --star-bg: #fef9c3;
+  --info: #1d4ed8;
+  --info-bg: #dbeafe;
+  --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+  --r: 12px;
+  --rs: 8px;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+}
+[data-theme="dark"] {
+  --bg: #0f141c;
+  --surface: #171f2b;
+  --surface-2: #1c2635;
+  --surface-3: #222e40;
+  --border: #2c3a4f;
+  --text: #e6ecf5;
+  --muted: #93a4bc;
+  --primary: #3b82f6;
+  --primary-h: #60a5fa;
+  --primary-soft: #172a4a;
+  --ok: #4ade80;
+  --ok-bg: #112e1d;
+  --ok-bd: #1f5c37;
+  --miss: #fbbf24;
+  --miss-bg: #31250c;
+  --miss-bd: #6b4e16;
+  --err: #f87171;
+  --err-bg: #36171a;
+  --err-bd: #70292f;
+  --star: #facc15;
+  --star-bg: #332a0c;
+  --info: #60a5fa;
+  --info-bg: #162b4d;
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  font-size: 14px;
+  padding-bottom: calc(36px + env(safe-area-inset-bottom));
+}
+.topbar {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding-top: env(safe-area-inset-top);
+}
+.topbar-in {
+  max-width: 1020px; margin: 0 auto;
+  padding: 8px 14px 6px;
+}
+.top-row1 {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+}
+.brand-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+.title { font-size: 15px; font-weight: 700; white-space: nowrap; }
+.sync-pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 11px; color: var(--muted);
+  background: var(--surface-3); border: 1px solid var(--border);
+  padding: 2px 9px; border-radius: 999px; cursor: pointer;
+  white-space: nowrap;
+}
+.sync-pill.ok { color: var(--ok); border-color: var(--ok-bd); background: var(--ok-bg); }
+.sync-pill.err { color: var(--err); border-color: var(--err-bd); background: var(--err-bg); }
+.sync-pill.syncing { color: var(--miss); border-color: var(--miss-bd); background: var(--miss-bg); }
+.top-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.prog-track {
+  height: 4px; background: var(--surface-3); border-radius: 99px;
+  overflow: hidden; margin: 7px 0 6px;
+}
+.prog-fill {
+  height: 100%; background: var(--primary); width: 0%; transition: width .2s;
+}
+.top-row2 {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  overflow-x: auto; scrollbar-width: none; padding-bottom: 2px;
+}
+.top-row2::-webkit-scrollbar { display: none; }
+.seg { display: inline-flex; gap: 5px; align-items: center; flex-shrink: 0; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  padding: 5px 10px; border-radius: var(--rs);
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--text); font-size: 12px; font-weight: 600;
+  cursor: pointer; font-family: inherit; white-space: nowrap;
+  transition: background .12s, border-color .12s;
+}
+.btn:hover:not(:disabled) { background: var(--surface-3); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn-p { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn-p:hover:not(:disabled) { background: var(--primary-h); }
+.btn-d { color: var(--err); border-color: var(--err-bd); background: var(--err-bg); }
+.btn-active { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn-icon { padding: 5px 7px; }
+.container { max-width: 1020px; margin: 0 auto; padding: 14px; display: flex; flex-direction: column; gap: 14px; }
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); box-shadow: var(--shadow); padding: 16px;
+}
+.q-card { padding: 16px; }
+.q-head {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 8px; margin-bottom: 8px; flex-wrap: wrap;
+}
+.badges { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.badge {
+  font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+  background: var(--surface-3); color: var(--muted); border: 1px solid var(--border);
+}
+.b-a { background: var(--info-bg); color: var(--info); border-color: transparent; }
+.b-x { background: #ede9fe; color: #6d28d9; border-color: transparent; }
+[data-theme="dark"] .b-x { background: #2e1d52; color: #c4b5fd; }
+.b-ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+.b-miss { background: var(--miss-bg); color: var(--miss); border-color: var(--miss-bd); }
+.b-err { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); }
+.b-star { background: var(--star-bg); color: var(--star); border-color: var(--miss-bd); }
+.b-topic { font-weight: 500; cursor: pointer; }
+.b-topic:hover { border-color: var(--primary); color: var(--primary); }
+.q-stem { font-size: 16px; font-weight: 600; margin: 4px 0 12px; line-height: 1.5; }
+.opts { display: flex; flex-direction: column; gap: 8px; }
+.opt-row { display: flex; align-items: stretch; gap: 6px; }
+.opt-btn {
+  flex: 1; text-align: left; display: flex; align-items: flex-start; gap: 10px;
+  padding: 10px 12px; border-radius: var(--rs);
+  border: 1.5px solid var(--border); background: var(--surface);
+  color: var(--text); font-size: 14px; line-height: 1.45;
+  cursor: pointer; font-family: inherit;
+}
+.opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--surface-2); }
+.opt-btn.sel { border-color: var(--primary); background: var(--primary-soft); }
+.opt-btn.elim .opt-txt { text-decoration: line-through; opacity: .45; }
+.opt-btn.c-ok { border-color: var(--ok-bd); background: var(--ok-bg); }
+.opt-btn.c-err { border-color: var(--err-bd); background: var(--err-bg); }
+.opt-btn.c-miss { border-color: var(--miss-bd); background: var(--miss-bg); border-style: dashed; }
+.opt-k {
+  width: 24px; height: 24px; border-radius: 6px; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700;
+  background: var(--surface-3); border: 1px solid var(--border); color: var(--text);
+}
+.opt-btn.sel .opt-k { background: var(--primary); color: #fff; border-color: var(--primary); }
+.opt-btn.c-ok .opt-k { background: var(--ok); color: #fff; border-color: var(--ok); }
+.opt-btn.c-err .opt-k { background: var(--err); color: #fff; border-color: var(--err); }
+.opt-btn.c-miss .opt-k { background: var(--miss); color: #fff; border-color: var(--miss); }
+.elim-btn {
+  width: 34px; border-radius: var(--rs); border: 1px solid var(--border);
+  background: var(--surface-2); color: var(--muted); cursor: pointer;
+  font-size: 12px; font-weight: 700; flex-shrink: 0;
+}
+.elim-btn.on { background: var(--surface-3); color: var(--text); border-color: var(--muted); }
+.q-foot {
+  margin-top: 12px; display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; flex-wrap: wrap;
+}
+.exp-wrap {
+  margin-top: 14px; border-top: 1px dashed var(--border); padding-top: 12px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.exp-summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  padding: 8px 12px; border-radius: var(--rs); font-size: 13px; font-weight: 600;
+  background: var(--surface-2); border: 1px solid var(--border);
+}
+.exp-summary.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+.exp-summary.miss { background: var(--miss-bg); color: var(--miss); border-color: var(--miss-bd); }
+.exp-summary.err { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); }
+.note-box {
+  font-size: 12px; padding: 8px 10px; border-radius: var(--rs);
+  background: var(--miss-bg); color: var(--miss); border: 1px solid var(--miss-bd);
+}
+.tb-box {
+  font-size: 12px; padding: 8px 10px; border-radius: var(--rs);
+  background: var(--info-bg); color: var(--info); border: 1px solid var(--border);
+}
+.exp-list { display: flex; flex-direction: column; gap: 6px; }
+.exp-card {
+  padding: 9px 11px; border-radius: var(--rs);
+  border: 1px solid var(--border); background: var(--surface-2);
+  font-size: 13px; line-height: 1.5;
+}
+.exp-card.is-ok { border-left: 4px solid var(--ok); }
+.exp-card.is-err { border-left: 4px solid var(--err); }
+.exp-card.is-miss { border-left: 4px solid var(--miss); }
+.exp-card-head {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 3px; font-weight: 700;
+}
+.tag-mini {
+  font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 99px;
+}
+.meta-editor {
+  margin-top: 8px; padding: 10px; border-radius: var(--rs);
+  background: var(--surface-2); border: 1px solid var(--border);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.err-tags { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.err-tag {
+  font-size: 11px; padding: 3px 8px; border-radius: 99px;
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--muted); cursor: pointer;
+}
+.err-tag.on { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); font-weight: 700; }
+textarea, input[type="text"], input[type="email"], input[type="password"], select {
+  font-family: inherit; font-size: 13px; color: var(--text);
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--rs); padding: 7px 10px;
+}
+textarea { width: 100%; resize: vertical; min-height: 54px; }
+.grid-nav {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 6px;
+}
+.cell {
+  height: 36px; border-radius: 7px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); font-size: 11px; font-weight: 700;
+  cursor: pointer; position: relative; display: flex; align-items: center; justify-content: center;
+}
+.cell.cur { outline: 2px solid var(--primary); outline-offset: 1px; }
+.cell.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+.cell.miss { background: var(--miss-bg); color: var(--miss); border-color: var(--miss-bd); }
+.cell.err { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); }
+.cell.star::after {
+  content: "★"; position: absolute; top: -4px; right: 1px; font-size: 9px; color: var(--star);
+}
+.stats-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px;
+}
+.stat-box {
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: var(--rs); padding: 8px 10px; text-align: center;
+}
+.stat-v { font-size: 18px; font-weight: 700; }
+.stat-l { font-size: 11px; color: var(--muted); }
+.topic-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 6px 8px; border-radius: var(--rs); border: 1px solid var(--border);
+  background: var(--surface-2); font-size: 12px; cursor: pointer;
+}
+.topic-row:hover { border-color: var(--primary); }
+.round-chip {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px;
+  border-radius: var(--rs); border: 1px solid var(--border); background: var(--surface-2);
+  font-size: 12px; cursor: pointer;
+}
+.round-chip.active { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); font-weight: 700; }
+.single-nav {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 14px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r);
+}
+.study-item {
+  border: 1px solid var(--border); border-radius: var(--rs);
+  padding: 12px; background: var(--surface-2); margin-bottom: 8px;
+}
+.study-q { font-weight: 700; font-size: 14px; margin-bottom: 6px; }
+.study-a { font-size: 13px; white-space: pre-line; color: var(--text); }
+.modal-bg {
+  position: fixed; inset: 0; background: rgba(0, 0, 0, 0.5);
+  display: none; align-items: center; justify-content: center; padding: 14px; z-index: 100;
+}
+.modal-bg.open { display: flex; }
+.modal {
+  width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 18px; box-shadow: 0 20px 50px rgba(0,0,0,0.28);
+}
+.modal h3 { margin: 0 0 8px; font-size: 16px; }
+.modal-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+.hidden { display: none !important; }
+.muted { color: var(--muted); font-size: 12px; }
+.row-wrap { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+@media (max-width: 640px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .q-stem { font-size: 15px; }
+  .opt-btn { font-size: 13.5px; padding: 9px 10px; }
+  .card, .q-card { padding: 12px; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="top-row1">
+      <div class="brand-wrap">
+        <a class="btn" href="./index.html" style="text-decoration:none;padding:4px 9px;font-size:12px;" title="返回刷题总目录">← 目录</a>
+        <span class="title">免疫-17章-免疫缺陷</span>
+        <span class="sync-pill" id="syncPill" title="点击重试同步或查看状态">📱 已暂存本地</span>
+        <span class="badge" id="roundBadge">第 1 轮 · 0/57</span>
+      </div>
+      <div class="top-actions">
+        <button class="btn btn-icon" id="btnTheme" title="切换浅色/深色模式" aria-label="切换主题">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <button class="btn" id="btnAuth">云端登录</button>
+      </div>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+    <div class="top-row2">
+      <div class="seg" id="modeSeg">
+        <button class="btn btn-active" data-mode="quiz">刷题</button>
+        <button class="btn" data-mode="review">背题复盘</button>
+        <button class="btn" data-mode="focus">错题与重点</button>
+        <button class="btn" data-mode="terms">名词解释(6)</button>
+        <button class="btn" data-mode="essay">问答题(6)</button>
+      </div>
+      <div class="seg">
+        <button class="btn" id="btnViewToggle">切换单题专注</button>
+        <button class="btn" id="btnPanelStats">题卡/统计</button>
+        <button class="btn btn-p" id="btnNewRound">+ 新一轮</button>
+        <button class="btn" id="btnSubmitAll">整卷交卷</button>
+        <button class="btn" id="btnPanelBackup">备份/数据</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- Collapsible Filter Banner -->
+  <div class="card hidden" id="filterBanner" style="padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+    <span id="filterBannerText" style="font-size:13px;font-weight:600;"></span>
+    <button class="btn" id="btnClearFilter">清除筛选</button>
+  </div>
+
+  <!-- Stats & Navigation Grid Panel -->
+  <section class="card hidden" id="statsPanel">
+    <div class="row-wrap" style="justify-content:space-between;margin-bottom:10px;">
+      <strong>轮次对比与历史快照</strong>
+      <button class="btn" id="btnCloseStats">收起</button>
+    </div>
+    <div class="row-wrap" id="roundsBar" style="margin-bottom:12px;"></div>
+    <div class="stats-grid">
+      <div class="stat-box"><div class="stat-v" id="stDone">0/57</div><div class="stat-l">本轮已交</div></div>
+      <div class="stat-box"><div class="stat-v" id="stAcc">-</div><div class="stat-l">本轮全对率</div></div>
+      <div class="stat-box"><div class="stat-v" id="stMiss" style="color:var(--miss);">0</div><div class="stat-l">漏选(X型)</div></div>
+      <div class="stat-box"><div class="stat-v" id="stErr" style="color:var(--err);">0</div><div class="stat-l">错选/多选</div></div>
+    </div>
+    <div style="margin-bottom:10px;">
+      <div class="row-wrap" style="justify-content:space-between;margin-bottom:6px;">
+        <strong style="font-size:13px;">题卡导航宫格（点击跳题）</strong>
+        <div class="row-wrap" id="gridFilter">
+          <button class="btn btn-active" data-gf="all">全部</button>
+          <button class="btn" data-gf="A">A型</button>
+          <button class="btn" data-gf="X">X型</button>
+          <button class="btn" data-gf="unanswered">未做</button>
+          <button class="btn" data-gf="wrong">错/漏</button>
+          <button class="btn" data-gf="star">重点</button>
+        </div>
+      </div>
+      <div class="grid-nav" id="gridNav"></div>
+    </div>
+    <div>
+      <strong style="font-size:13px;display:block;margin-bottom:6px;">考点薄弱分析（点击筛选该考点题目）</strong>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px;" id="topicStats"></div>
+    </div>
+  </section>
+
+  <!-- Quiz / Review Container -->
+  <div id="quizArea" style="display:flex;flex-direction:column;gap:12px;"></div>
+
+  <!-- Single View Footer Nav -->
+  <div class="single-nav hidden" id="singleNav">
+    <button class="btn" id="btnPrev">← 上一题</button>
+    <span class="muted" id="singlePos" style="font-weight:700;">1 / 57</span>
+    <button class="btn btn-p" id="btnNext">下一题 →</button>
+  </div>
+
+  <!-- Study Area (名词解释 & 问答题) -->
+  <section class="card hidden" id="studyArea"></section>
+
+  <div class="muted" style="text-align:center;padding:6px 0;">
+    快捷键：<code>A–E</code> 选择 · <code>Shift+A–E</code> 排除 · <code>Enter</code> 提交/下一题 · <code>←/→</code> 切题 · <code>F</code> 标为重点
+  </div>
+</main>
+
+<!-- Modal: Start New Round -->
+<div class="modal-bg" id="newRoundModal">
+  <div class="modal">
+    <h3>开启新一轮复习（保留全部历史记录）</h3>
+    <p class="muted">之前各轮的作答、正确率快照、错因与笔记都会完整保留。请选择本轮刷题范围：</p>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;" id="scopeOpts">
+      <label class="round-chip"><input type="radio" name="rscope" value="all" checked> 全卷重刷（57 题）</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="wrong"> 仅刷错题（历史错过或上一轮未全对）</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="x_miss_err"> 仅刷 X 型漏选或错选题</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="star"> 仅刷重点收藏题</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="smart"> 智能复盘池（错题 + 重点 + 尚未连对2次）</label>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" data-close="newRoundModal">取消</button>
+      <button class="btn btn-p" id="btnConfirmNewRound">开始新轮次</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Backup / Data / Bulk Answer / Clear -->
+<div class="modal-bg" id="backupModal">
+  <div class="modal">
+    <h3>备份、标答校对与数据管理</h3>
+    <div style="display:flex;flex-direction:column;gap:12px;margin-top:10px;">
+      <div style="padding:10px;border:1px solid var(--border);border-radius:var(--rs);background:var(--surface-2);">
+        <strong style="font-size:13px;">进度备份（JSON）</strong>
+        <div class="row-wrap" style="margin-top:8px;">
+          <button class="btn" id="btnExportJson">导出 JSON 备份</button>
+          <label class="btn" style="margin:0;">导入 JSON 备份<input type="file" id="importJsonFile" accept=".json" class="hidden"></label>
+        </div>
+      </div>
+
+      <div style="padding:10px;border:1px solid var(--border);border-radius:var(--rs);background:var(--surface-2);">
+        <strong style="font-size:13px;">Markdown 复盘报告</strong>
+        <div class="row-wrap" style="margin-top:8px;">
+          <button class="btn btn-p" id="btnGenMd">一键复制复盘报告</button>
+        </div>
+        <textarea id="mdPreview" class="hidden" style="margin-top:8px;min-height:110px;" readonly></textarea>
+      </div>
+
+      <div style="padding:10px;border:1px solid var(--border);border-radius:var(--rs);background:var(--surface-2);">
+        <strong style="font-size:13px;">批量粘贴标答（校对书后答案）</strong>
+        <div class="muted" style="margin:4px 0;">格式示例：<code>A1:B A2:D X3:ABDE</code>（空格或换行分隔，留空不改）</div>
+        <textarea id="bulkAnsInput" placeholder="例如：&#10;A26:E&#10;X3:ABDE&#10;X18:ABCD"></textarea>
+        <div class="row-wrap" style="margin-top:6px;">
+          <button class="btn" id="btnApplyBulkAns">应用批量标答</button>
+          <button class="btn" id="btnResetAnsOverrides">恢复默认标答</button>
+          <span class="muted" id="bulkAnsMsg"></span>
+        </div>
+      </div>
+
+      <div style="padding:10px;border:1px solid var(--err-bd);border-radius:var(--rs);background:var(--err-bg);">
+        <strong style="font-size:13px;color:var(--err);">危险区域（彻底抹除，与「开启新一轮」不同）</strong>
+        <div class="muted" style="margin:4px 0 8px;">仅当你确定要删除全部轮次、错题、笔记与收藏时使用。</div>
+        <button class="btn btn-d" id="btnAskClear">清空作答记录</button>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" data-close="backupModal">关闭</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Double-Confirm Clear -->
+<div class="modal-bg" id="clearConfirmModal">
+  <div class="modal">
+    <h3 style="color:var(--err);">二次确认：清空全部作答记录</h3>
+    <p class="muted">此操作会永久清空本套题所有轮次的历史快照、作答、错因标签与个人笔记，无法撤销。如只是想重刷，请点取消并改用「+ 新一轮」。</p>
+    <div class="modal-foot">
+      <button class="btn" data-close="clearConfirmModal">取消</button>
+      <button class="btn btn-d" id="btnDoClear">确定彻底清空</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Manual Edit Answer for Single Question -->
+<div class="modal-bg" id="editAnsModal">
+  <div class="modal">
+    <h3 id="editAnsTitle">修改标答</h3>
+    <p class="muted">对照书后参考答案勾选本题正确选项，保存后将立即按新标答重新判分。</p>
+    <div class="row-wrap" id="editAnsChecks" style="margin:10px 0;"></div>
+    <div class="modal-foot">
+      <button class="btn" data-close="editAnsModal">取消</button>
+      <button class="btn btn-p" id="btnSaveSingleAns">保存标答</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Cloud Auth (Login / Register / Password Reset) -->
+<div class="modal-bg" id="authModal">
+  <div class="modal">
+    <h3 id="authTitle">云端同步账号</h3>
+    <p class="muted" id="authDesc">登录或免费注册邮箱账号，实现手机与电脑跨设备云端同步（每人进度完全独立、互不可见）。未登录也可离线完整使用。</p>
+    <div id="authErr" class="note-box hidden" style="margin-bottom:10px;background:var(--err-bg);color:var(--err);border-color:var(--err-bd);"></div>
+    <div id="authOk" class="note-box hidden" style="margin-bottom:10px;background:var(--ok-bg);color:var(--ok);border-color:var(--ok-bd);"></div>
+    <div id="authTabs" class="seg" style="margin-bottom:12px;">
+      <button type="button" class="btn btn-active" id="tabLogin">登录</button>
+      <button type="button" class="btn" id="tabSignup">注册新账号</button>
+    </div>
+    <form id="authForm">
+      <div style="margin-bottom:8px;">
+        <div class="muted" style="margin-bottom:3px;">邮箱</div>
+        <input type="email" id="authEmail" required style="width:100%;" placeholder="your@email.com" autocomplete="email">
+      </div>
+      <div style="margin-bottom:6px;">
+        <div class="muted" style="margin-bottom:3px;">密码</div>
+        <input type="password" id="authPass" required minlength="6" style="width:100%;" placeholder="至少 6 位" autocomplete="current-password">
+      </div>
+      <div id="authResetRow" style="text-align:right;margin-bottom:10px;">
+        <button type="button" id="btnResetPass" style="background:none;border:none;color:var(--pri);font-size:12px;cursor:pointer;padding:2px 0;">忘记密码？发送重置邮件</button>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" data-close="authModal">取消</button>
+        <button type="submit" class="btn btn-p" id="btnLoginSubmit">登录同步</button>
+      </div>
+    </form>
+    <div id="authSignedIn" class="hidden">
+      <div class="tb-box" style="margin-bottom:10px;">当前已登录：<strong id="authUserLabel"></strong></div>
+      <div class="modal-foot">
+        <button class="btn" data-close="authModal">关闭</button>
+        <button class="btn btn-d" id="btnLogout">退出登录</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// =========================================================================
+// 1. 独立题库区（QUESTIONS）— 方便后续核对、勘误或追加
+// =========================================================================
+const STORAGE_KEY = "quiz_immunology_ch17_ax_v1";
+const APP_ID = "med-quiz-ch17";
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyB-cPNJswjxIxMDrpO90zhWvgZi35LtHH0",
+  authDomain: "homework-1ed6a.firebaseapp.com",
+  projectId: "homework-1ed6a",
+  storageBucket: "homework-1ed6a.firebasestorage.app",
+  messagingSenderId: "30011273248",
+  appId: "1:30011273248:web:e80a38bb0e2bf5006fcc45",
+  measurementId: "G-1MVZ40WLJB"
+};
+
+const QUESTIONS = [
+  {
+    "id": "A1",
+    "num": 1,
+    "type": "A",
+    "q": "免疫缺陷是指",
+    "options": {
+      "A": "免疫系统先天发育不全或后天受损所致免疫功能降低或缺失的一组临床综合征",
+      "B": "应用免疫抑制剂导致的免疫无应答状态",
+      "C": "由于过度而持久的自身免疫反应导致组织器官损伤的一类疾病",
+      "D": "机体对某些抗原所产生的正常的生理性免疫无应答状态",
+      "E": "机体经某种抗原诱导后形成的特异性免疫无应答状态"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "免疫缺陷概论",
+      "基本概念"
+    ],
+    "explanations": {
+      "A": "正确。免疫缺陷病（IDD）是指免疫系统先天发育不全（原发性）或后天受损（继发性）导致免疫功能降低或缺失的一组临床综合征。",
+      "B": "这仅描述了“免疫抑制”的单一情况，无法涵盖先天遗传性/原发性免疫缺陷，且停用免疫抑制剂后通常可恢复。",
+      "C": "这是“自身免疫病（AID）”的定义，免疫应答过强且针对自身成分造成组织损伤。",
+      "D": "这是“生理性免疫耐受”的概念（如对自身抗原或食物抗原），机体并不表现为反复感染。",
+      "E": "这是“诱导型特异性免疫耐受”的定义，仅针对特定耐受原无应答，对其他抗原仍保持正常免疫反应。"
+    }
+  },
+  {
+    "id": "A2",
+    "num": 2,
+    "type": "A",
+    "q": "以下哪项不属于免疫缺陷病的特征",
+    "options": {
+      "A": "感染",
+      "B": "肿瘤",
+      "C": "容易伴发自身免疫病",
+      "D": "有遗传趋向",
+      "E": "再次接触抗原后才发生"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "免疫缺陷概论",
+      "临床特征"
+    ],
+    "explanations": {
+      "A": "反复、慢性、难以控制的感染是免疫缺陷病最突出的临床特征。",
+      "B": "由于免疫监视功能受损，尤其是 T 细胞缺陷患者，恶性肿瘤发生率显著高于正常人群（可高出 100～300 倍）。",
+      "C": "免疫调节功能失常和反复感染等因素使免疫缺陷病患者常伴发自身免疫病。",
+      "D": "多数原发性免疫缺陷病（PIDD）由单基因或多基因缺陷引起，具有明显的遗传倾向。",
+      "E": "正确（本题选不属于的）。“再次接触相同抗原后才发生”是超敏反应的典型特征；免疫缺陷病在初次接触病原微生物时即可发生严重感染。"
+    }
+  },
+  {
+    "id": "A3",
+    "num": 3,
+    "type": "A",
+    "q": "免疫缺陷病最主要的临床表现是",
+    "options": {
+      "A": "营养不良",
+      "B": "对病原微生物感染的易感性增加",
+      "C": "寄生虫病发生率增高",
+      "D": "超敏反应的发生率增高",
+      "E": "自身免疫病的发生率下降"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "免疫缺陷概论",
+      "临床特征"
+    ],
+    "explanations": {
+      "A": "营养不良可以是继发性免疫缺陷的诱因，或反复重症感染的后果，但不是免疫缺陷病最主要的临床表现。",
+      "B": "正确。免疫防御功能低下导致机体对细菌、病毒、真菌、原虫等病原微生物感染的易感性显著增加，表现为反复、慢性、难以控制的感染。",
+      "C": "寄生虫感染只是感染谱中的一部分，不如整体“对病原微生物感染易感性增加”全面和主要。",
+      "D": "某些免疫缺陷病可伴发过敏表现，但远不如感染常见和突出。",
+      "E": "恰恰相反，免疫缺陷病患者伴发自身免疫病的发生率是“上升”而非下降。"
+    }
+  },
+  {
+    "id": "A4",
+    "num": 4,
+    "type": "A",
+    "q": "发病率最高的原发性免疫缺陷病是",
+    "options": {
+      "A": "重症联合免疫缺陷",
+      "B": "原发性 B 细胞缺陷",
+      "C": "先天性胸腺发育不全",
+      "D": "慢性肉芽肿病",
+      "E": "补体系统缺陷"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "原发性免疫缺陷",
+      "体液免疫缺陷"
+    ],
+    "explanations": {
+      "A": "重症联合免疫缺陷（SCID）病情最凶险，但发病率较低（约占 PIDD 的 10%～15%）。",
+      "B": "正确。原发性 B 细胞（体液免疫/抗体）缺陷病是发病率最高的一类原发性免疫缺陷病，约占全部 PIDD 的 50% 以上。",
+      "C": "先天性胸腺发育不全（DiGeorge 综合征）属于原发性 T 细胞缺陷，发病率低于原发性 B 细胞缺陷。",
+      "D": "慢性肉芽肿病（CGD）属吞噬细胞功能缺陷，较为罕见。",
+      "E": "补体系统缺陷在 PIDD 中占比极小（约 1%～2%）。"
+    }
+  },
+  {
+    "id": "A5",
+    "num": 5,
+    "type": "A",
+    "q": "以抗体缺陷为主的免疫缺陷病中最常见的是",
+    "options": {
+      "A": "性联高 IgM 综合征",
+      "B": "X-连锁无丙种球蛋白血症",
+      "C": "选择性 IgA 缺陷",
+      "D": "腺苷脱氨酶缺陷病",
+      "E": "Wiskott-Aldrich 综合征"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "原发性免疫缺陷",
+      "体液免疫缺陷"
+    ],
+    "textbookNote": "注意口径差异：原书参考答案印为 B（X-连锁无丙种球蛋白血症）；部分新版人卫《医学免疫学》教材认为人群中总体发病率最高的原发性抗体缺陷病是 C（选择性 IgA 缺陷，多数无症状）。刷本题按原书标答 B 掌握，同时留意两者区分。",
+    "explanations": {
+      "A": "性联高 IgM 综合征由 CD40L 基因突变致类别转换障碍引起，相对少见。",
+      "B": "正确（原书标答）。X-连锁无丙种球蛋白血症（Bruton 病）是最经典、临床症状明显的原发性 B 细胞缺陷病（但新版教材常把选择性 IgA 缺陷列为人群最常见）。",
+      "C": "选择性 IgA 缺陷在人群中检出率很高，但大多数患者无明显临床症状；原书将最常见有症状的典型抗体缺陷标答给 B。",
+      "D": "腺苷脱氨酶（ADA）缺陷病属于重症联合免疫缺陷病（SCID），不是单纯抗体缺陷。",
+      "E": "Wiskott-Aldrich 综合征（WAS）属于伴湿疹、血小板减少的联合免疫缺陷病。"
+    }
+  },
+  {
+    "id": "A6",
+    "num": 6,
+    "type": "A",
+    "q": "仅与体液免疫缺陷有关的疾病是",
+    "options": {
+      "A": "性联无丙种球蛋白血症",
+      "B": "白细胞黏附缺陷",
+      "C": "遗传性血管神经性水肿",
+      "D": "DiGeorge 综合征",
+      "E": "Wiskott-Aldrich 综合征"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "原发性免疫缺陷",
+      "体液免疫缺陷"
+    ],
+    "explanations": {
+      "A": "正确。性联无丙种球蛋白血症（Bruton 病）因 Btk 基因缺陷使 B 细胞发育停滞于 pro-B 阶段，仅累及 B 细胞/体液免疫，T 细胞数量和功能完全正常。",
+      "B": "白细胞黏附缺陷（LAD）由 CD18 缺陷所致，主要属于吞噬细胞功能缺陷。",
+      "C": "遗传性血管神经性水肿由 C1 酯酶抑制分子（C1-INH）缺陷引起，属于补体缺陷病。",
+      "D": "DiGeorge 综合征为先天性胸腺发育不全，属于 T 细胞（细胞免疫）缺陷病。",
+      "E": "Wiskott-Aldrich 综合征（WAS）为联合免疫缺陷病，T、B 细胞及血小板均受累。"
+    }
+  },
+  {
+    "id": "A7",
+    "num": 7,
+    "type": "A",
+    "q": "下列哪种疾病属于重症联合免疫缺陷病",
+    "options": {
+      "A": "WAS",
+      "B": "XSCID",
+      "C": "慢性肉芽肿",
+      "D": "AIDS",
+      "E": "遗传性血管神经性水肿"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "联合免疫缺陷",
+      "XSCID"
+    ],
+    "explanations": {
+      "A": "WAS（Wiskott-Aldrich 综合征）属于伴其他典型特征的联合免疫缺陷病（湿疹、血小板减少），一般不归入经典 SCID。",
+      "B": "正确。XSCID（X-性联重症联合免疫缺陷病）由 IL-2 受体 γ 链（IL-2Rγc）基因突变所致，是最典型的 SCID。",
+      "C": "慢性肉芽肿病（CGD）因 NADPH 氧化酶缺陷所致，属于吞噬细胞缺陷病。",
+      "D": "AIDS（艾滋病）是 HIV 感染引起的获得性（继发性）免疫缺陷病，并非先天 SCID。",
+      "E": "遗传性血管神经性水肿由 C1-INH 缺陷引起，属于补体缺陷病。"
+    }
+  },
+  {
+    "id": "A8",
+    "num": 8,
+    "type": "A",
+    "q": "SCID 的主要表现是",
+    "options": {
+      "A": "细胞免疫缺陷",
+      "B": "体液免疫缺陷",
+      "C": "吞噬细胞缺陷",
+      "D": "补体缺陷",
+      "E": "体液免疫和细胞免疫均缺陷"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "联合免疫缺陷",
+      "SCID"
+    ],
+    "explanations": {
+      "A": "仅细胞免疫缺陷多见于 DiGeorge 综合征等单纯 T 细胞缺陷病。",
+      "B": "仅体液免疫缺陷见于 Bruton 病等原发性 B 细胞缺陷病。",
+      "C": "吞噬细胞缺陷见于慢性肉芽肿病、白细胞黏附缺陷等。",
+      "D": "补体缺陷见于遗传性血管神经性水肿、C3 缺陷等。",
+      "E": "正确。SCID（重症联合免疫缺陷病）的核心特征是 T 细胞和 B 细胞发育/功能严重受损，即体液免疫和细胞免疫均严重缺陷。"
+    }
+  },
+  {
+    "id": "A9",
+    "num": 9,
+    "type": "A",
+    "q": "患儿反复出现化脓性细菌感染史，临床检查结果显示：血清 IgG＜2g/L，淋巴结无生发中心，但 T 细胞数量和功能无异常，最可能的诊断是",
+    "options": {
+      "A": "DiGeorge 综合征",
+      "B": "Bruton 病",
+      "C": "SCID",
+      "D": "WAS 综合征",
+      "E": "慢性肉芽肿"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "原发性免疫缺陷",
+      "Bruton病"
+    ],
+    "explanations": {
+      "A": "DiGeorge 综合征是 T 细胞缺陷病，患儿应表现 T 细胞显著减少及病毒/真菌感染。",
+      "B": "正确。Bruton 病（X-连锁无丙种球蛋白血症）典型表现即反复化脓性细菌感染、血清 IgG＜2g/L、外周血成熟 B 细胞缺失、淋巴结无生发中心，而 T 细胞数量和功能正常。",
+      "C": "SCID 会同时出现严重的 T 细胞和 B 细胞缺陷，不会呈现“T 细胞数量和功能无异常”。",
+      "D": "WAS 综合征除感染外还突出表现为湿疹、血小板减少及 T、B 细胞均受累。",
+      "E": "慢性肉芽肿病是吞噬细胞杀菌功能障碍，血清免疫球蛋白水平通常正常甚至代偿性升高。"
+    }
+  },
+  {
+    "id": "A10",
+    "num": 10,
+    "type": "A",
+    "q": "Wiskott-Aldrich 综合征发病机制主要是",
+    "options": {
+      "A": "TAP 基因突变",
+      "B": "Btk 基因缺陷",
+      "C": "ADA 基因缺陷",
+      "D": "WASP 基因缺陷",
+      "E": "PNP 基因缺陷"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "联合免疫缺陷",
+      "WAS"
+    ],
+    "explanations": {
+      "A": "TAP 基因突变导致 MHCⅠ类分子表达缺陷（裸淋巴细胞综合征类型之一），与 WAS 无关。",
+      "B": "Btk（酪氨酸激酶）基因缺陷引起 X-连锁无丙种球蛋白血症（Bruton 病）。",
+      "C": "ADA（腺苷脱氨酶）基因缺陷导致常染色体隐性 SCID。",
+      "D": "正确。WAS（伴湿疹、血小板减少的免疫缺陷病）由 X 染色体短臂编码 WAS 蛋白的 WASP 基因缺陷所致，影响造血细胞骨架重组及移动功能。",
+      "E": "PNP（嘌呤核苷磷酸化酶）基因缺陷导致 dGTP 蓄积，引起 T 细胞为主的联合免疫缺陷病。"
+    }
+  },
+  {
+    "id": "A11",
+    "num": 11,
+    "type": "A",
+    "q": "关于 Wiskott-Aldrich 综合征的叙述，错误的是",
+    "options": {
+      "A": "WAS 蛋白基因缺陷",
+      "B": "X 连锁遗传",
+      "C": "造血细胞移动功能及形态学改变",
+      "D": "患者体内 IgG 和 IgA 水平明显降低",
+      "E": "临床特征为反复细菌感染、血小板减少症和皮肤湿疹"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "联合免疫缺陷",
+      "WAS"
+    ],
+    "explanations": {
+      "A": "正确表述：病因是 WAS 蛋白（WASP）基因缺陷。",
+      "B": "正确表述：WAS 为 X 连锁隐性遗传病，多见于男性婴幼儿。",
+      "C": "正确表述：WASP 调控细胞骨架肌动蛋白聚合，缺陷导致淋巴细胞、血小板等造血细胞形态与移动功能异常。",
+      "D": "正确（本题选错误的）。WAS 患者典型免疫球蛋白谱是 **IgM 降低、IgA 和 IgE 增高、IgG 正常或轻度升高**，而非 IgG 和 IgA 明显降低。",
+      "E": "正确表述：反复感染、血小板减少性出血及顽固性湿疹是 WAS 的经典三联征。"
+    }
+  },
+  {
+    "id": "A12",
+    "num": 12,
+    "type": "A",
+    "q": "慢性肉芽肿病发病原因是",
+    "options": {
+      "A": "红细胞内酶缺陷",
+      "B": "T 细胞功能缺陷",
+      "C": "B 细胞功能缺陷",
+      "D": "中性粒细胞功能缺陷",
+      "E": "补体功能缺陷"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "吞噬细胞缺陷",
+      "慢性肉芽肿病"
+    ],
+    "explanations": {
+      "A": "红细胞内酶缺陷（如 G6PD 缺乏）引起溶血性贫血，不是慢性肉芽肿病。",
+      "B": "T 细胞功能缺陷见于 DiGeorge 综合征等。",
+      "C": "B 细胞功能缺陷见于 Bruton 病等。",
+      "D": "正确。慢性肉芽肿病（CGD）因中性粒细胞等吞噬细胞内 NADPH 氧化酶系统缺陷，不能产生活性氧（超氧阴离子、H2O2），无法杀灭已吞噬的过氧化氢酶阳性细菌，形成慢性肉芽肿。",
+      "E": "补体功能缺陷见于 C1-INH 或 C3 缺陷等。"
+    }
+  },
+  {
+    "id": "A13",
+    "num": 13,
+    "type": "A",
+    "q": "男性患儿，出生后表现持续性鹅口疮，9 个月后因真菌性肺炎死亡。尸检发现其胸腺发育不全。此患儿发生持续感染主要由于",
+    "options": {
+      "A": "继发性免疫缺陷",
+      "B": "细胞免疫缺陷",
+      "C": "体液免疫缺陷",
+      "D": "吞噬细胞缺陷",
+      "E": "补体系统缺陷"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "原发性免疫缺陷",
+      "DiGeorge综合征"
+    ],
+    "explanations": {
+      "A": "胸腺发育不全属于先天性原发性免疫缺陷（DiGeorge 综合征），而非后天继发性。",
+      "B": "正确。胸腺是 T 细胞发育成熟的场所，胸腺发育不全导致严重 T 细胞（细胞免疫）缺陷，表现为持续性念珠菌（鹅口疮）和真菌/病毒等胞内病原感染。",
+      "C": "单纯体液免疫缺陷主要表现为反复化脓性细菌感染，一般不发生致命性鹅口疮/真菌性肺炎。",
+      "D": "吞噬细胞缺陷不会导致先天性胸腺发育不全。",
+      "E": "补体缺陷不会引起胸腺发育不全和严重真菌感染。"
+    }
+  },
+  {
+    "id": "A14",
+    "num": 14,
+    "type": "A",
+    "q": "DiGeorge 综合征的病因是",
+    "options": {
+      "A": "先天性补体缺陷",
+      "B": "先天性白细胞缺陷",
+      "C": "先天性吞噬细胞缺陷",
+      "D": "先天性胸腺发育不良",
+      "E": "先天性骨髓发育不良"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "原发性免疫缺陷",
+      "DiGeorge综合征"
+    ],
+    "explanations": {
+      "A": "补体缺陷典型代表为遗传性血管神经性水肿和 C3 缺陷。",
+      "B": "病因并非广泛白细胞缺陷，而是胚胎第Ⅲ、Ⅳ咽囊发育异常累及胸腺。",
+      "C": "吞噬细胞缺陷典型代表为慢性肉芽肿病和白细胞黏附缺陷。",
+      "D": "正确。DiGeorge 综合征由 22q11.2 缺失导致胚胎早期第Ⅲ、Ⅳ对咽囊发育障碍，引起先天性胸腺发育不良（及甲状旁腺、心脏大血管畸形）。",
+      "E": "骨髓造血干细胞正常，缺乏的是 T 细胞成熟所需的胸腺微环境。"
+    }
+  },
+  {
+    "id": "A15",
+    "num": 15,
+    "type": "A",
+    "q": "DiGeorge 综合征属于",
+    "options": {
+      "A": "B 细胞缺陷病",
+      "B": "T 细胞缺陷病",
+      "C": "重症联合免疫缺陷病",
+      "D": "补体缺陷病",
+      "E": "吞噬细胞缺陷病"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "原发性免疫缺陷",
+      "DiGeorge综合征"
+    ],
+    "explanations": {
+      "A": "B 细胞发育与数量本身基本正常，仅因缺乏 Th 细胞辅助而对 TD-Ag 应答低下。",
+      "B": "正确。DiGeorge 综合征是最经典的先天性/原发性 T 细胞缺陷病。",
+      "C": "SCID 累及 T 和 B 细胞本身的双重发育障碍，DiGeorge 综合征归类于原发性 T 细胞缺陷病。",
+      "D": "补体系统正常。",
+      "E": "吞噬细胞功能正常。"
+    }
+  },
+  {
+    "id": "A16",
+    "num": 16,
+    "type": "A",
+    "q": "关于 DiGeorge 综合征的叙述，错误的是",
+    "options": {
+      "A": "患者 T 细胞信号转导缺陷",
+      "B": "患者外周血 T 细胞减少或缺失",
+      "C": "患者淋巴细胞转化率明显降低",
+      "D": "患者易发生病毒、真菌及胞内菌感染",
+      "E": "胚胎胸腺移植治疗有效"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "原发性免疫缺陷",
+      "DiGeorge综合征"
+    ],
+    "explanations": {
+      "A": "正确（本题选错误的）。DiGeorge 综合征的根本缺陷是先天性胸腺上皮发育不全导致 T 细胞发育微环境缺失，而不是 T 细胞本身的信号转导分子缺陷。",
+      "B": "外周血成熟 T 细胞显著减少或缺失，是本病最直接的实验室表现。",
+      "C": "因缺乏 T 细胞，对 PHA/ConA 等有丝分裂原刺激的淋巴细胞转化率明显降低。",
+      "D": "细胞免疫缺陷患者对病毒、真菌、胞内寄生菌（如结核菌）及卡介苗等减毒活疫苗极度易感。",
+      "E": "胎儿/胚胎胸腺移植可重建 T 细胞成熟场所，是本病最经典的病因治疗方法。"
+    }
+  },
+  {
+    "id": "A17",
+    "num": 17,
+    "type": "A",
+    "q": "DiGeorge 综合征患者不能对 TD-Ag 产生体液免疫应答或应答低下的原因是",
+    "options": {
+      "A": "B 细胞功能缺陷",
+      "B": "Treg 数量增加",
+      "C": "APC 功能异常",
+      "D": "Th 细胞发育障碍",
+      "E": "细胞内腺苷脱氨酶缺陷"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "原发性免疫缺陷",
+      "DiGeorge综合征"
+    ],
+    "explanations": {
+      "A": "患者 B 细胞数量及固有功能基本正常，对 TI-Ag（非胸腺依赖抗原）仍可产生抗体。",
+      "B": "并非 Treg 增多，而是胸腺发育不全导致缺乏 T 细胞。",
+      "C": "APC（巨噬细胞、DC）功能无原发异常。",
+      "D": "正确。胸腺依赖性抗原（TD-Ag）激活 B 细胞必须有 CD4+Th 细胞提供协同刺激信号和细胞因子；胸腺发育不良致 Th 细胞发育障碍，故对 TD-Ag 应答低下。",
+      "E": "ADA 缺陷引起的是重症联合免疫缺陷病（SCID），与 DiGeorge 综合征无关。"
+    }
+  },
+  {
+    "id": "A18",
+    "num": 18,
+    "type": "A",
+    "q": "关于 X 性联无丙种球蛋白血症的叙述，错误的是",
+    "options": {
+      "A": "其特征为 T/B 细胞发育障碍",
+      "B": "多见于男性婴幼儿",
+      "C": "出生后 6～9 个月后开始发病",
+      "D": "感染是第一死亡原因",
+      "E": "外周血 B 细胞数量减少或缺失"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "原发性免疫缺陷",
+      "Bruton病"
+    ],
+    "explanations": {
+      "A": "正确（本题选错误的）。X 性联无丙种球蛋白血症（Bruton 病）仅表现为 **B 细胞发育障碍**（停滞于 pro-B 阶段），T 细胞发育、数量和功能完全正常。",
+      "B": "因系 X 连锁隐性遗传，女性多为携带者，男性婴幼儿发病。",
+      "C": "出生后 6 个月内有来自母体经胎盘传递的 IgG 保护，6～9 个月母源抗体耗竭后开始反复发生化脓性感染。",
+      "D": "严重且反复的化脓性细菌感染是本病最主要死因。",
+      "E": "因 Btk 缺陷导致骨髓前 B 细胞无法继续发育成熟，外周血成熟 B 细胞明显减少或缺失。"
+    }
+  },
+  {
+    "id": "A19",
+    "num": 19,
+    "type": "A",
+    "q": "关于 X 性联无丙种球蛋白血症的叙述，错误的是",
+    "options": {
+      "A": "又称为 Bruton 病",
+      "B": "多见于男性婴幼儿",
+      "C": "患儿反复发生化脓性感染",
+      "D": "患儿 T 细胞数目相对较低",
+      "E": "患儿血清 Ig 水平很低，甚至测不出"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "原发性免疫缺陷",
+      "Bruton病"
+    ],
+    "explanations": {
+      "A": "X 性联无丙种球蛋白血症（XLA）由 Bruton 首次报道，又称 Bruton 病。",
+      "B": "属于 X 连锁隐性遗传，几乎仅见于男性婴幼儿。",
+      "C": "缺乏抗体导致对肺炎链球菌、流感嗜血杆菌、葡萄球菌等化脓性细菌高度易感。",
+      "D": "正确（本题选错误的）。Bruton 病患儿的 T 细胞数量、比例及功能均基本正常（因 B 细胞极少，T 细胞相对比例反而正常或略显偏高，绝非偏低）。",
+      "E": "血清 IgG、IgA、IgM 等各类免疫球蛋白水平极低甚至检测不到。"
+    }
+  },
+  {
+    "id": "A20",
+    "num": 20,
+    "type": "A",
+    "q": "治疗 Bruton 病常采用的方法是",
+    "options": {
+      "A": "骨髓移植",
+      "B": "胸腺移植",
+      "C": "注射 B 细胞生长因子",
+      "D": "注射人免疫球蛋白",
+      "E": "注射免疫细胞"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "原发性免疫缺陷",
+      "治疗原则"
+    ],
+    "explanations": {
+      "A": "骨髓/造血干细胞移植主要用于 SCID 等重症联合免疫缺陷病，风险较高；Bruton 病常规采用替代治疗即可长期生存。",
+      "B": "胸腺移植用于 DiGeorge 综合征（T 细胞缺陷）。",
+      "C": "B 细胞缺陷根源在于内在 Btk 基因突变，单靠生长因子无法克服发育停滞。",
+      "D": "正确。Bruton 病最常用、安全有效的常规治疗是定期静脉/皮下注射人免疫球蛋白（IVIG），补充抗体并配合抗生素防治感染。",
+      "E": "输注普通免疫细胞易引起移植物抗宿主病（GVHD），并非 Bruton 病常规治疗。"
+    }
+  },
+  {
+    "id": "A21",
+    "num": 21,
+    "type": "A",
+    "q": "性联重症联合免疫缺陷病的发生机制是",
+    "options": {
+      "A": "IL-2 受体 γ 链基因突变，使 T 细胞发育停滞于 pro-T 细胞阶段",
+      "B": "腺苷脱氨酶（ADA）缺陷",
+      "C": "嘌呤核苷磷酸化酶（PNP）缺陷",
+      "D": "胸腺发育不全",
+      "E": "Btk 基因缺陷，使 B 细胞发育停滞于 pro-B 细胞阶段"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "联合免疫缺陷",
+      "XSCID"
+    ],
+    "explanations": {
+      "A": "正确。XSCID 由 X 染色体上编码 IL-2 受体共同 γ 链（γc）的基因突变引起，影响 IL-2/4/7/9/15/21 信号转导，使 T 和 NK 细胞发育停滞。",
+      "B": "ADA 缺陷引起的是常染色体隐性遗传 SCID。",
+      "C": "PNP 缺陷引起的是常染色体隐性遗传联合免疫缺陷病。",
+      "D": "胸腺发育不全是 DiGeorge 综合征（单纯 T 细胞缺陷）的病因。",
+      "E": "Btk 基因缺陷是 Bruton 病（单纯 B 细胞缺陷）的病因。"
+    }
+  },
+  {
+    "id": "A22",
+    "num": 22,
+    "type": "A",
+    "q": "不支持 T 细胞缺陷病诊断的依据是",
+    "options": {
+      "A": "患者反复发生病毒性肺炎",
+      "B": "患者淋巴细胞对 PHA 刺激无反应性",
+      "C": "患者体液免疫功能正常",
+      "D": "患者结核菌素试验结果阴性",
+      "E": "患者外周血淋巴细胞总数明显减少"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "原发性免疫缺陷",
+      "T细胞缺陷诊断"
+    ],
+    "explanations": {
+      "A": "抗病毒免疫主要依赖细胞免疫，反复病毒性肺炎高度支持 T 细胞缺陷。",
+      "B": "PHA（植物血凝素）是特异性 T 细胞有丝分裂原，对其无反应直接提示 T 细胞数量/功能严重缺陷。",
+      "C": "正确（本题选不支持的）。由于 CD4+Th 细胞缺失/受损，T 细胞缺陷病患者对 TD-Ag 的体液免疫应答也明显低下或异常，因此“体液免疫功能完全正常”不支持典型 T 细胞缺陷诊断。",
+      "D": "结核菌素试验（PPD）检测的是迟发型超敏反应（DTH），阴性提示细胞免疫功能低下。",
+      "E": "T 细胞占外周血淋巴细胞 60%～80%，严重 T 细胞缺陷时外周血淋巴细胞总数常明显下降。"
+    }
+  },
+  {
+    "id": "A23",
+    "num": 23,
+    "type": "A",
+    "q": "由于 MHCⅡ类分子表达缺陷引起的免疫缺陷病是",
+    "options": {
+      "A": "遗传性血管神经性水肿",
+      "B": "毛细血管扩张性共济失调综合征",
+      "C": "Wiskott-Aldrich 综合征",
+      "D": "裸淋巴细胞综合征",
+      "E": "阵发性夜间血红蛋白尿"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "联合免疫缺陷",
+      "裸淋巴细胞综合征"
+    ],
+    "explanations": {
+      "A": "遗传性血管神经性水肿由 C1 酯酶抑制分子（C1-INH）缺陷引起。",
+      "B": "毛细血管扩张性共济失调综合征（AT）由 ATM 基因突变导致 DNA 损伤修复障碍引起。",
+      "C": "WAS 由 WASP 基因突变导致造血细胞骨架调节障碍引起。",
+      "D": "正确。裸淋巴细胞综合征（BLS）包括 MHCⅠ类或Ⅱ类分子表达缺陷（其中Ⅱ型 BLS 由调控 MHCⅡ类基因转录的因子突变所致，使 CD4+T 细胞发育障碍）。",
+      "E": "阵发性夜间血红蛋白尿（PNH）由 PIG-A 基因突变导致细胞膜缺 DAF/CD59 等补体调节蛋白引起。"
+    }
+  },
+  {
+    "id": "A24",
+    "num": 24,
+    "type": "A",
+    "q": "性联高 IgM 综合征的发病机制是",
+    "options": {
+      "A": "Btk 基因缺陷，B 细胞发育停滞",
+      "B": "CD40L 基因突变，Ig 类别转换障碍",
+      "C": "IL-2 受体 γ 链基因突变，T 细胞发育停滞",
+      "D": "TAP 基因突变，MHCⅠ类分子缺陷",
+      "E": "ADA 基因缺陷，T、B 细胞发育停滞"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "原发性免疫缺陷",
+      "高IgM综合征"
+    ],
+    "explanations": {
+      "A": "Btk 基因缺陷引起 X-连锁无丙种球蛋白血症（Bruton 病）。",
+      "B": "正确。性联高 IgM 综合征（HIGM）因活化 T 细胞表面 CD40L（CD154）基因突变，无法向 B 细胞 CD40 提供第二信号，导致 Ig 重链类别转换障碍，血清 IgM 正常或升高而 IgG、IgA、IgE 显著缺乏。",
+      "C": "IL-2Rγc 基因突变引起 X-连锁重症联合免疫缺陷病（XSCID）。",
+      "D": "TAP 基因突变导致Ⅰ型裸淋巴细胞综合征（MHCⅠ类分子缺陷）。",
+      "E": "ADA 基因缺陷导致常染色体隐性 SCID。"
+    }
+  },
+  {
+    "id": "A25",
+    "num": 25,
+    "type": "A",
+    "q": "最常见的选择性免疫球蛋白缺陷是",
+    "options": {
+      "A": "选择性 IgA 缺陷",
+      "B": "选择性 IgM 缺陷",
+      "C": "选择性 IgG 缺陷",
+      "D": "选择性 IgE 缺陷",
+      "E": "选择性 IgD 缺陷"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "原发性免疫缺陷",
+      "选择性IgA缺陷"
+    ],
+    "explanations": {
+      "A": "正确。选择性 IgA 缺陷病（SIgAD）是人群中最常见的选择性免疫球蛋白缺陷病，多数患者无明显症状，少数易发生呼吸道和消化道感染。",
+      "B": "选择性 IgM 缺陷远少于选择性 IgA 缺陷。",
+      "C": "单纯选择性 IgG 缺陷相对少见（多为 IgG 亚类缺陷）。",
+      "D": "选择性 IgE 缺陷极其罕见且多无明显临床症状。",
+      "E": "选择性 IgD 缺陷无典型临床疾病。"
+    }
+  },
+  {
+    "id": "A26",
+    "num": 26,
+    "type": "A",
+    "q": "遗传性血管性神经性水肿的发生原因是",
+    "options": {
+      "A": "C1 抑制分子缺陷",
+      "B": "C3 缺陷",
+      "C": "C3 灭活因子缺陷",
+      "D": "衰变加速因子缺陷",
+      "E": "CR3 和 CR4 缺陷"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "补体缺陷",
+      "遗传性血管神经性水肿"
+    ],
+    "explanations": {
+      "A": "正确。遗传性血管神经性水肿（HANE）由 C1 酯酶抑制分子（C1-INH）先天缺陷引起，补体经典途径及激肽系统过度活化产生过量缓激肽等介质，致反复皮肤黏膜非凹陷性水肿。",
+      "B": "C3 缺陷主要表现为反复严重的化脓性细菌感染。",
+      "C": "C3 灭活因子（I 因子）缺陷导致 C3 持续消耗，表现为反复感染而非血管性神经性水肿。",
+      "D": "衰变加速因子（DAF/CD55）缺陷见于阵发性夜间血红蛋白尿（PNH）。",
+      "E": "CR3 和 CR4（含 CD18）缺陷引起白细胞黏附缺陷症（LAD）。"
+    }
+  },
+  {
+    "id": "A27",
+    "num": 27,
+    "type": "A",
+    "q": "白细胞黏附缺陷属于",
+    "options": {
+      "A": "T 细胞缺陷病",
+      "B": "B 细胞缺陷病",
+      "C": "补体缺陷病",
+      "D": "吞噬细胞缺陷病",
+      "E": "联合免疫缺陷病"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "吞噬细胞缺陷",
+      "白细胞黏附缺陷"
+    ],
+    "explanations": {
+      "A": "T 细胞缺陷病典型代表为 DiGeorge 综合征。",
+      "B": "B 细胞缺陷病典型代表为 Bruton 病、选择性 IgA 缺陷。",
+      "C": "补体缺陷病典型代表为遗传性血管神经性水肿、C3 缺陷。",
+      "D": "正确。白细胞黏附缺陷（LAD）因整合素 β2 链（CD18）基因突变导致中性粒细胞等吞噬细胞无法黏附血管内皮和向炎症部位趋化迁徙，属于吞噬细胞缺陷病。",
+      "E": "联合免疫缺陷病累及 T 和 B 淋巴细胞发育或相互作用。"
+    }
+  },
+  {
+    "id": "A28",
+    "num": 28,
+    "type": "A",
+    "q": "腺苷脱氨酶缺陷属于",
+    "options": {
+      "A": "T 细胞缺陷",
+      "B": "B 细胞缺陷",
+      "C": "联合免疫缺陷",
+      "D": "吞噬细胞缺陷",
+      "E": "补体缺陷"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "联合免疫缺陷",
+      "ADA缺陷"
+    ],
+    "explanations": {
+      "A": "并非单纯 T 细胞缺陷，ADA 缺陷同时毒害早期的 T 和 B 淋巴细胞。",
+      "B": "并非单纯 B 细胞缺陷。",
+      "C": "正确。ADA（腺苷脱氨酶）缺陷使有毒的嘌呤代谢产物（dATP）在早期淋巴细胞内蓄积，导致 T、B 细胞发育均严重停滞，属于常染色体隐性重症联合免疫缺陷病（SCID）。",
+      "D": "吞噬细胞功能通常不受主要影响。",
+      "E": "补体系统正常。"
+    }
+  },
+  {
+    "id": "A29",
+    "num": 29,
+    "type": "A",
+    "q": "关于 CVID 的叙述，错误的是",
+    "options": {
+      "A": "又称为普通变异型免疫缺陷病",
+      "B": "为主要影响抗体合成的 PIDD",
+      "C": "由于 T 细胞辅助功能缺陷所导致",
+      "D": "IgG 和 IgA 水平明显升高",
+      "E": "大多易患反复细菌感染"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "原发性免疫缺陷",
+      "CVID"
+    ],
+    "explanations": {
+      "A": "CVID 中文全称即“普通变异型免疫缺陷病”。",
+      "B": "是以 B 细胞分化成熟为浆细胞障碍、抗体合成不足为主的 PIDD。",
+      "C": "部分患者同时存在 T 细胞辅助功能低下、免疫调节失常。",
+      "D": "正确（本题选错误的）。CVID 患者血清 **IgG 和 IgA（及/或 IgM）水平明显降低**，而非明显升高。",
+      "E": "抗体缺乏导致患者反复发生呼吸道、消化道化脓性细菌感染。"
+    }
+  },
+  {
+    "id": "A30",
+    "num": 30,
+    "type": "A",
+    "q": "接种牛痘、麻疹等减毒活疫苗，可使被接种者发生全身感染甚至死亡的原因是",
+    "options": {
+      "A": "B 细胞缺陷",
+      "B": "T 细胞缺陷",
+      "C": "补体固有成分缺陷",
+      "D": "吞噬细胞缺陷",
+      "E": "补体受体缺陷"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "原发性免疫缺陷",
+      "T细胞缺陷"
+    ],
+    "explanations": {
+      "A": "B 细胞缺陷主要对化脓性胞外细菌易感，接种病毒减毒活疫苗致全身播散性死亡最典型见于 T 细胞缺陷。",
+      "B": "正确。牛痘、麻疹、卡介苗（BCG）均为胞内感染的减毒活疫苗，清除它们主要依赖 T 细胞介导的细胞免疫；T 细胞缺陷者严禁接种此类活疫苗。",
+      "C": "补体缺陷主要易发生化脓性细菌（如奈瑟菌）感染。",
+      "D": "吞噬细胞缺陷主要对细菌和部分真菌易感，而非典型病毒活疫苗播散。",
+      "E": "补体受体缺陷（如 CR3）主要引起白细胞黏附缺陷及细菌感染。"
+    }
+  },
+  {
+    "id": "A31",
+    "num": 31,
+    "type": "A",
+    "q": "一个成年人不能对胞内寄生菌或真菌产生有效的抗感染免疫提示可能的原因是",
+    "options": {
+      "A": "巨噬细胞缺陷",
+      "B": "Bruton 病",
+      "C": "DiGeorge 综合征",
+      "D": "患结核病",
+      "E": "补体缺陷"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "吞噬细胞缺陷",
+      "巨噬细胞"
+    ],
+    "explanations": {
+      "A": "正确。题干强调“成年人”：DiGeorge 综合征（先天胸腺发育不全）和 Bruton 病多在婴幼儿期即发病；成年人无法有效清除胞内寄生菌和真菌提示吞噬/巨噬细胞功能缺陷（原书标答 A）。",
+      "B": "Bruton 病为先天 B 细胞缺陷，婴幼儿期即表现反复化脓性细菌感染。",
+      "C": "DiGeorge 综合征为先天胸腺发育不全，多在婴幼儿期起病且常伴低钙抽搐和心脏畸形。",
+      "D": "患结核病是“结果”而非导致广泛不能清除真菌及多种胞内菌的“原因”。",
+      "E": "补体缺陷主要易发化脓性细菌及奈瑟菌感染。"
+    }
+  },
+  {
+    "id": "A32",
+    "num": 32,
+    "type": "A",
+    "q": "HIV 的受体是",
+    "options": {
+      "A": "CD21",
+      "B": "CD3",
+      "C": "CD4",
+      "D": "CD5",
+      "E": "CD8"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "HIV与AIDS",
+      "HIV受体"
+    ],
+    "explanations": {
+      "A": "CD21（CR2）是 EB 病毒（EBV）感染 B 细胞的受体。",
+      "B": "CD3 与 TCR 构成复合物负责 T 细胞信号转导，不是 HIV 受体。",
+      "C": "正确。HIV 包膜糖蛋白 gp120 高亲和力结合宿主细胞表面的 CD4 分子（辅受体为 CXCR4 或 CCR5），因此 CD4 是 HIV 的主要受体。",
+      "D": "CD5 主要存在于 T 细胞及 B1 细胞表面，不是 HIV 受体。",
+      "E": "CD8 是 MHCⅠ类分子受体，表达于 CTL 表面，不是 HIV 受体。"
+    }
+  },
+  {
+    "id": "A33",
+    "num": 33,
+    "type": "A",
+    "q": "介导 HIV 侵入靶细胞与 CD4 分子结合的病毒蛋白是",
+    "options": {
+      "A": "gp120",
+      "B": "gp41",
+      "C": "p17",
+      "D": "p24",
+      "E": "CXCR5"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "HIV与AIDS",
+      "HIV结构蛋白"
+    ],
+    "explanations": {
+      "A": "正确。HIV 外膜糖蛋白 gp120 负责特异性识别并结合靶细胞表面的 CD4 受体及辅受体（CCR5/CXCR4），启动病毒侵入。",
+      "B": "gp41 是跨膜蛋白，在 gp120 结合受体后介导病毒包膜与宿主细胞膜的融合过程。",
+      "C": "p17 是 HIV 的基质蛋白，位于包膜内侧。",
+      "D": "p24 是 HIV 的核心衣壳蛋白（重要血清学抗原检测指标），不负责结合 CD4。",
+      "E": "CXCR5 是宿主细胞表面趋化因子受体（并非病毒蛋白）。"
+    }
+  },
+  {
+    "id": "A34",
+    "num": 34,
+    "type": "A",
+    "q": "与 HIV 复制和播散有关的主要免疫细胞为",
+    "options": {
+      "A": "T 淋巴细胞",
+      "B": "B 淋巴细胞",
+      "C": "NK 细胞",
+      "D": "巨噬细胞",
+      "E": "中性粒细胞"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "HIV与AIDS",
+      "病毒庇护所"
+    ],
+    "explanations": {
+      "A": "CD4+T 细胞是 HIV 攻击并大量杀伤破坏的主要靶细胞；而在体内长期庇护 HIV、抗拒杀伤并协助复制播散的主要细胞是巨噬细胞（及 DC）。",
+      "B": "B 细胞不表达典型高水平 CD4，不是 HIV 复制播散的主要宿主细胞。",
+      "C": "NK 细胞参与抗病毒天然免疫，不作为 HIV 播散宿主细胞。",
+      "D": "正确。巨噬细胞表面表达 CD4、CCR5 和 FcR，被 HIV 感染后一般不被杀死，反而作为“病毒庇护所”携带并向全身及中枢神经系统播散 HIV。",
+      "E": "中性粒细胞不表达 CD4，不参与 HIV 感染播散。"
+    }
+  },
+  {
+    "id": "A35",
+    "num": 35,
+    "type": "A",
+    "q": "HIV 在人体内作用的主要靶细胞是",
+    "options": {
+      "A": "CD4+T 淋巴细胞",
+      "B": "CD8+T 淋巴细胞",
+      "C": "B 淋巴细胞",
+      "D": "NK 细胞",
+      "E": "CTL 细胞"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "HIV与AIDS",
+      "主要靶细胞"
+    ],
+    "explanations": {
+      "A": "正确。CD4+T 淋巴细胞高表达 CD4 受体和 CXCR4/CCR5 辅受体，是 HIV 在体内攻击、破坏最核心的靶细胞，其进行性耗竭导致 AIDS。",
+      "B": "CD8+T 细胞不表达 CD4，数量在病程中相对稳定，不是 HIV 主要靶细胞。",
+      "C": "B 细胞不是 HIV 直接攻击的主要靶细胞。",
+      "D": "NK 细胞不是 HIV 主要靶细胞。",
+      "E": "CTL 主要为 CD8+T 细胞，负责杀伤 HIV 感染的靶细胞。"
+    }
+  },
+  {
+    "id": "A36",
+    "num": 36,
+    "type": "A",
+    "q": "反映 HIV 感染者免疫系统损害状况的最明确指标是",
+    "options": {
+      "A": "HIV 抗原检测阳性",
+      "B": "HIV 抗体检测阳性",
+      "C": "逆转录酶活性测定阳性",
+      "D": "CD4+T 细胞数量明显减少",
+      "E": "CD4+T 细胞内有大量病毒颗粒"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "HIV与AIDS",
+      "免疫学监测指标"
+    ],
+    "explanations": {
+      "A": "HIV p24 抗原阳性反映体内病毒复制/病毒载量状况，并非直接反映免疫系统受损程度。",
+      "B": "HIV 抗体阳性仅提示机体曾感染 HIV（诊断依据），不能直接定量评估免疫受损程度。",
+      "C": "逆转录酶活性反映病毒存在与活跃复制，而非直接量化宿主免疫功能。",
+      "D": "正确。CD4+T 细胞计数进行性下降直接反映 HIV 对宿主免疫系统的破坏程度，也是 AIDS 分期和启动/评估治疗最核心的免疫学指标。",
+      "E": "胞内病毒颗粒反映病毒感染状态，临床上以 CD4+T 细胞绝对计数作为最明确免疫受损指标。"
+    }
+  },
+  {
+    "id": "A37",
+    "num": 37,
+    "type": "A",
+    "q": "AIDS 患者的特征性免疫异常是",
+    "options": {
+      "A": "中和抗体阳性",
+      "B": "外周血淋巴细胞减少",
+      "C": "T 细胞功能低下",
+      "D": "淋巴结无生发中心",
+      "E": "CD4+T 细胞减少，CD4+/CD8+T 细胞比值下降或倒置"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "HIV与AIDS",
+      "免疫学监测指标"
+    ],
+    "explanations": {
+      "A": "中和抗体阳性见于感染早期抗病毒应答，不能代表 AIDS 特征性免疫崩溃。",
+      "B": "外周血淋巴细胞减少过于笼统，很多病毒感染或免疫抑制均可引起。",
+      "C": "T 细胞功能低下缺乏 AIDS 特异性区分度。",
+      "D": "淋巴结无生发中心是 Bruton 病（B 细胞缺陷）的典型病理特征。",
+      "E": "正确。由于 CD4+T 细胞不断被破坏而 CD8+T 细胞数量相对维持，导致 CD4+T 细胞明显减少、CD4+/CD8+ 比值下降甚至倒置（＜1），是 AIDS 最具特征性的免疫异常。"
+    }
+  },
+  {
+    "id": "A38",
+    "num": 38,
+    "type": "A",
+    "q": "HIV 感染损伤 CD4+T 细胞的机制不包括",
+    "options": {
+      "A": "HIV 的 gp120 易发生变异",
+      "B": "病毒在 CD4+TL 中大量增殖",
+      "C": "特异性 CTL 杀死病毒感染的 CD4+T 细胞",
+      "D": "病毒感染的 CD4+TL 与正常细胞融合，形成多核巨细胞",
+      "E": "诱导 CD4+T 细胞凋亡"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "HIV与AIDS",
+      "致病机制"
+    ],
+    "explanations": {
+      "A": "正确（本题选不包括的）。gp120 频繁变异是 HIV **逃避宿主免疫防御**（逃逸中和抗体和 CTL）的机制，而非直接杀伤损伤 CD4+T 细胞的机制。",
+      "B": "病毒在胞内大量复制并出芽释放可直接破坏细胞膜引起细胞溶解死亡。",
+      "C": "HIV 诱生的特异性 CD8+CTL 会识别并杀伤表达病毒抗原的 CD4+T 细胞。",
+      "D": "感染细胞表面 gp120/gp41 与未感染正常 CD4+T 细胞融合形成合胞体（多核巨细胞）导致死亡。",
+      "E": "游离 gp120 或 gp120-Ab 复合物交联 CD4 分子可触发 CD4+T 细胞凋亡。"
+    }
+  },
+  {
+    "id": "A39",
+    "num": 39,
+    "type": "A",
+    "q": "不属于 AIDS 的临床特点是",
+    "options": {
+      "A": "机会感染",
+      "B": "脾功能衰竭",
+      "C": "恶性肿瘤",
+      "D": "神经系统疾病",
+      "E": "发热、体重减轻、腹泻等 AIDS 相关症候群"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "HIV与AIDS",
+      "临床表现"
+    ],
+    "explanations": {
+      "A": "各种严重机会性感染（如肺孢子菌肺炎、念珠菌病）是 AIDS 最常见死因。",
+      "B": "正确（本题选不属于的）。AIDS 晚期临床典型表现为机会感染、恶性肿瘤、神经系统病变及消耗症候群，一般不将“脾功能衰竭”列为 AIDS 典型临床特点。",
+      "C": "卡波西肉瘤、B 细胞淋巴瘤等恶性肿瘤是 AIDS 的经典特征。",
+      "D": "HIV 可侵犯中枢神经系统小胶质细胞等，导致 AIDS 痴呆综合征等神经系统病变。",
+      "E": "持续发热、慢性腹泻、盗汗及体重急剧减轻属于典型的 AIDS 相关症候群。"
+    }
+  },
+  {
+    "id": "A40",
+    "num": 40,
+    "type": "A",
+    "q": "不能用于免疫缺陷病治疗或辅助治疗的方法是",
+    "options": {
+      "A": "抗生素抗感染",
+      "B": "使用环磷酰胺等抗代谢药物",
+      "C": "使用免疫球蛋白制剂",
+      "D": "基因治疗",
+      "E": "骨髓移植"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "免疫缺陷治疗",
+      "治疗原则"
+    ],
+    "explanations": {
+      "A": "抗感染是所有免疫缺陷病患者控制继发/机会性感染的基础对症治疗。",
+      "B": "正确（本题选不能用的）。环磷酰胺属于细胞毒性免疫抑制/抗代谢药物，会进一步杀伤淋巴细胞、摧毁残存免疫功能，严禁用于治疗免疫缺陷病。",
+      "C": "输注免疫球蛋白（IVIG）是抗体缺陷病（如 Bruton 病）最核心的替代治疗。",
+      "D": "基因治疗可从根源修正缺陷基因（如 ADA 缺陷 SCID 已获临床成功）。",
+      "E": "骨髓/造血干细胞移植是重症联合免疫缺陷病实现免疫重建的重要根治方法。"
+    }
+  },
+  {
+    "id": "A41",
+    "num": 41,
+    "type": "A",
+    "q": "下列哪种免疫缺陷病应用基因治疗已经获得成功",
+    "options": {
+      "A": "ADA 缺陷病",
+      "B": "CGD",
+      "C": "WAS",
+      "D": "CVID",
+      "E": "Bruton 病"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "免疫缺陷治疗",
+      "基因治疗"
+    ],
+    "explanations": {
+      "A": "正确。腺苷脱氨酶（ADA）缺陷所致的 SCID 是人类历史上最早且最经典获得临床基因治疗成功的单基因遗传性免疫缺陷病。",
+      "B": "CGD（慢性肉芽肿病）目前临床常规治疗仍以预防抗感染、IFN-γ 和造血干细胞移植为主。",
+      "C": "WAS 基因治疗虽有临床试验进展，但教材公认最早且经典成功代表为 ADA 缺陷病。",
+      "D": "CVID 病因异质性强，尚无统一成功的单基因治疗方案。",
+      "E": "Bruton 病常规采用安全的免疫球蛋白替代治疗即可，并非经典基因治疗成功范例。"
+    }
+  },
+  {
+    "id": "A42",
+    "num": 42,
+    "type": "A",
+    "q": "下列哪项治疗措施不属于免疫重建",
+    "options": {
+      "A": "脐带血干细胞移植",
+      "B": "胎儿胸腺移植",
+      "C": "骨髓移植",
+      "D": "外周血干细胞移植",
+      "E": "输注免疫球蛋白"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "免疫缺陷治疗",
+      "免疫重建"
+    ],
+    "explanations": {
+      "A": "脐带血干细胞移植能重建整个造血和免疫系统，属于免疫重建。",
+      "B": "胎儿胸腺移植能重建 DiGeorge 综合征患儿的 T 细胞发育微环境，属于免疫重建。",
+      "C": "骨髓移植是经典的免疫重建治疗手段。",
+      "D": "外周血造血干细胞移植同样能重建免疫细胞谱系，属于免疫重建。",
+      "E": "正确（本题选不属于的）。输注免疫球蛋白属于“补充免疫分子（被动替代治疗）”，不能让患者自身获得永久产生抗体或免疫细胞的能力，因此不属于免疫重建。"
+    }
+  },
+  {
+    "id": "X1",
+    "num": 1,
+    "type": "X",
+    "q": "免疫缺陷病的主要临床特点包括",
+    "options": {
+      "A": "反复、慢性和难以控制的感染",
+      "B": "常伴发自身免疫",
+      "C": "易发生肿瘤",
+      "D": "多数 PIDD 有遗传倾向",
+      "E": "免疫抑制剂治疗有效"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "topics": [
+      "免疫缺陷概论",
+      "临床特征"
+    ],
+    "explanations": {
+      "A": "正确。抗感染防御缺陷导致反复、慢性、迁延难愈的感染，是最主要特点。",
+      "B": "正确。免疫调节紊乱及慢性感染刺激使患者易伴发自身免疫病。",
+      "C": "正确。免疫监视功能低下使患者（尤以 T 细胞缺陷为主）恶性肿瘤发生率骤增。",
+      "D": "正确。原发性免疫缺陷病（PIDD）绝大多数与单基因遗传缺陷有关，有遗传倾向。",
+      "E": "免疫抑制剂会雪上加霜加重免疫缺陷，绝不能作为免疫缺陷病的一般有效特征（免疫抑制剂有效的是自身免疫病）。"
+    }
+  },
+  {
+    "id": "X2",
+    "num": 2,
+    "type": "X",
+    "q": "根据所累及的免疫系统成分不同，原发性免疫缺陷病可分为",
+    "options": {
+      "A": "体液免疫缺陷",
+      "B": "细胞免疫缺陷",
+      "C": "吞噬细胞缺陷和补体缺陷",
+      "D": "先天性免疫缺陷和获得性免疫缺陷",
+      "E": "联合免疫缺陷"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C",
+      "E"
+    ],
+    "topics": [
+      "原发性免疫缺陷",
+      "分类"
+    ],
+    "explanations": {
+      "A": "正确。即原发性 B 细胞/抗体缺陷病（如 Bruton 病）。",
+      "B": "正确。即原发性 T 细胞缺陷病（如 DiGeorge 综合征）。",
+      "C": "正确。包括吞噬细胞缺陷（如 CGD、LAD）及补体缺陷（如 C1-INH、C3 缺陷）。",
+      "D": "“先天性 vs 获得性”是按**发病原因**对全部免疫缺陷病（IDD）的分类，而不是按免疫成分对 PIDD 的分类。",
+      "E": "正确。即同时累及 T 和 B 细胞的联合免疫缺陷病（如 SCID、WAS）。"
+    }
+  },
+  {
+    "id": "X3",
+    "num": 3,
+    "type": "X",
+    "q": "SCID 包括",
+    "options": {
+      "A": "性联重症联合免疫缺陷",
+      "B": "DiGeorge 综合征",
+      "C": "腺苷脱氨酶缺陷病",
+      "D": "裸淋巴细胞综合征",
+      "E": "遗传性血管神经性水肿"
+    },
+    "ans": [
+      "A",
+      "C",
+      "D"
+    ],
+    "topics": [
+      "联合免疫缺陷",
+      "SCID"
+    ],
+    "textbookNote": "原书问答题与标答把裸淋巴细胞综合征（D，MHC表达缺陷致T/B联合受损）归入 SCID/联合免疫缺陷范畴。",
+    "explanations": {
+      "A": "正确。XSCID 由 IL-2Rγc 基因突变引起，是最经典的 SCID。",
+      "B": "DiGeorge 综合征为先天性胸腺发育不全，属于原发性单纯 T 细胞缺陷病。",
+      "C": "正确。ADA 缺陷导致 dATP 蓄积毒害 T、B 细胞，是经典的常染色体隐性 SCID。",
+      "D": "正确。裸淋巴细胞综合征（BLS）因 MHC 分子缺失导致 T 细胞发育/活化严重受阻及协同受累，原书列为 SCID。",
+      "E": "遗传性血管神经性水肿由 C1-INH 缺陷引起，属于补体缺陷病。"
+    }
+  },
+  {
+    "id": "X4",
+    "num": 4,
+    "type": "X",
+    "q": "性联重症联合免疫缺陷的发生机制和主要特征是",
+    "options": {
+      "A": "常染色体遗传缺陷",
+      "B": "IL-2 受体 γ 链基因突变",
+      "C": "外周血 T 细胞数目减少",
+      "D": "B 细胞数目正常、但缺乏功能",
+      "E": "NK 细胞发育受阻"
+    },
+    "ans": [
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "联合免疫缺陷",
+      "XSCID"
+    ],
+    "explanations": {
+      "A": "XSCID 是 X 染色体连锁隐性遗传，而非常染色体遗传。",
+      "B": "正确。根本病因是 X 染色体上编码 IL-2R 共同 γ 链（γc）的基因发生突变。",
+      "C": "正确。因 IL-7 信号受阻，T 细胞发育停滞，外周血 T 细胞极度减少或缺失。",
+      "D": "正确。呈经典 T-B+NK- 表型：B 细胞数量尚可但缺乏 Th 细胞辅助而无正常抗体应答功能。",
+      "E": "正确。因 IL-15 信号依赖共同 γ 链，NK 细胞发育也严重受阻。"
+    }
+  },
+  {
+    "id": "X5",
+    "num": 5,
+    "type": "X",
+    "q": "关于 X 性连锁无丙种球蛋白血症的叙述，正确的是",
+    "options": {
+      "A": "又称为 Bruton 病",
+      "B": "患者血清中各类 Ig 水平明显降低或缺失",
+      "C": "以反复病毒感染为特点",
+      "D": "为 X 连锁隐性遗传，多见于男性婴幼儿",
+      "E": "发病机制为 Btk 基因缺陷"
+    },
+    "ans": [
+      "A",
+      "B",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "原发性免疫缺陷",
+      "Bruton病"
+    ],
+    "explanations": {
+      "A": "正确。XLA 又名 Bruton 病。",
+      "B": "正确。缺乏成熟 B 细胞和浆细胞，血清 IgG、IgA、IgM 均显著降低甚至测不出。",
+      "C": "错误。本病是体液免疫缺陷，以反复**化脓性细菌感染**为特点；反复病毒/真菌感染主要见于 T 细胞缺陷。",
+      "D": "正确。属于 X 连锁隐性遗传，女性为携带者、男性婴幼儿发病。",
+      "E": "正确。X 染色体上 Btk（Bruton 酪氨酸激酶）基因突变致 B 细胞发育停滞于 pro-B 阶段。"
+    }
+  },
+  {
+    "id": "X6",
+    "num": 6,
+    "type": "X",
+    "q": "Bruton 病的免疫学特点包括",
+    "options": {
+      "A": "淋巴结缺乏生发中心和淋巴滤泡",
+      "B": "淋巴组织中无浆细胞",
+      "C": "外周血 B 细胞数降低或缺乏",
+      "D": "T 细胞数量和功能基本正常",
+      "E": "血清中 IgG 含量＜2g/L"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "原发性免疫缺陷",
+      "Bruton病"
+    ],
+    "explanations": {
+      "A": "正确。外周淋巴器官 B 细胞依赖区发育不良，缺乏生发中心和淋巴滤泡。",
+      "B": "正确。因 B 细胞不能成熟分化，骨髓及淋巴组织中无浆细胞。",
+      "C": "正确。外周血成熟 B 细胞（CD19+/CD20+）显著减少或完全缺乏。",
+      "D": "正确。胸腺与 T 细胞发育未受累，T 细胞数量与功能基本正常。",
+      "E": "正确。血清各类免疫球蛋白极低，典型 IgG＜2g/L（常＜1g/L）。"
+    }
+  },
+  {
+    "id": "X7",
+    "num": 7,
+    "type": "X",
+    "q": "Wiskott-Aldrich 综合征的特点是",
+    "options": {
+      "A": "为性连锁隐性遗传缺陷病",
+      "B": "表现为湿疹",
+      "C": "血小板可减少",
+      "D": "化脓性细菌为主的感染",
+      "E": "T、B 细胞均受影响"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "联合免疫缺陷",
+      "WAS"
+    ],
+    "explanations": {
+      "A": "正确。WAS 为 X 连锁隐性遗传病，由 WASP 基因突变所致。",
+      "B": "正确。顽固性湿疹是本病经典三联征之一。",
+      "C": "正确。血小板减少及体积缩小导致反复出血倾向，是另一经典三联征。",
+      "D": "正确。多发生以化脓性细菌（尤其是荚膜菌）为主的反复感染。",
+      "E": "正确。WASP 蛋白广泛表达于造血细胞，T 细胞和 B 细胞功能均逐步受损。"
+    }
+  },
+  {
+    "id": "X8",
+    "num": 8,
+    "type": "X",
+    "q": "下列哪些酶的缺陷可导致免疫缺陷病",
+    "options": {
+      "A": "腺苷脱氨酶",
+      "B": "NADPH 氧化酶系统",
+      "C": "链激酶-链道酶",
+      "D": "嘌呤核苷磷酸化酶",
+      "E": "辣根过氧化物酶"
+    },
+    "ans": [
+      "A",
+      "B",
+      "D"
+    ],
+    "topics": [
+      "原发性免疫缺陷",
+      "酶缺陷"
+    ],
+    "explanations": {
+      "A": "正确。腺苷脱氨酶（ADA）缺陷导致常染色体隐性 SCID。",
+      "B": "正确。NADPH 氧化酶系统缺陷导致慢性肉芽肿病（CGD，吞噬细胞缺陷）。",
+      "C": "链激酶-链道酶（SK-SD）是链球菌产生的用于皮试检测细胞免疫或溶栓的酶，非人体缺陷致病酶。",
+      "D": "正确。嘌呤核苷磷酸化酶（PNP）缺陷导致 dGTP 蓄积引起联合免疫缺陷病。",
+      "E": "辣根过氧化物酶（HRP）是植物来源的实验室 ELISA 常用标记酶，与人类免疫缺陷无关。"
+    }
+  },
+  {
+    "id": "X9",
+    "num": 9,
+    "type": "X",
+    "q": "C3 缺陷患者的特点包括",
+    "options": {
+      "A": "易发生反复性化脓性细菌感染",
+      "B": "外周血白细胞数多有增高",
+      "C": "血清总补体活性明显降低",
+      "D": "血清杀菌和调理作用增强",
+      "E": "输以全血及用抗生素治疗有效"
+    },
+    "ans": [
+      "A",
+      "C",
+      "E"
+    ],
+    "topics": [
+      "补体缺陷",
+      "C3缺陷"
+    ],
+    "textbookNote": "原书 OCR 将选项 A“化脓性细菌感染”误印为“化脓性细胞感染”，选项 E“全血”字迹模糊，已结合原意规范。",
+    "explanations": {
+      "A": "正确。C3 是补体三条激活途径的共同枢纽，缺陷使调理吞噬及溶菌严重受损，极易反复化脓性感染。",
+      "B": "原书标答未选 B（患者可能仅在急性感染期升高，并非本身特征性固定免疫学表现）。",
+      "C": "正确。缺乏 C3 导致 CH50 等血清总补体活性显著降低甚至测不出。",
+      "D": "恰恰相反，缺少 C3b 调理及 MAC 形成，血清杀菌和调理吞噬作用是明显“减弱/丧失”。",
+      "E": "正确。急性期输注含正常补体的全血/新鲜血浆并配合抗生素抗感染治疗有效。"
+    }
+  },
+  {
+    "id": "X10",
+    "num": 10,
+    "type": "X",
+    "q": "诱发获得性免疫缺陷病的因素包括",
+    "options": {
+      "A": "营养不良",
+      "B": "感染",
+      "C": "恶性肿瘤",
+      "D": "免疫抑制药物",
+      "E": "放射性损伤"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "获得性免疫缺陷",
+      "诱发因素"
+    ],
+    "explanations": {
+      "A": "正确。严重营养不良（蛋白质、微量元素缺乏）是全球最常见的继发性免疫缺陷诱因之一。",
+      "B": "正确。如 HIV、麻疹病毒、EBV 等感染可严重损伤免疫细胞功能。",
+      "C": "正确。恶性肿瘤（如淋巴瘤、白血病）浸润骨髓并分泌免疫抑制因子。",
+      "D": "正确。糖皮质激素、环孢素、细胞毒化疗药等直接抑制免疫应答。",
+      "E": "正确。电离辐射可直接破坏造血干细胞和淋巴细胞导致免疫缺陷。"
+    }
+  },
+  {
+    "id": "X11",
+    "num": 11,
+    "type": "X",
+    "q": "HIV 感染损伤 CD4+T 细胞的机制为",
+    "options": {
+      "A": "引起细胞病变，导致 CD4+T 细胞死亡",
+      "B": "诱导Ⅰ型超敏反应杀死 CD4+T 细胞",
+      "C": "诱生特异性 CTL 杀死 CD4+T 细胞",
+      "D": "通过 ADCC 效应杀死 CD4+T 细胞",
+      "E": "诱导 CD4+T 细胞凋亡"
+    },
+    "ans": [
+      "A",
+      "C",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "HIV与AIDS",
+      "致病机制"
+    ],
+    "explanations": {
+      "A": "正确。HIV 大量复制出芽及形成合胞体可直接导致 CD4+T 细胞裂解死亡。",
+      "B": "Ⅰ型超敏反应由 IgE 介导肥大细胞脱颗粒引起生理功能紊乱，不是 HIV 杀伤 CD4+T 细胞的机制。",
+      "C": "正确。抗 HIV 特异性 CD8+CTL 可识别病毒抗原肽并杀伤感染的 CD4+T 细胞。",
+      "D": "正确。抗 gp120 等抗体结合感染细胞膜表面病毒抗原后，NK 细胞可通过 ADCC 杀伤 CD4+T 细胞。",
+      "E": "正确。游离 gp120 或 gp120-Ab 复合物交联 CD4 可诱导 CD4+T 细胞凋亡。"
+    }
+  },
+  {
+    "id": "X12",
+    "num": 12,
+    "type": "X",
+    "q": "AIDS 的主要传播途径是",
+    "options": {
+      "A": "性行为",
+      "B": "母胎垂直传播",
+      "C": "血液传播（经注射途径）",
+      "D": "蚊虫叮咬",
+      "E": "经消化道传播"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C"
+    ],
+    "topics": [
+      "HIV与AIDS",
+      "传播途径"
+    ],
+    "explanations": {
+      "A": "正确。无保护性接触是全球 AIDS 最主要的传播途径。",
+      "B": "正确。经胎盘、分娩产道或母乳喂养可实现母婴垂直传播。",
+      "C": "正确。输入污染血液/血制品、共用注射器静脉吸毒及医源性针刺暴露均可传播 HIV。",
+      "D": "HIV 不能在蚊虫体内复制存活，日常蚊虫叮咬不会传播 AIDS。",
+      "E": "一般共餐、握手、拥抱等消化道及日常接触不会传播 HIV。"
+    }
+  },
+  {
+    "id": "X13",
+    "num": 13,
+    "type": "X",
+    "q": "能被 HIV 感染，但却不被 HIV 杀死的免疫细胞包括",
+    "options": {
+      "A": "CD4+T 细胞",
+      "B": "B 细胞",
+      "C": "巨噬细胞",
+      "D": "树突状细胞",
+      "E": "NK 细胞"
+    },
+    "ans": [
+      "C",
+      "D"
+    ],
+    "topics": [
+      "HIV与AIDS",
+      "病毒庇护所"
+    ],
+    "explanations": {
+      "A": "CD4+T 细胞被 HIV 感染后会大量增殖裂解或凋亡，最终走向死亡。",
+      "B": "B 细胞一般不被 HIV 典型感染作为庇护宿主。",
+      "C": "正确。巨噬细胞表面有 CD4、CCR5 等分子，可被 HIV 感染但通常不被杀死，成为重要的病毒储库/庇护所。",
+      "D": "正确。树突状细胞（DC）通过 DC-SIGN 等结合并包裹 HIV，自身不被杀死而将病毒传递给 CD4+T 细胞。",
+      "E": "NK 细胞不是 HIV 的典型感染储库细胞。"
+    }
+  },
+  {
+    "id": "X14",
+    "num": 14,
+    "type": "X",
+    "q": "可作为 HIV 的庇护所细胞有",
+    "options": {
+      "A": "T 淋巴细胞",
+      "B": "树突状细胞",
+      "C": "B 淋巴细胞",
+      "D": "巨噬细胞",
+      "E": "NK 细胞"
+    },
+    "ans": [
+      "B",
+      "D"
+    ],
+    "topics": [
+      "HIV与AIDS",
+      "病毒庇护所"
+    ],
+    "explanations": {
+      "A": "活化 CD4+T 细胞多在病毒复制后被直接或间接杀伤，原书问答题及标答将庇护所细胞限定于 DC 和 MΦ。",
+      "B": "正确。DC 能完整包裹黏附 HIV 使之免于失活或清除，并传递给 CD4+T 细胞。",
+      "C": "B 淋巴细胞不是 HIV 庇护所细胞。",
+      "D": "正确。巨噬细胞感染 HIV 后长期存活不死，是经典病毒储库和向各器官播散的庇护所。",
+      "E": "NK 细胞不是 HIV 庇护所细胞。"
+    }
+  },
+  {
+    "id": "X15",
+    "num": 15,
+    "type": "X",
+    "q": "免疫缺陷病的治疗原则包括",
+    "options": {
+      "A": "抗感染",
+      "B": "免疫重建",
+      "C": "基因治疗",
+      "D": "补充免疫分子",
+      "E": "过继免疫治疗"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "免疫缺陷治疗",
+      "治疗原则"
+    ],
+    "explanations": {
+      "A": "正确。应用抗生素等积极控制感染是基础对症措施。",
+      "B": "正确。包括骨髓、脐带血/外周血造血干细胞移植和胎儿胸腺移植等免疫重建手段。",
+      "C": "正确。将正常目的基因导入造血干细胞修正遗传缺陷（如 ADA 缺陷）。",
+      "D": "正确。如定期输注免疫球蛋白（IVIG）、血浆补体成分或重组细胞因子等。",
+      "E": "正确。在特定情况下输注体外扩增/特异致敏的免疫效应细胞或免疫活性制剂辅助防御。"
+    }
+  }
+];
+const TERMS = [
+  {
+    "t": "1. 免疫缺陷病（immunodeficiency disease, IDD）",
+    "a": "是免疫系统先天发育不全或后天损伤而使免疫细胞发育、增殖、分化、调节或代谢异常并导致免疫功能障碍所出现的临床综合征。（书本原参考答案）"
+  },
+  {
+    "t": "2. 原发性免疫缺陷病（primary immunodeficiency disease, PIDD）",
+    "a": "是由于免疫系统遗传基因异常或先天性免疫系统发育障碍而致免疫功能不全引起的疾病，常见于婴幼儿。（书本原参考答案）"
+  },
+  {
+    "t": "3. 获得性免疫缺陷病（acquired immunodeficiency disease, AIDD）",
+    "a": "又称继发性免疫缺陷病（secondary immunodeficiency disease, SIDD），是由后天因素造成的或者继发于某些疾病或使用某些药物后产生的免疫功能障碍所引起的免疫缺陷病。（书本原参考答案）"
+  },
+  {
+    "t": "4. 获得性免疫缺陷综合征（acquired immune deficiency syndrome, AIDS）",
+    "a": "又称为艾滋病。是因 HIV 侵入机体，损伤以 CD4+T 细胞为主的靶细胞，引起细胞免疫严重缺陷，导致以机会性感染、恶性肿瘤和神经系统病变为特征的临床综合征。（书本原参考答案）"
+  },
+  {
+    "t": "5. DiGeorge 综合征（DiGeorge syndrome, DGS）",
+    "a": "又称先天性胸腺发育不全或迪格奥尔格综合征。其发病机制是由于 22 号染色体某区域缺失，胚胎早期第Ⅲ、Ⅳ对咽囊发育不全，导致患儿胸腺、甲状旁腺、主动脉弓、唇和耳等发育不良。因胸腺上皮发育不全，导致 T 细胞发育障碍，使细胞免疫和 T 细胞依赖性的抗体产生缺陷。患儿易发生胞内寄生菌、真菌和病毒感染，接种牛痘、麻疹、BCG 等活疫苗可致全身性感染甚至死亡。胸腺移植可有效治疗本病。（书本原参考答案）"
+  },
+  {
+    "t": "6. Bruton 病（Bruton's syndrome）",
+    "a": "又称 X-性联无丙种球蛋白血症。该病为 X 连锁隐性遗传，女性为携带者，男性发病。其发病机制是 X 染色体上的酪氨酸激酶（Btk）基因缺陷，使 B 细胞发育停留于 pro-B 细胞阶段，导致成熟 B 细胞数量减少或缺失。淋巴结及淋巴组织缺乏生发中心和淋巴滤泡，患者血清中各类免疫球蛋白水平明显降低或缺失，但 T 细胞数量和功能正常，临床表现为反复化脓性细菌感染。（书本原参考答案）"
+  }
+];
+const ESSAYS = [
+  {
+    "t": "1. 试述免疫缺陷病的分类及其共同特征。",
+    "a": "免疫缺陷病（IDD）的分类：\n① 按发病原因可分为：原发性免疫缺陷病（PIDD）和获得性免疫缺陷病（AIDD）；\n② 根据缺陷成分可分为：体液免疫缺陷病、细胞免疫缺陷病、联合免疫缺陷病、吞噬细胞缺陷病和补体缺陷病等。\n\nIDD 的共同特点：\n① 反复、慢性和难以控制的感染：体液免疫缺陷易发生化脓性细菌感染；细胞免疫缺陷易发生真菌、病毒、原虫等感染；\n② 易发生肿瘤：T 细胞免疫缺陷者肿瘤发生率＞正常人 100～300 倍；\n③ 伴发自身免疫病；\n④ 多数 PIDD 有遗传倾向。（书本原参考答案）"
+  },
+  {
+    "t": "2. 简述常见的联合免疫缺陷病发病机制。",
+    "a": "联合免疫缺陷病是一类因 T、B 细胞均出现发育障碍或缺乏细胞间相互作用所致的疾病，其主要发病机制有：\n① IL-2γ 链基因突变使 T 细胞发育停滞于 pro-T 阶段，引起 XSCID；\n② ADA 或 PNP 缺陷，导致 dATP 或 dGTP 蓄积，对早期 T、B 细胞产生毒性作用，使之发育停滞于 pro-T/pro-B 阶段，导致 T 细胞和 B 细胞缺陷；\n③ TAP 基因突变导致 MHCⅠ类分子表达缺陷，引起 SCID；\n④ TCR 及 Ig 重链基因断裂、DNA 修复障碍及 PI3K 激酶基因缺陷，引起毛细血管扩张性共济失调综合征（ATS）；\n⑤ X 染色体短臂编码的 WAS 蛋白的基因缺陷，引起伴湿疹血小板减少的免疫缺陷病（WAS）。（书本原参考答案）"
+  },
+  {
+    "t": "3. 试述 HIV 损伤 CD4+T 细胞的机制。",
+    "a": "CD4+T 细胞是 HIV 在体内感染的主要靶细胞。HIV 感染主要导致 CD4+T 细胞数量减少和功能缺陷（如 IL-2 分泌能力下降、IL-2R 表达降低、对抗原刺激的应答能力减弱等），进而引起宿主产生以细胞免疫缺陷为主的严重免疫缺陷。\nHIV 杀伤 CD4+T 细胞的机制为：\n① HIV 通过病毒复制及出芽释放直接杀伤靶细胞；\n② HIV gp120 与靶细胞的 CD4 分子交联诱导靶细胞凋亡；\n③ HIV 诱生的特异性 CTL 或抗体，通过特异性细胞毒作用或 ADCC 效应杀伤表达病毒抗原的靶细胞。（书本原参考答案）"
+  },
+  {
+    "t": "4. 试述 HIV 逃避免疫防御的机制。",
+    "a": "HIV 逃避免疫防御的可能机制包括：\n① 表位序列变异与免疫逃逸：HIV 抗原表位频繁变异，影响 CTL 和中和抗体的效应；\n② 巨噬细胞、DC 与免疫逃逸：HIV 通过 CD4、DC-SIGN、CCR5 及 FcR 等表面分子感染或黏附 MΦ 和 DC，其作为病毒庇护所，能完整地包裹 HIV，导致 HIV 免于失活或被吞噬，从而将 HIV 传递给 CD4+T 细胞；\n③ 潜伏感染与免疫逃逸：HIV 感染后，既可不断复制，也可进入潜伏状态。被 HIV 潜伏的感染细胞不表达 HIV 蛋白，从而有利于 HIV 逃避机体免疫系统识别和攻击。（书本原参考答案）"
+  },
+  {
+    "t": "5. 试述监测 HIV 感染过程的免疫学指标有哪些？",
+    "a": "用于监测 HIV 感染过程的免疫学指标主要包括：\n① HIV 感染急性期血浆中可检测到抗病毒外膜蛋白 gp41、gp120 和抗核心蛋白 p24 的抗体，并可检测到针对 p24 的特异性 CD8+CTL；\n② 在 HIV 感染急性期或 AIDS 晚期，有时可检测出 HIV 的核心抗原 p24，该抗原可作为 HIV 感染急性期或 AIDS 晚期病毒量的间接指标；\n③ 全程检测 HIV 感染者的 CD4+T 细胞、CD8+T 细胞数目及 CD4/CD8 比值。HIV 感染后，CD4+T 细胞数目不断减少，但是 CD8+T 细胞数目相对不变，CD4/CD8 比值降低甚至倒置（＜1）。（书本原参考答案）"
+  },
+  {
+    "t": "6. 试比较免疫缺陷、免疫耐受和免疫抑制的主要异同点。",
+    "a": "免疫缺陷、免疫耐受和免疫抑制均属于免疫无或低应答（即负免疫应答），其不同点主要有：\n① 特异性：免疫耐受为特异性的免疫无应答，只对耐受原不产生应答，而对其他抗原仍可产生免疫应答；免疫缺陷和免疫抑制均属非特异性免疫无或低应答，对各种抗原均呈现无或低应答。\n② 形成原因：免疫耐受是免疫系统受耐受原刺激后所形成的，一般在免疫系统未发育成熟时易形成耐受；免疫抑制是用免疫抑制剂等抑制机体免疫系统的功能；免疫缺陷是机体免疫系统由于先天遗传缺陷或后天损害，导致的免疫功能低下或缺失。\n③ 临床表现：免疫耐受可无临床症状，但是免疫抑制和免疫缺陷常可表现为反复感染和易发肿瘤。\n④ 恢复正常：免疫耐受根据形成机制的不同，恢复至可应答状态的难易程度各不相同；免疫抑制在除去免疫抑制剂后，可使免疫应答恢复正常；免疫缺陷在无特殊治疗的情况下，很难恢复正常。（书本原参考答案）"
+  }
+];
+const ERR_TAG_OPTIONS = ["概念混淆", "审题失误", "漏选", "记忆模糊", "口径差异"];
+
+// =========================================================================
+// 2. 容错本地持久化与多轮次状态
+// =========================================================================
+function makeRound(id, name, poolIds) {
+  return {
+    id, name,
+    createdAt: Date.now(),
+    updatedAt: Date.now(),
+    poolIds: poolIds || QUESTIONS.map(q => q.id),
+    drafts: {},     // { qId: ["A"] }
+    elims: {},      // { qId: ["C"] }
+    results: {}     // { qId: { sel, status: 'ok'|'miss'|'err', ts } }
+  };
+}
+
+function emptyState() {
+  const r1 = makeRound("r1", "第 1 轮");
+  return {
+    version: 1,
+    theme: "light",
+    updatedAt: 0,
+    activeRoundId: r1.id,
+    rounds: [r1],
+    stars: [],
+    notes: {},        // { qId: "note text" }
+    errTags: {},      // { qId: ["概念混淆"] }
+    ansOverrides: {}  // { qId: ["B"] }
+  };
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return emptyState();
+    const p = JSON.parse(raw);
+    if (!p || !Array.isArray(p.rounds) || p.rounds.length === 0) return emptyState();
+    p.stars = Array.isArray(p.stars) ? p.stars : [];
+    p.notes = p.notes || {};
+    p.errTags = p.errTags || {};
+    p.ansOverrides = p.ansOverrides || {};
+    p.theme = p.theme === "dark" ? "dark" : "light";
+    p.rounds.forEach(r => {
+      r.drafts = r.drafts || {};
+      r.elims = r.elims || {};
+      r.results = r.results || {};
+      if (!Array.isArray(r.poolIds) || r.poolIds.length === 0) r.poolIds = QUESTIONS.map(q => q.id);
+    });
+    return p;
+  } catch (e) {
+    return emptyState();
+  }
+}
+
+function saveLocal() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {}
+}
+
+let state = loadState();
+let studyMode = "quiz";   // 'quiz' | 'review' | 'focus' | 'terms' | 'essay'
+let viewMode = "list";    // 'list' | 'single'
+let gridFilter = "all";
+let topicFilter = null;
+let focusQId = QUESTIONS[0].id;
+let editTargetQId = null;
+
+document.documentElement.setAttribute("data-theme", state.theme);
+
+function getRound() {
+  let r = state.rounds.find(x => x.id === state.activeRoundId);
+  if (!r) { r = state.rounds[0]; state.activeRoundId = r.id; }
+  return r;
+}
+
+function getAns(q) {
+  return (state.ansOverrides && state.ansOverrides[q.id]) ? state.ansOverrides[q.id] : q.ans;
+}
+
+function gradeQuestion(q, selected) {
+  const ans = getAns(q);
+  const selSet = new Set(selected || []);
+  const ansSet = new Set(ans);
+  if (q.type === "A") {
+    return (selSet.size === 1 && ansSet.has([...selSet][0])) ? "ok" : "err";
+  }
+  // X type strict grading: ok / miss / err
+  if (selSet.size === 0) return "err";
+  let hasWrong = false;
+  for (const k of selSet) if (!ansSet.has(k)) hasWrong = true;
+  if (hasWrong) return "err";
+  if (selSet.size === ansSet.size) return "ok";
+  return "miss";
+}
+
+function regradeAll() {
+  state.rounds.forEach(r => {
+    for (const [qid, res] of Object.entries(r.results || {})) {
+      const q = QUESTIONS.find(x => x.id === qid);
+      if (q) res.status = gradeQuestion(q, res.sel);
+    }
+  });
+}
+
+function getHistoryStats(qid) {
+  const seq = [];
+  let wrongCnt = 0;
+  let consecOk = 0;
+  state.rounds.forEach((r, idx) => {
+    const res = r.results[qid];
+    if (res) {
+      const label = res.status === "ok" ? "全对" : (res.status === "miss" ? "漏选" : "错选");
+      seq.push(`R${idx+1}${label}`);
+      if (res.status !== "ok") { wrongCnt++; consecOk = 0; }
+      else consecOk++;
+    }
+  });
+  return { seq, wrongCnt, consecOk };
+}
+
+function getVisibleQuestions() {
+  const r = getRound();
+  let list = QUESTIONS.filter(q => r.poolIds.includes(q.id));
+  if (studyMode === "focus") {
+    list = QUESTIONS.filter(q => {
+      const h = getHistoryStats(q.id);
+      return state.stars.includes(q.id) || h.wrongCnt > 0;
+    });
+  } else if (studyMode === "review") {
+    list = QUESTIONS;
+  }
+  if (topicFilter) {
+    list = list.filter(q => q.topics.includes(topicFilter));
+  }
+  return list;
+}
+
+// =========================================================================
+// 3. 同步状态与后台非阻塞云端连接（4秒超时，失败静默降级纯本地）
+// =========================================================================
+let fb = { ready: false, user: null, auth: null, db: null, fns: null };
+let syncTimer = null;
+
+function setSyncPill(kind, txt) {
+  const el = document.getElementById("syncPill");
+  el.className = "sync-pill" + (kind ? " " + kind : "");
+  el.textContent = txt;
+}
+
+function touchState() {
+  state.updatedAt = Date.now();
+  saveLocal();
+  if (fb.user && fb.db) {
+    setSyncPill("syncing", "🔄 同步中...");
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(() => pushCloud(), 700);
+  } else {
+    setSyncPill("", "📱 已暂存本地");
+  }
+}
+
+function totalAnsweredCount(st) {
+  return (st.rounds || []).reduce((s, r) => s + Object.keys(r.results || {}).length, 0);
+}
+
+function mergeStates(local, remote) {
+  const lc = totalAnsweredCount(local), rc = totalAnsweredCount(remote);
+  if (rc === 0 && lc > 0) return { merged: local, needPush: true };
+  if (lc === 0 && rc > 0) return { merged: remote, needPush: false };
+  const rMap = new Map();
+  (remote.rounds || []).forEach(r => rMap.set(r.id, JSON.parse(JSON.stringify(r))));
+  let needPush = false;
+  (local.rounds || []).forEach(lr => {
+    if (!rMap.has(lr.id)) {
+      rMap.set(lr.id, JSON.parse(JSON.stringify(lr)));
+      needPush = true;
+    } else {
+      const mr = rMap.get(lr.id);
+      mr.results = mr.results || {};
+      mr.drafts = mr.drafts || {};
+      mr.elims = mr.elims || {};
+      for (const [k, v] of Object.entries(lr.results || {})) {
+        if (!mr.results[k] || (v.ts || 0) > (mr.results[k].ts || 0)) {
+          mr.results[k] = v; needPush = true;
+        }
+      }
+      for (const [k, v] of Object.entries(lr.elims || {})) {
+        if (!mr.elims[k]) { mr.elims[k] = v; needPush = true; }
+      }
+    }
+  });
+  const stars = Array.from(new Set([...(remote.stars || []), ...(local.stars || [])]));
+  if (stars.length !== (remote.stars || []).length) needPush = true;
+  const notes = Object.assign({}, remote.notes || {}, local.notes || {});
+  const errTags = Object.assign({}, remote.errTags || {}, local.errTags || {});
+  const ansOverrides = Object.assign({}, remote.ansOverrides || {}, local.ansOverrides || {});
+  const rounds = Array.from(rMap.values()).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+  const useLocal = (local.updatedAt || 0) >= (remote.updatedAt || 0);
+  return {
+    merged: {
+      version: 1,
+      theme: local.theme,
+      updatedAt: Math.max(local.updatedAt || 0, remote.updatedAt || 0),
+      activeRoundId: useLocal ? local.activeRoundId : (remote.activeRoundId || rounds[0].id),
+      rounds, stars, notes, errTags, ansOverrides
+    },
+    needPush
+  };
+}
+
+async function pullCloud() {
+  if (!fb.user || !fb.db) return;
+  setSyncPill("syncing", "🔄 同步中...");
+  try {
+    const ref = fb.fns.doc(fb.db, "artifacts", APP_ID, "users", fb.user.uid, "progress", "state");
+    const snap = await Promise.race([
+      fb.fns.getDoc(ref),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 4000))
+    ]);
+    if (snap && snap.exists()) {
+      const remote = snap.data().payload;
+      if (remote) {
+        const { merged, needPush } = mergeStates(state, remote);
+        state = merged;
+        saveLocal();
+        renderAll();
+        if (needPush) await pushCloud();
+        else setSyncPill("ok", "☁️ 云端已保存");
+      }
+    } else {
+      await pushCloud();
+    }
+  } catch (e) {
+    setSyncPill("err", "⚠️ 同步失败·重试");
+  }
+}
+
+async function pushCloud() {
+  if (!fb.user || !fb.db) return;
+  try {
+    const ref = fb.fns.doc(fb.db, "artifacts", APP_ID, "users", fb.user.uid, "progress", "state");
+    await Promise.race([
+      fb.fns.setDoc(ref, {
+        payload: state,
+        totalAnswered: totalAnsweredCount(state),
+        updatedAt: fb.fns.serverTimestamp()
+      }, { merge: true }),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 4000))
+    ]);
+    setSyncPill("ok", "☁️ 云端已保存");
+  } catch (e) {
+    setSyncPill("err", "⚠️ 同步失败·重试");
+  }
+}
+
+async function initFirebaseBackground() {
+  try {
+    const loadWithTimeout = (url) => Promise.race([
+      import(url),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("cdn timeout")), 4000))
+    ]);
+    const [appMod, authMod, fsMod] = await Promise.all([
+      loadWithTimeout("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"),
+      loadWithTimeout("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js"),
+      loadWithTimeout("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js")
+    ]);
+    const app = appMod.initializeApp(FIREBASE_CONFIG);
+    fb.auth = authMod.getAuth(app);
+    fb.db = fsMod.getFirestore(app);
+    fb.fns = {
+      signInWithEmailAndPassword: authMod.signInWithEmailAndPassword,
+      createUserWithEmailAndPassword: authMod.createUserWithEmailAndPassword,
+      sendPasswordResetEmail: authMod.sendPasswordResetEmail,
+      signOut: authMod.signOut,
+      onAuthStateChanged: authMod.onAuthStateChanged,
+      doc: fsMod.doc,
+      getDoc: fsMod.getDoc,
+      setDoc: fsMod.setDoc,
+      serverTimestamp: fsMod.serverTimestamp
+    };
+    fb.ready = true;
+    fb.fns.onAuthStateChanged(fb.auth, async (u) => {
+      fb.user = u;
+      document.getElementById("btnAuth").textContent = u ? "已登录云端" : "云端登录";
+      if (u) await pullCloud();
+      else setSyncPill("", "📱 已暂存本地");
+    });
+  } catch (e) {
+    // Offline or blocked CDN: silently remain in pure localStorage mode
+    fb.ready = false;
+    setSyncPill("", "📱 已暂存本地");
+  }
+}
+
+// =========================================================================
+// 4. 渲染逻辑（首屏同步快渲染，零阻塞）
+// =========================================================================
+function escapeHtml(s) {
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+
+function renderTopStats() {
+  const r = getRound();
+  const total = r.poolIds.length;
+  const doneIds = r.poolIds.filter(id => r.results[id]);
+  const okCnt = doneIds.filter(id => r.results[id].status === "ok").length;
+  const missCnt = doneIds.filter(id => r.results[id].status === "miss").length;
+  const errCnt = doneIds.filter(id => r.results[id].status === "err").length;
+  const pct = total ? Math.round((doneIds.length / total) * 100) : 0;
+
+  document.getElementById("roundBadge").textContent = `${r.name} · ${doneIds.length}/${total}`;
+  document.getElementById("progFill").style.width = pct + "%";
+  document.getElementById("stDone").textContent = `${doneIds.length}/${total}`;
+  document.getElementById("stAcc").textContent = doneIds.length ? Math.round((okCnt / doneIds.length) * 100) + "%" : "-";
+  document.getElementById("stMiss").textContent = String(missCnt);
+  document.getElementById("stErr").textContent = String(errCnt);
+
+  // Rounds bar
+  const rb = document.getElementById("roundsBar");
+  rb.innerHTML = "";
+  state.rounds.forEach(rd => {
+    const d = rd.poolIds.filter(id => rd.results[id]);
+    const ok = d.filter(id => rd.results[id].status === "ok").length;
+    const acc = d.length ? Math.round((ok / d.length) * 100) + "%" : "未做";
+    const chip = document.createElement("button");
+    chip.className = "round-chip" + (rd.id === r.id ? " active" : "");
+    chip.textContent = `${rd.name} (${d.length}/${rd.poolIds.length} · ${acc})`;
+    chip.onclick = () => {
+      state.activeRoundId = rd.id;
+      touchState(); renderAll();
+    };
+    rb.appendChild(chip);
+  });
+
+  // Nav grid
+  const gn = document.getElementById("gridNav");
+  gn.innerHTML = "";
+  const poolQs = QUESTIONS.filter(q => r.poolIds.includes(q.id));
+  const filtered = poolQs.filter(q => {
+    const res = r.results[q.id];
+    if (gridFilter === "A") return q.type === "A";
+    if (gridFilter === "X") return q.type === "X";
+    if (gridFilter === "unanswered") return !res;
+    if (gridFilter === "wrong") return res && res.status !== "ok";
+    if (gridFilter === "star") return state.stars.includes(q.id);
+    return true;
+  });
+  filtered.forEach(q => {
+    const cell = document.createElement("button");
+    cell.className = "cell";
+    const res = r.results[q.id];
+    if (res) cell.classList.add(res.status);
+    if (state.stars.includes(q.id)) cell.classList.add("star");
+    if (q.id === focusQId) cell.classList.add("cur");
+    cell.textContent = q.id;
+    cell.onclick = () => {
+      focusQId = q.id;
+      if (studyMode === "terms" || studyMode === "essay") setMode("quiz");
+      renderAll();
+      setTimeout(() => {
+        const el = document.getElementById("qc_" + q.id);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 30);
+    };
+    gn.appendChild(cell);
+  });
+
+  // Topic stats
+  const tMap = {};
+  QUESTIONS.forEach(q => {
+    const h = getHistoryStats(q.id);
+    q.topics.forEach(t => {
+      if (!tMap[t]) tMap[t] = { total: 0, attempts: 0, errors: 0 };
+      tMap[t].total++;
+      state.rounds.forEach(rd => {
+        const rs = rd.results[q.id];
+        if (rs) {
+          tMap[t].attempts++;
+          if (rs.status !== "ok") tMap[t].errors++;
+        }
+      });
+    });
+  });
+  const ts = document.getElementById("topicStats");
+  ts.innerHTML = "";
+  Object.entries(tMap)
+    .sort((a, b) => b[1].errors - a[1].errors)
+    .forEach(([t, v]) => {
+      const row = document.createElement("div");
+      row.className = "topic-row";
+      const acc = v.attempts ? Math.round(((v.attempts - v.errors) / v.attempts) * 100) + "%" : "未测";
+      row.innerHTML = `<span><strong>${escapeHtml(t)}</strong> (${v.total}题)</span><span class="muted">错${v.errors} · ${acc}</span>`;
+      row.onclick = () => {
+        topicFilter = (topicFilter === t) ? null : t;
+        renderAll();
+      };
+      ts.appendChild(row);
+    });
+
+  // Filter banner
+  const fbEl = document.getElementById("filterBanner");
+  if (topicFilter) {
+    fbEl.classList.remove("hidden");
+    document.getElementById("filterBannerText").textContent = `当前筛选考点：${topicFilter}`;
+  } else {
+    fbEl.classList.add("hidden");
+  }
+}
+
+function buildQuestionCard(q) {
+  const r = getRound();
+  const res = r.results[q.id];
+  const ans = getAns(q);
+  const isReview = (studyMode === "review");
+  const showExp = !!res || isReview;
+  const sel = res ? res.sel : (r.drafts[q.id] || []);
+  const elims = r.elims[q.id] || [];
+  const isStar = state.stars.includes(q.id);
+  const hist = getHistoryStats(q.id);
+  const isOverride = !!state.ansOverrides[q.id];
+
+  const card = document.createElement("article");
+  card.className = "card q-card";
+  card.id = "qc_" + q.id;
+  if (q.id === focusQId) card.style.borderColor = "var(--primary)";
+
+  let statusBadge = "";
+  if (res) {
+    if (res.status === "ok") statusBadge = `<span class="badge b-ok">全对</span>`;
+    else if (res.status === "miss") statusBadge = `<span class="badge b-miss">漏选</span>`;
+    else statusBadge = `<span class="badge b-err">错选</span>`;
+  }
+  let histBadge = "";
+  if (hist.consecOk >= 2) histBadge = `<span class="badge b-ok">连对${hist.consecOk}次已掌握</span>`;
+  else if (hist.seq.length) histBadge = `<span class="badge">${hist.seq.join(" → ")}</span>`;
+  if (hist.wrongCnt >= 2) histBadge += `<span class="badge b-err">累计错${hist.wrongCnt}次</span>`;
+
+  const topicHtml = q.topics.map(t => `<span class="badge b-topic" data-topic="${escapeHtml(t)}">#${escapeHtml(t)}</span>`).join("");
+
+  let optsHtml = "";
+  ["A","B","C","D","E"].forEach(k => {
+    if (!q.options[k]) return;
+    const isSel = sel.includes(k);
+    const isAns = ans.includes(k);
+    const isElim = elims.includes(k);
+    let cls = "opt-btn";
+    if (showExp) {
+      if (isAns && (isSel || isReview)) cls += " c-ok";
+      else if (isAns && !isSel) cls += " c-miss";
+      else if (!isAns && isSel) cls += " c-err";
+    } else {
+      if (isSel) cls += " sel";
+    }
+    if (isElim && !showExp) cls += " elim";
+    optsHtml += `
+      <div class="opt-row">
+        <button class="${cls}" data-opt="${k}" ${showExp && !isReview ? "disabled" : ""}>
+          <span class="opt-k">${k}</span>
+          <span class="opt-txt">${escapeHtml(q.options[k])}</span>
+        </button>
+        ${!showExp ? `<button class="elim-btn ${isElim ? "on" : ""}" data-elim="${k}" title="排除选项 (Shift+${k})">✕</button>` : ""}
+      </div>
+    `;
+  });
+
+  let expHtml = "";
+  if (showExp) {
+    const sumCls = res ? res.status : "";
+    const sumTxt = res
+      ? (res.status === "ok" ? "✓ 全对" : (res.status === "miss" ? "△ 漏选（未选全正确答案）" : "✗ 错选（含多选或错项）"))
+      : "背题复盘模式";
+    const cards = ["A","B","C","D","E"].filter(k => q.options[k]).map(k => {
+      const isAns = ans.includes(k);
+      const isSel = sel.includes(k);
+      let badge = "";
+      let cardCls = "exp-card";
+      if (res) {
+        if (isAns && isSel) { badge = `<span class="tag-mini b-ok">已选且正确</span>`; cardCls += " is-ok"; }
+        else if (isAns && !isSel) { badge = `<span class="tag-mini b-miss">你漏选了</span>`; cardCls += " is-miss"; }
+        else if (!isAns && isSel) { badge = `<span class="tag-mini b-err">你误选了</span>`; cardCls += " is-err"; }
+        else { badge = `<span class="tag-mini badge">未选且非答案</span>`; }
+      } else {
+        if (isAns) { badge = `<span class="tag-mini b-ok">标准答案</span>`; cardCls += " is-ok"; }
+      }
+      return `
+        <div class="${cardCls}">
+          <div class="exp-card-head">
+            <span>${k}.</span>
+            ${badge}
+          </div>
+          <div>${escapeHtml(q.explanations[k] || "暂无解析")}</div>
+        </div>
+      `;
+    }).join("");
+
+    const vNote = q.verifyNote ? `<div class="note-box">${escapeHtml(q.verifyNote)}</div>` : "";
+    const tNote = q.textbookNote ? `<div class="tb-box">📘 教材口径提示：${escapeHtml(q.textbookNote)}</div>` : "";
+
+    const curTags = state.errTags[q.id] || [];
+    const tagsHtml = ERR_TAG_OPTIONS.map(tg => `<button class="err-tag ${curTags.includes(tg) ? "on" : ""}" data-etag="${tg}">${tg}</button>`).join("");
+    const noteVal = state.notes[q.id] || "";
+
+    expHtml = `
+      <div class="exp-wrap">
+        <div class="exp-summary ${sumCls}">
+          <span>${sumTxt}</span>
+          <span>标答：<strong>${ans.join("、")}</strong>${isOverride ? "（已手动修改）" : ""} ${res ? `｜ 你的选择：${sel.join("、") || "未选"}` : ""}</span>
+        </div>
+        ${vNote}${tNote}
+        <div class="exp-list">${cards}</div>
+        <div class="meta-editor">
+          <div class="err-tags"><span class="muted">错因标签：</span>${tagsHtml}</div>
+          <textarea data-note="${q.id}" placeholder="跨轮次个人笔记（自动保存）...">${escapeHtml(noteVal)}</textarea>
+        </div>
+      </div>
+    `;
+  }
+
+  card.innerHTML = `
+    <div class="q-head">
+      <div class="badges">
+        <span class="badge">${q.id}</span>
+        <span class="badge ${q.type === "A" ? "b-a" : "b-x"}">${q.type === "A" ? "A型单选" : "X型多选"}</span>
+        ${statusBadge}
+        ${histBadge}
+        ${topicHtml}
+      </div>
+      <div class="row-wrap">
+        <button class="btn" data-edit-ans="${q.id}" title="手动修改本题标答">改标答</button>
+        <button class="btn ${isStar ? "b-star" : ""}" data-star="${q.id}" title="收藏为重点 (F)">${isStar ? "★ 重点" : "☆ 重点"}</button>
+      </div>
+    </div>
+    <div class="q-stem">${q.num}. ${escapeHtml(q.q)}</div>
+    <div class="opts">${optsHtml}</div>
+    ${!showExp ? `
+      <div class="q-foot">
+        <span class="muted">已选：<strong>${sel.length ? [...sel].sort().join("、") : "未选"}</strong></span>
+        <button class="btn btn-p" data-submit="${q.id}" ${sel.length === 0 ? "disabled" : ""}>提交本题</button>
+      </div>
+    ` : (res ? `
+      <div class="q-foot" style="justify-content:flex-end;">
+        <button class="btn" data-redo="${q.id}">重做本题（本轮）</button>
+      </div>
+    ` : "")}
+    ${expHtml}
+  `;
+
+  // Bind events
+  card.addEventListener("click", () => { focusQId = q.id; });
+  card.querySelectorAll("[data-topic]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const t = b.dataset.topic;
+      topicFilter = (topicFilter === t) ? null : t;
+      renderAll();
+    };
+  });
+  card.querySelectorAll("[data-opt]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      if (res || isReview) return;
+      const k = b.dataset.opt;
+      r.drafts[q.id] = r.drafts[q.id] || [];
+      if (q.type === "A") {
+        r.drafts[q.id] = [k];
+      } else {
+        const s = new Set(r.drafts[q.id]);
+        if (s.has(k)) s.delete(k); else s.add(k);
+        r.drafts[q.id] = Array.from(s).sort();
+      }
+      touchState(); renderAll();
+    };
+  });
+  card.querySelectorAll("[data-elim]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const k = b.dataset.elim;
+      const s = new Set(r.elims[q.id] || []);
+      if (s.has(k)) s.delete(k); else s.add(k);
+      r.elims[q.id] = Array.from(s);
+      touchState(); renderAll();
+    };
+  });
+  const subBtn = card.querySelector("[data-submit]");
+  if (subBtn) subBtn.onclick = (e) => {
+    e.stopPropagation();
+    submitQuestion(q.id);
+  };
+  const redoBtn = card.querySelector("[data-redo]");
+  if (redoBtn) redoBtn.onclick = (e) => {
+    e.stopPropagation();
+    delete r.results[q.id];
+    touchState(); renderAll();
+  };
+  card.querySelector("[data-star]").onclick = (e) => {
+    e.stopPropagation();
+    const idx = state.stars.indexOf(q.id);
+    if (idx >= 0) state.stars.splice(idx, 1); else state.stars.push(q.id);
+    touchState(); renderAll();
+  };
+  card.querySelector("[data-edit-ans]").onclick = (e) => {
+    e.stopPropagation();
+    openEditAnsModal(q);
+  };
+  card.querySelectorAll("[data-etag]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const tg = b.dataset.etag;
+      const s = new Set(state.errTags[q.id] || []);
+      if (s.has(tg)) s.delete(tg); else s.add(tg);
+      state.errTags[q.id] = Array.from(s);
+      touchState(); renderAll();
+    };
+  });
+  const ta = card.querySelector("[data-note]");
+  if (ta) {
+    ta.oninput = () => {
+      state.notes[q.id] = ta.value;
+      touchState();
+    };
+  }
+  return card;
+}
+
+function submitQuestion(qid) {
+  const r = getRound();
+  const q = QUESTIONS.find(x => x.id === qid);
+  if (!q) return;
+  const picked = r.drafts[qid] || [];
+  if (picked.length === 0) return;
+  r.results[qid] = {
+    sel: [...picked].sort(),
+    status: gradeQuestion(q, picked),
+    ts: Date.now()
+  };
+  delete r.drafts[qid];
+  r.updatedAt = Date.now();
+  touchState();
+  renderAll();
+}
+
+function renderMainArea() {
+  const qa = document.getElementById("quizArea");
+  const sa = document.getElementById("studyArea");
+  const sn = document.getElementById("singleNav");
+
+  if (studyMode === "terms" || studyMode === "essay") {
+    qa.classList.add("hidden"); sn.classList.add("hidden");
+    sa.classList.remove("hidden");
+    const items = studyMode === "terms" ? TERMS : ESSAYS;
+    sa.innerHTML = `<strong style="display:block;margin-bottom:10px;">${studyMode === "terms" ? "一、名词解释（6 题）" : "三、问答题（6 题）"}</strong>` +
+      items.map(it => `<div class="study-item"><div class="study-q">${escapeHtml(it.t)}</div><div class="study-a">${escapeHtml(it.a)}</div></div>`).join("");
+    return;
+  }
+
+  sa.classList.add("hidden");
+  qa.classList.remove("hidden");
+  qa.innerHTML = "";
+  const list = getVisibleQuestions();
+
+  if (list.length === 0) {
+    qa.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);padding:32px;">当前筛选/模式下暂无题目</div>`;
+    sn.classList.add("hidden");
+    return;
+  }
+
+  if (viewMode === "single") {
+    sn.classList.remove("hidden");
+    let idx = list.findIndex(q => q.id === focusQId);
+    if (idx < 0) { idx = 0; focusQId = list[0].id; }
+    qa.appendChild(buildQuestionCard(list[idx]));
+    document.getElementById("singlePos").textContent = `${idx + 1} / ${list.length}`;
+    document.getElementById("btnPrev").disabled = idx === 0;
+    document.getElementById("btnNext").disabled = idx === list.length - 1;
+  } else {
+    sn.classList.add("hidden");
+    list.forEach(q => qa.appendChild(buildQuestionCard(q)));
+  }
+}
+
+function renderAll() {
+  document.querySelectorAll("#modeSeg [data-mode]").forEach(b => {
+    b.classList.toggle("btn-active", b.dataset.mode === studyMode);
+  });
+  document.getElementById("btnViewToggle").textContent = viewMode === "list" ? "切换单题专注" : "切换整卷列表";
+  renderTopStats();
+  renderMainArea();
+}
+
+function setMode(m) {
+  studyMode = m;
+  renderAll();
+}
+
+// =========================================================================
+// 5. 交互事件与弹窗逻辑
+// =========================================================================
+document.getElementById("btnTheme").onclick = () => {
+  state.theme = state.theme === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", state.theme);
+  touchState();
+};
+
+document.getElementById("modeSeg").onclick = (e) => {
+  const b = e.target.closest("[data-mode]");
+  if (b) setMode(b.dataset.mode);
+};
+
+document.getElementById("btnViewToggle").onclick = () => {
+  viewMode = viewMode === "list" ? "single" : "list";
+  renderAll();
+};
+
+document.getElementById("btnPanelStats").onclick = () => {
+  document.getElementById("statsPanel").classList.toggle("hidden");
+};
+document.getElementById("btnCloseStats").onclick = () => {
+  document.getElementById("statsPanel").classList.add("hidden");
+};
+document.getElementById("btnClearFilter").onclick = () => {
+  topicFilter = null; renderAll();
+};
+
+document.getElementById("gridFilter").onclick = (e) => {
+  const b = e.target.closest("[data-gf]");
+  if (!b) return;
+  gridFilter = b.dataset.gf;
+  document.querySelectorAll("#gridFilter [data-gf]").forEach(x => x.classList.toggle("btn-active", x === b));
+  renderTopStats();
+};
+
+document.getElementById("btnSubmitAll").onclick = () => {
+  const r = getRound();
+  let count = 0;
+  r.poolIds.forEach(id => {
+    if (!r.results[id] && r.drafts[id] && r.drafts[id].length > 0) {
+      const q = QUESTIONS.find(x => x.id === id);
+      r.results[id] = { sel: [...r.drafts[id]].sort(), status: gradeQuestion(q, r.drafts[id]), ts: Date.now() };
+      delete r.drafts[id];
+      count++;
+    }
+  });
+  if (count > 0) { touchState(); renderAll(); }
+  else alert("当前没有已勾选但未提交的题目。");
+};
+
+document.getElementById("btnPrev").onclick = () => {
+  const list = getVisibleQuestions();
+  const idx = list.findIndex(q => q.id === focusQId);
+  if (idx > 0) { focusQId = list[idx - 1].id; renderAll(); window.scrollTo(0, 0); }
+};
+document.getElementById("btnNext").onclick = () => {
+  const list = getVisibleQuestions();
+  const idx = list.findIndex(q => q.id === focusQId);
+  if (idx < list.length - 1) { focusQId = list[idx + 1].id; renderAll(); window.scrollTo(0, 0); }
+};
+
+// Modals open/close
+document.querySelectorAll("[data-close]").forEach(b => {
+  b.onclick = () => document.getElementById(b.dataset.close).classList.remove("open");
+});
+document.querySelectorAll(".modal-bg").forEach(bg => {
+  bg.addEventListener("click", (e) => { if (e.target === bg) bg.classList.remove("open"); });
+});
+
+// New Round
+document.getElementById("btnNewRound").onclick = () => {
+  document.getElementById("newRoundModal").classList.add("open");
+};
+document.getElementById("btnConfirmNewRound").onclick = () => {
+  const scope = document.querySelector('input[name="rscope"]:checked').value;
+  let ids = QUESTIONS.map(q => q.id);
+  if (scope === "wrong") {
+    ids = QUESTIONS.filter(q => getHistoryStats(q.id).wrongCnt > 0).map(q => q.id);
+  } else if (scope === "x_miss_err") {
+    ids = QUESTIONS.filter(q => q.type === "X" && getHistoryStats(q.id).wrongCnt > 0).map(q => q.id);
+  } else if (scope === "star") {
+    ids = QUESTIONS.filter(q => state.stars.includes(q.id)).map(q => q.id);
+  } else if (scope === "smart") {
+    ids = QUESTIONS.filter(q => {
+      const h = getHistoryStats(q.id);
+      return h.wrongCnt > 0 || state.stars.includes(q.id) || h.consecOk < 2;
+    }).map(q => q.id);
+  }
+  if (ids.length === 0) {
+    alert("该筛选范围内暂时没有符合条件的题目，请换个范围。");
+    return;
+  }
+  const n = state.rounds.length + 1;
+  const nr = makeRound("r" + Date.now(), `第 ${n} 轮`, ids);
+  state.rounds.push(nr);
+  state.activeRoundId = nr.id;
+  focusQId = ids[0];
+  studyMode = "quiz";
+  document.getElementById("newRoundModal").classList.remove("open");
+  touchState(); renderAll(); window.scrollTo(0, 0);
+};
+
+// Edit Single Answer
+function openEditAnsModal(q) {
+  editTargetQId = q.id;
+  document.getElementById("editAnsTitle").textContent = `修改 ${q.id} 标答（${q.type === "A" ? "单选" : "多选"}）`;
+  const cur = getAns(q);
+  const box = document.getElementById("editAnsChecks");
+  box.innerHTML = ["A","B","C","D","E"].filter(k => q.options[k]).map(k => `
+    <label class="round-chip"><input type="${q.type === "A" ? "radio" : "checkbox"}" name="edans" value="${k}" ${cur.includes(k) ? "checked" : ""}> ${k}</label>
+  `).join("");
+  document.getElementById("editAnsModal").classList.add("open");
+}
+document.getElementById("btnSaveSingleAns").onclick = () => {
+  const picked = Array.from(document.querySelectorAll('input[name="edans"]:checked')).map(x => x.value).sort();
+  if (!picked.length) return alert("请至少勾选 1 个正确选项。");
+  state.ansOverrides[editTargetQId] = picked;
+  regradeAll();
+  document.getElementById("editAnsModal").classList.remove("open");
+  touchState(); renderAll();
+};
+
+// Backup / Bulk Answers / Markdown / Clear
+document.getElementById("btnPanelBackup").onclick = () => {
+  document.getElementById("backupModal").classList.add("open");
+};
+document.getElementById("btnExportJson").onclick = () => {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `${STORAGE_KEY}_backup.json`;
+  a.click();
+};
+document.getElementById("importJsonFile").onchange = (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    try {
+      const p = JSON.parse(rd.result);
+      if (!p || !Array.isArray(p.rounds)) throw new Error("格式无效");
+      state = p;
+      regradeAll();
+      touchState(); renderAll();
+      alert("导入成功！");
+    } catch (err) {
+      alert("导入失败：" + err.message);
+    }
+  };
+  rd.readAsText(file);
+};
+document.getElementById("btnApplyBulkAns").onclick = () => {
+  const raw = document.getElementById("bulkAnsInput").value.trim();
+  const tokens = raw.split(/\s+/).filter(Boolean);
+  let ok = 0;
+  tokens.forEach(tok => {
+    const m = tok.match(/^([AX]\d+)[:=：]([A-E]+)$/i);
+    if (m) {
+      const id = m[1].toUpperCase();
+      const q = QUESTIONS.find(x => x.id === id);
+      if (q) {
+        state.ansOverrides[id] = Array.from(new Set(m[2].toUpperCase().split(""))).sort();
+        ok++;
+      }
+    }
+  });
+  regradeAll();
+  touchState(); renderAll();
+  document.getElementById("bulkAnsMsg").textContent = `已更新 ${ok} 题标答`;
+};
+document.getElementById("btnResetAnsOverrides").onclick = () => {
+  state.ansOverrides = {};
+  regradeAll();
+  touchState(); renderAll();
+  document.getElementById("bulkAnsMsg").textContent = "已恢复默认标答";
+};
+
+document.getElementById("btnGenMd").onclick = () => {
+  const lines = [`# 免疫-17章-免疫缺陷 · 复盘报告`, ""];
+  lines.push("## 各轮战绩");
+  state.rounds.forEach(r => {
+    const d = r.poolIds.filter(id => r.results[id]);
+    const ok = d.filter(id => r.results[id].status === "ok").length;
+    lines.push(`- ${r.name}：${d.length}/${r.poolIds.length} 题，全对 ${ok}（${d.length ? Math.round(ok/d.length*100) : 0}%）`);
+  });
+  lines.push("", "## 错题 / 漏选 / 重点题汇总");
+  QUESTIONS.forEach(q => {
+    const h = getHistoryStats(q.id);
+    const st = state.stars.includes(q.id);
+    const note = state.notes[q.id] || "";
+    const tags = (state.errTags[q.id] || []).join("、");
+    if (h.wrongCnt > 0 || st || note) {
+      lines.push(`- **${q.id}** ${q.q}｜标答：**${getAns(q).join("")}**｜${h.seq.join(" → ") || "未做"}${st ? " ★重点" : ""}${tags ? `｜错因：${tags}` : ""}${note ? `\n  笔记：${note}` : ""}`);
+    }
+  });
+  const md = lines.join("\n");
+  const ta = document.getElementById("mdPreview");
+  ta.value = md; ta.classList.remove("hidden");
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(md).then(() => alert("已复制 Markdown 复盘报告到剪贴板！")).catch(() => { ta.select(); });
+  } else {
+    ta.select();
+  }
+};
+
+document.getElementById("btnAskClear").onclick = () => {
+  document.getElementById("clearConfirmModal").classList.add("open");
+};
+document.getElementById("btnDoClear").onclick = () => {
+  state = emptyState();
+  touchState();
+  document.getElementById("clearConfirmModal").classList.remove("open");
+  document.getElementById("backupModal").classList.remove("open");
+  focusQId = QUESTIONS[0].id;
+  renderAll();
+};
+
+// Sync Pill & Auth Modal
+document.getElementById("syncPill").onclick = () => {
+  if (fb.user) pullCloud();
+  else openAuthModal();
+};
+document.getElementById("btnAuth").onclick = openAuthModal;
+let authMode = "login";
+function setAuthMode(mode) {
+  authMode = mode;
+  document.getElementById("authErr").classList.add("hidden");
+  document.getElementById("authOk").classList.add("hidden");
+  document.getElementById("tabLogin").classList.toggle("btn-active", mode === "login");
+  document.getElementById("tabSignup").classList.toggle("btn-active", mode === "signup");
+  document.getElementById("authResetRow").classList.toggle("hidden", mode !== "login");
+  document.getElementById("btnLoginSubmit").textContent = mode === "login" ? "登录同步" : "注册并登录";
+  document.getElementById("authPass").setAttribute("autocomplete", mode === "login" ? "current-password" : "new-password");
+}
+function formatAuthErr(err) {
+  const map = {
+    "auth/invalid-credential": "邮箱或密码不正确，请检查后再试。",
+    "auth/user-not-found": "该邮箱尚未注册，请切换到「注册新账号」。",
+    "auth/wrong-password": "密码不正确，如忘记可点下方重置密码。",
+    "auth/email-already-in-use": "该邮箱已经注册过，请直接切换到「登录」。",
+    "auth/weak-password": "密码至少需要 6 位。",
+    "auth/invalid-email": "邮箱格式不正确。",
+    "auth/too-many-requests": "操作太频繁，请稍后再试。"
+  };
+  return map[err && err.code] || (err && (err.message || err.code)) || "未知错误";
+}
+document.getElementById("tabLogin").onclick = () => setAuthMode("login");
+document.getElementById("tabSignup").onclick = () => setAuthMode("signup");
+document.getElementById("btnResetPass").onclick = async () => {
+  const errEl = document.getElementById("authErr");
+  const okEl = document.getElementById("authOk");
+  errEl.classList.add("hidden"); okEl.classList.add("hidden");
+  if (!fb.ready) {
+    errEl.textContent = "当前环境无法连接云端，请检查网络后再试。";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  const email = document.getElementById("authEmail").value.trim();
+  if (!email) {
+    errEl.textContent = "请先在上方填写你的邮箱地址。";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  try {
+    await fb.fns.sendPasswordResetEmail(fb.auth, email);
+    okEl.textContent = "重置密码邮件已发送至 " + email + "（请留意垃圾箱）。";
+    okEl.classList.remove("hidden");
+  } catch (err) {
+    errEl.textContent = "发送失败：" + formatAuthErr(err);
+    errEl.classList.remove("hidden");
+  }
+};
+function openAuthModal() {
+  document.getElementById("authErr").classList.add("hidden");
+  document.getElementById("authOk").classList.add("hidden");
+  if (fb.user) {
+    document.getElementById("authTabs").classList.add("hidden");
+    document.getElementById("authForm").classList.add("hidden");
+    document.getElementById("authSignedIn").classList.remove("hidden");
+    document.getElementById("authUserLabel").textContent = fb.user.email || fb.user.uid;
+  } else {
+    setAuthMode("login");
+    document.getElementById("authTabs").classList.remove("hidden");
+    document.getElementById("authForm").classList.remove("hidden");
+    document.getElementById("authSignedIn").classList.add("hidden");
+  }
+  document.getElementById("authModal").classList.add("open");
+}
+document.getElementById("authForm").onsubmit = async (e) => {
+  e.preventDefault();
+  const errEl = document.getElementById("authErr");
+  const okEl = document.getElementById("authOk");
+  errEl.classList.add("hidden"); okEl.classList.add("hidden");
+  if (!fb.ready) {
+    errEl.textContent = "当前环境无法连接 Firebase 云端（离线或网络受限），已自动使用本地存储模式。";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  const email = document.getElementById("authEmail").value.trim();
+  const pass = document.getElementById("authPass").value;
+  const btn = document.getElementById("btnLoginSubmit");
+  btn.disabled = true; btn.textContent = authMode === "login" ? "登录中..." : "注册中...";
+  try {
+    if (authMode === "login") {
+      await fb.fns.signInWithEmailAndPassword(fb.auth, email, pass);
+    } else {
+      await fb.fns.createUserWithEmailAndPassword(fb.auth, email, pass);
+    }
+    document.getElementById("authPass").value = "";
+    document.getElementById("authModal").classList.remove("open");
+  } catch (err) {
+    errEl.textContent = (authMode === "login" ? "登录失败：" : "注册失败：") + formatAuthErr(err);
+    errEl.classList.remove("hidden");
+  } finally {
+    btn.disabled = false; btn.textContent = authMode === "login" ? "登录同步" : "注册并登录";
+  }
+};
+document.getElementById("btnLogout").onclick = async () => {
+  if (fb.ready) await fb.fns.signOut(fb.auth);
+  document.getElementById("authModal").classList.remove("open");
+};
+
+// Desktop Shortcuts
+window.addEventListener("keydown", (e) => {
+  if (document.querySelector(".modal-bg.open")) return;
+  if (["INPUT","TEXTAREA","SELECT"].includes(e.target.tagName)) return;
+  if (studyMode === "terms" || studyMode === "essay") return;
+  const q = QUESTIONS.find(x => x.id === focusQId);
+  if (!q) return;
+  const r = getRound();
+  const k = e.key.toUpperCase();
+  if (["A","B","C","D","E"].includes(k) && q.options[k]) {
+    if (e.shiftKey) {
+      if (!r.results[q.id]) {
+        const s = new Set(r.elims[q.id] || []);
+        if (s.has(k)) s.delete(k); else s.add(k);
+        r.elims[q.id] = Array.from(s);
+        touchState(); renderAll();
+      }
+    } else if (!r.results[q.id] && studyMode !== "review") {
+      r.drafts[q.id] = r.drafts[q.id] || [];
+      if (q.type === "A") r.drafts[q.id] = [k];
+      else {
+        const s = new Set(r.drafts[q.id]);
+        if (s.has(k)) s.delete(k); else s.add(k);
+        r.drafts[q.id] = Array.from(s).sort();
+      }
+      touchState(); renderAll();
+    }
+  } else if (k === "F") {
+    const idx = state.stars.indexOf(q.id);
+    if (idx >= 0) state.stars.splice(idx, 1); else state.stars.push(q.id);
+    touchState(); renderAll();
+  } else if (e.key === "Enter") {
+    if (!r.results[q.id] && (r.drafts[q.id] || []).length) submitQuestion(q.id);
+    else if (viewMode === "single") document.getElementById("btnNext").click();
+  } else if (e.key === "ArrowLeft") {
+    const list = getVisibleQuestions();
+    const idx = list.findIndex(x => x.id === focusQId);
+    if (idx > 0) { focusQId = list[idx-1].id; renderAll(); }
+  } else if (e.key === "ArrowRight") {
+    const list = getVisibleQuestions();
+    const idx = list.findIndex(x => x.id === focusQId);
+    if (idx < list.length - 1) { focusQId = list[idx+1].id; renderAll(); }
+  }
+});
+
+// =========================================================================
+// 6. 首屏立即同步渲染 + 后台非阻塞启动云端同步
+// =========================================================================
+renderAll();
+setTimeout(initFirebaseBackground, 50);
+</script>
+</body>
+</html>
