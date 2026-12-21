@@ -1,8 +1,10 @@
 # 医学刷题总站（med-quiz）
 
-访问网址：https://med-quiz-two.vercel.app
+访问网址：https://med-quiz-cqmu.vercel.app
+
+支持免登录本地刷题，也支持所有同学免费注册邮箱账号实现跨设备云端同步（每人进度独立隔离）。
 
 ## 章节目录
-- **免疫-16章-自身免疫** → `imm-ch16.html`（A 型 43 题 + X 型 20 题 + 名词解释 6 题 + 问答题 3 题）
+- **免疫学 / 第 16 章 自身免疫**（`imm-16-autoimmunity`）→ `imm-ch16.html`（A 型 43 题 + X 型 20 题 + 名词解释 6 题 + 问答题 3 题）
 
-以后新增章节只需在此仓库上传新的单章 HTML（如 `imm-ch17.html`），并更新 `index.html` 中的 `CHAPTERS` 数组即可，Vercel 会自动重新部署，无需改动任何 Firebase 或域名设置。
+以后新增章节只需在此仓库上传新的单章 HTML（如 `imm-ch17.html`），并更新 `index.html` 中的 `CHAPTERS` 数组即可，Vercel 会自动重新部署。

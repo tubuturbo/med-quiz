@@ -493,20 +493,28 @@ textarea { width: 100%; resize: vertical; min-height: 54px; }
   </div>
 </div>
 
-<!-- Modal: Cloud Auth (Login only, no public signup) -->
+<!-- Modal: Cloud Auth (Login / Register / Password Reset) -->
 <div class="modal-bg" id="authModal">
   <div class="modal">
-    <h3 id="authTitle">云端同步登录</h3>
-    <p class="muted" id="authDesc">可选：使用你在 Firebase 中创建的邮箱账号登录，实现 Mac 与 iPhone 跨设备同步。未登录也可离线完整使用。</p>
+    <h3 id="authTitle">云端同步账号</h3>
+    <p class="muted" id="authDesc">登录或免费注册邮箱账号，实现手机与电脑跨设备云端同步（每人进度完全独立、互不可见）。未登录也可离线完整使用。</p>
     <div id="authErr" class="note-box hidden" style="margin-bottom:10px;background:var(--err-bg);color:var(--err);border-color:var(--err-bd);"></div>
+    <div id="authOk" class="note-box hidden" style="margin-bottom:10px;background:var(--ok-bg);color:var(--ok);border-color:var(--ok-bd);"></div>
+    <div id="authTabs" class="seg" style="margin-bottom:12px;">
+      <button type="button" class="btn btn-active" id="tabLogin">登录</button>
+      <button type="button" class="btn" id="tabSignup">注册新账号</button>
+    </div>
     <form id="authForm">
       <div style="margin-bottom:8px;">
         <div class="muted" style="margin-bottom:3px;">邮箱</div>
-        <input type="email" id="authEmail" required style="width:100%;" placeholder="your@email.com">
+        <input type="email" id="authEmail" required style="width:100%;" placeholder="your@email.com" autocomplete="email">
       </div>
-      <div style="margin-bottom:10px;">
+      <div style="margin-bottom:6px;">
         <div class="muted" style="margin-bottom:3px;">密码</div>
-        <input type="password" id="authPass" required style="width:100%;" placeholder="••••••••">
+        <input type="password" id="authPass" required minlength="6" style="width:100%;" placeholder="至少 6 位" autocomplete="current-password">
+      </div>
+      <div id="authResetRow" style="text-align:right;margin-bottom:10px;">
+        <button type="button" id="btnResetPass" style="background:none;border:none;color:var(--pri);font-size:12px;cursor:pointer;padding:2px 0;">忘记密码？发送重置邮件</button>
       </div>
       <div class="modal-foot">
         <button type="button" class="btn" data-close="authModal">取消</button>
@@ -2665,6 +2673,8 @@ async function initFirebaseBackground() {
     fb.db = fsMod.getFirestore(app);
     fb.fns = {
       signInWithEmailAndPassword: authMod.signInWithEmailAndPassword,
+      createUserWithEmailAndPassword: authMod.createUserWithEmailAndPassword,
+      sendPasswordResetEmail: authMod.sendPasswordResetEmail,
       signOut: authMod.signOut,
       onAuthStateChanged: authMod.onAuthStateChanged,
       doc: fsMod.doc,
@@ -3311,13 +3321,66 @@ document.getElementById("syncPill").onclick = () => {
   else openAuthModal();
 };
 document.getElementById("btnAuth").onclick = openAuthModal;
+let authMode = "login";
+function setAuthMode(mode) {
+  authMode = mode;
+  document.getElementById("authErr").classList.add("hidden");
+  document.getElementById("authOk").classList.add("hidden");
+  document.getElementById("tabLogin").classList.toggle("btn-active", mode === "login");
+  document.getElementById("tabSignup").classList.toggle("btn-active", mode === "signup");
+  document.getElementById("authResetRow").classList.toggle("hidden", mode !== "login");
+  document.getElementById("btnLoginSubmit").textContent = mode === "login" ? "登录同步" : "注册并登录";
+  document.getElementById("authPass").setAttribute("autocomplete", mode === "login" ? "current-password" : "new-password");
+}
+function formatAuthErr(err) {
+  const map = {
+    "auth/invalid-credential": "邮箱或密码不正确，请检查后再试。",
+    "auth/user-not-found": "该邮箱尚未注册，请切换到「注册新账号」。",
+    "auth/wrong-password": "密码不正确，如忘记可点下方重置密码。",
+    "auth/email-already-in-use": "该邮箱已经注册过，请直接切换到「登录」。",
+    "auth/weak-password": "密码至少需要 6 位。",
+    "auth/invalid-email": "邮箱格式不正确。",
+    "auth/too-many-requests": "操作太频繁，请稍后再试。"
+  };
+  return map[err && err.code] || (err && (err.message || err.code)) || "未知错误";
+}
+document.getElementById("tabLogin").onclick = () => setAuthMode("login");
+document.getElementById("tabSignup").onclick = () => setAuthMode("signup");
+document.getElementById("btnResetPass").onclick = async () => {
+  const errEl = document.getElementById("authErr");
+  const okEl = document.getElementById("authOk");
+  errEl.classList.add("hidden"); okEl.classList.add("hidden");
+  if (!fb.ready) {
+    errEl.textContent = "当前环境无法连接云端，请检查网络后再试。";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  const email = document.getElementById("authEmail").value.trim();
+  if (!email) {
+    errEl.textContent = "请先在上方填写你的邮箱地址。";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  try {
+    await fb.fns.sendPasswordResetEmail(fb.auth, email);
+    okEl.textContent = "重置密码邮件已发送至 " + email + "（请留意垃圾箱）。";
+    okEl.classList.remove("hidden");
+  } catch (err) {
+    errEl.textContent = "发送失败：" + formatAuthErr(err);
+    errEl.classList.remove("hidden");
+  }
+};
 function openAuthModal() {
   document.getElementById("authErr").classList.add("hidden");
+  document.getElementById("authOk").classList.add("hidden");
   if (fb.user) {
+    document.getElementById("authTabs").classList.add("hidden");
     document.getElementById("authForm").classList.add("hidden");
     document.getElementById("authSignedIn").classList.remove("hidden");
     document.getElementById("authUserLabel").textContent = fb.user.email || fb.user.uid;
   } else {
+    setAuthMode("login");
+    document.getElementById("authTabs").classList.remove("hidden");
     document.getElementById("authForm").classList.remove("hidden");
     document.getElementById("authSignedIn").classList.add("hidden");
   }
@@ -3326,23 +3389,30 @@ function openAuthModal() {
 document.getElementById("authForm").onsubmit = async (e) => {
   e.preventDefault();
   const errEl = document.getElementById("authErr");
-  errEl.classList.add("hidden");
+  const okEl = document.getElementById("authOk");
+  errEl.classList.add("hidden"); okEl.classList.add("hidden");
   if (!fb.ready) {
     errEl.textContent = "当前环境无法连接 Firebase 云端（离线或网络受限），已自动使用本地存储模式。";
     errEl.classList.remove("hidden");
     return;
   }
+  const email = document.getElementById("authEmail").value.trim();
+  const pass = document.getElementById("authPass").value;
   const btn = document.getElementById("btnLoginSubmit");
-  btn.disabled = true; btn.textContent = "登录中...";
+  btn.disabled = true; btn.textContent = authMode === "login" ? "登录中..." : "注册中...";
   try {
-    await fb.fns.signInWithEmailAndPassword(fb.auth, document.getElementById("authEmail").value.trim(), document.getElementById("authPass").value);
+    if (authMode === "login") {
+      await fb.fns.signInWithEmailAndPassword(fb.auth, email, pass);
+    } else {
+      await fb.fns.createUserWithEmailAndPassword(fb.auth, email, pass);
+    }
     document.getElementById("authPass").value = "";
     document.getElementById("authModal").classList.remove("open");
   } catch (err) {
-    errEl.textContent = "登录失败：" + (err.code || err.message);
+    errEl.textContent = (authMode === "login" ? "登录失败：" : "注册失败：") + formatAuthErr(err);
     errEl.classList.remove("hidden");
   } finally {
-    btn.disabled = false; btn.textContent = "登录同步";
+    btn.disabled = false; btn.textContent = authMode === "login" ? "登录同步" : "注册并登录";
   }
 };
 document.getElementById("btnLogout").onclick = async () => {
