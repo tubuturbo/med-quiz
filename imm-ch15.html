@@ -1,0 +1,4214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="免疫-15章-超敏反应">
+<title>免疫-15章-超敏反应</title>
+<style>
+:root {
+  --bg: #f3f5f9;
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+  --surface-3: #eef2f7;
+  --border: #dfe5ee;
+  --text: #16202e;
+  --muted: #64748b;
+  --primary: #2563eb;
+  --primary-h: #1d4ed8;
+  --primary-soft: #eff6ff;
+  --ok: #15803d;
+  --ok-bg: #dcfce7;
+  --ok-bd: #86efac;
+  --miss: #b45309;
+  --miss-bg: #fef3c7;
+  --miss-bd: #fcd34d;
+  --err: #b91c1c;
+  --err-bg: #fee2e2;
+  --err-bd: #fca5a5;
+  --star: #ca8a04;
+  --star-bg: #fef9c3;
+  --info: #1d4ed8;
+  --info-bg: #dbeafe;
+  --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+  --r: 12px;
+  --rs: 8px;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+}
+[data-theme="dark"] {
+  --bg: #0f141c;
+  --surface: #171f2b;
+  --surface-2: #1c2635;
+  --surface-3: #222e40;
+  --border: #2c3a4f;
+  --text: #e6ecf5;
+  --muted: #93a4bc;
+  --primary: #3b82f6;
+  --primary-h: #60a5fa;
+  --primary-soft: #172a4a;
+  --ok: #4ade80;
+  --ok-bg: #112e1d;
+  --ok-bd: #1f5c37;
+  --miss: #fbbf24;
+  --miss-bg: #31250c;
+  --miss-bd: #6b4e16;
+  --err: #f87171;
+  --err-bg: #36171a;
+  --err-bd: #70292f;
+  --star: #facc15;
+  --star-bg: #332a0c;
+  --info: #60a5fa;
+  --info-bg: #162b4d;
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  font-size: 14px;
+  padding-bottom: calc(36px + env(safe-area-inset-bottom));
+}
+.topbar {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding-top: env(safe-area-inset-top);
+}
+.topbar-in {
+  max-width: 1020px; margin: 0 auto;
+  padding: 8px 14px 6px;
+}
+.top-row1 {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+}
+.brand-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+.title { font-size: 15px; font-weight: 700; white-space: nowrap; }
+.sync-pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 11px; color: var(--muted);
+  background: var(--surface-3); border: 1px solid var(--border);
+  padding: 2px 9px; border-radius: 999px; cursor: pointer;
+  white-space: nowrap;
+}
+.sync-pill.ok { color: var(--ok); border-color: var(--ok-bd); background: var(--ok-bg); }
+.sync-pill.err { color: var(--err); border-color: var(--err-bd); background: var(--err-bg); }
+.sync-pill.syncing { color: var(--miss); border-color: var(--miss-bd); background: var(--miss-bg); }
+.top-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.prog-track {
+  height: 4px; background: var(--surface-3); border-radius: 99px;
+  overflow: hidden; margin: 7px 0 6px;
+}
+.prog-fill {
+  height: 100%; background: var(--primary); width: 0%; transition: width .2s;
+}
+.top-row2 {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  overflow-x: auto; scrollbar-width: none; padding-bottom: 2px;
+}
+.top-row2::-webkit-scrollbar { display: none; }
+.seg { display: inline-flex; gap: 5px; align-items: center; flex-shrink: 0; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  padding: 5px 10px; border-radius: var(--rs);
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--text); font-size: 12px; font-weight: 600;
+  cursor: pointer; font-family: inherit; white-space: nowrap;
+  transition: background .12s, border-color .12s;
+}
+.btn:hover:not(:disabled) { background: var(--surface-3); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn-p { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn-p:hover:not(:disabled) { background: var(--primary-h); }
+.btn-d { color: var(--err); border-color: var(--err-bd); background: var(--err-bg); }
+.btn-active { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn-icon { padding: 5px 7px; }
+.container { max-width: 1020px; margin: 0 auto; padding: 14px; display: flex; flex-direction: column; gap: 14px; }
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); box-shadow: var(--shadow); padding: 16px;
+}
+.q-card { padding: 16px; }
+.q-head {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 8px; margin-bottom: 8px; flex-wrap: wrap;
+}
+.badges { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.badge {
+  font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+  background: var(--surface-3); color: var(--muted); border: 1px solid var(--border);
+}
+.b-a { background: var(--info-bg); color: var(--info); border-color: transparent; }
+.b-x { background: #ede9fe; color: #6d28d9; border-color: transparent; }
+[data-theme="dark"] .b-x { background: #2e1d52; color: #c4b5fd; }
+.b-ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+.b-miss { background: var(--miss-bg); color: var(--miss); border-color: var(--miss-bd); }
+.b-err { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); }
+.b-star { background: var(--star-bg); color: var(--star); border-color: var(--miss-bd); }
+.b-topic { font-weight: 500; cursor: pointer; }
+.b-topic:hover { border-color: var(--primary); color: var(--primary); }
+.q-stem { font-size: 16px; font-weight: 600; margin: 4px 0 12px; line-height: 1.5; }
+.opts { display: flex; flex-direction: column; gap: 8px; }
+.opt-row { display: flex; align-items: stretch; gap: 6px; }
+.opt-btn {
+  flex: 1; text-align: left; display: flex; align-items: flex-start; gap: 10px;
+  padding: 10px 12px; border-radius: var(--rs);
+  border: 1.5px solid var(--border); background: var(--surface);
+  color: var(--text); font-size: 14px; line-height: 1.45;
+  cursor: pointer; font-family: inherit;
+}
+.opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--surface-2); }
+.opt-btn.sel { border-color: var(--primary); background: var(--primary-soft); }
+.opt-btn.elim .opt-txt { text-decoration: line-through; opacity: .45; }
+.opt-btn.c-ok { border-color: var(--ok-bd); background: var(--ok-bg); }
+.opt-btn.c-err { border-color: var(--err-bd); background: var(--err-bg); }
+.opt-btn.c-miss { border-color: var(--miss-bd); background: var(--miss-bg); border-style: dashed; }
+.opt-k {
+  width: 24px; height: 24px; border-radius: 6px; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700;
+  background: var(--surface-3); border: 1px solid var(--border); color: var(--text);
+}
+.opt-btn.sel .opt-k { background: var(--primary); color: #fff; border-color: var(--primary); }
+.opt-btn.c-ok .opt-k { background: var(--ok); color: #fff; border-color: var(--ok); }
+.opt-btn.c-err .opt-k { background: var(--err); color: #fff; border-color: var(--err); }
+.opt-btn.c-miss .opt-k { background: var(--miss); color: #fff; border-color: var(--miss); }
+.elim-btn {
+  width: 34px; border-radius: var(--rs); border: 1px solid var(--border);
+  background: var(--surface-2); color: var(--muted); cursor: pointer;
+  font-size: 12px; font-weight: 700; flex-shrink: 0;
+}
+.elim-btn.on { background: var(--surface-3); color: var(--text); border-color: var(--muted); }
+.q-foot {
+  margin-top: 12px; display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; flex-wrap: wrap;
+}
+.exp-wrap {
+  margin-top: 14px; border-top: 1px dashed var(--border); padding-top: 12px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.exp-summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  padding: 8px 12px; border-radius: var(--rs); font-size: 13px; font-weight: 600;
+  background: var(--surface-2); border: 1px solid var(--border);
+}
+.exp-summary.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+.exp-summary.miss { background: var(--miss-bg); color: var(--miss); border-color: var(--miss-bd); }
+.exp-summary.err { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); }
+.note-box {
+  font-size: 12px; padding: 8px 10px; border-radius: var(--rs);
+  background: var(--miss-bg); color: var(--miss); border: 1px solid var(--miss-bd);
+}
+.tb-box {
+  font-size: 12px; padding: 8px 10px; border-radius: var(--rs);
+  background: var(--info-bg); color: var(--info); border: 1px solid var(--border);
+}
+.exp-list { display: flex; flex-direction: column; gap: 6px; }
+.exp-card {
+  padding: 9px 11px; border-radius: var(--rs);
+  border: 1px solid var(--border); background: var(--surface-2);
+  font-size: 13px; line-height: 1.5;
+}
+.exp-card.is-ok { border-left: 4px solid var(--ok); }
+.exp-card.is-err { border-left: 4px solid var(--err); }
+.exp-card.is-miss { border-left: 4px solid var(--miss); }
+.exp-card-head {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 3px; font-weight: 700;
+}
+.tag-mini {
+  font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 99px;
+}
+.meta-editor {
+  margin-top: 8px; padding: 10px; border-radius: var(--rs);
+  background: var(--surface-2); border: 1px solid var(--border);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.err-tags { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.err-tag {
+  font-size: 11px; padding: 3px 8px; border-radius: 99px;
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--muted); cursor: pointer;
+}
+.err-tag.on { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); font-weight: 700; }
+textarea, input[type="text"], input[type="email"], input[type="password"], select {
+  font-family: inherit; font-size: 13px; color: var(--text);
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--rs); padding: 7px 10px;
+}
+textarea { width: 100%; resize: vertical; min-height: 54px; }
+.grid-nav {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 6px;
+}
+.cell {
+  height: 36px; border-radius: 7px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); font-size: 11px; font-weight: 700;
+  cursor: pointer; position: relative; display: flex; align-items: center; justify-content: center;
+}
+.cell.cur { outline: 2px solid var(--primary); outline-offset: 1px; }
+.cell.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+.cell.miss { background: var(--miss-bg); color: var(--miss); border-color: var(--miss-bd); }
+.cell.err { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); }
+.cell.star::after {
+  content: "★"; position: absolute; top: -4px; right: 1px; font-size: 9px; color: var(--star);
+}
+.stats-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px;
+}
+.stat-box {
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: var(--rs); padding: 8px 10px; text-align: center;
+}
+.stat-v { font-size: 18px; font-weight: 700; }
+.stat-l { font-size: 11px; color: var(--muted); }
+.topic-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 6px 8px; border-radius: var(--rs); border: 1px solid var(--border);
+  background: var(--surface-2); font-size: 12px; cursor: pointer;
+}
+.topic-row:hover { border-color: var(--primary); }
+.round-chip {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px;
+  border-radius: var(--rs); border: 1px solid var(--border); background: var(--surface-2);
+  font-size: 12px; cursor: pointer;
+}
+.round-chip.active { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); font-weight: 700; }
+.single-nav {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 14px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r);
+}
+.study-item {
+  border: 1px solid var(--border); border-radius: var(--rs);
+  padding: 12px; background: var(--surface-2); margin-bottom: 8px;
+}
+.study-q { font-weight: 700; font-size: 14px; margin-bottom: 6px; }
+.study-a { font-size: 13px; white-space: pre-line; color: var(--text); }
+.modal-bg {
+  position: fixed; inset: 0; background: rgba(0, 0, 0, 0.5);
+  display: none; align-items: center; justify-content: center; padding: 14px; z-index: 100;
+}
+.modal-bg.open { display: flex; }
+.modal {
+  width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 18px; box-shadow: 0 20px 50px rgba(0,0,0,0.28);
+}
+.modal h3 { margin: 0 0 8px; font-size: 16px; }
+.modal-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+.hidden { display: none !important; }
+.muted { color: var(--muted); font-size: 12px; }
+.row-wrap { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+@media (max-width: 640px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .q-stem { font-size: 15px; }
+  .opt-btn { font-size: 13.5px; padding: 9px 10px; }
+  .card, .q-card { padding: 12px; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="top-row1">
+      <div class="brand-wrap">
+        <a class="btn" href="./index.html" style="text-decoration:none;padding:4px 9px;font-size:12px;" title="返回刷题总目录">← 目录</a>
+        <span class="title">免疫-15章-超敏反应</span>
+        <span class="sync-pill" id="syncPill" title="点击重试同步或查看状态">📱 已暂存本地</span>
+        <span class="badge" id="roundBadge">第 1 轮 · 0/101</span>
+      </div>
+      <div class="top-actions">
+        <button class="btn btn-icon" id="btnTheme" title="切换浅色/深色模式" aria-label="切换主题">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <button class="btn" id="btnAuth">云端登录</button>
+      </div>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+    <div class="top-row2">
+      <div class="seg" id="modeSeg">
+        <button class="btn btn-active" data-mode="quiz">刷题</button>
+        <button class="btn" data-mode="review">背题复盘</button>
+        <button class="btn" data-mode="focus">错题与重点</button>
+        <button class="btn" data-mode="terms">名词解释(8)</button>
+        <button class="btn" data-mode="essay">问答题(5)</button>
+      </div>
+      <div class="seg">
+        <button class="btn" id="btnViewToggle">切换单题专注</button>
+        <button class="btn" id="btnPanelStats">题卡/统计</button>
+        <button class="btn btn-p" id="btnNewRound">+ 新一轮</button>
+        <button class="btn" id="btnSubmitAll">整卷交卷</button>
+        <button class="btn" id="btnPanelBackup">备份/数据</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- Collapsible Filter Banner -->
+  <div class="card hidden" id="filterBanner" style="padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+    <span id="filterBannerText" style="font-size:13px;font-weight:600;"></span>
+    <button class="btn" id="btnClearFilter">清除筛选</button>
+  </div>
+
+  <!-- Stats & Navigation Grid Panel -->
+  <section class="card hidden" id="statsPanel">
+    <div class="row-wrap" style="justify-content:space-between;margin-bottom:10px;">
+      <strong>轮次对比与历史快照</strong>
+      <button class="btn" id="btnCloseStats">收起</button>
+    </div>
+    <div class="row-wrap" id="roundsBar" style="margin-bottom:12px;"></div>
+    <div class="stats-grid">
+      <div class="stat-box"><div class="stat-v" id="stDone">0/101</div><div class="stat-l">本轮已交</div></div>
+      <div class="stat-box"><div class="stat-v" id="stAcc">-</div><div class="stat-l">本轮全对率</div></div>
+      <div class="stat-box"><div class="stat-v" id="stMiss" style="color:var(--miss);">0</div><div class="stat-l">漏选(X型)</div></div>
+      <div class="stat-box"><div class="stat-v" id="stErr" style="color:var(--err);">0</div><div class="stat-l">错选/多选</div></div>
+    </div>
+    <div style="margin-bottom:10px;">
+      <div class="row-wrap" style="justify-content:space-between;margin-bottom:6px;">
+        <strong style="font-size:13px;">题卡导航宫格（点击跳题）</strong>
+        <div class="row-wrap" id="gridFilter">
+          <button class="btn btn-active" data-gf="all">全部</button>
+          <button class="btn" data-gf="A">A型</button>
+          <button class="btn" data-gf="X">X型</button>
+          <button class="btn" data-gf="unanswered">未做</button>
+          <button class="btn" data-gf="wrong">错/漏</button>
+          <button class="btn" data-gf="star">重点</button>
+        </div>
+      </div>
+      <div class="grid-nav" id="gridNav"></div>
+    </div>
+    <div>
+      <strong style="font-size:13px;display:block;margin-bottom:6px;">考点薄弱分析（点击筛选该考点题目）</strong>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px;" id="topicStats"></div>
+    </div>
+  </section>
+
+  <!-- Quiz / Review Container -->
+  <div id="quizArea" style="display:flex;flex-direction:column;gap:12px;"></div>
+
+  <!-- Single View Footer Nav -->
+  <div class="single-nav hidden" id="singleNav">
+    <button class="btn" id="btnPrev">← 上一题</button>
+    <span class="muted" id="singlePos" style="font-weight:700;">1 / 101</span>
+    <button class="btn btn-p" id="btnNext">下一题 →</button>
+  </div>
+
+  <!-- Study Area (名词解释 & 问答题) -->
+  <section class="card hidden" id="studyArea"></section>
+
+  <div class="muted" style="text-align:center;padding:6px 0;">
+    快捷键：<code>A–E</code> 选择 · <code>Shift+A–E</code> 排除 · <code>Enter</code> 提交/下一题 · <code>←/→</code> 切题 · <code>F</code> 标为重点
+  </div>
+</main>
+
+<!-- Modal: Start New Round -->
+<div class="modal-bg" id="newRoundModal">
+  <div class="modal">
+    <h3>开启新一轮复习（保留全部历史记录）</h3>
+    <p class="muted">之前各轮的作答、正确率快照、错因与笔记都会完整保留。请选择本轮刷题范围：</p>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;" id="scopeOpts">
+      <label class="round-chip"><input type="radio" name="rscope" value="all" checked> 全卷重刷（101 题）</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="wrong"> 仅刷错题（历史错过或上一轮未全对）</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="x_miss_err"> 仅刷 X 型漏选或错选题</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="star"> 仅刷重点收藏题</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="smart"> 智能复盘池（错题 + 重点 + 尚未连对2次）</label>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" data-close="newRoundModal">取消</button>
+      <button class="btn btn-p" id="btnConfirmNewRound">开始新轮次</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Backup / Data / Bulk Answer / Clear -->
+<div class="modal-bg" id="backupModal">
+  <div class="modal">
+    <h3>备份、标答校对与数据管理</h3>
+    <div style="display:flex;flex-direction:column;gap:12px;margin-top:10px;">
+      <div style="padding:10px;border:1px solid var(--border);border-radius:var(--rs);background:var(--surface-2);">
+        <strong style="font-size:13px;">进度备份（JSON）</strong>
+        <div class="row-wrap" style="margin-top:8px;">
+          <button class="btn" id="btnExportJson">导出 JSON 备份</button>
+          <label class="btn" style="margin:0;">导入 JSON 备份<input type="file" id="importJsonFile" accept=".json" class="hidden"></label>
+        </div>
+      </div>
+
+      <div style="padding:10px;border:1px solid var(--border);border-radius:var(--rs);background:var(--surface-2);">
+        <strong style="font-size:13px;">Markdown 复盘报告</strong>
+        <div class="row-wrap" style="margin-top:8px;">
+          <button class="btn btn-p" id="btnGenMd">一键复制复盘报告</button>
+        </div>
+        <textarea id="mdPreview" class="hidden" style="margin-top:8px;min-height:110px;" readonly></textarea>
+      </div>
+
+      <div style="padding:10px;border:1px solid var(--border);border-radius:var(--rs);background:var(--surface-2);">
+        <strong style="font-size:13px;">批量粘贴标答（校对书后答案）</strong>
+        <div class="muted" style="margin:4px 0;">格式示例：<code>A1:B A2:D X3:ABDE</code>（空格或换行分隔，留空不改）</div>
+        <textarea id="bulkAnsInput" placeholder="例如：&#10;A26:E&#10;X3:ABDE&#10;X18:ABCD"></textarea>
+        <div class="row-wrap" style="margin-top:6px;">
+          <button class="btn" id="btnApplyBulkAns">应用批量标答</button>
+          <button class="btn" id="btnResetAnsOverrides">恢复默认标答</button>
+          <span class="muted" id="bulkAnsMsg"></span>
+        </div>
+      </div>
+
+      <div style="padding:10px;border:1px solid var(--err-bd);border-radius:var(--rs);background:var(--err-bg);">
+        <strong style="font-size:13px;color:var(--err);">危险区域（彻底抹除，与「开启新一轮」不同）</strong>
+        <div class="muted" style="margin:4px 0 8px;">仅当你确定要删除全部轮次、错题、笔记与收藏时使用。</div>
+        <button class="btn btn-d" id="btnAskClear">清空作答记录</button>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" data-close="backupModal">关闭</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Double-Confirm Clear -->
+<div class="modal-bg" id="clearConfirmModal">
+  <div class="modal">
+    <h3 style="color:var(--err);">二次确认：清空全部作答记录</h3>
+    <p class="muted">此操作会永久清空本套题所有轮次的历史快照、作答、错因标签与个人笔记，无法撤销。如只是想重刷，请点取消并改用「+ 新一轮」。</p>
+    <div class="modal-foot">
+      <button class="btn" data-close="clearConfirmModal">取消</button>
+      <button class="btn btn-d" id="btnDoClear">确定彻底清空</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Manual Edit Answer for Single Question -->
+<div class="modal-bg" id="editAnsModal">
+  <div class="modal">
+    <h3 id="editAnsTitle">修改标答</h3>
+    <p class="muted">对照书后参考答案勾选本题正确选项，保存后将立即按新标答重新判分。</p>
+    <div class="row-wrap" id="editAnsChecks" style="margin:10px 0;"></div>
+    <div class="modal-foot">
+      <button class="btn" data-close="editAnsModal">取消</button>
+      <button class="btn btn-p" id="btnSaveSingleAns">保存标答</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Cloud Auth (Login / Register / Password Reset) -->
+<div class="modal-bg" id="authModal">
+  <div class="modal">
+    <h3 id="authTitle">云端同步账号</h3>
+    <p class="muted" id="authDesc">登录或免费注册邮箱账号，实现手机与电脑跨设备云端同步（每人进度完全独立、互不可见）。未登录也可离线完整使用。</p>
+    <div id="authErr" class="note-box hidden" style="margin-bottom:10px;background:var(--err-bg);color:var(--err);border-color:var(--err-bd);"></div>
+    <div id="authOk" class="note-box hidden" style="margin-bottom:10px;background:var(--ok-bg);color:var(--ok);border-color:var(--ok-bd);"></div>
+    <div id="authTabs" class="seg" style="margin-bottom:12px;">
+      <button type="button" class="btn btn-active" id="tabLogin">登录</button>
+      <button type="button" class="btn" id="tabSignup">注册新账号</button>
+    </div>
+    <form id="authForm">
+      <div style="margin-bottom:8px;">
+        <div class="muted" style="margin-bottom:3px;">邮箱</div>
+        <input type="email" id="authEmail" required style="width:100%;" placeholder="your@email.com" autocomplete="email">
+      </div>
+      <div style="margin-bottom:6px;">
+        <div class="muted" style="margin-bottom:3px;">密码</div>
+        <input type="password" id="authPass" required minlength="6" style="width:100%;" placeholder="至少 6 位" autocomplete="current-password">
+      </div>
+      <div id="authResetRow" style="text-align:right;margin-bottom:10px;">
+        <button type="button" id="btnResetPass" style="background:none;border:none;color:var(--pri);font-size:12px;cursor:pointer;padding:2px 0;">忘记密码？发送重置邮件</button>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" data-close="authModal">取消</button>
+        <button type="submit" class="btn btn-p" id="btnLoginSubmit">登录同步</button>
+      </div>
+    </form>
+    <div id="authSignedIn" class="hidden">
+      <div class="tb-box" style="margin-bottom:10px;">当前已登录：<strong id="authUserLabel"></strong></div>
+      <div class="modal-foot">
+        <button class="btn" data-close="authModal">关闭</button>
+        <button class="btn btn-d" id="btnLogout">退出登录</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// =========================================================================
+// 1. 独立题库区（QUESTIONS）— 方便后续核对、勘误或追加
+// =========================================================================
+const STORAGE_KEY = "quiz_immunology_ch15_ax_v1";
+const APP_ID = "med-quiz-ch15";
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyB-cPNJswjxIxMDrpO90zhWvgZi35LtHH0",
+  authDomain: "homework-1ed6a.firebaseapp.com",
+  projectId: "homework-1ed6a",
+  storageBucket: "homework-1ed6a.firebasestorage.app",
+  messagingSenderId: "30011273248",
+  appId: "1:30011273248:web:e80a38bb0e2bf5006fcc45",
+  measurementId: "G-1MVZ40WLJB"
+};
+
+const QUESTIONS = [
+  {
+    "id": "A1",
+    "num": 1,
+    "type": "A",
+    "q": "参与Ⅰ型超敏反应的细胞和抗体是",
+    "options": {
+      "A": "肥大细胞、嗜碱性粒细胞、中性粒细胞、IgM",
+      "B": "中性粒细胞、肥大细胞、嗜碱性粒细胞、IgD",
+      "C": "嗜碱性粒细胞、嗜酸性粒细胞、SIgA",
+      "D": "肥大细胞、巨噬细胞、IgE",
+      "E": "肥大细胞、嗜碱性粒细胞、IgE"
+    },
+    "answer": "E",
+    "topics": [
+      "Ⅰ型超敏反应",
+      "参与细胞与抗体"
+    ],
+    "explanations": {
+      "A": "IgM 主要介导Ⅱ型、Ⅲ型超敏反应（激活补体），中性粒细胞也主要见于Ⅲ型超敏反应，均非Ⅰ型超敏反应核心介质组合。",
+      "B": "IgD 主要作为成熟 B 细胞表面 BCR 存在，不介导超敏反应；中性粒细胞也不是Ⅰ型超敏反应的主要效应细胞。",
+      "C": "SIgA 是黏膜局部保护性抗体，可阻止变应原黏附吸收，对Ⅰ型超敏反应起保护/抑制作用而非介导作用。",
+      "D": "虽然参与Ⅰ型的抗体是 IgE、主要效应细胞有肥大细胞，但巨噬细胞主要参与Ⅱ型（调理吞噬）、Ⅳ型（DTH），并非Ⅰ型最典型效应细胞。",
+      "E": "正确。Ⅰ型（速发型）超敏反应由变应原特异性 IgE 介导，IgE 经 FcεRI 结合致敏肥大细胞和嗜碱性粒细胞，再次接触变应原后交联脱颗粒。"
+    }
+  },
+  {
+    "id": "A2",
+    "num": 2,
+    "type": "A",
+    "q": "Ⅰ型超敏反应的效应细胞是",
+    "options": {
+      "A": "巨噬细胞",
+      "B": "T 细胞",
+      "C": "肥大细胞",
+      "D": "NK 细胞",
+      "E": "中性粒细胞"
+    },
+    "answer": "C",
+    "topics": [
+      "Ⅰ型超敏反应",
+      "效应细胞"
+    ],
+    "explanations": {
+      "A": "巨噬细胞主要在Ⅱ型超敏反应中发挥调理吞噬作用，在Ⅳ型超敏反应中受 Th1 分泌的 IFN-γ 活化引起慢性炎症和肉芽肿。",
+      "B": "T 细胞（Th1、CTL）是Ⅳ型超敏反应的效应细胞；CD4+Th2 在Ⅰ型中起辅助产生 IgE 的作用，而非直接脱颗粒效应细胞。",
+      "C": "正确。肥大细胞（与嗜碱性粒细胞）表面高表达 FcεRI，结合 IgE 致敏后交联脱颗粒释放组胺等活性介质，是Ⅰ型超敏反应的经典效应细胞。",
+      "D": "NK 细胞通过 ADCC 作用杀伤被 IgG 包被的靶细胞，主要参与Ⅱ型超敏反应。",
+      "E": "中性粒细胞在Ⅲ型超敏反应（免疫复合物沉积）中被 C3a/C5a 趋化至局部并释放溶酶体酶破坏血管壁。"
+    }
+  },
+  {
+    "id": "A3",
+    "num": 3,
+    "type": "A",
+    "q": "与Ⅰ型超敏反应无关的细胞是",
+    "options": {
+      "A": "嗜碱性粒细胞",
+      "B": "嗜酸性粒细胞",
+      "C": "肥大细胞",
+      "D": "嗜中性粒细胞",
+      "E": "CD4+Th2 细胞"
+    },
+    "answer": "D",
+    "topics": [
+      "Ⅰ型超敏反应",
+      "参与细胞与抗体"
+    ],
+    "explanations": {
+      "A": "嗜碱性粒细胞与肥大细胞一样表达高亲和力 FcεRI，结合 IgE 后脱颗粒释放组胺、白三烯等介质，是血液中的主要效应细胞。",
+      "B": "嗜酸性粒细胞参与Ⅰ型超敏反应迟发相（释放 MBP、ECP 等损伤组织）并同时具有负反馈调节作用（释放组胺酶、芳基硫酸酯酶等）。",
+      "C": "肥大细胞广泛分布于皮肤、呼吸道和消化道黏膜下，是Ⅰ型超敏反应最核心的效应细胞。",
+      "D": "正确（本题选无关的）。嗜中性粒细胞主要参与Ⅲ型超敏反应（释放溶酶体酶致血管炎）及急性化脓性炎症，与典型Ⅰ型超敏反应无关。",
+      "E": "CD4+Th2 细胞分泌 IL-4、IL-13 诱导 B 细胞发生类别转换产生 IgE，并分泌 IL-5 招募活化嗜酸性粒细胞，是Ⅰ型致敏阶段的关键辅助细胞。"
+    }
+  },
+  {
+    "id": "A4",
+    "num": 4,
+    "type": "A",
+    "q": "下列哪项不是Ⅰ型超敏反应的特点",
+    "options": {
+      "A": "发生快，消退快",
+      "B": "需要 IgE 和补体的参与",
+      "C": "多无严重的组织细胞损伤",
+      "D": "与遗传有关",
+      "E": "有明显的个体差异"
+    },
+    "answer": "B",
+    "topics": [
+      "Ⅰ型超敏反应",
+      "临床特点"
+    ],
+    "explanations": {
+      "A": "Ⅰ型超敏反应又称速发型，再次接触变应原后数秒至数十分钟内发生，消退也较快，属于典型特点。",
+      "B": "正确（本题选不是的）。Ⅰ型超敏反应由 IgE 介导，IgE 不激活补体经典途径，整个过程无需补体参与。",
+      "C": "Ⅰ型超敏反应主要引起平滑肌痉挛、血管扩张及通透性增高、腺体分泌增加等生理功能紊乱，一般不引起严重组织细胞破坏。",
+      "D": "Ⅰ型超敏反应具有明显的遗传倾向（特应性体质/atopy），常有家族聚集性。",
+      "E": "并非所有接触同一变应原的人都发病，只有特定遗传背景的致敏个体才会出现过敏症状，个体差异显著。"
+    }
+  },
+  {
+    "id": "A5",
+    "num": 5,
+    "type": "A",
+    "q": "关于Ⅰ型超敏反应的叙述，错误的是",
+    "options": {
+      "A": "由 IgE 介导",
+      "B": "效应细胞是肥大细胞和嗜碱性粒细胞",
+      "C": "免疫病理作用以细胞破坏为主",
+      "D": "有明显的遗传倾向",
+      "E": "发生迅速"
+    },
+    "answer": "C",
+    "topics": [
+      "Ⅰ型超敏反应",
+      "临床特点"
+    ],
+    "explanations": {
+      "A": "变应原特异性 IgE 抗体是介导Ⅰ型超敏反应的关键体液免疫分子。",
+      "B": "肥大细胞和嗜碱性粒细胞表面高表达 FcεRI，脱颗粒释放生物活性介质，是核心效应细胞。",
+      "C": "正确（本题选错误的）。Ⅰ型超敏反应以生理功能紊乱（平滑肌收缩、血管扩张渗出、腺体分泌亢进）为主，一般无明显组织细胞破坏；以细胞破坏为主的是Ⅱ型。",
+      "D": "特应性个体对常见环境变应原易产生高水平 IgE，有明显遗传倾向和家族史。",
+      "E": "再次接触变应原后常在数分钟内发病，消退也快，故称速发型超敏反应。"
+    }
+  },
+  {
+    "id": "A6",
+    "num": 6,
+    "type": "A",
+    "q": "Ⅰ型超敏反应患者常表现",
+    "options": {
+      "A": "血清 IgG 含量增高",
+      "B": "血清 IgG 含量降低",
+      "C": "血清 IgM 含量增高",
+      "D": "血清 IgE 含量增高",
+      "E": "血清 IgE 含量正常"
+    },
+    "answer": "D",
+    "topics": [
+      "Ⅰ型超敏反应",
+      "IgE"
+    ],
+    "explanations": {
+      "A": "血清 IgG 增高多见于慢性感染、自身免疫病或脱敏治疗后产生的封闭抗体，不是Ⅰ型超敏反应的典型表现。",
+      "B": "血清 IgG 降低见于体液免疫缺陷病（如低丙种球蛋白血症），与Ⅰ型超敏反应不符。",
+      "C": "血清 IgM 增高提示近期/急性感染或巨球蛋白血症，非Ⅰ型超敏反应特征。",
+      "D": "正确。特应性/Ⅰ型超敏反应患者在 Th2 细胞因子（IL-4、IL-13）驱动下发生 IgE 类别转换，血清总 IgE 及变应原特异性 IgE 水平显著升高。",
+      "E": "正常人血清 IgE 含量极低（约为 IgG 的万分之一），而Ⅰ型超敏反应患者通常明显高于正常。"
+    }
+  },
+  {
+    "id": "A7",
+    "num": 7,
+    "type": "A",
+    "q": "诱导 B 细胞产生特异性 IgE 抗体的细胞因子是",
+    "options": {
+      "A": "IL-1",
+      "B": "IL-2",
+      "C": "IL-3",
+      "D": "IL-4",
+      "E": "IL-5"
+    },
+    "answer": "D",
+    "topics": [
+      "Ⅰ型超敏反应",
+      "IgE与细胞因子"
+    ],
+    "explanations": {
+      "A": "IL-1 是由巨噬细胞等分泌的促炎细胞因子，主要参与发热、急性期反应和 T 细胞活化，不诱导 IgE 类别转换。",
+      "B": "IL-2 主要由活化 T 细胞分泌，促进 T 细胞、NK 细胞增殖分化，不直接诱导 B 细胞产生 IgE。",
+      "C": "IL-3 是多系集落刺激因子，促进肥大细胞、嗜碱性粒细胞等髓系细胞分化发育，但不直接诱导 IgE 类别转换。",
+      "D": "正确。IL-4（以及 IL-13）由 CD4+Th2 细胞分泌，可诱导 B 细胞发生重链类别转换，产生特异性 IgE 抗体。",
+      "E": "IL-5 主要促进嗜酸性粒细胞的分化、成熟、募集和活化，而非直接诱导 IgE 类别转换。"
+    }
+  },
+  {
+    "id": "A8",
+    "num": 8,
+    "type": "A",
+    "q": "表面具有高亲和性 IgE Fc 受体的细胞是",
+    "options": {
+      "A": "巨噬细胞",
+      "B": "肥大细胞",
+      "C": "NK 细胞",
+      "D": "内皮细胞",
+      "E": "血小板"
+    },
+    "answer": "B",
+    "topics": [
+      "Ⅰ型超敏反应",
+      "FcεRI"
+    ],
+    "explanations": {
+      "A": "巨噬细胞表面表达的是低亲和力 IgE 受体（FcεRII / CD23）以及 FcγR，不表达高亲和力 FcεRI。",
+      "B": "正确。肥大细胞（和嗜碱性粒细胞）表面大量表达高亲和力 IgE Fc 受体（FcεRI），可牢固结合游离 IgE 使细胞长期处于致敏状态。",
+      "C": "NK 细胞主要表达 FcγRIII（CD16），用于结合 IgG 介导 ADCC 作用。",
+      "D": "血管内皮细胞不表达高亲和力 FcεRI，其在Ⅰ型反应中主要是组胺等介质作用的靶细胞。",
+      "E": "血小板表达 FcγRII（CD32）及低亲和力 IgE 受体，不表达高亲和力 FcεRI。"
+    }
+  },
+  {
+    "id": "A9",
+    "num": 9,
+    "type": "A",
+    "q": "花生四烯酸经脂氧合酶途径合成的生物活性介质是",
+    "options": {
+      "A": "白三烯",
+      "B": "前列腺素 D",
+      "C": "血小板活化因子",
+      "D": "激肽原酶",
+      "E": "组胺"
+    },
+    "answer": "A",
+    "topics": [
+      "Ⅰ型超敏反应",
+      "生物活性介质"
+    ],
+    "explanations": {
+      "A": "正确。细胞膜磷脂经 PLA2 释放花生四烯酸后，经脂氧合酶（LOX）途径代谢生成白三烯（LTs，如 LTC4、LTD4、LTE4）。",
+      "B": "前列腺素 D2（PGD2）是花生四烯酸经环氧化酶（COX）途径合成的，而非脂氧合酶途径。",
+      "C": "血小板活化因子（PAF）是由溶血磷脂酰胆碱经乙酰转移酶合成的新合成介质，不经脂氧合酶途径。",
+      "D": "激肽原酶属于预先合成并储存于颗粒中的介质，不是花生四烯酸代谢产物。",
+      "E": "组胺由组氨酸脱羧生成，属于预先合成并储存于肥大细胞/嗜碱性粒细胞颗粒中的介质。"
+    }
+  },
+  {
+    "id": "A10",
+    "num": 10,
+    "type": "A",
+    "q": "能使支气管平滑肌发生强烈而持久收缩的生物活性介质是",
+    "options": {
+      "A": "白三烯",
+      "B": "前列腺素 D",
+      "C": "血小板活化因子",
+      "D": "激肽原酶",
+      "E": "组胺"
+    },
+    "answer": "A",
+    "topics": [
+      "Ⅰ型超敏反应",
+      "生物活性介质"
+    ],
+    "explanations": {
+      "A": "正确。白三烯（LTs，过去称为慢反应物质 SRS-A）能使支气管平滑肌发生强烈而持久的收缩，效力比组胺强百倍以上，是哮喘持续发作的重要原因。",
+      "B": "前列腺素 D2（PGD2）也能引起支气管平滑肌收缩和血管扩张，但持久性和强度均不及白三烯。",
+      "C": "PAF 主要作用是活化聚集血小板、增加血管通透性及趋化白细胞。",
+      "D": "激肽原酶作用于血浆激肽原生成缓激肽，主要引起血管扩张、通透性增加和疼痛。",
+      "E": "组胺起效快但作用短暂（数分钟），主要介导速发相反应，远不如白三烯持久。"
+    }
+  },
+  {
+    "id": "A11",
+    "num": 11,
+    "type": "A",
+    "q": "介导Ⅰ型超敏反应速发相反应的最主要的活性介质是",
+    "options": {
+      "A": "白三烯",
+      "B": "TNF-α",
+      "C": "血小板活化因子",
+      "D": "激肽原酶",
+      "E": "组胺"
+    },
+    "answer": "E",
+    "topics": [
+      "Ⅰ型超敏反应",
+      "生物活性介质"
+    ],
+    "textbookNote": "原书 OCR 将选项 B 的 “TNF-α” 漏识别为 “TNF-”，已按原意补齐。",
+    "explanations": {
+      "A": "白三烯为新合成介质，主要在迟发相反应中发挥强烈而持久的支气管平滑肌收缩作用。",
+      "B": "TNF-α 等细胞因子主要参与迟发相反应中黏附分子表达和炎症细胞募集。",
+      "C": "PAF 为新合成介质，主要参与迟发相反应、血小板活化及炎症细胞趋化。",
+      "D": "激肽原酶虽为预存介质，但需进一步水解激肽原生成缓激肽，作用较组胺滞后且次要。",
+      "E": "正确。组胺是预先合成并储存在颗粒中最主要的活性介质，脱颗粒后立即释放，迅速引起血管扩张、通透性增高、平滑肌收缩和腺体分泌增多，主导速发相反应。"
+    }
+  },
+  {
+    "id": "A12",
+    "num": 12,
+    "type": "A",
+    "q": "介导Ⅰ型超敏反应迟发相反应的最主要的活性介质是",
+    "options": {
+      "A": "白三烯",
+      "B": "前列腺素 D",
+      "C": "血小板活化因子",
+      "D": "激肽原酶",
+      "E": "组胺"
+    },
+    "answer": "A",
+    "topics": [
+      "Ⅰ型超敏反应",
+      "生物活性介质"
+    ],
+    "explanations": {
+      "A": "正确。白三烯（LTs）是致敏细胞活化后新合成的脂质介质，产生较慢但作用强烈而持久，是介导Ⅰ型超敏反应迟发相（LPR）最主要的活性介质。",
+      "B": "PGD2 也是新合成介质，可引起支气管收缩和血管扩张，但在迟发相中最主要、作用最强的是白三烯。",
+      "C": "PAF 虽也参与迟发相炎症，但教科书经典单选将白三烯视为迟发相最主要的介质。",
+      "D": "激肽原酶属预存颗粒介质，主要在早期参与缓激肽生成。",
+      "E": "组胺属预存介质，释放迅速、灭活也快，主要介导速发相反应。"
+    }
+  },
+  {
+    "id": "A13",
+    "num": 13,
+    "type": "A",
+    "q": "由Ⅰ型超敏反应迟发相所致的持续性哮喘、局部浸润最多的细胞类型是",
+    "options": {
+      "A": "嗜酸性粒细胞",
+      "B": "中性粒细胞",
+      "C": "巨噬细胞",
+      "D": "Th1 细胞",
+      "E": "嗜碱性粒细胞"
+    },
+    "answer": "A",
+    "topics": [
+      "Ⅰ型超敏反应",
+      "迟发相反应"
+    ],
+    "explanations": {
+      "A": "正确。在迟发相反应中，ECF-A、IL-5、趋化因子等招募大量嗜酸性粒细胞浸润气道黏膜，其释放的 MBP、ECP 等毒性蛋白造成气道上皮损伤与持续性哮喘。",
+      "B": "中性粒细胞浸润是Ⅲ型超敏反应（免疫复合物型）或细菌感染的典型病理特征。",
+      "C": "巨噬细胞是Ⅳ型超敏反应（DTH）局部浸润的主要细胞之一，并非持续性哮喘最特征性的浸润细胞。",
+      "D": "Th1 细胞介导Ⅳ型超敏反应并分泌 IFN-γ 抑制 IgE 生成，与哮喘（Th2 优势）病理相反。",
+      "E": "嗜碱性粒细胞数量虽可在迟发相略有增加，但远不如嗜酸性粒细胞数量庞大且具特征性。"
+    }
+  },
+  {
+    "id": "A14",
+    "num": 14,
+    "type": "A",
+    "q": "变应原为半抗原引起的疾病是",
+    "options": {
+      "A": "SLE",
+      "B": "农民肺",
+      "C": "青霉素治疗后发生的溶血性贫血",
+      "D": "风湿性关节炎",
+      "E": "对移植肾的排斥反应"
+    },
+    "answer": "C",
+    "topics": [
+      "Ⅱ型超敏反应",
+      "半抗原"
+    ],
+    "textbookNote": "注意：题干使用“变应原”一词，但正确选项“青霉素治疗后发生的溶血性贫血”实质属于半抗原青霉素吸附于红细胞膜引发的Ⅱ型超敏反应（并非Ⅰ型过敏性休克），此处广义指诱发超敏反应的抗原物质。",
+    "explanations": {
+      "A": "SLE（系统性红斑狼疮）是针对自身核抗原等产生的全身性自身免疫病，主要属Ⅲ型超敏反应。",
+      "B": "农民肺是吸入发霉干草中的嗜热放线菌孢子引起的局部Ⅲ型超敏反应（过敏性肺炎）。",
+      "C": "正确。青霉素是典型的小分子半抗原，与红细胞膜蛋白结合后获得免疫原性，诱导产生抗青霉素抗体并经补体/吞噬破坏红细胞，导致溶血性贫血。",
+      "D": "风湿性关节炎/类风湿性关节炎主要属Ⅲ型超敏反应相关自身免疫病。",
+      "E": "移植肾排斥反应是针对同种异体 HLA 抗原的免疫排斥，不是半抗原引起的疾病。"
+    }
+  },
+  {
+    "id": "A15",
+    "num": 15,
+    "type": "A",
+    "q": "在Ⅰ型超敏反应中，具有重要负反馈调节作用的细胞是",
+    "options": {
+      "A": "嗜中性粒细胞",
+      "B": "嗜碱性粒细胞",
+      "C": "嗜酸性粒细胞",
+      "D": "单核/巨噬细胞",
+      "E": "肥大细胞"
+    },
+    "answer": "C",
+    "topics": [
+      "Ⅰ型超敏反应",
+      "嗜酸性粒细胞"
+    ],
+    "explanations": {
+      "A": "中性粒细胞不负责Ⅰ型超敏反应的负反馈调节，其主要作用是吞噬杀菌及参与Ⅲ型超敏反应。",
+      "B": "嗜碱性粒细胞是释放组胺等介质的效应细胞，起正向致病作用。",
+      "C": "正确。嗜酸性粒细胞除参与迟发相组织损伤外，还能释放组胺酶（灭活组胺）、芳基硫酸酯酶（灭活白三烯）、磷脂酶 D（灭活 PAF），并可吞噬肥大细胞颗粒，从而对Ⅰ型超敏反应发挥重要负反馈调节作用。",
+      "D": "单核/巨噬细胞主要负责抗原提呈及参与Ⅱ/Ⅳ型超敏反应，无典型Ⅰ型负反馈灭活功能。",
+      "E": "肥大细胞是Ⅰ型超敏反应最核心的效应细胞，释放炎性介质加重过敏反应。"
+    }
+  },
+  {
+    "id": "A16",
+    "num": 16,
+    "type": "A",
+    "q": "Ⅰ型超敏反应可通过下列哪种成分转移给健康人",
+    "options": {
+      "A": "患者的致敏淋巴细胞",
+      "B": "患者的血清",
+      "C": "致敏淋巴细胞释放的转移因子",
+      "D": "巨噬细胞释放的淋巴细胞激活因子",
+      "E": "特异性 IgE 产生细胞"
+    },
+    "answer": "B",
+    "topics": [
+      "Ⅰ型超敏反应",
+      "被动转移"
+    ],
+    "explanations": {
+      "A": "通过致敏淋巴细胞被动转移的是Ⅳ型超敏反应（细胞免疫介导），而非Ⅰ型。",
+      "B": "正确。Ⅰ型超敏反应由游离于血清中的特异性 IgE 抗体介导，因此可通过注射患者血清实现被动转移（经典 P-K 试验）。",
+      "C": "转移因子（TF）是致敏淋巴细胞释放的细胞免疫转移物质，用于转移Ⅳ型迟发型超敏反应。",
+      "D": "淋巴细胞激活因子（LAF，即 IL-1）无抗原特异性，不能转移超敏反应。",
+      "E": "被动转移经典实验使用的是含特异性 IgE 的患者血清，而非输入 B/浆细胞。"
+    }
+  },
+  {
+    "id": "A17",
+    "num": 17,
+    "type": "A",
+    "q": "关于青霉素过敏性休克防治原则的叙述，错误的是",
+    "options": {
+      "A": "有过敏史，不注射",
+      "B": "注射前，做皮肤试验",
+      "C": "皮试阴性者，注射",
+      "D": "皮试阳性者，不注射",
+      "E": "皮试阳性者，脱敏治疗"
+    },
+    "answer": "E",
+    "topics": [
+      "Ⅰ型超敏反应",
+      "防治原则"
+    ],
+    "explanations": {
+      "A": "既往有明确青霉素过敏史者严禁再次使用青霉素，防止致命性过敏性休克。",
+      "B": "临床应用青霉素前必须常规进行皮内试验，以筛查致敏个体。",
+      "C": "皮试结果阴性者可在严密观察下注射青霉素（仍需备好肾上腺素以防假阴性）。",
+      "D": "皮试阳性者原则上禁止使用青霉素，应改换其他不过敏的替代抗生素（如大环内酯类等）。",
+      "E": "正确（本题选错误的）。青霉素有多种安全有效的替代药物，因此皮试阳性者一律不用，不做常规脱敏治疗；小剂量多次脱敏疗法主要用于破伤风/白喉抗毒素等无替代品、必须使用的异种血清过敏者。"
+    }
+  },
+  {
+    "id": "A18",
+    "num": 18,
+    "type": "A",
+    "q": "异种免疫血清脱敏疗法，只能用于",
+    "options": {
+      "A": "对异种血清过敏，又必须使用的个体",
+      "B": "血清病患者",
+      "C": "对某种食物过敏患者",
+      "D": "支气管哮喘患者",
+      "E": "青霉素皮试阳性者"
+    },
+    "answer": "A",
+    "topics": [
+      "Ⅰ型超敏反应",
+      "脱敏疗法"
+    ],
+    "explanations": {
+      "A": "正确。异种免疫血清（如破伤风抗毒素 TAT）脱敏疗法风险较高且仅为暂时性脱敏，故只能用于皮试阳性但病情紧急、必须使用的患者。",
+      "B": "血清病属于Ⅲ型超敏反应（免疫复合物型），并非Ⅰ型过敏性休克，不采用异种血清脱敏疗法。",
+      "C": "食物过敏一般采取查明过敏原并严格回避饮食的方法。",
+      "D": "支气管哮喘若需免疫治疗，采用的是长期小剂量皮下注射的“特异性变应原脱敏疗法（减敏疗法）”，诱导 IgG 封闭抗体，而非异种血清短期脱敏。",
+      "E": "青霉素皮试阳性者可直接换用其他抗生素，无需进行脱敏注射。"
+    }
+  },
+  {
+    "id": "A19",
+    "num": 19,
+    "type": "A",
+    "q": "关于异种免疫血清脱敏疗法的叙述，错误的是",
+    "options": {
+      "A": "用于抗毒素血清皮试阳性的患者",
+      "B": "抗毒素血清每次注射剂量小",
+      "C": "抗毒素血清注射间隔时间约为 30 分钟",
+      "D": "抗毒素血清需在数小时内反复多次注射达治疗量",
+      "E": "抗毒素血清需在数天内反复多次注射达治疗量"
+    },
+    "answer": "E",
+    "topics": [
+      "Ⅰ型超敏反应",
+      "脱敏疗法"
+    ],
+    "explanations": {
+      "A": "临床上破伤风、白喉抗毒素等异种血清皮试阳性但必须急用时，采用脱敏注射法。",
+      "B": "每次注射极小剂量（并逐渐递增），使肥大细胞每次只释放微量介质而不引起全身休克症状。",
+      "C": "通常每隔 20～30 分钟注射一次，以便少量释放的组胺等介质被体内酶类迅速灭活。",
+      "D": "通过数小时内短间隔多次递增注射，暂时耗尽体内致敏肥大细胞及颗粒介质，从而安全达到全量治疗剂量。",
+      "E": "正确（本题选错误的）。异种血清脱敏必须在“数小时内”完成以争取急救时机；“数天/数周乃至数年”反复注射的是花粉/尘螨等特异性变应原减敏疗法。"
+    }
+  },
+  {
+    "id": "A20",
+    "num": 20,
+    "type": "A",
+    "q": "关于Ⅰ型超敏反应皮肤试验的叙述，错误的是",
+    "options": {
+      "A": "一般在 15～20 分钟观察结果",
+      "B": "局部皮肤有丘疹、周围有红晕",
+      "C": "组织病理改变为局部充血、水肿",
+      "D": "可检测引起Ⅰ型超敏反应的变应原",
+      "E": "阳性皮试结果局部有大量单个核细胞浸润"
+    },
+    "answer": "E",
+    "topics": [
+      "Ⅰ型超敏反应",
+      "皮肤试验"
+    ],
+    "explanations": {
+      "A": "Ⅰ型超敏反应属于速发型，皮内试验一般于注射后 15～20 分钟观察结果。",
+      "B": "典型阳性表现为注射部位出现隆起的风团（丘疹），周围绕以充血红晕（红斑）。",
+      "C": "风团和红晕的病理基础是组胺等介质引起局部毛细血管扩张充血及通透性增加导致的水肿。",
+      "D": "临床常用皮试筛查药物（青霉素、抗毒素）及吸入性/食入性常见变应原。",
+      "E": "正确（本题选错误的）。局部大量单个核细胞（单核/巨噬细胞与淋巴细胞）浸润是Ⅳ型迟发型超敏反应（如结核菌素试验，48～72 小时观察）的典型病理特征，而非Ⅰ型速发皮试。"
+    }
+  },
+  {
+    "id": "A21",
+    "num": 21,
+    "type": "A",
+    "q": "特异性变应原脱敏疗法可用于治疗下列哪种疾病",
+    "options": {
+      "A": "支气管哮喘",
+      "B": "血清过敏性休克",
+      "C": "新生儿溶血症",
+      "D": "药物过敏性休克",
+      "E": "接触性皮炎"
+    },
+    "answer": "A",
+    "topics": [
+      "Ⅰ型超敏反应",
+      "减敏疗法"
+    ],
+    "explanations": {
+      "A": "正确。对已查明但难以完全避免接触变应原（如花粉、尘螨）的支气管哮喘和过敏性鼻炎患者，可采用长期小剂量递增注射特异性变应原的减敏疗法（AIT）。",
+      "B": "血清过敏性休克属于急性危重过敏，急救首选肾上腺素；预防上用的是短期异种免疫血清脱敏注射。",
+      "C": "新生儿溶血症属Ⅱ型超敏反应，预防是在产后 72 小时内给 Rh- 产妇注射抗 RhD IgG 抗体。",
+      "D": "药物过敏性休克是急性抢救症，平时严格避免再次使用该药物。",
+      "E": "接触性皮炎属Ⅳ型超敏反应，处理原则是避免接触致敏半抗原并对症抗炎治疗。"
+    }
+  },
+  {
+    "id": "A22",
+    "num": 22,
+    "type": "A",
+    "q": "特异性变应原脱敏疗法中，诱导机体产生的特异性封闭抗体主要是",
+    "options": {
+      "A": "IgM",
+      "B": "IgG",
+      "C": "IgA",
+      "D": "IgE",
+      "E": "IgD"
+    },
+    "answer": "B",
+    "topics": [
+      "Ⅰ型超敏反应",
+      "封闭抗体"
+    ],
+    "explanations": {
+      "A": "IgM 多为五聚体，难以在组织间隙有效阻断变应原与肥大细胞表面 IgE 结合。",
+      "B": "正确。皮下反复递增注射微量变应原可诱导 Th1 偏移并促使 B 细胞产生大量特异性 IgG（主要是 IgG4）封闭抗体，抢先结合变应原，阻止其与致敏细胞表面 IgE 交联。",
+      "C": "IgA 主要存在于黏膜分泌液中发挥局部屏障作用，并非皮下脱敏诱导的主要血清封闭抗体。",
+      "D": "IgE 是致敏抗体，脱敏疗法的目标是降低 IgE 反应而非诱导产生 IgE。",
+      "E": "IgD 不参与中和/封闭变应原效应。"
+    }
+  },
+  {
+    "id": "A23",
+    "num": 23,
+    "type": "A",
+    "q": "能够稳定细胞膜，阻止致敏靶细胞脱颗粒释放生物活性介质的药物是",
+    "options": {
+      "A": "氨茶碱",
+      "B": "色甘酸钠",
+      "C": "异丙嗪",
+      "D": "肾上腺素",
+      "E": "葡萄糖酸钙"
+    },
+    "answer": "B",
+    "topics": [
+      "Ⅰ型超敏反应",
+      "防治药物"
+    ],
+    "explanations": {
+      "A": "氨茶碱通过抑制磷酸二酯酶（PDE）减少 cAMP 降解、提高胞内 cAMP 水平来松弛支气管平滑肌，而非直接稳定细胞膜阻断脱颗粒。",
+      "B": "正确。色甘酸钠（肥大细胞膜稳定剂）能稳定肥大细胞膜、阻止钙离子内流，从而抑制致敏肥大细胞脱颗粒及释放生物活性介质。",
+      "C": "异丙嗪属于 H1 受体拮抗剂（抗组胺药），竞争性阻断已释放组胺与靶器官受体结合。",
+      "D": "肾上腺素主要通过激动 α、β 受体收缩血管升压、舒张支气管并激活腺苷酸环化酶升高 cAMP。",
+      "E": "葡萄糖酸钙可降低毛细血管通透性、减轻水肿渗出，属于对症辅助抗过敏药。"
+    }
+  },
+  {
+    "id": "A24",
+    "num": 24,
+    "type": "A",
+    "q": "可抑制前列腺素合成的药物是",
+    "options": {
+      "A": "色甘酸钠",
+      "B": "阿司匹林",
+      "C": "扑尔敏",
+      "D": "肾上腺素",
+      "E": "氨茶碱"
+    },
+    "answer": "B",
+    "topics": [
+      "Ⅰ型超敏反应",
+      "防治药物"
+    ],
+    "textbookNote": "原书印刷作“阿斯匹林 / 扑而敏 / 肾小腺素”，此处已规范为“阿司匹林 / 扑尔敏 / 肾上腺素”。",
+    "explanations": {
+      "A": "色甘酸钠是肥大细胞膜稳定剂，阻止脱颗粒释放组胺等预存介质。",
+      "B": "正确。阿司匹林属于非甾体抗炎药（NSAIDs），可不可逆抑制环氧化酶（COX），从而阻断花生四烯酸向 PGD2 等前列腺素的合成。（提示：部分患者可因分流致白三烯增多而诱发阿司匹林哮喘。）",
+      "C": "扑尔敏（氯苯那敏）是 H1 受体拮抗剂，对抗组胺作用而不抑制前列腺素合成。",
+      "D": "肾上腺素激动肾上腺素能受体，用于抢救过敏性休克，不直接抑制 COX 合成前列腺素。",
+      "E": "氨茶碱抑制磷酸二酯酶使 cAMP 升高，主要用于舒张支气管平滑肌。"
+    }
+  },
+  {
+    "id": "A25",
+    "num": 25,
+    "type": "A",
+    "q": "可用于防治Ⅰ型超敏反应的分子是",
+    "options": {
+      "A": "IL-4",
+      "B": "IL-2",
+      "C": "TNF",
+      "D": "可溶性 IL-4 受体",
+      "E": "CD3"
+    },
+    "answer": "D",
+    "topics": [
+      "Ⅰ型超敏反应",
+      "防治新疗法"
+    ],
+    "explanations": {
+      "A": "IL-4 会促进 Th2 分化并诱导 B 细胞产生 IgE，反而加重Ⅰ型超敏反应。",
+      "B": "IL-2 主要促进 T 细胞增殖活化，不作为特异防治Ⅰ型超敏反应的分子。",
+      "C": "TNF 是促炎细胞因子，会加重气道和血管炎症反应。",
+      "D": "正确。可溶性 IL-4 受体（sIL-4R）可竞争性结合游离的 IL-4，阻断其与 B 细胞/T 细胞表面受体结合，从而抑制 Th2 反应和 IgE 生成。",
+      "E": "CD3 是 T 细胞表面 TCR 复合物的信号转导分子，非用于特异防治Ⅰ型超敏反应的靶点分子。"
+    }
+  },
+  {
+    "id": "A26",
+    "num": 26,
+    "type": "A",
+    "q": "重组可溶性 IL-4 受体能够治疗Ⅰ型超敏反应的可能机制是",
+    "options": {
+      "A": "降低 Th1 型细胞的活性",
+      "B": "升高 Th2 细胞的活性",
+      "C": "减少 IgG4 的产生",
+      "D": "减少组胺酶的产生",
+      "E": "减少 IgE 类抗体的产生"
+    },
+    "answer": "E",
+    "topics": [
+      "Ⅰ型超敏反应",
+      "防治新疗法"
+    ],
+    "explanations": {
+      "A": "降低 Th1 活性反而会减弱对 Th2 的抑制，不利于控制过敏反应。",
+      "B": "升高 Th2 活性会促进 IL-4、IL-5、IL-13 分泌，加剧哮喘和过敏症状。",
+      "C": "IgG4 在脱敏中常起封闭抗体作用，治疗目标是抑制 IgE 而非减少 IgG4。",
+      "D": "组胺酶可灭活组胺起保护作用，减少组胺酶反而有害。",
+      "E": "正确。重组 sIL-4R 在细胞外中和 IL-4，阻断 IL-4 对 B 细胞重链类别转换的刺激信号，从而有效减少特异性 IgE 类抗体的产生。"
+    }
+  },
+  {
+    "id": "A27",
+    "num": 27,
+    "type": "A",
+    "q": "关于抗毒素的叙述，错误的是",
+    "options": {
+      "A": "可中和细菌外毒素的毒性",
+      "B": "对人来说只是一种抗体，不会发生过敏反应",
+      "C": "可用于外毒素所致疾病的紧急预防或治疗",
+      "D": "治疗时要早期足量使用",
+      "E": "常用的有破伤风抗毒素、白喉抗毒素等"
+    },
+    "answer": "B",
+    "topics": [
+      "Ⅰ型超敏反应",
+      "抗毒素与血清病"
+    ],
+    "explanations": {
+      "A": "抗毒素是针对细菌外毒素的特异性抗体，能特异结合外毒素并中和其毒性作用。",
+      "B": "正确（本题选错误的）。临床常用抗毒素多由马血清制备，对人而言既是抗体又是强免疫原性的异种蛋白抗原，可引发Ⅰ型（过敏性休克）或Ⅲ型（血清病）超敏反应。",
+      "C": "抗毒素能提供被动免疫保护，用于破伤风、白喉等外毒素疾病的紧急预防和治疗。",
+      "D": "因抗毒素只能中和游离未结合靶细胞的外毒素，故治疗强调“早期、足量”。",
+      "E": "临床上最经典的异种动物抗毒素即破伤风抗毒素（TAT）和白喉抗毒素。"
+    }
+  },
+  {
+    "id": "A28",
+    "num": 28,
+    "type": "A",
+    "q": "关于儿童早期接触微生物以降低哮喘发生的危险率的叙述，错误的是",
+    "options": {
+      "A": "哮喘的发生受遗传因素和环境因素的双重影响",
+      "B": "易于引起感染的环境有助于防止过敏性哮喘的发生",
+      "C": "儿童早期接触微生物，有利于 Th1 细胞分化及相关细胞因子的产生",
+      "D": "儿童早期接触微生物，可促进 Th2 细胞分化及相关细胞因子的产生",
+      "E": "儿童早期接触微生物，可减低 IgE 的类别转换"
+    },
+    "answer": "D",
+    "topics": [
+      "Ⅰ型超敏反应",
+      "卫生假说"
+    ],
+    "explanations": {
+      "A": "过敏性哮喘属于多基因遗传与环境因素共同作用的典型疾病。",
+      "B": "卫生假说认为，婴幼儿期适度接触微生物感染环境有助于免疫系统向 Th1 平衡发育，从而降低日后过敏性哮喘风险。",
+      "C": "细菌、病毒等微生物刺激 APC 产生 IL-12，促进 Th0 向 Th1 分化并分泌 IFN-γ。",
+      "D": "正确（本题选错误的）。早期接触微生物抑制而非促进 Th2 细胞分化；若偏向 Th2 优势则产生 IL-4、IL-13，反而增加 IgE 和哮喘风险。",
+      "E": "Th1 分泌的 IFN-γ 可拮抗 IL-4，从而减少 B 细胞向 IgE 的类别转换。"
+    }
+  },
+  {
+    "id": "A29",
+    "num": 29,
+    "type": "A",
+    "q": "不属于Ⅱ型超敏反应的抗原是",
+    "options": {
+      "A": "ABO 血型抗原",
+      "B": "血清中游离的可溶性抗原",
+      "C": "结合于细胞表面 IC 中的抗原",
+      "D": "吸附于血细胞上的药物半抗原",
+      "E": "感染导致改变的自身抗原"
+    },
+    "answer": "B",
+    "topics": [
+      "Ⅱ型超敏反应",
+      "靶抗原"
+    ],
+    "explanations": {
+      "A": "ABO 血型抗原位于红细胞膜表面，是引起Ⅱ型超敏反应（输血反应、新生儿溶血）的经典同种异型抗原。",
+      "B": "正确（本题选不属于的）。血清中游离的可溶性抗原与抗体结合形成循环免疫复合物（IC），引起的是Ⅲ型超敏反应而非Ⅱ型。",
+      "C": "Ⅱ型超敏反应的靶抗原也可包括原本非细胞固有、但通过免疫复合物或吸附方式结合固定于靶细胞膜表面的抗原。",
+      "D": "青霉素、磺胺等药物半抗原吸附于红细胞/血小板表面，可诱发Ⅱ型药物过敏性血细胞减少症。",
+      "E": "病毒感染或理化因素使自身细胞膜抗原表位改变，可诱发自身抗体攻击该细胞（Ⅱ型）。"
+    }
+  },
+  {
+    "id": "A30",
+    "num": 30,
+    "type": "A",
+    "q": "与Ⅱ型超敏反应发生无关的成分是",
+    "options": {
+      "A": "IgG 或 IgM",
+      "B": "补体",
+      "C": "巨噬细胞",
+      "D": "NK 细胞",
+      "E": "CD4+Th1 细胞"
+    },
+    "answer": "E",
+    "topics": [
+      "Ⅱ型超敏反应",
+      "参与成分"
+    ],
+    "explanations": {
+      "A": "IgG 和 IgM 与细胞表面抗原结合，是启动Ⅱ型超敏反应的关键抗体。",
+      "B": "补体经经典途径被激活，既可形成 MAC 直接溶破靶细胞，也可通过 C3b 发挥调理吞噬作用。",
+      "C": "巨噬细胞表达 FcγR 与 CR1，通过调理吞噬和 ADCC 破坏被抗体/补体包被的靶细胞。",
+      "D": "NK 细胞通过 FcγRIII（CD16）结合 IgG 包被的靶细胞，发挥 ADCC 杀伤效应。",
+      "E": "正确（本题选无关的）。CD4+Th1 细胞是Ⅳ型迟发型超敏反应（DTH）的主要效应细胞，不直接介导Ⅱ型细胞毒损伤。"
+    }
+  },
+  {
+    "id": "A31",
+    "num": 31,
+    "type": "A",
+    "q": "参与Ⅱ型超敏反应的免疫球蛋白是",
+    "options": {
+      "A": "IgM、IgD",
+      "B": "IgM、IgG",
+      "C": "IgA、IgE",
+      "D": "IgM、IgA",
+      "E": "IgE、IgD"
+    },
+    "answer": "B",
+    "topics": [
+      "Ⅱ型超敏反应",
+      "参与成分"
+    ],
+    "explanations": {
+      "A": "IgD 主要作为 B 细胞表面抗原受体，不介导Ⅱ型超敏反应。",
+      "B": "正确。Ⅱ型超敏反应主要由能激活补体经典途径的 IgG 和 IgM 类抗体介导。",
+      "C": "IgE 介导Ⅰ型超敏反应；SIgA 主要发挥黏膜免疫保护作用。",
+      "D": "IgA 一般不经经典途径激活补体，不作为Ⅱ型超敏反应的主要抗体。",
+      "E": "IgE 介导Ⅰ型超敏反应，IgD 不介导超敏反应。"
+    }
+  },
+  {
+    "id": "A32",
+    "num": 32,
+    "type": "A",
+    "q": "以下哪项不属于Ⅱ型超敏反应损伤细胞的机制",
+    "options": {
+      "A": "补体的作用",
+      "B": "Fc 调理",
+      "C": "C3b 调理",
+      "D": "ADCC",
+      "E": "血小板活化"
+    },
+    "answer": "E",
+    "topics": [
+      "Ⅱ型超敏反应",
+      "致病机制"
+    ],
+    "explanations": {
+      "A": "IgG/IgM 与靶细胞表面抗原结合后激活补体经典途径，形成攻膜复合物（MAC）直接溶解靶细胞。",
+      "B": "巨噬细胞表面 FcγR 识别靶细胞表面结合的 IgG Fc 段，发挥调理促吞噬作用。",
+      "C": "巨噬细胞表面补体受体（CR1）识别结合在靶细胞上的 C3b 片段，加速吞噬破坏靶细胞。",
+      "D": "NK 细胞、巨噬细胞等通过 ADCC 机制非特异性杀伤被 IgG 抗体包被的靶细胞。",
+      "E": "正确（本题选不属于的）。血小板活化聚集、形成微血栓引起局部出血坏死，是Ⅲ型超敏反应（免疫复合物型）的特征性损伤机制。"
+    }
+  },
+  {
+    "id": "A33",
+    "num": 33,
+    "type": "A",
+    "q": "Ⅱ型超敏反应的发生机制主要是",
+    "options": {
+      "A": "巨噬细胞直接吞噬靶细胞",
+      "B": "CTL 特异性杀伤靶细胞",
+      "C": "补体依赖的细胞毒作用",
+      "D": "中性粒细胞释放溶酶体酶",
+      "E": "嗜酸性粒细胞的 ADCC 作用"
+    },
+    "answer": "C",
+    "topics": [
+      "Ⅱ型超敏反应",
+      "致病机制"
+    ],
+    "explanations": {
+      "A": "在Ⅱ型超敏反应中，巨噬细胞需借助抗体（Fc）或补体（C3b）的调理作用才高效吞噬靶细胞，而非无特异性“直接吞噬”。",
+      "B": "CTL 特异性杀伤靶细胞属于细胞免疫效应及Ⅳ型超敏反应的机制。",
+      "C": "正确。IgG/IgM 结合靶细胞膜表面抗原后激活补体经典途径形成 MAC 溶破靶细胞（补体依赖的细胞毒作用，CDC），是Ⅱ型超敏反应最主要经典的机制之一。",
+      "D": "中性粒细胞释放溶酶体酶水解血管壁基底膜，是Ⅲ型超敏反应（血管炎型）的主要组织损伤机制。",
+      "E": "嗜酸性粒细胞 ADCC 主要针对寄生虫（如蠕虫）感染，并非Ⅱ型超敏反应的主要机制。"
+    }
+  },
+  {
+    "id": "A34",
+    "num": 34,
+    "type": "A",
+    "q": "属于Ⅱ型超敏反应的疾病是",
+    "options": {
+      "A": "过敏性休克",
+      "B": "药物过敏性血细胞减少症",
+      "C": "过敏性鼻炎",
+      "D": "血清病",
+      "E": "荨麻疹"
+    },
+    "answer": "B",
+    "topics": [
+      "Ⅱ型超敏反应",
+      "常见疾病"
+    ],
+    "explanations": {
+      "A": "过敏性休克是最典型的全身性Ⅰ型超敏反应。",
+      "B": "正确。药物半抗原吸附于血细胞表面诱发抗体结合，通过补体溶破与调理吞噬导致血细胞减少（如溶血性贫血、粒细胞或血小板减少），属于经典Ⅱ型超敏反应。",
+      "C": "过敏性鼻炎是常见的呼吸道Ⅰ型超敏反应。",
+      "D": "血清病是注射大量异种血清后形成中等大小可溶性免疫复合物所致，属于全身性Ⅲ型超敏反应。",
+      "E": "荨麻疹是最常见的皮肤Ⅰ型超敏反应。"
+    }
+  },
+  {
+    "id": "A35",
+    "num": 35,
+    "type": "A",
+    "q": "Ⅱ型超敏反应",
+    "options": {
+      "A": "由 IgG 和 IgM 类抗体所介导",
+      "B": "属迟发型超敏反应",
+      "C": "与 NK 细胞无关",
+      "D": "与巨噬细胞无关",
+      "E": "不破坏细胞"
+    },
+    "answer": "A",
+    "topics": [
+      "Ⅱ型超敏反应",
+      "临床特点"
+    ],
+    "explanations": {
+      "A": "正确。Ⅱ型超敏反应又称细胞毒型/细胞溶解型超敏反应，由 IgG 或 IgM 类抗体与靶细胞表面抗原结合所介导。",
+      "B": "迟发型超敏反应是指Ⅳ型超敏反应，由效应 T 细胞介导。",
+      "C": "NK 细胞可通过 FcγRIII（CD16）发挥 ADCC 效应杀伤靶细胞，参与Ⅱ型超敏反应。",
+      "D": "巨噬细胞可通过 Fc 调理、C3b 调理及 ADCC 作用清除破坏靶细胞，明显参与Ⅱ型超敏反应。",
+      "E": "Ⅱ型超敏反应最典型特征就是造成靶细胞溶解破坏（如红细胞溶解、血小板减少）。"
+    }
+  },
+  {
+    "id": "A36",
+    "num": 36,
+    "type": "A",
+    "q": "与新生儿溶血症有关的抗体是",
+    "options": {
+      "A": "IgE",
+      "B": "IgD",
+      "C": "IgG",
+      "D": "IgA",
+      "E": "IgM"
+    },
+    "answer": "C",
+    "topics": [
+      "Ⅱ型超敏反应",
+      "新生儿溶血症"
+    ],
+    "explanations": {
+      "A": "IgE 主要介导Ⅰ型超敏反应，且不能通过胎盘屏障。",
+      "B": "IgD 是 B 细胞表面受体分子，不能通过胎盘也不参与溶血。",
+      "C": "正确。IgG 是唯一能通过胎盘进入胎儿体内的免疫球蛋白，母体抗 Rh 或抗 ABO 的 IgG 类抗体经胎盘进入胎儿后破坏胎儿红细胞，引发新生儿溶血症。",
+      "D": "IgA 不能通过胎盘，主要存在于乳汁和黏膜分泌液中发挥局部防御作用。",
+      "E": "IgM 为五聚体，分子量极大，不能通过胎盘，故不能引起新生儿溶血症。"
+    }
+  },
+  {
+    "id": "A37",
+    "num": 37,
+    "type": "A",
+    "q": "新生儿溶血症发生的关键是",
+    "options": {
+      "A": "母胎 Rh 血型不合",
+      "B": "母胎 ABO 血型不合",
+      "C": "父母 Rh 不合",
+      "D": "母亲产生抗胎儿红细胞的 IgG",
+      "E": "母亲产生抗胎儿红细胞 IgM"
+    },
+    "answer": "D",
+    "topics": [
+      "Ⅱ型超敏反应",
+      "新生儿溶血症"
+    ],
+    "explanations": {
+      "A": "母胎 Rh 不合只是诱因之一（且首次妊娠通常不发生溶血），若母体尚未致敏产生 IgG 抗体则不会发病。",
+      "B": "母胎 ABO 不合虽较常见，但并非所有 ABO 不合的妊娠都会发生溶血，关键仍在母体能否产生可过胎盘的 IgG 抗体。",
+      "C": "父母 Rh 不合仅决定胎儿遗传到 Rh+ 基因的可能性，并非溶血直接关键机制。",
+      "D": "正确。无论是 Rh 还是 ABO 血型不合，导致胎儿红细胞溶解破坏的共同关键环节都是母亲产生了能通过胎盘的抗胎儿红细胞 IgG 类抗体。",
+      "E": "IgM 类抗体不能通过胎盘屏障，不会进入胎儿体内导致新生儿溶血症。"
+    }
+  },
+  {
+    "id": "A38",
+    "num": 38,
+    "type": "A",
+    "q": "新生儿溶血症可能发生于",
+    "options": {
+      "A": "Rh+ 母亲首次妊娠，胎儿血型为 Rh+",
+      "B": "Rh+ 母亲再次妊娠，胎儿血型为 Rh+",
+      "C": "Rh- 母亲再次妊娠，胎儿血型为 Rh+",
+      "D": "Rh- 母亲再次妊娠，胎儿血型为 Rh-",
+      "E": "Rh- 母亲首次妊娠，胎儿血型为 Rh-"
+    },
+    "answer": "C",
+    "topics": [
+      "Ⅱ型超敏反应",
+      "新生儿溶血症"
+    ],
+    "explanations": {
+      "A": "Rh+ 母亲自身带有 Rh 抗原，对胎儿 Rh+ 红细胞具有免疫耐受，不会产生抗 Rh 抗体。",
+      "B": "同理，Rh+ 母亲再次怀 Rh+ 胎儿亦不会发生 Rh 血型不合所致溶血。",
+      "C": "正确。Rh- 母亲首次分娩 Rh+ 胎儿（或输 Rh+ 血、流产）时被致敏产生抗 Rh IgG 抗体；再次怀 Rh+ 胎儿时，记忆 B 细胞迅速产生大量 IgG 抗 Rh 抗体经胎盘破坏胎儿红细胞。",
+      "D": "胎儿血型为 Rh- 时缺乏相应靶抗原，即使母亲体内已有抗 Rh 抗体也不会结合破坏胎儿红细胞。",
+      "E": "母胎血型相同且均缺乏 Rh 抗原，不会发生 Rh 溶血。"
+    }
+  },
+  {
+    "id": "A39",
+    "num": 39,
+    "type": "A",
+    "q": "预防因母婴 Rh 血型不合引起的新生儿溶血症，可于初产后 72 小时内给母体注射",
+    "options": {
+      "A": "抗 Rh 抗体",
+      "B": "Rh 抗原",
+      "C": "胎盘球蛋白",
+      "D": "丙种球蛋白",
+      "E": "免疫抑制剂"
+    },
+    "answer": "A",
+    "topics": [
+      "Ⅱ型超敏反应",
+      "新生儿溶血症预防"
+    ],
+    "explanations": {
+      "A": "正确。于 Rh- 产妇分娩 Rh+ 胎儿后 72 小时内肌注抗 Rh（抗 RhD）IgG 免疫球蛋白，可及时结合并清除进入母体的胎儿 Rh+ 红细胞，防止母体致敏。",
+      "B": "注射 Rh 抗原反而会主动免疫刺激母体产生抗 Rh 抗体，加剧下一次妊娠溶血风险。",
+      "C": "普通胎盘球蛋白不含特异性高效价抗 RhD 抗体，不能有效阻断 Rh 致敏。",
+      "D": "普通丙种球蛋白无特异性抗 Rh 抗体，无法定向清除进入母体的 Rh+ 红细胞。",
+      "E": "产后给予全身免疫抑制剂不仅副作用大、影响产妇恢复，也不是 Rh 溶血预防的标准措施。"
+    }
+  },
+  {
+    "id": "A40",
+    "num": 40,
+    "type": "A",
+    "q": "给分娩 Rh+ 胎儿的 Rh- 母亲注射 Rh 抗体，可以抑制母体内 Rh 抗体的产生，是因为注射的 Rh 抗体能够",
+    "options": {
+      "A": "清除进入母体内的 Rh 抗原",
+      "B": "清除母体产生的 Rh 抗体",
+      "C": "促进母体内 Ts 细胞的增殖",
+      "D": "促进母体内 CTL 细胞的增殖",
+      "E": "抑制母体内浆细胞产生抗 Rh 抗体"
+    },
+    "answer": "A",
+    "topics": [
+      "Ⅱ型超敏反应",
+      "新生儿溶血症预防"
+    ],
+    "explanations": {
+      "A": "正确。外源性抗 Rh IgG 抗体与分娩时进入母血循环的胎儿 Rh+ 红细胞结合，使其被迅速吞噬清除（同时通过 B 细胞 FcγRIIB 负反馈抑制），从而阻断 Rh 抗原对母体免疫系统的致敏。",
+      "B": "注射的是抗 Rh 抗原的抗体，不能结合或清除母体自身产生的抗 Rh 抗体。",
+      "C": "预防性抗 Rh 抗体发挥作用的经典机制是清除抗原并阻断初免致敏，而非促进 Ts 细胞增殖。",
+      "D": "CTL 主要杀伤胞内感染细胞或肿瘤细胞，与清除胎儿红细胞及抑制抗体产生无关。",
+      "E": "若母体已完成致敏并分化出成熟浆细胞，再注射抗 Rh 抗体已无法抑制已形成的浆细胞分泌抗体，因此必须强调产后 72 小时内首次致敏前使用。"
+    }
+  },
+  {
+    "id": "A41",
+    "num": 41,
+    "type": "A",
+    "q": "能使胎儿或新生儿 Rh+ 红细胞发生溶解破坏的抗体是",
+    "options": {
+      "A": "免疫性 IgM 类抗体",
+      "B": "免疫性 IgG 类抗体",
+      "C": "亲细胞性 IgE 类抗体",
+      "D": "天然 IgM",
+      "E": "天然 IgG"
+    },
+    "answer": "B",
+    "topics": [
+      "Ⅱ型超敏反应",
+      "新生儿溶血症"
+    ],
+    "explanations": {
+      "A": "IgM 类抗体不能通过胎盘屏障，无法进入胎儿循环破坏胎儿红细胞。",
+      "B": "正确。母体受 Rh+ 红细胞免疫刺激后产生的免疫性抗 Rh IgG 抗体能够通过胎盘进入胎儿体内，结合胎儿 Rh+ 红细胞后引发溶解破坏。",
+      "C": "IgE 介导Ⅰ型超敏反应，不引起红细胞溶解且不能通过胎盘。",
+      "D": "人类血液中不存在针对 Rh 抗原的天然抗体，且 IgM 不能通过胎盘。",
+      "E": "抗 Rh 抗体不是天然抗体，必须经输血或妊娠等 Rh+ 红细胞免疫刺激后才能产生。"
+    }
+  },
+  {
+    "id": "A42",
+    "num": 42,
+    "type": "A",
+    "q": "Ⅲ型超敏反应的始动因素是",
+    "options": {
+      "A": "嗜碱性粒细胞浸润",
+      "B": "单核/巨噬细胞浸润",
+      "C": "免疫复合物凝集活化血小板",
+      "D": "NK 细胞浸润",
+      "E": "免疫复合物在血管内皮细胞基底膜上沉积"
+    },
+    "answer": "E",
+    "topics": [
+      "Ⅲ型超敏反应",
+      "发生机制"
+    ],
+    "explanations": {
+      "A": "嗜碱性粒细胞是Ⅰ型超敏反应的主要效应细胞；Ⅲ型中肥大/嗜碱性粒细胞是被补体裂解片段 C3a、C5a 间接激活。",
+      "B": "单核/巨噬细胞浸润是Ⅳ型迟发型超敏反应的典型特征。",
+      "C": "血小板活化形成微血栓发生在免疫复合物沉积并激活补体、肥大细胞释放 PAF 之后，不是始动因素。",
+      "D": "NK 细胞主要参与Ⅱ型超敏反应的 ADCC 效应。",
+      "E": "正确。中等大小的可溶性免疫复合物（IC）在毛细血管壁/血管内皮细胞基底膜上沉积，是激活补体、募集炎症细胞并启动Ⅲ型超敏反应的始动环节。"
+    }
+  },
+  {
+    "id": "A43",
+    "num": 43,
+    "type": "A",
+    "q": "在Ⅲ型超敏反应中浸润的细胞主要是",
+    "options": {
+      "A": "单核细胞",
+      "B": "淋巴细胞",
+      "C": "肥大细胞",
+      "D": "嗜中性粒细胞",
+      "E": "嗜碱性粒细胞"
+    },
+    "answer": "D",
+    "topics": [
+      "Ⅲ型超敏反应",
+      "病理特征"
+    ],
+    "explanations": {
+      "A": "单核细胞/巨噬细胞大量浸润是Ⅳ型超敏反应的病理特征。",
+      "B": "淋巴细胞浸润主要见于Ⅳ型迟发型超敏反应和慢性炎症。",
+      "C": "肥大细胞主要参与Ⅰ型超敏反应速发相。",
+      "D": "正确。免疫复合物沉积激活补体产生过敏毒素/趋化因子（C3a、C5a），招募大量嗜中性粒细胞浸润局部并释放溶酶体酶，这是Ⅲ型超敏反应最显著的病理特征。",
+      "E": "嗜碱性粒细胞并非Ⅲ型超敏反应病灶中浸润数量最多的主要细胞。"
+    }
+  },
+  {
+    "id": "A44",
+    "num": 44,
+    "type": "A",
+    "q": "下列哪种因素与免疫复合物性疾病发病无关？",
+    "options": {
+      "A": "抗原存在于靶细胞膜上",
+      "B": "免疫复合物在血管基底膜沉积",
+      "C": "激活补体活化产生大量 C3a、C5a",
+      "D": "大量循环免疫复合物形成",
+      "E": "大量中性粒细胞的局部浸润"
+    },
+    "answer": "A",
+    "topics": [
+      "Ⅲ型超敏反应",
+      "发生机制"
+    ],
+    "explanations": {
+      "A": "正确（本题选无关的）。抗原固定存在于靶细胞膜表面引起的是Ⅱ型超敏反应（细胞毒型）；Ⅲ型超敏反应的抗原是游离于体液中的可溶性抗原。",
+      "B": "中等大小的可溶性免疫复合物在毛细血管基底膜沉积，是Ⅲ型发病的核心条件。",
+      "C": "沉积的 IC 经经典途径激活补体产生大量 C3a、C5a，发挥增加血管通透性与趋化作用。",
+      "D": "大量中等大小循环免疫复合物（CIC）形成并超过单核吞噬细胞系统清除能力，是疾病发生的前提。",
+      "E": "大量中性粒细胞浸润并释放蛋白酶/溶酶体酶直接破坏血管及周围组织。"
+    }
+  },
+  {
+    "id": "A45",
+    "num": 45,
+    "type": "A",
+    "q": "关于Ⅲ型超敏反应发生机制的叙述，错误的是",
+    "options": {
+      "A": "有大量中等大小 IC 的形成",
+      "B": "中等大小 IC 的沉积",
+      "C": "血小板的活化",
+      "D": "毛细血管周围炎",
+      "E": "以单核细胞和淋巴细胞浸润为主"
+    },
+    "answer": "E",
+    "topics": [
+      "Ⅲ型超敏反应",
+      "发生机制"
+    ],
+    "explanations": {
+      "A": "抗原略多于抗体时易形成不易被吞噬清除、又不易随尿液排出的中等大小可溶性免疫复合物。",
+      "B": "在血管通透性升高、局部高压及血流涡流等部位（如肾小球基底膜、关节滑膜），中等大小 IC 易沉积。",
+      "C": "激活的肥大/嗜碱性粒细胞释放 PAF 等介质促使血小板聚集活化，形成微血栓造成局部出血坏死。",
+      "D": "中性粒细胞释放溶酶体酶水解血管壁及周围组织，导致以血管炎/毛细血管周围炎为特征的损伤。",
+      "E": "正确（本题选错误的）。以单核细胞和淋巴细胞浸润为主是Ⅳ型超敏反应的特征；Ⅲ型超敏反应是以中性粒细胞浸润为主的急性炎症。"
+    }
+  },
+  {
+    "id": "A46",
+    "num": 46,
+    "type": "A",
+    "q": "属于Ⅲ型超敏反应的是",
+    "options": {
+      "A": "化妆品引起的接触性皮炎",
+      "B": "花粉引起的支气管哮喘",
+      "C": "输血反应引起的红细胞破坏",
+      "D": "青霉素引起的过敏性休克",
+      "E": "注射异种动物血清引起的血清病"
+    },
+    "answer": "E",
+    "topics": [
+      "Ⅲ型超敏反应",
+      "常见疾病"
+    ],
+    "explanations": {
+      "A": "接触性皮炎是由小分子半抗原致敏 T 细胞介导的典型Ⅳ型超敏反应。",
+      "B": "花粉诱发的支气管哮喘由 IgE 介导，属于Ⅰ型超敏反应。",
+      "C": "ABO 血型不合输血反应引起的红细胞破坏属于Ⅱ型超敏反应。",
+      "D": "青霉素过敏性休克属于全身性Ⅰ型超敏反应。",
+      "E": "正确。一次注射大量异种动物血清（如抗毒素）后约 1～2 周，机体产生的抗血清抗体与尚未清除的残留血清抗原形成中等大小 IC 沉积于血管壁，引起典型的全身性Ⅲ型超敏反应（血清病）。"
+    }
+  },
+  {
+    "id": "A47",
+    "num": 47,
+    "type": "A",
+    "q": "初次注入大量马血清抗毒素所引起血清病的发病机理属于",
+    "options": {
+      "A": "Ⅰ型变态反应",
+      "B": "Ⅱ型变态反应",
+      "C": "Ⅲ型变态反应",
+      "D": "Ⅳ型变态反应",
+      "E": "Ⅴ型变态反应"
+    },
+    "answer": "C",
+    "topics": [
+      "Ⅲ型超敏反应",
+      "血清病"
+    ],
+    "explanations": {
+      "A": "Ⅰ型超敏反应需“再次”接触同一变应原（已致敏产生 IgE），且发病极快；而初次大剂量注入马血清后 7～14 天发作的血清病属Ⅲ型。",
+      "B": "Ⅱ型变态反应靶抗原位于细胞表面，不适用于游离马血清蛋白。",
+      "C": "正确。血清病是由可溶性异种血清蛋白与相应 IgG/IgM 形成中等大小循环免疫复合物沉积所致，是典型的Ⅲ型变态反应（超敏反应）。",
+      "D": "Ⅳ型变态反应由效应 T 细胞介导，局部单个核细胞浸润，与血清病机制不符。",
+      "E": "Ⅴ型（刺激型/阻断型）通常针对细胞表面受体（如 Graves 病），与血清病无关。"
+    }
+  },
+  {
+    "id": "A48",
+    "num": 48,
+    "type": "A",
+    "q": "可诱发血清病的主要因素是",
+    "options": {
+      "A": "存在抗肾小球基底膜的抗体",
+      "B": "大量 IgE 的产生",
+      "C": "补体水平升高",
+      "D": "中等大小的可溶性免疫复合物形成",
+      "E": "巨噬细胞功能亢进"
+    },
+    "answer": "D",
+    "topics": [
+      "Ⅲ型超敏反应",
+      "血清病"
+    ],
+    "explanations": {
+      "A": "抗肾小球基底膜抗体引起的肺出血-肾炎综合征（Goodpasture 综合征）属于Ⅱ型超敏反应。",
+      "B": "大量 IgE 产生诱发Ⅰ型超敏反应（如过敏性休克、哮喘）。",
+      "C": "血清病等Ⅲ型超敏反应活动期常因大量补体被免疫复合物消耗，导致血清补体水平“降低”而非升高。",
+      "D": "正确。初次注入大量马血清抗毒素，1～2 周后产生抗体，在抗原略多于抗体比例下形成大量中等大小可溶性 IC，诱发血清病。",
+      "E": "单核吞噬细胞功能“缺陷或受损”才导致 IC 清除不足而沉积发病；功能亢进反利于清除 IC。"
+    }
+  },
+  {
+    "id": "A49",
+    "num": 49,
+    "type": "A",
+    "q": "Ⅲ型超敏反应的发生条件不包括",
+    "options": {
+      "A": "抗原存在于细胞膜上",
+      "B": "中等大小的免疫复合物形成",
+      "C": "免疫复合物沉积",
+      "D": "抗体是 IgG、IgM",
+      "E": "免疫复合物沉积于血管丰富，血流缓慢的部位"
+    },
+    "answer": "A",
+    "topics": [
+      "Ⅲ型超敏反应",
+      "发生条件"
+    ],
+    "explanations": {
+      "A": "正确（本题选不包括的）。抗原存在于细胞膜表面是Ⅱ型超敏反应的条件；Ⅲ型超敏反应的抗原必须是游离的可溶性抗原。",
+      "B": "大分子 IC 易被吞噬清除，小分子 IC 易随尿排出，只有中等大小的可溶性 IC 易滞留沉积致病。",
+      "C": "免疫复合物必须沉积在毛细血管基底膜上才能激活局部补体和炎症反应。",
+      "D": "主要参与抗体为能激活补体经典途径的 IgG 和 IgM 类抗体。",
+      "E": "血流缓慢、血管丰富或局部高压、易形成涡流且通透性增高的部位（如肾小球基底膜、关节滑膜、皮肤小血管）是 IC 好发沉积处。"
+    }
+  },
+  {
+    "id": "A50",
+    "num": 50,
+    "type": "A",
+    "q": "下列哪些因素可能导致免疫复合物的沉积",
+    "options": {
+      "A": "补体缺陷",
+      "B": "血管通透性增加",
+      "C": "血管内高压及形成涡流",
+      "D": "免疫复合物的量过大",
+      "E": "以上都是"
+    },
+    "answer": "E",
+    "topics": [
+      "Ⅲ型超敏反应",
+      "IC沉积因素"
+    ],
+    "explanations": {
+      "A": "补体（如 C1q、C4、C2）缺乏会削弱抑制 IC 形成沉淀及经 CR1 清运 IC 的能力，易致沉积。",
+      "B": "组胺等血管活性胺使血管内皮细胞收缩、间隙增宽，便于中等大小 IC 穿过内皮间隙沉积于基底膜。",
+      "C": "高压及涡流部位（如肾小球滤过膜、动脉分叉处）的血流动力学特征利于 IC 滞留沉积。",
+      "D": "IC 生成量超过单核吞噬细胞系统的清除负荷时，大量未清除的 IC 会在组织中沉积。",
+      "E": "正确。A、B、C、D 四项均是临床和病理中促进免疫复合物沉积的重要因素。"
+    }
+  },
+  {
+    "id": "A51",
+    "num": 51,
+    "type": "A",
+    "q": "Ⅲ型超敏反应重要的病理学特征是",
+    "options": {
+      "A": "红细胞浸润",
+      "B": "巨噬细胞浸润",
+      "C": "淋巴细胞浸润",
+      "D": "嗜酸性粒细胞浸润",
+      "E": "中性粒细胞浸润"
+    },
+    "answer": "E",
+    "topics": [
+      "Ⅲ型超敏反应",
+      "病理特征"
+    ],
+    "explanations": {
+      "A": "红细胞可因血管坏死渗出出血，但并非特征性的炎症细胞浸润类型。",
+      "B": "巨噬细胞浸润主要是Ⅳ型超敏反应的特征（如肉芽肿性炎症）。",
+      "C": "淋巴细胞浸润也是Ⅳ型超敏反应和慢性病毒/自身免疫炎症的主要表现。",
+      "D": "嗜酸性粒细胞浸润典型见于Ⅰ型超敏反应迟发相及寄生虫感染。",
+      "E": "正确。大量中性粒细胞浸润并伴血管壁纤维素样坏死、充血水肿，是Ⅲ型超敏反应（血管炎型）最重要的病理特征。"
+    }
+  },
+  {
+    "id": "A52",
+    "num": 52,
+    "type": "A",
+    "q": "病人反复局部注射胰岛素，引起局部红肿、出血、坏死与哪型超敏反应有关",
+    "options": {
+      "A": "Ⅰ型超敏反应",
+      "B": "Ⅱ型超敏反应",
+      "C": "Ⅲ型超敏反应",
+      "D": "Ⅳ型超敏反应",
+      "E": "以上均不是"
+    },
+    "answer": "C",
+    "topics": [
+      "Ⅲ型超敏反应",
+      "Arthus反应"
+    ],
+    "explanations": {
+      "A": "Ⅰ型局部反应多表现为风团、红晕、瘙痒，无出血和坏死。",
+      "B": "Ⅱ型超敏反应针对细胞表面固有或吸附抗原，与局部皮下反复注射胰岛素无关。",
+      "C": "正确。局部反复多次注射同一抗原（胰岛素）后，局部产生的 IgG 抗体与注入的胰岛素原位形成大量免疫复合物并沉积于血管壁，引起红肿、出血、坏死，属于典型的类 Arthus 反应（局部Ⅲ型超敏反应）。",
+      "D": "Ⅳ型超敏反应一般表现以单个核细胞浸润为主的硬结、红肿，较少呈急性剧烈出血坏死性血管炎改变。",
+      "E": "该现象是教材经典的局部Ⅲ型超敏反应（类 Arthus 反应）实例。"
+    }
+  },
+  {
+    "id": "A53",
+    "num": 53,
+    "type": "A",
+    "q": "主要由免疫复合物引起的自身免疫病是",
+    "options": {
+      "A": "自身免疫性溶血性贫血",
+      "B": "系统性红斑狼疮",
+      "C": "突眼性甲状腺肿",
+      "D": "胰岛素依赖型糖尿病",
+      "E": "重症肌无力"
+    },
+    "answer": "B",
+    "topics": [
+      "Ⅲ型超敏反应",
+      "自身免疫病"
+    ],
+    "explanations": {
+      "A": "自身免疫性溶血性贫血（AIHA）由抗红细胞自身抗体引起，属经典Ⅱ型超敏反应。",
+      "B": "正确。系统性红斑狼疮（SLE）体内大量 DNA-抗 DNA 等免疫复合物沉积于肾小球、血管、关节、皮肤等处，是Ⅲ型超敏反应最典型的全身性自身免疫病。",
+      "C": "突眼性甲状腺肿（Graves 病）由刺激性抗 TSH 受体自身抗体引起，属特殊Ⅱ型（Ⅴ型）超敏反应。",
+      "D": "胰岛素依赖型糖尿病（1 型糖尿病）主要由自身反应性 T 细胞破坏胰岛 β 细胞所致，属Ⅳ型超敏反应。",
+      "E": "重症肌无力（MG）由阻断性抗乙酰胆碱受体（AChR）自身抗体引起，属特殊Ⅱ型（Ⅴ型）超敏反应。"
+    }
+  },
+  {
+    "id": "A54",
+    "num": 54,
+    "type": "A",
+    "q": "不属于Ⅲ型超敏反应的疾病是",
+    "options": {
+      "A": "类风湿关节炎",
+      "B": "血小板减少性紫癜",
+      "C": "血清病",
+      "D": "系统性红斑狼疮",
+      "E": "免疫复合物性肾小球肾炎"
+    },
+    "answer": "B",
+    "topics": [
+      "Ⅲ型超敏反应",
+      "常见疾病"
+    ],
+    "textbookNote": "原书印刷作“血小板减少性紫癫”，已规范为医学正字“血小板减少性紫癜”。",
+    "explanations": {
+      "A": "类风湿关节炎（RA）关节滑膜内大量 RF（抗 IgG Fc 抗体）与变性 IgG 形成免疫复合物致病，属Ⅲ型超敏反应。",
+      "B": "正确（本题选不属于的）。特发性/自身免疫性血小板减少性紫癜（ITP）是由抗血小板膜糖蛋白自身抗体介导补体溶破与调理吞噬所致，属于Ⅱ型超敏反应。",
+      "C": "血清病是最经典的全身性Ⅲ型超敏反应。",
+      "D": "系统性红斑狼疮（SLE）是最典型的全身性免疫复合物型（Ⅲ型）自身免疫病。",
+      "E": "免疫复合物性肾小球肾炎（如链球菌感染后肾炎）是典型的Ⅲ型超敏反应疾病。"
+    }
+  },
+  {
+    "id": "A55",
+    "num": 55,
+    "type": "A",
+    "q": "下列哪种疾病属于局部免疫复合物病",
+    "options": {
+      "A": "血清病",
+      "B": "SLE",
+      "C": "类风湿性关节炎",
+      "D": "慢性肉芽肿",
+      "E": "Arthus 反应"
+    },
+    "answer": "E",
+    "topics": [
+      "Ⅲ型超敏反应",
+      "Arthus反应"
+    ],
+    "explanations": {
+      "A": "血清病属于典型的全身性免疫复合物病。",
+      "B": "SLE 累及肾脏、关节、皮肤、血管等多系统，属于全身性免疫复合物病。",
+      "C": "类风湿性关节炎虽以关节病变突出，但属全身性自身免疫性免疫复合物病。",
+      "D": "慢性肉芽肿病属于原发性吞噬细胞杀菌功能缺陷病，非免疫复合物病。",
+      "E": "正确。Arthus 反应是反复皮下注射抗原后在局部血管壁形成并沉积免疫复合物引发的急性出血坏死性炎症，是最经典的实验性局部Ⅲ型超敏反应。"
+    }
+  },
+  {
+    "id": "A56",
+    "num": 56,
+    "type": "A",
+    "q": "免疫复合物沉积引起血管炎的主要原因是",
+    "options": {
+      "A": "组胺和白三烯的释放",
+      "B": "攻膜复合体的形成",
+      "C": "细胞毒性 T 细胞的作用",
+      "D": "细胞因子的作用",
+      "E": "中性粒细胞溶酶体酶的作用"
+    },
+    "answer": "E",
+    "topics": [
+      "Ⅲ型超敏反应",
+      "致病机制"
+    ],
+    "explanations": {
+      "A": "组胺等主要引起血管扩张和通透性增加，为免疫复合物沉积创造条件，不直接水解破坏血管壁。",
+      "B": "攻膜复合物（MAC）主要在Ⅱ型超敏反应中直接溶解靶细胞膜；在Ⅲ型血管炎中起主要组织水解破坏作用的不是 MAC。",
+      "C": "CTL 直接杀伤靶细胞属于Ⅳ型超敏反应机制。",
+      "D": "细胞因子参与调控和趋化放大炎症，但不直接溶解血管基底膜。",
+      "E": "正确。大量聚集的中性粒细胞在吞噬沉积的 IC 时发生“受挫吞噬”，释放蛋白水解酶、胶原酶、弹性纤维酶等溶酶体酶，直接水解破坏血管壁基底膜及周围组织。"
+    }
+  },
+  {
+    "id": "A57",
+    "num": 57,
+    "type": "A",
+    "q": "关于Ⅳ型超敏反应特点的叙述，错误的是",
+    "options": {
+      "A": "再次接触抗原后反应发生慢",
+      "B": "由 T 细胞介导",
+      "C": "无抗体和补体参与",
+      "D": "有抗体和补体参与",
+      "E": "变应原主要为胞内菌等"
+    },
+    "answer": "D",
+    "topics": [
+      "Ⅳ型超敏反应",
+      "临床特点"
+    ],
+    "explanations": {
+      "A": "Ⅳ型超敏反应通常在再次接触抗原后 24～72 小时出现明显炎症反应，故又称迟发型超敏反应（DTH）。",
+      "B": "由特异性效应 T 细胞（CD4+Th1 和 CD8+CTL）及其分泌的细胞因子介导。",
+      "C": "Ⅳ型超敏反应完全是细胞免疫介导，与体液抗体和补体无关。",
+      "D": "正确（本题选错误的）。有抗体和补体参与的是Ⅰ、Ⅱ、Ⅲ型（其中Ⅰ型仅需 IgE 而无补体），Ⅳ型绝对没有抗体和补体参与。",
+      "E": "典型抗原包括胞内寄生菌（如结核分枝杆菌）、病毒、真菌及某些小分子半抗原。"
+    }
+  },
+  {
+    "id": "A58",
+    "num": 58,
+    "type": "A",
+    "q": "关于Ⅳ型超敏反应特点的叙述，错误的是",
+    "options": {
+      "A": "由 CD4+Th1 及 CTL 介导",
+      "B": "无抗体参与",
+      "C": "无补体参与",
+      "D": "以单核细胞、淋巴细胞浸润为主的炎症",
+      "E": "发生在再次接触抗原后 12～24 小时内"
+    },
+    "answer": "E",
+    "topics": [
+      "Ⅳ型超敏反应",
+      "临床特点"
+    ],
+    "explanations": {
+      "A": "CD4+Th1 通过分泌 IFN-γ、TNF-α 等细胞因子活化巨噬细胞，CD8+CTL 通过穿孔素/颗粒酶或 Fas/FasL 杀伤靶细胞，共同介导Ⅳ型损伤。",
+      "B": "Ⅳ型超敏反应不依赖抗体，不能通过血清被动转移。",
+      "C": "Ⅳ型超敏反应无补体参与。",
+      "D": "典型病理改变为以单个核细胞（单核/巨噬细胞和淋巴细胞）浸润为主的慢性炎症和肉芽肿形成。",
+      "E": "正确（本题选错误的）。Ⅳ型超敏反应典型发生时间为再次接触抗原后 24～72 小时（48～72 小时达高峰），而非 12～24 小时内。"
+    }
+  },
+  {
+    "id": "A59",
+    "num": 59,
+    "type": "A",
+    "q": "接触性皮炎属于",
+    "options": {
+      "A": "Ⅰ型超敏反应",
+      "B": "Ⅱ型超敏反应",
+      "C": "Ⅲ型超敏反应",
+      "D": "Ⅳ型超敏反应",
+      "E": "中和反应"
+    },
+    "answer": "D",
+    "topics": [
+      "Ⅳ型超敏反应",
+      "接触性皮炎"
+    ],
+    "explanations": {
+      "A": "Ⅰ型皮肤过敏以荨麻疹、血管性水肿为主，发生极快。",
+      "B": "Ⅱ型以靶细胞溶解破坏为特征，不引起接触性皮炎。",
+      "C": "Ⅲ型以免疫复合物沉积致血管炎为特征（如 Arthus 反应）。",
+      "D": "正确。接触性皮炎是由油漆、染料、化妆品、金属镍等小分子半抗原与皮肤蛋白结合后致敏 T 细胞介导的典型Ⅳ型（迟发型）超敏反应。",
+      "E": "中和反应是抗体阻断毒素或病毒结合靶细胞的过程，属于保护性免疫。"
+    }
+  },
+  {
+    "id": "A60",
+    "num": 60,
+    "type": "A",
+    "q": "关于接触性皮炎的叙述，错误的是",
+    "options": {
+      "A": "经皮肤致敏引起",
+      "B": "其发生与 IL-2、IFN-γ 和 TNF-β 有密切关系",
+      "C": "主要由小分子化学物质引起",
+      "D": "通常在接触变应原后几个小时内出现",
+      "E": "局部以单核细胞、淋巴细胞浸润为主"
+    },
+    "answer": "D",
+    "topics": [
+      "Ⅳ型超敏反应",
+      "接触性皮炎"
+    ],
+    "explanations": {
+      "A": "皮肤中的朗格汉斯细胞摄取、处理并提呈抗原给 CD4+T 细胞完成致敏。",
+      "B": "活化的 Th1 细胞分泌 IL-2、IFN-γ、TNF-β（LT-α）等细胞因子，驱动巨噬细胞聚集和炎症损伤。",
+      "C": "常见致敏原为油漆、染料、农药、化妆品及某些外用药物等小分子半抗原。",
+      "D": "正确（本题选错误的）。接触性皮炎属于迟发型超敏反应，通常在再次接触变应原后 24～72 小时（而不是数小时内）才出现红肿、丘疹、水疱。",
+      "E": "病理镜检可见局部大量单个核细胞（单核/巨噬细胞与淋巴细胞）浸润。"
+    }
+  },
+  {
+    "id": "A61",
+    "num": 61,
+    "type": "A",
+    "q": "结核菌素试验属于",
+    "options": {
+      "A": "Ⅰ型超敏反应",
+      "B": "Ⅱ型超敏反应",
+      "C": "Ⅲ型超敏反应",
+      "D": "Ⅳ型超敏反应",
+      "E": "特殊的Ⅱ型超敏反应"
+    },
+    "answer": "D",
+    "topics": [
+      "Ⅳ型超敏反应",
+      "结核菌素试验"
+    ],
+    "explanations": {
+      "A": "Ⅰ型皮试 15～20 分钟看结果，表现为风团和红晕；结核菌素试验 48～72 小时看结果，表现为红肿硬结。",
+      "B": "Ⅱ型无皮内硬结性迟发反应特征。",
+      "C": "Ⅲ型皮试（如 Arthus 反应）表现为剧烈出血和坏死。",
+      "D": "正确。结核菌素（PPD）试验通过皮内注射检测机体是否已有针对结核分枝杆菌的致敏 T 细胞，是临床最经典的Ⅳ型（迟发型）超敏反应。",
+      "E": "特殊的Ⅱ型超敏反应是指抗细胞表面受体抗体导致的刺激或阻断型疾病（如 Graves 病、MG）。"
+    }
+  },
+  {
+    "id": "A62",
+    "num": 62,
+    "type": "A",
+    "q": "介导Ⅳ型超敏反应的主要免疫细胞是",
+    "options": {
+      "A": "T 细胞",
+      "B": "B 细胞",
+      "C": "嗜酸粒细胞",
+      "D": "肥大细胞",
+      "E": "中性粒细胞"
+    },
+    "answer": "A",
+    "topics": [
+      "Ⅳ型超敏反应",
+      "参与细胞"
+    ],
+    "explanations": {
+      "A": "正确。Ⅳ型超敏反应是由致敏效应 T 细胞（CD4+Th1 和 CD8+CTL）介导的细胞免疫性病理损伤。",
+      "B": "B 细胞产生抗体介导Ⅰ、Ⅱ、Ⅲ型超敏反应，不介导Ⅳ型。",
+      "C": "嗜酸性粒细胞主要参与Ⅰ型超敏反应迟发相及寄生虫免疫。",
+      "D": "肥大细胞是Ⅰ型超敏反应的主要效应细胞。",
+      "E": "中性粒细胞是Ⅲ型超敏反应局部浸润并致组织损伤的主要细胞。"
+    }
+  },
+  {
+    "id": "A63",
+    "num": 63,
+    "type": "A",
+    "q": "关于Ⅳ型超敏反应特点的叙述，正确的是",
+    "options": {
+      "A": "由抗体介导",
+      "B": "发生进展迅速",
+      "C": "有单个核细胞浸润",
+      "D": "需激活补体",
+      "E": "一般不引起炎性坏死"
+    },
+    "answer": "C",
+    "topics": [
+      "Ⅳ型超敏反应",
+      "临床特点"
+    ],
+    "explanations": {
+      "A": "由效应 T 细胞介导，与抗体无关。",
+      "B": "发生和进展均较慢，再次接触抗原后 24～72 小时才达高峰。",
+      "C": "正确。以单个核细胞（单核/巨噬细胞和淋巴细胞）浸润为主是Ⅳ型超敏反应的标志性病理特征。",
+      "D": "Ⅳ型超敏反应完全不依赖补体激活。",
+      "E": "严重的Ⅳ型超敏反应（如结核干酪样坏死、重度接触性皮炎水疱剥脱）可导致明显组织炎症和坏死。"
+    }
+  },
+  {
+    "id": "A64",
+    "num": 64,
+    "type": "A",
+    "q": "关于Ⅳ型超敏反应特点的叙述，正确的是",
+    "options": {
+      "A": "以中性粒细胞浸润为主的炎症",
+      "B": "再次接触抗原后 4 小时到反应高峰",
+      "C": "补体参与的炎症反应",
+      "D": "能通过血清 Ig 被动转移",
+      "E": "以单个核细胞浸润为主的慢性炎症反应"
+    },
+    "answer": "E",
+    "topics": [
+      "Ⅳ型超敏反应",
+      "临床特点"
+    ],
+    "explanations": {
+      "A": "以中性粒细胞浸润为主的是Ⅲ型超敏反应。",
+      "B": "Ⅳ型反应高峰在再次接触抗原后 48～72 小时（不是 4 小时）。",
+      "C": "Ⅳ型超敏反应无补体参与。",
+      "D": "不能通过血清 Ig 转移，只能通过致敏 T 淋巴细胞被动转移。",
+      "E": "正确。以淋巴细胞、单核/巨噬细胞等单个核细胞浸润为主的慢性炎症（可伴肉芽肿形成）是Ⅳ型超敏反应的典型特点。"
+    }
+  },
+  {
+    "id": "A65",
+    "num": 65,
+    "type": "A",
+    "q": "下列哪项属于Ⅳ型超敏反应",
+    "options": {
+      "A": "过敏性休克",
+      "B": "血清病",
+      "C": "类风湿性关节炎",
+      "D": "肺出血-肾炎综合征",
+      "E": "结核肉芽肿"
+    },
+    "answer": "E",
+    "topics": [
+      "Ⅳ型超敏反应",
+      "常见疾病"
+    ],
+    "explanations": {
+      "A": "过敏性休克属Ⅰ型超敏反应。",
+      "B": "血清病属全身性Ⅲ型超敏反应。",
+      "C": "类风湿性关节炎主要属Ⅲ型超敏反应相关自身免疫病。",
+      "D": "肺出血-肾炎综合征（Goodpasture 综合征）由抗基底膜自身 IgG 抗体介导，属Ⅱ型超敏反应。",
+      "E": "正确。结核分枝杆菌感染时因胞内菌难以被彻底清除，持续激活 Th1 释放 IFN-γ 等细胞因子募集巨噬细胞形成结核肉芽肿，是典型的慢性Ⅳ型超敏反应。"
+    }
+  },
+  {
+    "id": "A66",
+    "num": 66,
+    "type": "A",
+    "q": "T 细胞介导的超敏反应是",
+    "options": {
+      "A": "Ⅰ型超敏反应",
+      "B": "Ⅱ型超敏反应",
+      "C": "Ⅲ型超敏反应",
+      "D": "Ⅳ型超敏反应",
+      "E": "特殊的Ⅱ型超敏反应"
+    },
+    "answer": "D",
+    "topics": [
+      "四型超敏反应比较",
+      "Ⅳ型超敏反应"
+    ],
+    "explanations": {
+      "A": "Ⅰ型由 IgE 抗体介导。",
+      "B": "Ⅱ型由 IgG、IgM 抗体介导。",
+      "C": "Ⅲ型由 IgG、IgM 免疫复合物介导。",
+      "D": "正确。四型超敏反应中唯有Ⅳ型由特异性效应 T 细胞介导，属细胞免疫型病理反应。",
+      "E": "特殊的Ⅱ型（受体功能改变型）由抗细胞表面受体的 IgG 自身抗体介导。"
+    }
+  },
+  {
+    "id": "A67",
+    "num": 67,
+    "type": "A",
+    "q": "下列哪种超敏反应性疾病的发生与补体无关？",
+    "options": {
+      "A": "肾小球肾炎",
+      "B": "血小板减少性紫癜",
+      "C": "系统性红斑狼疮",
+      "D": "接触性皮炎",
+      "E": "血清病"
+    },
+    "answer": "D",
+    "topics": [
+      "四型超敏反应比较",
+      "补体参与"
+    ],
+    "explanations": {
+      "A": "链球菌感染后或免疫复合物型肾小球肾炎（Ⅲ型）及抗 GBM 型肾炎（Ⅱ型）均有补体参与。",
+      "B": "血小板减少性紫癜（Ⅱ型）涉及抗体激活补体破坏血小板及 C3b 调理吞噬。",
+      "C": "系统性红斑狼疮（Ⅲ型）活动期大量免疫复合物激活消耗补体（血 C3/C4 下降）。",
+      "D": "正确。接触性皮炎属于Ⅳ型（T 细胞介导）超敏反应，其发生全程与抗体和补体均无关。",
+      "E": "血清病（Ⅲ型）中免疫复合物沉积后激活补体释放 C3a、C5a 是致病关键环节。"
+    }
+  },
+  {
+    "id": "A68",
+    "num": 68,
+    "type": "A",
+    "q": "无抗体参与的超敏反应是",
+    "options": {
+      "A": "Ⅰ型超敏反应",
+      "B": "Ⅱ型超敏反应",
+      "C": "Ⅲ型超敏反应",
+      "D": "Ⅳ型超敏反应",
+      "E": "Ⅱ型和Ⅲ型超敏反应"
+    },
+    "answer": "D",
+    "topics": [
+      "四型超敏反应比较",
+      "抗体参与"
+    ],
+    "explanations": {
+      "A": "Ⅰ型由特异性 IgE 抗体介导。",
+      "B": "Ⅱ型由 IgG 和 IgM 类抗体介导。",
+      "C": "Ⅲ型由 IgG 和 IgM 类抗体与可溶性抗原形成免疫复合物介导。",
+      "D": "正确。Ⅳ型超敏反应由效应 T 细胞（Th1、CTL）介导，无抗体参与。",
+      "E": "Ⅱ型和Ⅲ型恰恰均主要由 IgG 或 IgM 抗体介导。"
+    }
+  },
+  {
+    "id": "A69",
+    "num": 69,
+    "type": "A",
+    "q": "抗体参与哪组超敏反应",
+    "options": {
+      "A": "Ⅰ、Ⅱ、Ⅲ",
+      "B": "Ⅱ、Ⅲ、Ⅳ",
+      "C": "Ⅲ、Ⅳ",
+      "D": "Ⅰ、Ⅳ",
+      "E": "Ⅱ、Ⅳ"
+    },
+    "answer": "A",
+    "topics": [
+      "四型超敏反应比较",
+      "抗体参与"
+    ],
+    "explanations": {
+      "A": "正确。Ⅰ型（IgE）、Ⅱ型（IgG/IgM）、Ⅲ型（IgG/IgM）均属于体液免疫/抗体介导的超敏反应；唯有Ⅳ型无抗体参与。",
+      "B": "Ⅱ型和Ⅲ型虽由 IgG/IgM 介导，但Ⅳ型由效应 T 细胞介导、无抗体参与，故该组不正确。",
+      "C": "Ⅲ型由可溶性抗原-抗体复合物介导，但Ⅳ型由效应 T 细胞介导、无抗体参与，故该组不正确。",
+      "D": "Ⅰ型由 IgE 介导，但Ⅳ型无抗体参与，且该选项遗漏了同样由抗体介导的Ⅱ型和Ⅲ型。",
+      "E": "Ⅱ型由 IgG/IgM 介导，但Ⅳ型由效应 T 细胞介导、无抗体参与，故该组不正确。"
+    }
+  },
+  {
+    "id": "A70",
+    "num": 70,
+    "type": "A",
+    "q": "可引起组织损伤的超敏反应性疾病不包括",
+    "options": {
+      "A": "粒细胞减少症",
+      "B": "接触性皮炎",
+      "C": "ABO 血型不合引起的血管内溶血",
+      "D": "荨麻疹",
+      "E": "肾小球肾炎"
+    },
+    "answer": "D",
+    "topics": [
+      "四型超敏反应比较",
+      "病理特点"
+    ],
+    "explanations": {
+      "A": "药物过敏性粒细胞减少症属Ⅱ型超敏反应，直接破坏粒细胞造成细胞损伤。",
+      "B": "接触性皮炎属Ⅳ型超敏反应，可引起皮肤水疱、炎性坏死及剥脱等组织损伤。",
+      "C": "ABO 血型不合引起的血管内溶血属Ⅱ型超敏反应，红细胞大量溶解破坏。",
+      "D": "正确（本题选不包括的）。荨麻疹属典型的Ⅰ型超敏反应，主要表现为血管扩张与通透性增高所致的一过性水肿（风团），消退快、一般不造成器质性组织细胞损伤。",
+      "E": "肾小球肾炎（Ⅱ型或Ⅲ型）均可引起肾小球基底膜及实质的明显炎症损伤。"
+    }
+  },
+  {
+    "id": "X1",
+    "num": 1,
+    "type": "X",
+    "q": "超敏反应与正常适应性免疫应答的共同点是",
+    "options": {
+      "A": "防御性",
+      "B": "损伤性",
+      "C": "特异性",
+      "D": "记忆性",
+      "E": "遗传倾向性"
+    },
+    "answer": "CD",
+    "topics": [
+      "超敏反应概论",
+      "适应性免疫"
+    ],
+    "explanations": {
+      "A": "防御性是正常适应性免疫应答的生理特征，超敏反应主要表现为病理性损伤或功能紊乱。",
+      "B": "损伤性是超敏反应（病理性免疫应答）的特征，并非正常适应性免疫应答的共同点。",
+      "C": "正确。超敏反应本质上是异常的适应性免疫应答，针对特定抗原产生，具有高度特异性。",
+      "D": "正确。二者均涉及致敏阶段形成记忆 B/T 细胞，再次接触相同抗原时产生更迅速强烈的应答，具有记忆性。",
+      "E": "明显遗传倾向性主要见于Ⅰ型超敏反应等部分过敏性疾病，并非所有适应性免疫应答的普遍共同特征。"
+    }
+  },
+  {
+    "id": "X2",
+    "num": 2,
+    "type": "X",
+    "q": "有 IgE 参与的免疫过程包括",
+    "options": {
+      "A": "输血反应",
+      "B": "药物过敏性血小板减少",
+      "C": "支气管哮喘",
+      "D": "药物过敏性休克",
+      "E": "过敏性鼻炎"
+    },
+    "answer": "CDE",
+    "topics": [
+      "Ⅰ型超敏反应",
+      "IgE"
+    ],
+    "explanations": {
+      "A": "ABO 血型不合引起的输血反应由 IgM/IgG 抗体介导，属Ⅱ型超敏反应。",
+      "B": "药物过敏性血小板减少由 IgG/IgM 介导补体溶破与调理吞噬，属Ⅱ型超敏反应。",
+      "C": "正确。过敏性支气管哮喘是经典的呼吸道Ⅰ型超敏反应，由 IgE 介导。",
+      "D": "正确。药物过敏性休克（如青霉素休克）是经典的全身性Ⅰ型超敏反应，由 IgE 介导。",
+      "E": "正确。过敏性鼻炎是经典的呼吸道Ⅰ型超敏反应，由 IgE 介导。"
+    }
+  },
+  {
+    "id": "X3",
+    "num": 3,
+    "type": "X",
+    "q": "表达 IgE FcεRI 的细胞包括",
+    "options": {
+      "A": "肥大细胞",
+      "B": "巨噬细胞",
+      "C": "嗜碱性粒细胞",
+      "D": "嗜酸性粒细胞",
+      "E": "中性粒细胞"
+    },
+    "answer": "ACD",
+    "topics": [
+      "Ⅰ型超敏反应",
+      "FcεRI"
+    ],
+    "textbookNote": "注意：经典教科书中肥大细胞与嗜碱性粒细胞持续高表达 FcεRI；部分教材指出活化的嗜酸性粒细胞也可低水平/诱导表达 FcεRI，故原书标答为 ACD。",
+    "explanations": {
+      "A": "正确。肥大细胞是高亲和力 IgE 受体（FcεRI）的最典型高表达细胞。",
+      "B": "巨噬细胞主要表达低亲和力 IgE 受体（FcεRII / CD23），不常规表达 FcεRI。",
+      "C": "正确。嗜碱性粒细胞与肥大细胞一样持续高表达 FcεRI，是血液中的Ⅰ型核心效应细胞。",
+      "D": "正确。原书按教材口径认为嗜酸性粒细胞（尤其是活化状态）可表达 FcεRI，参与Ⅰ型超敏反应及抗蠕虫 ADCC。",
+      "E": "中性粒细胞主要表达 FcγR 与补体受体，不表达 FcεRI。"
+    }
+  },
+  {
+    "id": "X4",
+    "num": 4,
+    "type": "X",
+    "q": "能够引起速发型超敏反应的物质包括",
+    "options": {
+      "A": "破伤风抗毒素",
+      "B": "青霉素",
+      "C": "尘螨",
+      "D": "海产品",
+      "E": "花粉蛋白"
+    },
+    "answer": "ABCDE",
+    "topics": [
+      "Ⅰ型超敏反应",
+      "变应原"
+    ],
+    "explanations": {
+      "A": "正确。破伤风抗毒素（马血清）属于异种蛋白类变应原，可诱发过敏性休克。",
+      "B": "正确。青霉素是常见药物半抗原，可诱导产生特异性 IgE 引发速发型过敏性休克。",
+      "C": "正确。屋尘螨/粉尘螨排泄物蛋白是最常见的室内吸入性变应原，易诱发哮喘与过敏性鼻炎。",
+      "D": "正确。鱼虾蟹等海产品是常见的食入性变应原，可引起荨麻疹、过敏性胃肠炎甚至休克。",
+      "E": "正确。花粉蛋白是典型的季节性吸入性变应原，常引起过敏性鼻炎和支气管哮喘。"
+    }
+  },
+  {
+    "id": "X5",
+    "num": 5,
+    "type": "X",
+    "q": "下列哪些细胞可介导Ⅰ型超敏反应的生物活性介质的释放",
+    "options": {
+      "A": "肥大细胞",
+      "B": "巨噬细胞",
+      "C": "嗜碱性粒细胞",
+      "D": "嗜酸性粒细胞",
+      "E": "中性粒细胞"
+    },
+    "answer": "ACD",
+    "topics": [
+      "Ⅰ型超敏反应",
+      "参与细胞与抗体"
+    ],
+    "textbookNote": "原书 OCR 将题干“Ⅰ型”误识别为“Ｔ型”，已按印刷原意修正为“Ⅰ型”。",
+    "explanations": {
+      "A": "正确。肥大细胞脱颗粒释放组胺、激肽原酶、LTs、PGD2、PAF 等介质。",
+      "B": "巨噬细胞主要参与Ⅱ型调理吞噬和Ⅳ型迟发型超敏反应，不直接释放Ⅰ型介质。",
+      "C": "正确。嗜碱性粒细胞活化脱颗粒释放与肥大细胞相似的预存及新合成生物活性介质。",
+      "D": "正确。嗜酸性粒细胞受招募活化后可释放 LTC4、PAF 及 MBP、ECP 等毒性介质参与迟发相反应。",
+      "E": "中性粒细胞主要在Ⅲ型超敏反应中释放溶酶体酶损伤血管壁。"
+    }
+  },
+  {
+    "id": "X6",
+    "num": 6,
+    "type": "X",
+    "q": "预先合成并储存于颗粒中的生物活性介质是",
+    "options": {
+      "A": "组织胺",
+      "B": "激肽原酶",
+      "C": "白三烯",
+      "D": "PAF",
+      "E": "前列腺素 D2"
+    },
+    "answer": "AB",
+    "topics": [
+      "Ⅰ型超敏反应",
+      "生物活性介质"
+    ],
+    "explanations": {
+      "A": "正确。组织胺（组胺）是预先合成并储存在肥大细胞与嗜碱性粒细胞颗粒中的最主要活性介质。",
+      "B": "正确。激肽原酶（及胰蛋白酶、ECF-A 等）也属于预先合成储存于颗粒中的介质，脱颗粒后迅速释放。",
+      "C": "白三烯（LTs）是细胞活化后由花生四烯酸经脂氧合酶途径“新合成”的介质。",
+      "D": "PAF（血小板活化因子）是细胞活化后由膜磷脂代谢“新合成”的介质。",
+      "E": "前列腺素 D2（PGD2）是由花生四烯酸经环氧化酶途径“新合成”的介质。"
+    }
+  },
+  {
+    "id": "X7",
+    "num": 7,
+    "type": "X",
+    "q": "介导Ⅰ型超敏反应的新合成的介质包括",
+    "options": {
+      "A": "组织胺",
+      "B": "激肽原酶",
+      "C": "白三烯",
+      "D": "PAF",
+      "E": "前列腺素 D2"
+    },
+    "answer": "CDE",
+    "topics": [
+      "Ⅰ型超敏反应",
+      "生物活性介质"
+    ],
+    "explanations": {
+      "A": "组织胺属预先合成储存于颗粒中的介质。",
+      "B": "激肽原酶属预先合成储存于颗粒中的介质。",
+      "C": "正确。白三烯（LTs）是 IgE 交联活化后新合成的脂质介质，致支气管平滑肌强烈持久收缩。",
+      "D": "正确。PAF（血小板活化因子）是细胞活化后新合成的介质，活化血小板并增加血管通透性。",
+      "E": "正确。前列腺素 D2（PGD2）是花生四烯酸经环氧化酶途径新合成的介质。"
+    }
+  },
+  {
+    "id": "X8",
+    "num": 8,
+    "type": "X",
+    "q": "介导Ⅰ型超敏反应的迟发相反应的活性介质主要包括",
+    "options": {
+      "A": "组织胺",
+      "B": "激肽原酶",
+      "C": "白三烯",
+      "D": "PAF",
+      "E": "前列腺素 D2"
+    },
+    "answer": "CD",
+    "topics": [
+      "Ⅰ型超敏反应",
+      "迟发相反应"
+    ],
+    "textbookNote": "注意：部分教材将 PGD2 也列为新合成介质之一，但在本习题集标答中仅选 C（白三烯）、D（PAF）作为迟发相最主要代表介质。",
+    "explanations": {
+      "A": "组织胺属预存介质，释放快、灭活快，主要介导速发相反应。",
+      "B": "激肽原酶属预存颗粒介质，主要在速发相早期活化生成缓激肽。",
+      "C": "正确。白三烯（LTs）作用慢而持久，是迟发相支气管痉挛和黏液分泌增多的核心介质。",
+      "D": "正确。PAF 可趋化嗜酸性粒细胞等炎症细胞浸润并加重血管通透性增加，是迟发相的重要介质。",
+      "E": "原书标答未选 E（侧重 PGD2 相对作用偏早期且不如 LTs 与 PAF 在持续性迟发相典型）。"
+    }
+  },
+  {
+    "id": "X9",
+    "num": 9,
+    "type": "X",
+    "q": "在Ⅰ型超敏反应中，引起平滑肌收缩的活性介质包括",
+    "options": {
+      "A": "PGD2",
+      "B": "LTs",
+      "C": "PAF",
+      "D": "组胺",
+      "E": "缓激肽"
+    },
+    "answer": "ABDE",
+    "topics": [
+      "Ⅰ型超敏反应",
+      "生物活性介质"
+    ],
+    "explanations": {
+      "A": "正确。PGD2 可引起支气管平滑肌收缩、血管扩张。",
+      "B": "正确。LTs（白三烯）是使支气管平滑肌发生最强烈而持久收缩的介质。",
+      "C": "PAF 主要作用是活化聚集血小板、增加血管通透性和趋化白细胞，原书标答不列为主要平滑肌收缩介质。",
+      "D": "正确。组胺通过 H1 受体迅速引起支气管和胃肠道平滑肌痉挛收缩。",
+      "E": "正确。激肽原酶裂解血浆激肽原生成的缓激肽也能引起平滑肌收缩、血管扩张及通透性增加。"
+    }
+  },
+  {
+    "id": "X10",
+    "num": 10,
+    "type": "X",
+    "q": "Ⅰ型超敏反应中肥大细胞释放的活性介质可引起",
+    "options": {
+      "A": "毛细血管扩张",
+      "B": "血管通透性增加",
+      "C": "平滑肌收缩",
+      "D": "黏膜腺体分泌增加",
+      "E": "趋化作用"
+    },
+    "answer": "ABCDE",
+    "topics": [
+      "Ⅰ型超敏反应",
+      "生物活性介质"
+    ],
+    "explanations": {
+      "A": "正确。组胺、PGD2、缓激肽等引起小血管/毛细血管扩张，表现为红晕、充血甚至血压骤降。",
+      "B": "正确。介质引起血管内皮细胞收缩间隙增大，血浆外渗形成风团和水肿。",
+      "C": "正确。组胺、白三烯、PGD2 等引起支气管、胃肠道平滑肌痉挛收缩（如哮喘、腹痛腹泻）。",
+      "D": "正确。促使呼吸道和消化道黏膜腺体分泌亢进（流涕、痰多）。",
+      "E": "正确。ECF-A、LTB4、PAF 等具有趋化作用，募集嗜酸性粒细胞等参与迟发相反应。"
+    }
+  },
+  {
+    "id": "X11",
+    "num": 11,
+    "type": "X",
+    "q": "属于Ⅰ型超敏反应的疾病是",
+    "options": {
+      "A": "母胎 ABO 血型不合所致新生儿溶血症",
+      "B": "支气管哮喘",
+      "C": "接触性皮炎",
+      "D": "血清病",
+      "E": "青霉素过敏性休克"
+    },
+    "answer": "BE",
+    "topics": [
+      "Ⅰ型超敏反应",
+      "常见疾病"
+    ],
+    "explanations": {
+      "A": "母胎 ABO 血型不合所致新生儿溶血症属于Ⅱ型超敏反应。",
+      "B": "正确。过敏性支气管哮喘是典型的呼吸道Ⅰ型超敏反应。",
+      "C": "接触性皮炎是由 T 细胞介导的Ⅳ型超敏反应。",
+      "D": "血清病是中等大小免疫复合物沉积引起的全身性Ⅲ型超敏反应。",
+      "E": "正确。青霉素过敏性休克是最危急典型的全身性Ⅰ型超敏反应。"
+    }
+  },
+  {
+    "id": "X12",
+    "num": 12,
+    "type": "X",
+    "q": "在Ⅰ型超敏反应的防治中，使用肾上腺素的主要作用是",
+    "options": {
+      "A": "解除支气管痉挛",
+      "B": "扩张毛细血管",
+      "C": "激活腺苷酸环化酶，促进胞内 cAMP 的合成",
+      "D": "释放更多血管活性物质",
+      "E": "升高血压"
+    },
+    "answer": "ACE",
+    "topics": [
+      "Ⅰ型超敏反应",
+      "抢救药物"
+    ],
+    "explanations": {
+      "A": "正确。肾上腺素激动支气管平滑肌 β2 受体，迅速解除支气管痉挛、改善通气。",
+      "B": "恰恰相反，肾上腺素激动 α1 受体是“收缩”皮肤黏膜毛细血管和小动脉，减少渗出与水肿。",
+      "C": "正确。肾上腺素激动 β 受体激活腺苷酸环化酶（AC），提高胞内 cAMP 水平，抑制肥大细胞继续脱颗粒。",
+      "D": "cAMP 升高会“抑制”而非促进肥大细胞释放血管活性物质。",
+      "E": "正确。通过收缩小动脉及激动心脏 β1 受体增加心排血量，迅速升高血压纠正过敏性休克。"
+    }
+  },
+  {
+    "id": "X13",
+    "num": 13,
+    "type": "X",
+    "q": "异种免疫血清脱敏疗法的机制是",
+    "options": {
+      "A": "小剂量变应原只引起微量的生物活性介质的释放",
+      "B": "少量释放的介质迅速被灭活，不引起明显的临床症状",
+      "C": "短期内小剂量、多次注射逐渐消耗掉 IgE 及其致敏细胞",
+      "D": "IgE 及其致敏细胞耗尽，机体处于暂时脱敏状态",
+      "E": "此法只能用于对抗毒素过敏且又必须使用抗毒素的患者"
+    },
+    "answer": "ABCDE",
+    "topics": [
+      "Ⅰ型超敏反应",
+      "脱敏疗法"
+    ],
+    "explanations": {
+      "A": "正确。采用极小起始剂量注射，使每次交联脱颗粒释放的介质极少。",
+      "B": "正确。间隔 20～30 分钟让体内酶（如组胺酶）迅速灭活微量释放的介质，不引发休克症状。",
+      "C": "正确。通过短时间内多次递增注射逐步消耗肥大细胞表面结合的 IgE 和颗粒介质。",
+      "D": "正确。短期内致敏状态被暂时耗竭，患者获得短暂耐受以便输完治疗剂量抗毒素。",
+      "E": "正确。因仍有潜在风险且脱敏仅为暂时性，临床上仅用于抗毒素皮试阳性却必须抢救使用的患者。"
+    }
+  },
+  {
+    "id": "X14",
+    "num": 14,
+    "type": "X",
+    "q": "有助于Ⅰ型超敏反应疾病患者治疗的措施是",
+    "options": {
+      "A": "诱导 Th0 向 Th1 细胞分化",
+      "B": "减少 IL-4 的产生",
+      "C": "减少 IgE 类抗体的产生",
+      "D": "增加抗变应原的 IgG 抗体",
+      "E": "减少 IFN-γ 的产生"
+    },
+    "answer": "ABCD",
+    "topics": [
+      "Ⅰ型超敏反应",
+      "防治原则"
+    ],
+    "explanations": {
+      "A": "正确。诱导 Th0 向 Th1 分化可分泌 IFN-γ 拮抗 Th2 反应，纠正 Th1/Th2 失衡。",
+      "B": "正确。减少 IL-4 生成可从上游抑制 Th2 分化和 B 细胞 IgE 类别转换。",
+      "C": "正确。降低特异性 IgE 产生直接减少肥大细胞致敏。",
+      "D": "正确。增加特异性 IgG（封闭抗体）可抢先结合变应原，阻止其与致敏细胞上 IgE 结合。",
+      "E": "IFN-γ 是抑制 IgE 产生的保护性 Th1 细胞因子，减少 IFN-γ 反而会加重过敏。"
+    }
+  },
+  {
+    "id": "X15",
+    "num": 15,
+    "type": "X",
+    "q": "下列能通过下调 IgE 以治疗Ⅰ型超敏反应的是",
+    "options": {
+      "A": "IL-4",
+      "B": "可溶性 IL-4 受体",
+      "C": "IL-12",
+      "D": "IFN-γ",
+      "E": "葡萄糖酸钙"
+    },
+    "answer": "BCD",
+    "topics": [
+      "Ⅰ型超敏反应",
+      "防治新疗法"
+    ],
+    "explanations": {
+      "A": "IL-4 是诱导 B 细胞产生 IgE 的关键细胞因子，使用 IL-4 只会升高 IgE。",
+      "B": "正确。可溶性 IL-4 受体（sIL-4R）竞争性中和游离 IL-4，阻断其信号从而下调 IgE 生成。",
+      "C": "正确。IL-12 促进 Th0 向 Th1 分化并诱导产生 IFN-γ，进而抑制 Th2 及 IgE 产生。",
+      "D": "正确。IFN-γ 直接拮抗 IL-4 作用，抑制 B 细胞向 IgE 类别转换。",
+      "E": "葡萄糖酸钙主要通过降低毛细血管通透性减轻水肿渗出，不具有下调 IgE 的免疫调节作用。"
+    }
+  },
+  {
+    "id": "X16",
+    "num": 16,
+    "type": "X",
+    "q": "引起Ⅱ型超敏反应的抗体类型主要为",
+    "options": {
+      "A": "IgG",
+      "B": "IgM",
+      "C": "IgA",
+      "D": "IgD",
+      "E": "IgE"
+    },
+    "answer": "AB",
+    "topics": [
+      "Ⅱ型超敏反应",
+      "参与成分"
+    ],
+    "explanations": {
+      "A": "正确。IgG 是介导Ⅱ型超敏反应（激活补体、Fc 调理吞噬、ADCC）的主要抗体类型之一。",
+      "B": "正确。IgM 激活补体经典途径能力极强，亦是介导Ⅱ型超敏反应的主要抗体之一。",
+      "C": "IgA 不经经典途径激活补体，不作为Ⅱ型超敏反应主要抗体。",
+      "D": "IgD 不参与效应性超敏反应。",
+      "E": "IgE 介导的是Ⅰ型超敏反应。"
+    }
+  },
+  {
+    "id": "X17",
+    "num": 17,
+    "type": "X",
+    "q": "参与Ⅱ型超敏反应的细胞及分子是",
+    "options": {
+      "A": "补体",
+      "B": "巨噬细胞",
+      "C": "NK 细胞",
+      "D": "IgG",
+      "E": "IgM"
+    },
+    "answer": "ABCDE",
+    "topics": [
+      "Ⅱ型超敏反应",
+      "参与成分"
+    ],
+    "explanations": {
+      "A": "正确。补体通过经典途径激活形成 MAC 溶破靶细胞及通过 C3b 调理吞噬。",
+      "B": "正确。巨噬细胞借助 FcγR、CR1 发挥调理吞噬及 ADCC 作用。",
+      "C": "正确。NK 细胞借助 CD16（FcγRIII）发挥 ADCC 效应杀伤被 IgG 包被的靶细胞。",
+      "D": "正确。IgG 是Ⅱ型超敏反应最主要抗体之一，也可通过胎盘引发新生儿溶血。",
+      "E": "正确。IgM 与细胞表面抗原结合后高效激活补体经典途径溶解靶细胞。"
+    }
+  },
+  {
+    "id": "X18",
+    "num": 18,
+    "type": "X",
+    "q": "母胎 ABO 血型不符引起的新生儿溶血症",
+    "options": {
+      "A": "比母胎 Rh 血型不符引起的新生儿溶血症较常见",
+      "B": "症状较轻，通常可以自愈",
+      "C": "是由母体产生的针对血型抗原的 IgG 类抗体通过胎盘进入胎儿体内引起",
+      "D": "是由母体内 IgM 类天然血型抗体通过胎盘进入胎儿体内引起",
+      "E": "其发生机制属于Ⅱ型超敏反应"
+    },
+    "answer": "ABCE",
+    "topics": [
+      "Ⅱ型超敏反应",
+      "新生儿溶血症"
+    ],
+    "explanations": {
+      "A": "正确。ABO 血型不合在人群（尤其是 O 型母亲与 A/B 型胎儿）中发生率远高于 Rh 血型不合，甚至可在第一胎发生。",
+      "B": "正确。由于胎儿红细胞表面 A/B 抗原表达密度较低且部分被其他组织抗原结合，症状多较轻，多数可自愈或经光疗好转。",
+      "C": "正确。O 型母亲体内存在部分抗 A/B 的 IgG 类抗体，能通过胎盘进入胎儿循环结合胎儿红细胞致溶血。",
+      "D": "天然血型抗体主要为 IgM 类，分子量巨大，绝对不能通过胎盘屏障。",
+      "E": "正确。抗血型抗体与红细胞膜表面血型抗原结合致溶血，属经典Ⅱ型超敏反应。"
+    }
+  },
+  {
+    "id": "X19",
+    "num": 19,
+    "type": "X",
+    "q": "新生儿溶血症",
+    "options": {
+      "A": "发生于母亲为 Rh+ 而胎儿为 Rh- 的情况下",
+      "B": "发生于母亲 Rh- 而胎儿为 Rh+ 的情况下",
+      "C": "是由母体内的天然血型抗体通过胎盘进入胎儿体内引起",
+      "D": "是由母体内 IgG 类抗 Rh 抗体通过胎盘进入胎儿体内引起",
+      "E": "可于产后 72h 内给胎儿注射抗 Rh 抗体进行预防"
+    },
+    "answer": "BD",
+    "topics": [
+      "Ⅱ型超敏反应",
+      "新生儿溶血症"
+    ],
+    "explanations": {
+      "A": "胎儿为 Rh- 时红细胞缺乏 Rh 抗原，不会发生 Rh 溶血。",
+      "B": "正确。Rh- 母亲怀 Rh+ 胎儿（通常为第二次及以后妊娠）时易发生严重的新生儿溶血。",
+      "C": "天然血型抗体多为 IgM，不能通过胎盘；且 Rh 抗体不是天然抗体。",
+      "D": "正确。母体受致敏后产生 IgG 类抗 Rh 抗体，经胎盘进入胎儿破坏红细胞。",
+      "E": "错在对象：产后 72 小时内应给“母亲”（而非胎儿！）注射抗 Rh 抗体，以清除进入母体的胎儿红细胞、防止母体致敏。"
+    }
+  },
+  {
+    "id": "X20",
+    "num": 20,
+    "type": "X",
+    "q": "下列哪些条件下易形成中等大小的免疫复合物",
+    "options": {
+      "A": "可溶性抗原",
+      "B": "颗粒性抗原",
+      "C": "IgG 类抗体",
+      "D": "抗原略多于抗体",
+      "E": "中等亲和力的抗体"
+    },
+    "answer": "ACDE",
+    "topics": [
+      "Ⅲ型超敏反应",
+      "IC形成条件"
+    ],
+    "explanations": {
+      "A": "正确。Ⅲ型超敏反应由游离的可溶性抗原与抗体结合形成循环免疫复合物。",
+      "B": "颗粒性抗原（如细菌、细胞）易与抗体结合形成大块凝聚物并被吞噬清除，属Ⅱ型或正常免疫清除。",
+      "C": "正确。IgG（及 IgM）抗体能与抗原形成免疫复合物并激活补体经典途径。",
+      "D": "正确。当可溶性抗原略多于抗体（抗原轻度过剩）时，最易形成中等大小、不易被吞噬又不易排出的致病性 IC。",
+      "E": "正确。亲和力过高易形成大复合物迅速沉淀清除；中等亲和力抗体易形成持久循环的中等大小 IC。"
+    }
+  },
+  {
+    "id": "X21",
+    "num": 21,
+    "type": "X",
+    "q": "Ⅲ型超敏反应发生过程中，导致清除免疫复合物能力降低和沉积的因素包括",
+    "options": {
+      "A": "免疫复合物的量过大",
+      "B": "吞噬细胞吞噬功能缺陷",
+      "C": "血管通透性增加",
+      "D": "血管内高压",
+      "E": "血管内形成涡流"
+    },
+    "answer": "ABCDE",
+    "topics": [
+      "Ⅲ型超敏反应",
+      "IC沉积因素"
+    ],
+    "explanations": {
+      "A": "正确。生成的 IC 总量过多，超过单核吞噬细胞系统清除负荷。",
+      "B": "正确。单核吞噬细胞功能缺陷或补体缺乏均会导致 IC 清除障碍。",
+      "C": "正确。组胺等介质使血管内皮间隙增宽、通透性增高，促进 IC 渗出沉积于基底膜。",
+      "D": "正确。局部血管内高压（如肾小球毛细血管丛）促使 IC 易被滤过挤入基底膜沉积。",
+      "E": "正确。血管分叉及迂曲处易形成涡流，血流减缓有利于中等大小 IC 滞留沉积。"
+    }
+  },
+  {
+    "id": "X22",
+    "num": 22,
+    "type": "X",
+    "q": "参与Ⅲ型超敏反应的细胞和分子是",
+    "options": {
+      "A": "血小板",
+      "B": "IgG 和 IgM 类抗体",
+      "C": "补体",
+      "D": "NK 细胞",
+      "E": "中性粒细胞"
+    },
+    "answer": "ABCE",
+    "topics": [
+      "Ⅲ型超敏反应",
+      "参与成分"
+    ],
+    "explanations": {
+      "A": "正确。血小板受 PAF 激活后聚集形成微血栓，引起局部出血坏死。",
+      "B": "正确。IgG 和 IgM 与游离可溶性抗原结合形成致病性免疫复合物。",
+      "C": "正确。补体被经典途径激活生成 C3a、C5a，发挥增加血管通透性及趋化作用。",
+      "D": "NK 细胞主要参与Ⅱ型超敏反应的 ADCC 杀伤，不参与Ⅲ型超敏反应。",
+      "E": "正确。中性粒细胞被 C3a/C5a 趋化至沉积部位，释放溶酶体酶破坏血管壁。"
+    }
+  },
+  {
+    "id": "X23",
+    "num": 23,
+    "type": "X",
+    "q": "与免疫复合物型超敏反应发病有关的因素包括",
+    "options": {
+      "A": "血管活性物质的释放",
+      "B": "沉积的 IC 激活补体",
+      "C": "吞噬细胞释放过敏毒素",
+      "D": "中等分子大小 IC 的形成",
+      "E": "可通过攻膜复合体加重组织损伤"
+    },
+    "answer": "ABDE",
+    "topics": [
+      "Ⅲ型超敏反应",
+      "发生机制"
+    ],
+    "textbookNote": "注意：过敏毒素（C3a、C5a）实际上由补体经典途径激活裂解产生，而非吞噬细胞直接释放，故排除 C。",
+    "explanations": {
+      "A": "正确。肥大细胞/嗜碱性粒细胞释放组胺等血管活性胺增加通透性，利好 IC 沉积。",
+      "B": "正确。沉积的 IC 激活补体经典途径产生 C3a、C5a 等炎性介质。",
+      "C": "错误。过敏毒素是指补体裂解产物 C3a、C5a（部分教材含 C4a），并非吞噬细胞释放。",
+      "D": "正确。中等大小可溶性 IC 不易被吞噬也不易随尿排出，是发病前提。",
+      "E": "正确。经典途径补体激活最终可形成攻膜复合物（MAC），在一定程度上加重局部组织细胞损伤。"
+    }
+  },
+  {
+    "id": "X24",
+    "num": 24,
+    "type": "X",
+    "q": "中性粒细胞释放的可以加重Ⅲ型超敏反应组织损伤的酶包括",
+    "options": {
+      "A": "蛋白水解酶",
+      "B": "胶原酶",
+      "C": "弹性纤维酶",
+      "D": "激肽原酶",
+      "E": "C3 转化酶"
+    },
+    "answer": "ABC",
+    "topics": [
+      "Ⅲ型超敏反应",
+      "中性粒细胞"
+    ],
+    "explanations": {
+      "A": "正确。中性粒细胞溶酶体释放蛋白水解酶，直接降解血管基底膜蛋白。",
+      "B": "正确。胶原酶可降解基底膜和结缔组织中的胶原纤维。",
+      "C": "正确。弹性纤维酶破坏血管壁弹力纤维，加剧血管炎与局部出血。",
+      "D": "激肽原酶主要由肥大细胞和嗜碱性粒细胞脱颗粒释放。",
+      "E": "C3 转化酶（如 C4b2a、C3bBb）是补体系统自身活化形成的酶复合物，不由中性粒细胞释放。"
+    }
+  },
+  {
+    "id": "X25",
+    "num": 25,
+    "type": "X",
+    "q": "发病机制主要属于Ⅲ型超敏反应的疾病是",
+    "options": {
+      "A": "系统性红斑狼疮",
+      "B": "血清病",
+      "C": "肺出血-肾炎综合征",
+      "D": "Arthus 反应",
+      "E": "类风湿性关节炎"
+    },
+    "answer": "ABDE",
+    "topics": [
+      "Ⅲ型超敏反应",
+      "常见疾病"
+    ],
+    "explanations": {
+      "A": "正确。SLE 是经典的全身性Ⅲ型超敏反应（免疫复合物型自身免疫病）。",
+      "B": "正确。血清病是经典的全身性Ⅲ型超敏反应。",
+      "C": "肺出血-肾炎综合征（Goodpasture 综合征）由抗肾小球/肺泡基底膜自身 IgG 抗体介导，属于经典Ⅱ型超敏反应。",
+      "D": "正确。Arthus 反应是经典的实验性局部Ⅲ型超敏反应。",
+      "E": "正确。类风湿性关节炎（RA）关节滑膜内大量免疫复合物沉积致慢性滑膜炎，属Ⅲ型超敏反应相关疾病。"
+    }
+  },
+  {
+    "id": "X26",
+    "num": 26,
+    "type": "X",
+    "q": "参与Ⅳ型超敏反应的成分包括",
+    "options": {
+      "A": "T 细胞",
+      "B": "巨噬细胞",
+      "C": "细胞因子",
+      "D": "抗体",
+      "E": "补体"
+    },
+    "answer": "ABC",
+    "topics": [
+      "Ⅳ型超敏反应",
+      "参与成分"
+    ],
+    "explanations": {
+      "A": "正确。CD4+Th1 和 CD8+CTL 是Ⅳ型超敏反应的核心效应细胞。",
+      "B": "正确。巨噬细胞既可作 APC 提呈抗原，又可被 IFN-γ 活化成为主要组织损伤效应细胞。",
+      "C": "正确。IL-2、IFN-γ、TNF-α/β、MCP-1 等细胞因子驱动单个核细胞募集活化与肉芽肿形成。",
+      "D": "Ⅳ型超敏反应完全不依赖抗体。",
+      "E": "Ⅳ型超敏反应完全无补体参与。"
+    }
+  },
+  {
+    "id": "X27",
+    "num": 27,
+    "type": "X",
+    "q": "在Ⅳ型超敏反应，局部浸润的细胞主要是",
+    "options": {
+      "A": "单核/巨噬细胞",
+      "B": "淋巴细胞",
+      "C": "中性粒细胞",
+      "D": "嗜酸性粒细胞",
+      "E": "嗜碱性粒细胞"
+    },
+    "answer": "AB",
+    "topics": [
+      "Ⅳ型超敏反应",
+      "病理特征"
+    ],
+    "explanations": {
+      "A": "正确。单核/巨噬细胞是Ⅳ型超敏反应局部浸润的最主要效应细胞之一（可形成上皮样细胞和朗汉斯巨细胞）。",
+      "B": "正确。致敏淋巴细胞（T 细胞）与单核/巨噬细胞共同构成“单个核细胞浸润”典型病理像。",
+      "C": "中性粒细胞浸润是Ⅲ型超敏反应的特征。",
+      "D": "嗜酸性粒细胞浸润主要见于Ⅰ型迟发相及寄生虫感染。",
+      "E": "嗜碱性粒细胞主要参与Ⅰ型超敏反应。"
+    }
+  },
+  {
+    "id": "X28",
+    "num": 28,
+    "type": "X",
+    "q": "以下哪些免疫应答主要由细胞免疫介导",
+    "options": {
+      "A": "化妆品引起的接触性皮炎",
+      "B": "机体对某些寄生虫感染的免疫力",
+      "C": "肾移植排斥反应",
+      "D": "机体抗肿瘤免疫",
+      "E": "系统性红斑狼疮"
+    },
+    "answer": "ABCD",
+    "topics": [
+      "Ⅳ型超敏反应",
+      "细胞免疫"
+    ],
+    "explanations": {
+      "A": "正确。接触性皮炎属典型Ⅳ型（T 细胞介导）超敏反应。",
+      "B": "正确。对于某些胞内寄生原虫（如利什曼原虫）或形成肉芽肿的寄生虫（如血吸虫虫卵肉芽肿），细胞免疫起主要作用。",
+      "C": "正确。急性/慢性同种异体移植排斥反应主要由 T 细胞（CD4+、CD8+）介导。",
+      "D": "正确。机体抗肿瘤免疫以 CTL、Th1、NK 等细胞免疫机制为主。",
+      "E": "系统性红斑狼疮（SLE）主要由自身抗体及循环免疫复合物介导，属体液免疫型（Ⅲ型）。"
+    }
+  },
+  {
+    "id": "X29",
+    "num": 29,
+    "type": "X",
+    "q": "下列哪种疾病的发生与补体无关",
+    "options": {
+      "A": "输血反应",
+      "B": "药物过敏性血小板减少",
+      "C": "感染后肾小球肾炎",
+      "D": "血清过敏性休克",
+      "E": "接触性皮炎"
+    },
+    "answer": "DE",
+    "topics": [
+      "四型超敏反应比较",
+      "补体参与"
+    ],
+    "explanations": {
+      "A": "输血反应属Ⅱ型超敏反应，IgM/IgG 激活补体引发急性血管内溶血。",
+      "B": "药物过敏性血小板减少属Ⅱ型超敏反应，涉及补体溶解和 C3b 调理破坏血小板。",
+      "C": "链球菌感染后肾小球肾炎属Ⅲ型超敏反应，IC 激活补体造成肾小球炎症。",
+      "D": "正确。血清过敏性休克属Ⅰ型超敏反应，由 IgE 介导肥大细胞脱颗粒，与补体无关。",
+      "E": "正确。接触性皮炎属Ⅳ型超敏反应，由效应 T 细胞介导，与抗体和补体均无关。"
+    }
+  },
+  {
+    "id": "X30",
+    "num": 30,
+    "type": "X",
+    "q": "与补体有关的超敏反应性疾病包括",
+    "options": {
+      "A": "自身免疫性溶血性贫血",
+      "B": "系统性红斑狼疮",
+      "C": "链球菌感染后肾小球肾炎",
+      "D": "甲状腺功能亢进",
+      "E": "血小板减少性紫癜"
+    },
+    "answer": "ABCE",
+    "topics": [
+      "四型超敏反应比较",
+      "补体参与"
+    ],
+    "textbookNote": "原书 OCR 将选项 E“紫癜”误识别为“紫糠”，已按原意修正为“紫癜”。",
+    "explanations": {
+      "A": "正确。自身免疫性溶血性贫血（AIHA）属经典Ⅱ型超敏反应，明显激活补体。",
+      "B": "正确。SLE 属全身性Ⅲ型超敏反应，大量免疫复合物激活消耗补体。",
+      "C": "正确。链球菌感染后肾小球肾炎属Ⅲ型超敏反应，明显伴补体激活。",
+      "D": "甲状腺功能亢进（Graves 病）由刺激性抗 TSHR 自身抗体结合受体模拟 TSH 作用引起，不激活补体破坏甲状腺细胞。",
+      "E": "正确。特发性血小板减少性紫癜（ITP）属Ⅱ型超敏反应，抗血小板抗体激活补体破坏血小板。"
+    }
+  },
+  {
+    "id": "X31",
+    "num": 31,
+    "type": "X",
+    "q": "青霉素可能引起的超敏反应型别有",
+    "options": {
+      "A": "Ⅰ型超敏反应",
+      "B": "Ⅱ型超敏反应",
+      "C": "Ⅲ型超敏反应",
+      "D": "Ⅳ型超敏反应",
+      "E": "Ⅴ型超敏反应"
+    },
+    "answer": "ABCD",
+    "topics": [
+      "四型超敏反应比较",
+      "青霉素"
+    ],
+    "explanations": {
+      "A": "正确。青霉素最常见引起过敏性休克（Ⅰ型）。",
+      "B": "正确。青霉素吸附于红细胞/白细胞/血小板表面可引发溶血性贫血、血细胞减少（Ⅱ型）。",
+      "C": "正确。大剂量青霉素可形成循环免疫复合物引起血清病样反应（Ⅲ型）。",
+      "D": "正确。局部接触或致敏后可诱发接触性皮炎等药疹（Ⅳ型）。",
+      "E": "青霉素不引起针对细胞表面激素受体的刺激/阻断型（Ⅴ型）超敏反应。"
+    }
+  }
+];
+const TERMS = [
+  {
+    "t": "1. 变应原（allergen）",
+    "a": "是指能够选择性诱导机体产生特异性 IgE 类抗体的物质。据其进入机体途径可将之分为：吸入性变应原、食物性变应原、药物、动物血清等。（书本原参考答案）"
+  },
+  {
+    "t": "2. 超敏反应（hypersensitivity）",
+    "a": "是机体受到某些抗原持续刺激或同一抗原的再次刺激后，产生的一种以生理功能紊乱和/或组织细胞损伤为主要表现的病理性免疫反应。根据超敏反应的发生机制和临床特点，超敏反应分为Ⅰ型、Ⅱ型、Ⅲ型及Ⅳ型超敏反应。（书本原参考答案）"
+  },
+  {
+    "t": "3. 速发型超敏反应（immediate hypersensitivity）",
+    "a": "即Ⅰ型超敏反应。是指机体受到某些抗原刺激时，引起的由变应原特异性 IgE 抗体介导的、肥大细胞和/或嗜碱性粒细胞脱颗粒所释放的组胺等炎症介质所导致的，一种发生快消退亦快的免疫应答，表现为局部或全身的生理功能紊乱。通常在机体再次接触变应原后几个小时之内发生，具有明显个体差异和遗传倾向。（书本原参考答案）"
+  },
+  {
+    "t": "4. 细胞毒型超敏反应（cytotoxic type hypersensitivity）",
+    "a": "即Ⅱ型超敏反应，又称细胞溶解型超敏反应。是由 IgG 或 IgM 类抗体与靶细胞表面相应抗原结合后，在补体、吞噬细胞和 NK 细胞参与下，引发的以细胞溶解或组织损伤为主的病理性免疫反应。（书本原参考答案）"
+  },
+  {
+    "t": "5. 免疫复合物型超敏反应（immune complex type hypersensitivity）",
+    "a": "即Ⅲ型超敏反应，又称血管炎型超敏反应。是由抗原和抗体（IgG 或 IgM 类）结合后，形成中等大小的可溶性免疫复合物，沉积于局部或全身毛细血管基底膜后，激活补体，并在中性粒细胞、血小板、嗜碱性粒细胞等参与下，引起的以充血水肿、局部坏死和中性粒细胞浸润为主要特征的炎症反应和组织损伤。（书本原参考答案）"
+  },
+  {
+    "t": "6. Arthus 反应（Arthus reaction）",
+    "a": "是一种实验性局部Ⅲ型超敏反应。1903 年，Arthus 发现用马血清皮下反复免疫家兔，数周后，当再次注射马血清时，可在注射局部出现红肿、出血和坏死等剧烈炎症反应，这种现象被称为 Arthus 反应。（书本原参考答案）"
+  },
+  {
+    "t": "7. 迟发型超敏反应（delayed type hypersensitivity, DTH）",
+    "a": "即Ⅳ型超敏反应。是由效应 T 细胞（主要为 Th1 和 CTL）与特异性抗原结合后，引起以单个核细胞（单核/巨噬细胞、淋巴细胞）浸润和组织细胞损伤为主要特征的慢性炎症反应。Ⅳ型超敏反应发生较慢，通常在再次接触抗原后 24～72 小时出现炎症反应，因此称为迟发型超敏反应。Ⅳ型超敏反应的发生与抗体和补体无关，而与效应 T 细胞和单核/巨噬细胞及其产生的细胞因子有关。（书本原参考答案）"
+  },
+  {
+    "t": "8. 接触性皮炎（contact dermatitis）",
+    "a": "为典型的迟发型超敏反应。通常是由于接触小分子的半抗原物质，如油漆、染料、农药、化妆品和某些药物等引起。小分子半抗原与体内蛋白质结合形成完全抗原，经朗格汉斯细胞摄取、处理及提呈给 CD4+T 细胞，使其活化、分化为效应 T 细胞和记忆 T 细胞。机体再次接触相应抗原后刺激特异性记忆 T 细胞活化，以 Th1 细胞为主的效应 T 细胞产生 IFN-γ、IL-17 等细胞因子，进一步使皮肤角化细胞释放炎性细胞因子和趋化因子，诱导单核细胞移行并成熟为巨噬细胞，介导组织炎性损伤，皮肤局部出现红肿、皮疹和水疱，严重者可发生皮肤剥脱。（书本原参考答案）"
+  }
+];
+const ESSAYS = [
+  {
+    "t": "1. 试述Ⅰ型超敏反应的发生机制、常见疾病及防治原则。",
+    "a": "（1）发生机制：变应原刺激机体产生 IgE 类抗体。IgE 通过其 Fc 段结合在肥大细胞及嗜碱性粒细胞表面的 Fc 受体上，使肥大细胞或嗜碱性粒细胞致敏。相同变应原再次刺激机体，则与 IgE 特异性结合，使 IgE 受体交联引发细胞活化，引起细胞脱颗粒而释放生物活性介质。生物活性介质包括组胺、激肽原酶等预存介质以及 PGD2、LTs、PAF 等新合成介质。生物活性介质引起的生物学效应包括：引起平滑肌痉挛、使小血管扩张、通透性增高、促进腺细胞分泌增加、瘙痒等。\n（2）常见疾病：过敏性休克（药物过敏性休克、血清过敏性休克），呼吸道过敏反应（如哮喘、过敏性鼻炎），消化道过敏（如过敏性胃肠炎），皮肤过敏反应（如荨麻疹、湿疹等）。\n（3）防治原则：① 查明变应原（通过询问病史、皮肤试验等），避免再次接触。② 脱敏治疗，包括用于抗毒素过敏者的异种免疫血清脱敏疗法，以及对已经查明但又难以避免再次或多次接触的变应原的过敏患者的特异性变应原脱敏疗法。③ 药物防治，包括抑制生物活性介质合成和释放的药物、拮抗生物活性介质药物、对症治疗药物以及免疫新疗法。（书本原参考答案）"
+  },
+  {
+    "t": "2. 试述 Rh 血型不合导致的新生儿溶血症的发病机制及预防措施。",
+    "a": "此发病机制为Ⅱ型超敏反应。血型为 Rh- 的母亲由于输血、流产或正常分娩等原因接受 RBC 表面抗原（Rh+）刺激后，产生抗 Rh+ 抗体；此类血型抗体为 IgG 型，可通过胎盘；当体内产生抗 Rh+ 抗体的母亲再次怀孕，且胎儿血型为 Rh+ 时，母体内的抗 Rh+ 抗体便通过胎盘进入胎儿体内，与其 RBC 结合通过补体活化的经典途径及调理吞噬或 ADCC 作用使之溶解破坏，引起流产或发生新生儿溶血。\n预防措施：可在分娩后 72 小时内给母体注射抗 Rh+ 抗体，消除进入母体的 Rh+ 红细胞，防止母体致敏或产生抗 Rh+ 抗体（IgG）。（书本原参考答案）"
+  },
+  {
+    "t": "3. 试述Ⅲ型超敏反应的发生机制及常见疾病。",
+    "a": "（1）发生机制：① 免疫复合物的形成：Ⅲ型超敏反应的抗原为游离存在的可溶性抗原，抗体主要为 IgG 和 IgM，二者结合形成免疫复合物（IC）。中等大小的 IC 不易被清除并能在循环中长期存留，在一定条件下沉积于血管基底膜。② 免疫复合物的沉积：小/中等分子 IC 沉积在血管通透性增高、局部血压高或血流出现涡流的组织，如肾小球基底膜。③ 组织损伤：IC 沉积在血管壁，通过以下途径造成组织损伤：A. 补体的作用：IC 通过经典途径激活补体，产生裂解片段 C3a 和 C5a。C3a 和 C5a 与肥大细胞或嗜碱性粒细胞上的 C3a 和 C5a 受体结合，使其释放组胺等血管活性介质，使局部血管通透性增高，渗出增多，出现水肿。B. 中性粒细胞的作用：聚集的中性粒细胞在吞噬免疫复合物的同时，还释放许多溶酶体酶，水解血管及周围组织。C. 血小板的作用：肥大细胞或嗜碱性粒细胞活化释放的 PAF，可使局部血小板集聚、激活，促进血栓形成，引起局部出血、坏死。\n（2）常见疾病：血清病、链球菌感染后肾小球肾炎、类风湿性关节炎、SLE 等。（书本原参考答案）"
+  },
+  {
+    "t": "4. 在Ⅱ型和Ⅲ型超敏反应中，其参与因素、致病机制及特点有何异同，试举例说明。",
+    "a": "（1）相同点：都有 IgG 或 IgM 类抗体与补体参与。\n（2）不同点：① Ⅱ型超敏反应：抗体与靶细胞表面相应抗原结合后，在补体、MΦ、NK 参与下，引起细胞的溶解破坏。补体在该型疾病中的作用主要是破坏靶细胞。② Ⅲ型超敏反应：抗体与抗原结合成可溶性免疫复合物，IC 沉积于局部，通过补体、血小板、中性粒细胞引起组织损伤。补体的作用是促使肥大细胞或嗜碱性粒细胞等释放炎性介质，使毛细血管通透性增高，以及趋化中性粒细胞在 IC 沉积部位聚集。\n（3）举例：① Ⅱ型超敏反应性疾病如肺出血-肾炎综合征，该病产生针对基底膜抗原的自身 IgG 类抗体。肺泡基底膜和肾小球基底膜间有共同抗原，该抗体可与两种组织的基底膜结合，通过激活补体或调理促吞噬作用，导致肺出血和肾炎。② Ⅲ型超敏反应性疾病如链球菌感染后肾小球肾炎，链球菌感染后产生抗体，该抗体与链球菌可溶性抗原结合形成循环免疫复合物，沉积于肾小球基底膜，引起免疫复合物型肾炎。（书本原参考答案）"
+  },
+  {
+    "t": "5. 请以结核分枝杆菌感染为例，试述Ⅳ型超敏反应的发生机制。",
+    "a": "结核分枝杆菌属胞内寄生菌，其抗感染免疫机制以细胞免疫为主，其效应细胞为 Th1 和 CTL，通过激活的 Th1 细胞释放细胞因子，以激活巨噬细胞杀伤其胞内病原体，通过激活的 CTL 杀伤结核分枝杆菌感染的巨噬细胞。但是，由于结核分枝杆菌有其较为特殊的细胞壁等结构，能够抵抗巨噬细胞的杀伤，因结核分枝杆菌抗原不断刺激而被激活的 Th1 细胞释放 IFN-γ、TNF-α、LT-α 及 MCP-1 等细胞因子，引起以单个核细胞浸润（主要为淋巴细胞和单核/巨噬细胞）和组织损伤为主要特征的肉芽肿性炎症反应。Ⅳ型超敏反应发生较慢，通常在再次接触相同抗原后 24～72 小时出现炎症反应，故又称为迟发型超敏反应。此型超敏反应与抗体和补体无关，而与效应 T 细胞和单核/巨噬细胞及其产生的细胞因子或细胞毒性介质有关。（书本原参考答案）"
+  }
+];
+const ERR_TAG_OPTIONS = ["概念混淆", "审题失误", "漏选", "记忆模糊", "口径差异"];
+
+// =========================================================================
+// 2. 容错本地持久化与多轮次状态
+// =========================================================================
+function makeRound(id, name, poolIds) {
+  return {
+    id, name,
+    createdAt: Date.now(),
+    updatedAt: Date.now(),
+    poolIds: poolIds || QUESTIONS.map(q => q.id),
+    drafts: {},     // { qId: ["A"] }
+    elims: {},      // { qId: ["C"] }
+    results: {}     // { qId: { sel, status: 'ok'|'miss'|'err', ts } }
+  };
+}
+
+function emptyState() {
+  const r1 = makeRound("r1", "第 1 轮");
+  return {
+    version: 1,
+    theme: "light",
+    updatedAt: 0,
+    activeRoundId: r1.id,
+    rounds: [r1],
+    stars: [],
+    notes: {},        // { qId: "note text" }
+    errTags: {},      // { qId: ["概念混淆"] }
+    ansOverrides: {}  // { qId: ["B"] }
+  };
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return emptyState();
+    const p = JSON.parse(raw);
+    if (!p || !Array.isArray(p.rounds) || p.rounds.length === 0) return emptyState();
+    p.stars = Array.isArray(p.stars) ? p.stars : [];
+    p.notes = p.notes || {};
+    p.errTags = p.errTags || {};
+    p.ansOverrides = p.ansOverrides || {};
+    p.theme = p.theme === "dark" ? "dark" : "light";
+    p.rounds.forEach(r => {
+      r.drafts = r.drafts || {};
+      r.elims = r.elims || {};
+      r.results = r.results || {};
+      if (!Array.isArray(r.poolIds) || r.poolIds.length === 0) r.poolIds = QUESTIONS.map(q => q.id);
+    });
+    return p;
+  } catch (e) {
+    return emptyState();
+  }
+}
+
+function saveLocal() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {}
+}
+
+let state = loadState();
+let studyMode = "quiz";   // 'quiz' | 'review' | 'focus' | 'terms' | 'essay'
+let viewMode = "list";    // 'list' | 'single'
+let gridFilter = "all";
+let topicFilter = null;
+let focusQId = QUESTIONS[0].id;
+let editTargetQId = null;
+
+document.documentElement.setAttribute("data-theme", state.theme);
+
+function getRound() {
+  let r = state.rounds.find(x => x.id === state.activeRoundId);
+  if (!r) { r = state.rounds[0]; state.activeRoundId = r.id; }
+  return r;
+}
+
+function getAns(q) {
+  return (state.ansOverrides && state.ansOverrides[q.id]) ? state.ansOverrides[q.id] : q.ans;
+}
+
+function gradeQuestion(q, selected) {
+  const ans = getAns(q);
+  const selSet = new Set(selected || []);
+  const ansSet = new Set(ans);
+  if (q.type === "A") {
+    return (selSet.size === 1 && ansSet.has([...selSet][0])) ? "ok" : "err";
+  }
+  // X type strict grading: ok / miss / err
+  if (selSet.size === 0) return "err";
+  let hasWrong = false;
+  for (const k of selSet) if (!ansSet.has(k)) hasWrong = true;
+  if (hasWrong) return "err";
+  if (selSet.size === ansSet.size) return "ok";
+  return "miss";
+}
+
+function regradeAll() {
+  state.rounds.forEach(r => {
+    for (const [qid, res] of Object.entries(r.results || {})) {
+      const q = QUESTIONS.find(x => x.id === qid);
+      if (q) res.status = gradeQuestion(q, res.sel);
+    }
+  });
+}
+
+function getHistoryStats(qid) {
+  const seq = [];
+  let wrongCnt = 0;
+  let consecOk = 0;
+  state.rounds.forEach((r, idx) => {
+    const res = r.results[qid];
+    if (res) {
+      const label = res.status === "ok" ? "全对" : (res.status === "miss" ? "漏选" : "错选");
+      seq.push(`R${idx+1}${label}`);
+      if (res.status !== "ok") { wrongCnt++; consecOk = 0; }
+      else consecOk++;
+    }
+  });
+  return { seq, wrongCnt, consecOk };
+}
+
+function getVisibleQuestions() {
+  const r = getRound();
+  let list = QUESTIONS.filter(q => r.poolIds.includes(q.id));
+  if (studyMode === "focus") {
+    list = QUESTIONS.filter(q => {
+      const h = getHistoryStats(q.id);
+      return state.stars.includes(q.id) || h.wrongCnt > 0;
+    });
+  } else if (studyMode === "review") {
+    list = QUESTIONS;
+  }
+  if (topicFilter) {
+    list = list.filter(q => q.topics.includes(topicFilter));
+  }
+  return list;
+}
+
+// =========================================================================
+// 3. 同步状态与后台非阻塞云端连接（4秒超时，失败静默降级纯本地）
+// =========================================================================
+let fb = { ready: false, user: null, auth: null, db: null, fns: null };
+let syncTimer = null;
+
+function setSyncPill(kind, txt) {
+  const el = document.getElementById("syncPill");
+  el.className = "sync-pill" + (kind ? " " + kind : "");
+  el.textContent = txt;
+}
+
+function touchState() {
+  state.updatedAt = Date.now();
+  saveLocal();
+  if (fb.user && fb.db) {
+    setSyncPill("syncing", "🔄 同步中...");
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(() => pushCloud(), 700);
+  } else {
+    setSyncPill("", "📱 已暂存本地");
+  }
+}
+
+function totalAnsweredCount(st) {
+  return (st.rounds || []).reduce((s, r) => s + Object.keys(r.results || {}).length, 0);
+}
+
+function mergeStates(local, remote) {
+  const lc = totalAnsweredCount(local), rc = totalAnsweredCount(remote);
+  if (rc === 0 && lc > 0) return { merged: local, needPush: true };
+  if (lc === 0 && rc > 0) return { merged: remote, needPush: false };
+  const rMap = new Map();
+  (remote.rounds || []).forEach(r => rMap.set(r.id, JSON.parse(JSON.stringify(r))));
+  let needPush = false;
+  (local.rounds || []).forEach(lr => {
+    if (!rMap.has(lr.id)) {
+      rMap.set(lr.id, JSON.parse(JSON.stringify(lr)));
+      needPush = true;
+    } else {
+      const mr = rMap.get(lr.id);
+      mr.results = mr.results || {};
+      mr.drafts = mr.drafts || {};
+      mr.elims = mr.elims || {};
+      for (const [k, v] of Object.entries(lr.results || {})) {
+        if (!mr.results[k] || (v.ts || 0) > (mr.results[k].ts || 0)) {
+          mr.results[k] = v; needPush = true;
+        }
+      }
+      for (const [k, v] of Object.entries(lr.elims || {})) {
+        if (!mr.elims[k]) { mr.elims[k] = v; needPush = true; }
+      }
+    }
+  });
+  const stars = Array.from(new Set([...(remote.stars || []), ...(local.stars || [])]));
+  if (stars.length !== (remote.stars || []).length) needPush = true;
+  const notes = Object.assign({}, remote.notes || {}, local.notes || {});
+  const errTags = Object.assign({}, remote.errTags || {}, local.errTags || {});
+  const ansOverrides = Object.assign({}, remote.ansOverrides || {}, local.ansOverrides || {});
+  const rounds = Array.from(rMap.values()).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+  const useLocal = (local.updatedAt || 0) >= (remote.updatedAt || 0);
+  return {
+    merged: {
+      version: 1,
+      theme: local.theme,
+      updatedAt: Math.max(local.updatedAt || 0, remote.updatedAt || 0),
+      activeRoundId: useLocal ? local.activeRoundId : (remote.activeRoundId || rounds[0].id),
+      rounds, stars, notes, errTags, ansOverrides
+    },
+    needPush
+  };
+}
+
+async function pullCloud() {
+  if (!fb.user || !fb.db) return;
+  setSyncPill("syncing", "🔄 同步中...");
+  try {
+    const ref = fb.fns.doc(fb.db, "artifacts", APP_ID, "users", fb.user.uid, "progress", "state");
+    const snap = await Promise.race([
+      fb.fns.getDoc(ref),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 4000))
+    ]);
+    if (snap && snap.exists()) {
+      const remote = snap.data().payload;
+      if (remote) {
+        const { merged, needPush } = mergeStates(state, remote);
+        state = merged;
+        saveLocal();
+        renderAll();
+        if (needPush) await pushCloud();
+        else setSyncPill("ok", "☁️ 云端已保存");
+      }
+    } else {
+      await pushCloud();
+    }
+  } catch (e) {
+    setSyncPill("err", "⚠️ 同步失败·重试");
+  }
+}
+
+async function pushCloud() {
+  if (!fb.user || !fb.db) return;
+  try {
+    const ref = fb.fns.doc(fb.db, "artifacts", APP_ID, "users", fb.user.uid, "progress", "state");
+    await Promise.race([
+      fb.fns.setDoc(ref, {
+        payload: state,
+        totalAnswered: totalAnsweredCount(state),
+        updatedAt: fb.fns.serverTimestamp()
+      }, { merge: true }),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 4000))
+    ]);
+    setSyncPill("ok", "☁️ 云端已保存");
+  } catch (e) {
+    setSyncPill("err", "⚠️ 同步失败·重试");
+  }
+}
+
+async function initFirebaseBackground() {
+  try {
+    const loadWithTimeout = (url) => Promise.race([
+      import(url),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("cdn timeout")), 4000))
+    ]);
+    const [appMod, authMod, fsMod] = await Promise.all([
+      loadWithTimeout("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"),
+      loadWithTimeout("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js"),
+      loadWithTimeout("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js")
+    ]);
+    const app = appMod.initializeApp(FIREBASE_CONFIG);
+    fb.auth = authMod.getAuth(app);
+    fb.db = fsMod.getFirestore(app);
+    fb.fns = {
+      signInWithEmailAndPassword: authMod.signInWithEmailAndPassword,
+      createUserWithEmailAndPassword: authMod.createUserWithEmailAndPassword,
+      sendPasswordResetEmail: authMod.sendPasswordResetEmail,
+      signOut: authMod.signOut,
+      onAuthStateChanged: authMod.onAuthStateChanged,
+      doc: fsMod.doc,
+      getDoc: fsMod.getDoc,
+      setDoc: fsMod.setDoc,
+      serverTimestamp: fsMod.serverTimestamp
+    };
+    fb.ready = true;
+    fb.fns.onAuthStateChanged(fb.auth, async (u) => {
+      fb.user = u;
+      document.getElementById("btnAuth").textContent = u ? "已登录云端" : "云端登录";
+      if (u) await pullCloud();
+      else setSyncPill("", "📱 已暂存本地");
+    });
+  } catch (e) {
+    // Offline or blocked CDN: silently remain in pure localStorage mode
+    fb.ready = false;
+    setSyncPill("", "📱 已暂存本地");
+  }
+}
+
+// =========================================================================
+// 4. 渲染逻辑（首屏同步快渲染，零阻塞）
+// =========================================================================
+function escapeHtml(s) {
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+
+function renderTopStats() {
+  const r = getRound();
+  const total = r.poolIds.length;
+  const doneIds = r.poolIds.filter(id => r.results[id]);
+  const okCnt = doneIds.filter(id => r.results[id].status === "ok").length;
+  const missCnt = doneIds.filter(id => r.results[id].status === "miss").length;
+  const errCnt = doneIds.filter(id => r.results[id].status === "err").length;
+  const pct = total ? Math.round((doneIds.length / total) * 100) : 0;
+
+  document.getElementById("roundBadge").textContent = `${r.name} · ${doneIds.length}/${total}`;
+  document.getElementById("progFill").style.width = pct + "%";
+  document.getElementById("stDone").textContent = `${doneIds.length}/${total}`;
+  document.getElementById("stAcc").textContent = doneIds.length ? Math.round((okCnt / doneIds.length) * 100) + "%" : "-";
+  document.getElementById("stMiss").textContent = String(missCnt);
+  document.getElementById("stErr").textContent = String(errCnt);
+
+  // Rounds bar
+  const rb = document.getElementById("roundsBar");
+  rb.innerHTML = "";
+  state.rounds.forEach(rd => {
+    const d = rd.poolIds.filter(id => rd.results[id]);
+    const ok = d.filter(id => rd.results[id].status === "ok").length;
+    const acc = d.length ? Math.round((ok / d.length) * 100) + "%" : "未做";
+    const chip = document.createElement("button");
+    chip.className = "round-chip" + (rd.id === r.id ? " active" : "");
+    chip.textContent = `${rd.name} (${d.length}/${rd.poolIds.length} · ${acc})`;
+    chip.onclick = () => {
+      state.activeRoundId = rd.id;
+      touchState(); renderAll();
+    };
+    rb.appendChild(chip);
+  });
+
+  // Nav grid
+  const gn = document.getElementById("gridNav");
+  gn.innerHTML = "";
+  const poolQs = QUESTIONS.filter(q => r.poolIds.includes(q.id));
+  const filtered = poolQs.filter(q => {
+    const res = r.results[q.id];
+    if (gridFilter === "A") return q.type === "A";
+    if (gridFilter === "X") return q.type === "X";
+    if (gridFilter === "unanswered") return !res;
+    if (gridFilter === "wrong") return res && res.status !== "ok";
+    if (gridFilter === "star") return state.stars.includes(q.id);
+    return true;
+  });
+  filtered.forEach(q => {
+    const cell = document.createElement("button");
+    cell.className = "cell";
+    const res = r.results[q.id];
+    if (res) cell.classList.add(res.status);
+    if (state.stars.includes(q.id)) cell.classList.add("star");
+    if (q.id === focusQId) cell.classList.add("cur");
+    cell.textContent = q.id;
+    cell.onclick = () => {
+      focusQId = q.id;
+      if (studyMode === "terms" || studyMode === "essay") setMode("quiz");
+      renderAll();
+      setTimeout(() => {
+        const el = document.getElementById("qc_" + q.id);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 30);
+    };
+    gn.appendChild(cell);
+  });
+
+  // Topic stats
+  const tMap = {};
+  QUESTIONS.forEach(q => {
+    const h = getHistoryStats(q.id);
+    q.topics.forEach(t => {
+      if (!tMap[t]) tMap[t] = { total: 0, attempts: 0, errors: 0 };
+      tMap[t].total++;
+      state.rounds.forEach(rd => {
+        const rs = rd.results[q.id];
+        if (rs) {
+          tMap[t].attempts++;
+          if (rs.status !== "ok") tMap[t].errors++;
+        }
+      });
+    });
+  });
+  const ts = document.getElementById("topicStats");
+  ts.innerHTML = "";
+  Object.entries(tMap)
+    .sort((a, b) => b[1].errors - a[1].errors)
+    .forEach(([t, v]) => {
+      const row = document.createElement("div");
+      row.className = "topic-row";
+      const acc = v.attempts ? Math.round(((v.attempts - v.errors) / v.attempts) * 100) + "%" : "未测";
+      row.innerHTML = `<span><strong>${escapeHtml(t)}</strong> (${v.total}题)</span><span class="muted">错${v.errors} · ${acc}</span>`;
+      row.onclick = () => {
+        topicFilter = (topicFilter === t) ? null : t;
+        renderAll();
+      };
+      ts.appendChild(row);
+    });
+
+  // Filter banner
+  const fbEl = document.getElementById("filterBanner");
+  if (topicFilter) {
+    fbEl.classList.remove("hidden");
+    document.getElementById("filterBannerText").textContent = `当前筛选考点：${topicFilter}`;
+  } else {
+    fbEl.classList.add("hidden");
+  }
+}
+
+function buildQuestionCard(q) {
+  const r = getRound();
+  const res = r.results[q.id];
+  const ans = getAns(q);
+  const isReview = (studyMode === "review");
+  const showExp = !!res || isReview;
+  const sel = res ? res.sel : (r.drafts[q.id] || []);
+  const elims = r.elims[q.id] || [];
+  const isStar = state.stars.includes(q.id);
+  const hist = getHistoryStats(q.id);
+  const isOverride = !!state.ansOverrides[q.id];
+
+  const card = document.createElement("article");
+  card.className = "card q-card";
+  card.id = "qc_" + q.id;
+  if (q.id === focusQId) card.style.borderColor = "var(--primary)";
+
+  let statusBadge = "";
+  if (res) {
+    if (res.status === "ok") statusBadge = `<span class="badge b-ok">全对</span>`;
+    else if (res.status === "miss") statusBadge = `<span class="badge b-miss">漏选</span>`;
+    else statusBadge = `<span class="badge b-err">错选</span>`;
+  }
+  let histBadge = "";
+  if (hist.consecOk >= 2) histBadge = `<span class="badge b-ok">连对${hist.consecOk}次已掌握</span>`;
+  else if (hist.seq.length) histBadge = `<span class="badge">${hist.seq.join(" → ")}</span>`;
+  if (hist.wrongCnt >= 2) histBadge += `<span class="badge b-err">累计错${hist.wrongCnt}次</span>`;
+
+  const topicHtml = q.topics.map(t => `<span class="badge b-topic" data-topic="${escapeHtml(t)}">#${escapeHtml(t)}</span>`).join("");
+
+  let optsHtml = "";
+  ["A","B","C","D","E"].forEach(k => {
+    if (!q.options[k]) return;
+    const isSel = sel.includes(k);
+    const isAns = ans.includes(k);
+    const isElim = elims.includes(k);
+    let cls = "opt-btn";
+    if (showExp) {
+      if (isAns && (isSel || isReview)) cls += " c-ok";
+      else if (isAns && !isSel) cls += " c-miss";
+      else if (!isAns && isSel) cls += " c-err";
+    } else {
+      if (isSel) cls += " sel";
+    }
+    if (isElim && !showExp) cls += " elim";
+    optsHtml += `
+      <div class="opt-row">
+        <button class="${cls}" data-opt="${k}" ${showExp && !isReview ? "disabled" : ""}>
+          <span class="opt-k">${k}</span>
+          <span class="opt-txt">${escapeHtml(q.options[k])}</span>
+        </button>
+        ${!showExp ? `<button class="elim-btn ${isElim ? "on" : ""}" data-elim="${k}" title="排除选项 (Shift+${k})">✕</button>` : ""}
+      </div>
+    `;
+  });
+
+  let expHtml = "";
+  if (showExp) {
+    const sumCls = res ? res.status : "";
+    const sumTxt = res
+      ? (res.status === "ok" ? "✓ 全对" : (res.status === "miss" ? "△ 漏选（未选全正确答案）" : "✗ 错选（含多选或错项）"))
+      : "背题复盘模式";
+    const cards = ["A","B","C","D","E"].filter(k => q.options[k]).map(k => {
+      const isAns = ans.includes(k);
+      const isSel = sel.includes(k);
+      let badge = "";
+      let cardCls = "exp-card";
+      if (res) {
+        if (isAns && isSel) { badge = `<span class="tag-mini b-ok">已选且正确</span>`; cardCls += " is-ok"; }
+        else if (isAns && !isSel) { badge = `<span class="tag-mini b-miss">你漏选了</span>`; cardCls += " is-miss"; }
+        else if (!isAns && isSel) { badge = `<span class="tag-mini b-err">你误选了</span>`; cardCls += " is-err"; }
+        else { badge = `<span class="tag-mini badge">未选且非答案</span>`; }
+      } else {
+        if (isAns) { badge = `<span class="tag-mini b-ok">标准答案</span>`; cardCls += " is-ok"; }
+      }
+      return `
+        <div class="${cardCls}">
+          <div class="exp-card-head">
+            <span>${k}.</span>
+            ${badge}
+          </div>
+          <div>${escapeHtml(q.explanations[k] || "暂无解析")}</div>
+        </div>
+      `;
+    }).join("");
+
+    const vNote = q.verifyNote ? `<div class="note-box">${escapeHtml(q.verifyNote)}</div>` : "";
+    const tNote = q.textbookNote ? `<div class="tb-box">📘 教材口径提示：${escapeHtml(q.textbookNote)}</div>` : "";
+
+    const curTags = state.errTags[q.id] || [];
+    const tagsHtml = ERR_TAG_OPTIONS.map(tg => `<button class="err-tag ${curTags.includes(tg) ? "on" : ""}" data-etag="${tg}">${tg}</button>`).join("");
+    const noteVal = state.notes[q.id] || "";
+
+    expHtml = `
+      <div class="exp-wrap">
+        <div class="exp-summary ${sumCls}">
+          <span>${sumTxt}</span>
+          <span>标答：<strong>${ans.join("、")}</strong>${isOverride ? "（已手动修改）" : ""} ${res ? `｜ 你的选择：${sel.join("、") || "未选"}` : ""}</span>
+        </div>
+        ${vNote}${tNote}
+        <div class="exp-list">${cards}</div>
+        <div class="meta-editor">
+          <div class="err-tags"><span class="muted">错因标签：</span>${tagsHtml}</div>
+          <textarea data-note="${q.id}" placeholder="跨轮次个人笔记（自动保存）...">${escapeHtml(noteVal)}</textarea>
+        </div>
+      </div>
+    `;
+  }
+
+  card.innerHTML = `
+    <div class="q-head">
+      <div class="badges">
+        <span class="badge">${q.id}</span>
+        <span class="badge ${q.type === "A" ? "b-a" : "b-x"}">${q.type === "A" ? "A型单选" : "X型多选"}</span>
+        ${statusBadge}
+        ${histBadge}
+        ${topicHtml}
+      </div>
+      <div class="row-wrap">
+        <button class="btn" data-edit-ans="${q.id}" title="手动修改本题标答">改标答</button>
+        <button class="btn ${isStar ? "b-star" : ""}" data-star="${q.id}" title="收藏为重点 (F)">${isStar ? "★ 重点" : "☆ 重点"}</button>
+      </div>
+    </div>
+    <div class="q-stem">${q.num}. ${escapeHtml(q.q)}</div>
+    <div class="opts">${optsHtml}</div>
+    ${!showExp ? `
+      <div class="q-foot">
+        <span class="muted">已选：<strong>${sel.length ? [...sel].sort().join("、") : "未选"}</strong></span>
+        <button class="btn btn-p" data-submit="${q.id}" ${sel.length === 0 ? "disabled" : ""}>提交本题</button>
+      </div>
+    ` : (res ? `
+      <div class="q-foot" style="justify-content:flex-end;">
+        <button class="btn" data-redo="${q.id}">重做本题（本轮）</button>
+      </div>
+    ` : "")}
+    ${expHtml}
+  `;
+
+  // Bind events
+  card.addEventListener("click", () => { focusQId = q.id; });
+  card.querySelectorAll("[data-topic]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const t = b.dataset.topic;
+      topicFilter = (topicFilter === t) ? null : t;
+      renderAll();
+    };
+  });
+  card.querySelectorAll("[data-opt]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      if (res || isReview) return;
+      const k = b.dataset.opt;
+      r.drafts[q.id] = r.drafts[q.id] || [];
+      if (q.type === "A") {
+        r.drafts[q.id] = [k];
+      } else {
+        const s = new Set(r.drafts[q.id]);
+        if (s.has(k)) s.delete(k); else s.add(k);
+        r.drafts[q.id] = Array.from(s).sort();
+      }
+      touchState(); renderAll();
+    };
+  });
+  card.querySelectorAll("[data-elim]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const k = b.dataset.elim;
+      const s = new Set(r.elims[q.id] || []);
+      if (s.has(k)) s.delete(k); else s.add(k);
+      r.elims[q.id] = Array.from(s);
+      touchState(); renderAll();
+    };
+  });
+  const subBtn = card.querySelector("[data-submit]");
+  if (subBtn) subBtn.onclick = (e) => {
+    e.stopPropagation();
+    submitQuestion(q.id);
+  };
+  const redoBtn = card.querySelector("[data-redo]");
+  if (redoBtn) redoBtn.onclick = (e) => {
+    e.stopPropagation();
+    delete r.results[q.id];
+    touchState(); renderAll();
+  };
+  card.querySelector("[data-star]").onclick = (e) => {
+    e.stopPropagation();
+    const idx = state.stars.indexOf(q.id);
+    if (idx >= 0) state.stars.splice(idx, 1); else state.stars.push(q.id);
+    touchState(); renderAll();
+  };
+  card.querySelector("[data-edit-ans]").onclick = (e) => {
+    e.stopPropagation();
+    openEditAnsModal(q);
+  };
+  card.querySelectorAll("[data-etag]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const tg = b.dataset.etag;
+      const s = new Set(state.errTags[q.id] || []);
+      if (s.has(tg)) s.delete(tg); else s.add(tg);
+      state.errTags[q.id] = Array.from(s);
+      touchState(); renderAll();
+    };
+  });
+  const ta = card.querySelector("[data-note]");
+  if (ta) {
+    ta.oninput = () => {
+      state.notes[q.id] = ta.value;
+      touchState();
+    };
+  }
+  return card;
+}
+
+function submitQuestion(qid) {
+  const r = getRound();
+  const q = QUESTIONS.find(x => x.id === qid);
+  if (!q) return;
+  const picked = r.drafts[qid] || [];
+  if (picked.length === 0) return;
+  r.results[qid] = {
+    sel: [...picked].sort(),
+    status: gradeQuestion(q, picked),
+    ts: Date.now()
+  };
+  delete r.drafts[qid];
+  r.updatedAt = Date.now();
+  touchState();
+  renderAll();
+}
+
+function renderMainArea() {
+  const qa = document.getElementById("quizArea");
+  const sa = document.getElementById("studyArea");
+  const sn = document.getElementById("singleNav");
+
+  if (studyMode === "terms" || studyMode === "essay") {
+    qa.classList.add("hidden"); sn.classList.add("hidden");
+    sa.classList.remove("hidden");
+    const items = studyMode === "terms" ? TERMS : ESSAYS;
+    sa.innerHTML = `<strong style="display:block;margin-bottom:10px;">${studyMode === "terms" ? "一、名词解释（8 题）" : "三、问答题（5 题）"}</strong>` +
+      items.map(it => `<div class="study-item"><div class="study-q">${escapeHtml(it.t)}</div><div class="study-a">${escapeHtml(it.a)}</div></div>`).join("");
+    return;
+  }
+
+  sa.classList.add("hidden");
+  qa.classList.remove("hidden");
+  qa.innerHTML = "";
+  const list = getVisibleQuestions();
+
+  if (list.length === 0) {
+    qa.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);padding:32px;">当前筛选/模式下暂无题目</div>`;
+    sn.classList.add("hidden");
+    return;
+  }
+
+  if (viewMode === "single") {
+    sn.classList.remove("hidden");
+    let idx = list.findIndex(q => q.id === focusQId);
+    if (idx < 0) { idx = 0; focusQId = list[0].id; }
+    qa.appendChild(buildQuestionCard(list[idx]));
+    document.getElementById("singlePos").textContent = `${idx + 1} / ${list.length}`;
+    document.getElementById("btnPrev").disabled = idx === 0;
+    document.getElementById("btnNext").disabled = idx === list.length - 1;
+  } else {
+    sn.classList.add("hidden");
+    list.forEach(q => qa.appendChild(buildQuestionCard(q)));
+  }
+}
+
+function renderAll() {
+  document.querySelectorAll("#modeSeg [data-mode]").forEach(b => {
+    b.classList.toggle("btn-active", b.dataset.mode === studyMode);
+  });
+  document.getElementById("btnViewToggle").textContent = viewMode === "list" ? "切换单题专注" : "切换整卷列表";
+  renderTopStats();
+  renderMainArea();
+}
+
+function setMode(m) {
+  studyMode = m;
+  renderAll();
+}
+
+// =========================================================================
+// 5. 交互事件与弹窗逻辑
+// =========================================================================
+document.getElementById("btnTheme").onclick = () => {
+  state.theme = state.theme === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", state.theme);
+  touchState();
+};
+
+document.getElementById("modeSeg").onclick = (e) => {
+  const b = e.target.closest("[data-mode]");
+  if (b) setMode(b.dataset.mode);
+};
+
+document.getElementById("btnViewToggle").onclick = () => {
+  viewMode = viewMode === "list" ? "single" : "list";
+  renderAll();
+};
+
+document.getElementById("btnPanelStats").onclick = () => {
+  document.getElementById("statsPanel").classList.toggle("hidden");
+};
+document.getElementById("btnCloseStats").onclick = () => {
+  document.getElementById("statsPanel").classList.add("hidden");
+};
+document.getElementById("btnClearFilter").onclick = () => {
+  topicFilter = null; renderAll();
+};
+
+document.getElementById("gridFilter").onclick = (e) => {
+  const b = e.target.closest("[data-gf]");
+  if (!b) return;
+  gridFilter = b.dataset.gf;
+  document.querySelectorAll("#gridFilter [data-gf]").forEach(x => x.classList.toggle("btn-active", x === b));
+  renderTopStats();
+};
+
+document.getElementById("btnSubmitAll").onclick = () => {
+  const r = getRound();
+  let count = 0;
+  r.poolIds.forEach(id => {
+    if (!r.results[id] && r.drafts[id] && r.drafts[id].length > 0) {
+      const q = QUESTIONS.find(x => x.id === id);
+      r.results[id] = { sel: [...r.drafts[id]].sort(), status: gradeQuestion(q, r.drafts[id]), ts: Date.now() };
+      delete r.drafts[id];
+      count++;
+    }
+  });
+  if (count > 0) { touchState(); renderAll(); }
+  else alert("当前没有已勾选但未提交的题目。");
+};
+
+document.getElementById("btnPrev").onclick = () => {
+  const list = getVisibleQuestions();
+  const idx = list.findIndex(q => q.id === focusQId);
+  if (idx > 0) { focusQId = list[idx - 1].id; renderAll(); window.scrollTo(0, 0); }
+};
+document.getElementById("btnNext").onclick = () => {
+  const list = getVisibleQuestions();
+  const idx = list.findIndex(q => q.id === focusQId);
+  if (idx < list.length - 1) { focusQId = list[idx + 1].id; renderAll(); window.scrollTo(0, 0); }
+};
+
+// Modals open/close
+document.querySelectorAll("[data-close]").forEach(b => {
+  b.onclick = () => document.getElementById(b.dataset.close).classList.remove("open");
+});
+document.querySelectorAll(".modal-bg").forEach(bg => {
+  bg.addEventListener("click", (e) => { if (e.target === bg) bg.classList.remove("open"); });
+});
+
+// New Round
+document.getElementById("btnNewRound").onclick = () => {
+  document.getElementById("newRoundModal").classList.add("open");
+};
+document.getElementById("btnConfirmNewRound").onclick = () => {
+  const scope = document.querySelector('input[name="rscope"]:checked').value;
+  let ids = QUESTIONS.map(q => q.id);
+  if (scope === "wrong") {
+    ids = QUESTIONS.filter(q => getHistoryStats(q.id).wrongCnt > 0).map(q => q.id);
+  } else if (scope === "x_miss_err") {
+    ids = QUESTIONS.filter(q => q.type === "X" && getHistoryStats(q.id).wrongCnt > 0).map(q => q.id);
+  } else if (scope === "star") {
+    ids = QUESTIONS.filter(q => state.stars.includes(q.id)).map(q => q.id);
+  } else if (scope === "smart") {
+    ids = QUESTIONS.filter(q => {
+      const h = getHistoryStats(q.id);
+      return h.wrongCnt > 0 || state.stars.includes(q.id) || h.consecOk < 2;
+    }).map(q => q.id);
+  }
+  if (ids.length === 0) {
+    alert("该筛选范围内暂时没有符合条件的题目，请换个范围。");
+    return;
+  }
+  const n = state.rounds.length + 1;
+  const nr = makeRound("r" + Date.now(), `第 ${n} 轮`, ids);
+  state.rounds.push(nr);
+  state.activeRoundId = nr.id;
+  focusQId = ids[0];
+  studyMode = "quiz";
+  document.getElementById("newRoundModal").classList.remove("open");
+  touchState(); renderAll(); window.scrollTo(0, 0);
+};
+
+// Edit Single Answer
+function openEditAnsModal(q) {
+  editTargetQId = q.id;
+  document.getElementById("editAnsTitle").textContent = `修改 ${q.id} 标答（${q.type === "A" ? "单选" : "多选"}）`;
+  const cur = getAns(q);
+  const box = document.getElementById("editAnsChecks");
+  box.innerHTML = ["A","B","C","D","E"].filter(k => q.options[k]).map(k => `
+    <label class="round-chip"><input type="${q.type === "A" ? "radio" : "checkbox"}" name="edans" value="${k}" ${cur.includes(k) ? "checked" : ""}> ${k}</label>
+  `).join("");
+  document.getElementById("editAnsModal").classList.add("open");
+}
+document.getElementById("btnSaveSingleAns").onclick = () => {
+  const picked = Array.from(document.querySelectorAll('input[name="edans"]:checked')).map(x => x.value).sort();
+  if (!picked.length) return alert("请至少勾选 1 个正确选项。");
+  state.ansOverrides[editTargetQId] = picked;
+  regradeAll();
+  document.getElementById("editAnsModal").classList.remove("open");
+  touchState(); renderAll();
+};
+
+// Backup / Bulk Answers / Markdown / Clear
+document.getElementById("btnPanelBackup").onclick = () => {
+  document.getElementById("backupModal").classList.add("open");
+};
+document.getElementById("btnExportJson").onclick = () => {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `${STORAGE_KEY}_backup.json`;
+  a.click();
+};
+document.getElementById("importJsonFile").onchange = (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    try {
+      const p = JSON.parse(rd.result);
+      if (!p || !Array.isArray(p.rounds)) throw new Error("格式无效");
+      state = p;
+      regradeAll();
+      touchState(); renderAll();
+      alert("导入成功！");
+    } catch (err) {
+      alert("导入失败：" + err.message);
+    }
+  };
+  rd.readAsText(file);
+};
+document.getElementById("btnApplyBulkAns").onclick = () => {
+  const raw = document.getElementById("bulkAnsInput").value.trim();
+  const tokens = raw.split(/\s+/).filter(Boolean);
+  let ok = 0;
+  tokens.forEach(tok => {
+    const m = tok.match(/^([AX]\d+)[:=：]([A-E]+)$/i);
+    if (m) {
+      const id = m[1].toUpperCase();
+      const q = QUESTIONS.find(x => x.id === id);
+      if (q) {
+        state.ansOverrides[id] = Array.from(new Set(m[2].toUpperCase().split(""))).sort();
+        ok++;
+      }
+    }
+  });
+  regradeAll();
+  touchState(); renderAll();
+  document.getElementById("bulkAnsMsg").textContent = `已更新 ${ok} 题标答`;
+};
+document.getElementById("btnResetAnsOverrides").onclick = () => {
+  state.ansOverrides = {};
+  regradeAll();
+  touchState(); renderAll();
+  document.getElementById("bulkAnsMsg").textContent = "已恢复默认标答";
+};
+
+document.getElementById("btnGenMd").onclick = () => {
+  const lines = [`# 免疫-15章-超敏反应 · 复盘报告`, ""];
+  lines.push("## 各轮战绩");
+  state.rounds.forEach(r => {
+    const d = r.poolIds.filter(id => r.results[id]);
+    const ok = d.filter(id => r.results[id].status === "ok").length;
+    lines.push(`- ${r.name}：${d.length}/${r.poolIds.length} 题，全对 ${ok}（${d.length ? Math.round(ok/d.length*100) : 0}%）`);
+  });
+  lines.push("", "## 错题 / 漏选 / 重点题汇总");
+  QUESTIONS.forEach(q => {
+    const h = getHistoryStats(q.id);
+    const st = state.stars.includes(q.id);
+    const note = state.notes[q.id] || "";
+    const tags = (state.errTags[q.id] || []).join("、");
+    if (h.wrongCnt > 0 || st || note) {
+      lines.push(`- **${q.id}** ${q.q}｜标答：**${getAns(q).join("")}**｜${h.seq.join(" → ") || "未做"}${st ? " ★重点" : ""}${tags ? `｜错因：${tags}` : ""}${note ? `\n  笔记：${note}` : ""}`);
+    }
+  });
+  const md = lines.join("\n");
+  const ta = document.getElementById("mdPreview");
+  ta.value = md; ta.classList.remove("hidden");
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(md).then(() => alert("已复制 Markdown 复盘报告到剪贴板！")).catch(() => { ta.select(); });
+  } else {
+    ta.select();
+  }
+};
+
+document.getElementById("btnAskClear").onclick = () => {
+  document.getElementById("clearConfirmModal").classList.add("open");
+};
+document.getElementById("btnDoClear").onclick = () => {
+  state = emptyState();
+  touchState();
+  document.getElementById("clearConfirmModal").classList.remove("open");
+  document.getElementById("backupModal").classList.remove("open");
+  focusQId = QUESTIONS[0].id;
+  renderAll();
+};
+
+// Sync Pill & Auth Modal
+document.getElementById("syncPill").onclick = () => {
+  if (fb.user) pullCloud();
+  else openAuthModal();
+};
+document.getElementById("btnAuth").onclick = openAuthModal;
+let authMode = "login";
+function setAuthMode(mode) {
+  authMode = mode;
+  document.getElementById("authErr").classList.add("hidden");
+  document.getElementById("authOk").classList.add("hidden");
+  document.getElementById("tabLogin").classList.toggle("btn-active", mode === "login");
+  document.getElementById("tabSignup").classList.toggle("btn-active", mode === "signup");
+  document.getElementById("authResetRow").classList.toggle("hidden", mode !== "login");
+  document.getElementById("btnLoginSubmit").textContent = mode === "login" ? "登录同步" : "注册并登录";
+  document.getElementById("authPass").setAttribute("autocomplete", mode === "login" ? "current-password" : "new-password");
+}
+function formatAuthErr(err) {
+  const map = {
+    "auth/invalid-credential": "邮箱或密码不正确，请检查后再试。",
+    "auth/user-not-found": "该邮箱尚未注册，请切换到「注册新账号」。",
+    "auth/wrong-password": "密码不正确，如忘记可点下方重置密码。",
+    "auth/email-already-in-use": "该邮箱已经注册过，请直接切换到「登录」。",
+    "auth/weak-password": "密码至少需要 6 位。",
+    "auth/invalid-email": "邮箱格式不正确。",
+    "auth/too-many-requests": "操作太频繁，请稍后再试。"
+  };
+  return map[err && err.code] || (err && (err.message || err.code)) || "未知错误";
+}
+document.getElementById("tabLogin").onclick = () => setAuthMode("login");
+document.getElementById("tabSignup").onclick = () => setAuthMode("signup");
+document.getElementById("btnResetPass").onclick = async () => {
+  const errEl = document.getElementById("authErr");
+  const okEl = document.getElementById("authOk");
+  errEl.classList.add("hidden"); okEl.classList.add("hidden");
+  if (!fb.ready) {
+    errEl.textContent = "当前环境无法连接云端，请检查网络后再试。";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  const email = document.getElementById("authEmail").value.trim();
+  if (!email) {
+    errEl.textContent = "请先在上方填写你的邮箱地址。";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  try {
+    await fb.fns.sendPasswordResetEmail(fb.auth, email);
+    okEl.textContent = "重置密码邮件已发送至 " + email + "（请留意垃圾箱）。";
+    okEl.classList.remove("hidden");
+  } catch (err) {
+    errEl.textContent = "发送失败：" + formatAuthErr(err);
+    errEl.classList.remove("hidden");
+  }
+};
+function openAuthModal() {
+  document.getElementById("authErr").classList.add("hidden");
+  document.getElementById("authOk").classList.add("hidden");
+  if (fb.user) {
+    document.getElementById("authTabs").classList.add("hidden");
+    document.getElementById("authForm").classList.add("hidden");
+    document.getElementById("authSignedIn").classList.remove("hidden");
+    document.getElementById("authUserLabel").textContent = fb.user.email || fb.user.uid;
+  } else {
+    setAuthMode("login");
+    document.getElementById("authTabs").classList.remove("hidden");
+    document.getElementById("authForm").classList.remove("hidden");
+    document.getElementById("authSignedIn").classList.add("hidden");
+  }
+  document.getElementById("authModal").classList.add("open");
+}
+document.getElementById("authForm").onsubmit = async (e) => {
+  e.preventDefault();
+  const errEl = document.getElementById("authErr");
+  const okEl = document.getElementById("authOk");
+  errEl.classList.add("hidden"); okEl.classList.add("hidden");
+  if (!fb.ready) {
+    errEl.textContent = "当前环境无法连接 Firebase 云端（离线或网络受限），已自动使用本地存储模式。";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  const email = document.getElementById("authEmail").value.trim();
+  const pass = document.getElementById("authPass").value;
+  const btn = document.getElementById("btnLoginSubmit");
+  btn.disabled = true; btn.textContent = authMode === "login" ? "登录中..." : "注册中...";
+  try {
+    if (authMode === "login") {
+      await fb.fns.signInWithEmailAndPassword(fb.auth, email, pass);
+    } else {
+      await fb.fns.createUserWithEmailAndPassword(fb.auth, email, pass);
+    }
+    document.getElementById("authPass").value = "";
+    document.getElementById("authModal").classList.remove("open");
+  } catch (err) {
+    errEl.textContent = (authMode === "login" ? "登录失败：" : "注册失败：") + formatAuthErr(err);
+    errEl.classList.remove("hidden");
+  } finally {
+    btn.disabled = false; btn.textContent = authMode === "login" ? "登录同步" : "注册并登录";
+  }
+};
+document.getElementById("btnLogout").onclick = async () => {
+  if (fb.ready) await fb.fns.signOut(fb.auth);
+  document.getElementById("authModal").classList.remove("open");
+};
+
+// Desktop Shortcuts
+window.addEventListener("keydown", (e) => {
+  if (document.querySelector(".modal-bg.open")) return;
+  if (["INPUT","TEXTAREA","SELECT"].includes(e.target.tagName)) return;
+  if (studyMode === "terms" || studyMode === "essay") return;
+  const q = QUESTIONS.find(x => x.id === focusQId);
+  if (!q) return;
+  const r = getRound();
+  const k = e.key.toUpperCase();
+  if (["A","B","C","D","E"].includes(k) && q.options[k]) {
+    if (e.shiftKey) {
+      if (!r.results[q.id]) {
+        const s = new Set(r.elims[q.id] || []);
+        if (s.has(k)) s.delete(k); else s.add(k);
+        r.elims[q.id] = Array.from(s);
+        touchState(); renderAll();
+      }
+    } else if (!r.results[q.id] && studyMode !== "review") {
+      r.drafts[q.id] = r.drafts[q.id] || [];
+      if (q.type === "A") r.drafts[q.id] = [k];
+      else {
+        const s = new Set(r.drafts[q.id]);
+        if (s.has(k)) s.delete(k); else s.add(k);
+        r.drafts[q.id] = Array.from(s).sort();
+      }
+      touchState(); renderAll();
+    }
+  } else if (k === "F") {
+    const idx = state.stars.indexOf(q.id);
+    if (idx >= 0) state.stars.splice(idx, 1); else state.stars.push(q.id);
+    touchState(); renderAll();
+  } else if (e.key === "Enter") {
+    if (!r.results[q.id] && (r.drafts[q.id] || []).length) submitQuestion(q.id);
+    else if (viewMode === "single") document.getElementById("btnNext").click();
+  } else if (e.key === "ArrowLeft") {
+    const list = getVisibleQuestions();
+    const idx = list.findIndex(x => x.id === focusQId);
+    if (idx > 0) { focusQId = list[idx-1].id; renderAll(); }
+  } else if (e.key === "ArrowRight") {
+    const list = getVisibleQuestions();
+    const idx = list.findIndex(x => x.id === focusQId);
+    if (idx < list.length - 1) { focusQId = list[idx+1].id; renderAll(); }
+  }
+});
+
+// =========================================================================
+// 6. 首屏立即同步渲染 + 后台非阻塞启动云端同步
+// =========================================================================
+renderAll();
+setTimeout(initFirebaseBackground, 50);
+</script>
+</body>
+</html>
