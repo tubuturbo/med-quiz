@@ -1,0 +1,3352 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="免疫-18章-肿瘤免疫">
+<title>免疫-18章-肿瘤免疫</title>
+<style>
+:root {
+  --bg: #f3f5f9;
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+  --surface-3: #eef2f7;
+  --border: #dfe5ee;
+  --text: #16202e;
+  --muted: #64748b;
+  --primary: #2563eb;
+  --primary-h: #1d4ed8;
+  --primary-soft: #eff6ff;
+  --ok: #15803d;
+  --ok-bg: #dcfce7;
+  --ok-bd: #86efac;
+  --miss: #b45309;
+  --miss-bg: #fef3c7;
+  --miss-bd: #fcd34d;
+  --err: #b91c1c;
+  --err-bg: #fee2e2;
+  --err-bd: #fca5a5;
+  --star: #ca8a04;
+  --star-bg: #fef9c3;
+  --info: #1d4ed8;
+  --info-bg: #dbeafe;
+  --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+  --r: 12px;
+  --rs: 8px;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+}
+[data-theme="dark"] {
+  --bg: #0f141c;
+  --surface: #171f2b;
+  --surface-2: #1c2635;
+  --surface-3: #222e40;
+  --border: #2c3a4f;
+  --text: #e6ecf5;
+  --muted: #93a4bc;
+  --primary: #3b82f6;
+  --primary-h: #60a5fa;
+  --primary-soft: #172a4a;
+  --ok: #4ade80;
+  --ok-bg: #112e1d;
+  --ok-bd: #1f5c37;
+  --miss: #fbbf24;
+  --miss-bg: #31250c;
+  --miss-bd: #6b4e16;
+  --err: #f87171;
+  --err-bg: #36171a;
+  --err-bd: #70292f;
+  --star: #facc15;
+  --star-bg: #332a0c;
+  --info: #60a5fa;
+  --info-bg: #162b4d;
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  font-size: 14px;
+  padding-bottom: calc(36px + env(safe-area-inset-bottom));
+}
+.topbar {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding-top: env(safe-area-inset-top);
+}
+.topbar-in {
+  max-width: 1020px; margin: 0 auto;
+  padding: 8px 14px 6px;
+}
+.top-row1 {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+}
+.brand-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+.title { font-size: 15px; font-weight: 700; white-space: nowrap; }
+.sync-pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 11px; color: var(--muted);
+  background: var(--surface-3); border: 1px solid var(--border);
+  padding: 2px 9px; border-radius: 999px; cursor: pointer;
+  white-space: nowrap;
+}
+.sync-pill.ok { color: var(--ok); border-color: var(--ok-bd); background: var(--ok-bg); }
+.sync-pill.err { color: var(--err); border-color: var(--err-bd); background: var(--err-bg); }
+.sync-pill.syncing { color: var(--miss); border-color: var(--miss-bd); background: var(--miss-bg); }
+.top-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.prog-track {
+  height: 4px; background: var(--surface-3); border-radius: 99px;
+  overflow: hidden; margin: 7px 0 6px;
+}
+.prog-fill {
+  height: 100%; background: var(--primary); width: 0%; transition: width .2s;
+}
+.top-row2 {
+  display: flex; flex-direction: column; align-items: stretch; gap: 6px;
+}
+.top-subrow {
+  display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
+}
+.seg { display: contents; }
+.top-row2 .btn { padding: 4px 8px; font-size: 12px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  padding: 5px 10px; border-radius: var(--rs);
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--text); font-size: 12px; font-weight: 600;
+  cursor: pointer; font-family: inherit; white-space: nowrap;
+  transition: background .12s, border-color .12s;
+}
+.btn:hover:not(:disabled) { background: var(--surface-3); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn-p { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn-p:hover:not(:disabled) { background: var(--primary-h); }
+.btn-d { color: var(--err); border-color: var(--err-bd); background: var(--err-bg); }
+.btn-active { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn-icon { padding: 5px 7px; }
+.container { max-width: 1020px; margin: 0 auto; padding: 14px; display: flex; flex-direction: column; gap: 14px; }
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); box-shadow: var(--shadow); padding: 16px;
+}
+.q-card { padding: 16px; }
+.q-head {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 8px; margin-bottom: 8px; flex-wrap: wrap;
+}
+.badges { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.badge {
+  font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+  background: var(--surface-3); color: var(--muted); border: 1px solid var(--border);
+}
+.b-a { background: var(--info-bg); color: var(--info); border-color: transparent; }
+.b-x { background: #ede9fe; color: #6d28d9; border-color: transparent; }
+[data-theme="dark"] .b-x { background: #2e1d52; color: #c4b5fd; }
+.b-ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+.b-miss { background: var(--miss-bg); color: var(--miss); border-color: var(--miss-bd); }
+.b-err { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); }
+.b-star { background: var(--star-bg); color: var(--star); border-color: var(--miss-bd); }
+.b-topic { font-weight: 500; cursor: pointer; }
+.b-topic:hover { border-color: var(--primary); color: var(--primary); }
+.q-stem { font-size: 16px; font-weight: 600; margin: 4px 0 12px; line-height: 1.5; }
+.opts { display: flex; flex-direction: column; gap: 8px; }
+.opt-row { display: flex; align-items: stretch; gap: 6px; }
+.opt-btn {
+  flex: 1; text-align: left; display: flex; align-items: flex-start; gap: 10px;
+  padding: 10px 12px; border-radius: var(--rs);
+  border: 1.5px solid var(--border); background: var(--surface);
+  color: var(--text); font-size: 14px; line-height: 1.45;
+  cursor: pointer; font-family: inherit;
+}
+.opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--surface-2); }
+.opt-btn.sel { border-color: var(--primary); background: var(--primary-soft); }
+.opt-btn.elim .opt-txt { text-decoration: line-through; opacity: .45; }
+.opt-btn.c-ok { border-color: var(--ok-bd); background: var(--ok-bg); }
+.opt-btn.c-err { border-color: var(--err-bd); background: var(--err-bg); }
+.opt-btn.c-miss { border-color: var(--miss-bd); background: var(--miss-bg); border-style: dashed; }
+.opt-k {
+  width: 24px; height: 24px; border-radius: 6px; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700;
+  background: var(--surface-3); border: 1px solid var(--border); color: var(--text);
+}
+.opt-btn.sel .opt-k { background: var(--primary); color: #fff; border-color: var(--primary); }
+.opt-btn.c-ok .opt-k { background: var(--ok); color: #fff; border-color: var(--ok); }
+.opt-btn.c-err .opt-k { background: var(--err); color: #fff; border-color: var(--err); }
+.opt-btn.c-miss .opt-k { background: var(--miss); color: #fff; border-color: var(--miss); }
+.elim-btn {
+  width: 34px; border-radius: var(--rs); border: 1px solid var(--border);
+  background: var(--surface-2); color: var(--muted); cursor: pointer;
+  font-size: 12px; font-weight: 700; flex-shrink: 0;
+}
+.elim-btn.on { background: var(--surface-3); color: var(--text); border-color: var(--muted); }
+.q-foot {
+  margin-top: 12px; display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; flex-wrap: wrap;
+}
+.exp-wrap {
+  margin-top: 14px; border-top: 1px dashed var(--border); padding-top: 12px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.exp-summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  padding: 8px 12px; border-radius: var(--rs); font-size: 13px; font-weight: 600;
+  background: var(--surface-2); border: 1px solid var(--border);
+}
+.exp-summary.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+.exp-summary.miss { background: var(--miss-bg); color: var(--miss); border-color: var(--miss-bd); }
+.exp-summary.err { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); }
+.note-box {
+  font-size: 12px; padding: 8px 10px; border-radius: var(--rs);
+  background: var(--miss-bg); color: var(--miss); border: 1px solid var(--miss-bd);
+}
+.tb-box {
+  font-size: 12px; padding: 8px 10px; border-radius: var(--rs);
+  background: var(--info-bg); color: var(--info); border: 1px solid var(--border);
+}
+.exp-list { display: flex; flex-direction: column; gap: 6px; }
+.exp-card {
+  padding: 9px 11px; border-radius: var(--rs);
+  border: 1px solid var(--border); background: var(--surface-2);
+  font-size: 13px; line-height: 1.5;
+}
+.exp-card.is-ok { border-left: 4px solid var(--ok); }
+.exp-card.is-err { border-left: 4px solid var(--err); }
+.exp-card.is-miss { border-left: 4px solid var(--miss); }
+.exp-card-head {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 3px; font-weight: 700;
+}
+.tag-mini {
+  font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 99px;
+}
+.meta-editor {
+  margin-top: 8px; padding: 10px; border-radius: var(--rs);
+  background: var(--surface-2); border: 1px solid var(--border);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.err-tags { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.err-tag {
+  font-size: 11px; padding: 3px 8px; border-radius: 99px;
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--muted); cursor: pointer;
+}
+.err-tag.on { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); font-weight: 700; }
+textarea, input[type="text"], input[type="email"], input[type="password"], select {
+  font-family: inherit; font-size: 13px; color: var(--text);
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--rs); padding: 7px 10px;
+}
+textarea { width: 100%; resize: vertical; min-height: 54px; }
+.grid-nav {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 6px;
+}
+.cell {
+  height: 36px; border-radius: 7px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); font-size: 11px; font-weight: 700;
+  cursor: pointer; position: relative; display: flex; align-items: center; justify-content: center;
+}
+.cell.cur { outline: 2px solid var(--primary); outline-offset: 1px; }
+.cell.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+.cell.miss { background: var(--miss-bg); color: var(--miss); border-color: var(--miss-bd); }
+.cell.err { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); }
+.cell.star::after {
+  content: "★"; position: absolute; top: -4px; right: 1px; font-size: 9px; color: var(--star);
+}
+.stats-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px;
+}
+.stat-box {
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: var(--rs); padding: 8px 10px; text-align: center;
+}
+.stat-v { font-size: 18px; font-weight: 700; }
+.stat-l { font-size: 11px; color: var(--muted); }
+.topic-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 6px 8px; border-radius: var(--rs); border: 1px solid var(--border);
+  background: var(--surface-2); font-size: 12px; cursor: pointer;
+}
+.topic-row:hover { border-color: var(--primary); }
+.round-chip {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px;
+  border-radius: var(--rs); border: 1px solid var(--border); background: var(--surface-2);
+  font-size: 12px; cursor: pointer;
+}
+.round-chip.active { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); font-weight: 700; }
+.single-nav {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 14px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r);
+}
+.study-item {
+  border: 1px solid var(--border); border-radius: var(--rs);
+  padding: 12px; background: var(--surface-2); margin-bottom: 8px;
+}
+.study-q { font-weight: 700; font-size: 14px; margin-bottom: 6px; }
+.study-a { font-size: 13px; white-space: pre-line; color: var(--text); }
+.modal-bg {
+  position: fixed; inset: 0; background: rgba(0, 0, 0, 0.5);
+  display: none; align-items: center; justify-content: center; padding: 14px; z-index: 100;
+}
+.modal-bg.open { display: flex; }
+.modal {
+  width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 18px; box-shadow: 0 20px 50px rgba(0,0,0,0.28);
+}
+.modal h3 { margin: 0 0 8px; font-size: 16px; }
+.modal-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+.hidden { display: none !important; }
+.muted { color: var(--muted); font-size: 12px; }
+.row-wrap { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+@media (max-width: 640px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .q-stem { font-size: 15px; }
+  .opt-btn { font-size: 13.5px; padding: 9px 10px; }
+  .card, .q-card { padding: 12px; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="top-row1">
+      <div class="brand-wrap">
+        <a class="btn" href="./index.html" style="text-decoration:none;padding:4px 9px;font-size:12px;" title="返回刷题总目录">← 目录</a>
+        <span class="title">免疫-18章-肿瘤免疫</span>
+        <span class="sync-pill" id="syncPill" title="点击重试同步或查看状态">📱 已暂存本地</span>
+        <span class="badge" id="roundBadge">第 1 轮 · 0/59</span>
+      </div>
+      <div class="top-actions">
+        <button class="btn btn-icon" id="btnTheme" title="切换浅色/深色模式" aria-label="切换主题">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <button class="btn" id="btnAuth">云端登录</button>
+      </div>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+    <div class="top-row2">
+      <div class="top-subrow">
+        <button class="btn" id="btnPanelStats" style="border-color:var(--primary);color:var(--primary);">题卡</button>
+        <div class="seg" id="modeSeg">
+          <button class="btn btn-active" data-mode="quiz">刷题</button>
+          <button class="btn" data-mode="review">背题复盘</button>
+          <button class="btn" data-mode="focus">错题与重点</button>
+          <button class="btn" data-mode="terms">名解(11)</button>
+          <button class="btn" data-mode="essay">问答(3)</button>
+        </div>
+      </div>
+      <div class="top-subrow">
+        <button class="btn btn-p" id="btnNewRound">+ 新一轮</button>
+        <button class="btn" id="btnSubmitAll">整卷交卷</button>
+        <button class="btn" id="btnViewToggle">切换单题专注</button>
+        <button class="btn" id="btnPanelBackup">备份/数据</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- Collapsible Filter Banner -->
+  <div class="card hidden" id="filterBanner" style="padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+    <span id="filterBannerText" style="font-size:13px;font-weight:600;"></span>
+    <button class="btn" id="btnClearFilter">清除筛选</button>
+  </div>
+
+  <!-- Stats & Navigation Grid Panel -->
+  <section class="card" id="statsPanel">
+    <div class="row-wrap" style="justify-content:space-between;margin-bottom:10px;">
+      <strong>轮次对比与历史快照</strong>
+      <button class="btn" id="btnCloseStats">收起</button>
+    </div>
+    <div class="row-wrap" id="roundsBar" style="margin-bottom:12px;"></div>
+    <div class="stats-grid">
+      <div class="stat-box"><div class="stat-v" id="stDone">0/59</div><div class="stat-l">本轮已交</div></div>
+      <div class="stat-box"><div class="stat-v" id="stAcc">-</div><div class="stat-l">本轮全对率</div></div>
+      <div class="stat-box"><div class="stat-v" id="stMiss" style="color:var(--miss);">0</div><div class="stat-l">漏选(X型)</div></div>
+      <div class="stat-box"><div class="stat-v" id="stErr" style="color:var(--err);">0</div><div class="stat-l">错选/多选</div></div>
+    </div>
+    <div style="margin-bottom:10px;">
+      <div class="row-wrap" style="justify-content:space-between;margin-bottom:6px;">
+        <strong style="font-size:13px;">题卡导航宫格（点击跳题）</strong>
+        <div class="row-wrap" id="gridFilter">
+          <button class="btn btn-active" data-gf="all">全部</button>
+          <button class="btn" data-gf="A">A型</button>
+          <button class="btn" data-gf="X">X型</button>
+          <button class="btn" data-gf="unanswered">未做</button>
+          <button class="btn" data-gf="wrong">错/漏</button>
+          <button class="btn" data-gf="star">重点</button>
+        </div>
+      </div>
+      <div class="grid-nav" id="gridNav"></div>
+    </div>
+    <div>
+      <strong style="font-size:13px;display:block;margin-bottom:6px;">考点薄弱分析（点击筛选该考点题目）</strong>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px;" id="topicStats"></div>
+    </div>
+  </section>
+
+  <!-- Quiz / Review Container -->
+  <div id="quizArea" style="display:flex;flex-direction:column;gap:12px;"></div>
+
+  <!-- Single View Footer Nav -->
+  <div class="single-nav hidden" id="singleNav">
+    <button class="btn" id="btnPrev">← 上一题</button>
+    <span class="muted" id="singlePos" style="font-weight:700;">1 / 59</span>
+    <button class="btn btn-p" id="btnNext">下一题 →</button>
+  </div>
+
+  <!-- Study Area (名词解释 & 问答题) -->
+  <section class="card hidden" id="studyArea"></section>
+
+  <div class="muted" style="text-align:center;padding:6px 0;">
+    快捷键：<code>A–E</code> 选择 · <code>Shift+A–E</code> 排除 · <code>Enter</code> 提交/下一题 · <code>←/→</code> 切题 · <code>F</code> 标为重点
+  </div>
+</main>
+
+<!-- Modal: Start New Round -->
+<div class="modal-bg" id="newRoundModal">
+  <div class="modal">
+    <h3>开启新一轮复习（保留全部历史记录）</h3>
+    <p class="muted">之前各轮的作答、正确率快照、错因与笔记都会完整保留。请选择本轮刷题范围：</p>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;" id="scopeOpts">
+      <label class="round-chip"><input type="radio" name="rscope" value="all" checked> 全卷重刷（59 题）</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="wrong"> 仅刷错题（历史错过或上一轮未全对）</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="x_miss_err"> 仅刷 X 型漏选或错选题</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="star"> 仅刷重点收藏题</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="smart"> 智能复盘池（错题 + 重点 + 尚未连对2次）</label>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" data-close="newRoundModal">取消</button>
+      <button class="btn btn-p" id="btnConfirmNewRound">开始新轮次</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Backup / Data / Bulk Answer / Clear -->
+<div class="modal-bg" id="backupModal">
+  <div class="modal">
+    <h3>备份、标答校对与数据管理</h3>
+    <div style="display:flex;flex-direction:column;gap:12px;margin-top:10px;">
+      <div style="padding:10px;border:1px solid var(--border);border-radius:var(--rs);background:var(--surface-2);">
+        <strong style="font-size:13px;">进度备份（JSON）</strong>
+        <div class="row-wrap" style="margin-top:8px;">
+          <button class="btn" id="btnExportJson">导出 JSON 备份</button>
+          <label class="btn" style="margin:0;">导入 JSON 备份<input type="file" id="importJsonFile" accept=".json" class="hidden"></label>
+        </div>
+      </div>
+
+      <div style="padding:10px;border:1px solid var(--border);border-radius:var(--rs);background:var(--surface-2);">
+        <strong style="font-size:13px;">Markdown 复盘报告</strong>
+        <div class="row-wrap" style="margin-top:8px;">
+          <button class="btn btn-p" id="btnGenMd">一键复制复盘报告</button>
+        </div>
+        <textarea id="mdPreview" class="hidden" style="margin-top:8px;min-height:110px;" readonly></textarea>
+      </div>
+
+      <div style="padding:10px;border:1px solid var(--border);border-radius:var(--rs);background:var(--surface-2);">
+        <strong style="font-size:13px;">批量粘贴标答（校对书后答案）</strong>
+        <div class="muted" style="margin:4px 0;">格式示例：<code>A1:B A2:D X3:ABDE</code>（空格或换行分隔，留空不改）</div>
+        <textarea id="bulkAnsInput" placeholder="例如：&#10;A26:E&#10;X3:ABDE&#10;X18:ABCD"></textarea>
+        <div class="row-wrap" style="margin-top:6px;">
+          <button class="btn" id="btnApplyBulkAns">应用批量标答</button>
+          <button class="btn" id="btnResetAnsOverrides">恢复默认标答</button>
+          <span class="muted" id="bulkAnsMsg"></span>
+        </div>
+      </div>
+
+      <div style="padding:10px;border:1px solid var(--err-bd);border-radius:var(--rs);background:var(--err-bg);">
+        <strong style="font-size:13px;color:var(--err);">危险区域（彻底抹除，与「开启新一轮」不同）</strong>
+        <div class="muted" style="margin:4px 0 8px;">仅当你确定要删除全部轮次、错题、笔记与收藏时使用。</div>
+        <button class="btn btn-d" id="btnAskClear">清空作答记录</button>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" data-close="backupModal">关闭</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Double-Confirm Clear -->
+<div class="modal-bg" id="clearConfirmModal">
+  <div class="modal">
+    <h3 style="color:var(--err);">二次确认：清空全部作答记录</h3>
+    <p class="muted">此操作会永久清空本套题所有轮次的历史快照、作答、错因标签与个人笔记，无法撤销。如只是想重刷，请点取消并改用「+ 新一轮」。</p>
+    <div class="modal-foot">
+      <button class="btn" data-close="clearConfirmModal">取消</button>
+      <button class="btn btn-d" id="btnDoClear">确定彻底清空</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Manual Edit Answer for Single Question -->
+<div class="modal-bg" id="editAnsModal">
+  <div class="modal">
+    <h3 id="editAnsTitle">修改标答</h3>
+    <p class="muted">对照书后参考答案勾选本题正确选项，保存后将立即按新标答重新判分。</p>
+    <div class="row-wrap" id="editAnsChecks" style="margin:10px 0;"></div>
+    <div class="modal-foot">
+      <button class="btn" data-close="editAnsModal">取消</button>
+      <button class="btn btn-p" id="btnSaveSingleAns">保存标答</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Cloud Auth (Login / Register / Password Reset) -->
+<div class="modal-bg" id="authModal">
+  <div class="modal">
+    <h3 id="authTitle">云端同步账号</h3>
+    <p class="muted" id="authDesc">登录或免费注册邮箱账号，实现手机与电脑跨设备云端同步（每人进度完全独立、互不可见）。未登录也可离线完整使用。</p>
+    <div id="authErr" class="note-box hidden" style="margin-bottom:10px;background:var(--err-bg);color:var(--err);border-color:var(--err-bd);"></div>
+    <div id="authOk" class="note-box hidden" style="margin-bottom:10px;background:var(--ok-bg);color:var(--ok);border-color:var(--ok-bd);"></div>
+    <div id="authTabs" class="seg" style="margin-bottom:12px;">
+      <button type="button" class="btn btn-active" id="tabLogin">登录</button>
+      <button type="button" class="btn" id="tabSignup">注册新账号</button>
+    </div>
+    <form id="authForm">
+      <div style="margin-bottom:8px;">
+        <div class="muted" style="margin-bottom:3px;">邮箱</div>
+        <input type="email" id="authEmail" required style="width:100%;" placeholder="your@email.com" autocomplete="email">
+      </div>
+      <div style="margin-bottom:6px;">
+        <div class="muted" style="margin-bottom:3px;">密码</div>
+        <input type="password" id="authPass" required minlength="6" style="width:100%;" placeholder="至少 6 位" autocomplete="current-password">
+      </div>
+      <div id="authResetRow" style="text-align:right;margin-bottom:10px;">
+        <button type="button" id="btnResetPass" style="background:none;border:none;color:var(--pri);font-size:12px;cursor:pointer;padding:2px 0;">忘记密码？发送重置邮件</button>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" data-close="authModal">取消</button>
+        <button type="submit" class="btn btn-p" id="btnLoginSubmit">登录同步</button>
+      </div>
+    </form>
+    <div id="authSignedIn" class="hidden">
+      <div class="tb-box" style="margin-bottom:10px;">当前已登录：<strong id="authUserLabel"></strong></div>
+      <div class="modal-foot">
+        <button class="btn" data-close="authModal">关闭</button>
+        <button class="btn btn-d" id="btnLogout">退出登录</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// =========================================================================
+// 1. 独立题库区（QUESTIONS）— 方便后续核对、勘误或追加
+// =========================================================================
+const STORAGE_KEY = "quiz_immunology_ch18_ax_v1";
+const APP_ID = "med-quiz-ch18";
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyB-cPNJswjxIxMDrpO90zhWvgZi35LtHH0",
+  authDomain: "homework-1ed6a.firebaseapp.com",
+  projectId: "homework-1ed6a",
+  storageBucket: "homework-1ed6a.firebasestorage.app",
+  messagingSenderId: "30011273248",
+  appId: "1:30011273248:web:e80a38bb0e2bf5006fcc45",
+  measurementId: "G-1MVZ40WLJB"
+};
+
+const QUESTIONS = [
+  {
+    "id": "A1",
+    "num": 1,
+    "type": "A",
+    "q": "肿瘤发生的主要机制是",
+    "options": {
+      "A": "免疫防御功能障碍",
+      "B": "免疫监视功能的障碍",
+      "C": "免疫自稳功能障碍",
+      "D": "免疫调节功能的障碍",
+      "E": "免疫功能亢进"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "肿瘤免疫概论",
+      "免疫监视"
+    ],
+    "explanations": {
+      "A": "免疫防御功能障碍主要表现为反复、难治性感染（免疫缺陷）或超敏反应，不是肿瘤发生的主要机制。",
+      "B": "正确。免疫监视功能负责识别并清除体内突变的恶变细胞；该功能低下或失调时，突变细胞逃逸清除并增殖形成肿瘤。",
+      "C": "免疫自稳功能障碍主要导致自身免疫病（无法清除衰老/损伤细胞或破坏自身耐受）。",
+      "D": "免疫调节功能障碍常与免疫应答过强或过弱相关，并非教材定义的肿瘤发生根本原因。",
+      "E": "免疫功能亢进多引起超敏反应或自身免疫病，而非肿瘤发生。"
+    }
+  },
+  {
+    "id": "A2",
+    "num": 2,
+    "type": "A",
+    "q": "肿瘤免疫学理论和实际应用的基础主要取决于肿瘤细胞是否具有",
+    "options": {
+      "A": "肿瘤抗原",
+      "B": "共刺激分子",
+      "C": "MHCⅠ类分子",
+      "D": "MHCⅡ类分子",
+      "E": "免疫抑制分子"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "肿瘤抗原",
+      "基本概念"
+    ],
+    "explanations": {
+      "A": "正确。肿瘤抗原的存在是宿主免疫系统识别、杀伤肿瘤细胞以及进行肿瘤免疫诊断和免疫治疗的前提与基础。",
+      "B": "共刺激分子（如B7）影响T细胞能否完全活化，但若没有肿瘤抗原作为靶标，免疫应答无从谈起。",
+      "C": "MHCⅠ类分子负责提呈内源性抗原肽，但其本身正常细胞也广泛表达，不是区分肿瘤细胞的核心前提。",
+      "D": "大多数实体瘤细胞不表达MHCⅡ类分子，该分子主要存在于专职抗原提呈细胞（APC）表面。",
+      "E": "免疫抑制分子（如TGF-β、PD-L1）主要参与肿瘤免疫逃逸，而非抗肿瘤免疫理论与应用的基础。"
+    }
+  },
+  {
+    "id": "A3",
+    "num": 3,
+    "type": "A",
+    "q": "下列与肿瘤特异性抗原无关的是",
+    "options": {
+      "A": "是肿瘤细胞特有的抗原",
+      "B": "能诱导特异性肿瘤免疫应答",
+      "C": "又称为肿瘤特异性移植抗原",
+      "D": "能被特异性CTL所识别",
+      "E": "肿瘤细胞与正常细胞组织均可表达"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "肿瘤抗原",
+      "TSA与TAA"
+    ],
+    "explanations": {
+      "A": "肿瘤特异性抗原（TSA）只存在于肿瘤细胞表面，正常细胞不表达，这是其核心定义。",
+      "B": "TSA作为新抗原可被T细胞识别并诱导针对该肿瘤的特异性免疫应答。",
+      "C": "在动物移植实验中TSA可引起排斥反应，因此又称为肿瘤特异性移植抗原（TSTA）。",
+      "D": "TSA经MHCⅠ类分子提呈后能被CD8+特异性CTL识别并杀伤。",
+      "E": "正确（本题选无关的）。“肿瘤细胞与正常细胞组织均可表达、仅在肿瘤中表达量增高”是肿瘤相关抗原（TAA）的特点，而非TSA。"
+    }
+  },
+  {
+    "id": "A4",
+    "num": 4,
+    "type": "A",
+    "q": "下列属于肿瘤特异性抗原的是",
+    "options": {
+      "A": "人类黑色素瘤细胞的MAGE-1",
+      "B": "肝癌细胞产生的AFP",
+      "C": "结肠癌细胞产生的CEA",
+      "D": "胰腺癌细胞产生的CA199",
+      "E": "前列腺癌细胞产生的PSA"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "肿瘤抗原",
+      "TSA与TAA"
+    ],
+    "explanations": {
+      "A": "正确。MAGE-1是教材列举的经典人类肿瘤特异性抗原（TSA）代表，常见于黑色素瘤细胞，正常体细胞通常不表达（仅睾丸生殖细胞表达）。",
+      "B": "AFP（甲胎蛋白）属于胚胎抗原，是典型的肿瘤相关抗原（TAA），正常胚胎肝组织及少量成人病理状态也可表达。",
+      "C": "CEA（癌胚抗原）属于胚胎抗原，是典型的肿瘤相关抗原（TAA），正常消化道粘膜上皮也有微量表达。",
+      "D": "CA199是糖蛋白类肿瘤相关抗原（TAA），主要用于胰腺癌辅助诊断，非严格意义上的TSA。",
+      "E": "PSA（前列腺特异抗原）属于组织特异性分化抗原，正常前列腺上皮细胞也表达，归类于TAA。"
+    }
+  },
+  {
+    "id": "A5",
+    "num": 5,
+    "type": "A",
+    "q": "关于肿瘤抗原的叙述，错误的是",
+    "options": {
+      "A": "肿瘤特异性抗原诱导的主要是T细胞免疫",
+      "B": "胚胎抗原是肿瘤相关抗原的典型代表",
+      "C": "化学致癌剂诱发的肿瘤抗原特异性高",
+      "D": "同一种病毒诱发的不同类型肿瘤具有各自独特的肿瘤抗原",
+      "E": "自发性肿瘤细胞表面可具有肿瘤特异性抗原"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "肿瘤抗原",
+      "产生机制分类"
+    ],
+    "explanations": {
+      "A": "TSA多为胞内蛋白降解后经MHCⅠ类分子提呈的抗原肽，主要诱导CD8+ T细胞（CTL）介导的细胞免疫。",
+      "B": "AFP、CEA等胚胎抗原在正常胚胎期表达、出生后锐减、癌变时重新高表达，是TAA的典型代表。",
+      "C": "化学致癌剂随机导致基因突变，所诱发的肿瘤抗原具有高度个体特异性，但免疫原性较弱。",
+      "D": "正确（本题选错误的）。同一种致癌病毒诱发的不同宿主或不同类型的肿瘤，表达的是相同的、由病毒基因编码的肿瘤抗原，具有病毒特异性而无个体/组织特异性。",
+      "E": "自发性肿瘤常因原癌基因/抑癌基因突变或异常表达产生肿瘤特异性抗原（如突变蛋白、CTA等）。"
+    }
+  },
+  {
+    "id": "A6",
+    "num": 6,
+    "type": "A",
+    "q": "化学因素诱发的肿瘤抗原的特点是",
+    "options": {
+      "A": "特异性高，免疫原性强",
+      "B": "特异性高，免疫原性弱",
+      "C": "特异性低，免疫原性强",
+      "D": "特异性低，免疫原性弱",
+      "E": "多具有共同表位"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "肿瘤抗原",
+      "理化诱发肿瘤抗原"
+    ],
+    "explanations": {
+      "A": "“免疫原性强”是病毒诱发的肿瘤抗原的特点，而非化学致癌剂诱发。",
+      "B": "正确。理化因素（化学致癌剂、辐射等）随机造成DNA突变，产生的肿瘤抗原具有特异性高（明显个体差异和组织特异性）、免疫原性弱的特点。",
+      "C": "与事实完全相反，理化诱发抗原特异性高而免疫原性弱。",
+      "D": "其特异性高，甚至同一动物不同部位被同一种化学致癌剂诱发的肿瘤抗原也互不相同。",
+      "E": "“具有共同表位”是同一种致癌病毒诱发的肿瘤抗原的典型特征。"
+    }
+  },
+  {
+    "id": "A7",
+    "num": 7,
+    "type": "A",
+    "q": "病毒诱发的肿瘤抗原的特点是",
+    "options": {
+      "A": "同一种病毒诱发的肿瘤均表达相同的肿瘤抗原",
+      "B": "同一种病毒诱发的肿瘤均表达不同的肿瘤抗原",
+      "C": "由病毒基因编码，与病毒本身的抗原完全相同",
+      "D": "由病毒基因编码，与病毒本身的抗原完全不同",
+      "E": "免疫原性弱，但特异性高"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "肿瘤抗原",
+      "病毒诱发肿瘤抗原"
+    ],
+    "explanations": {
+      "A": "正确。病毒诱发的肿瘤抗原由病毒基因编码，具有病毒特异性、无明显个体及组织特异性，故同一种病毒诱发的肿瘤均表达相同的肿瘤抗原。",
+      "B": "表达不同肿瘤抗原是化学致癌剂诱发肿瘤的特点，与病毒诱发相反。",
+      "C": "肿瘤抗原主要由病毒早期基因产物或融合蛋白等构成，不一定与成熟病毒颗粒结构抗原“完全相同”。",
+      "D": "表述过于绝对，病毒诱发肿瘤抗原仍属病毒基因编码，可与某些病毒蛋白相关。",
+      "E": "病毒诱发的肿瘤抗原免疫原性强（而非弱），且具病毒特异性。"
+    }
+  },
+  {
+    "id": "A8",
+    "num": 8,
+    "type": "A",
+    "q": "与人类宫颈癌发病有关的病原是",
+    "options": {
+      "A": "EBV",
+      "B": "HTLV-1",
+      "C": "HPV",
+      "D": "HBV",
+      "E": "HIV"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "肿瘤抗原",
+      "致癌病毒"
+    ],
+    "explanations": {
+      "A": "EBV（EB病毒）主要与鼻咽癌和Burkitt淋巴瘤等B细胞淋巴瘤有关。",
+      "B": "HTLV-1（人类T淋巴细胞病毒1型）主要与成人T细胞白血病（ATL）有关。",
+      "C": "正确。高危型人乳头瘤病毒（HPV，如HPV-16、18型）的E6、E7癌蛋白与人类宫颈癌发病密切相关。",
+      "D": "HBV（乙型肝炎病毒）主要与原发性肝细胞癌密切相关。",
+      "E": "HIV导致获得性免疫缺陷综合征（AIDS），虽易并发卡波西肉瘤或淋巴瘤，但并非宫颈癌的直接致病病原。"
+    }
+  },
+  {
+    "id": "A9",
+    "num": 9,
+    "type": "A",
+    "q": "与人类鼻咽癌发病有关的病原是",
+    "options": {
+      "A": "EBV",
+      "B": "HTLV-1",
+      "C": "HPV",
+      "D": "HBV",
+      "E": "HIV"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "肿瘤抗原",
+      "致癌病毒"
+    ],
+    "explanations": {
+      "A": "正确。EB病毒（EBV）感染与人类鼻咽癌（以及Burkitt淋巴瘤）发病高度相关，可编码EBNA-1等肿瘤相关病毒抗原。",
+      "B": "HTLV-1主要引起成人T细胞白血病。",
+      "C": "HPV主要引起宫颈癌及部分生殖道/口咽部鳞癌。",
+      "D": "HBV主要与原发性肝细胞癌相关。",
+      "E": "HIV主要破坏CD4+ T细胞引起艾滋病。"
+    }
+  },
+  {
+    "id": "A10",
+    "num": 10,
+    "type": "A",
+    "q": "HTLV-1与下列哪种肿瘤有关",
+    "options": {
+      "A": "B细胞淋巴瘤",
+      "B": "鼻咽癌",
+      "C": "原发性肝癌",
+      "D": "成人T细胞白血病",
+      "E": "胰腺癌"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "肿瘤抗原",
+      "致癌病毒"
+    ],
+    "explanations": {
+      "A": "Burkitt淋巴瘤等B细胞淋巴瘤主要与EBV有关。",
+      "B": "鼻咽癌主要与EBV有关。",
+      "C": "原发性肝癌主要与HBV、HCV慢性感染有关。",
+      "D": "正确。HTLV-1即人类嗜T淋巴细胞病毒1型，感染CD4+ T细胞可致成人T细胞白血病（ATL）。",
+      "E": "胰腺癌目前尚无明确单一的致癌病毒（诊断标志物常用CA199）。"
+    }
+  },
+  {
+    "id": "A11",
+    "num": 11,
+    "type": "A",
+    "q": "关于肿瘤胚胎抗原的叙述，正确的是",
+    "options": {
+      "A": "胚胎期产生，出生后彻底消失",
+      "B": "仅以膜结合形式存在",
+      "C": "在宿主体内免疫原性极弱",
+      "D": "在宿主体内免疫原性极强",
+      "E": "在所有肿瘤患者体内高表达"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "肿瘤抗原",
+      "胚胎抗原"
+    ],
+    "explanations": {
+      "A": "出生后是“逐渐消失或仅存留极微量”，并非绝对彻底消失。",
+      "B": "AFP、CEA等均可分泌释放入血清中，因此可通过抽血检测用于辅助诊断。",
+      "C": "正确。胚胎抗原属正常胚胎成分，机体已对其形成免疫耐受，故在宿主体内免疫原性极弱，难以诱发有效抗肿瘤免疫应答。",
+      "D": "与事实相反，机体对其存在免疫耐受，免疫原性极弱。",
+      "E": "不同胚胎抗原仅在特定肿瘤中升高（如AFP对应肝癌、CEA对应结直肠癌），并非所有肿瘤均高表达。"
+    }
+  },
+  {
+    "id": "A12",
+    "num": 12,
+    "type": "A",
+    "q": "关于肿瘤胚胎抗原的叙述，错误的是",
+    "options": {
+      "A": "是由胚胎组织产生的正常成分",
+      "B": "出生后逐渐消失或仅存留极微量",
+      "C": "某些恶性肿瘤细胞可高表达此类抗原",
+      "D": "易引起宿主免疫系统对肿瘤细胞的杀伤效应",
+      "E": "可用于肿瘤的免疫诊断"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "肿瘤抗原",
+      "胚胎抗原"
+    ],
+    "explanations": {
+      "A": "胚胎抗原如AFP、CEA在胚胎发育期由正常胚胎组织合成，属于自身正常成分。",
+      "B": "胚胎发育后期含量减少，出生后逐渐消失或仅微量留存。",
+      "C": "细胞癌变去分化时相关基因重新激活，某些恶性肿瘤可大量表达胚胎抗原。",
+      "D": "正确（本题选错误的）。因为机体在胚胎期已对胚胎抗原建立免疫耐受，所以不易引起宿主对肿瘤细胞的杀伤效应。",
+      "E": "正因为正常成人含量极低而肿瘤患者血清显著升高，胚胎抗原广泛用于肿瘤辅助诊断、复发监测及预后评估。"
+    }
+  },
+  {
+    "id": "A13",
+    "num": 13,
+    "type": "A",
+    "q": "甲胎蛋白（AFP）是",
+    "options": {
+      "A": "异种抗原",
+      "B": "同种异型抗原",
+      "C": "异嗜性抗原",
+      "D": "自身抗原",
+      "E": "肿瘤相关抗原"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "肿瘤抗原",
+      "胚胎抗原"
+    ],
+    "explanations": {
+      "A": "异种抗原是指来自不同物种的抗原（如动物血清、细菌），AFP是人类自身合成的蛋白。",
+      "B": "同种异型抗原是同种不同个体间存在差异的抗原（如ABO血型、HLA）。",
+      "C": "异嗜性抗原是存在于不同种属之间的共同抗原（如Forssman抗原）。",
+      "D": "虽具自身成分属性，但在肿瘤免疫学分类中AFP最标准的归属是肿瘤相关抗原（胚胎抗原）。",
+      "E": "正确。AFP是胚胎抗原的典型代表，属于肿瘤相关抗原（TAA），主要用于原发性肝细胞癌辅助诊断。"
+    }
+  },
+  {
+    "id": "A14",
+    "num": 14,
+    "type": "A",
+    "q": "甲胎蛋白（AFP）属于",
+    "options": {
+      "A": "致癌病毒产物",
+      "B": "基因突变产物",
+      "C": "正常组织中的隐蔽抗原",
+      "D": "胚胎抗原",
+      "E": "分化抗原"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "肿瘤抗原",
+      "胚胎抗原"
+    ],
+    "explanations": {
+      "A": "致癌病毒产物如HPV的E6/E7蛋白、EBV的EBNA-1等，AFP由人类自身基因编码。",
+      "B": "AFP并非基因点突变产生的新蛋白，而是胚胎期正常表达蛋白的重新高表达。",
+      "C": "隐蔽抗原指平时与免疫系统隔离的自身成分（如晶状体蛋白、精子抗原）。",
+      "D": "正确。甲胎蛋白（AFP）与癌胚抗原（CEA）均属于典型的胚胎抗原。",
+      "E": "组织特异性分化抗原如PSA、CD20等，在相应成熟正常组织中仍持续表达。"
+    }
+  },
+  {
+    "id": "A15",
+    "num": 15,
+    "type": "A",
+    "q": "CD20属于",
+    "options": {
+      "A": "致癌病毒产物",
+      "B": "基因突变产物",
+      "C": "正常组织中的隐蔽抗原",
+      "D": "胚胎抗原",
+      "E": "分化抗原"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "肿瘤抗原",
+      "分化抗原"
+    ],
+    "explanations": {
+      "A": "CD20由宿主自身基因编码，并非病毒产物。",
+      "B": "CD20是正常B细胞发育分化阶段表达的表面分子，不是突变产物。",
+      "C": "CD20广泛暴露于正常外周血B细胞表面，不属于隐蔽抗原。",
+      "D": "胚胎抗原主要指AFP、CEA等胚胎期高表达而在成人锐减的抗原。",
+      "E": "正确。CD20是B淋巴细胞谱系特异性分化抗原，在B细胞淋巴瘤上高表达，也是利妥昔单抗等靶向治疗的经典靶点。"
+    }
+  },
+  {
+    "id": "A16",
+    "num": 16,
+    "type": "A",
+    "q": "与人类黑色素瘤有关的肿瘤抗原是",
+    "options": {
+      "A": "AFP",
+      "B": "CEA",
+      "C": "CA199",
+      "D": "PSA",
+      "E": "MAGE-1"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "肿瘤抗原",
+      "免疫诊断"
+    ],
+    "textbookNote": "原书印刷OCR中第16–20题选项C均误印为“D.CA199”，此处已规范校对为 C.CA199。",
+    "explanations": {
+      "A": "AFP（甲胎蛋白）主要用于原发性肝细胞癌辅助诊断。",
+      "B": "CEA（癌胚抗原）主要用于结直肠癌辅助诊断。",
+      "C": "CA199主要用于胰腺癌辅助诊断。",
+      "D": "PSA（前列腺特异抗原）主要用于前列腺癌辅助诊断。",
+      "E": "正确。MAGE-1是人类黑色素瘤相关肿瘤抗原（黑色素瘤抗原家族成员，属TSA/CTA）。"
+    }
+  },
+  {
+    "id": "A17",
+    "num": 17,
+    "type": "A",
+    "q": "与原发性肝细胞癌有关的肿瘤抗原是",
+    "options": {
+      "A": "AFP",
+      "B": "CEA",
+      "C": "CA199",
+      "D": "PSA",
+      "E": "MAGE-1"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "肿瘤抗原",
+      "免疫诊断"
+    ],
+    "explanations": {
+      "A": "正确。甲胎蛋白（AFP）升高对原发性肝细胞癌具有重要的辅助诊断与监测复发价值。",
+      "B": "CEA主要与结直肠癌相关。",
+      "C": "CA199主要与胰腺癌相关。",
+      "D": "PSA主要与前列腺癌相关。",
+      "E": "MAGE-1主要与黑色素瘤相关。"
+    }
+  },
+  {
+    "id": "A18",
+    "num": 18,
+    "type": "A",
+    "q": "与人类结直肠癌有关的肿瘤抗原是",
+    "options": {
+      "A": "AFP",
+      "B": "CEA",
+      "C": "CA199",
+      "D": "PSA",
+      "E": "MAGE-1"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "肿瘤抗原",
+      "免疫诊断"
+    ],
+    "explanations": {
+      "A": "AFP主要与原发性肝细胞癌相关。",
+      "B": "正确。癌胚抗原（CEA）是辅助诊断结直肠癌、监测术后复发的常用指标。",
+      "C": "CA199主要与胰腺癌相关。",
+      "D": "PSA主要与前列腺癌相关。",
+      "E": "MAGE-1主要与黑色素瘤相关。"
+    }
+  },
+  {
+    "id": "A19",
+    "num": 19,
+    "type": "A",
+    "q": "与人类胰腺癌有关的肿瘤抗原是",
+    "options": {
+      "A": "AFP",
+      "B": "CEA",
+      "C": "CA199",
+      "D": "PSA",
+      "E": "MAGE-1"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "肿瘤抗原",
+      "免疫诊断"
+    ],
+    "textbookNote": "原书第16–20题选项C被误印为“D.CA199”，故原书答案页印为“19. D”；实质正确选项为 CA199（已规范为 C）。",
+    "explanations": {
+      "A": "AFP主要用于原发性肝细胞癌辅助诊断。",
+      "B": "CEA主要用于结直肠癌辅助诊断。",
+      "C": "正确。糖蛋白抗原199（CA199）是辅助诊断胰腺癌最常用的肿瘤标志物。",
+      "D": "PSA主要用于前列腺癌辅助诊断。",
+      "E": "MAGE-1主要与黑色素瘤相关。"
+    }
+  },
+  {
+    "id": "A20",
+    "num": 20,
+    "type": "A",
+    "q": "与人类前列腺癌有关的肿瘤抗原是",
+    "options": {
+      "A": "AFP",
+      "B": "CEA",
+      "C": "CA199",
+      "D": "PSA",
+      "E": "MAGE-1"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "肿瘤抗原",
+      "免疫诊断"
+    ],
+    "explanations": {
+      "A": "AFP主要用于原发性肝细胞癌。",
+      "B": "CEA主要用于结直肠癌。",
+      "C": "CA199主要用于胰腺癌。",
+      "D": "正确。前列腺特异抗原（PSA）用于前列腺癌的筛查与辅助诊断。",
+      "E": "MAGE-1主要与黑色素瘤相关。"
+    }
+  },
+  {
+    "id": "A21",
+    "num": 21,
+    "type": "A",
+    "q": "PSA属于",
+    "options": {
+      "A": "致癌病毒产物",
+      "B": "基因突变产物",
+      "C": "正常组织中的隐蔽抗原",
+      "D": "胚胎抗原",
+      "E": "组织特异性分化抗原"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "肿瘤抗原",
+      "分化抗原"
+    ],
+    "explanations": {
+      "A": "PSA是人类前列腺上皮正常分泌的蛋白，并非病毒编码产物。",
+      "B": "PSA不是突变产生的新抗原，而是正常蛋白在肿瘤时表达或释放入血增多。",
+      "C": "PSA存在于前列腺腺泡上皮并分泌到精液中，不属于传统意义上的免疫豁免隐蔽抗原。",
+      "D": "胚胎抗原指AFP、CEA等主要在胚胎期表达的抗原。",
+      "E": "正确。PSA（前列腺特异抗原）属于前列腺组织特异性分化抗原（TAA），正常前列腺与前列腺癌均可表达。"
+    }
+  },
+  {
+    "id": "A22",
+    "num": 22,
+    "type": "A",
+    "q": "机体的抗肿瘤免疫效应机制中起主导作用的是",
+    "options": {
+      "A": "体液免疫",
+      "B": "细胞免疫",
+      "C": "巨噬细胞杀伤肿瘤",
+      "D": "NK细胞杀伤肿瘤",
+      "E": "细胞因子杀伤肿瘤"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "抗肿瘤免疫",
+      "细胞免疫"
+    ],
+    "explanations": {
+      "A": "体液免疫在抗肿瘤中通常起协同或辅助作用，有时甚至产生增强抗体促瘤生长。",
+      "B": "正确。细胞免疫（尤其是CD8+ CTL为主、CD4+ Th1协同以及NK/巨噬细胞等参与）是机体抗肿瘤免疫的主导机制。",
+      "C": "巨噬细胞参与抗肿瘤，但属于细胞免疫/固有免疫体系中的一部分，不如整体“细胞免疫”全面。",
+      "D": "NK细胞是早期抗肿瘤第一道防线，但在整体抗肿瘤效应中主导地位仍是特异性细胞免疫。",
+      "E": "细胞因子（如TNF-α、IFN-γ、IL-2）多作为效应分子协助或调节免疫细胞发挥作用。"
+    }
+  },
+  {
+    "id": "A23",
+    "num": 23,
+    "type": "A",
+    "q": "机体抗肿瘤免疫的主要效应细胞是",
+    "options": {
+      "A": "CD4+ Th1",
+      "B": "CD4+ Th2",
+      "C": "CD8+ CTL",
+      "D": "NK细胞",
+      "E": "巨噬细胞"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "抗肿瘤免疫",
+      "CTL"
+    ],
+    "explanations": {
+      "A": "CD4+ Th1主要通过分泌IL-2、IFN-γ等辅助激活CTL、NK和巨噬细胞，起辅助作用。",
+      "B": "CD4+ Th2主要辅助B细胞产生抗体，并非抗肿瘤主要杀伤细胞。",
+      "C": "正确。CD8+ 细胞毒性T细胞（CTL）能特异性识别肿瘤抗原肽-MHCⅠ类分子复合物，直接杀伤溶解肿瘤细胞，是抗肿瘤免疫的主要效应细胞。",
+      "D": "NK细胞在早期非特异性抗肿瘤中起重要作用，但不是特异性抗肿瘤免疫的主要效应细胞。",
+      "E": "巨噬细胞兼具抗瘤与促瘤二重性，主要发挥抗原提呈及辅助杀瘤作用。"
+    }
+  },
+  {
+    "id": "A24",
+    "num": 24,
+    "type": "A",
+    "q": "能特异性杀伤肿瘤细胞的免疫细胞是",
+    "options": {
+      "A": "γδT细胞",
+      "B": "细胞毒性T细胞",
+      "C": "NK细胞",
+      "D": "巨噬细胞",
+      "E": "中性粒细胞"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "抗肿瘤免疫",
+      "CTL"
+    ],
+    "explanations": {
+      "A": "γδT细胞主要识别非肽类/应激抗原，杀瘤缺乏经典TCR-MHC特异性限制。",
+      "B": "正确。细胞毒性T细胞（CD8+ CTL）通过TCR特异性识别MHCⅠ-肿瘤抗原肽，具有高度抗原特异性及MHC限制性。",
+      "C": "NK细胞杀瘤无需预先致敏，无抗原特异性，也无MHC限制性。",
+      "D": "巨噬细胞直接杀瘤作用是非特异性的（ADCC虽依赖抗体但细胞本身无特异性受体）。",
+      "E": "中性粒细胞主要参与固有免疫抗细菌感染，不具备特异性杀瘤能力。"
+    }
+  },
+  {
+    "id": "A25",
+    "num": 25,
+    "type": "A",
+    "q": "在早期抗肿瘤免疫机制中起重要作用的效应细胞是",
+    "options": {
+      "A": "CD4+ Th1",
+      "B": "CD4+ Th2",
+      "C": "CD8+ CTL",
+      "D": "NK细胞",
+      "E": "巨噬细胞"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "抗肿瘤免疫",
+      "NK细胞"
+    ],
+    "explanations": {
+      "A": "CD4+ Th1属于适应性免疫，需要抗原致敏与克隆扩增后发挥作用。",
+      "B": "CD4+ Th2属于适应性体液免疫辅助细胞，非早期杀瘤主力。",
+      "C": "CD8+ CTL是抗肿瘤特异性免疫主力，但需先致敏活化，出现较晚。",
+      "D": "正确。NK细胞不需预先致敏、无MHC限制性，能迅速直接杀伤低表达MHCⅠ类分子的肿瘤细胞，是机体抗肿瘤的第一道防线。",
+      "E": "巨噬细胞虽属固有免疫，但在教材总结中“早期抗肿瘤第一道防线”明确指向NK细胞。"
+    }
+  },
+  {
+    "id": "A26",
+    "num": 26,
+    "type": "A",
+    "q": "关于机体抗肿瘤免疫的叙述，错误的是",
+    "options": {
+      "A": "活化的巨噬细胞、NK细胞和γδT细胞有抗肿瘤作用",
+      "B": "CTL是抗肿瘤的主力军",
+      "C": "淋巴细胞在体外经IL-2激活后，杀瘤作用增强",
+      "D": "封闭抗体可有效杀伤肿瘤细胞",
+      "E": "免疫细胞分泌的TNF可诱导肿瘤细胞凋亡"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "抗肿瘤免疫",
+      "体液与细胞免疫"
+    ],
+    "explanations": {
+      "A": "活化巨噬细胞、NK细胞及γδT细胞均具有非特异性抗肿瘤效应。",
+      "B": "CD8+ CTL是特异性杀伤肿瘤细胞的主力军。",
+      "C": "外周血淋巴细胞体外经高浓度IL-2诱导扩增即成为LAK细胞，杀瘤活性显著增强。",
+      "D": "正确（本题选错误的）。封闭抗体主要通过封闭肿瘤细胞表面转铁蛋白受体等发挥阻遏/抑制生长作用，本身并不能像穿孔素/补体那样直接有效“杀伤”肿瘤细胞（部分封闭抗原位点的抗体反而成为增强抗体保护肿瘤）。",
+      "E": "TNF（肿瘤坏死因子）可与肿瘤细胞表面受体结合直接诱导肿瘤细胞凋亡或出血性坏死。"
+    }
+  },
+  {
+    "id": "A27",
+    "num": 27,
+    "type": "A",
+    "q": "关于机体抗肿瘤免疫的叙述，错误的是",
+    "options": {
+      "A": "细胞免疫是抗肿瘤免疫的主要机制",
+      "B": "抗体在抗肿瘤中并不发挥主要作用",
+      "C": "NK细胞是抗肿瘤的第一道防线",
+      "D": "增强抗体可有效增强NK细胞的杀瘤效应",
+      "E": "肿瘤细胞可通过分泌TGF-β逃逸免疫攻击"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "抗肿瘤免疫",
+      "增强抗体"
+    ],
+    "explanations": {
+      "A": "细胞免疫是抗肿瘤免疫的核心主导机制。",
+      "B": "体液免疫（抗体）在抗肿瘤中通常仅起协同作用，不占主导。",
+      "C": "NK细胞不需预先致敏即可在早期杀伤肿瘤细胞，被称为第一道防线。",
+      "D": "正确（本题选错误的）。增强抗体反而会遮蔽肿瘤抗原或干扰特异性细胞免疫/ADCC对肿瘤的杀伤，具有促进肿瘤生长的作用，绝不是增强NK杀瘤效应。",
+      "E": "TGF-β是强效免疫抑制细胞因子，肿瘤分泌它可抑制T细胞、NK细胞活性以实现逃逸。"
+    }
+  },
+  {
+    "id": "A28",
+    "num": 28,
+    "type": "A",
+    "q": "抗体发挥抗肿瘤作用的方式不包括",
+    "options": {
+      "A": "ADCC效应",
+      "B": "增强抗体的作用",
+      "C": "激活补体溶解肿瘤细胞",
+      "D": "调理促吞噬作用",
+      "E": "封闭抗体封闭肿瘤细胞上的转铁蛋白受体"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "抗肿瘤免疫",
+      "体液免疫"
+    ],
+    "explanations": {
+      "A": "抗体结合肿瘤抗原后，Fc段结合NK细胞/巨噬细胞FcγR介导ADCC杀瘤。",
+      "B": "正确（本题选不包括的）。增强抗体会干扰免疫杀伤、促进肿瘤生长，属于免疫逃逸而非抗肿瘤作用。",
+      "C": "抗体结合肿瘤表面抗原可激活经典补体途径形成膜攻击复合物（MAC）溶解肿瘤细胞。",
+      "D": "抗体通过Fc段与巨噬细胞结合发挥调理作用，促进吞噬清除肿瘤细胞。",
+      "E": "抗转铁蛋白受体抗体可阻断肿瘤细胞摄取铁离子，抑制肿瘤增殖。"
+    }
+  },
+  {
+    "id": "A29",
+    "num": 29,
+    "type": "A",
+    "q": "具有促进肿瘤生长作用的抗体称为",
+    "options": {
+      "A": "封闭抗体",
+      "B": "亲细胞性抗体",
+      "C": "细胞毒性抗体",
+      "D": "增强抗体",
+      "E": "中和抗体"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "抗肿瘤免疫",
+      "增强抗体"
+    ],
+    "explanations": {
+      "A": "封闭抗体既可指阻断营养受体抑瘤的抗体，也可宽泛指遮蔽表位的抗体，但特指“促进肿瘤生长”的标准术语是增强抗体。",
+      "B": "亲细胞性抗体多指IgE（结合肥大细胞/嗜碱性粒细胞FcεRI）。",
+      "C": "细胞毒性抗体通常通过激活补体或ADCC破坏靶细胞。",
+      "D": "正确。教材明确定义：在某些情况下干扰特异性细胞免疫对肿瘤的杀伤、从而促进肿瘤细胞生长的抗体称为增强抗体。",
+      "E": "中和抗体用于阻断病毒或细菌外毒素结合宿主细胞受体，起保护作用。"
+    }
+  },
+  {
+    "id": "A30",
+    "num": 30,
+    "type": "A",
+    "q": "对肿瘤细胞有杀伤作用的免疫细胞不包括",
+    "options": {
+      "A": "NK细胞",
+      "B": "CTL",
+      "C": "γδT细胞",
+      "D": "LAK细胞",
+      "E": "未活化的巨噬细胞"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "抗肿瘤免疫",
+      "效应细胞"
+    ],
+    "explanations": {
+      "A": "NK细胞无需预先致敏即可直接杀伤肿瘤细胞。",
+      "B": "CTL是特异性杀伤肿瘤细胞的主要效应细胞。",
+      "C": "γδT细胞能识别肿瘤应激分子，具有非MHC限制性杀瘤作用。",
+      "D": "LAK细胞经IL-2体外诱导扩增，能非特异性杀伤多种肿瘤细胞。",
+      "E": "正确（本题选不包括的）。只有经IFN-γ等细胞因子“活化”后的巨噬细胞才具备有效杀瘤能力，静息/未活化的巨噬细胞无杀瘤效应。"
+    }
+  },
+  {
+    "id": "A31",
+    "num": 31,
+    "type": "A",
+    "q": "巨噬细胞杀伤肿瘤细胞的机制不包括",
+    "options": {
+      "A": "通过溶酶体酶直接杀伤肿瘤细胞",
+      "B": "通过ADCC效应杀伤肿瘤细胞",
+      "C": "提呈抗原激活T细胞以产生特异性抗肿瘤细胞免疫应答",
+      "D": "分泌TNF等细胞因子，间接杀伤肿瘤细胞",
+      "E": "产生表皮生长因子杀伤肿瘤细胞"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "抗肿瘤免疫",
+      "巨噬细胞"
+    ],
+    "explanations": {
+      "A": "活化巨噬细胞可通过释放溶酶体酶、活性氧（ROS）和一氧化氮（NO）直接杀伤肿瘤细胞。",
+      "B": "巨噬细胞表面表达FcγR，可通过ADCC作用杀伤抗体包裹的肿瘤细胞。",
+      "C": "作为专职APC，巨噬细胞摄取、加工并提呈肿瘤抗原以激活特异性T细胞。",
+      "D": "活化巨噬细胞可分泌TNF-α等细胞因子诱导肿瘤细胞凋亡。",
+      "E": "正确（本题选不包括的）。表皮生长因子（EGF）会促进肿瘤细胞增殖与血管生成，属于巨噬细胞的“促瘤作用”而非杀瘤机制。"
+    }
+  },
+  {
+    "id": "A32",
+    "num": 32,
+    "type": "A",
+    "q": "巨噬细胞在抗肿瘤免疫中的作用，错误的是",
+    "options": {
+      "A": "是提呈抗原的抗原提呈细胞",
+      "B": "是杀伤肿瘤细胞的效应细胞",
+      "C": "静息或活化的巨噬细胞均能杀伤肿瘤细胞",
+      "D": "巨噬细胞兼具抗肿瘤效应和促瘤作用二重性",
+      "E": "CD4+ Th1细胞产生的IFN-γ可促进巨噬细胞杀伤肿瘤"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "抗肿瘤免疫",
+      "巨噬细胞"
+    ],
+    "explanations": {
+      "A": "巨噬细胞是重要的抗原提呈细胞（APC），能激活特异性抗肿瘤T细胞。",
+      "B": "活化的巨噬细胞（M1型）是杀伤肿瘤细胞的效应细胞。",
+      "C": "正确（本题选错误的）。静息（未活化）的巨噬细胞没有杀伤肿瘤细胞的作用，必须经IFN-γ等活化后才具备杀瘤功能。",
+      "D": "巨噬细胞在肿瘤微环境中具有双重性（M1抗瘤、M2促瘤）。",
+      "E": "CD4+ Th1分泌的IFN-γ是巨噬细胞活化为M1型并增强杀瘤效应的关键因子。"
+    }
+  },
+  {
+    "id": "A33",
+    "num": 33,
+    "type": "A",
+    "q": "关于抗肿瘤免疫的叙述，错误的是",
+    "options": {
+      "A": "CTL细胞杀伤作用需要MHC分子的限制",
+      "B": "NK细胞杀伤作用必须依赖抗体介导",
+      "C": "LAK细胞对肿瘤有杀伤作用",
+      "D": "抗体可能有利于肿瘤的生长",
+      "E": "抗体可通过激活补体介导对肿瘤的杀伤"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "抗肿瘤免疫",
+      "效应机制"
+    ],
+    "explanations": {
+      "A": "CD8+ CTL通过TCR识别抗原肽-MHCⅠ类分子复合物，严格受MHCⅠ类分子限制。",
+      "B": "正确（本题选错误的）。NK细胞既可通过ADCC依赖抗体杀瘤，也可在无抗体情况下不需预先致敏直接识别并杀伤肿瘤细胞，并非“必须依赖抗体”。",
+      "C": "LAK细胞（IL-2激活的杀伤细胞）对多种肿瘤有非特异性杀伤作用。",
+      "D": "增强抗体可干扰细胞免疫并促进肿瘤生长。",
+      "E": "特异性抗体结合肿瘤抗原后可激活补体经典途径裂解肿瘤细胞。"
+    }
+  },
+  {
+    "id": "A34",
+    "num": 34,
+    "type": "A",
+    "q": "能直接杀伤肿瘤细胞的细胞因子是",
+    "options": {
+      "A": "IFN-γ",
+      "B": "TNF-α",
+      "C": "TGF-β",
+      "D": "IL-2",
+      "E": "CSF"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "抗肿瘤免疫",
+      "细胞因子"
+    ],
+    "explanations": {
+      "A": "IFN-γ主要通过增强MHC分子表达、活化巨噬细胞和NK细胞等间接发挥抗瘤效应。",
+      "B": "正确。TNF-α（肿瘤坏死因子-α）能结合肿瘤细胞表面TNF受体直接诱导肿瘤细胞凋亡和出血性坏死。",
+      "C": "TGF-β是免疫抑制性细胞因子，有助于肿瘤免疫逃逸而非杀瘤。",
+      "D": "IL-2（白细胞介素-2）通过促进T细胞、NK细胞、LAK细胞增殖活化间接抗肿瘤。",
+      "E": "CSF（集落刺激因子）主要用于促进造血干细胞增殖分化，常用于化疗后升白细胞。"
+    }
+  },
+  {
+    "id": "A35",
+    "num": 35,
+    "type": "A",
+    "q": "与肿瘤的免疫逃逸无关的是",
+    "options": {
+      "A": "肿瘤细胞的抗原缺失",
+      "B": "肿瘤细胞缺乏共刺激信号",
+      "C": "抗原调变",
+      "D": "肿瘤细胞凋亡",
+      "E": "宿主抗原提呈细胞功能低下"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "肿瘤免疫逃逸"
+    ],
+    "explanations": {
+      "A": "抗原缺失使免疫细胞无法识别肿瘤细胞，是经典的免疫逃逸机制。",
+      "B": "肿瘤细胞不表达B7（CD80/CD86）等共刺激分子，可诱导T细胞无能或免疫耐受。",
+      "C": "抗原调变指免疫压力下肿瘤抗原表达减少或丢失，导致免疫逃逸。",
+      "D": "正确（本题选无关的）。“肿瘤细胞凋亡”是肿瘤被清除的结果；与免疫逃逸有关的是肿瘤细胞的“抗凋亡（凋亡抵抗）”。",
+      "E": "宿主APC功能低下会导致肿瘤抗原不能有效提呈，削弱抗肿瘤免疫应答。"
+    }
+  },
+  {
+    "id": "A36",
+    "num": 36,
+    "type": "A",
+    "q": "关于肿瘤免疫逃逸的叙述，错误的是",
+    "options": {
+      "A": "瘤细胞表面的转铁蛋白受体被封闭",
+      "B": "增强抗体的作用",
+      "C": "瘤细胞的漏逸",
+      "D": "宿主抗原提呈细胞功能低下",
+      "E": "TGF-β对机体免疫应答的抑制"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "肿瘤免疫逃逸"
+    ],
+    "explanations": {
+      "A": "正确（本题选错误的）。抗体封闭肿瘤细胞表面的转铁蛋白受体可阻断铁离子摄取、抑制肿瘤生长，这是机体的“抗肿瘤体液免疫机制”，而非肿瘤免疫逃逸。",
+      "B": "增强抗体干扰细胞免疫杀瘤并促进肿瘤生长，属于逃逸机制。",
+      "C": "肿瘤“漏逸”是指肿瘤早期量微难以激发充分应答，等生长迅速时免疫系统已无力清除。",
+      "D": "宿主APC功能低下削弱抗原提呈与T细胞活化，助长肿瘤逃逸。",
+      "E": "肿瘤细胞分泌TGF-β抑制T细胞、NK细胞功能，属于典型免疫逃逸。"
+    }
+  },
+  {
+    "id": "A37",
+    "num": 37,
+    "type": "A",
+    "q": "关于肿瘤的逃逸机制，错误的是",
+    "options": {
+      "A": "肿瘤细胞表面MHCⅠ类分子缺失",
+      "B": "肿瘤细胞高表达Fas",
+      "C": "肿瘤细胞抗原调变",
+      "D": "肿瘤细胞产生免疫抑制因子",
+      "E": "肿瘤细胞缺乏B7等协同刺激分子"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "肿瘤免疫逃逸"
+    ],
+    "textbookNote": "原书第37题选项B印为“肿瘤细胞高表达Fas”：肿瘤逃逸是“低表达Fas”（抗凋亡）且“高表达FasL”（反杀表达Fas的TIL），故B表述错误。详见解析。",
+    "explanations": {
+      "A": "MHCⅠ类分子表达低下或缺失会使CD8+ CTL无法识别肿瘤细胞，导致免疫逃逸。",
+      "B": "正确（本题选错误的）。肿瘤细胞为逃逸凋亡，通常是“低表达Fas”而“高表达FasL”（用FasL反向结合活化T细胞表面的Fas，诱导TIL凋亡）。若高表达Fas反而更容易被CTL诱导凋亡。",
+      "C": "抗原调变（下调/丢失表面抗原）使肿瘤逃避免疫监视。",
+      "D": "肿瘤分泌TGF-β、IL-10等免疫抑制因子抑制抗肿瘤免疫。",
+      "E": "缺乏B7等协同刺激分子可导致T细胞失能（anergy）或耐受。"
+    }
+  },
+  {
+    "id": "A38",
+    "num": 38,
+    "type": "A",
+    "q": "肿瘤免疫逃逸机制不包括",
+    "options": {
+      "A": "缺乏协同刺激信号",
+      "B": "肿瘤细胞的“漏逸”",
+      "C": "抗原缺失和抗原调变",
+      "D": "MHCⅡ类分子表达低下",
+      "E": "肿瘤细胞的凋亡抵抗作用"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "肿瘤免疫逃逸"
+    ],
+    "explanations": {
+      "A": "缺乏B7等协同刺激信号不能提供第二活化信号，使T细胞无能。",
+      "B": "“漏逸”指肿瘤早期抗原量小未能激发免疫，随后迅速扩增超出免疫清除能力。",
+      "C": "抗原缺失与抗原调变使肿瘤细胞失去被识别的靶点。",
+      "D": "正确（本题选不包括的）。肿瘤细胞主要通过下调“MHCⅠ类分子”逃避CD8+ CTL杀伤；大多数正常非APC细胞和实体瘤本来就不表达MHCⅡ类分子。",
+      "E": "肿瘤细胞低表达Fas或高表达抗凋亡蛋白可抵抗免疫细胞诱导的凋亡。"
+    }
+  },
+  {
+    "id": "A39",
+    "num": 39,
+    "type": "A",
+    "q": "肿瘤细胞高表达",
+    "options": {
+      "A": "MHCⅠ类分子",
+      "B": "MHCⅡ类分子",
+      "C": "CD80",
+      "D": "CD86",
+      "E": "TGF-β、IL-10等免疫抑制分子"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "肿瘤免疫逃逸",
+      "免疫抑制分子"
+    ],
+    "explanations": {
+      "A": "为了逃避CTL识别，肿瘤细胞常下调或缺失MHCⅠ类分子。",
+      "B": "多数肿瘤细胞不表达或低表达MHCⅡ类分子。",
+      "C": "CD80（B7-1）是共刺激分子，肿瘤细胞通常低表达或不表达。",
+      "D": "CD86（B7-2）同样是共刺激分子，肿瘤细胞常缺乏表达以逃逸T细胞活化。",
+      "E": "正确。肿瘤细胞常高表达并分泌TGF-β、IL-10等免疫抑制因子（以及PD-L1、FasL），营造免疫抑制微环境。"
+    }
+  },
+  {
+    "id": "A40",
+    "num": 40,
+    "type": "A",
+    "q": "肿瘤细胞可主动诱导荷瘤机体产生下述细胞实现免疫逃逸",
+    "options": {
+      "A": "Treg",
+      "B": "CTL",
+      "C": "γδT细胞",
+      "D": "NK细胞",
+      "E": "肥大细胞"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "肿瘤免疫逃逸",
+      "Treg"
+    ],
+    "explanations": {
+      "A": "正确。肿瘤细胞可通过分泌TGF-β等主动诱导调节性T细胞（Treg）产生与聚集，后者抑制CTL等效应细胞功能，促进逃逸。",
+      "B": "CTL是杀伤肿瘤细胞的主力效应细胞，肿瘤是抑制而非诱导它。",
+      "C": "γδT细胞具有非特异性抗肿瘤作用。",
+      "D": "NK细胞是早期抗肿瘤第一道防线。",
+      "E": "肥大细胞主要参与Ⅰ型超敏反应，非教材所指肿瘤主动诱导的核心逃逸抑制细胞。"
+    }
+  },
+  {
+    "id": "A41",
+    "num": 41,
+    "type": "A",
+    "q": "抗肿瘤主动免疫疗法是给患者输入",
+    "options": {
+      "A": "特异性单克隆抗体 + 131I",
+      "B": "具有免疫原性的瘤苗",
+      "C": "淋巴因子激活的杀伤细胞",
+      "D": "单克隆抗体 + 抗癌药",
+      "E": "淋巴细胞 + IL-2"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "肿瘤免疫治疗",
+      "主动与被动免疫"
+    ],
+    "textbookNote": "原书选项A末尾印刷符号疑似“+131I”（OCR识为“+3'”），指放射免疫导向药物。",
+    "explanations": {
+      "A": "核素标记单抗属于抗体导向疗法，输入的是外源性抗体效应分子，归为被动免疫治疗。",
+      "B": "正确。主动免疫治疗是指输入含肿瘤抗原的疫苗（如灭活瘤苗、异构瘤苗、DC疫苗等），刺激患者自身产生特异性抗肿瘤免疫应答。",
+      "C": "输入LAK细胞属于过继细胞免疫治疗（被动免疫）。",
+      "D": "单克隆抗体偶联化疗药属于免疫偶联导向药物（被动免疫）。",
+      "E": "淋巴细胞加IL-2即LAK细胞相关回输，属于被动免疫治疗。"
+    }
+  },
+  {
+    "id": "A42",
+    "num": 42,
+    "type": "A",
+    "q": "靶向HER-2的基因工程抗体主要用于治疗",
+    "options": {
+      "A": "宫颈癌",
+      "B": "乳腺癌",
+      "C": "黑色素瘤",
+      "D": "肝癌",
+      "E": "前列腺癌"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "肿瘤免疫治疗",
+      "基因工程抗体"
+    ],
+    "explanations": {
+      "A": "宫颈癌预防主要针对HPV疫苗，HER-2并非其代表靶点。",
+      "B": "正确。HER-2过表达乳腺癌是靶向HER-2基因工程抗体（如曲妥珠单抗/赫赛汀）的经典适应证。",
+      "C": "黑色素瘤常用免疫检查点抑制剂（如抗PD-1、CTLA-4抗体）或MAGE相关研究。",
+      "D": "肝癌常用AFP辅助诊断，非HER-2抗体经典主治。",
+      "E": "前列腺癌以PSA为标志物，治疗多涉及内分泌/去势等。"
+    }
+  },
+  {
+    "id": "A43",
+    "num": 43,
+    "type": "A",
+    "q": "靶向CD20的基因工程抗体主要用于治疗",
+    "options": {
+      "A": "宫颈癌",
+      "B": "乳腺癌",
+      "C": "B细胞淋巴瘤",
+      "D": "肝癌",
+      "E": "前列腺癌"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "肿瘤免疫治疗",
+      "基因工程抗体"
+    ],
+    "explanations": {
+      "A": "宫颈癌为鳞状上皮或腺上皮恶性肿瘤，不表达B细胞标志CD20。",
+      "B": "乳腺癌主要靶点包括HER-2等，不表达CD20。",
+      "C": "正确。CD20是B细胞特异性分化抗原，抗CD20人鼠嵌合抗体（利妥昔单抗）是治疗B细胞淋巴瘤的经典药物。",
+      "D": "肝癌细胞不表达CD20。",
+      "E": "前列腺癌细胞不表达CD20。"
+    }
+  },
+  {
+    "id": "A44",
+    "num": 44,
+    "type": "A",
+    "q": "下列属于主动免疫疗法的是",
+    "options": {
+      "A": "CIK",
+      "B": "TIL",
+      "C": "CAR-T",
+      "D": "活化的巨噬细胞",
+      "E": "抗原致敏的DC"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "肿瘤免疫治疗",
+      "主动与被动免疫"
+    ],
+    "textbookNote": "原书选项B OCR识为“TL”，实为“TIL”（肿瘤浸润淋巴细胞）。",
+    "explanations": {
+      "A": "CIK（细胞因子诱导的杀伤细胞）是直接回输体外活化的效应细胞，属被动免疫治疗。",
+      "B": "TIL（肿瘤浸润淋巴细胞）经IL-2扩增后回输，属被动过继细胞治疗。",
+      "C": "CAR-T（嵌合抗原受体T细胞）是基因改造后的效应细胞回输，属被动免疫治疗。",
+      "D": "输入活化的巨噬细胞属于外源性效应细胞过继治疗（被动免疫）。",
+      "E": "正确。抗原致敏的树突状细胞（DC疫苗）用于激发患者体内自身初始T细胞应答，属于肿瘤主动免疫治疗。"
+    }
+  },
+  {
+    "id": "X1",
+    "num": 1,
+    "type": "X",
+    "q": "理化因素所诱发的肿瘤抗原的特点有",
+    "options": {
+      "A": "特异性高",
+      "B": "免疫原性弱",
+      "C": "有明显的个体特异性",
+      "D": "同一宿主不同部位发生的肿瘤具有相同的抗原",
+      "E": "人类肿瘤中较常见"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C"
+    ],
+    "topics": [
+      "肿瘤抗原",
+      "理化诱发肿瘤抗原"
+    ],
+    "explanations": {
+      "A": "正确。化学致癌剂或射线诱发的肿瘤抗原特异性高。",
+      "B": "正确。理化因素诱发的肿瘤抗原免疫原性较弱。",
+      "C": "正确。因基因突变具有随机性，故有明显的个体差异与组织特异性。",
+      "D": "错误。即使同一宿主不同部位由同一化学致癌剂诱发的肿瘤，其抗原特异性也各不相同；表达相同抗原是病毒诱发肿瘤的特点。",
+      "E": "错误。在人类自然发生肿瘤中并不容易找到明确的单一化学致癌物典型共同抗原（多为自发性突变或TAA）。"
+    }
+  },
+  {
+    "id": "X2",
+    "num": 2,
+    "type": "X",
+    "q": "病毒诱发的肿瘤抗原的特点有",
+    "options": {
+      "A": "无组织特异性",
+      "B": "免疫原性强",
+      "C": "具有病毒特异性",
+      "D": "无肿瘤类型特异性",
+      "E": "明显的个体特异性"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "topics": [
+      "肿瘤抗原",
+      "病毒诱发肿瘤抗原"
+    ],
+    "explanations": {
+      "A": "正确。同一病毒诱发的不同组织肿瘤可表达相同的病毒编码抗原，无组织特异性。",
+      "B": "正确。病毒抗原属异己成分，免疫原性强。",
+      "C": "正确。由特定病毒基因编码，具有病毒特异性。",
+      "D": "正确。同一病毒诱发的不同类型肿瘤表达相同抗原，无肿瘤类型特异性。",
+      "E": "错误。明显的个体特异性是理化因素诱发肿瘤抗原的特征，而非病毒诱发。"
+    }
+  },
+  {
+    "id": "X3",
+    "num": 3,
+    "type": "X",
+    "q": "下列哪些是由病毒基因编码的肿瘤抗原",
+    "options": {
+      "A": "AFP",
+      "B": "EBNA-1",
+      "C": "E6",
+      "D": "E7",
+      "E": "E1A"
+    },
+    "ans": [
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "肿瘤抗原",
+      "致癌病毒"
+    ],
+    "textbookNote": "原书选项E OCR识为“EIA”，实为腺病毒早期蛋白“E1A”。",
+    "explanations": {
+      "A": "错误。AFP是人类自身胚胎基因编码的胚胎抗原，非病毒基因编码。",
+      "B": "正确。EBNA-1由EB病毒（EBV）编码，与鼻咽癌和Burkitt淋巴瘤有关。",
+      "C": "正确。E6由人乳头瘤病毒（HPV）编码，可降解p53抑癌蛋白。",
+      "D": "正确。E7由HPV编码，可灭活Rb抑癌蛋白。",
+      "E": "正确。E1A是由腺病毒编码的早期癌蛋白/肿瘤抗原。"
+    }
+  },
+  {
+    "id": "X4",
+    "num": 4,
+    "type": "X",
+    "q": "下列属于胚胎抗原的是",
+    "options": {
+      "A": "CTA",
+      "B": "AFP",
+      "C": "MAGE-1",
+      "D": "T抗原",
+      "E": "CEA"
+    },
+    "ans": [
+      "B",
+      "E"
+    ],
+    "topics": [
+      "肿瘤抗原",
+      "胚胎抗原"
+    ],
+    "explanations": {
+      "A": "错误。CTA（癌-睾丸抗原）属于自发性肿瘤抗原/TSA范畴（如MAGE家族）。",
+      "B": "正确。AFP（甲胎蛋白）是最经典的胚胎抗原。",
+      "C": "错误。MAGE-1属于黑色素瘤相关的癌-睾丸抗原/TSA。",
+      "D": "错误。T抗原（如SV40大T抗原）属于病毒编码的肿瘤抗原。",
+      "E": "正确。CEA（癌胚抗原）是最经典的胚胎抗原之一。"
+    }
+  },
+  {
+    "id": "X5",
+    "num": 5,
+    "type": "X",
+    "q": "对NK细胞杀伤肿瘤细胞的叙述，正确的是",
+    "options": {
+      "A": "在早期抗肿瘤免疫中起重要作用",
+      "B": "可通过ADCC作用杀伤肿瘤细胞",
+      "C": "无特异性",
+      "D": "无MHC限制性",
+      "E": "不需预先致敏即可直接杀伤肿瘤细胞"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "抗肿瘤免疫",
+      "NK细胞"
+    ],
+    "explanations": {
+      "A": "正确。NK细胞是机体抗肿瘤的第一道防线。",
+      "B": "正确。NK细胞表达FcγRⅢ（CD16），可通过ADCC作用杀伤抗体包裹的肿瘤细胞。",
+      "C": "正确。NK细胞杀瘤无抗原特异性。",
+      "D": "正确。NK细胞杀瘤不受MHC限制，且优先杀伤MHCⅠ类分子低表达的肿瘤细胞。",
+      "E": "正确。作为固有免疫细胞，不需预先致敏即可直接发挥杀伤作用。"
+    }
+  },
+  {
+    "id": "X6",
+    "num": 6,
+    "type": "X",
+    "q": "对巨噬细胞杀伤肿瘤细胞的叙述，正确的是",
+    "options": {
+      "A": "可直接杀伤肿瘤细胞",
+      "B": "具有ADCC效应",
+      "C": "分泌TNF、NO等细胞毒性因子",
+      "D": "所有巨噬细胞对肿瘤细胞均具有抑制效应",
+      "E": "处理和提呈肿瘤抗原"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C",
+      "E"
+    ],
+    "topics": [
+      "抗肿瘤免疫",
+      "巨噬细胞"
+    ],
+    "explanations": {
+      "A": "正确。活化巨噬细胞可通过溶酶体酶等直接杀伤肿瘤细胞。",
+      "B": "正确。巨噬细胞表达FcγR，可通过ADCC杀伤肿瘤细胞。",
+      "C": "正确。活化巨噬细胞能分泌TNF-α、NO、活性氧等细胞毒性因子杀瘤。",
+      "D": "错误。静息巨噬细胞无杀瘤作用，且肿瘤相关巨噬细胞（M2型）反而可分泌生长因子促进肿瘤生长与血管生成（二重性）。",
+      "E": "正确。作为专职APC处理并提呈肿瘤抗原给T细胞。"
+    }
+  },
+  {
+    "id": "X7",
+    "num": 7,
+    "type": "X",
+    "q": "抗体可以通过哪种方式发挥抗肿瘤效应",
+    "options": {
+      "A": "激活补体",
+      "B": "调理作用",
+      "C": "ADCC作用",
+      "D": "封闭抗体作用",
+      "E": "增强抗体作用"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "topics": [
+      "抗肿瘤免疫",
+      "体液免疫"
+    ],
+    "explanations": {
+      "A": "正确。结合肿瘤抗原后激活补体溶瘤。",
+      "B": "正确。通过Fc段发挥调理作用促进吞噬细胞吞噬肿瘤细胞。",
+      "C": "正确。介导NK细胞、巨噬细胞等发挥ADCC杀伤作用。",
+      "D": "正确。此处指封闭肿瘤细胞表面转铁蛋白受体等营养受体，阻遏肿瘤生长。",
+      "E": "错误。增强抗体作用会干扰细胞免疫并促进肿瘤生长，属于逃逸机制而非抗肿瘤效应。"
+    }
+  },
+  {
+    "id": "X8",
+    "num": 8,
+    "type": "X",
+    "q": "CTL杀伤肿瘤细胞的主要机制有",
+    "options": {
+      "A": "分泌穿孔素",
+      "B": "释放颗粒酶",
+      "C": "诱导细胞凋亡",
+      "D": "调理作用",
+      "E": "ADCC作用"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C"
+    ],
+    "topics": [
+      "抗肿瘤免疫",
+      "CTL"
+    ],
+    "explanations": {
+      "A": "正确。CTL释放穿孔素在靶细胞膜上打孔。",
+      "B": "正确。颗粒酶经穿孔素通道进入肿瘤细胞，激活Caspase级联反应。",
+      "C": "正确。可通过Fas/FasL途径或颗粒酶途径诱导肿瘤细胞凋亡。",
+      "D": "错误。调理作用由抗体/补体介导、由吞噬细胞执行。",
+      "E": "错误。ADCC主要依赖抗体与NK细胞/巨噬细胞等FcγR阳性细胞，CTL不通过ADCC杀瘤。"
+    }
+  },
+  {
+    "id": "X9",
+    "num": 9,
+    "type": "X",
+    "q": "肿瘤细胞产生的免疫抑制性物质包括",
+    "options": {
+      "A": "IFN-γ",
+      "B": "IL-2",
+      "C": "IL-10",
+      "D": "TGF-β",
+      "E": "IL-12"
+    },
+    "ans": [
+      "C",
+      "D"
+    ],
+    "topics": [
+      "肿瘤免疫逃逸",
+      "免疫抑制分子"
+    ],
+    "explanations": {
+      "A": "错误。IFN-γ增强MHC表达及巨噬细胞/NK活化，属促抗瘤细胞因子。",
+      "B": "错误。IL-2促进T细胞和NK细胞扩增活化，属正向免疫刺激因子。",
+      "C": "正确。IL-10抑制APC功能及Th1型细胞免疫应答。",
+      "D": "正确。TGF-β是强效免疫抑制分子，可抑制CTL、NK活性并诱导Treg。",
+      "E": "错误。IL-12促进Th1分化和IFN-γ产生，增强抗肿瘤免疫。"
+    }
+  },
+  {
+    "id": "X10",
+    "num": 10,
+    "type": "X",
+    "q": "关于肿瘤免疫逃逸的叙述，正确的是",
+    "options": {
+      "A": "肿瘤细胞表面MHCⅠ类分子缺失",
+      "B": "诱导产生增强抗体",
+      "C": "肿瘤细胞抗原调变",
+      "D": "宿主免疫功能低下",
+      "E": "肿瘤细胞缺乏B7但可表达PD-L1"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "肿瘤免疫逃逸"
+    ],
+    "explanations": {
+      "A": "正确。导致CD8+ CTL无法识别肿瘤抗原肽。",
+      "B": "正确。增强抗体干扰细胞免疫对肿瘤的杀伤。",
+      "C": "正确。抗原在免疫压力下减少或丢失导致逃逸。",
+      "D": "正确。宿主免疫功能低下是与宿主因素有关的逃逸条件。",
+      "E": "正确。缺乏共刺激信号B7且表达抑制性配体PD-L1，可抑制T细胞活化甚至诱导凋亡。"
+    }
+  },
+  {
+    "id": "X11",
+    "num": 11,
+    "type": "X",
+    "q": "关于肿瘤免疫的叙述，正确的是",
+    "options": {
+      "A": "巨噬细胞在抗肿瘤免疫应答中具有双重性",
+      "B": "肿瘤细胞可通过表达Fas诱导肿瘤特异性T细胞凋亡",
+      "C": "目前最常用的肿瘤免疫诊断方法是检测肿瘤抗原",
+      "D": "运用肿瘤特异性CTL可发现更多的TSA",
+      "E": "IL-2、IFN及CSF等是目前临床上常用于抗肿瘤的细胞因子"
+    },
+    "ans": [
+      "A",
+      "C",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "抗肿瘤免疫",
+      "免疫诊断与治疗"
+    ],
+    "textbookNote": "原书选项B印为“表达Fas”，实应为“表达FasL”去结合T细胞表面的Fas诱导凋亡，故B错误；选项C原书OCR误识为“具前”，已校对为“目前”。",
+    "explanations": {
+      "A": "正确。巨噬细胞兼具抗肿瘤效应与促瘤作用双重性。",
+      "B": "错误。肿瘤细胞是通过高表达“FasL”（配体）去结合T细胞表面的Fas诱导T细胞凋亡，而非自身表达Fas。",
+      "C": "正确。临床最常用的肿瘤免疫诊断方法即血清学检测AFP、CEA、CA199、PSA等肿瘤抗原。",
+      "D": "正确。利用肿瘤特异性CTL进行体外筛选与克隆是发现新TSA的经典策略。",
+      "E": "正确。IL-2、IFN等可直接或间接增强抗瘤应答，CSF常作为肿瘤放化疗后的造血支持细胞因子。"
+    }
+  },
+  {
+    "id": "X12",
+    "num": 12,
+    "type": "X",
+    "q": "关于肿瘤的免疫学诊断的叙述，正确的是",
+    "options": {
+      "A": "AFP辅助诊断肝细胞癌",
+      "B": "CEA辅助诊断直肠结肠癌",
+      "C": "CA199辅助诊断胰腺癌",
+      "D": "PSA辅助诊断前列腺癌",
+      "E": "gp120辅助诊断卡波西肉瘤"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "topics": [
+      "肿瘤免疫诊断"
+    ],
+    "explanations": {
+      "A": "正确。AFP是原发性肝细胞癌的常用辅助诊断指标。",
+      "B": "正确。CEA常用于结直肠癌辅助诊断和术后监测。",
+      "C": "正确。CA199常用于胰腺癌辅助诊断。",
+      "D": "正确。PSA常用于前列腺癌筛查与辅助诊断。",
+      "E": "错误。gp120是HIV包膜糖蛋白，主要用于HIV感染相关研究/诊断，而非卡波西肉瘤的肿瘤标志物。"
+    }
+  },
+  {
+    "id": "X13",
+    "num": 13,
+    "type": "X",
+    "q": "能非特异性增强宿主免疫功能发挥抗肿瘤作用的是",
+    "options": {
+      "A": "肿瘤DC疫苗",
+      "B": "卡介苗",
+      "C": "短小棒状杆菌",
+      "D": "肿瘤DNA疫苗",
+      "E": "香菇多糖"
+    },
+    "ans": [
+      "B",
+      "C",
+      "E"
+    ],
+    "topics": [
+      "肿瘤免疫治疗",
+      "非特异性增强"
+    ],
+    "explanations": {
+      "A": "错误。肿瘤DC疫苗携带特定肿瘤抗原，属于“特异性”主动免疫治疗。",
+      "B": "正确。卡介苗（BCG）是常用的微生物制剂，能非特异性增强巨噬细胞、T细胞等免疫功能（如膀胱癌灌注）。",
+      "C": "正确。短小棒状杆菌属微生物非特异性免疫增强剂。",
+      "D": "错误。肿瘤DNA疫苗编码特定肿瘤抗原，属于“特异性”主动免疫治疗。",
+      "E": "正确。香菇多糖属真菌/中药多糖制剂，为非特异性生物应答调节剂。"
+    }
+  },
+  {
+    "id": "X14",
+    "num": 14,
+    "type": "X",
+    "q": "下列哪种物质可用于肿瘤的主动免疫治疗",
+    "options": {
+      "A": "灭活的瘤苗",
+      "B": "异构的瘤苗",
+      "C": "携带肿瘤抗原的树突状细胞疫苗",
+      "D": "抗独特型抗体瘤苗",
+      "E": "CAR-T细胞"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "topics": [
+      "肿瘤免疫治疗",
+      "主动免疫治疗"
+    ],
+    "explanations": {
+      "A": "正确。灭活瘤苗保留免疫原性，激发机体特异性抗瘤应答。",
+      "B": "正确。异构瘤苗经化学修饰增强免疫原性，属主动免疫治疗。",
+      "C": "正确。抗原致敏的DC疫苗能有效激活初始T细胞，属主动免疫治疗。",
+      "D": "正确。抗独特型抗体瘤苗模拟肿瘤抗原表位，诱导机体产生主动抗瘤应答。",
+      "E": "错误。CAR-T细胞是体外改造后回输患者的效应细胞，属于“被动”过继细胞免疫治疗。"
+    }
+  },
+  {
+    "id": "X15",
+    "num": 15,
+    "type": "X",
+    "q": "下列哪些属于肿瘤的被动免疫治疗",
+    "options": {
+      "A": "抗体导向疗法",
+      "B": "基因修饰瘤苗",
+      "C": "TIL",
+      "D": "CIK",
+      "E": "CAR-T"
+    },
+    "ans": [
+      "A",
+      "C",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "肿瘤免疫治疗",
+      "被动免疫治疗"
+    ],
+    "textbookNote": "原书选项C OCR识为“TILm”，已校对为“TIL”。",
+    "explanations": {
+      "A": "正确。抗体导向疗法直接输注外源性单抗偶联物发挥杀瘤作用，属被动免疫治疗。",
+      "B": "错误。基因修饰瘤苗用于激发患者自身主动免疫应答，属主动免疫治疗。",
+      "C": "正确。TIL（肿瘤浸润淋巴细胞）体外扩增回输属被动过继细胞治疗。",
+      "D": "正确。CIK（细胞因子诱导的杀伤细胞）体外扩增回输属被动过继细胞治疗。",
+      "E": "正确。CAR-T细胞体外改造扩增后回输属被动过继细胞治疗。"
+    }
+  }
+];
+const TERMS = [
+  {
+    "id": "T1",
+    "num": 1,
+    "term": "肿瘤抗原（tumor antigen）",
+    "answer": "是指细胞癌变过程中出现的新抗原（neoantigen）、肿瘤细胞异常或过度表达的抗原物质的总称。"
+  },
+  {
+    "id": "T2",
+    "num": 2,
+    "term": "肿瘤特异性抗原（tumor specific antigen，TSA）",
+    "answer": "是指肿瘤细胞特有的，而不存在于正常组织细胞的新抗原。如人黑色素瘤的MAGE、BAGE、MART及gp100等。"
+  },
+  {
+    "id": "T3",
+    "num": 3,
+    "term": "肿瘤相关抗原（tumor-associated antigen，TAA）",
+    "answer": "指肿瘤细胞和正常细胞均可表达的抗原，只是其表达量在细胞癌变时明显增高。TAA仅表现为量的变化而无严格肿瘤特异性。胚胎性抗原是其中的典型代表，如甲胎蛋白（AFP）、癌胚抗原（CEA）等。"
+  },
+  {
+    "id": "T4",
+    "num": 4,
+    "term": "抗原调变（antigenic modulation）",
+    "answer": "指在机体抗肿瘤免疫的压力下，肿瘤细胞表达的肿瘤抗原减少或丢失，从而使肿瘤细胞逃避免疫细胞的识别和杀伤。"
+  },
+  {
+    "id": "T5",
+    "num": 5,
+    "term": "增强抗体（enhancing antibody）",
+    "answer": "在某些情况下，肿瘤特异性抗体反而会干扰特异性细胞免疫应答对肿瘤细胞的杀伤作用，这种具有促进肿瘤细胞生长作用的抗体，称为增强抗体。"
+  },
+  {
+    "id": "T6",
+    "num": 6,
+    "term": "肿瘤特异性主动免疫治疗（specific active immunotherapy，SAIT）",
+    "answer": "是指应用含有肿瘤特异性抗原的疫苗刺激机体，利用肿瘤抗原的免疫原性，激发和增强机体产生针对肿瘤抗原的特异性抗肿瘤免疫应答，阻止肿瘤生长、扩散和复发的治疗措施。"
+  },
+  {
+    "id": "T7",
+    "num": 7,
+    "term": "肿瘤被动免疫治疗（tumor passive immunotherapy）",
+    "answer": "是指给肿瘤患者输注外源性的免疫效应物质，包括抗体、CK、免疫效应细胞等，使其在宿主体内快速发挥抗瘤作用。"
+  },
+  {
+    "id": "T8",
+    "num": 8,
+    "term": "淋巴因子激活的杀伤细胞（lymphokine activated killer，LAK）",
+    "answer": "体外培养人外周血淋巴细胞，经高浓度的IL-2诱导后发生扩增，产生的一类能够非特异性杀伤肿瘤细胞的效应细胞。LAK细胞是一群异质性细胞，其前体细胞主要是NK细胞。LAK细胞不需抗原致敏、也无MHC限制性，其功能发挥依赖于IL-2的诱导。"
+  },
+  {
+    "id": "T9",
+    "num": 9,
+    "term": "细胞因子诱导的杀伤细胞（cytokine induced killer，CIK）",
+    "answer": "分离人外周血单个核细胞用抗CD3单克隆抗体、IL-2、IFN-γ等因子体外刺激培养、扩增，即可获得具有非特异性杀伤肿瘤细胞的CIK效应细胞。CIK细胞也是一群异质性细胞，此类细胞的增殖效率和杀瘤活性均明显高于LAK细胞。"
+  },
+  {
+    "id": "T10",
+    "num": 10,
+    "term": "肿瘤浸润淋巴细胞（tumor infiltrating lymphocyte，TIL）",
+    "answer": "从手术切除的肿瘤组织中分离浸润的淋巴细胞（包括NK细胞和CTL等），在体外用IL-2诱导扩增和活化之后的细胞具有较强的杀伤肿瘤细胞的特性，再回输给肿瘤患者即可达到辅助治疗肿瘤的目的。TIL也是一群异质性细胞，主要包括T细胞、NK细胞和B细胞等。由于TIL中的部分细胞在肿瘤组织中已经被肿瘤抗原致敏，TIL比LAK的增殖活性、对肿瘤细胞的杀伤特异性更强，效率更高。"
+  },
+  {
+    "id": "T11",
+    "num": 11,
+    "term": "嵌合抗原受体T细胞（chimeric antigen receptor T-cell，CAR-T）",
+    "answer": "是将能识别某种肿瘤抗原的抗体的抗原结合部与CD3-ζ链或FcRⅠγ的胞内部分在体外偶联为一个嵌合蛋白，通过基因转导的方法将该嵌合蛋白的编码基因转染患者的T细胞，使其表达嵌合抗原受体（CAR）。患者的T细胞被“重编码”后，生成大量肿瘤特异性的CAR-T细胞，这些来自自身的、经过了改造和被激活的免疫细胞即可发挥有效的特异性清除癌细胞效应。"
+  }
+];
+const ESSAYS = [
+  {
+    "id": "E1",
+    "num": 1,
+    "q": "简述肿瘤抗原的分类方法及其特点。",
+    "answer": "（1）根据肿瘤抗原特异性分类：\n① 肿瘤特异性抗原（TSA）：即肿瘤细胞特有的，而不存在于正常组织细胞的新抗原。\n② 肿瘤相关抗原（TAA）：即肿瘤细胞和正常细胞均可表达的抗原，只是其表达量在细胞癌变时明显增高，但无严格肿瘤特异性，如AFP、CEA等。\n\n（2）根据肿瘤抗原产生机制分类：\n① 理化因素诱发的肿瘤抗原：免疫原性弱、特异性高、具有明显异质性（即表现出明显的个体差异和组织特异性）。\n② 致癌病毒表达的肿瘤抗原：免疫原性强，没有异质性，但具有病毒特异性（同一病毒所诱发的不同宿主及不同组织的肿瘤，均可表达相同的、具有较强免疫原性的肿瘤抗原）。\n③ 自发性肿瘤抗原：如突变基因或癌基因表达产物、异常表达的细胞蛋白等，该类抗原能引起一定程度的免疫应答，如CTA等。\n④ 胚胎抗原：在胚胎发育阶段由胚胎组织产生的正常蛋白成分，在胚胎发育后期开始减少，出生后逐渐消失或仅极微量表达。该类抗原机体已形成免疫耐受、无免疫应答，如AFP、CEA等，主要用于肿瘤诊断、复发和判断预后。"
+  },
+  {
+    "id": "E2",
+    "num": 2,
+    "q": "简述机体抗肿瘤特异性免疫的效应机制。",
+    "answer": "机体抗肿瘤特异性免疫机制包括体液免疫和细胞免疫两个方面，细胞免疫是抗肿瘤的主力，体液免疫通常仅在某些情况下起协同作用。\n\n① 抗肿瘤细胞免疫：\nA. CD8+ CTL：能特异性地杀伤、溶解肿瘤细胞，是抗肿瘤免疫的主要效应细胞。\nB. CD4+ Th细胞：主要通过释放IL-2、IFN-γ等，激活单核/巨噬细胞、NK细胞，并增强CD8+ CTL的杀伤功能。\n\n② 抗肿瘤体液免疫：\n针对肿瘤抗原的特异性抗体，通过激活补体、ADCC作用、调理作用、阻遏作用及改变肿瘤细胞的黏附特性等发挥抗肿瘤效应，但某些增强抗体也可促进肿瘤生长。"
+  },
+  {
+    "id": "E3",
+    "num": 3,
+    "q": "简述肿瘤细胞的免疫逃逸机制。",
+    "answer": "（1）肿瘤细胞所具有的逃逸免疫监视的能力：\n① 肿瘤细胞的抗原缺失和抗原调变或被遮蔽；\n② 肿瘤细胞MHCⅠ类分子表达低下；\n③ 肿瘤细胞共刺激信号异常，例如不表达B7，但表达PD-L1；\n④ 肿瘤细胞“漏逸”或诱导免疫耐受；\n⑤ 肿瘤细胞的抗凋亡作用；\n⑥ 肿瘤细胞抑制免疫应答，如分泌TGF-β等免疫抑制分子、表达FasL诱导TIL凋亡、诱导Treg抑制免疫应答。\n\n（2）与宿主免疫系统有关的因素：\n宿主免疫功能低下或受到抑制等因素，有助于肿瘤细胞逃避宿主免疫监视。"
+  }
+];
+const ERR_TAG_OPTIONS = ["概念混淆", "审题失误", "漏选", "记忆模糊", "口径差异"];
+
+// =========================================================================
+// 2. 容错本地持久化与多轮次状态
+// =========================================================================
+function makeRound(id, name, poolIds) {
+  return {
+    id, name,
+    createdAt: Date.now(),
+    updatedAt: Date.now(),
+    poolIds: poolIds || QUESTIONS.map(q => q.id),
+    drafts: {},     // { qId: ["A"] }
+    elims: {},      // { qId: ["C"] }
+    results: {}     // { qId: { sel, status: 'ok'|'miss'|'err', ts } }
+  };
+}
+
+function emptyState() {
+  const r1 = makeRound("r1", "第 1 轮");
+  return {
+    version: 1,
+    theme: "light",
+    updatedAt: 0,
+    activeRoundId: r1.id,
+    rounds: [r1],
+    stars: [],
+    notes: {},        // { qId: "note text" }
+    errTags: {},      // { qId: ["概念混淆"] }
+    ansOverrides: {}  // { qId: ["B"] }
+  };
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return emptyState();
+    const p = JSON.parse(raw);
+    if (!p || !Array.isArray(p.rounds) || p.rounds.length === 0) return emptyState();
+    p.stars = Array.isArray(p.stars) ? p.stars : [];
+    p.notes = p.notes || {};
+    p.errTags = p.errTags || {};
+    p.ansOverrides = p.ansOverrides || {};
+    p.theme = p.theme === "dark" ? "dark" : "light";
+    p.rounds.forEach(r => {
+      r.drafts = r.drafts || {};
+      r.elims = r.elims || {};
+      r.results = r.results || {};
+      if (!Array.isArray(r.poolIds) || r.poolIds.length === 0) r.poolIds = QUESTIONS.map(q => q.id);
+    });
+    return p;
+  } catch (e) {
+    return emptyState();
+  }
+}
+
+function saveLocal() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {}
+}
+
+let state = loadState();
+let studyMode = "quiz";   // 'quiz' | 'review' | 'focus' | 'terms' | 'essay'
+let viewMode = "list";    // 'list' | 'single'
+let gridFilter = "all";
+let topicFilter = null;
+let focusQId = QUESTIONS[0].id;
+let editTargetQId = null;
+
+document.documentElement.setAttribute("data-theme", state.theme);
+
+function getRound() {
+  let r = state.rounds.find(x => x.id === state.activeRoundId);
+  if (!r) { r = state.rounds[0]; state.activeRoundId = r.id; }
+  return r;
+}
+
+function getAns(q) {
+  return (state.ansOverrides && state.ansOverrides[q.id]) ? state.ansOverrides[q.id] : q.ans;
+}
+
+function gradeQuestion(q, selected) {
+  const ans = getAns(q);
+  const selSet = new Set(selected || []);
+  const ansSet = new Set(ans);
+  if (q.type === "A") {
+    return (selSet.size === 1 && ansSet.has([...selSet][0])) ? "ok" : "err";
+  }
+  // X type strict grading: ok / miss / err
+  if (selSet.size === 0) return "err";
+  let hasWrong = false;
+  for (const k of selSet) if (!ansSet.has(k)) hasWrong = true;
+  if (hasWrong) return "err";
+  if (selSet.size === ansSet.size) return "ok";
+  return "miss";
+}
+
+function regradeAll() {
+  state.rounds.forEach(r => {
+    for (const [qid, res] of Object.entries(r.results || {})) {
+      const q = QUESTIONS.find(x => x.id === qid);
+      if (q) res.status = gradeQuestion(q, res.sel);
+    }
+  });
+}
+
+function getHistoryStats(qid) {
+  const seq = [];
+  let wrongCnt = 0;
+  let consecOk = 0;
+  state.rounds.forEach((r, idx) => {
+    const res = r.results[qid];
+    if (res) {
+      const label = res.status === "ok" ? "全对" : (res.status === "miss" ? "漏选" : "错选");
+      seq.push(`R${idx+1}${label}`);
+      if (res.status !== "ok") { wrongCnt++; consecOk = 0; }
+      else consecOk++;
+    }
+  });
+  return { seq, wrongCnt, consecOk };
+}
+
+function getVisibleQuestions() {
+  const r = getRound();
+  let list = QUESTIONS.filter(q => r.poolIds.includes(q.id));
+  if (studyMode === "focus") {
+    list = QUESTIONS.filter(q => {
+      const h = getHistoryStats(q.id);
+      return state.stars.includes(q.id) || h.wrongCnt > 0;
+    });
+  } else if (studyMode === "review") {
+    list = QUESTIONS;
+  }
+  if (topicFilter) {
+    list = list.filter(q => q.topics.includes(topicFilter));
+  }
+  return list;
+}
+
+// =========================================================================
+// 3. 同步状态与后台非阻塞云端连接（4秒超时，失败静默降级纯本地）
+// =========================================================================
+let fb = { ready: false, user: null, auth: null, db: null, fns: null };
+let syncTimer = null;
+
+function setSyncPill(kind, txt) {
+  const el = document.getElementById("syncPill");
+  el.className = "sync-pill" + (kind ? " " + kind : "");
+  el.textContent = txt;
+}
+
+function touchState() {
+  state.updatedAt = Date.now();
+  saveLocal();
+  if (fb.user && fb.db) {
+    setSyncPill("syncing", "🔄 同步中...");
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(() => pushCloud(), 700);
+  } else {
+    setSyncPill("", "📱 已暂存本地");
+  }
+}
+
+function totalAnsweredCount(st) {
+  return (st.rounds || []).reduce((s, r) => s + Object.keys(r.results || {}).length, 0);
+}
+
+function mergeStates(local, remote) {
+  const lc = totalAnsweredCount(local), rc = totalAnsweredCount(remote);
+  if (rc === 0 && lc > 0) return { merged: local, needPush: true };
+  if (lc === 0 && rc > 0) return { merged: remote, needPush: false };
+  const rMap = new Map();
+  (remote.rounds || []).forEach(r => rMap.set(r.id, JSON.parse(JSON.stringify(r))));
+  let needPush = false;
+  (local.rounds || []).forEach(lr => {
+    if (!rMap.has(lr.id)) {
+      rMap.set(lr.id, JSON.parse(JSON.stringify(lr)));
+      needPush = true;
+    } else {
+      const mr = rMap.get(lr.id);
+      mr.results = mr.results || {};
+      mr.drafts = mr.drafts || {};
+      mr.elims = mr.elims || {};
+      for (const [k, v] of Object.entries(lr.results || {})) {
+        if (!mr.results[k] || (v.ts || 0) > (mr.results[k].ts || 0)) {
+          mr.results[k] = v; needPush = true;
+        }
+      }
+      for (const [k, v] of Object.entries(lr.elims || {})) {
+        if (!mr.elims[k]) { mr.elims[k] = v; needPush = true; }
+      }
+    }
+  });
+  const stars = Array.from(new Set([...(remote.stars || []), ...(local.stars || [])]));
+  if (stars.length !== (remote.stars || []).length) needPush = true;
+  const notes = Object.assign({}, remote.notes || {}, local.notes || {});
+  const errTags = Object.assign({}, remote.errTags || {}, local.errTags || {});
+  const ansOverrides = Object.assign({}, remote.ansOverrides || {}, local.ansOverrides || {});
+  const rounds = Array.from(rMap.values()).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+  const useLocal = (local.updatedAt || 0) >= (remote.updatedAt || 0);
+  return {
+    merged: {
+      version: 1,
+      theme: local.theme,
+      updatedAt: Math.max(local.updatedAt || 0, remote.updatedAt || 0),
+      activeRoundId: useLocal ? local.activeRoundId : (remote.activeRoundId || rounds[0].id),
+      rounds, stars, notes, errTags, ansOverrides
+    },
+    needPush
+  };
+}
+
+async function pullCloud() {
+  if (!fb.user || !fb.db) return;
+  setSyncPill("syncing", "🔄 同步中...");
+  try {
+    const ref = fb.fns.doc(fb.db, "artifacts", APP_ID, "users", fb.user.uid, "progress", "state");
+    const snap = await Promise.race([
+      fb.fns.getDoc(ref),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 4000))
+    ]);
+    if (snap && snap.exists()) {
+      const remote = snap.data().payload;
+      if (remote) {
+        const { merged, needPush } = mergeStates(state, remote);
+        state = merged;
+        saveLocal();
+        renderAll();
+        if (needPush) await pushCloud();
+        else setSyncPill("ok", "☁️ 云端已保存");
+      }
+    } else {
+      await pushCloud();
+    }
+  } catch (e) {
+    setSyncPill("err", "⚠️ 同步失败·重试");
+  }
+}
+
+async function pushCloud() {
+  if (!fb.user || !fb.db) return;
+  try {
+    const ref = fb.fns.doc(fb.db, "artifacts", APP_ID, "users", fb.user.uid, "progress", "state");
+    await Promise.race([
+      fb.fns.setDoc(ref, {
+        payload: state,
+        totalAnswered: totalAnsweredCount(state),
+        updatedAt: fb.fns.serverTimestamp()
+      }, { merge: true }),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 4000))
+    ]);
+    setSyncPill("ok", "☁️ 云端已保存");
+  } catch (e) {
+    setSyncPill("err", "⚠️ 同步失败·重试");
+  }
+}
+
+async function initFirebaseBackground() {
+  try {
+    const loadWithTimeout = (url) => Promise.race([
+      import(url),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("cdn timeout")), 4000))
+    ]);
+    const [appMod, authMod, fsMod] = await Promise.all([
+      loadWithTimeout("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"),
+      loadWithTimeout("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js"),
+      loadWithTimeout("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js")
+    ]);
+    const app = appMod.initializeApp(FIREBASE_CONFIG);
+    fb.auth = authMod.getAuth(app);
+    fb.db = fsMod.getFirestore(app);
+    fb.fns = {
+      signInWithEmailAndPassword: authMod.signInWithEmailAndPassword,
+      createUserWithEmailAndPassword: authMod.createUserWithEmailAndPassword,
+      sendPasswordResetEmail: authMod.sendPasswordResetEmail,
+      signOut: authMod.signOut,
+      onAuthStateChanged: authMod.onAuthStateChanged,
+      doc: fsMod.doc,
+      getDoc: fsMod.getDoc,
+      setDoc: fsMod.setDoc,
+      serverTimestamp: fsMod.serverTimestamp
+    };
+    fb.ready = true;
+    fb.fns.onAuthStateChanged(fb.auth, async (u) => {
+      fb.user = u;
+      document.getElementById("btnAuth").textContent = u ? "已登录云端" : "云端登录";
+      if (u) await pullCloud();
+      else setSyncPill("", "📱 已暂存本地");
+    });
+  } catch (e) {
+    // Offline or blocked CDN: silently remain in pure localStorage mode
+    fb.ready = false;
+    setSyncPill("", "📱 已暂存本地");
+  }
+}
+
+// =========================================================================
+// 4. 渲染逻辑（首屏同步快渲染，零阻塞）
+// =========================================================================
+function escapeHtml(s) {
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+
+function renderTopStats() {
+  const r = getRound();
+  const total = r.poolIds.length;
+  const doneIds = r.poolIds.filter(id => r.results[id]);
+  const okCnt = doneIds.filter(id => r.results[id].status === "ok").length;
+  const missCnt = doneIds.filter(id => r.results[id].status === "miss").length;
+  const errCnt = doneIds.filter(id => r.results[id].status === "err").length;
+  const pct = total ? Math.round((doneIds.length / total) * 100) : 0;
+
+  document.getElementById("roundBadge").textContent = `${r.name} · ${doneIds.length}/${total}`;
+  document.getElementById("progFill").style.width = pct + "%";
+  document.getElementById("stDone").textContent = `${doneIds.length}/${total}`;
+  document.getElementById("stAcc").textContent = doneIds.length ? Math.round((okCnt / doneIds.length) * 100) + "%" : "-";
+  document.getElementById("stMiss").textContent = String(missCnt);
+  document.getElementById("stErr").textContent = String(errCnt);
+
+  // Rounds bar
+  const rb = document.getElementById("roundsBar");
+  rb.innerHTML = "";
+  state.rounds.forEach(rd => {
+    const d = rd.poolIds.filter(id => rd.results[id]);
+    const ok = d.filter(id => rd.results[id].status === "ok").length;
+    const acc = d.length ? Math.round((ok / d.length) * 100) + "%" : "未做";
+    const chip = document.createElement("button");
+    chip.className = "round-chip" + (rd.id === r.id ? " active" : "");
+    chip.textContent = `${rd.name} (${d.length}/${rd.poolIds.length} · ${acc})`;
+    chip.onclick = () => {
+      state.activeRoundId = rd.id;
+      touchState(); renderAll();
+    };
+    rb.appendChild(chip);
+  });
+
+  // Nav grid
+  const gn = document.getElementById("gridNav");
+  gn.innerHTML = "";
+  const poolQs = QUESTIONS.filter(q => r.poolIds.includes(q.id));
+  const filtered = poolQs.filter(q => {
+    const res = r.results[q.id];
+    if (gridFilter === "A") return q.type === "A";
+    if (gridFilter === "X") return q.type === "X";
+    if (gridFilter === "unanswered") return !res;
+    if (gridFilter === "wrong") return res && res.status !== "ok";
+    if (gridFilter === "star") return state.stars.includes(q.id);
+    return true;
+  });
+  filtered.forEach(q => {
+    const cell = document.createElement("button");
+    cell.className = "cell";
+    const res = r.results[q.id];
+    if (res) cell.classList.add(res.status);
+    if (state.stars.includes(q.id)) cell.classList.add("star");
+    if (q.id === focusQId) cell.classList.add("cur");
+    cell.textContent = q.id;
+    cell.onclick = () => {
+      focusQId = q.id;
+      if (studyMode === "terms" || studyMode === "essay") setMode("quiz");
+      renderAll();
+      setTimeout(() => {
+        const el = document.getElementById("qc_" + q.id);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 30);
+    };
+    gn.appendChild(cell);
+  });
+
+  // Topic stats
+  const tMap = {};
+  QUESTIONS.forEach(q => {
+    const h = getHistoryStats(q.id);
+    q.topics.forEach(t => {
+      if (!tMap[t]) tMap[t] = { total: 0, attempts: 0, errors: 0 };
+      tMap[t].total++;
+      state.rounds.forEach(rd => {
+        const rs = rd.results[q.id];
+        if (rs) {
+          tMap[t].attempts++;
+          if (rs.status !== "ok") tMap[t].errors++;
+        }
+      });
+    });
+  });
+  const ts = document.getElementById("topicStats");
+  ts.innerHTML = "";
+  Object.entries(tMap)
+    .sort((a, b) => b[1].errors - a[1].errors)
+    .forEach(([t, v]) => {
+      const row = document.createElement("div");
+      row.className = "topic-row";
+      const acc = v.attempts ? Math.round(((v.attempts - v.errors) / v.attempts) * 100) + "%" : "未测";
+      row.innerHTML = `<span><strong>${escapeHtml(t)}</strong> (${v.total}题)</span><span class="muted">错${v.errors} · ${acc}</span>`;
+      row.onclick = () => {
+        topicFilter = (topicFilter === t) ? null : t;
+        renderAll();
+      };
+      ts.appendChild(row);
+    });
+
+  // Filter banner
+  const fbEl = document.getElementById("filterBanner");
+  if (topicFilter) {
+    fbEl.classList.remove("hidden");
+    document.getElementById("filterBannerText").textContent = `当前筛选考点：${topicFilter}`;
+  } else {
+    fbEl.classList.add("hidden");
+  }
+}
+
+function buildQuestionCard(q) {
+  const r = getRound();
+  const res = r.results[q.id];
+  const ans = getAns(q);
+  const isReview = (studyMode === "review");
+  const showExp = !!res || isReview;
+  const sel = res ? res.sel : (r.drafts[q.id] || []);
+  const elims = r.elims[q.id] || [];
+  const isStar = state.stars.includes(q.id);
+  const hist = getHistoryStats(q.id);
+  const isOverride = !!state.ansOverrides[q.id];
+
+  const card = document.createElement("article");
+  card.className = "card q-card";
+  card.id = "qc_" + q.id;
+  if (q.id === focusQId) card.style.borderColor = "var(--primary)";
+
+  let statusBadge = "";
+  if (res) {
+    if (res.status === "ok") statusBadge = `<span class="badge b-ok">全对</span>`;
+    else if (res.status === "miss") statusBadge = `<span class="badge b-miss">漏选</span>`;
+    else statusBadge = `<span class="badge b-err">错选</span>`;
+  }
+  let histBadge = "";
+  if (hist.consecOk >= 2) histBadge = `<span class="badge b-ok">连对${hist.consecOk}次已掌握</span>`;
+  else if (hist.seq.length) histBadge = `<span class="badge">${hist.seq.join(" → ")}</span>`;
+  if (hist.wrongCnt >= 2) histBadge += `<span class="badge b-err">累计错${hist.wrongCnt}次</span>`;
+
+  const topicHtml = q.topics.map(t => `<span class="badge b-topic" data-topic="${escapeHtml(t)}">#${escapeHtml(t)}</span>`).join("");
+
+  let optsHtml = "";
+  ["A","B","C","D","E"].forEach(k => {
+    if (!q.options[k]) return;
+    const isSel = sel.includes(k);
+    const isAns = ans.includes(k);
+    const isElim = elims.includes(k);
+    let cls = "opt-btn";
+    if (showExp) {
+      if (isAns && (isSel || isReview)) cls += " c-ok";
+      else if (isAns && !isSel) cls += " c-miss";
+      else if (!isAns && isSel) cls += " c-err";
+    } else {
+      if (isSel) cls += " sel";
+    }
+    if (isElim && !showExp) cls += " elim";
+    optsHtml += `
+      <div class="opt-row">
+        <button class="${cls}" data-opt="${k}" ${showExp && !isReview ? "disabled" : ""}>
+          <span class="opt-k">${k}</span>
+          <span class="opt-txt">${escapeHtml(q.options[k])}</span>
+        </button>
+        ${!showExp ? `<button class="elim-btn ${isElim ? "on" : ""}" data-elim="${k}" title="排除选项 (Shift+${k})">✕</button>` : ""}
+      </div>
+    `;
+  });
+
+  let expHtml = "";
+  if (showExp) {
+    const sumCls = res ? res.status : "";
+    const sumTxt = res
+      ? (res.status === "ok" ? "✓ 全对" : (res.status === "miss" ? "△ 漏选（未选全正确答案）" : "✗ 错选（含多选或错项）"))
+      : "背题复盘模式";
+    const cards = ["A","B","C","D","E"].filter(k => q.options[k]).map(k => {
+      const isAns = ans.includes(k);
+      const isSel = sel.includes(k);
+      let badge = "";
+      let cardCls = "exp-card";
+      if (res) {
+        if (isAns && isSel) { badge = `<span class="tag-mini b-ok">已选且正确</span>`; cardCls += " is-ok"; }
+        else if (isAns && !isSel) { badge = `<span class="tag-mini b-miss">你漏选了</span>`; cardCls += " is-miss"; }
+        else if (!isAns && isSel) { badge = `<span class="tag-mini b-err">你误选了</span>`; cardCls += " is-err"; }
+        else { badge = `<span class="tag-mini badge">未选且非答案</span>`; }
+      } else {
+        if (isAns) { badge = `<span class="tag-mini b-ok">标准答案</span>`; cardCls += " is-ok"; }
+      }
+      return `
+        <div class="${cardCls}">
+          <div class="exp-card-head">
+            <span>${k}.</span>
+            ${badge}
+          </div>
+          <div>${escapeHtml(q.explanations[k] || "暂无解析")}</div>
+        </div>
+      `;
+    }).join("");
+
+    const vNote = q.verifyNote ? `<div class="note-box">${escapeHtml(q.verifyNote)}</div>` : "";
+    const tNote = q.textbookNote ? `<div class="tb-box">📘 教材口径提示：${escapeHtml(q.textbookNote)}</div>` : "";
+
+    const curTags = state.errTags[q.id] || [];
+    const tagsHtml = ERR_TAG_OPTIONS.map(tg => `<button class="err-tag ${curTags.includes(tg) ? "on" : ""}" data-etag="${tg}">${tg}</button>`).join("");
+    const noteVal = state.notes[q.id] || "";
+
+    expHtml = `
+      <div class="exp-wrap">
+        <div class="exp-summary ${sumCls}">
+          <span>${sumTxt}</span>
+          <span>标答：<strong>${ans.join("、")}</strong>${isOverride ? "（已手动修改）" : ""} ${res ? `｜ 你的选择：${sel.join("、") || "未选"}` : ""}</span>
+        </div>
+        ${vNote}${tNote}
+        <div class="exp-list">${cards}</div>
+        <div class="meta-editor">
+          <div class="err-tags"><span class="muted">错因标签：</span>${tagsHtml}</div>
+          <textarea data-note="${q.id}" placeholder="跨轮次个人笔记（自动保存）...">${escapeHtml(noteVal)}</textarea>
+        </div>
+      </div>
+    `;
+  }
+
+  card.innerHTML = `
+    <div class="q-head">
+      <div class="badges">
+        <span class="badge">${q.id}</span>
+        <span class="badge ${q.type === "A" ? "b-a" : "b-x"}">${q.type === "A" ? "A型单选" : "X型多选"}</span>
+        ${statusBadge}
+        ${histBadge}
+        ${topicHtml}
+      </div>
+      <div class="row-wrap">
+        <button class="btn" data-edit-ans="${q.id}" title="手动修改本题标答">改标答</button>
+        <button class="btn ${isStar ? "b-star" : ""}" data-star="${q.id}" title="收藏为重点 (F)">${isStar ? "★ 重点" : "☆ 重点"}</button>
+      </div>
+    </div>
+    <div class="q-stem">${q.num}. ${escapeHtml(q.q)}</div>
+    <div class="opts">${optsHtml}</div>
+    ${!showExp ? `
+      <div class="q-foot">
+        <span class="muted">已选：<strong>${sel.length ? [...sel].sort().join("、") : "未选"}</strong></span>
+        <button class="btn btn-p" data-submit="${q.id}" ${sel.length === 0 ? "disabled" : ""}>提交本题</button>
+      </div>
+    ` : (res ? `
+      <div class="q-foot" style="justify-content:flex-end;">
+        <button class="btn" data-redo="${q.id}">重做本题（本轮）</button>
+      </div>
+    ` : "")}
+    ${expHtml}
+  `;
+
+  // Bind events
+  card.addEventListener("click", () => { focusQId = q.id; });
+  card.querySelectorAll("[data-topic]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const t = b.dataset.topic;
+      topicFilter = (topicFilter === t) ? null : t;
+      renderAll();
+    };
+  });
+  card.querySelectorAll("[data-opt]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      if (res || isReview) return;
+      const k = b.dataset.opt;
+      r.drafts[q.id] = r.drafts[q.id] || [];
+      if (q.type === "A") {
+        r.drafts[q.id] = [k];
+      } else {
+        const s = new Set(r.drafts[q.id]);
+        if (s.has(k)) s.delete(k); else s.add(k);
+        r.drafts[q.id] = Array.from(s).sort();
+      }
+      touchState(); renderAll();
+    };
+  });
+  card.querySelectorAll("[data-elim]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const k = b.dataset.elim;
+      const s = new Set(r.elims[q.id] || []);
+      if (s.has(k)) s.delete(k); else s.add(k);
+      r.elims[q.id] = Array.from(s);
+      touchState(); renderAll();
+    };
+  });
+  const subBtn = card.querySelector("[data-submit]");
+  if (subBtn) subBtn.onclick = (e) => {
+    e.stopPropagation();
+    submitQuestion(q.id);
+  };
+  const redoBtn = card.querySelector("[data-redo]");
+  if (redoBtn) redoBtn.onclick = (e) => {
+    e.stopPropagation();
+    delete r.results[q.id];
+    touchState(); renderAll();
+  };
+  card.querySelector("[data-star]").onclick = (e) => {
+    e.stopPropagation();
+    const idx = state.stars.indexOf(q.id);
+    if (idx >= 0) state.stars.splice(idx, 1); else state.stars.push(q.id);
+    touchState(); renderAll();
+  };
+  card.querySelector("[data-edit-ans]").onclick = (e) => {
+    e.stopPropagation();
+    openEditAnsModal(q);
+  };
+  card.querySelectorAll("[data-etag]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const tg = b.dataset.etag;
+      const s = new Set(state.errTags[q.id] || []);
+      if (s.has(tg)) s.delete(tg); else s.add(tg);
+      state.errTags[q.id] = Array.from(s);
+      touchState(); renderAll();
+    };
+  });
+  const ta = card.querySelector("[data-note]");
+  if (ta) {
+    ta.oninput = () => {
+      state.notes[q.id] = ta.value;
+      touchState();
+    };
+  }
+  return card;
+}
+
+function submitQuestion(qid) {
+  const r = getRound();
+  const q = QUESTIONS.find(x => x.id === qid);
+  if (!q) return;
+  const picked = r.drafts[qid] || [];
+  if (picked.length === 0) return;
+  r.results[qid] = {
+    sel: [...picked].sort(),
+    status: gradeQuestion(q, picked),
+    ts: Date.now()
+  };
+  delete r.drafts[qid];
+  r.updatedAt = Date.now();
+  touchState();
+  renderAll();
+}
+
+function renderMainArea() {
+  const qa = document.getElementById("quizArea");
+  const sa = document.getElementById("studyArea");
+  const sn = document.getElementById("singleNav");
+
+  if (studyMode === "terms" || studyMode === "essay") {
+    qa.classList.add("hidden"); sn.classList.add("hidden");
+    sa.classList.remove("hidden");
+    const items = studyMode === "terms" ? TERMS : ESSAYS;
+    sa.innerHTML = `<strong style="display:block;margin-bottom:10px;">${studyMode === "terms" ? "一、名词解释（11 题）" : "三、问答题（3 题）"}</strong>` +
+      items.map(it => `<div class="study-item"><div class="study-q">${escapeHtml(it.t)}</div><div class="study-a">${escapeHtml(it.a)}</div></div>`).join("");
+    return;
+  }
+
+  sa.classList.add("hidden");
+  qa.classList.remove("hidden");
+  qa.innerHTML = "";
+  const list = getVisibleQuestions();
+
+  if (list.length === 0) {
+    qa.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);padding:32px;">当前筛选/模式下暂无题目</div>`;
+    sn.classList.add("hidden");
+    return;
+  }
+
+  if (viewMode === "single") {
+    sn.classList.remove("hidden");
+    let idx = list.findIndex(q => q.id === focusQId);
+    if (idx < 0) { idx = 0; focusQId = list[0].id; }
+    qa.appendChild(buildQuestionCard(list[idx]));
+    document.getElementById("singlePos").textContent = `${idx + 1} / ${list.length}`;
+    document.getElementById("btnPrev").disabled = idx === 0;
+    document.getElementById("btnNext").disabled = idx === list.length - 1;
+  } else {
+    sn.classList.add("hidden");
+    list.forEach(q => qa.appendChild(buildQuestionCard(q)));
+  }
+}
+
+function renderAll() {
+  document.querySelectorAll("#modeSeg [data-mode]").forEach(b => {
+    b.classList.toggle("btn-active", b.dataset.mode === studyMode);
+  });
+  document.getElementById("btnViewToggle").textContent = viewMode === "list" ? "切换单题专注" : "切换整卷列表";
+  renderTopStats();
+  renderMainArea();
+}
+
+function setMode(m) {
+  studyMode = m;
+  renderAll();
+}
+
+// =========================================================================
+// 5. 交互事件与弹窗逻辑
+// =========================================================================
+document.getElementById("btnTheme").onclick = () => {
+  state.theme = state.theme === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", state.theme);
+  touchState();
+};
+
+document.getElementById("modeSeg").onclick = (e) => {
+  const b = e.target.closest("[data-mode]");
+  if (b) setMode(b.dataset.mode);
+};
+
+document.getElementById("btnViewToggle").onclick = () => {
+  viewMode = viewMode === "list" ? "single" : "list";
+  renderAll();
+};
+
+document.getElementById("btnPanelStats").onclick = () => {
+  document.getElementById("statsPanel").classList.toggle("hidden");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
+document.getElementById("btnCloseStats").onclick = () => {
+  document.getElementById("statsPanel").classList.add("hidden");
+};
+document.getElementById("btnClearFilter").onclick = () => {
+  topicFilter = null; renderAll();
+};
+
+document.getElementById("gridFilter").onclick = (e) => {
+  const b = e.target.closest("[data-gf]");
+  if (!b) return;
+  gridFilter = b.dataset.gf;
+  document.querySelectorAll("#gridFilter [data-gf]").forEach(x => x.classList.toggle("btn-active", x === b));
+  renderTopStats();
+};
+
+document.getElementById("btnSubmitAll").onclick = () => {
+  const r = getRound();
+  let count = 0;
+  r.poolIds.forEach(id => {
+    if (!r.results[id] && r.drafts[id] && r.drafts[id].length > 0) {
+      const q = QUESTIONS.find(x => x.id === id);
+      r.results[id] = { sel: [...r.drafts[id]].sort(), status: gradeQuestion(q, r.drafts[id]), ts: Date.now() };
+      delete r.drafts[id];
+      count++;
+    }
+  });
+  if (count > 0) { touchState(); renderAll(); }
+  else alert("当前没有已勾选但未提交的题目。");
+};
+
+document.getElementById("btnPrev").onclick = () => {
+  const list = getVisibleQuestions();
+  const idx = list.findIndex(q => q.id === focusQId);
+  if (idx > 0) { focusQId = list[idx - 1].id; renderAll(); window.scrollTo(0, 0); }
+};
+document.getElementById("btnNext").onclick = () => {
+  const list = getVisibleQuestions();
+  const idx = list.findIndex(q => q.id === focusQId);
+  if (idx < list.length - 1) { focusQId = list[idx + 1].id; renderAll(); window.scrollTo(0, 0); }
+};
+
+// Modals open/close
+document.querySelectorAll("[data-close]").forEach(b => {
+  b.onclick = () => document.getElementById(b.dataset.close).classList.remove("open");
+});
+document.querySelectorAll(".modal-bg").forEach(bg => {
+  bg.addEventListener("click", (e) => { if (e.target === bg) bg.classList.remove("open"); });
+});
+
+// New Round
+document.getElementById("btnNewRound").onclick = () => {
+  document.getElementById("newRoundModal").classList.add("open");
+};
+document.getElementById("btnConfirmNewRound").onclick = () => {
+  const scope = document.querySelector('input[name="rscope"]:checked').value;
+  let ids = QUESTIONS.map(q => q.id);
+  if (scope === "wrong") {
+    ids = QUESTIONS.filter(q => getHistoryStats(q.id).wrongCnt > 0).map(q => q.id);
+  } else if (scope === "x_miss_err") {
+    ids = QUESTIONS.filter(q => q.type === "X" && getHistoryStats(q.id).wrongCnt > 0).map(q => q.id);
+  } else if (scope === "star") {
+    ids = QUESTIONS.filter(q => state.stars.includes(q.id)).map(q => q.id);
+  } else if (scope === "smart") {
+    ids = QUESTIONS.filter(q => {
+      const h = getHistoryStats(q.id);
+      return h.wrongCnt > 0 || state.stars.includes(q.id) || h.consecOk < 2;
+    }).map(q => q.id);
+  }
+  if (ids.length === 0) {
+    alert("该筛选范围内暂时没有符合条件的题目，请换个范围。");
+    return;
+  }
+  const n = state.rounds.length + 1;
+  const nr = makeRound("r" + Date.now(), `第 ${n} 轮`, ids);
+  state.rounds.push(nr);
+  state.activeRoundId = nr.id;
+  focusQId = ids[0];
+  studyMode = "quiz";
+  document.getElementById("newRoundModal").classList.remove("open");
+  touchState(); renderAll(); window.scrollTo(0, 0);
+};
+
+// Edit Single Answer
+function openEditAnsModal(q) {
+  editTargetQId = q.id;
+  document.getElementById("editAnsTitle").textContent = `修改 ${q.id} 标答（${q.type === "A" ? "单选" : "多选"}）`;
+  const cur = getAns(q);
+  const box = document.getElementById("editAnsChecks");
+  box.innerHTML = ["A","B","C","D","E"].filter(k => q.options[k]).map(k => `
+    <label class="round-chip"><input type="${q.type === "A" ? "radio" : "checkbox"}" name="edans" value="${k}" ${cur.includes(k) ? "checked" : ""}> ${k}</label>
+  `).join("");
+  document.getElementById("editAnsModal").classList.add("open");
+}
+document.getElementById("btnSaveSingleAns").onclick = () => {
+  const picked = Array.from(document.querySelectorAll('input[name="edans"]:checked')).map(x => x.value).sort();
+  if (!picked.length) return alert("请至少勾选 1 个正确选项。");
+  state.ansOverrides[editTargetQId] = picked;
+  regradeAll();
+  document.getElementById("editAnsModal").classList.remove("open");
+  touchState(); renderAll();
+};
+
+// Backup / Bulk Answers / Markdown / Clear
+document.getElementById("btnPanelBackup").onclick = () => {
+  document.getElementById("backupModal").classList.add("open");
+};
+document.getElementById("btnExportJson").onclick = () => {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `${STORAGE_KEY}_backup.json`;
+  a.click();
+};
+document.getElementById("importJsonFile").onchange = (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    try {
+      const p = JSON.parse(rd.result);
+      if (!p || !Array.isArray(p.rounds)) throw new Error("格式无效");
+      state = p;
+      regradeAll();
+      touchState(); renderAll();
+      alert("导入成功！");
+    } catch (err) {
+      alert("导入失败：" + err.message);
+    }
+  };
+  rd.readAsText(file);
+};
+document.getElementById("btnApplyBulkAns").onclick = () => {
+  const raw = document.getElementById("bulkAnsInput").value.trim();
+  const tokens = raw.split(/\s+/).filter(Boolean);
+  let ok = 0;
+  tokens.forEach(tok => {
+    const m = tok.match(/^([AX]\d+)[:=：]([A-E]+)$/i);
+    if (m) {
+      const id = m[1].toUpperCase();
+      const q = QUESTIONS.find(x => x.id === id);
+      if (q) {
+        state.ansOverrides[id] = Array.from(new Set(m[2].toUpperCase().split(""))).sort();
+        ok++;
+      }
+    }
+  });
+  regradeAll();
+  touchState(); renderAll();
+  document.getElementById("bulkAnsMsg").textContent = `已更新 ${ok} 题标答`;
+};
+document.getElementById("btnResetAnsOverrides").onclick = () => {
+  state.ansOverrides = {};
+  regradeAll();
+  touchState(); renderAll();
+  document.getElementById("bulkAnsMsg").textContent = "已恢复默认标答";
+};
+
+document.getElementById("btnGenMd").onclick = () => {
+  const lines = [`# 免疫-18章-肿瘤免疫 · 复盘报告`, ""];
+  lines.push("## 各轮战绩");
+  state.rounds.forEach(r => {
+    const d = r.poolIds.filter(id => r.results[id]);
+    const ok = d.filter(id => r.results[id].status === "ok").length;
+    lines.push(`- ${r.name}：${d.length}/${r.poolIds.length} 题，全对 ${ok}（${d.length ? Math.round(ok/d.length*100) : 0}%）`);
+  });
+  lines.push("", "## 错题 / 漏选 / 重点题汇总");
+  QUESTIONS.forEach(q => {
+    const h = getHistoryStats(q.id);
+    const st = state.stars.includes(q.id);
+    const note = state.notes[q.id] || "";
+    const tags = (state.errTags[q.id] || []).join("、");
+    if (h.wrongCnt > 0 || st || note) {
+      lines.push(`- **${q.id}** ${q.q}｜标答：**${getAns(q).join("")}**｜${h.seq.join(" → ") || "未做"}${st ? " ★重点" : ""}${tags ? `｜错因：${tags}` : ""}${note ? `\n  笔记：${note}` : ""}`);
+    }
+  });
+  const md = lines.join("\n");
+  const ta = document.getElementById("mdPreview");
+  ta.value = md; ta.classList.remove("hidden");
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(md).then(() => alert("已复制 Markdown 复盘报告到剪贴板！")).catch(() => { ta.select(); });
+  } else {
+    ta.select();
+  }
+};
+
+document.getElementById("btnAskClear").onclick = () => {
+  document.getElementById("clearConfirmModal").classList.add("open");
+};
+document.getElementById("btnDoClear").onclick = () => {
+  state = emptyState();
+  touchState();
+  document.getElementById("clearConfirmModal").classList.remove("open");
+  document.getElementById("backupModal").classList.remove("open");
+  focusQId = QUESTIONS[0].id;
+  renderAll();
+};
+
+// Sync Pill & Auth Modal
+document.getElementById("syncPill").onclick = () => {
+  if (fb.user) pullCloud();
+  else openAuthModal();
+};
+document.getElementById("btnAuth").onclick = openAuthModal;
+let authMode = "login";
+function setAuthMode(mode) {
+  authMode = mode;
+  document.getElementById("authErr").classList.add("hidden");
+  document.getElementById("authOk").classList.add("hidden");
+  document.getElementById("tabLogin").classList.toggle("btn-active", mode === "login");
+  document.getElementById("tabSignup").classList.toggle("btn-active", mode === "signup");
+  document.getElementById("authResetRow").classList.toggle("hidden", mode !== "login");
+  document.getElementById("btnLoginSubmit").textContent = mode === "login" ? "登录同步" : "注册并登录";
+  document.getElementById("authPass").setAttribute("autocomplete", mode === "login" ? "current-password" : "new-password");
+}
+function formatAuthErr(err) {
+  const map = {
+    "auth/invalid-credential": "邮箱或密码不正确，请检查后再试。",
+    "auth/user-not-found": "该邮箱尚未注册，请切换到「注册新账号」。",
+    "auth/wrong-password": "密码不正确，如忘记可点下方重置密码。",
+    "auth/email-already-in-use": "该邮箱已经注册过，请直接切换到「登录」。",
+    "auth/weak-password": "密码至少需要 6 位。",
+    "auth/invalid-email": "邮箱格式不正确。",
+    "auth/too-many-requests": "操作太频繁，请稍后再试。"
+  };
+  return map[err && err.code] || (err && (err.message || err.code)) || "未知错误";
+}
+document.getElementById("tabLogin").onclick = () => setAuthMode("login");
+document.getElementById("tabSignup").onclick = () => setAuthMode("signup");
+document.getElementById("btnResetPass").onclick = async () => {
+  const errEl = document.getElementById("authErr");
+  const okEl = document.getElementById("authOk");
+  errEl.classList.add("hidden"); okEl.classList.add("hidden");
+  if (!fb.ready) {
+    errEl.textContent = "当前环境无法连接云端，请检查网络后再试。";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  const email = document.getElementById("authEmail").value.trim();
+  if (!email) {
+    errEl.textContent = "请先在上方填写你的邮箱地址。";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  try {
+    await fb.fns.sendPasswordResetEmail(fb.auth, email);
+    okEl.textContent = "重置密码邮件已发送至 " + email + "（请留意垃圾箱）。";
+    okEl.classList.remove("hidden");
+  } catch (err) {
+    errEl.textContent = "发送失败：" + formatAuthErr(err);
+    errEl.classList.remove("hidden");
+  }
+};
+function openAuthModal() {
+  document.getElementById("authErr").classList.add("hidden");
+  document.getElementById("authOk").classList.add("hidden");
+  if (fb.user) {
+    document.getElementById("authTabs").classList.add("hidden");
+    document.getElementById("authForm").classList.add("hidden");
+    document.getElementById("authSignedIn").classList.remove("hidden");
+    document.getElementById("authUserLabel").textContent = fb.user.email || fb.user.uid;
+  } else {
+    setAuthMode("login");
+    document.getElementById("authTabs").classList.remove("hidden");
+    document.getElementById("authForm").classList.remove("hidden");
+    document.getElementById("authSignedIn").classList.add("hidden");
+  }
+  document.getElementById("authModal").classList.add("open");
+}
+document.getElementById("authForm").onsubmit = async (e) => {
+  e.preventDefault();
+  const errEl = document.getElementById("authErr");
+  const okEl = document.getElementById("authOk");
+  errEl.classList.add("hidden"); okEl.classList.add("hidden");
+  if (!fb.ready) {
+    errEl.textContent = "当前环境无法连接 Firebase 云端（离线或网络受限），已自动使用本地存储模式。";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  const email = document.getElementById("authEmail").value.trim();
+  const pass = document.getElementById("authPass").value;
+  const btn = document.getElementById("btnLoginSubmit");
+  btn.disabled = true; btn.textContent = authMode === "login" ? "登录中..." : "注册中...";
+  try {
+    if (authMode === "login") {
+      await fb.fns.signInWithEmailAndPassword(fb.auth, email, pass);
+    } else {
+      await fb.fns.createUserWithEmailAndPassword(fb.auth, email, pass);
+    }
+    document.getElementById("authPass").value = "";
+    document.getElementById("authModal").classList.remove("open");
+  } catch (err) {
+    errEl.textContent = (authMode === "login" ? "登录失败：" : "注册失败：") + formatAuthErr(err);
+    errEl.classList.remove("hidden");
+  } finally {
+    btn.disabled = false; btn.textContent = authMode === "login" ? "登录同步" : "注册并登录";
+  }
+};
+document.getElementById("btnLogout").onclick = async () => {
+  if (fb.ready) await fb.fns.signOut(fb.auth);
+  document.getElementById("authModal").classList.remove("open");
+};
+
+// Desktop Shortcuts
+window.addEventListener("keydown", (e) => {
+  if (document.querySelector(".modal-bg.open")) return;
+  if (["INPUT","TEXTAREA","SELECT"].includes(e.target.tagName)) return;
+  if (studyMode === "terms" || studyMode === "essay") return;
+  const q = QUESTIONS.find(x => x.id === focusQId);
+  if (!q) return;
+  const r = getRound();
+  const k = e.key.toUpperCase();
+  if (["A","B","C","D","E"].includes(k) && q.options[k]) {
+    if (e.shiftKey) {
+      if (!r.results[q.id]) {
+        const s = new Set(r.elims[q.id] || []);
+        if (s.has(k)) s.delete(k); else s.add(k);
+        r.elims[q.id] = Array.from(s);
+        touchState(); renderAll();
+      }
+    } else if (!r.results[q.id] && studyMode !== "review") {
+      r.drafts[q.id] = r.drafts[q.id] || [];
+      if (q.type === "A") r.drafts[q.id] = [k];
+      else {
+        const s = new Set(r.drafts[q.id]);
+        if (s.has(k)) s.delete(k); else s.add(k);
+        r.drafts[q.id] = Array.from(s).sort();
+      }
+      touchState(); renderAll();
+    }
+  } else if (k === "F") {
+    const idx = state.stars.indexOf(q.id);
+    if (idx >= 0) state.stars.splice(idx, 1); else state.stars.push(q.id);
+    touchState(); renderAll();
+  } else if (e.key === "Enter") {
+    if (!r.results[q.id] && (r.drafts[q.id] || []).length) submitQuestion(q.id);
+    else if (viewMode === "single") document.getElementById("btnNext").click();
+  } else if (e.key === "ArrowLeft") {
+    const list = getVisibleQuestions();
+    const idx = list.findIndex(x => x.id === focusQId);
+    if (idx > 0) { focusQId = list[idx-1].id; renderAll(); }
+  } else if (e.key === "ArrowRight") {
+    const list = getVisibleQuestions();
+    const idx = list.findIndex(x => x.id === focusQId);
+    if (idx < list.length - 1) { focusQId = list[idx+1].id; renderAll(); }
+  }
+});
+
+// =========================================================================
+// 6. 首屏立即同步渲染 + 后台非阻塞启动云端同步
+// =========================================================================
+renderAll();
+setTimeout(initFirebaseBackground, 50);
+</script>
+</body>
+</html>

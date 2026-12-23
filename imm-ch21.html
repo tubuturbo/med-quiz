@@ -1,0 +1,2938 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="免疫-21章-免疫学防治">
+<title>免疫-21章-免疫学防治</title>
+<style>
+:root {
+  --bg: #f3f5f9;
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+  --surface-3: #eef2f7;
+  --border: #dfe5ee;
+  --text: #16202e;
+  --muted: #64748b;
+  --primary: #2563eb;
+  --primary-h: #1d4ed8;
+  --primary-soft: #eff6ff;
+  --ok: #15803d;
+  --ok-bg: #dcfce7;
+  --ok-bd: #86efac;
+  --miss: #b45309;
+  --miss-bg: #fef3c7;
+  --miss-bd: #fcd34d;
+  --err: #b91c1c;
+  --err-bg: #fee2e2;
+  --err-bd: #fca5a5;
+  --star: #ca8a04;
+  --star-bg: #fef9c3;
+  --info: #1d4ed8;
+  --info-bg: #dbeafe;
+  --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+  --r: 12px;
+  --rs: 8px;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+}
+[data-theme="dark"] {
+  --bg: #0f141c;
+  --surface: #171f2b;
+  --surface-2: #1c2635;
+  --surface-3: #222e40;
+  --border: #2c3a4f;
+  --text: #e6ecf5;
+  --muted: #93a4bc;
+  --primary: #3b82f6;
+  --primary-h: #60a5fa;
+  --primary-soft: #172a4a;
+  --ok: #4ade80;
+  --ok-bg: #112e1d;
+  --ok-bd: #1f5c37;
+  --miss: #fbbf24;
+  --miss-bg: #31250c;
+  --miss-bd: #6b4e16;
+  --err: #f87171;
+  --err-bg: #36171a;
+  --err-bd: #70292f;
+  --star: #facc15;
+  --star-bg: #332a0c;
+  --info: #60a5fa;
+  --info-bg: #162b4d;
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  font-size: 14px;
+  padding-bottom: calc(36px + env(safe-area-inset-bottom));
+}
+.topbar {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding-top: env(safe-area-inset-top);
+}
+.topbar-in {
+  max-width: 1020px; margin: 0 auto;
+  padding: 8px 14px 6px;
+}
+.top-row1 {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+}
+.brand-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+.title { font-size: 15px; font-weight: 700; white-space: nowrap; }
+.sync-pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 11px; color: var(--muted);
+  background: var(--surface-3); border: 1px solid var(--border);
+  padding: 2px 9px; border-radius: 999px; cursor: pointer;
+  white-space: nowrap;
+}
+.sync-pill.ok { color: var(--ok); border-color: var(--ok-bd); background: var(--ok-bg); }
+.sync-pill.err { color: var(--err); border-color: var(--err-bd); background: var(--err-bg); }
+.sync-pill.syncing { color: var(--miss); border-color: var(--miss-bd); background: var(--miss-bg); }
+.top-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.prog-track {
+  height: 4px; background: var(--surface-3); border-radius: 99px;
+  overflow: hidden; margin: 7px 0 6px;
+}
+.prog-fill {
+  height: 100%; background: var(--primary); width: 0%; transition: width .2s;
+}
+.top-row2 {
+  display: flex; flex-direction: column; align-items: stretch; gap: 6px;
+}
+.top-subrow {
+  display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
+}
+.seg { display: contents; }
+.top-row2 .btn { padding: 4px 8px; font-size: 12px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  padding: 5px 10px; border-radius: var(--rs);
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--text); font-size: 12px; font-weight: 600;
+  cursor: pointer; font-family: inherit; white-space: nowrap;
+  transition: background .12s, border-color .12s;
+}
+.btn:hover:not(:disabled) { background: var(--surface-3); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn-p { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn-p:hover:not(:disabled) { background: var(--primary-h); }
+.btn-d { color: var(--err); border-color: var(--err-bd); background: var(--err-bg); }
+.btn-active { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn-icon { padding: 5px 7px; }
+.container { max-width: 1020px; margin: 0 auto; padding: 14px; display: flex; flex-direction: column; gap: 14px; }
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); box-shadow: var(--shadow); padding: 16px;
+}
+.q-card { padding: 16px; }
+.q-head {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 8px; margin-bottom: 8px; flex-wrap: wrap;
+}
+.badges { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.badge {
+  font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+  background: var(--surface-3); color: var(--muted); border: 1px solid var(--border);
+}
+.b-a { background: var(--info-bg); color: var(--info); border-color: transparent; }
+.b-x { background: #ede9fe; color: #6d28d9; border-color: transparent; }
+[data-theme="dark"] .b-x { background: #2e1d52; color: #c4b5fd; }
+.b-ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+.b-miss { background: var(--miss-bg); color: var(--miss); border-color: var(--miss-bd); }
+.b-err { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); }
+.b-star { background: var(--star-bg); color: var(--star); border-color: var(--miss-bd); }
+.b-topic { font-weight: 500; cursor: pointer; }
+.b-topic:hover { border-color: var(--primary); color: var(--primary); }
+.q-stem { font-size: 16px; font-weight: 600; margin: 4px 0 12px; line-height: 1.5; }
+.opts { display: flex; flex-direction: column; gap: 8px; }
+.opt-row { display: flex; align-items: stretch; gap: 6px; }
+.opt-btn {
+  flex: 1; text-align: left; display: flex; align-items: flex-start; gap: 10px;
+  padding: 10px 12px; border-radius: var(--rs);
+  border: 1.5px solid var(--border); background: var(--surface);
+  color: var(--text); font-size: 14px; line-height: 1.45;
+  cursor: pointer; font-family: inherit;
+}
+.opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--surface-2); }
+.opt-btn.sel { border-color: var(--primary); background: var(--primary-soft); }
+.opt-btn.elim .opt-txt { text-decoration: line-through; opacity: .45; }
+.opt-btn.c-ok { border-color: var(--ok-bd); background: var(--ok-bg); }
+.opt-btn.c-err { border-color: var(--err-bd); background: var(--err-bg); }
+.opt-btn.c-miss { border-color: var(--miss-bd); background: var(--miss-bg); border-style: dashed; }
+.opt-k {
+  width: 24px; height: 24px; border-radius: 6px; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700;
+  background: var(--surface-3); border: 1px solid var(--border); color: var(--text);
+}
+.opt-btn.sel .opt-k { background: var(--primary); color: #fff; border-color: var(--primary); }
+.opt-btn.c-ok .opt-k { background: var(--ok); color: #fff; border-color: var(--ok); }
+.opt-btn.c-err .opt-k { background: var(--err); color: #fff; border-color: var(--err); }
+.opt-btn.c-miss .opt-k { background: var(--miss); color: #fff; border-color: var(--miss); }
+.elim-btn {
+  width: 34px; border-radius: var(--rs); border: 1px solid var(--border);
+  background: var(--surface-2); color: var(--muted); cursor: pointer;
+  font-size: 12px; font-weight: 700; flex-shrink: 0;
+}
+.elim-btn.on { background: var(--surface-3); color: var(--text); border-color: var(--muted); }
+.q-foot {
+  margin-top: 12px; display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; flex-wrap: wrap;
+}
+.exp-wrap {
+  margin-top: 14px; border-top: 1px dashed var(--border); padding-top: 12px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.exp-summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  padding: 8px 12px; border-radius: var(--rs); font-size: 13px; font-weight: 600;
+  background: var(--surface-2); border: 1px solid var(--border);
+}
+.exp-summary.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+.exp-summary.miss { background: var(--miss-bg); color: var(--miss); border-color: var(--miss-bd); }
+.exp-summary.err { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); }
+.note-box {
+  font-size: 12px; padding: 8px 10px; border-radius: var(--rs);
+  background: var(--miss-bg); color: var(--miss); border: 1px solid var(--miss-bd);
+}
+.tb-box {
+  font-size: 12px; padding: 8px 10px; border-radius: var(--rs);
+  background: var(--info-bg); color: var(--info); border: 1px solid var(--border);
+}
+.exp-list { display: flex; flex-direction: column; gap: 6px; }
+.exp-card {
+  padding: 9px 11px; border-radius: var(--rs);
+  border: 1px solid var(--border); background: var(--surface-2);
+  font-size: 13px; line-height: 1.5;
+}
+.exp-card.is-ok { border-left: 4px solid var(--ok); }
+.exp-card.is-err { border-left: 4px solid var(--err); }
+.exp-card.is-miss { border-left: 4px solid var(--miss); }
+.exp-card-head {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 3px; font-weight: 700;
+}
+.tag-mini {
+  font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 99px;
+}
+.meta-editor {
+  margin-top: 8px; padding: 10px; border-radius: var(--rs);
+  background: var(--surface-2); border: 1px solid var(--border);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.err-tags { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.err-tag {
+  font-size: 11px; padding: 3px 8px; border-radius: 99px;
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--muted); cursor: pointer;
+}
+.err-tag.on { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); font-weight: 700; }
+textarea, input[type="text"], input[type="email"], input[type="password"], select {
+  font-family: inherit; font-size: 13px; color: var(--text);
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--rs); padding: 7px 10px;
+}
+textarea { width: 100%; resize: vertical; min-height: 54px; }
+.grid-nav {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 6px;
+}
+.cell {
+  height: 36px; border-radius: 7px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); font-size: 11px; font-weight: 700;
+  cursor: pointer; position: relative; display: flex; align-items: center; justify-content: center;
+}
+.cell.cur { outline: 2px solid var(--primary); outline-offset: 1px; }
+.cell.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+.cell.miss { background: var(--miss-bg); color: var(--miss); border-color: var(--miss-bd); }
+.cell.err { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); }
+.cell.star::after {
+  content: "★"; position: absolute; top: -4px; right: 1px; font-size: 9px; color: var(--star);
+}
+.stats-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px;
+}
+.stat-box {
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: var(--rs); padding: 8px 10px; text-align: center;
+}
+.stat-v { font-size: 18px; font-weight: 700; }
+.stat-l { font-size: 11px; color: var(--muted); }
+.topic-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 6px 8px; border-radius: var(--rs); border: 1px solid var(--border);
+  background: var(--surface-2); font-size: 12px; cursor: pointer;
+}
+.topic-row:hover { border-color: var(--primary); }
+.round-chip {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px;
+  border-radius: var(--rs); border: 1px solid var(--border); background: var(--surface-2);
+  font-size: 12px; cursor: pointer;
+}
+.round-chip.active { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); font-weight: 700; }
+.single-nav {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 14px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r);
+}
+.study-item {
+  border: 1px solid var(--border); border-radius: var(--rs);
+  padding: 12px; background: var(--surface-2); margin-bottom: 8px;
+}
+.study-q { font-weight: 700; font-size: 14px; margin-bottom: 6px; }
+.study-a { font-size: 13px; white-space: pre-line; color: var(--text); }
+.modal-bg {
+  position: fixed; inset: 0; background: rgba(0, 0, 0, 0.5);
+  display: none; align-items: center; justify-content: center; padding: 14px; z-index: 100;
+}
+.modal-bg.open { display: flex; }
+.modal {
+  width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 18px; box-shadow: 0 20px 50px rgba(0,0,0,0.28);
+}
+.modal h3 { margin: 0 0 8px; font-size: 16px; }
+.modal-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+.hidden { display: none !important; }
+.muted { color: var(--muted); font-size: 12px; }
+.row-wrap { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+@media (max-width: 640px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .q-stem { font-size: 15px; }
+  .opt-btn { font-size: 13.5px; padding: 9px 10px; }
+  .card, .q-card { padding: 12px; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="top-row1">
+      <div class="brand-wrap">
+        <a class="btn" href="./index.html" style="text-decoration:none;padding:4px 9px;font-size:12px;" title="返回刷题总目录">← 目录</a>
+        <span class="title">免疫-21章-免疫学防治</span>
+        <span class="sync-pill" id="syncPill" title="点击重试同步或查看状态">📱 已暂存本地</span>
+        <span class="badge" id="roundBadge">第 1 轮 · 0/43</span>
+      </div>
+      <div class="top-actions">
+        <button class="btn btn-icon" id="btnTheme" title="切换浅色/深色模式" aria-label="切换主题">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <button class="btn" id="btnAuth">云端登录</button>
+      </div>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+    <div class="top-row2">
+      <div class="top-subrow">
+        <button class="btn" id="btnPanelStats" style="border-color:var(--primary);color:var(--primary);">题卡</button>
+        <div class="seg" id="modeSeg">
+          <button class="btn btn-active" data-mode="quiz">刷题</button>
+          <button class="btn" data-mode="review">背题复盘</button>
+          <button class="btn" data-mode="focus">错题与重点</button>
+          <button class="btn" data-mode="terms">名解(9)</button>
+          <button class="btn" data-mode="essay">问答(8)</button>
+        </div>
+      </div>
+      <div class="top-subrow">
+        <button class="btn btn-p" id="btnNewRound">+ 新一轮</button>
+        <button class="btn" id="btnSubmitAll">整卷交卷</button>
+        <button class="btn" id="btnViewToggle">切换单题专注</button>
+        <button class="btn" id="btnPanelBackup">备份/数据</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- Collapsible Filter Banner -->
+  <div class="card hidden" id="filterBanner" style="padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+    <span id="filterBannerText" style="font-size:13px;font-weight:600;"></span>
+    <button class="btn" id="btnClearFilter">清除筛选</button>
+  </div>
+
+  <!-- Stats & Navigation Grid Panel -->
+  <section class="card" id="statsPanel">
+    <div class="row-wrap" style="justify-content:space-between;margin-bottom:10px;">
+      <strong>轮次对比与历史快照</strong>
+      <button class="btn" id="btnCloseStats">收起</button>
+    </div>
+    <div class="row-wrap" id="roundsBar" style="margin-bottom:12px;"></div>
+    <div class="stats-grid">
+      <div class="stat-box"><div class="stat-v" id="stDone">0/43</div><div class="stat-l">本轮已交</div></div>
+      <div class="stat-box"><div class="stat-v" id="stAcc">-</div><div class="stat-l">本轮全对率</div></div>
+      <div class="stat-box"><div class="stat-v" id="stMiss" style="color:var(--miss);">0</div><div class="stat-l">漏选(X型)</div></div>
+      <div class="stat-box"><div class="stat-v" id="stErr" style="color:var(--err);">0</div><div class="stat-l">错选/多选</div></div>
+    </div>
+    <div style="margin-bottom:10px;">
+      <div class="row-wrap" style="justify-content:space-between;margin-bottom:6px;">
+        <strong style="font-size:13px;">题卡导航宫格（点击跳题）</strong>
+        <div class="row-wrap" id="gridFilter">
+          <button class="btn btn-active" data-gf="all">全部</button>
+          <button class="btn" data-gf="A">A型</button>
+          <button class="btn" data-gf="X">X型</button>
+          <button class="btn" data-gf="unanswered">未做</button>
+          <button class="btn" data-gf="wrong">错/漏</button>
+          <button class="btn" data-gf="star">重点</button>
+        </div>
+      </div>
+      <div class="grid-nav" id="gridNav"></div>
+    </div>
+    <div>
+      <strong style="font-size:13px;display:block;margin-bottom:6px;">考点薄弱分析（点击筛选该考点题目）</strong>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px;" id="topicStats"></div>
+    </div>
+  </section>
+
+  <!-- Quiz / Review Container -->
+  <div id="quizArea" style="display:flex;flex-direction:column;gap:12px;"></div>
+
+  <!-- Single View Footer Nav -->
+  <div class="single-nav hidden" id="singleNav">
+    <button class="btn" id="btnPrev">← 上一题</button>
+    <span class="muted" id="singlePos" style="font-weight:700;">1 / 43</span>
+    <button class="btn btn-p" id="btnNext">下一题 →</button>
+  </div>
+
+  <!-- Study Area (名词解释 & 问答题) -->
+  <section class="card hidden" id="studyArea"></section>
+
+  <div class="muted" style="text-align:center;padding:6px 0;">
+    快捷键：<code>A–E</code> 选择 · <code>Shift+A–E</code> 排除 · <code>Enter</code> 提交/下一题 · <code>←/→</code> 切题 · <code>F</code> 标为重点
+  </div>
+</main>
+
+<!-- Modal: Start New Round -->
+<div class="modal-bg" id="newRoundModal">
+  <div class="modal">
+    <h3>开启新一轮复习（保留全部历史记录）</h3>
+    <p class="muted">之前各轮的作答、正确率快照、错因与笔记都会完整保留。请选择本轮刷题范围：</p>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;" id="scopeOpts">
+      <label class="round-chip"><input type="radio" name="rscope" value="all" checked> 全卷重刷（43 题）</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="wrong"> 仅刷错题（历史错过或上一轮未全对）</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="x_miss_err"> 仅刷 X 型漏选或错选题</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="star"> 仅刷重点收藏题</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="smart"> 智能复盘池（错题 + 重点 + 尚未连对2次）</label>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" data-close="newRoundModal">取消</button>
+      <button class="btn btn-p" id="btnConfirmNewRound">开始新轮次</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Backup / Data / Bulk Answer / Clear -->
+<div class="modal-bg" id="backupModal">
+  <div class="modal">
+    <h3>备份、标答校对与数据管理</h3>
+    <div style="display:flex;flex-direction:column;gap:12px;margin-top:10px;">
+      <div style="padding:10px;border:1px solid var(--border);border-radius:var(--rs);background:var(--surface-2);">
+        <strong style="font-size:13px;">进度备份（JSON）</strong>
+        <div class="row-wrap" style="margin-top:8px;">
+          <button class="btn" id="btnExportJson">导出 JSON 备份</button>
+          <label class="btn" style="margin:0;">导入 JSON 备份<input type="file" id="importJsonFile" accept=".json" class="hidden"></label>
+        </div>
+      </div>
+
+      <div style="padding:10px;border:1px solid var(--border);border-radius:var(--rs);background:var(--surface-2);">
+        <strong style="font-size:13px;">Markdown 复盘报告</strong>
+        <div class="row-wrap" style="margin-top:8px;">
+          <button class="btn btn-p" id="btnGenMd">一键复制复盘报告</button>
+        </div>
+        <textarea id="mdPreview" class="hidden" style="margin-top:8px;min-height:110px;" readonly></textarea>
+      </div>
+
+      <div style="padding:10px;border:1px solid var(--border);border-radius:var(--rs);background:var(--surface-2);">
+        <strong style="font-size:13px;">批量粘贴标答（校对书后答案）</strong>
+        <div class="muted" style="margin:4px 0;">格式示例：<code>A1:B A2:D X3:ABDE</code>（空格或换行分隔，留空不改）</div>
+        <textarea id="bulkAnsInput" placeholder="例如：&#10;A26:E&#10;X3:ABDE&#10;X18:ABCD"></textarea>
+        <div class="row-wrap" style="margin-top:6px;">
+          <button class="btn" id="btnApplyBulkAns">应用批量标答</button>
+          <button class="btn" id="btnResetAnsOverrides">恢复默认标答</button>
+          <span class="muted" id="bulkAnsMsg"></span>
+        </div>
+      </div>
+
+      <div style="padding:10px;border:1px solid var(--err-bd);border-radius:var(--rs);background:var(--err-bg);">
+        <strong style="font-size:13px;color:var(--err);">危险区域（彻底抹除，与「开启新一轮」不同）</strong>
+        <div class="muted" style="margin:4px 0 8px;">仅当你确定要删除全部轮次、错题、笔记与收藏时使用。</div>
+        <button class="btn btn-d" id="btnAskClear">清空作答记录</button>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" data-close="backupModal">关闭</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Double-Confirm Clear -->
+<div class="modal-bg" id="clearConfirmModal">
+  <div class="modal">
+    <h3 style="color:var(--err);">二次确认：清空全部作答记录</h3>
+    <p class="muted">此操作会永久清空本套题所有轮次的历史快照、作答、错因标签与个人笔记，无法撤销。如只是想重刷，请点取消并改用「+ 新一轮」。</p>
+    <div class="modal-foot">
+      <button class="btn" data-close="clearConfirmModal">取消</button>
+      <button class="btn btn-d" id="btnDoClear">确定彻底清空</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Manual Edit Answer for Single Question -->
+<div class="modal-bg" id="editAnsModal">
+  <div class="modal">
+    <h3 id="editAnsTitle">修改标答</h3>
+    <p class="muted">对照书后参考答案勾选本题正确选项，保存后将立即按新标答重新判分。</p>
+    <div class="row-wrap" id="editAnsChecks" style="margin:10px 0;"></div>
+    <div class="modal-foot">
+      <button class="btn" data-close="editAnsModal">取消</button>
+      <button class="btn btn-p" id="btnSaveSingleAns">保存标答</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Cloud Auth (Login / Register / Password Reset) -->
+<div class="modal-bg" id="authModal">
+  <div class="modal">
+    <h3 id="authTitle">云端同步账号</h3>
+    <p class="muted" id="authDesc">登录或免费注册邮箱账号，实现手机与电脑跨设备云端同步（每人进度完全独立、互不可见）。未登录也可离线完整使用。</p>
+    <div id="authErr" class="note-box hidden" style="margin-bottom:10px;background:var(--err-bg);color:var(--err);border-color:var(--err-bd);"></div>
+    <div id="authOk" class="note-box hidden" style="margin-bottom:10px;background:var(--ok-bg);color:var(--ok);border-color:var(--ok-bd);"></div>
+    <div id="authTabs" class="seg" style="margin-bottom:12px;">
+      <button type="button" class="btn btn-active" id="tabLogin">登录</button>
+      <button type="button" class="btn" id="tabSignup">注册新账号</button>
+    </div>
+    <form id="authForm">
+      <div style="margin-bottom:8px;">
+        <div class="muted" style="margin-bottom:3px;">邮箱</div>
+        <input type="email" id="authEmail" required style="width:100%;" placeholder="your@email.com" autocomplete="email">
+      </div>
+      <div style="margin-bottom:6px;">
+        <div class="muted" style="margin-bottom:3px;">密码</div>
+        <input type="password" id="authPass" required minlength="6" style="width:100%;" placeholder="至少 6 位" autocomplete="current-password">
+      </div>
+      <div id="authResetRow" style="text-align:right;margin-bottom:10px;">
+        <button type="button" id="btnResetPass" style="background:none;border:none;color:var(--pri);font-size:12px;cursor:pointer;padding:2px 0;">忘记密码？发送重置邮件</button>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" data-close="authModal">取消</button>
+        <button type="submit" class="btn btn-p" id="btnLoginSubmit">登录同步</button>
+      </div>
+    </form>
+    <div id="authSignedIn" class="hidden">
+      <div class="tb-box" style="margin-bottom:10px;">当前已登录：<strong id="authUserLabel"></strong></div>
+      <div class="modal-foot">
+        <button class="btn" data-close="authModal">关闭</button>
+        <button class="btn btn-d" id="btnLogout">退出登录</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// =========================================================================
+// 1. 独立题库区（QUESTIONS）— 方便后续核对、勘误或追加
+// =========================================================================
+const STORAGE_KEY = "quiz_immunology_ch21_ax_v1";
+const APP_ID = "med-quiz-ch21";
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyB-cPNJswjxIxMDrpO90zhWvgZi35LtHH0",
+  authDomain: "homework-1ed6a.firebaseapp.com",
+  projectId: "homework-1ed6a",
+  storageBucket: "homework-1ed6a.firebasestorage.app",
+  messagingSenderId: "30011273248",
+  appId: "1:30011273248:web:e80a38bb0e2bf5006fcc45",
+  measurementId: "G-1MVZ40WLJB"
+};
+
+const QUESTIONS = [
+  {
+    "id": "A1",
+    "num": 1,
+    "type": "A",
+    "q": "主动免疫与被动免疫最主要的区别是",
+    "options": {
+      "A": "主动免疫是由抗原刺激机体主动产生的特异性免疫",
+      "B": "主动免疫维持时间长",
+      "C": "主动免疫的免疫力出现较晚",
+      "D": "主动免疫分自然主动和自然被动两种",
+      "E": "是否通过传染病获得"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "免疫学预防",
+      "主动与被动免疫"
+    ],
+    "explanations": {
+      "A": "正确。主动免疫与被动免疫最本质的区别在于：主动免疫是由抗原刺激机体自身的免疫系统主动产生特异性免疫应答，而被动免疫是直接输入现成的抗体、效应淋巴细胞或细胞因子。",
+      "B": "维持时间长是主动免疫的特点（由产生机制决定的结果），不是最根本的定义区别。",
+      "C": "免疫力出现较晚（2～3周）同样是主动免疫在免疫动力学上的外在表现，源自克隆扩增需要时间。",
+      "D": "分类表述错误，主动免疫分为自然主动和人工主动两种，不包括自然被动。",
+      "E": "无论是自然主动还是人工主动都属于主动免疫，并非以“是否患传染病”作为二者根本区别。"
+    }
+  },
+  {
+    "id": "A2",
+    "num": 2,
+    "type": "A",
+    "q": "下列属于人工主动免疫的是",
+    "options": {
+      "A": "患传染病后获得的免疫",
+      "B": "接种抗毒素得到的免疫",
+      "C": "接种类毒素得到的免疫",
+      "D": "通过胎盘或初乳得到的免疫",
+      "E": "注射丙种球蛋白得到的免疫"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "免疫学预防",
+      "人工主动免疫"
+    ],
+    "explanations": {
+      "A": "患传染病或隐性感染后获得的免疫属于自然主动免疫。",
+      "B": "接种抗毒素（现成抗体）属于人工被动免疫。",
+      "C": "正确。类毒素是经甲醛脱毒但保留免疫原性的细菌外毒素，接种后刺激机体主动产生抗毒素，属于人工主动免疫。",
+      "D": "胎儿经胎盘获IgG、婴儿经初乳获SIgA属于自然被动免疫。",
+      "E": "注射丙种球蛋白（现成抗体浓缩剂）属于人工被动免疫。"
+    }
+  },
+  {
+    "id": "A3",
+    "num": 3,
+    "type": "A",
+    "q": "新生儿不易感染某些急性传染病，主要是因为",
+    "options": {
+      "A": "人工被动免疫",
+      "B": "人工主动免疫",
+      "C": "隐性感染",
+      "D": "自然主动免疫",
+      "E": "自然被动免疫"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "免疫学预防",
+      "自然被动免疫"
+    ],
+    "explanations": {
+      "A": "人工被动免疫指人为注射抗毒素、丙球等制剂。",
+      "B": "人工主动免疫指人为接种疫苗或类毒素。",
+      "C": "隐性感染获得的免疫属于自然主动免疫，不是新生儿出生即具备的母源保护。",
+      "D": "新生儿免疫系统尚不成熟，短期保护主要并非自身自然主动应答。",
+      "E": "正确。新生儿通过胎盘获得母体IgG、通过初乳获得SIgA，属于自然被动免疫。"
+    }
+  },
+  {
+    "id": "A4",
+    "num": 4,
+    "type": "A",
+    "q": "下列属于人工被动免疫的是",
+    "options": {
+      "A": "通过胎盘或初乳得到的免疫",
+      "B": "接种卡介苗获得的免疫",
+      "C": "接种破伤风类毒素得到的免疫",
+      "D": "注射细胞因子得到的免疫",
+      "E": "隐性感染获得的免疫"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "免疫学预防",
+      "人工被动免疫"
+    ],
+    "explanations": {
+      "A": "通过胎盘或初乳获得抗体属于自然被动免疫。",
+      "B": "接种卡介苗（BCG减毒活疫苗）属于人工主动免疫。",
+      "C": "接种破伤风类毒素属于人工主动免疫。",
+      "D": "正确。教材明确将细胞因子制剂归为人工被动免疫制剂（直接输入现成免疫效应分子）。",
+      "E": "隐性感染获得的免疫属于自然主动免疫。"
+    }
+  },
+  {
+    "id": "A5",
+    "num": 5,
+    "type": "A",
+    "q": "对灭活疫苗错误的描述是",
+    "options": {
+      "A": "用免疫原性强的病原体灭活制成",
+      "B": "主要诱导细胞免疫应答",
+      "C": "主要诱导特异性抗体产生",
+      "D": "需多次接种，注射局部和全身反应较重",
+      "E": "易于保存"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "疫苗",
+      "灭活疫苗"
+    ],
+    "explanations": {
+      "A": "灭活疫苗（死疫苗）选用免疫原性强的病原体经培养后用理化方法灭活制成。",
+      "B": "正确（本题选错误的）。灭活疫苗无法在宿主细胞内增殖，主要通过外源性抗原提呈途径诱导体液免疫，很少诱导强烈的细胞免疫（CTL）。",
+      "C": "灭活疫苗主要诱导体液免疫产生特异性抗体。",
+      "D": "因不含活病原体、抗原量需求大，一般需接种2～3次，且佐剂/杂蛋白较多，副反应相对较重。",
+      "E": "灭活疫苗稳定性高、易于保存、有效期较长。"
+    }
+  },
+  {
+    "id": "A6",
+    "num": 6,
+    "type": "A",
+    "q": "灭活疫苗所不具备的作用特点是",
+    "options": {
+      "A": "主要诱导细胞免疫应答",
+      "B": "需多次接种",
+      "C": "注射的局部和全身反应较重",
+      "D": "保存比活疫苗方便",
+      "E": "主要诱导体液免疫应答"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "疫苗",
+      "灭活疫苗"
+    ],
+    "explanations": {
+      "A": "正确（本题选不具备的）。灭活疫苗主要诱导体液免疫，不具备“主要诱导细胞免疫应答”的特点（那是减毒活疫苗或DNA疫苗的优势）。",
+      "B": "灭活疫苗需多次接种（通常2～3次）才能获得较好免疫效果。",
+      "C": "由于接种量较大，局部与全身副反应比减毒活疫苗较重。",
+      "D": "灭活疫苗性质稳定，比减毒活疫苗更容易保存。",
+      "E": "主要诱导体液免疫产生抗体正是灭活疫苗的典型特征。"
+    }
+  },
+  {
+    "id": "A7",
+    "num": 7,
+    "type": "A",
+    "q": "对减毒活疫苗的叙述，错误的是",
+    "options": {
+      "A": "减毒或无毒活病原体制成",
+      "B": "一般只需接种一次",
+      "C": "比死疫苗更安全",
+      "D": "保存要求比死疫苗高",
+      "E": "能诱导细胞免疫形成和特异性抗体产生"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "疫苗",
+      "减毒活疫苗"
+    ],
+    "explanations": {
+      "A": "减毒活疫苗是用减毒或无毒力的活病原微生物反复传代筛选制成。",
+      "B": "能在体内有限繁殖持续刺激免疫系统，接种量小，一般只需接种1次。",
+      "C": "正确（本题选错误的）。减毒活疫苗存在潜在的毒力回复突变风险，且禁用于严重免疫缺陷者及孕妇，因此其安全性不及死疫苗（灭活疫苗）。",
+      "D": "活病原体对温度敏感，一般需冷链保存（4℃仅数周失效），保存要求高。",
+      "E": "能模拟自然感染，同时诱导体液免疫和细胞免疫，免疫效果好且持久。"
+    }
+  },
+  {
+    "id": "A8",
+    "num": 8,
+    "type": "A",
+    "q": "接种破伤风抗毒素所获得的免疫称为",
+    "options": {
+      "A": "自然主动免疫",
+      "B": "人工主动免疫",
+      "C": "自然被动免疫",
+      "D": "人工被动免疫",
+      "E": "以上都是"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "免疫学预防",
+      "人工被动免疫"
+    ],
+    "explanations": {
+      "A": "自然主动免疫来自患病或隐性感染。",
+      "B": "注意区分：接种破伤风“类毒素”是人工主动免疫，注射“抗毒素”是人工被动免疫。",
+      "C": "自然被动免疫指母体经胎盘或初乳传递抗体。",
+      "D": "正确。破伤风抗毒素是含特异性中和抗体的动物免疫血清，用于紧急预防或治疗，属人工被动免疫。",
+      "E": "免疫分类互斥，不可能同时属于上述全部。"
+    }
+  },
+  {
+    "id": "A9",
+    "num": 9,
+    "type": "A",
+    "q": "隐性感染后获得的免疫称为",
+    "options": {
+      "A": "自然主动免疫",
+      "B": "人工主动免疫",
+      "C": "自然被动免疫",
+      "D": "人工被动免疫",
+      "E": "以上都是"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "免疫学预防",
+      "自然主动免疫"
+    ],
+    "explanations": {
+      "A": "正确。显性患病或隐性感染后由病原体自然刺激机体主动产生免疫，称为自然主动免疫。",
+      "B": "人工主动免疫是通过人为接种疫苗/类毒素获得。",
+      "C": "自然被动免疫经胎盘或母乳获得母体抗体。",
+      "D": "人工被动免疫通过注射免疫血清/丙球/细胞因子获得。",
+      "E": "显然错误。"
+    }
+  },
+  {
+    "id": "A10",
+    "num": 10,
+    "type": "A",
+    "q": "通过胎盘或初乳从母体获得的免疫称为",
+    "options": {
+      "A": "自然主动免疫",
+      "B": "人工主动免疫",
+      "C": "自然被动免疫",
+      "D": "人工被动免疫",
+      "E": "主动免疫"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "免疫学预防",
+      "自然被动免疫"
+    ],
+    "explanations": {
+      "A": "自然主动免疫是由自然感染刺激胎儿/个体自身免疫系统产生。",
+      "B": "人工主动免疫需人为接种抗原。",
+      "C": "正确。母体IgG经胎盘、SIgA经初乳传给子代，非人为干预且子代直接获得现成抗体，属自然被动免疫。",
+      "D": "人工被动免疫是指医疗注射抗体/细胞因子制剂。",
+      "E": "子代未受抗原刺激主动产生免疫应答，故非主动免疫。"
+    }
+  },
+  {
+    "id": "A11",
+    "num": 11,
+    "type": "A",
+    "q": "接种卡介苗所获得的免疫称为",
+    "options": {
+      "A": "自然主动免疫",
+      "B": "人工主动免疫",
+      "C": "自然被动免疫",
+      "D": "人工被动免疫",
+      "E": "被动免疫"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "免疫学预防",
+      "人工主动免疫"
+    ],
+    "explanations": {
+      "A": "卡介苗是人工接种疫苗，非自然感染。",
+      "B": "正确。卡介苗（BCG）是预防结核病的减毒活疫苗，接种后刺激机体主动产生免疫力，属人工主动免疫。",
+      "C": "非母源自然传递抗体。",
+      "D": "非直接输注抗体或效应细胞。",
+      "E": "属于主动免疫而非被动免疫。"
+    }
+  },
+  {
+    "id": "A12",
+    "num": 12,
+    "type": "A",
+    "q": "可用于人工主动免疫的生物制剂，须除外",
+    "options": {
+      "A": "白喉类毒素",
+      "B": "乙型病毒性肝炎疫苗",
+      "C": "BCG",
+      "D": "人用狂犬病疫苗",
+      "E": "α干扰素"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "人工免疫制剂"
+    ],
+    "explanations": {
+      "A": "白喉类毒素属于人工主动免疫制剂。",
+      "B": "乙肝疫苗属于人工主动免疫制剂。",
+      "C": "BCG（卡介苗）是减毒活疫苗，属于人工主动免疫制剂。",
+      "D": "人用狂犬病疫苗是灭活病毒疫苗，属于人工主动免疫制剂。",
+      "E": "正确（本题选须除外的）。α干扰素（IFN-α）属于细胞因子，是人工被动免疫/免疫治疗制剂，而非疫苗抗原。"
+    }
+  },
+  {
+    "id": "A13",
+    "num": 13,
+    "type": "A",
+    "q": "可用于人工被动免疫的生物制剂是",
+    "options": {
+      "A": "白喉类毒素",
+      "B": "破伤风抗毒素",
+      "C": "卡介苗",
+      "D": "百日咳菌苗",
+      "E": "脊髓灰质炎疫苗"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "人工免疫制剂"
+    ],
+    "explanations": {
+      "A": "白喉类毒素是人工主动免疫制剂。",
+      "B": "正确。破伤风抗毒素含有特异性中和抗体，直接用于紧急预防或治疗，属人工被动免疫制剂。",
+      "C": "卡介苗是减毒活疫苗，属人工主动免疫。",
+      "D": "百日咳菌苗是灭活疫苗，属人工主动免疫。",
+      "E": "脊髓灰质炎疫苗属于人工主动免疫制剂。"
+    }
+  },
+  {
+    "id": "A14",
+    "num": 14,
+    "type": "A",
+    "q": "关于抗毒素，错误的描述是",
+    "options": {
+      "A": "可中和细菌外毒素的毒性",
+      "B": "对人来说只是一种抗体，不会发生过敏反应",
+      "C": "可用于外毒素所致疾病的紧急预防或治疗",
+      "D": "治疗时要早期足量使用",
+      "E": "常用的有破伤风抗毒素、白喉抗毒素等"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "人工免疫制剂",
+      "抗毒素"
+    ],
+    "explanations": {
+      "A": "抗毒素的核心作用即特异性中和游离细菌外毒素。",
+      "B": "正确（本题选错误的）。抗毒素多由类毒素免疫马等动物制备，对人而言既是抗体也是“异种蛋白（抗原）”，注射后可能引起Ⅰ型超敏反应（过敏性休克）或Ⅲ型超敏反应（血清病），使用前必须做皮试！",
+      "C": "因作用迅速，适合用于破伤风、白喉等外毒素疾病的紧急预防和治疗。",
+      "D": "抗毒素只能中和游离毒素而无法解离已结合细胞受体的毒素，故需早期、足量使用。",
+      "E": "破伤风抗毒素（TAT）和白喉抗毒素是最常用的两种。"
+    }
+  },
+  {
+    "id": "A15",
+    "num": 15,
+    "type": "A",
+    "q": "提取病原体中有效免疫原成分制作的疫苗称为",
+    "options": {
+      "A": "亚单位疫苗",
+      "B": "合成肽疫苗",
+      "C": "结合疫苗",
+      "D": "重组抗原疫苗",
+      "E": "重组载体疫苗"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "新型疫苗",
+      "亚单位疫苗"
+    ],
+    "explanations": {
+      "A": "正确。亚单位疫苗是指从病原微生物中分离提取能诱导保护性免疫应答的有效免疫成分（如蛋白、多糖）制成的疫苗。",
+      "B": "合成肽疫苗是根据有效免疫原的氨基酸序列人工化学合成的抗原多肽。",
+      "C": "结合疫苗是将弱免疫原性多糖半抗原与载体蛋白共价偶联制成。",
+      "D": "重组抗原疫苗是利用DNA重组技术在工程菌/细胞中表达纯化保护性抗原制成。",
+      "E": "重组载体疫苗是将抗原基因插入减毒活病毒/细菌载体基因组中构建。"
+    }
+  },
+  {
+    "id": "A16",
+    "num": 16,
+    "type": "A",
+    "q": "根据有效免疫原的氨基酸序列设计合成的免疫原性多肽称为",
+    "options": {
+      "A": "亚单位疫苗",
+      "B": "合成肽疫苗",
+      "C": "结合疫苗",
+      "D": "重组抗原疫苗",
+      "E": "重组载体疫苗"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "新型疫苗",
+      "合成肽疫苗"
+    ],
+    "explanations": {
+      "A": "亚单位疫苗是直接从天然病原体中提取有效成分。",
+      "B": "正确。依据保护性抗原表位的氨基酸序列人工化学合成的多肽疫苗称为合成肽疫苗。",
+      "C": "结合疫苗指多糖抗原与蛋白质载体共价结合。",
+      "D": "重组抗原疫苗通过基因工程表达系统制备。",
+      "E": "重组载体疫苗是将抗原基因插入活疫苗载体中。"
+    }
+  },
+  {
+    "id": "A17",
+    "num": 17,
+    "type": "A",
+    "q": "利用DNA重组技术制备的只含保护性抗原的纯化疫苗称为",
+    "options": {
+      "A": "结合疫苗",
+      "B": "DNA疫苗",
+      "C": "重组亚单位疫苗",
+      "D": "合成肽疫苗",
+      "E": "重组载体疫苗"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "新型疫苗",
+      "基因工程疫苗"
+    ],
+    "explanations": {
+      "A": "结合疫苗是将细菌荚膜多糖等偶联到载体蛋白上以增强免疫原性。",
+      "B": "DNA疫苗是将编码抗原的基因克隆到真核表达质粒后直接导入人体，而非只含纯化抗原蛋白。",
+      "C": "正确。利用DNA重组技术在工程细胞中表达并纯化、仅含保护性抗原的疫苗称为重组亚单位疫苗（或重组抗原疫苗，如重组乙肝疫苗）。",
+      "D": "合成肽疫苗是通过化学方法人工合成短肽。",
+      "E": "重组载体疫苗使用减毒活微生物作为基因递送载体，接种活载体而非纯化抗原。"
+    }
+  },
+  {
+    "id": "A18",
+    "num": 18,
+    "type": "A",
+    "q": "用编码病原体有效免疫原的基因与细菌质粒构建的重组体称为",
+    "options": {
+      "A": "结合疫苗",
+      "B": "DNA疫苗",
+      "C": "重组抗原疫苗",
+      "D": "合成肽疫苗",
+      "E": "重组载体疫苗"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "新型疫苗",
+      "DNA疫苗"
+    ],
+    "explanations": {
+      "A": "结合疫苗是化学偶联多糖与蛋白质。",
+      "B": "正确。DNA疫苗（核酸疫苗/基因免疫）是将编码有效免疫原的基因克隆到真核表达细菌质粒载体中构建的重组质粒，直接导入体内表达抗原。",
+      "C": "重组抗原疫苗注射的是表达纯化出来的蛋白质抗原，不是重组质粒。",
+      "D": "合成肽疫苗注射的是化学合成多肽。",
+      "E": "重组载体疫苗是用减毒活病毒或细菌作为载体，不是裸露的重组细菌质粒。"
+    }
+  },
+  {
+    "id": "A19",
+    "num": 19,
+    "type": "A",
+    "q": "免疫增强疗法适用于",
+    "options": {
+      "A": "超敏反应性疾病",
+      "B": "移植排斥反应",
+      "C": "系统性红斑狼疮",
+      "D": "炎症",
+      "E": "感染"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "免疫治疗",
+      "免疫增强疗法"
+    ],
+    "explanations": {
+      "A": "超敏反应是免疫应答过强，应选用免疫抑制疗法。",
+      "B": "移植排斥反应由过强的同种异型免疫应答导致，需用免疫抑制剂。",
+      "C": "系统性红斑狼疮（SLE）是自身免疫病，需免疫抑制治疗。",
+      "D": "炎症反应过度时通常采用抗炎或免疫抑制处理。",
+      "E": "正确。免疫增强疗法主要用于免疫功能低下相关疾病，如难治性感染、肿瘤、免疫缺陷病（含艾滋病）等。"
+    }
+  },
+  {
+    "id": "A20",
+    "num": 20,
+    "type": "A",
+    "q": "免疫增强疗法不适用于",
+    "options": {
+      "A": "感染",
+      "B": "低免疫球蛋白血症",
+      "C": "肿瘤",
+      "D": "炎症",
+      "E": "艾滋病"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "免疫治疗",
+      "免疫增强疗法"
+    ],
+    "explanations": {
+      "A": "慢性或难治性感染可使用免疫增强疗法辅助清除病原。",
+      "B": "低免疫球蛋白血症属免疫缺陷病，适用免疫增强/替代疗法。",
+      "C": "肿瘤常伴免疫监视减弱，适用免疫增强疗法。",
+      "D": "正确（本题选不适用于的）。炎症本身常伴免疫反应亢进及组织损伤，增强免疫反而可能加重炎症。",
+      "E": "艾滋病（AIDS）是严重继发性免疫缺陷病，需免疫增强辅助治疗。"
+    }
+  },
+  {
+    "id": "A21",
+    "num": 21,
+    "type": "A",
+    "q": "免疫抑制疗法适用于",
+    "options": {
+      "A": "类风湿性关节炎",
+      "B": "胞内寄生菌感染",
+      "C": "肿瘤",
+      "D": "艾滋病",
+      "E": "病毒感染"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "免疫治疗",
+      "免疫抑制疗法"
+    ],
+    "explanations": {
+      "A": "正确。类风湿性关节炎是自身免疫病，免疫抑制疗法适用于自身免疫病、超敏反应病、移植排斥反应及炎症等。",
+      "B": "胞内寄生菌感染需增强细胞免疫，用免疫抑制剂会加重感染扩散。",
+      "C": "肿瘤治疗需增强而非抑制免疫功能。",
+      "D": "艾滋病本身免疫功能极度低下，忌用免疫抑制疗法。",
+      "E": "病毒感染通常需要免疫清除，禁用免疫抑制疗法以免病毒失控。"
+    }
+  },
+  {
+    "id": "A22",
+    "num": 22,
+    "type": "A",
+    "q": "免疫抑制疗法不宜用于",
+    "options": {
+      "A": "超敏反应病",
+      "B": "自身免疫病",
+      "C": "感染",
+      "D": "炎症",
+      "E": "移植排斥反应"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "免疫治疗",
+      "免疫抑制疗法"
+    ],
+    "explanations": {
+      "A": "超敏反应病属免疫应答过强，适用免疫抑制疗法。",
+      "B": "自身免疫病适用免疫抑制疗法。",
+      "C": "正确（本题选不宜用于的）。感染状态下抑制免疫功能会导致病原体疯狂繁殖扩散，甚至危及生命。",
+      "D": "教材参考答案将炎症列为免疫抑制疗法适用范围之一。",
+      "E": "器官移植排斥反应必须使用免疫抑制剂控制。"
+    }
+  },
+  {
+    "id": "A23",
+    "num": 23,
+    "type": "A",
+    "q": "下列不属于过继免疫治疗的是",
+    "options": {
+      "A": "注射抗毒素",
+      "B": "注射细胞因子",
+      "C": "抗体靶向治疗",
+      "D": "接种肿瘤细胞疫苗",
+      "E": "输入肿瘤浸润淋巴细胞"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "免疫治疗",
+      "过继与主动免疫"
+    ],
+    "explanations": {
+      "A": "注射抗毒素是直接输入现成抗体，属于广义的被动/过继体液免疫治疗。",
+      "B": "注射细胞因子是直接输入现成免疫效应分子，属被动免疫治疗。",
+      "C": "抗体靶向治疗输入外源性抗体，属被动免疫治疗。",
+      "D": "正确（本题选不属于的）。接种肿瘤细胞疫苗是输入肿瘤抗原以激发机体自身免疫应答，属于“主动免疫治疗”。",
+      "E": "输入肿瘤浸润淋巴细胞（TIL）是最典型的过继细胞免疫治疗（ACI）。"
+    }
+  },
+  {
+    "id": "A24",
+    "num": 24,
+    "type": "A",
+    "q": "特异性免疫治疗不包括",
+    "options": {
+      "A": "免疫毒素疗法",
+      "B": "细胞因子治疗",
+      "C": "抗毒素血清治疗",
+      "D": "抗体导向化学疗法",
+      "E": "效应T细胞治疗"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "免疫治疗",
+      "特异性与非特异性"
+    ],
+    "explanations": {
+      "A": "免疫毒素由特异性单抗偶联毒素构成，能靶向杀伤特定细胞，属特异性免疫治疗。",
+      "B": "正确（本题选不包括的）。细胞因子（如IL-2、IFN等）作用不针对某一特定抗原，属于“非特异性免疫治疗”。",
+      "C": "抗毒素血清只中和特定的细菌外毒素，属特异性免疫治疗。",
+      "D": "抗体导向化学疗法利用特异性单抗作为载体靶向输送化疗药，属特异性免疫治疗。",
+      "E": "抗原特异性效应T细胞靶向识别特定肿瘤/感染抗原，属特异性免疫治疗。"
+    }
+  },
+  {
+    "id": "A25",
+    "num": 25,
+    "type": "A",
+    "q": "下列属于特异性主动免疫治疗的是",
+    "options": {
+      "A": "注射抗毒素",
+      "B": "注射卡介苗",
+      "C": "注射细胞因子",
+      "D": "注射基因工程抗体",
+      "E": "注射基因修饰的瘤苗"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "免疫治疗",
+      "主动免疫治疗"
+    ],
+    "explanations": {
+      "A": "注射抗毒素属特异性“被动”免疫治疗。",
+      "B": "注射卡介苗用于肿瘤免疫治疗时属“非特异性”主动免疫增强剂。",
+      "C": "注射细胞因子属“非特异性被动”免疫治疗。",
+      "D": "注射基因工程抗体属特异性“被动”免疫治疗。",
+      "E": "正确。基因修饰的瘤苗含有特定肿瘤抗原，刺激机体主动产生特异性抗肿瘤免疫应答，属于特异性主动免疫治疗。"
+    }
+  },
+  {
+    "id": "X1",
+    "num": 1,
+    "type": "X",
+    "q": "死疫苗具有的特点是",
+    "options": {
+      "A": "需多次接种",
+      "B": "主要诱导体液免疫应答",
+      "C": "主要诱导细胞免疫应答",
+      "D": "易于保存",
+      "E": "副反应小、免疫效果好且持久"
+    },
+    "ans": [
+      "A",
+      "B",
+      "D"
+    ],
+    "topics": [
+      "疫苗",
+      "灭活疫苗"
+    ],
+    "explanations": {
+      "A": "正确。死疫苗（灭活疫苗）通常需接种2～3次。",
+      "B": "正确。主要诱导体液免疫产生特异性抗体。",
+      "C": "错误。很少诱导细胞免疫，主要诱导细胞免疫是减毒活疫苗的特征。",
+      "D": "正确。稳定性强，易于保存，有效期较长。",
+      "E": "错误。副反应相对较重，免疫效果较差、维持时间较短（数月至1年）；“副反应小、效果好且持久”是减毒活疫苗的特点。"
+    }
+  },
+  {
+    "id": "X2",
+    "num": 2,
+    "type": "X",
+    "q": "减毒活疫苗具有的特点是",
+    "options": {
+      "A": "一般只需接种一次",
+      "B": "接种量少，副反应较小",
+      "C": "免疫效果好且持久",
+      "D": "保存条件高",
+      "E": "安全性优于死疫苗"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "topics": [
+      "疫苗",
+      "减毒活疫苗"
+    ],
+    "explanations": {
+      "A": "正确。活病原体可在体内增殖刺激免疫系统，一般只需接种1次。",
+      "B": "正确。接种量少，局部及全身副反应相对较轻。",
+      "C": "正确。可同时诱导体液免疫和细胞免疫，维持1～5年或更长。",
+      "D": "正确。不易保存，4℃数周即可失效，对冷链要求高。",
+      "E": "错误。存在毒力回复突变风险，安全性不如死疫苗。"
+    }
+  },
+  {
+    "id": "X3",
+    "num": 3,
+    "type": "X",
+    "q": "关于类毒素的叙述，正确的是",
+    "options": {
+      "A": "是细菌外毒素经甲醛处理制成",
+      "B": "能刺激机体产生抗毒素",
+      "C": "具有毒性，具有免疫原性",
+      "D": "没有毒性，但保留免疫原性",
+      "E": "是人工被动免疫所用的生物制品"
+    },
+    "ans": [
+      "A",
+      "B",
+      "D"
+    ],
+    "topics": [
+      "人工免疫制剂",
+      "类毒素"
+    ],
+    "explanations": {
+      "A": "正确。类毒素是用细菌外毒素经0.3%～0.4%甲醛脱毒制成。",
+      "B": "正确。接种后能诱导机体产生中和外毒素的抗毒素。",
+      "C": "错误。类毒素已经失去外毒素的毒性。",
+      "D": "正确。脱毒后失去了毒性，但完整保留了免疫原性。",
+      "E": "错误。类毒素是“人工主动免疫”所用的生物制品；抗毒素才是人工被动免疫制剂。"
+    }
+  },
+  {
+    "id": "X4",
+    "num": 4,
+    "type": "X",
+    "q": "卫生部统一规定的儿童计划免疫用疫苗包括",
+    "options": {
+      "A": "卡介苗",
+      "B": "狂犬病疫苗（人用）",
+      "C": "脊髓灰质炎疫苗",
+      "D": "麻疹活疫苗",
+      "E": "百白破三联疫苗"
+    },
+    "ans": [
+      "A",
+      "C",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "计划免疫"
+    ],
+    "explanations": {
+      "A": "正确。卡介苗预防结核病，属我国儿童基础“五苗七病”之一。",
+      "B": "错误。人用狂犬病疫苗用于暴露后紧急预防或高危人群，不属于儿童常规计划免疫疫苗。",
+      "C": "正确。脊髓灰质炎疫苗预防小儿麻痹症，属常规计划免疫。",
+      "D": "正确。麻疹活疫苗预防麻疹，属常规计划免疫。",
+      "E": "正确。百白破三联疫苗预防百日咳、白喉、破伤风，属常规计划免疫。"
+    }
+  },
+  {
+    "id": "X5",
+    "num": 5,
+    "type": "X",
+    "q": "基因工程疫苗包括",
+    "options": {
+      "A": "亚单位疫苗",
+      "B": "DNA疫苗",
+      "C": "重组抗原疫苗",
+      "D": "重组载体疫苗",
+      "E": "结合疫苗"
+    },
+    "ans": [
+      "B",
+      "C",
+      "D"
+    ],
+    "topics": [
+      "新型疫苗",
+      "基因工程疫苗"
+    ],
+    "explanations": {
+      "A": "错误。传统亚单位疫苗是从天然病原体中分离提取有效成分，不依赖基因工程技术（注：重组亚单位疫苗才属基因工程疫苗）。",
+      "B": "正确。DNA疫苗是将编码抗原基因克隆至真核表达质粒构建，属基因工程/核酸疫苗。",
+      "C": "正确。重组抗原疫苗利用DNA重组技术表达纯化保护性抗原。",
+      "D": "正确。重组载体疫苗利用基因工程将抗原基因插入减毒活载体。",
+      "E": "错误。结合疫苗是通过化学交联将多糖与载体蛋白结合制成。"
+    }
+  },
+  {
+    "id": "X6",
+    "num": 6,
+    "type": "X",
+    "q": "DNA疫苗的优点包括",
+    "options": {
+      "A": "体内可持续表达目的抗原",
+      "B": "可同时诱导体液免疫和细胞免疫",
+      "C": "免疫维持时间长",
+      "D": "无回复突变的危险",
+      "E": "可用于预防，也可用于治疗"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "新型疫苗",
+      "DNA疫苗"
+    ],
+    "explanations": {
+      "A": "正确。重组质粒进入宿主细胞后借助细胞转录系统持续表达目的抗原。",
+      "B": "正确。内源性表达抗原可经MHCⅠ和Ⅱ类途径同时诱导体液和细胞免疫。",
+      "C": "正确。因可持续表达刺激免疫系统，免疫力维持时间较长。",
+      "D": "正确。不含活病原微生物，无减毒活疫苗的回复突变风险。",
+      "E": "正确。被称为第三代疫苗的代表，既可用于传染病预防，也可用于肿瘤及慢性感染治疗。"
+    }
+  },
+  {
+    "id": "X7",
+    "num": 7,
+    "type": "X",
+    "q": "自然免疫获得的方式包括",
+    "options": {
+      "A": "隐性感染",
+      "B": "患传染病",
+      "C": "经胎盘获得母体IgG",
+      "D": "经哺乳获得SIgA",
+      "E": "给病人输注HBIG"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "topics": [
+      "免疫学预防",
+      "自然免疫"
+    ],
+    "explanations": {
+      "A": "正确。隐性感染属于自然主动免疫。",
+      "B": "正确。患传染病痊愈后属于自然主动免疫。",
+      "C": "正确。经胎盘获母体IgG属于自然被动免疫。",
+      "D": "正确。经初乳/哺乳获SIgA属于自然被动免疫。",
+      "E": "错误。输注乙型肝炎免疫球蛋白（HBIG）属于“人工”被动免疫。"
+    }
+  },
+  {
+    "id": "X8",
+    "num": 8,
+    "type": "X",
+    "q": "单克隆抗体可以用于",
+    "options": {
+      "A": "作为各种标记抗体以检测相应抗原",
+      "B": "用单抗与药物相结合，作为生物导弹治疗肿瘤",
+      "C": "研究细胞表面标志和受体",
+      "D": "对T细胞亚群进行分类",
+      "E": "检测机体固有免疫功能"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "topics": [
+      "免疫治疗",
+      "单克隆抗体"
+    ],
+    "explanations": {
+      "A": "正确。单抗特异性极高，广泛用于ELISA、免疫荧光、免疫组化等标记检测。",
+      "B": "正确。单抗偶联化疗药或毒素构成抗体导向药物（生物导弹）靶向杀瘤。",
+      "C": "正确。可用于识别和鉴定细胞表面CD分子及受体。",
+      "D": "正确。利用抗CD3、CD4、CD8等单抗配合流式细胞术对T细胞亚群分型。",
+      "E": "错误。单抗不能笼统直接用于“检测机体固有免疫功能”（固有免疫评估多靠吞噬/杀伤功能实验等）。"
+    }
+  },
+  {
+    "id": "X9",
+    "num": 9,
+    "type": "X",
+    "q": "基因工程抗体包括",
+    "options": {
+      "A": "单克隆抗体",
+      "B": "人源化抗体",
+      "C": "多克隆抗体",
+      "D": "嵌合抗体",
+      "E": "单链抗体"
+    },
+    "ans": [
+      "B",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "免疫治疗",
+      "基因工程抗体"
+    ],
+    "explanations": {
+      "A": "错误。传统单克隆抗体是由杂交瘤技术制备的鼠源抗体，非基因工程抗体。",
+      "B": "正确。人源化抗体（仅保留CDR区为鼠源）属于基因工程抗体。",
+      "C": "错误。多克隆抗体是由抗原免疫动物血清直接获得的常规抗体。",
+      "D": "正确。嵌合抗体（鼠源V区+人源C区）属于基因工程抗体。",
+      "E": "正确。单链抗体（scFv）分子量小、穿透力强，属于基因工程抗体。"
+    }
+  },
+  {
+    "id": "X10",
+    "num": 10,
+    "type": "X",
+    "q": "脐血被认为是极具潜力的干细胞来源，其特点是",
+    "options": {
+      "A": "HLA表达水平较低，移植物抗宿主病的发生率低",
+      "B": "来源方便，采集容易",
+      "C": "对供者无任何伤害",
+      "D": "脐血干细胞含量比骨髓高",
+      "E": "脐血干细胞含量与骨髓相近"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C",
+      "E"
+    ],
+    "topics": [
+      "免疫治疗",
+      "干细胞移植"
+    ],
+    "explanations": {
+      "A": "正确。脐血免疫细胞较幼稚、HLA配型要求相对宽松，GVHD发生率较低。",
+      "B": "正确。分娩时随胎盘自然产出，来源方便、采集简单。",
+      "C": "正确。采集脐血对母婴均无伤害。",
+      "D": "错误。脐血总有核细胞及干细胞绝对数量有限，并不比骨髓高。",
+      "E": "正确。单位体积中造血干细胞比例与骨髓相近，按教材答案为E。"
+    }
+  },
+  {
+    "id": "X11",
+    "num": 11,
+    "type": "X",
+    "q": "属于主动免疫治疗的是",
+    "options": {
+      "A": "肿瘤细胞疫苗",
+      "B": "治疗性分子疫苗",
+      "C": "DNA疫苗",
+      "D": "细胞因子",
+      "E": "单克隆抗体"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C"
+    ],
+    "topics": [
+      "免疫治疗",
+      "主动与被动免疫"
+    ],
+    "explanations": {
+      "A": "正确。肿瘤细胞疫苗刺激机体主动产生特异性抗瘤免疫。",
+      "B": "正确。治疗性分子疫苗（如多肽/蛋白抗原疫苗）属主动免疫治疗。",
+      "C": "正确。DNA疫苗在体内表达抗原激发主动免疫应答。",
+      "D": "错误。细胞因子属被动/非特异性免疫治疗制剂。",
+      "E": "错误。单克隆抗体属被动免疫治疗制剂。"
+    }
+  },
+  {
+    "id": "X12",
+    "num": 12,
+    "type": "X",
+    "q": "属于被动免疫治疗的是",
+    "options": {
+      "A": "合成肽",
+      "B": "单抗制剂",
+      "C": "免疫球蛋白",
+      "D": "重组抗原",
+      "E": "细胞因子"
+    },
+    "ans": [
+      "B",
+      "C",
+      "E"
+    ],
+    "topics": [
+      "免疫治疗",
+      "主动与被动免疫"
+    ],
+    "explanations": {
+      "A": "错误。合成肽属于抗原疫苗，用于主动免疫。",
+      "B": "正确。单抗制剂直接输注外源性抗体，属被动免疫治疗。",
+      "C": "正确。免疫球蛋白制剂属被动免疫治疗。",
+      "D": "错误。重组抗原用于刺激机体产生主动免疫应答。",
+      "E": "正确。细胞因子制剂直接输注免疫效应分子，属被动免疫治疗。"
+    }
+  },
+  {
+    "id": "X13",
+    "num": 13,
+    "type": "X",
+    "q": "可增强肿瘤免疫的疫苗包括",
+    "options": {
+      "A": "灭活瘤苗",
+      "B": "异构瘤苗",
+      "C": "树突状细胞疫苗",
+      "D": "卡介苗",
+      "E": "类毒素"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "topics": [
+      "免疫治疗",
+      "肿瘤疫苗"
+    ],
+    "explanations": {
+      "A": "正确。灭活瘤苗保留免疫原性，激发特异性抗肿瘤免疫。",
+      "B": "正确。异构瘤苗经化学修饰提高免疫原性，增强抗瘤应答。",
+      "C": "正确。DC疫苗装载肿瘤抗原后能高效激活初始T细胞。",
+      "D": "正确。卡介苗（BCG）作为微生物免疫增强剂广泛用于增强抗肿瘤免疫（如膀胱癌）。",
+      "E": "错误。类毒素用于预防破伤风、白喉等细菌外毒素疾病，不用于抗肿瘤。"
+    }
+  },
+  {
+    "id": "X14",
+    "num": 14,
+    "type": "X",
+    "q": "下列哪些属于肿瘤的被动免疫治疗",
+    "options": {
+      "A": "抗体靶向治疗",
+      "B": "基因修饰瘤苗",
+      "C": "肿瘤疫苗",
+      "D": "IL-2活化的CTL",
+      "E": "卡介苗"
+    },
+    "ans": [
+      "A",
+      "D"
+    ],
+    "topics": [
+      "免疫治疗",
+      "肿瘤免疫治疗"
+    ],
+    "explanations": {
+      "A": "正确。抗体靶向治疗直接输入外源性抗体药物，属被动免疫治疗。",
+      "B": "错误。基因修饰瘤苗属主动免疫治疗。",
+      "C": "错误。肿瘤疫苗属主动免疫治疗。",
+      "D": "正确。IL-2活化的CTL回输属于过继细胞免疫治疗（被动免疫）。",
+      "E": "错误。卡介苗属非特异性主动免疫增强剂。"
+    }
+  },
+  {
+    "id": "X15",
+    "num": 15,
+    "type": "X",
+    "q": "器官移植时可用",
+    "options": {
+      "A": "左旋咪唑",
+      "B": "环孢素A",
+      "C": "硫唑嘌呤",
+      "D": "西咪替丁",
+      "E": "FK-506"
+    },
+    "ans": [
+      "B",
+      "C",
+      "E"
+    ],
+    "topics": [
+      "免疫抑制剂"
+    ],
+    "explanations": {
+      "A": "错误。左旋咪唑是合成性免疫增强剂，移植时使用会加剧排斥反应。",
+      "B": "正确。环孢素A（CsA）是经典的钙调磷酸酶抑制剂（真菌制剂免疫抑制剂），广泛用于防排斥。",
+      "C": "正确。硫唑嘌呤是抗代谢类化学合成免疫抑制剂，用于抗移植排斥。",
+      "D": "错误。西咪替丁为H2受体阻断药（部分情况下具免疫调节/增强效应），不作为常规抗移植排斥药。",
+      "E": "正确。FK-506（他克莫司）是强效真菌制剂免疫抑制剂，广泛用于器官移植。"
+    }
+  },
+  {
+    "id": "X16",
+    "num": 16,
+    "type": "X",
+    "q": "免疫功能低下时可用",
+    "options": {
+      "A": "胸腺肽",
+      "B": "糖皮质激素",
+      "C": "环磷酰胺",
+      "D": "左旋咪唑",
+      "E": "香菇多糖"
+    },
+    "ans": [
+      "A",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "生物应答调节剂",
+      "免疫增强剂"
+    ],
+    "explanations": {
+      "A": "正确。胸腺肽可促进T细胞分化成熟，属常用免疫增强剂。",
+      "B": "错误。糖皮质激素是强效免疫抑制剂，会加重免疫低下。",
+      "C": "错误。环磷酰胺是细胞毒性免疫抑制剂，不宜用于单纯免疫低下。",
+      "D": "正确。左旋咪唑是合成性生物应答调节剂/免疫增强剂。",
+      "E": "正确。香菇多糖是多糖类生物应答调节剂，可增强免疫功能。"
+    }
+  },
+  {
+    "id": "X17",
+    "num": 17,
+    "type": "X",
+    "q": "肿瘤化疗后粒细胞减少可用",
+    "options": {
+      "A": "IL-1",
+      "B": "IL-2",
+      "C": "IFN-α",
+      "D": "G-CSF",
+      "E": "GM-CSF"
+    },
+    "ans": [
+      "D",
+      "E"
+    ],
+    "topics": [
+      "免疫治疗",
+      "细胞因子"
+    ],
+    "textbookNote": "原书选项E印刷含OCR噪点，校对为“GM-CSF”。",
+    "explanations": {
+      "A": "错误。IL-1主要介导炎症与发热，不用于升白细胞。",
+      "B": "错误。IL-2用于促进T/NK细胞增殖抗肿瘤，不能直接升高粒细胞。",
+      "C": "错误。IFN-α具有抗病毒抗肿瘤作用，反而可能引起骨髓抑制/白细胞减少。",
+      "D": "正确。G-CSF（粒细胞集落刺激因子）能特异性刺激骨髓中性粒细胞增殖分化与释放。",
+      "E": "正确。GM-CSF（粒细胞-巨噬细胞集落刺激因子）可促进粒细胞及单核巨噬细胞生成，用于化疗后粒细胞减少。"
+    }
+  },
+  {
+    "id": "X18",
+    "num": 18,
+    "type": "X",
+    "q": "过继细胞免疫治疗所用的自体效应细胞包括",
+    "options": {
+      "A": "CTL细胞",
+      "B": "NK细胞",
+      "C": "LAK细胞",
+      "D": "CIK细胞",
+      "E": "TIL细胞"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "免疫治疗",
+      "过继细胞免疫治疗"
+    ],
+    "textbookNote": "原书选项E OCR识为“TL细胞”，实为“TIL细胞”（肿瘤浸润淋巴细胞）。",
+    "explanations": {
+      "A": "正确。肿瘤抗原特异性CTL可经体外扩增后回输。",
+      "B": "正确。NK细胞可经体外活化扩增用于过继细胞治疗。",
+      "C": "正确。LAK细胞（淋巴因子激活的杀伤细胞）是经典的ACI效应细胞。",
+      "D": "正确。CIK细胞（细胞因子诱导的杀伤细胞）杀瘤活性高于LAK。",
+      "E": "正确。TIL细胞（肿瘤浸润淋巴细胞）从肿瘤组织分离扩增后回输，特异性与效率更高。"
+    }
+  }
+];
+const TERMS = [
+  {
+    "id": "T1",
+    "num": 1,
+    "term": "人工主动免疫（artificial active immunization）",
+    "answer": "指用疫苗等抗原类物质接种机体，使之主动产生适应性免疫应答，从而预防或治疗疾病的措施。例如，乙型病毒性肝炎疫苗、百白破疫苗、BCG等。"
+  },
+  {
+    "id": "T2",
+    "num": 2,
+    "term": "人工被动免疫（artificial passive immunization）",
+    "answer": "是给机体注射含特异性抗体或细胞因子的制剂，以治疗或紧急预防感染的措施。人工被动免疫的效应出现快，但维持时间短暂，通常用于治疗或紧急预防。例如注射破伤风抗毒素、白喉抗毒素、抗蛇毒马血清、人丙球或胎球、细胞因子制剂等。"
+  },
+  {
+    "id": "T3",
+    "num": 3,
+    "term": "减毒活疫苗（live-attenuated vaccine）",
+    "answer": "是用减毒或无毒力的活病原微生物制成。传统的制备方法是将病原体在培养基或动物细胞中反复传代，使其毒力显著降低或失去毒力，但保留免疫原性，例如卡介苗（Bacillus Calmette-Guerin，BCG）、脊髓灰质炎活疫苗等。"
+  },
+  {
+    "id": "T4",
+    "num": 4,
+    "term": "亚单位疫苗（subunit vaccine）",
+    "answer": "指从病原微生物中分离提取出能诱导保护性免疫应答的有效免疫成分而制成的疫苗，如乙型肝炎亚单位疫苗、流感病毒血凝素亚单位疫苗等。该类疫苗不含活的病原体，并且去除了病原体成分中与激发保护性免疫无关的甚至有害的成分（如病毒核酸等），故相对灭活疫苗来讲，亚单位疫苗安全、免疫效果好且副反应少。"
+  },
+  {
+    "id": "T5",
+    "num": 5,
+    "term": "重组载体疫苗（recombinant vector vaccine）",
+    "answer": "将编码病原体有效免疫原的基因插入减毒的病毒或细菌疫苗株等活疫苗载体基因组中，从而构建重组载体疫苗。接种后，随着疫苗在体内的增殖，大量目的抗原得以表达，从而刺激机体产生针对目的抗原的特异性免疫应答。该类疫苗结合了减毒活疫苗和重组抗原疫苗的优势，可将编码多种抗原的基因插入载体中，使其成为可表达多种保护性抗原的多价疫苗，如重组BCG。"
+  },
+  {
+    "id": "T6",
+    "num": 6,
+    "term": "DNA疫苗（DNA vaccine）",
+    "answer": "又称核酸疫苗或基因免疫，是将编码病原体有效免疫原的基因克隆到真核表达质粒载体中，构建成重组真核表达质粒。经肌肉注射等方法将重组质粒导入机体内。重组质粒被宿主细胞摄取后，通过宿主细胞的转录系统，使外源基因在活体内表达，从而诱导特异性免疫应答。DNA疫苗在体内可持续表达，可诱导体液免疫和细胞免疫，免疫力维持时间较长。其既具有减毒活疫苗的优点，同时又无回复突变的危险，被看作是继传统疫苗及基因工程亚单位疫苗之后的第三代疫苗的代表。"
+  },
+  {
+    "id": "T7",
+    "num": 7,
+    "term": "主动免疫治疗（active immunotherapy）",
+    "answer": "是指给免疫应答正常的机体输入具有抗原免疫原性的疫苗或免疫佐剂（如瘤苗和卡介苗等），激活或增强机体免疫应答能力，进而产生抵抗疾病作用的免疫疗法。"
+  },
+  {
+    "id": "T8",
+    "num": 8,
+    "term": "过继细胞免疫治疗（adoptive cellular immunotherapy，ACI）",
+    "answer": "取自体免疫细胞经体外激活，增殖后回输给患者，直接杀伤肿瘤或激发机体抗肿瘤免疫效应，称为过继细胞免疫治疗。目前该疗法主要有LAK细胞、TIL细胞、CIK及CAR-T细胞等，适用于手术、放疗和化疗后的辅助治疗，以提高疗效和改善患者的生存质量。"
+  },
+  {
+    "id": "T9",
+    "num": 9,
+    "term": "生物应答调节剂（biological response modifier，BRM）",
+    "answer": "指具有促进或调节机体免疫功能的制剂，通常对免疫功能正常者无影响，而对免疫功能异常，特别是免疫功能低下者有促进或调节作用。包括BCG、短小棒状杆菌等微生物制剂，细菌、真菌及中药的多糖制剂，胸腺肽、转移因子、免疫核糖核酸、细胞因子等免疫制剂，聚肌胞、异丙肌苷、左旋咪唑等合成性分子。"
+  }
+];
+const ESSAYS = [
+  {
+    "id": "E1",
+    "num": 1,
+    "q": "列表比较人工主动免疫和人工被动免疫的异同。",
+    "answer": "表21-1 人工主动免疫和人工被动免疫的比较：\n\n• 接种物质：\n  - 人工主动免疫：抗原（疫苗、类毒素）\n  - 人工被动免疫：抗体、活化淋巴细胞、细胞因子等\n\n• 产生机制：\n  - 人工主动免疫：诱导免疫应答而产生\n  - 人工被动免疫：直接获得现成免疫应答产物\n\n• 免疫力出现时间：\n  - 人工主动免疫：慢，2～3周\n  - 人工被动免疫：快，立即生效\n\n• 免疫力维持时间：\n  - 人工主动免疫：长，数月至数年\n  - 人工被动免疫：短，2～3周\n\n• 主要用途：\n  - 人工主动免疫：预防传染性疾病\n  - 人工被动免疫：紧急预防或治疗感染及毒素性疾病"
+  },
+  {
+    "id": "E2",
+    "num": 2,
+    "q": "简述常用的人工免疫制剂。",
+    "answer": "（1）人工主动免疫制剂（用疫苗等抗原类物质接种机体使之主动产生特异性免疫）：\n① 灭活疫苗（死疫苗）：选用免疫原性强的病原体培养后理化灭活制成，如霍乱、百日咳、伤寒等细菌灭活疫苗，狂犬病、乙脑、流感等病毒灭活疫苗。\n② 减毒活疫苗：用减毒或无毒力的活病原微生物制成，如BCG等细菌减毒活疫苗，脊髓灰质炎疫苗、麻疹疫苗等病毒减毒活疫苗。\n③ 类毒素：用细菌外毒素经0.3%～0.4%甲醛脱毒而成，失去毒性但保留免疫原性，诱导机体产生抗毒素，如破伤风类毒素和白喉类毒素。\n\n（2）人工被动免疫制剂（直接注射含特异性抗体的免疫血清或细胞因子等制剂）：\n① 抗毒素：用细菌外毒素或类毒素免疫动物制备的免疫血清，中和外毒素毒性，如破伤风抗毒素和白喉抗毒素。\n② 人免疫球蛋白制剂：从大量混合血浆或胎盘血中分离制成。肌内注射剂主要用于甲肝、丙肝、麻疹、脊灰等预防；静脉注射用免疫球蛋白主要用于原发和继发性免疫缺陷病治疗；特异性免疫球蛋白用于特定病原体预防（如HBIG）。\n③ 细胞因子与单克隆抗体制剂：干扰素、白细胞介素等辅助治疗肿瘤、艾滋病等；抗TNF单抗、抗CD3单抗等用于自身免疫病或抗移植排斥反应。"
+  },
+  {
+    "id": "E3",
+    "num": 3,
+    "q": "什么是计划免疫，我国现行的计划免疫程序可预防哪些疾病？",
+    "answer": "计划免疫是根据某些特定传染病的疫情监测和人群免疫状况分析，有计划地用疫苗进行免疫接种，预防相应传染病，最终达到控制乃至消灭相应传染病的目的而采取的措施。\n\n我国儿童计划免疫程序通常采用“五苗七病”模式：卡介苗、脊髓灰质炎疫苗、百白破疫苗、麻疹活疫苗和乙型肝炎疫苗，预防结核、小儿麻痹症、百日咳、白喉、破伤风、麻疹和乙型肝炎。2007年新增了甲型肝炎疫苗、乙脑疫苗、流脑多糖疫苗、风疹疫苗、腮腺炎疫苗、钩体病疫苗、流行性出血热疫苗和炭疽疫苗等。广泛开展儿童计划免疫使相应传染病发病率大幅下降。"
+  },
+  {
+    "id": "E4",
+    "num": 4,
+    "q": "列表比较灭活疫苗与减毒活疫苗的异同。",
+    "answer": "表21-2 灭活疫苗与减毒活疫苗的异同：\n\n• 制剂性质：\n  - 灭活疫苗：死的病原微生物\n  - 减毒活疫苗：弱毒或无毒株病原微生物\n\n• 接种量及次数：\n  - 灭活疫苗：量大，2～3次\n  - 减毒活疫苗：量小，一般只需接种1次\n\n• 副反应：\n  - 灭活疫苗：较重\n  - 减毒活疫苗：较轻\n\n• 保存及有效期：\n  - 灭活疫苗：易保存，较稳定，有效期长\n  - 减毒活疫苗：不易保存，4℃数周失效\n\n• 免疫效果：\n  - 灭活疫苗：较差，主要诱导体液免疫，维持数月至1年\n  - 减毒活疫苗：较好，诱导体液免疫和细胞免疫，维持1～5年或更长"
+  },
+  {
+    "id": "E5",
+    "num": 5,
+    "q": "什么是免疫治疗，主要有哪些类型？",
+    "answer": "免疫治疗是指利用免疫学原理，针对疾病发生机制，人为地干预或调整机体免疫功能，从而治疗疾病。\n\n按其效应、机制及特点分为：增强免疫治疗、抑制免疫治疗、主动免疫治疗、被动免疫治疗、特异性免疫治疗、非特异性免疫治疗、分子治疗、细胞治疗、生物应答调节剂和免疫抑制剂等类型。"
+  },
+  {
+    "id": "E6",
+    "num": 6,
+    "q": "试述抗体在免疫治疗中的作用。",
+    "answer": "抗体用于免疫治疗主要包括免疫血清、单克隆抗体和基因工程抗体：\n\n① 免疫血清：抗毒素（如白喉、破伤风抗毒素）用于治疗或紧急预防外毒素性疾病；丙种球蛋白用于麻疹、传染性肝炎等病毒病预防及丙球缺乏症治疗；特异性免疫球蛋白（如HBIG）用于特定病原紧急预防；抗淋巴细胞丙种球蛋白在补体参与下溶解T细胞，用于治疗移植排斥反应和自身免疫病。\n\n② 单克隆抗体：抗人CD3单抗等防止移植排斥反应；PD-1抗体与PD-L1抗体辅助治疗肿瘤；抗细胞因子单抗（如抗IL-1、抗TNF单抗）减轻炎症反应；抗体导向药物将细胞毒性物质靶向携带至肿瘤局部杀伤瘤细胞，减轻对正常细胞损伤。\n\n③ 基因工程抗体：包括嵌合抗体、人源化抗体、单链抗体、双价抗体和双特异性抗体等，免疫原性大大降低，生物活性和穿透力显著增强，连接药物、毒素、细胞因子等可用于肿瘤等靶向治疗。"
+  },
+  {
+    "id": "E7",
+    "num": 7,
+    "q": "以细胞为基础的免疫治疗有哪几类？各有什么特点？",
+    "answer": "① 肿瘤细胞疫苗：\n- 灭活瘤苗：经射线或抗代谢药物处理，抑制生长但保留免疫原性；\n- 异构瘤苗：用过碘乙酸盐或神经氨酸酶处理以增强免疫原性；\n- 基因修饰瘤苗：用分子生物学方法降低致瘤性、增强免疫原性；\n- 树突状细胞（DC）疫苗：用肿瘤提取物/抗原多肽刺激或载体转染DC后回输，有效激活特异性抗肿瘤免疫应答。\n\n② 过继细胞免疫治疗（ACI）：\n取自体免疫细胞体外激活增殖后回输，直接杀伤肿瘤或激发抗瘤效应，包括LAK细胞、TIL细胞、CIK细胞及CAR-T细胞等。\n\n③ 干细胞移植：\n干细胞具多种分化潜能，可用于癌症、造血系统疾病及自身免疫病治疗。常来源于自体或HLA配型成功的异体供者，采集骨髓、外周血或脐血以分离CD34+干细胞。"
+  },
+  {
+    "id": "E8",
+    "num": 8,
+    "q": "常见的免疫增强剂与免疫抑制剂有哪些？",
+    "answer": "常见的免疫增强剂（生物应答调节剂）：\n- 微生物制剂：BCG、短小棒状杆菌及丙酸杆菌；\n- 多糖制剂：细菌、真菌及中药的多糖成分；\n- 免疫制剂：胸腺肽、转移因子、免疫核糖核酸、细胞因子；\n- 合成性分子：聚肌胞、异丙肌苷、左旋咪唑等。\n\n常见的免疫抑制剂：\n- 化学合成药物：糖皮质激素、环磷酰胺、硫唑嘌呤；\n- 真菌制剂：环孢素A、FK-506、麦考酚酸酯、雷帕霉素；\n- 免疫制剂：抗人T细胞及其亚群的单克隆抗体、免疫毒素等。"
+  }
+];
+const ERR_TAG_OPTIONS = ["概念混淆", "审题失误", "漏选", "记忆模糊", "口径差异"];
+
+// =========================================================================
+// 2. 容错本地持久化与多轮次状态
+// =========================================================================
+function makeRound(id, name, poolIds) {
+  return {
+    id, name,
+    createdAt: Date.now(),
+    updatedAt: Date.now(),
+    poolIds: poolIds || QUESTIONS.map(q => q.id),
+    drafts: {},     // { qId: ["A"] }
+    elims: {},      // { qId: ["C"] }
+    results: {}     // { qId: { sel, status: 'ok'|'miss'|'err', ts } }
+  };
+}
+
+function emptyState() {
+  const r1 = makeRound("r1", "第 1 轮");
+  return {
+    version: 1,
+    theme: "light",
+    updatedAt: 0,
+    activeRoundId: r1.id,
+    rounds: [r1],
+    stars: [],
+    notes: {},        // { qId: "note text" }
+    errTags: {},      // { qId: ["概念混淆"] }
+    ansOverrides: {}  // { qId: ["B"] }
+  };
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return emptyState();
+    const p = JSON.parse(raw);
+    if (!p || !Array.isArray(p.rounds) || p.rounds.length === 0) return emptyState();
+    p.stars = Array.isArray(p.stars) ? p.stars : [];
+    p.notes = p.notes || {};
+    p.errTags = p.errTags || {};
+    p.ansOverrides = p.ansOverrides || {};
+    p.theme = p.theme === "dark" ? "dark" : "light";
+    p.rounds.forEach(r => {
+      r.drafts = r.drafts || {};
+      r.elims = r.elims || {};
+      r.results = r.results || {};
+      if (!Array.isArray(r.poolIds) || r.poolIds.length === 0) r.poolIds = QUESTIONS.map(q => q.id);
+    });
+    return p;
+  } catch (e) {
+    return emptyState();
+  }
+}
+
+function saveLocal() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {}
+}
+
+let state = loadState();
+let studyMode = "quiz";   // 'quiz' | 'review' | 'focus' | 'terms' | 'essay'
+let viewMode = "list";    // 'list' | 'single'
+let gridFilter = "all";
+let topicFilter = null;
+let focusQId = QUESTIONS[0].id;
+let editTargetQId = null;
+
+document.documentElement.setAttribute("data-theme", state.theme);
+
+function getRound() {
+  let r = state.rounds.find(x => x.id === state.activeRoundId);
+  if (!r) { r = state.rounds[0]; state.activeRoundId = r.id; }
+  return r;
+}
+
+function getAns(q) {
+  return (state.ansOverrides && state.ansOverrides[q.id]) ? state.ansOverrides[q.id] : q.ans;
+}
+
+function gradeQuestion(q, selected) {
+  const ans = getAns(q);
+  const selSet = new Set(selected || []);
+  const ansSet = new Set(ans);
+  if (q.type === "A") {
+    return (selSet.size === 1 && ansSet.has([...selSet][0])) ? "ok" : "err";
+  }
+  // X type strict grading: ok / miss / err
+  if (selSet.size === 0) return "err";
+  let hasWrong = false;
+  for (const k of selSet) if (!ansSet.has(k)) hasWrong = true;
+  if (hasWrong) return "err";
+  if (selSet.size === ansSet.size) return "ok";
+  return "miss";
+}
+
+function regradeAll() {
+  state.rounds.forEach(r => {
+    for (const [qid, res] of Object.entries(r.results || {})) {
+      const q = QUESTIONS.find(x => x.id === qid);
+      if (q) res.status = gradeQuestion(q, res.sel);
+    }
+  });
+}
+
+function getHistoryStats(qid) {
+  const seq = [];
+  let wrongCnt = 0;
+  let consecOk = 0;
+  state.rounds.forEach((r, idx) => {
+    const res = r.results[qid];
+    if (res) {
+      const label = res.status === "ok" ? "全对" : (res.status === "miss" ? "漏选" : "错选");
+      seq.push(`R${idx+1}${label}`);
+      if (res.status !== "ok") { wrongCnt++; consecOk = 0; }
+      else consecOk++;
+    }
+  });
+  return { seq, wrongCnt, consecOk };
+}
+
+function getVisibleQuestions() {
+  const r = getRound();
+  let list = QUESTIONS.filter(q => r.poolIds.includes(q.id));
+  if (studyMode === "focus") {
+    list = QUESTIONS.filter(q => {
+      const h = getHistoryStats(q.id);
+      return state.stars.includes(q.id) || h.wrongCnt > 0;
+    });
+  } else if (studyMode === "review") {
+    list = QUESTIONS;
+  }
+  if (topicFilter) {
+    list = list.filter(q => q.topics.includes(topicFilter));
+  }
+  return list;
+}
+
+// =========================================================================
+// 3. 同步状态与后台非阻塞云端连接（4秒超时，失败静默降级纯本地）
+// =========================================================================
+let fb = { ready: false, user: null, auth: null, db: null, fns: null };
+let syncTimer = null;
+
+function setSyncPill(kind, txt) {
+  const el = document.getElementById("syncPill");
+  el.className = "sync-pill" + (kind ? " " + kind : "");
+  el.textContent = txt;
+}
+
+function touchState() {
+  state.updatedAt = Date.now();
+  saveLocal();
+  if (fb.user && fb.db) {
+    setSyncPill("syncing", "🔄 同步中...");
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(() => pushCloud(), 700);
+  } else {
+    setSyncPill("", "📱 已暂存本地");
+  }
+}
+
+function totalAnsweredCount(st) {
+  return (st.rounds || []).reduce((s, r) => s + Object.keys(r.results || {}).length, 0);
+}
+
+function mergeStates(local, remote) {
+  const lc = totalAnsweredCount(local), rc = totalAnsweredCount(remote);
+  if (rc === 0 && lc > 0) return { merged: local, needPush: true };
+  if (lc === 0 && rc > 0) return { merged: remote, needPush: false };
+  const rMap = new Map();
+  (remote.rounds || []).forEach(r => rMap.set(r.id, JSON.parse(JSON.stringify(r))));
+  let needPush = false;
+  (local.rounds || []).forEach(lr => {
+    if (!rMap.has(lr.id)) {
+      rMap.set(lr.id, JSON.parse(JSON.stringify(lr)));
+      needPush = true;
+    } else {
+      const mr = rMap.get(lr.id);
+      mr.results = mr.results || {};
+      mr.drafts = mr.drafts || {};
+      mr.elims = mr.elims || {};
+      for (const [k, v] of Object.entries(lr.results || {})) {
+        if (!mr.results[k] || (v.ts || 0) > (mr.results[k].ts || 0)) {
+          mr.results[k] = v; needPush = true;
+        }
+      }
+      for (const [k, v] of Object.entries(lr.elims || {})) {
+        if (!mr.elims[k]) { mr.elims[k] = v; needPush = true; }
+      }
+    }
+  });
+  const stars = Array.from(new Set([...(remote.stars || []), ...(local.stars || [])]));
+  if (stars.length !== (remote.stars || []).length) needPush = true;
+  const notes = Object.assign({}, remote.notes || {}, local.notes || {});
+  const errTags = Object.assign({}, remote.errTags || {}, local.errTags || {});
+  const ansOverrides = Object.assign({}, remote.ansOverrides || {}, local.ansOverrides || {});
+  const rounds = Array.from(rMap.values()).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+  const useLocal = (local.updatedAt || 0) >= (remote.updatedAt || 0);
+  return {
+    merged: {
+      version: 1,
+      theme: local.theme,
+      updatedAt: Math.max(local.updatedAt || 0, remote.updatedAt || 0),
+      activeRoundId: useLocal ? local.activeRoundId : (remote.activeRoundId || rounds[0].id),
+      rounds, stars, notes, errTags, ansOverrides
+    },
+    needPush
+  };
+}
+
+async function pullCloud() {
+  if (!fb.user || !fb.db) return;
+  setSyncPill("syncing", "🔄 同步中...");
+  try {
+    const ref = fb.fns.doc(fb.db, "artifacts", APP_ID, "users", fb.user.uid, "progress", "state");
+    const snap = await Promise.race([
+      fb.fns.getDoc(ref),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 4000))
+    ]);
+    if (snap && snap.exists()) {
+      const remote = snap.data().payload;
+      if (remote) {
+        const { merged, needPush } = mergeStates(state, remote);
+        state = merged;
+        saveLocal();
+        renderAll();
+        if (needPush) await pushCloud();
+        else setSyncPill("ok", "☁️ 云端已保存");
+      }
+    } else {
+      await pushCloud();
+    }
+  } catch (e) {
+    setSyncPill("err", "⚠️ 同步失败·重试");
+  }
+}
+
+async function pushCloud() {
+  if (!fb.user || !fb.db) return;
+  try {
+    const ref = fb.fns.doc(fb.db, "artifacts", APP_ID, "users", fb.user.uid, "progress", "state");
+    await Promise.race([
+      fb.fns.setDoc(ref, {
+        payload: state,
+        totalAnswered: totalAnsweredCount(state),
+        updatedAt: fb.fns.serverTimestamp()
+      }, { merge: true }),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 4000))
+    ]);
+    setSyncPill("ok", "☁️ 云端已保存");
+  } catch (e) {
+    setSyncPill("err", "⚠️ 同步失败·重试");
+  }
+}
+
+async function initFirebaseBackground() {
+  try {
+    const loadWithTimeout = (url) => Promise.race([
+      import(url),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("cdn timeout")), 4000))
+    ]);
+    const [appMod, authMod, fsMod] = await Promise.all([
+      loadWithTimeout("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"),
+      loadWithTimeout("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js"),
+      loadWithTimeout("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js")
+    ]);
+    const app = appMod.initializeApp(FIREBASE_CONFIG);
+    fb.auth = authMod.getAuth(app);
+    fb.db = fsMod.getFirestore(app);
+    fb.fns = {
+      signInWithEmailAndPassword: authMod.signInWithEmailAndPassword,
+      createUserWithEmailAndPassword: authMod.createUserWithEmailAndPassword,
+      sendPasswordResetEmail: authMod.sendPasswordResetEmail,
+      signOut: authMod.signOut,
+      onAuthStateChanged: authMod.onAuthStateChanged,
+      doc: fsMod.doc,
+      getDoc: fsMod.getDoc,
+      setDoc: fsMod.setDoc,
+      serverTimestamp: fsMod.serverTimestamp
+    };
+    fb.ready = true;
+    fb.fns.onAuthStateChanged(fb.auth, async (u) => {
+      fb.user = u;
+      document.getElementById("btnAuth").textContent = u ? "已登录云端" : "云端登录";
+      if (u) await pullCloud();
+      else setSyncPill("", "📱 已暂存本地");
+    });
+  } catch (e) {
+    // Offline or blocked CDN: silently remain in pure localStorage mode
+    fb.ready = false;
+    setSyncPill("", "📱 已暂存本地");
+  }
+}
+
+// =========================================================================
+// 4. 渲染逻辑（首屏同步快渲染，零阻塞）
+// =========================================================================
+function escapeHtml(s) {
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+
+function renderTopStats() {
+  const r = getRound();
+  const total = r.poolIds.length;
+  const doneIds = r.poolIds.filter(id => r.results[id]);
+  const okCnt = doneIds.filter(id => r.results[id].status === "ok").length;
+  const missCnt = doneIds.filter(id => r.results[id].status === "miss").length;
+  const errCnt = doneIds.filter(id => r.results[id].status === "err").length;
+  const pct = total ? Math.round((doneIds.length / total) * 100) : 0;
+
+  document.getElementById("roundBadge").textContent = `${r.name} · ${doneIds.length}/${total}`;
+  document.getElementById("progFill").style.width = pct + "%";
+  document.getElementById("stDone").textContent = `${doneIds.length}/${total}`;
+  document.getElementById("stAcc").textContent = doneIds.length ? Math.round((okCnt / doneIds.length) * 100) + "%" : "-";
+  document.getElementById("stMiss").textContent = String(missCnt);
+  document.getElementById("stErr").textContent = String(errCnt);
+
+  // Rounds bar
+  const rb = document.getElementById("roundsBar");
+  rb.innerHTML = "";
+  state.rounds.forEach(rd => {
+    const d = rd.poolIds.filter(id => rd.results[id]);
+    const ok = d.filter(id => rd.results[id].status === "ok").length;
+    const acc = d.length ? Math.round((ok / d.length) * 100) + "%" : "未做";
+    const chip = document.createElement("button");
+    chip.className = "round-chip" + (rd.id === r.id ? " active" : "");
+    chip.textContent = `${rd.name} (${d.length}/${rd.poolIds.length} · ${acc})`;
+    chip.onclick = () => {
+      state.activeRoundId = rd.id;
+      touchState(); renderAll();
+    };
+    rb.appendChild(chip);
+  });
+
+  // Nav grid
+  const gn = document.getElementById("gridNav");
+  gn.innerHTML = "";
+  const poolQs = QUESTIONS.filter(q => r.poolIds.includes(q.id));
+  const filtered = poolQs.filter(q => {
+    const res = r.results[q.id];
+    if (gridFilter === "A") return q.type === "A";
+    if (gridFilter === "X") return q.type === "X";
+    if (gridFilter === "unanswered") return !res;
+    if (gridFilter === "wrong") return res && res.status !== "ok";
+    if (gridFilter === "star") return state.stars.includes(q.id);
+    return true;
+  });
+  filtered.forEach(q => {
+    const cell = document.createElement("button");
+    cell.className = "cell";
+    const res = r.results[q.id];
+    if (res) cell.classList.add(res.status);
+    if (state.stars.includes(q.id)) cell.classList.add("star");
+    if (q.id === focusQId) cell.classList.add("cur");
+    cell.textContent = q.id;
+    cell.onclick = () => {
+      focusQId = q.id;
+      if (studyMode === "terms" || studyMode === "essay") setMode("quiz");
+      renderAll();
+      setTimeout(() => {
+        const el = document.getElementById("qc_" + q.id);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 30);
+    };
+    gn.appendChild(cell);
+  });
+
+  // Topic stats
+  const tMap = {};
+  QUESTIONS.forEach(q => {
+    const h = getHistoryStats(q.id);
+    q.topics.forEach(t => {
+      if (!tMap[t]) tMap[t] = { total: 0, attempts: 0, errors: 0 };
+      tMap[t].total++;
+      state.rounds.forEach(rd => {
+        const rs = rd.results[q.id];
+        if (rs) {
+          tMap[t].attempts++;
+          if (rs.status !== "ok") tMap[t].errors++;
+        }
+      });
+    });
+  });
+  const ts = document.getElementById("topicStats");
+  ts.innerHTML = "";
+  Object.entries(tMap)
+    .sort((a, b) => b[1].errors - a[1].errors)
+    .forEach(([t, v]) => {
+      const row = document.createElement("div");
+      row.className = "topic-row";
+      const acc = v.attempts ? Math.round(((v.attempts - v.errors) / v.attempts) * 100) + "%" : "未测";
+      row.innerHTML = `<span><strong>${escapeHtml(t)}</strong> (${v.total}题)</span><span class="muted">错${v.errors} · ${acc}</span>`;
+      row.onclick = () => {
+        topicFilter = (topicFilter === t) ? null : t;
+        renderAll();
+      };
+      ts.appendChild(row);
+    });
+
+  // Filter banner
+  const fbEl = document.getElementById("filterBanner");
+  if (topicFilter) {
+    fbEl.classList.remove("hidden");
+    document.getElementById("filterBannerText").textContent = `当前筛选考点：${topicFilter}`;
+  } else {
+    fbEl.classList.add("hidden");
+  }
+}
+
+function buildQuestionCard(q) {
+  const r = getRound();
+  const res = r.results[q.id];
+  const ans = getAns(q);
+  const isReview = (studyMode === "review");
+  const showExp = !!res || isReview;
+  const sel = res ? res.sel : (r.drafts[q.id] || []);
+  const elims = r.elims[q.id] || [];
+  const isStar = state.stars.includes(q.id);
+  const hist = getHistoryStats(q.id);
+  const isOverride = !!state.ansOverrides[q.id];
+
+  const card = document.createElement("article");
+  card.className = "card q-card";
+  card.id = "qc_" + q.id;
+  if (q.id === focusQId) card.style.borderColor = "var(--primary)";
+
+  let statusBadge = "";
+  if (res) {
+    if (res.status === "ok") statusBadge = `<span class="badge b-ok">全对</span>`;
+    else if (res.status === "miss") statusBadge = `<span class="badge b-miss">漏选</span>`;
+    else statusBadge = `<span class="badge b-err">错选</span>`;
+  }
+  let histBadge = "";
+  if (hist.consecOk >= 2) histBadge = `<span class="badge b-ok">连对${hist.consecOk}次已掌握</span>`;
+  else if (hist.seq.length) histBadge = `<span class="badge">${hist.seq.join(" → ")}</span>`;
+  if (hist.wrongCnt >= 2) histBadge += `<span class="badge b-err">累计错${hist.wrongCnt}次</span>`;
+
+  const topicHtml = q.topics.map(t => `<span class="badge b-topic" data-topic="${escapeHtml(t)}">#${escapeHtml(t)}</span>`).join("");
+
+  let optsHtml = "";
+  ["A","B","C","D","E"].forEach(k => {
+    if (!q.options[k]) return;
+    const isSel = sel.includes(k);
+    const isAns = ans.includes(k);
+    const isElim = elims.includes(k);
+    let cls = "opt-btn";
+    if (showExp) {
+      if (isAns && (isSel || isReview)) cls += " c-ok";
+      else if (isAns && !isSel) cls += " c-miss";
+      else if (!isAns && isSel) cls += " c-err";
+    } else {
+      if (isSel) cls += " sel";
+    }
+    if (isElim && !showExp) cls += " elim";
+    optsHtml += `
+      <div class="opt-row">
+        <button class="${cls}" data-opt="${k}" ${showExp && !isReview ? "disabled" : ""}>
+          <span class="opt-k">${k}</span>
+          <span class="opt-txt">${escapeHtml(q.options[k])}</span>
+        </button>
+        ${!showExp ? `<button class="elim-btn ${isElim ? "on" : ""}" data-elim="${k}" title="排除选项 (Shift+${k})">✕</button>` : ""}
+      </div>
+    `;
+  });
+
+  let expHtml = "";
+  if (showExp) {
+    const sumCls = res ? res.status : "";
+    const sumTxt = res
+      ? (res.status === "ok" ? "✓ 全对" : (res.status === "miss" ? "△ 漏选（未选全正确答案）" : "✗ 错选（含多选或错项）"))
+      : "背题复盘模式";
+    const cards = ["A","B","C","D","E"].filter(k => q.options[k]).map(k => {
+      const isAns = ans.includes(k);
+      const isSel = sel.includes(k);
+      let badge = "";
+      let cardCls = "exp-card";
+      if (res) {
+        if (isAns && isSel) { badge = `<span class="tag-mini b-ok">已选且正确</span>`; cardCls += " is-ok"; }
+        else if (isAns && !isSel) { badge = `<span class="tag-mini b-miss">你漏选了</span>`; cardCls += " is-miss"; }
+        else if (!isAns && isSel) { badge = `<span class="tag-mini b-err">你误选了</span>`; cardCls += " is-err"; }
+        else { badge = `<span class="tag-mini badge">未选且非答案</span>`; }
+      } else {
+        if (isAns) { badge = `<span class="tag-mini b-ok">标准答案</span>`; cardCls += " is-ok"; }
+      }
+      return `
+        <div class="${cardCls}">
+          <div class="exp-card-head">
+            <span>${k}.</span>
+            ${badge}
+          </div>
+          <div>${escapeHtml(q.explanations[k] || "暂无解析")}</div>
+        </div>
+      `;
+    }).join("");
+
+    const vNote = q.verifyNote ? `<div class="note-box">${escapeHtml(q.verifyNote)}</div>` : "";
+    const tNote = q.textbookNote ? `<div class="tb-box">📘 教材口径提示：${escapeHtml(q.textbookNote)}</div>` : "";
+
+    const curTags = state.errTags[q.id] || [];
+    const tagsHtml = ERR_TAG_OPTIONS.map(tg => `<button class="err-tag ${curTags.includes(tg) ? "on" : ""}" data-etag="${tg}">${tg}</button>`).join("");
+    const noteVal = state.notes[q.id] || "";
+
+    expHtml = `
+      <div class="exp-wrap">
+        <div class="exp-summary ${sumCls}">
+          <span>${sumTxt}</span>
+          <span>标答：<strong>${ans.join("、")}</strong>${isOverride ? "（已手动修改）" : ""} ${res ? `｜ 你的选择：${sel.join("、") || "未选"}` : ""}</span>
+        </div>
+        ${vNote}${tNote}
+        <div class="exp-list">${cards}</div>
+        <div class="meta-editor">
+          <div class="err-tags"><span class="muted">错因标签：</span>${tagsHtml}</div>
+          <textarea data-note="${q.id}" placeholder="跨轮次个人笔记（自动保存）...">${escapeHtml(noteVal)}</textarea>
+        </div>
+      </div>
+    `;
+  }
+
+  card.innerHTML = `
+    <div class="q-head">
+      <div class="badges">
+        <span class="badge">${q.id}</span>
+        <span class="badge ${q.type === "A" ? "b-a" : "b-x"}">${q.type === "A" ? "A型单选" : "X型多选"}</span>
+        ${statusBadge}
+        ${histBadge}
+        ${topicHtml}
+      </div>
+      <div class="row-wrap">
+        <button class="btn" data-edit-ans="${q.id}" title="手动修改本题标答">改标答</button>
+        <button class="btn ${isStar ? "b-star" : ""}" data-star="${q.id}" title="收藏为重点 (F)">${isStar ? "★ 重点" : "☆ 重点"}</button>
+      </div>
+    </div>
+    <div class="q-stem">${q.num}. ${escapeHtml(q.q)}</div>
+    <div class="opts">${optsHtml}</div>
+    ${!showExp ? `
+      <div class="q-foot">
+        <span class="muted">已选：<strong>${sel.length ? [...sel].sort().join("、") : "未选"}</strong></span>
+        <button class="btn btn-p" data-submit="${q.id}" ${sel.length === 0 ? "disabled" : ""}>提交本题</button>
+      </div>
+    ` : (res ? `
+      <div class="q-foot" style="justify-content:flex-end;">
+        <button class="btn" data-redo="${q.id}">重做本题（本轮）</button>
+      </div>
+    ` : "")}
+    ${expHtml}
+  `;
+
+  // Bind events
+  card.addEventListener("click", () => { focusQId = q.id; });
+  card.querySelectorAll("[data-topic]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const t = b.dataset.topic;
+      topicFilter = (topicFilter === t) ? null : t;
+      renderAll();
+    };
+  });
+  card.querySelectorAll("[data-opt]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      if (res || isReview) return;
+      const k = b.dataset.opt;
+      r.drafts[q.id] = r.drafts[q.id] || [];
+      if (q.type === "A") {
+        r.drafts[q.id] = [k];
+      } else {
+        const s = new Set(r.drafts[q.id]);
+        if (s.has(k)) s.delete(k); else s.add(k);
+        r.drafts[q.id] = Array.from(s).sort();
+      }
+      touchState(); renderAll();
+    };
+  });
+  card.querySelectorAll("[data-elim]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const k = b.dataset.elim;
+      const s = new Set(r.elims[q.id] || []);
+      if (s.has(k)) s.delete(k); else s.add(k);
+      r.elims[q.id] = Array.from(s);
+      touchState(); renderAll();
+    };
+  });
+  const subBtn = card.querySelector("[data-submit]");
+  if (subBtn) subBtn.onclick = (e) => {
+    e.stopPropagation();
+    submitQuestion(q.id);
+  };
+  const redoBtn = card.querySelector("[data-redo]");
+  if (redoBtn) redoBtn.onclick = (e) => {
+    e.stopPropagation();
+    delete r.results[q.id];
+    touchState(); renderAll();
+  };
+  card.querySelector("[data-star]").onclick = (e) => {
+    e.stopPropagation();
+    const idx = state.stars.indexOf(q.id);
+    if (idx >= 0) state.stars.splice(idx, 1); else state.stars.push(q.id);
+    touchState(); renderAll();
+  };
+  card.querySelector("[data-edit-ans]").onclick = (e) => {
+    e.stopPropagation();
+    openEditAnsModal(q);
+  };
+  card.querySelectorAll("[data-etag]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const tg = b.dataset.etag;
+      const s = new Set(state.errTags[q.id] || []);
+      if (s.has(tg)) s.delete(tg); else s.add(tg);
+      state.errTags[q.id] = Array.from(s);
+      touchState(); renderAll();
+    };
+  });
+  const ta = card.querySelector("[data-note]");
+  if (ta) {
+    ta.oninput = () => {
+      state.notes[q.id] = ta.value;
+      touchState();
+    };
+  }
+  return card;
+}
+
+function submitQuestion(qid) {
+  const r = getRound();
+  const q = QUESTIONS.find(x => x.id === qid);
+  if (!q) return;
+  const picked = r.drafts[qid] || [];
+  if (picked.length === 0) return;
+  r.results[qid] = {
+    sel: [...picked].sort(),
+    status: gradeQuestion(q, picked),
+    ts: Date.now()
+  };
+  delete r.drafts[qid];
+  r.updatedAt = Date.now();
+  touchState();
+  renderAll();
+}
+
+function renderMainArea() {
+  const qa = document.getElementById("quizArea");
+  const sa = document.getElementById("studyArea");
+  const sn = document.getElementById("singleNav");
+
+  if (studyMode === "terms" || studyMode === "essay") {
+    qa.classList.add("hidden"); sn.classList.add("hidden");
+    sa.classList.remove("hidden");
+    const items = studyMode === "terms" ? TERMS : ESSAYS;
+    sa.innerHTML = `<strong style="display:block;margin-bottom:10px;">${studyMode === "terms" ? "一、名词解释（9 题）" : "三、问答题（8 题）"}</strong>` +
+      items.map(it => `<div class="study-item"><div class="study-q">${escapeHtml(it.t)}</div><div class="study-a">${escapeHtml(it.a)}</div></div>`).join("");
+    return;
+  }
+
+  sa.classList.add("hidden");
+  qa.classList.remove("hidden");
+  qa.innerHTML = "";
+  const list = getVisibleQuestions();
+
+  if (list.length === 0) {
+    qa.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);padding:32px;">当前筛选/模式下暂无题目</div>`;
+    sn.classList.add("hidden");
+    return;
+  }
+
+  if (viewMode === "single") {
+    sn.classList.remove("hidden");
+    let idx = list.findIndex(q => q.id === focusQId);
+    if (idx < 0) { idx = 0; focusQId = list[0].id; }
+    qa.appendChild(buildQuestionCard(list[idx]));
+    document.getElementById("singlePos").textContent = `${idx + 1} / ${list.length}`;
+    document.getElementById("btnPrev").disabled = idx === 0;
+    document.getElementById("btnNext").disabled = idx === list.length - 1;
+  } else {
+    sn.classList.add("hidden");
+    list.forEach(q => qa.appendChild(buildQuestionCard(q)));
+  }
+}
+
+function renderAll() {
+  document.querySelectorAll("#modeSeg [data-mode]").forEach(b => {
+    b.classList.toggle("btn-active", b.dataset.mode === studyMode);
+  });
+  document.getElementById("btnViewToggle").textContent = viewMode === "list" ? "切换单题专注" : "切换整卷列表";
+  renderTopStats();
+  renderMainArea();
+}
+
+function setMode(m) {
+  studyMode = m;
+  renderAll();
+}
+
+// =========================================================================
+// 5. 交互事件与弹窗逻辑
+// =========================================================================
+document.getElementById("btnTheme").onclick = () => {
+  state.theme = state.theme === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", state.theme);
+  touchState();
+};
+
+document.getElementById("modeSeg").onclick = (e) => {
+  const b = e.target.closest("[data-mode]");
+  if (b) setMode(b.dataset.mode);
+};
+
+document.getElementById("btnViewToggle").onclick = () => {
+  viewMode = viewMode === "list" ? "single" : "list";
+  renderAll();
+};
+
+document.getElementById("btnPanelStats").onclick = () => {
+  document.getElementById("statsPanel").classList.toggle("hidden");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
+document.getElementById("btnCloseStats").onclick = () => {
+  document.getElementById("statsPanel").classList.add("hidden");
+};
+document.getElementById("btnClearFilter").onclick = () => {
+  topicFilter = null; renderAll();
+};
+
+document.getElementById("gridFilter").onclick = (e) => {
+  const b = e.target.closest("[data-gf]");
+  if (!b) return;
+  gridFilter = b.dataset.gf;
+  document.querySelectorAll("#gridFilter [data-gf]").forEach(x => x.classList.toggle("btn-active", x === b));
+  renderTopStats();
+};
+
+document.getElementById("btnSubmitAll").onclick = () => {
+  const r = getRound();
+  let count = 0;
+  r.poolIds.forEach(id => {
+    if (!r.results[id] && r.drafts[id] && r.drafts[id].length > 0) {
+      const q = QUESTIONS.find(x => x.id === id);
+      r.results[id] = { sel: [...r.drafts[id]].sort(), status: gradeQuestion(q, r.drafts[id]), ts: Date.now() };
+      delete r.drafts[id];
+      count++;
+    }
+  });
+  if (count > 0) { touchState(); renderAll(); }
+  else alert("当前没有已勾选但未提交的题目。");
+};
+
+document.getElementById("btnPrev").onclick = () => {
+  const list = getVisibleQuestions();
+  const idx = list.findIndex(q => q.id === focusQId);
+  if (idx > 0) { focusQId = list[idx - 1].id; renderAll(); window.scrollTo(0, 0); }
+};
+document.getElementById("btnNext").onclick = () => {
+  const list = getVisibleQuestions();
+  const idx = list.findIndex(q => q.id === focusQId);
+  if (idx < list.length - 1) { focusQId = list[idx + 1].id; renderAll(); window.scrollTo(0, 0); }
+};
+
+// Modals open/close
+document.querySelectorAll("[data-close]").forEach(b => {
+  b.onclick = () => document.getElementById(b.dataset.close).classList.remove("open");
+});
+document.querySelectorAll(".modal-bg").forEach(bg => {
+  bg.addEventListener("click", (e) => { if (e.target === bg) bg.classList.remove("open"); });
+});
+
+// New Round
+document.getElementById("btnNewRound").onclick = () => {
+  document.getElementById("newRoundModal").classList.add("open");
+};
+document.getElementById("btnConfirmNewRound").onclick = () => {
+  const scope = document.querySelector('input[name="rscope"]:checked').value;
+  let ids = QUESTIONS.map(q => q.id);
+  if (scope === "wrong") {
+    ids = QUESTIONS.filter(q => getHistoryStats(q.id).wrongCnt > 0).map(q => q.id);
+  } else if (scope === "x_miss_err") {
+    ids = QUESTIONS.filter(q => q.type === "X" && getHistoryStats(q.id).wrongCnt > 0).map(q => q.id);
+  } else if (scope === "star") {
+    ids = QUESTIONS.filter(q => state.stars.includes(q.id)).map(q => q.id);
+  } else if (scope === "smart") {
+    ids = QUESTIONS.filter(q => {
+      const h = getHistoryStats(q.id);
+      return h.wrongCnt > 0 || state.stars.includes(q.id) || h.consecOk < 2;
+    }).map(q => q.id);
+  }
+  if (ids.length === 0) {
+    alert("该筛选范围内暂时没有符合条件的题目，请换个范围。");
+    return;
+  }
+  const n = state.rounds.length + 1;
+  const nr = makeRound("r" + Date.now(), `第 ${n} 轮`, ids);
+  state.rounds.push(nr);
+  state.activeRoundId = nr.id;
+  focusQId = ids[0];
+  studyMode = "quiz";
+  document.getElementById("newRoundModal").classList.remove("open");
+  touchState(); renderAll(); window.scrollTo(0, 0);
+};
+
+// Edit Single Answer
+function openEditAnsModal(q) {
+  editTargetQId = q.id;
+  document.getElementById("editAnsTitle").textContent = `修改 ${q.id} 标答（${q.type === "A" ? "单选" : "多选"}）`;
+  const cur = getAns(q);
+  const box = document.getElementById("editAnsChecks");
+  box.innerHTML = ["A","B","C","D","E"].filter(k => q.options[k]).map(k => `
+    <label class="round-chip"><input type="${q.type === "A" ? "radio" : "checkbox"}" name="edans" value="${k}" ${cur.includes(k) ? "checked" : ""}> ${k}</label>
+  `).join("");
+  document.getElementById("editAnsModal").classList.add("open");
+}
+document.getElementById("btnSaveSingleAns").onclick = () => {
+  const picked = Array.from(document.querySelectorAll('input[name="edans"]:checked')).map(x => x.value).sort();
+  if (!picked.length) return alert("请至少勾选 1 个正确选项。");
+  state.ansOverrides[editTargetQId] = picked;
+  regradeAll();
+  document.getElementById("editAnsModal").classList.remove("open");
+  touchState(); renderAll();
+};
+
+// Backup / Bulk Answers / Markdown / Clear
+document.getElementById("btnPanelBackup").onclick = () => {
+  document.getElementById("backupModal").classList.add("open");
+};
+document.getElementById("btnExportJson").onclick = () => {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `${STORAGE_KEY}_backup.json`;
+  a.click();
+};
+document.getElementById("importJsonFile").onchange = (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    try {
+      const p = JSON.parse(rd.result);
+      if (!p || !Array.isArray(p.rounds)) throw new Error("格式无效");
+      state = p;
+      regradeAll();
+      touchState(); renderAll();
+      alert("导入成功！");
+    } catch (err) {
+      alert("导入失败：" + err.message);
+    }
+  };
+  rd.readAsText(file);
+};
+document.getElementById("btnApplyBulkAns").onclick = () => {
+  const raw = document.getElementById("bulkAnsInput").value.trim();
+  const tokens = raw.split(/\s+/).filter(Boolean);
+  let ok = 0;
+  tokens.forEach(tok => {
+    const m = tok.match(/^([AX]\d+)[:=：]([A-E]+)$/i);
+    if (m) {
+      const id = m[1].toUpperCase();
+      const q = QUESTIONS.find(x => x.id === id);
+      if (q) {
+        state.ansOverrides[id] = Array.from(new Set(m[2].toUpperCase().split(""))).sort();
+        ok++;
+      }
+    }
+  });
+  regradeAll();
+  touchState(); renderAll();
+  document.getElementById("bulkAnsMsg").textContent = `已更新 ${ok} 题标答`;
+};
+document.getElementById("btnResetAnsOverrides").onclick = () => {
+  state.ansOverrides = {};
+  regradeAll();
+  touchState(); renderAll();
+  document.getElementById("bulkAnsMsg").textContent = "已恢复默认标答";
+};
+
+document.getElementById("btnGenMd").onclick = () => {
+  const lines = [`# 免疫-21章-免疫学防治 · 复盘报告`, ""];
+  lines.push("## 各轮战绩");
+  state.rounds.forEach(r => {
+    const d = r.poolIds.filter(id => r.results[id]);
+    const ok = d.filter(id => r.results[id].status === "ok").length;
+    lines.push(`- ${r.name}：${d.length}/${r.poolIds.length} 题，全对 ${ok}（${d.length ? Math.round(ok/d.length*100) : 0}%）`);
+  });
+  lines.push("", "## 错题 / 漏选 / 重点题汇总");
+  QUESTIONS.forEach(q => {
+    const h = getHistoryStats(q.id);
+    const st = state.stars.includes(q.id);
+    const note = state.notes[q.id] || "";
+    const tags = (state.errTags[q.id] || []).join("、");
+    if (h.wrongCnt > 0 || st || note) {
+      lines.push(`- **${q.id}** ${q.q}｜标答：**${getAns(q).join("")}**｜${h.seq.join(" → ") || "未做"}${st ? " ★重点" : ""}${tags ? `｜错因：${tags}` : ""}${note ? `\n  笔记：${note}` : ""}`);
+    }
+  });
+  const md = lines.join("\n");
+  const ta = document.getElementById("mdPreview");
+  ta.value = md; ta.classList.remove("hidden");
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(md).then(() => alert("已复制 Markdown 复盘报告到剪贴板！")).catch(() => { ta.select(); });
+  } else {
+    ta.select();
+  }
+};
+
+document.getElementById("btnAskClear").onclick = () => {
+  document.getElementById("clearConfirmModal").classList.add("open");
+};
+document.getElementById("btnDoClear").onclick = () => {
+  state = emptyState();
+  touchState();
+  document.getElementById("clearConfirmModal").classList.remove("open");
+  document.getElementById("backupModal").classList.remove("open");
+  focusQId = QUESTIONS[0].id;
+  renderAll();
+};
+
+// Sync Pill & Auth Modal
+document.getElementById("syncPill").onclick = () => {
+  if (fb.user) pullCloud();
+  else openAuthModal();
+};
+document.getElementById("btnAuth").onclick = openAuthModal;
+let authMode = "login";
+function setAuthMode(mode) {
+  authMode = mode;
+  document.getElementById("authErr").classList.add("hidden");
+  document.getElementById("authOk").classList.add("hidden");
+  document.getElementById("tabLogin").classList.toggle("btn-active", mode === "login");
+  document.getElementById("tabSignup").classList.toggle("btn-active", mode === "signup");
+  document.getElementById("authResetRow").classList.toggle("hidden", mode !== "login");
+  document.getElementById("btnLoginSubmit").textContent = mode === "login" ? "登录同步" : "注册并登录";
+  document.getElementById("authPass").setAttribute("autocomplete", mode === "login" ? "current-password" : "new-password");
+}
+function formatAuthErr(err) {
+  const map = {
+    "auth/invalid-credential": "邮箱或密码不正确，请检查后再试。",
+    "auth/user-not-found": "该邮箱尚未注册，请切换到「注册新账号」。",
+    "auth/wrong-password": "密码不正确，如忘记可点下方重置密码。",
+    "auth/email-already-in-use": "该邮箱已经注册过，请直接切换到「登录」。",
+    "auth/weak-password": "密码至少需要 6 位。",
+    "auth/invalid-email": "邮箱格式不正确。",
+    "auth/too-many-requests": "操作太频繁，请稍后再试。"
+  };
+  return map[err && err.code] || (err && (err.message || err.code)) || "未知错误";
+}
+document.getElementById("tabLogin").onclick = () => setAuthMode("login");
+document.getElementById("tabSignup").onclick = () => setAuthMode("signup");
+document.getElementById("btnResetPass").onclick = async () => {
+  const errEl = document.getElementById("authErr");
+  const okEl = document.getElementById("authOk");
+  errEl.classList.add("hidden"); okEl.classList.add("hidden");
+  if (!fb.ready) {
+    errEl.textContent = "当前环境无法连接云端，请检查网络后再试。";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  const email = document.getElementById("authEmail").value.trim();
+  if (!email) {
+    errEl.textContent = "请先在上方填写你的邮箱地址。";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  try {
+    await fb.fns.sendPasswordResetEmail(fb.auth, email);
+    okEl.textContent = "重置密码邮件已发送至 " + email + "（请留意垃圾箱）。";
+    okEl.classList.remove("hidden");
+  } catch (err) {
+    errEl.textContent = "发送失败：" + formatAuthErr(err);
+    errEl.classList.remove("hidden");
+  }
+};
+function openAuthModal() {
+  document.getElementById("authErr").classList.add("hidden");
+  document.getElementById("authOk").classList.add("hidden");
+  if (fb.user) {
+    document.getElementById("authTabs").classList.add("hidden");
+    document.getElementById("authForm").classList.add("hidden");
+    document.getElementById("authSignedIn").classList.remove("hidden");
+    document.getElementById("authUserLabel").textContent = fb.user.email || fb.user.uid;
+  } else {
+    setAuthMode("login");
+    document.getElementById("authTabs").classList.remove("hidden");
+    document.getElementById("authForm").classList.remove("hidden");
+    document.getElementById("authSignedIn").classList.add("hidden");
+  }
+  document.getElementById("authModal").classList.add("open");
+}
+document.getElementById("authForm").onsubmit = async (e) => {
+  e.preventDefault();
+  const errEl = document.getElementById("authErr");
+  const okEl = document.getElementById("authOk");
+  errEl.classList.add("hidden"); okEl.classList.add("hidden");
+  if (!fb.ready) {
+    errEl.textContent = "当前环境无法连接 Firebase 云端（离线或网络受限），已自动使用本地存储模式。";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  const email = document.getElementById("authEmail").value.trim();
+  const pass = document.getElementById("authPass").value;
+  const btn = document.getElementById("btnLoginSubmit");
+  btn.disabled = true; btn.textContent = authMode === "login" ? "登录中..." : "注册中...";
+  try {
+    if (authMode === "login") {
+      await fb.fns.signInWithEmailAndPassword(fb.auth, email, pass);
+    } else {
+      await fb.fns.createUserWithEmailAndPassword(fb.auth, email, pass);
+    }
+    document.getElementById("authPass").value = "";
+    document.getElementById("authModal").classList.remove("open");
+  } catch (err) {
+    errEl.textContent = (authMode === "login" ? "登录失败：" : "注册失败：") + formatAuthErr(err);
+    errEl.classList.remove("hidden");
+  } finally {
+    btn.disabled = false; btn.textContent = authMode === "login" ? "登录同步" : "注册并登录";
+  }
+};
+document.getElementById("btnLogout").onclick = async () => {
+  if (fb.ready) await fb.fns.signOut(fb.auth);
+  document.getElementById("authModal").classList.remove("open");
+};
+
+// Desktop Shortcuts
+window.addEventListener("keydown", (e) => {
+  if (document.querySelector(".modal-bg.open")) return;
+  if (["INPUT","TEXTAREA","SELECT"].includes(e.target.tagName)) return;
+  if (studyMode === "terms" || studyMode === "essay") return;
+  const q = QUESTIONS.find(x => x.id === focusQId);
+  if (!q) return;
+  const r = getRound();
+  const k = e.key.toUpperCase();
+  if (["A","B","C","D","E"].includes(k) && q.options[k]) {
+    if (e.shiftKey) {
+      if (!r.results[q.id]) {
+        const s = new Set(r.elims[q.id] || []);
+        if (s.has(k)) s.delete(k); else s.add(k);
+        r.elims[q.id] = Array.from(s);
+        touchState(); renderAll();
+      }
+    } else if (!r.results[q.id] && studyMode !== "review") {
+      r.drafts[q.id] = r.drafts[q.id] || [];
+      if (q.type === "A") r.drafts[q.id] = [k];
+      else {
+        const s = new Set(r.drafts[q.id]);
+        if (s.has(k)) s.delete(k); else s.add(k);
+        r.drafts[q.id] = Array.from(s).sort();
+      }
+      touchState(); renderAll();
+    }
+  } else if (k === "F") {
+    const idx = state.stars.indexOf(q.id);
+    if (idx >= 0) state.stars.splice(idx, 1); else state.stars.push(q.id);
+    touchState(); renderAll();
+  } else if (e.key === "Enter") {
+    if (!r.results[q.id] && (r.drafts[q.id] || []).length) submitQuestion(q.id);
+    else if (viewMode === "single") document.getElementById("btnNext").click();
+  } else if (e.key === "ArrowLeft") {
+    const list = getVisibleQuestions();
+    const idx = list.findIndex(x => x.id === focusQId);
+    if (idx > 0) { focusQId = list[idx-1].id; renderAll(); }
+  } else if (e.key === "ArrowRight") {
+    const list = getVisibleQuestions();
+    const idx = list.findIndex(x => x.id === focusQId);
+    if (idx < list.length - 1) { focusQId = list[idx+1].id; renderAll(); }
+  }
+});
+
+// =========================================================================
+// 6. 首屏立即同步渲染 + 后台非阻塞启动云端同步
+// =========================================================================
+renderAll();
+setTimeout(initFirebaseBackground, 50);
+</script>
+</body>
+</html>
