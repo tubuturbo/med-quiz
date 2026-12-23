@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="医学刷题">
-<title>医学刷题总目录 · med-quiz</title>
+<meta name="apple-mobile-web-app-title" content="重医刷题">
+<title>重医临床医学五年制 · 学习指导刷题总目录</title>
 <style>
 :root {
   --bg: #f3f5f9;
@@ -39,20 +39,27 @@ body {
   font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
   background: var(--bg);
   color: var(--text);
-  line-height: 1.45;
+  line-height: 1.48;
   min-height: 100vh;
-  padding: max(18px, env(safe-area-inset-top)) 16px max(32px, env(safe-area-inset-bottom));
+  padding: max(18px, env(safe-area-inset-top)) 16px max(34px, env(safe-area-inset-bottom));
 }
 .wrap { max-width: 780px; margin: 0 auto; }
 
 .head {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  padding: 6px 0 18px;
+  padding: 6px 0 16px;
 }
 .head-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .title-wrap { min-width: 0; }
-.title-wrap h1 { font-size: 21px; font-weight: 700; letter-spacing: -0.01em; }
+.title-wrap h1 { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; }
 .title-wrap p { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.author-pill {
+  display: inline-flex; align-items: center; gap: 4px;
+  margin-left: 6px; padding: 2px 8px; border-radius: 999px;
+  font-size: 11px; font-weight: 600;
+  background: var(--primary-soft); color: var(--primary);
+  vertical-align: middle;
+}
 
 .btn-back {
   display: inline-flex; align-items: center; gap: 4px;
@@ -70,109 +77,9 @@ body {
 }
 .icon-btn:hover { background: var(--surface-2); }
 
-/* 学科网格 */
-.subject-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-}
-@media (max-width: 420px) {
-  .subject-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-}
-.subject-card {
-  display: flex; flex-direction: column; justify-content: space-between;
-  min-height: 128px;
-  background: var(--surface); border: 1px solid var(--border);
-  border-radius: var(--radius); padding: 16px;
-  box-shadow: var(--shadow); cursor: pointer; text-align: left; color: inherit;
-  transition: transform 0.12s ease, border-color 0.12s ease;
-}
-.subject-card:hover { border-color: var(--primary); transform: translateY(-1px); }
-.subject-card:active { transform: translateY(0); }
-.subject-card.empty { opacity: 0.62; }
-.subject-card.empty:hover { border-color: var(--border); transform: none; }
-
-.subj-top {
-  display: flex; align-items: center; justify-content: space-between; gap: 8px;
-}
-.subj-badge {
-  width: 36px; height: 36px; border-radius: 10px;
-  display: inline-flex; align-items: center; justify-content: center;
-  background: var(--primary-soft); color: var(--primary);
-  font-size: 16px; font-weight: 700; flex-shrink: 0;
-}
-.subj-card-empty .subj-badge { background: var(--surface-2); color: var(--muted); }
-.subj-arrow { color: var(--muted); font-size: 16px; }
-.subj-name { font-size: 17px; font-weight: 700; margin-top: 14px; }
-.subj-sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
-.subj-prog {
-  margin-top: 10px; height: 4px; border-radius: 999px;
-  background: var(--surface-2); overflow: hidden;
-}
-.subj-prog-fill {
-  height: 100%; border-radius: 999px; background: var(--primary); width: 0%;
-}
-
-/* 章节列表 */
-.chapter-list { display: grid; gap: 12px; }
-.chapter-card {
-  display: block; text-decoration: none; color: inherit;
-  background: var(--surface); border: 1px solid var(--border);
-  border-radius: var(--radius); padding: 16px;
-  box-shadow: var(--shadow);
-  transition: transform 0.12s ease, border-color 0.12s ease;
-}
-.chapter-card:hover { border-color: var(--primary); transform: translateY(-1px); }
-.chapter-top {
-  display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
-}
-.chapter-num {
-  font-size: 12px; font-weight: 700; color: var(--primary);
-  background: var(--primary-soft); padding: 2px 8px; border-radius: 6px;
-  display: inline-block; margin-bottom: 6px;
-}
-.chapter-title { font-size: 16px; font-weight: 700; color: var(--text); }
-.chapter-slug {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 11px; color: var(--muted); margin-top: 3px;
-}
-.arrow { font-size: 18px; color: var(--muted); line-height: 1.2; flex-shrink: 0; }
-.meta {
-  display: flex; flex-wrap: wrap; gap: 6px; margin-top: 11px;
-}
-.pill {
-  font-size: 12px; padding: 3px 9px; border-radius: 999px;
-  background: var(--surface-2); border: 1px solid var(--border); color: var(--muted);
-}
-.pill-primary {
-  background: var(--primary-soft); border-color: transparent; color: var(--primary); font-weight: 600;
-}
-.pill-ok {
-  background: var(--ok-soft); border-color: transparent; color: var(--ok); font-weight: 600;
-}
-.prog-bar {
-  margin-top: 12px; height: 5px; border-radius: 999px;
-  background: var(--surface-2); overflow: hidden;
-}
-.prog-fill {
-  height: 100%; border-radius: 999px; background: var(--primary); width: 0%;
-  transition: width 0.25s ease;
-}
-
-.empty-box {
-  background: var(--surface); border: 1px dashed var(--border);
-  border-radius: var(--radius); padding: 34px 18px; text-align: center;
-  color: var(--muted); font-size: 14px;
-}
-.empty-box strong { color: var(--text); display: block; font-size: 15px; margin-bottom: 6px; }
-
-.footer {
-  margin-top: 28px; text-align: center; font-size: 12px; color: var(--muted);
-}
-
-/* 使用指南卡片（紧凑不抢主视觉） */
+/* 简介与使用指南卡片（融合且默认展开，点击收起） */
 .guide-card {
-  margin-top: 20px;
+  margin-bottom: 18px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -183,14 +90,12 @@ body {
 .guide-summary {
   list-style: none;
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  padding: 14px 16px;
+  padding: 13px 16px;
   cursor: pointer;
   user-select: none;
 }
 .guide-summary::-webkit-details-marker { display: none; }
-.guide-head {
-  display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0;
-}
+.guide-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
 .guide-title { font-size: 14px; font-weight: 700; color: var(--text); }
 .guide-tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .guide-tag {
@@ -203,38 +108,142 @@ body {
 }
 details[open] .guide-chevron { transform: rotate(90deg); }
 .guide-body {
-  padding: 4px 16px 16px;
+  padding: 12px 16px 15px;
   border-top: 1px solid var(--border);
-  display: grid; gap: 12px;
+  display: grid; gap: 10px;
 }
-.guide-item {
-  display: flex; gap: 10px; align-items: flex-start;
-  padding-top: 10px;
+.intro-box {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 10px 12px;
+  font-size: 13px;
+  color: var(--text);
+  line-height: 1.55;
 }
+.intro-box .byline {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.guide-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 14px;
+}
+@media (max-width: 560px) {
+  .guide-grid { grid-template-columns: 1fr; }
+}
+.guide-item { display: flex; gap: 8px; align-items: flex-start; }
 .guide-num {
-  width: 22px; height: 22px; border-radius: 7px;
+  width: 20px; height: 20px; border-radius: 6px;
   background: var(--primary-soft); color: var(--primary);
-  font-size: 12px; font-weight: 700;
+  font-size: 11px; font-weight: 700;
   display: inline-flex; align-items: center; justify-content: center;
-  flex-shrink: 0; margin-top: 1px;
+  flex-shrink: 0; margin-top: 2px;
 }
-.guide-text { font-size: 13px; color: var(--text); line-height: 1.55; }
+.guide-text { font-size: 12.5px; color: var(--text); line-height: 1.5; }
 .guide-text strong { font-weight: 700; }
-.guide-text .sub { color: var(--muted); display: block; margin-top: 2px; font-size: 12px; }
+.guide-text .sub { color: var(--muted); display: block; font-size: 12px; }
 
+/* 区块标题 */
+.sec-label {
+  font-size: 12px; font-weight: 700; color: var(--muted);
+  letter-spacing: 0.02em; margin: 4px 2px 10px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+
+/* 学科网格 */
+.subject-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+@media (max-width: 480px) {
+  .subject-grid { grid-template-columns: 1fr; }
+}
+.subject-card {
+  display: flex; flex-direction: column; justify-content: space-between;
+  min-height: 122px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 16px;
+  box-shadow: var(--shadow); cursor: pointer; text-align: left; color: inherit;
+  transition: transform 0.12s ease, border-color 0.12s ease;
+}
+.subject-card:hover { border-color: var(--primary); transform: translateY(-1px); }
+.subj-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.subj-badge {
+  width: 34px; height: 34px; border-radius: 10px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--primary-soft); color: var(--primary);
+  font-size: 15px; font-weight: 700; flex-shrink: 0;
+}
+.subj-arrow { color: var(--muted); font-size: 16px; }
+.subj-name { font-size: 17px; font-weight: 700; margin-top: 12px; }
+.subj-sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
+.subj-prog {
+  margin-top: 10px; height: 4px; border-radius: 999px;
+  background: var(--surface-2); overflow: hidden;
+}
+.subj-prog-fill { height: 100%; border-radius: 999px; background: var(--primary); width: 0%; }
+
+/* 章节目录列表（简洁有层次，便于后续逐步扩容） */
+.chapter-list { display: grid; gap: 10px; }
+.chapter-card {
+  display: block; text-decoration: none; color: inherit;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 14px; padding: 14px 16px;
+  box-shadow: var(--shadow);
+  transition: transform 0.12s ease, border-color 0.12s ease;
+}
+.chapter-card:hover { border-color: var(--primary); transform: translateY(-1px); }
+.chapter-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.chapter-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.chapter-num {
+  font-size: 12px; font-weight: 700; color: var(--primary);
+  background: var(--primary-soft); padding: 4px 9px; border-radius: 8px;
+  flex-shrink: 0;
+}
+.chapter-title { font-size: 15.5px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.arrow { font-size: 16px; color: var(--muted); flex-shrink: 0; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.pill {
+  font-size: 11.5px; padding: 2px 8px; border-radius: 999px;
+  background: var(--surface-2); border: 1px solid var(--border); color: var(--muted);
+}
+.pill-primary {
+  background: var(--primary-soft); border-color: transparent; color: var(--primary); font-weight: 600;
+}
+.pill-ok {
+  background: var(--ok-soft); border-color: transparent; color: var(--ok); font-weight: 600;
+}
+.prog-bar {
+  margin-top: 10px; height: 4px; border-radius: 999px;
+  background: var(--surface-2); overflow: hidden;
+}
+.prog-fill {
+  height: 100%; border-radius: 999px; background: var(--primary); width: 0%;
+  transition: width 0.25s ease;
+}
+
+.footer {
+  margin-top: 26px; text-align: center; font-size: 12px; color: var(--muted);
+}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="head" id="header"></header>
-  <main id="content"></main>
-  <section class="guide-card" aria-label="使用指南">
-    <details>
+
+  <section class="guide-card" id="guideCard" aria-label="简介与使用指南">
+    <details open>
       <summary class="guide-summary">
         <div class="guide-head">
-          <span class="guide-title">使用指南</span>
+          <span class="guide-title">简介与使用指南</span>
           <div class="guide-tags">
-            <span class="guide-tag">免登录直接刷</span>
+            <span class="guide-tag">免登录即刷</span>
             <span class="guide-tag">邮箱跨端同步</span>
             <span class="guide-tag">可添主屏幕</span>
           </div>
@@ -242,53 +251,70 @@ details[open] .guide-chevron { transform: rotate(90deg); }
         <span class="guide-chevron">▸</span>
       </summary>
       <div class="guide-body">
-        <div class="guide-item">
-          <span class="guide-num">1</span>
-          <div class="guide-text">
-            <strong>打开即刷（建议用浏览器打开）</strong>
-            <span class="sub">从微信/QQ 点开时，请选右上角「在 Safari / 浏览器中打开」，避免缓存丢失。无需登录即可完整刷题，进度自动保存在本机。</span>
-          </div>
+        <div class="intro-box">
+          本站是面向<strong>重庆医科大学临床医学 5 年制专业</strong>整理的《学习指导》校内课程<strong>离线刷题工具</strong>，保留原书题目与参考答案并补充逐项解析，辅助同学们平时复习巩固。各学科章节会持续按课本顺序逐步补充。
         </div>
-        <div class="guide-item">
-          <span class="guide-num">2</span>
-          <div class="guide-text">
-            <strong>跨设备云端同步（可选，每人独立）</strong>
-            <span class="sub">进入章节后点右上角「云端登录 → 注册新账号」（邮箱 + 6 位以上密码）。换手机/电脑登录同一号自动同步；各自数据完全隔离、互不可见；忘记密码可发送重置邮件。</span>
+        <div class="guide-grid">
+          <div class="guide-item">
+            <span class="guide-num">1</span>
+            <div class="guide-text">
+              <strong>浏览器打开即刷</strong>
+              <span class="sub">从微信/QQ 点开时建议右上角「在 Safari / 浏览器中打开」，避免缓存丢失；免登录进度自动保存在本机。</span>
+            </div>
           </div>
-        </div>
-        <div class="guide-item">
-          <span class="guide-num">3</span>
-          <div class="guide-text">
-            <strong>添加到手机主屏幕，像 App 一样用</strong>
-            <span class="sub">iPhone Safari 点底部分享图标 →「添加到主屏幕」；安卓 Chrome 点右上角菜单 →「添加到主屏幕」。</span>
+          <div class="guide-item">
+            <span class="guide-num">2</span>
+            <div class="guide-text">
+              <strong>跨设备云端同步（可选）</strong>
+              <span class="sub">进章节后点右上角「云端登录 → 注册新账号」（邮箱 + 6 位以上密码），换设备登录同号自动同步，个人数据相互隔离。</span>
+            </div>
           </div>
-        </div>
-        <div class="guide-item">
-          <span class="guide-num">4</span>
-          <div class="guide-text">
-            <strong>高效刷题与勘误提示</strong>
-            <span class="sub">支持刷题 / 背题复盘 / 错题与重点 / 名词解释 / 问答题，点选项右侧「×」可划掉干扰项。标有「【待核对】」的题目请以教材与老师标答为准，点击「改标答」即可手动校正。</span>
+          <div class="guide-item">
+            <span class="guide-num">3</span>
+            <div class="guide-text">
+              <strong>添加到手机主屏幕</strong>
+              <span class="sub">iPhone Safari 点底部分享 →「添加到主屏幕」；安卓 Chrome 点右上角菜单 →「添加到主屏幕」。</span>
+            </div>
+          </div>
+          <div class="guide-item">
+            <span class="guide-num">4</span>
+            <div class="guide-text">
+              <strong>高效刷题与复盘</strong>
+              <span class="sub">题卡默认展开，点击顶栏「题卡」开关并平滑回到顶部；支持刷题 / 背题复盘 / 错题与重点 / 名解 / 问答，点选项右侧「×」可划掉干扰项。</span>
+            </div>
           </div>
         </div>
       </div>
     </details>
   </section>
 
-  <footer class="footer">med-quiz · 离线可用 · 各学科章节进度独立保存</footer>
+  <main id="content"></main>
+
+  <footer class="footer">med-quiz · 出品人 turbo · 重庆医科大学临床医学五年制学习辅助</footer>
 </div>
 
 <script>
-// 1. 学科列表（首页按此顺序展示，随时可增删）
+// 1. 学科列表（有已录入章节的学科自动显示在首页）
 const SUBJECTS = [
   { id: "biochem", name: "生物化学", abbr: "生化", desc: "待录入章节" },
-  { id: "imm",     name: "免疫学",   abbr: "免疫", desc: "按课本章节顺序" },
+  { id: "imm",     name: "医学免疫学", abbr: "免疫", desc: "按课本章节顺序" },
   { id: "micro",   name: "微生物学", abbr: "微生", desc: "待录入章节" },
   { id: "para",    name: "寄生虫学", abbr: "寄生", desc: "待录入章节" }
 ];
 
-// 2. 章节列表（点进学科后，自动严格按 chapterNo 课本顺序升序排列）
-// 新增章节时，只需在此数组追加一条记录并上传对应的 html 文件即可
+// 2. 章节列表（点进学科后，严格按 chapterNo 课本顺序升序排列）
+// 新增章节时只需追加一条记录并上传对应 HTML 文件
 const CHAPTERS = [
+  {
+    subjectId: "imm",
+    chapterNo: 1,
+    title: "绪论",
+    slug: "imm-01-introduction",
+    file: "./imm-ch01.html",
+    storageKey: "quiz_immunology_ch01_ax_v1",
+    totalMcq: 45,
+    tags: ["A型30", "X型15", "名解6", "问答4"]
+  },
   {
     subjectId: "imm",
     chapterNo: 15,
@@ -347,8 +373,8 @@ function applyTheme(t) {
 }
 try {
   const saved = localStorage.getItem("med_quiz_hub_theme");
-  if (saved) applyTheme(saved);
-  else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) applyTheme("dark");
+  if (saved === "dark") applyTheme("dark");
+  else applyTheme("light");
 } catch (_) {}
 
 function themeButtonHtml() {
@@ -367,15 +393,34 @@ function bindThemeToggle() {
   });
 }
 
-function readChapterStats(key, total) {
+// 兼容章节页真实存储结构：s.rounds[].results（activeRoundId 指定当前轮次）
+function readChapterStats(key, fallbackTotal) {
   try {
     const raw = localStorage.getItem(key);
     if (!raw) return null;
     const s = JSON.parse(raw);
-    const round = s.currentRound || 1;
-    const ansMap = (s.roundAnswers && s.roundAnswers[round]) || s.answers || {};
-    const done = Object.values(ansMap).filter(v => v && v.submitted).length;
-    return { round, done, total };
+    if (!s || typeof s !== "object") return null;
+
+    if (Array.isArray(s.rounds) && s.rounds.length > 0) {
+      const idx = s.rounds.findIndex(r => r && r.id === s.activeRoundId);
+      const r = idx >= 0 ? s.rounds[idx] : s.rounds[s.rounds.length - 1];
+      const roundLabel = (r && r.name) ? r.name : `第 ${(idx >= 0 ? idx : s.rounds.length - 1) + 1} 轮`;
+      const results = (r && r.results && typeof r.results === "object") ? r.results : {};
+      const vals = Object.values(results);
+      const done = vals.length;
+      const ok = vals.filter(v => v && v.status === "ok").length;
+      const total = (r && Array.isArray(r.poolIds) && r.poolIds.length > 0) ? r.poolIds.length : fallbackTotal;
+      return { roundLabel, done, ok, total };
+    }
+
+    // 兼容旧格式兜底
+    if (s.roundAnswers || s.answers) {
+      const roundNo = s.currentRound || 1;
+      const ansMap = (s.roundAnswers && s.roundAnswers[roundNo]) || s.answers || {};
+      const done = Object.values(ansMap).filter(v => v && v.submitted).length;
+      return { roundLabel: `第 ${roundNo} 轮`, done, ok: 0, total: fallbackTotal };
+    }
+    return null;
   } catch (_) {
     return null;
   }
@@ -390,22 +435,28 @@ function getChaptersFor(subjectId) {
 function renderHome() {
   const header = document.getElementById("header");
   const content = document.getElementById("content");
+  const guideCard = document.getElementById("guideCard");
+  if (guideCard) guideCard.style.display = "";
 
   header.innerHTML = `
     <div class="title-wrap">
-      <h1>医学刷题总目录</h1>
-      <p>先选学科，再按课本顺序进入章节刷题</p>
+      <h1>医学刷题总目录 <span class="author-pill">出品人 turbo</span></h1>
+      <p>重庆医科大学临床医学 5 年制专业 · 学习指导离线刷题</p>
     </div>
     ${themeButtonHtml()}
   `;
   bindThemeToggle();
 
+  const sec = document.createElement("div");
+  sec.className = "sec-label";
+  const activeSubjects = SUBJECTS.filter(s => getChaptersFor(s.id).length > 0);
+  sec.innerHTML = `<span>已上线学科</span><span>${activeSubjects.length} 个学科 · ${CHAPTERS.length} 章</span>`;
+
   const grid = document.createElement("div");
   grid.className = "subject-grid";
 
-  SUBJECTS.filter(s => getChaptersFor(s.id).length > 0).forEach(subj => {
+  activeSubjects.forEach(subj => {
     const list = getChaptersFor(subj.id);
-    const hasData = list.length > 0;
     let totalDone = 0;
     let totalQ = 0;
     list.forEach(ch => {
@@ -417,17 +468,17 @@ function renderHome() {
 
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = "subject-card" + (hasData ? "" : " empty subj-card-empty");
+    btn.className = "subject-card";
     btn.innerHTML = `
       <div>
         <div class="subj-top">
           <span class="subj-badge">${subj.abbr.slice(0, 1)}</span>
-          <span class="subj-arrow">${hasData ? "→" : ""}</span>
+          <span class="subj-arrow">进入章节 →</span>
         </div>
         <div class="subj-name">${subj.name}</div>
-        <div class="subj-sub">${hasData ? `${list.length} 章 · 本地已答 ${totalDone}/${totalQ}` : "暂未录入题库"}</div>
+        <div class="subj-sub">${list.length} 章 · 本机已答 ${totalDone}/${totalQ} 题（${pct}%）</div>
       </div>
-      ${hasData ? `<div class="subj-prog"><div class="subj-prog-fill" style="width:${pct}%"></div></div>` : ""}
+      <div class="subj-prog"><div class="subj-prog-fill" style="width:${pct}%"></div></div>
     `;
     btn.addEventListener("click", () => {
       window.location.hash = subj.id;
@@ -436,6 +487,7 @@ function renderHome() {
   });
 
   content.innerHTML = "";
+  content.appendChild(sec);
   content.appendChild(grid);
 }
 
@@ -448,14 +500,16 @@ function renderSubject(subjectId) {
 
   const header = document.getElementById("header");
   const content = document.getElementById("content");
+  const guideCard = document.getElementById("guideCard");
+  if (guideCard) guideCard.style.display = "none";
   const list = getChaptersFor(subj.id);
 
   header.innerHTML = `
     <div class="head-left">
-      <button type="button" class="btn-back" id="btnBack">← 学科</button>
+      <button type="button" class="btn-back" id="btnBack">← 目录</button>
       <div class="title-wrap">
         <h1>${subj.name}</h1>
-        <p>${list.length > 0 ? `共 ${list.length} 章 · 按课本章节顺序排列` : "暂无已录入章节"}</p>
+        <p>共 ${list.length} 章 · 按课本章节顺序排列</p>
       </div>
     </div>
     ${themeButtonHtml()}
@@ -465,46 +519,41 @@ function renderSubject(subjectId) {
     window.location.hash = "";
   });
 
-  content.innerHTML = "";
-  if (list.length === 0) {
-    const empty = document.createElement("div");
-    empty.className = "empty-box";
-    empty.innerHTML = `<strong>${subj.name} 还没有录入题目</strong>发这一科的题目照片给我，生成后就会按课本章节顺序排在这里。`;
-    content.appendChild(empty);
-    return;
-  }
-
   const wrap = document.createElement("div");
   wrap.className = "chapter-list";
 
   list.forEach(ch => {
     const stats = readChapterStats(ch.storageKey, ch.totalMcq);
-    const pct = stats ? Math.min(100, Math.round((stats.done / stats.total) * 100)) : 0;
-    const statusPill = stats
-      ? `<span class="pill ${stats.done >= stats.total ? 'pill-ok' : 'pill-primary'}">第 ${stats.round} 轮 · ${stats.done}/${stats.total}</span>`
-      : `<span class="pill pill-primary">未开始</span>`;
+    const done = stats ? stats.done : 0;
+    const total = stats ? stats.total : ch.totalMcq;
+    const pct = total > 0 ? Math.min(100, Math.round((done / total) * 100)) : 0;
+    const accText = (stats && done > 0) ? ` · 正确 ${Math.round((stats.ok / done) * 100)}%` : "";
+
+    const statusPill = stats && done > 0
+      ? `<span class="pill ${done >= total ? 'pill-ok' : 'pill-primary'}">${stats.roundLabel} · ${done}/${total}${accText}</span>`
+      : `<span class="pill pill-primary">未开始 · 0/${ch.totalMcq}</span>`;
 
     const a = document.createElement("a");
     a.className = "chapter-card";
     a.href = ch.file;
     a.innerHTML = `
-      <div class="chapter-top">
-        <div>
+      <div class="chapter-row">
+        <div class="chapter-left">
           <span class="chapter-num">第 ${ch.chapterNo} 章</span>
-          <div class="chapter-title">${ch.title}</div>
-          <div class="chapter-slug">${ch.slug}</div>
+          <span class="chapter-title">${ch.title}</span>
         </div>
-        <div class="arrow">→</div>
+        <span class="arrow">→</span>
       </div>
       <div class="meta">
         ${statusPill}
         ${ch.tags.map(t => `<span class="pill">${t}</span>`).join("")}
       </div>
-      ${stats ? `<div class="prog-bar"><div class="prog-fill" style="width:${pct}%"></div></div>` : ""}
+      <div class="prog-bar"><div class="prog-fill" style="width:${pct}%"></div></div>
     `;
     wrap.appendChild(a);
   });
 
+  content.innerHTML = "";
   content.appendChild(wrap);
 }
 
@@ -515,6 +564,7 @@ function route() {
 }
 
 window.addEventListener("hashchange", route);
+window.addEventListener("pageshow", route);
 route();
 </script>
 </body>
