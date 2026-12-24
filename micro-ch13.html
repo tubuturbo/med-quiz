@@ -1,0 +1,2261 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="微生物-13章-病毒的基本性状">
+<title>微生物-13章-病毒的基本性状</title>
+<style>
+:root {
+  --bg: #f3f5f9;
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+  --surface-3: #eef2f7;
+  --border: #dfe5ee;
+  --text: #16202e;
+  --muted: #64748b;
+  --primary: #2563eb;
+  --primary-h: #1d4ed8;
+  --primary-soft: #eff6ff;
+  --ok: #15803d;
+  --ok-bg: #dcfce7;
+  --ok-bd: #86efac;
+  --miss: #b45309;
+  --miss-bg: #fef3c7;
+  --miss-bd: #fcd34d;
+  --err: #b91c1c;
+  --err-bg: #fee2e2;
+  --err-bd: #fca5a5;
+  --star: #ca8a04;
+  --star-bg: #fef9c3;
+  --info: #1d4ed8;
+  --info-bg: #dbeafe;
+  --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+  --r: 12px;
+  --rs: 8px;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+}
+[data-theme="dark"] {
+  --bg: #0f141c;
+  --surface: #171f2b;
+  --surface-2: #1c2635;
+  --surface-3: #222e40;
+  --border: #2c3a4f;
+  --text: #e6ecf5;
+  --muted: #93a4bc;
+  --primary: #3b82f6;
+  --primary-h: #60a5fa;
+  --primary-soft: #172a4a;
+  --ok: #4ade80;
+  --ok-bg: #112e1d;
+  --ok-bd: #1f5c37;
+  --miss: #fbbf24;
+  --miss-bg: #31250c;
+  --miss-bd: #6b4e16;
+  --err: #f87171;
+  --err-bg: #36171a;
+  --err-bd: #70292f;
+  --star: #facc15;
+  --star-bg: #332a0c;
+  --info: #60a5fa;
+  --info-bg: #162b4d;
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  font-size: 14px;
+  padding-bottom: calc(36px + env(safe-area-inset-bottom));
+}
+.topbar {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding-top: env(safe-area-inset-top);
+}
+.topbar-in {
+  max-width: 1020px; margin: 0 auto;
+  padding: 8px 14px 6px;
+}
+.top-row1 {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+}
+.brand-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+.title { font-size: 15px; font-weight: 700; white-space: nowrap; }
+.sync-pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 11px; color: var(--muted);
+  background: var(--surface-3); border: 1px solid var(--border);
+  padding: 2px 9px; border-radius: 999px; cursor: pointer;
+  white-space: nowrap;
+}
+.sync-pill.ok { color: var(--ok); border-color: var(--ok-bd); background: var(--ok-bg); }
+.sync-pill.err { color: var(--err); border-color: var(--err-bd); background: var(--err-bg); }
+.sync-pill.syncing { color: var(--miss); border-color: var(--miss-bd); background: var(--miss-bg); }
+.top-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.prog-track {
+  height: 4px; background: var(--surface-3); border-radius: 99px;
+  overflow: hidden; margin: 7px 0 6px;
+}
+.prog-fill {
+  height: 100%; background: var(--primary); width: 0%; transition: width .2s;
+}
+.top-row2 {
+  display: flex; flex-direction: column; align-items: stretch; gap: 6px;
+}
+.top-subrow {
+  display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
+}
+.seg { display: contents; }
+.top-row2 .btn { padding: 4px 8px; font-size: 12px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  padding: 5px 10px; border-radius: var(--rs);
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--text); font-size: 12px; font-weight: 600;
+  cursor: pointer; font-family: inherit; white-space: nowrap;
+  transition: background .12s, border-color .12s;
+}
+.btn:hover:not(:disabled) { background: var(--surface-3); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn-p { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn-p:hover:not(:disabled) { background: var(--primary-h); }
+.btn-d { color: var(--err); border-color: var(--err-bd); background: var(--err-bg); }
+.btn-active { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn-icon { padding: 5px 7px; }
+.container { max-width: 1020px; margin: 0 auto; padding: 14px; display: flex; flex-direction: column; gap: 14px; }
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); box-shadow: var(--shadow); padding: 16px;
+}
+.q-card { padding: 16px; }
+.q-head {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 8px; margin-bottom: 8px; flex-wrap: wrap;
+}
+.badges { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.badge {
+  font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+  background: var(--surface-3); color: var(--muted); border: 1px solid var(--border);
+}
+.b-a { background: var(--info-bg); color: var(--info); border-color: transparent; }
+.b-b { background: #e0f2fe; color: #0369a1; border-color: transparent; }
+[data-theme="dark"] .b-b { background: #0c2d48; color: #38bdf8; }
+.blank-ans { color: var(--primary); font-weight: 700; padding: 0 3px; border-bottom: 1.5px solid var(--primary); }
+.blank-ans.masked { background: var(--primary-soft); color: transparent; border-radius: 4px; user-select: none; }
+.study-head-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.b-x { background: #ede9fe; color: #6d28d9; border-color: transparent; }
+[data-theme="dark"] .b-x { background: #2e1d52; color: #c4b5fd; }
+.b-ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+.b-miss { background: var(--miss-bg); color: var(--miss); border-color: var(--miss-bd); }
+.b-err { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); }
+.b-star { background: var(--star-bg); color: var(--star); border-color: var(--miss-bd); }
+.b-topic { font-weight: 500; cursor: pointer; }
+.b-topic:hover { border-color: var(--primary); color: var(--primary); }
+.q-stem { font-size: 16px; font-weight: 600; margin: 4px 0 12px; line-height: 1.5; }
+.opts { display: flex; flex-direction: column; gap: 8px; }
+.opt-row { display: flex; align-items: stretch; gap: 6px; }
+.opt-btn {
+  flex: 1; text-align: left; display: flex; align-items: flex-start; gap: 10px;
+  padding: 10px 12px; border-radius: var(--rs);
+  border: 1.5px solid var(--border); background: var(--surface);
+  color: var(--text); font-size: 14px; line-height: 1.45;
+  cursor: pointer; font-family: inherit;
+}
+.opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--surface-2); }
+.opt-btn.sel { border-color: var(--primary); background: var(--primary-soft); }
+.opt-btn.elim .opt-txt { text-decoration: line-through; opacity: .45; }
+.opt-btn.c-ok { border-color: var(--ok-bd); background: var(--ok-bg); }
+.opt-btn.c-err { border-color: var(--err-bd); background: var(--err-bg); }
+.opt-btn.c-miss { border-color: var(--miss-bd); background: var(--miss-bg); border-style: dashed; }
+.opt-k {
+  width: 24px; height: 24px; border-radius: 6px; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700;
+  background: var(--surface-3); border: 1px solid var(--border); color: var(--text);
+}
+.opt-btn.sel .opt-k { background: var(--primary); color: #fff; border-color: var(--primary); }
+.opt-btn.c-ok .opt-k { background: var(--ok); color: #fff; border-color: var(--ok); }
+.opt-btn.c-err .opt-k { background: var(--err); color: #fff; border-color: var(--err); }
+.opt-btn.c-miss .opt-k { background: var(--miss); color: #fff; border-color: var(--miss); }
+.elim-btn {
+  width: 34px; border-radius: var(--rs); border: 1px solid var(--border);
+  background: var(--surface-2); color: var(--muted); cursor: pointer;
+  font-size: 12px; font-weight: 700; flex-shrink: 0;
+}
+.elim-btn.on { background: var(--surface-3); color: var(--text); border-color: var(--muted); }
+.q-foot {
+  margin-top: 12px; display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; flex-wrap: wrap;
+}
+.exp-wrap {
+  margin-top: 14px; border-top: 1px dashed var(--border); padding-top: 12px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.exp-summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  padding: 8px 12px; border-radius: var(--rs); font-size: 13px; font-weight: 600;
+  background: var(--surface-2); border: 1px solid var(--border);
+}
+.exp-summary.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+.exp-summary.miss { background: var(--miss-bg); color: var(--miss); border-color: var(--miss-bd); }
+.exp-summary.err { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); }
+.note-box {
+  font-size: 12px; padding: 8px 10px; border-radius: var(--rs);
+  background: var(--miss-bg); color: var(--miss); border: 1px solid var(--miss-bd);
+}
+.tb-box {
+  font-size: 12px; padding: 8px 10px; border-radius: var(--rs);
+  background: var(--info-bg); color: var(--info); border: 1px solid var(--border);
+}
+.exp-list { display: flex; flex-direction: column; gap: 6px; }
+.exp-card {
+  padding: 9px 11px; border-radius: var(--rs);
+  border: 1px solid var(--border); background: var(--surface-2);
+  font-size: 13px; line-height: 1.5;
+}
+.exp-card.is-ok { border-left: 4px solid var(--ok); }
+.exp-card.is-err { border-left: 4px solid var(--err); }
+.exp-card.is-miss { border-left: 4px solid var(--miss); }
+.exp-card-head {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 3px; font-weight: 700;
+}
+.tag-mini {
+  font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 99px;
+}
+.meta-editor {
+  margin-top: 8px; padding: 10px; border-radius: var(--rs);
+  background: var(--surface-2); border: 1px solid var(--border);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.err-tags { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.err-tag {
+  font-size: 11px; padding: 3px 8px; border-radius: 99px;
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--muted); cursor: pointer;
+}
+.err-tag.on { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); font-weight: 700; }
+textarea, input[type="text"], input[type="email"], input[type="password"], select {
+  font-family: inherit; font-size: 13px; color: var(--text);
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--rs); padding: 7px 10px;
+}
+textarea { width: 100%; resize: vertical; min-height: 54px; }
+.grid-nav {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 6px;
+}
+.cell {
+  height: 36px; border-radius: 7px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); font-size: 11px; font-weight: 700;
+  cursor: pointer; position: relative; display: flex; align-items: center; justify-content: center;
+}
+.cell.cur { outline: 2px solid var(--primary); outline-offset: 1px; }
+.cell.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+.cell.miss { background: var(--miss-bg); color: var(--miss); border-color: var(--miss-bd); }
+.cell.err { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); }
+.cell.star::after {
+  content: "★"; position: absolute; top: -4px; right: 1px; font-size: 9px; color: var(--star);
+}
+.stats-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px;
+}
+.stat-box {
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: var(--rs); padding: 8px 10px; text-align: center;
+}
+.stat-v { font-size: 18px; font-weight: 700; }
+.stat-l { font-size: 11px; color: var(--muted); }
+.topic-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 6px 8px; border-radius: var(--rs); border: 1px solid var(--border);
+  background: var(--surface-2); font-size: 12px; cursor: pointer;
+}
+.topic-row:hover { border-color: var(--primary); }
+.round-chip {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px;
+  border-radius: var(--rs); border: 1px solid var(--border); background: var(--surface-2);
+  font-size: 12px; cursor: pointer;
+}
+.round-chip.active { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); font-weight: 700; }
+.single-nav {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 14px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r);
+}
+.study-item {
+  border: 1px solid var(--border); border-radius: var(--rs);
+  padding: 12px; background: var(--surface-2); margin-bottom: 8px;
+}
+.study-q { font-weight: 700; font-size: 14px; margin-bottom: 6px; }
+.study-a { font-size: 13px; white-space: pre-line; color: var(--text); }
+.modal-bg {
+  position: fixed; inset: 0; background: rgba(0, 0, 0, 0.5);
+  display: none; align-items: center; justify-content: center; padding: 14px; z-index: 100;
+}
+.modal-bg.open { display: flex; }
+.modal {
+  width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 18px; box-shadow: 0 20px 50px rgba(0,0,0,0.28);
+}
+.modal h3 { margin: 0 0 8px; font-size: 16px; }
+.modal-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+.hidden { display: none !important; }
+.muted { color: var(--muted); font-size: 12px; }
+.row-wrap { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+@media (max-width: 640px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .q-stem { font-size: 15px; }
+  .opt-btn { font-size: 13.5px; padding: 9px 10px; }
+  .card, .q-card { padding: 12px; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="top-row1">
+      <div class="brand-wrap">
+        <a class="btn" href="./index.html" style="text-decoration:none;padding:4px 9px;font-size:12px;" title="返回刷题总目录">← 目录</a>
+        <span class="title">微生物-13章-病毒的基本性状</span>
+        <span class="sync-pill" id="syncPill" title="点击重试同步或查看状态">📱 已暂存本地</span>
+        <span class="badge" id="roundBadge">第 1 轮 · 0/20</span>
+      </div>
+      <div class="top-actions">
+        <button class="btn btn-icon" id="btnTheme" title="切换浅色/深色模式" aria-label="切换主题">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <button class="btn" id="btnAuth">云端登录</button>
+      </div>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+    <div class="top-row2">
+      <div class="top-subrow">
+        <button class="btn" id="btnPanelStats" style="border-color:var(--primary);color:var(--primary);">题卡</button>
+        <div class="seg" id="modeSeg">
+          <button class="btn btn-active" data-mode="quiz">刷题</button>
+          <button class="btn" data-mode="review">背题复盘</button>
+          <button class="btn" data-mode="focus">错题与重点</button>
+          <button class="btn" data-mode="blanks">填空(7)</button>
+          <button class="btn" data-mode="terms">名解(4)</button>
+          <button class="btn" data-mode="essay">问答(2)</button>
+        </div>
+      </div>
+      <div class="top-subrow">
+        <button class="btn btn-p" id="btnNewRound">+ 新一轮</button>
+        <button class="btn" id="btnSubmitAll">整卷交卷</button>
+        <button class="btn" id="btnViewToggle">切换单题专注</button>
+        <button class="btn" id="btnPanelBackup">备份/数据</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- Collapsible Filter Banner -->
+  <div class="card hidden" id="filterBanner" style="padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+    <span id="filterBannerText" style="font-size:13px;font-weight:600;"></span>
+    <button class="btn" id="btnClearFilter">清除筛选</button>
+  </div>
+
+  <!-- Stats & Navigation Grid Panel -->
+  <section class="card" id="statsPanel">
+    <div class="row-wrap" style="justify-content:space-between;margin-bottom:10px;">
+      <strong>轮次对比与历史快照</strong>
+      <button class="btn" id="btnCloseStats">收起</button>
+    </div>
+    <div class="row-wrap" id="roundsBar" style="margin-bottom:12px;"></div>
+    <div class="stats-grid">
+      <div class="stat-box"><div class="stat-v" id="stDone">0/20</div><div class="stat-l">本轮已交</div></div>
+      <div class="stat-box"><div class="stat-v" id="stAcc">-</div><div class="stat-l">本轮全对率</div></div>
+      <div class="stat-box"><div class="stat-v" id="stMiss" style="color:var(--miss);">0</div><div class="stat-l">漏选(X型)</div></div>
+      <div class="stat-box"><div class="stat-v" id="stErr" style="color:var(--err);">0</div><div class="stat-l">错选/多选</div></div>
+    </div>
+    <div style="margin-bottom:10px;">
+      <div class="row-wrap" style="justify-content:space-between;margin-bottom:6px;">
+        <strong style="font-size:13px;">题卡导航宫格（点击跳题）</strong>
+        <div class="row-wrap" id="gridFilter">
+          <button class="btn btn-active" data-gf="all">全部</button>
+          <button class="btn" data-gf="A">A型</button>
+          <button class="btn" data-gf="X">X型</button>
+          <button class="btn" data-gf="unanswered">未做</button>
+          <button class="btn" data-gf="wrong">错/漏</button>
+          <button class="btn" data-gf="star">重点</button>
+        </div>
+      </div>
+      <div class="grid-nav" id="gridNav"></div>
+    </div>
+    <div>
+      <strong style="font-size:13px;display:block;margin-bottom:6px;">考点薄弱分析（点击筛选该考点题目）</strong>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px;" id="topicStats"></div>
+    </div>
+  </section>
+
+  <!-- Quiz / Review Container -->
+  <div id="quizArea" style="display:flex;flex-direction:column;gap:12px;"></div>
+
+  <!-- Single View Footer Nav -->
+  <div class="single-nav hidden" id="singleNav">
+    <button class="btn" id="btnPrev">← 上一题</button>
+    <span class="muted" id="singlePos" style="font-weight:700;">1 / 20</span>
+    <button class="btn btn-p" id="btnNext">下一题 →</button>
+  </div>
+
+  <!-- Study Area (名词解释 & 问答题) -->
+  <section class="card hidden" id="studyArea"></section>
+
+  <div class="muted" style="text-align:center;padding:6px 0;">
+    快捷键：<code>A–E</code> 选择 · <code>Shift+A–E</code> 排除 · <code>Enter</code> 提交/下一题 · <code>←/→</code> 切题 · <code>F</code> 标为重点
+  </div>
+</main>
+
+<!-- Modal: Start New Round -->
+<div class="modal-bg" id="newRoundModal">
+  <div class="modal">
+    <h3>开启新一轮复习（保留全部历史记录）</h3>
+    <p class="muted">之前各轮的作答、正确率快照、错因与笔记都会完整保留。请选择本轮刷题范围：</p>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;" id="scopeOpts">
+      <label class="round-chip"><input type="radio" name="rscope" value="all" checked> 全卷重刷（20 题）</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="wrong"> 仅刷错题（历史错过或上一轮未全对）</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="x_miss_err"> 仅刷 X 型漏选或错选题</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="star"> 仅刷重点收藏题</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="smart"> 智能复盘池（错题 + 重点 + 尚未连对2次）</label>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" data-close="newRoundModal">取消</button>
+      <button class="btn btn-p" id="btnConfirmNewRound">开始新轮次</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Backup / Data / Bulk Answer / Clear -->
+<div class="modal-bg" id="backupModal">
+  <div class="modal">
+    <h3>备份、标答校对与数据管理</h3>
+    <div style="display:flex;flex-direction:column;gap:12px;margin-top:10px;">
+      <div style="padding:10px;border:1px solid var(--border);border-radius:var(--rs);background:var(--surface-2);">
+        <strong style="font-size:13px;">进度备份（JSON）</strong>
+        <div class="row-wrap" style="margin-top:8px;">
+          <button class="btn" id="btnExportJson">导出 JSON 备份</button>
+          <label class="btn" style="margin:0;">导入 JSON 备份<input type="file" id="importJsonFile" accept=".json" class="hidden"></label>
+        </div>
+      </div>
+
+      <div style="padding:10px;border:1px solid var(--border);border-radius:var(--rs);background:var(--surface-2);">
+        <strong style="font-size:13px;">Markdown 复盘报告</strong>
+        <div class="row-wrap" style="margin-top:8px;">
+          <button class="btn btn-p" id="btnGenMd">一键复制复盘报告</button>
+        </div>
+        <textarea id="mdPreview" class="hidden" style="margin-top:8px;min-height:110px;" readonly></textarea>
+      </div>
+
+      <div style="padding:10px;border:1px solid var(--border);border-radius:var(--rs);background:var(--surface-2);">
+        <strong style="font-size:13px;">批量粘贴标答（校对书后答案）</strong>
+        <div class="muted" style="margin:4px 0;">格式示例：<code>A1:B A2:D X3:ABDE</code>（空格或换行分隔，留空不改）</div>
+        <textarea id="bulkAnsInput" placeholder="例如：&#10;A26:E&#10;X3:ABDE&#10;X18:ABCD"></textarea>
+        <div class="row-wrap" style="margin-top:6px;">
+          <button class="btn" id="btnApplyBulkAns">应用批量标答</button>
+          <button class="btn" id="btnResetAnsOverrides">恢复默认标答</button>
+          <span class="muted" id="bulkAnsMsg"></span>
+        </div>
+      </div>
+
+      <div style="padding:10px;border:1px solid var(--err-bd);border-radius:var(--rs);background:var(--err-bg);">
+        <strong style="font-size:13px;color:var(--err);">危险区域（彻底抹除，与「开启新一轮」不同）</strong>
+        <div class="muted" style="margin:4px 0 8px;">仅当你确定要删除全部轮次、错题、笔记与收藏时使用。</div>
+        <button class="btn btn-d" id="btnAskClear">清空作答记录</button>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" data-close="backupModal">关闭</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Double-Confirm Clear -->
+<div class="modal-bg" id="clearConfirmModal">
+  <div class="modal">
+    <h3 style="color:var(--err);">二次确认：清空全部作答记录</h3>
+    <p class="muted">此操作会永久清空本套题所有轮次的历史快照、作答、错因标签与个人笔记，无法撤销。如只是想重刷，请点取消并改用「+ 新一轮」。</p>
+    <div class="modal-foot">
+      <button class="btn" data-close="clearConfirmModal">取消</button>
+      <button class="btn btn-d" id="btnDoClear">确定彻底清空</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Manual Edit Answer for Single Question -->
+<div class="modal-bg" id="editAnsModal">
+  <div class="modal">
+    <h3 id="editAnsTitle">修改标答</h3>
+    <p class="muted">对照书后参考答案勾选本题正确选项，保存后将立即按新标答重新判分。</p>
+    <div class="row-wrap" id="editAnsChecks" style="margin:10px 0;"></div>
+    <div class="modal-foot">
+      <button class="btn" data-close="editAnsModal">取消</button>
+      <button class="btn btn-p" id="btnSaveSingleAns">保存标答</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Cloud Auth (Login / Register / Password Reset) -->
+<div class="modal-bg" id="authModal">
+  <div class="modal">
+    <h3 id="authTitle">云端同步账号</h3>
+    <p class="muted" id="authDesc">登录或免费注册邮箱账号，实现手机与电脑跨设备云端同步（每人进度完全独立、互不可见）。未登录也可离线完整使用。</p>
+    <div id="authErr" class="note-box hidden" style="margin-bottom:10px;background:var(--err-bg);color:var(--err);border-color:var(--err-bd);"></div>
+    <div id="authOk" class="note-box hidden" style="margin-bottom:10px;background:var(--ok-bg);color:var(--ok);border-color:var(--ok-bd);"></div>
+    <div id="authTabs" class="seg" style="margin-bottom:12px;">
+      <button type="button" class="btn btn-active" id="tabLogin">登录</button>
+      <button type="button" class="btn" id="tabSignup">注册新账号</button>
+    </div>
+    <form id="authForm">
+      <div style="margin-bottom:8px;">
+        <div class="muted" style="margin-bottom:3px;">邮箱</div>
+        <input type="email" id="authEmail" required style="width:100%;" placeholder="your@email.com" autocomplete="email">
+      </div>
+      <div style="margin-bottom:6px;">
+        <div class="muted" style="margin-bottom:3px;">密码</div>
+        <input type="password" id="authPass" required minlength="6" style="width:100%;" placeholder="至少 6 位" autocomplete="current-password">
+      </div>
+      <div id="authResetRow" style="text-align:right;margin-bottom:10px;">
+        <button type="button" id="btnResetPass" style="background:none;border:none;color:var(--pri);font-size:12px;cursor:pointer;padding:2px 0;">忘记密码？发送重置邮件</button>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" data-close="authModal">取消</button>
+        <button type="submit" class="btn btn-p" id="btnLoginSubmit">登录同步</button>
+      </div>
+    </form>
+    <div id="authSignedIn" class="hidden">
+      <div class="tb-box" style="margin-bottom:10px;">当前已登录：<strong id="authUserLabel"></strong></div>
+      <div class="modal-foot">
+        <button class="btn" data-close="authModal">关闭</button>
+        <button class="btn btn-d" id="btnLogout">退出登录</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// =========================================================================
+// 1. 独立题库区（QUESTIONS）— 方便后续核对、勘误或追加
+// =========================================================================
+const STORAGE_KEY = "quiz_microbiology_ch13_ax_v1";
+const APP_ID = "med-quiz-micro-ch13";
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyB-cPNJswjxIxMDrpO90zhWvgZi35LtHH0",
+  authDomain: "homework-1ed6a.firebaseapp.com",
+  projectId: "homework-1ed6a",
+  storageBucket: "homework-1ed6a.firebasestorage.app",
+  messagingSenderId: "30011273248",
+  appId: "1:30011273248:web:e80a38bb0e2bf5006fcc45",
+  measurementId: "G-1MVZ40WLJB"
+};
+
+const QUESTIONS = [
+  {
+    "id": "A1",
+    "num": 1,
+    "type": "A",
+    "q": "病毒增殖的方式为",
+    "options": {
+      "A": "二分裂",
+      "B": "核酸复制",
+      "C": "分枝",
+      "D": "孢子出芽",
+      "E": "分段节裂"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "病毒增殖方式",
+      "非细胞型微生物特征"
+    ],
+    "explanations": {
+      "A": "二分裂是细菌、支原体、衣原体、立克次体等原核细胞型微生物的繁殖方式，病毒无细胞结构，不进行二分裂。",
+      "B": "正确。病毒是非细胞型微生物，必须在活细胞内以自身核酸（DNA或RNA）为模板进行自我复制（核酸复制），装配出大量子代病毒。",
+      "C": "分枝生长是放线菌或某些丝状真菌菌丝的生长方式，并非病毒的增殖方式。",
+      "D": "孢子出芽是酵母菌等单细胞真菌的无性繁殖方式，病毒不形成孢子。",
+      "E": "分段节裂可见于某些低等藻类或真菌菌丝断裂，不是病毒的增殖方式。"
+    }
+  },
+  {
+    "id": "A2",
+    "num": 2,
+    "type": "A",
+    "q": "决定裸露病毒对靶细胞吸附的是",
+    "options": {
+      "A": "核酸",
+      "B": "刺突蛋白",
+      "C": "基质蛋白",
+      "D": "核蛋白",
+      "E": "衣壳蛋白"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "裸露病毒结构",
+      "病毒衣壳功能"
+    ],
+    "explanations": {
+      "A": "核酸位于病毒体核心，决定病毒的遗传、变异、增殖和感染性，但不直接位于病毒表面介导吸附。",
+      "B": "刺突蛋白镶嵌在包膜表面，是包膜病毒吸附靶细胞的表面配体，而裸露病毒没有包膜和刺突。",
+      "C": "基质蛋白（M蛋白）位于包膜内层与核衣壳之间，起连接和维持包膜结构的作用，裸露病毒无此结构。",
+      "D": "核蛋白与病毒核酸紧密结合构成核糖核蛋白复合物，位于病毒内部，不介导表面吸附。",
+      "E": "正确。裸露病毒无包膜，最外层即为衣壳蛋白，其表面的吸附蛋白（配体）与易感细胞表面特异性受体结合，决定裸露病毒对宿主细胞的选择性与吸附。"
+    }
+  },
+  {
+    "id": "A3",
+    "num": 3,
+    "type": "A",
+    "q": "决定包膜病毒对靶细胞吸附的是",
+    "options": {
+      "A": "核酸",
+      "B": "刺突蛋白",
+      "C": "基质蛋白",
+      "D": "核蛋白",
+      "E": "衣壳蛋白"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "包膜病毒结构",
+      "刺突功能"
+    ],
+    "explanations": {
+      "A": "核酸位于病毒核心，主导病毒复制与遗传变异，不位于最外层参与吸附。",
+      "B": "正确。包膜病毒表面镶嵌由病毒基因编码的糖蛋白突起（刺突/包膜子粒），可特异性识别并结合宿主细胞表面受体，决定包膜病毒对靶细胞的吸附与侵入。",
+      "C": "基质蛋白位于包膜脂质双层内侧，连接包膜与核衣壳，不直接接触宿主细胞表面受体。",
+      "D": "核蛋白包裹在病毒内部与核酸结合，不参与病毒体对细胞表面的吸附。",
+      "E": "衣壳蛋白在包膜病毒中被包膜包裹在内，无法直接与靶细胞表面受体结合；它仅决定裸露病毒的吸附。"
+    }
+  },
+  {
+    "id": "A4",
+    "num": 4,
+    "type": "A",
+    "q": "决定病毒感染和增殖的是",
+    "options": {
+      "A": "刺突",
+      "B": "核酸",
+      "C": "包膜",
+      "D": "衣壳",
+      "E": "酶"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "病毒核心",
+      "病毒核酸功能"
+    ],
+    "explanations": {
+      "A": "刺突介导包膜病毒吸附并构成表面抗原，但本身不含遗传信息，不能决定病毒复制增殖。",
+      "B": "正确。病毒核心主要是核酸（DNA或RNA），构成病毒基因组，为病毒复制提供全部遗传信息，决定病毒的遗传、变异、增殖和感染性。",
+      "C": "包膜起保护核衣壳、维护结构完整性及协助吸附的作用，不携带遗传信息。",
+      "D": "衣壳保护核酸并介导裸露病毒吸附，具有良好抗原性，但不主导病毒的遗传与增殖。",
+      "E": "少数病毒核心含少量非结构酶类（如逆转录酶、RNA聚合酶），起辅助复制作用，但决定感染性和增殖的根本物质是病毒核酸。"
+    }
+  },
+  {
+    "id": "A5",
+    "num": 5,
+    "type": "A",
+    "q": "病毒严格活细胞内寄生的原因是",
+    "options": {
+      "A": "体积微小",
+      "B": "仅含一种核酸",
+      "C": "缺乏细胞器",
+      "D": "抵抗力差",
+      "E": "缺乏产生能量的酶系统"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "病毒基本特征",
+      "严格胞内寄生"
+    ],
+    "explanations": {
+      "A": "体积微小决定了病毒能通过除菌滤器、需电镜观察，但并非必须胞内寄生的根本原因。",
+      "B": "仅含一种核酸（DNA或RNA）是病毒的遗传特征，但单独一项不能解释为何无法独立代谢。",
+      "C": "病毒确实无核糖体等细胞器，但教材明确指出病毒不能独立代谢的根本原因是缺乏产生能量的酶系统和完整的蛋白质合成体系，本题最贴合教材核心表述的是E。",
+      "D": "病毒抵抗力并非都很差（如裸露病毒、HBV抵抗力很强），且抵抗力与是否胞内寄生无因果关系。",
+      "E": "正确。病毒缺乏产生能量的酶系统，不能独立进行新陈代谢，必须严格寄生在活细胞内，依赖宿主细胞提供原料、能量及酶等才能完成生物合成。"
+    }
+  },
+  {
+    "id": "A6",
+    "num": 6,
+    "type": "A",
+    "q": "对脂溶剂敏感的结构是",
+    "options": {
+      "A": "早期蛋白",
+      "B": "病毒核酸",
+      "C": "衣壳蛋白",
+      "D": "刺突",
+      "E": "包膜"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "理化因素对病毒的影响",
+      "包膜特性"
+    ],
+    "explanations": {
+      "A": "早期蛋白是病毒在宿主细胞内合成的非结构酶蛋白，不含脂质，不受脂溶剂溶解。",
+      "B": "病毒核酸由核苷酸组成，对射线（紫外线、X射线）敏感，对脂溶剂不敏感。",
+      "C": "衣壳由蛋白质构成，不含脂质，因此裸露病毒对乙醚、氯仿等脂溶剂有抵抗力。",
+      "D": "刺突本质是糖蛋白，嵌入包膜中；脂溶剂直接溶解破坏的是包膜的脂质双层。",
+      "E": "正确。病毒包膜含有来源于宿主细胞膜或核膜的脂质双层，易被乙醚、氯仿、去氧胆酸盐及胆汁等脂溶剂溶解破坏，从而使包膜病毒失去感染性。"
+    }
+  },
+  {
+    "id": "A7",
+    "num": 7,
+    "type": "A",
+    "q": "测量病毒大小的单位是",
+    "options": {
+      "A": "cm",
+      "B": "mm",
+      "C": "μm",
+      "D": "nm",
+      "E": "pm"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "病毒大小与形态",
+      "测量单位"
+    ],
+    "explanations": {
+      "A": "厘米（cm）用于肉眼可见的宏观物体（如部分蠕虫成虫），远大于病毒。",
+      "B": "毫米（mm）用于小型宏观物体或菌落直径测量，不用于病毒。",
+      "C": "微米（μm）是测量细菌、真菌及寄生虫虫卵大小的单位，病毒远小于细菌。",
+      "D": "正确。病毒体积极其微小，需用电子显微镜观察，测量病毒大小的单位是纳米（nanometer，nm），一般病毒直径为20~300 nm。",
+      "E": "皮米（pm）为10⁻¹²米，常用于原子半径或键长测量，对病毒而言过小。"
+    }
+  },
+  {
+    "id": "A8",
+    "num": 8,
+    "type": "A",
+    "q": "具有核酸多聚酶活性的结构是",
+    "options": {
+      "A": "早期蛋白",
+      "B": "刺突",
+      "C": "衣壳蛋白",
+      "D": "病毒核酸",
+      "E": "包膜"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "病毒生物合成",
+      "早期蛋白"
+    ],
+    "explanations": {
+      "A": "正确。病毒脱壳后首先合成的早期蛋白属于非结构蛋白，主要是病毒核酸复制所需的DNA多聚酶或RNA多聚酶及调节蛋白，并可抑制宿主细胞自身生物合成。",
+      "B": "刺突是晚期合成的结构糖蛋白，负责吸附和免疫原性，无核酸多聚酶活性。",
+      "C": "衣壳蛋白属于晚期合成的结构蛋白，起保护核酸和介导裸露病毒吸附的作用，无酶活性。",
+      "D": "病毒核酸是遗传信息载体和复制模板，本身不是具有多聚酶活性的蛋白质。",
+      "E": "包膜是脂质双层及糖蛋白构成的外膜结构，不具有核酸多聚酶活性。"
+    }
+  },
+  {
+    "id": "A9",
+    "num": 9,
+    "type": "A",
+    "q": "病毒的基本特征需除外",
+    "options": {
+      "A": "病毒体积微小",
+      "B": "只有一种核酸",
+      "C": "严格的活细胞内寄生",
+      "D": "以核酸复制的方式进行增殖",
+      "E": "属于原核细胞型的微生物"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "病毒基本特征",
+      "微生物分类"
+    ],
+    "explanations": {
+      "A": "正确表述（属于基本特征）。病毒体积微小（以nm计），能通过除菌滤器，需电镜观察。",
+      "B": "正确表述（属于基本特征）。病毒只含有DNA或RNA中的一种核酸作为遗传物质。",
+      "C": "正确表述（属于基本特征）。病毒缺乏酶系统和细胞器，必须在活细胞内寄生。",
+      "D": "正确表述（属于基本特征）。病毒以自身核酸为模板进行自我复制增殖。",
+      "E": "符合题意（应除外）。病毒无细胞结构，属于非细胞型微生物；原核细胞型微生物是指细菌、支原体、衣原体、立克次体、螺旋体和放线菌。"
+    }
+  },
+  {
+    "id": "A10",
+    "num": 10,
+    "type": "A",
+    "q": "病毒的基本结构为",
+    "options": {
+      "A": "核酸",
+      "B": "核衣壳",
+      "C": "衣壳",
+      "D": "包膜",
+      "E": "刺突"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "病毒基本结构",
+      "核衣壳"
+    ],
+    "explanations": {
+      "A": "核酸仅为核心部分，单独的核酸不构成完整的病毒基本结构。",
+      "B": "正确。病毒的核心（核酸）与包绕其外的蛋白质衣壳共同组成核衣壳，是所有病毒共有的基本结构；裸露病毒的核衣壳即是完整病毒体。",
+      "C": "衣壳仅指外层蛋白质外壳，不含核心核酸，不完整。",
+      "D": "包膜仅部分病毒具有，属于病毒的辅助/特殊结构而非所有病毒的基本结构。",
+      "E": "刺突镶嵌在包膜表面，仅见于包膜病毒，不是所有病毒的基本结构。"
+    }
+  },
+  {
+    "id": "A11",
+    "num": 11,
+    "type": "A",
+    "q": "下列对病毒包膜的描述中，错误的是",
+    "options": {
+      "A": "维护病毒体完整性，保护核衣壳",
+      "B": "包膜上的刺突与抗病毒免疫的形成有关",
+      "C": "包膜对脂溶剂敏感",
+      "D": "包膜上的刺突与病毒的吸附感染有关",
+      "E": "组成包膜的脂质双层和镶嵌的刺突蛋白均由病毒基因编码合成"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "病毒包膜",
+      "包膜成分来源"
+    ],
+    "explanations": {
+      "A": "正确表述。包膜包绕在核衣壳外，可维护病毒体结构完整性并保护核衣壳。",
+      "B": "正确表述。包膜上的刺突是病毒体重要的表面抗原，能刺激机体产生特异性中和抗体，与抗病毒免疫密切相关。",
+      "C": "正确表述。包膜含脂质双层，易被乙醚、氯仿、胆汁等脂溶剂溶解破坏。",
+      "D": "正确表述。刺突与宿主细胞表面受体结合，决定包膜病毒的宿主亲嗜性与吸附侵入。",
+      "E": "错误（符合题意）。组成包膜的脂质双层来源于宿主细胞膜或核膜（出芽释放时获得），只有镶嵌其上的刺突蛋白（包膜糖蛋白）才由病毒基因编码合成。"
+    }
+  },
+  {
+    "id": "A12",
+    "num": 12,
+    "type": "A",
+    "q": "病毒生物合成的早期蛋白是",
+    "options": {
+      "A": "DNA多聚酶或RNA多聚酶",
+      "B": "衣壳蛋白",
+      "C": "刺突",
+      "D": "核蛋白",
+      "E": "结构蛋白"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "病毒生物合成",
+      "早期蛋白与晚期蛋白"
+    ],
+    "explanations": {
+      "A": "正确。早期蛋白是非结构蛋白，主要是用于病毒核酸复制的酶类（如DNA多聚酶、RNA多聚酶、脱氧胸腺嘧啶激酶等）以及抑制宿主细胞合成的调节蛋白。",
+      "B": "衣壳蛋白属于晚期蛋白（结构蛋白），在子代核酸复制后合成，用于装配核衣壳。",
+      "C": "刺突（包膜糖蛋白）属于晚期合成的结构蛋白。",
+      "D": "核蛋白属于晚期合成的病毒结构蛋白，与子代核酸结合形成核衣壳。",
+      "E": "结构蛋白是晚期蛋白的统称，而早期蛋白属于非结构蛋白。"
+    }
+  },
+  {
+    "id": "B13",
+    "num": 13,
+    "type": "A",
+    "subType": "B",
+    "q": "（13~15题共用备选答案）镶嵌在包膜上且具有病毒特异性的是",
+    "options": {
+      "A": "早期蛋白",
+      "B": "病毒核酸",
+      "C": "衣壳蛋白",
+      "D": "刺突",
+      "E": "包膜"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "病毒结构",
+      "刺突"
+    ],
+    "explanations": {
+      "A": "早期蛋白是在宿主细胞内合成的非结构酶类，不存在于成熟病毒体的包膜表面。",
+      "B": "病毒核酸位于病毒体核心内部。",
+      "C": "衣壳蛋白包绕在核酸外构成核衣壳，而非镶嵌在包膜表面。",
+      "D": "正确。刺突（包膜子粒）是由病毒基因编码的糖蛋白，插入并突出于包膜脂质双层表面，具有高度的病毒特异性。",
+      "E": "包膜整体包含来源于宿主细胞的脂质双层和病毒编码的糖蛋白，题干问的是镶嵌在包膜上的结构，故为刺突。"
+    }
+  },
+  {
+    "id": "B14",
+    "num": 14,
+    "type": "A",
+    "subType": "B",
+    "q": "（13~15题共用备选答案）决定裸露病毒对宿主细胞选择性的是",
+    "options": {
+      "A": "早期蛋白",
+      "B": "病毒核酸",
+      "C": "衣壳蛋白",
+      "D": "刺突",
+      "E": "包膜"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "裸露病毒",
+      "衣壳蛋白功能"
+    ],
+    "explanations": {
+      "A": "早期蛋白参与病毒进入细胞后的生物合成，不决定吸附和宿主选择性。",
+      "B": "病毒核酸主导增殖和遗传变异，不负责病毒体表面与宿主受体的识别。",
+      "C": "正确。裸露病毒没有包膜，最外层是衣壳蛋白，衣壳表面的吸附位点与易感细胞受体特异性结合，决定裸露病毒对宿主细胞的选择性。",
+      "D": "刺突决定的是包膜病毒对宿主细胞的选择性，裸露病毒无刺突。",
+      "E": "裸露病毒不含包膜。"
+    }
+  },
+  {
+    "id": "B15",
+    "num": 15,
+    "type": "A",
+    "subType": "B",
+    "q": "（13~15题共用备选答案）主导病毒增殖和感染性的是",
+    "options": {
+      "A": "早期蛋白",
+      "B": "病毒核酸",
+      "C": "衣壳蛋白",
+      "D": "刺突",
+      "E": "包膜"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "病毒核心",
+      "病毒核酸功能"
+    ],
+    "explanations": {
+      "A": "早期蛋白是辅助复制的酶类，由病毒核酸转录翻译而来，并非主导者。",
+      "B": "正确。病毒核酸是病毒的基因组，决定病毒的遗传与变异，主导病毒的复制增殖和感染性。",
+      "C": "衣壳蛋白起保护核酸、介导裸露病毒吸附及抗原性作用，不主导增殖。",
+      "D": "刺突负责包膜病毒吸附与表面抗原性，不主导病毒增殖。",
+      "E": "包膜起保护和协助侵入作用，不含遗传信息。"
+    }
+  },
+  {
+    "id": "X16",
+    "num": 16,
+    "type": "X",
+    "q": "病毒的特性包括",
+    "options": {
+      "A": "无细胞结构",
+      "B": "能通过除菌滤器",
+      "C": "严格活细胞内寄生",
+      "D": "以核酸复制方式增殖",
+      "E": "含有DNA和RNA两种核酸"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "topics": [
+      "病毒基本特征"
+    ],
+    "explanations": {
+      "A": "正确。病毒是非细胞型微生物，仅由核酸和蛋白质组成，无典型细胞结构。",
+      "B": "正确。病毒体积微小（以nm计），能够通过常规细菌除菌滤器。",
+      "C": "正确。病毒缺乏产酶及产能系统，必须严格寄生在活细胞内。",
+      "D": "正确。病毒在活细胞内以自身核酸为模板，通过核酸复制方式增殖出大量子代病毒。",
+      "E": "错误。病毒仅含有DNA或RNA中的一种核酸，这是病毒与原核/真核细胞型微生物（同时含DNA和RNA）的重要区别。"
+    }
+  },
+  {
+    "id": "X17",
+    "num": 17,
+    "type": "X",
+    "q": "对于病毒核酸正确的描述是",
+    "options": {
+      "A": "化学成分为DNA或RNA",
+      "B": "控制病毒遗传和变异的特性",
+      "C": "决定病毒对宿主细胞的选择性",
+      "D": "决定病毒的感染性",
+      "E": "决定病毒的免疫原性"
+    },
+    "ans": [
+      "A",
+      "B",
+      "D"
+    ],
+    "topics": [
+      "病毒核酸功能"
+    ],
+    "explanations": {
+      "A": "正确。病毒核心的核酸仅为DNA或RNA中的一种。",
+      "B": "正确。病毒核酸构成基因组，控制病毒的遗传和变异。",
+      "C": "错误。决定病毒对宿主细胞选择性（吸附受体）的是病毒表面结构——裸露病毒的衣壳蛋白或包膜病毒的刺突。",
+      "D": "正确。病毒核酸携带全部复制所需的遗传信息，决定病毒的增殖与感染性（部分正链RNA病毒裸露核酸直接导入细胞即可产生感染）。",
+      "E": "错误。核酸免疫原性极弱，决定病毒主要免疫原性的是衣壳蛋白和包膜刺突蛋白。"
+    }
+  },
+  {
+    "id": "X18",
+    "num": 18,
+    "type": "X",
+    "q": "病毒衣壳蛋白的功能有",
+    "options": {
+      "A": "保护病毒核酸",
+      "B": "主导病毒增殖",
+      "C": "决定病毒对宿主细胞的选择性",
+      "D": "决定病毒的感染性",
+      "E": "决定病毒的免疫原性"
+    },
+    "ans": [
+      "A",
+      "C",
+      "E"
+    ],
+    "topics": [
+      "病毒衣壳功能"
+    ],
+    "explanations": {
+      "A": "正确。衣壳紧密包绕在核心核酸外，保护核酸免受环境中核酸酶和其他理化因素破坏。",
+      "B": "错误。主导病毒增殖的是病毒核酸，不是衣壳蛋白。",
+      "C": "正确。对裸露病毒而言，衣壳蛋白介导病毒吸附并进入宿主细胞，决定其对宿主细胞的选择性。",
+      "D": "错误。决定病毒感染性的根本物质是病毒核酸。",
+      "E": "正确。衣壳蛋白是良好的抗原，具有免疫原性和免疫反应性，构成病毒体的主要抗原成分。"
+    }
+  },
+  {
+    "id": "X19",
+    "num": 19,
+    "type": "X",
+    "q": "关于病毒的包膜，正确的描述是",
+    "options": {
+      "A": "化学成分包括脂质和蛋白质",
+      "B": "脂质来源于病毒，蛋白质来源于宿主细胞",
+      "C": "包膜成分全部来源于宿主细胞",
+      "D": "脂质来源于宿主细胞，蛋白质来源于病毒",
+      "E": "包膜病毒比裸露病毒抵抗力强"
+    },
+    "ans": [
+      "A",
+      "D"
+    ],
+    "topics": [
+      "病毒包膜",
+      "包膜来源与抵抗力"
+    ],
+    "explanations": {
+      "A": "正确。病毒包膜的化学成分主要是脂质、多糖和蛋白质（脂质双层中镶嵌糖蛋白刺突）。",
+      "B": "错误。来源说反了，脂质来自宿主细胞膜/核膜，刺突蛋白由病毒基因编码。",
+      "C": "错误。包膜上的特异性刺突蛋白由病毒基因组编码，并非全部来自宿主细胞。",
+      "D": "正确。包膜病毒以出芽方式释放时从宿主细胞膜或核膜获得脂质双层，膜上镶嵌的包膜蛋白（刺突）由病毒基因编码。",
+      "E": "错误。包膜含脂质，对乙醚、胆汁、干燥和热等理化因素更敏感，因此包膜病毒的抵抗力通常比裸露病毒弱。"
+    }
+  },
+  {
+    "id": "X20",
+    "num": 20,
+    "type": "X",
+    "q": "病毒合成的早期蛋白可以",
+    "options": {
+      "A": "构成病毒的包膜刺突",
+      "B": "构成病毒的衣壳",
+      "C": "构成病毒的基质蛋白",
+      "D": "构成病毒复制所需的多聚酶",
+      "E": "抑制宿主细胞的生物合成"
+    },
+    "ans": [
+      "D",
+      "E"
+    ],
+    "topics": [
+      "病毒生物合成",
+      "早期蛋白功能"
+    ],
+    "explanations": {
+      "A": "错误。包膜刺突属于晚期合成的结构蛋白。",
+      "B": "错误。病毒衣壳蛋白属于晚期合成的结构蛋白。",
+      "C": "错误。基质蛋白属于晚期合成的结构蛋白。",
+      "D": "正确。早期蛋白是非结构蛋白，主要包括病毒核酸复制所需的DNA多聚酶或RNA多聚酶等酶类。",
+      "E": "正确。部分早期蛋白具有调控作用，能关闭或抑制宿主细胞自身的核酸和蛋白质合成，使细胞代谢转向为病毒复制服务。"
+    }
+  }
+];
+
+const BLANKS = [
+  "测量病毒大小的单位是{{nm}}。",
+  "裸露病毒结构包括{{核酸}}和{{衣壳}}两部分。",
+  "包膜病毒结构包括{{核酸}}、{{衣壳}}和{{包膜}}三部分。",
+  "根据病毒衣壳蛋白壳粒的数目和排列方式不同，可将病毒结构分为{{螺旋对称型}}，{{二十面体立体对称型}}和{{复合对称型}}三种对称型。",
+  "病毒复制周期分为{{吸附与穿入}}，{{脱壳}}，{{生物合成}}和{{装配与释放}}几个阶段。",
+  "射线可破坏病毒{{核酸}}而使病毒灭活。",
+  "根据病毒核酸类型可将病毒分为{{DNA病毒}}、{{RNA病毒}}和{{逆转录病毒}}。"
+];
+
+const TERMS = [
+  {
+    "t": "病毒",
+    "a": "是一类体积微小、结构简单、仅含一种核酸，必须在活细胞内以核酸复制方式增殖的非细胞型微生物。"
+  },
+  {
+    "t": "病毒体",
+    "a": "结构完整、发育成熟并具有感染性的病毒颗粒。"
+  },
+  {
+    "t": "核衣壳",
+    "a": "由病毒核酸以及包绕在核酸外面的衣壳蛋白构成，是病毒的基本结构。对裸露病毒而言，核衣壳就是病毒体。"
+  },
+  {
+    "t": "刺突",
+    "a": "是病毒基因编码的糖蛋白，插入到病毒包膜中并突出在包膜表面形成的钉状突起。"
+  }
+];
+
+const ESSAYS = [
+  {
+    "q": "简述病毒体的结构、组成及功能。",
+    "a": "病毒体是结构完整、发育成熟并具有感染性的病毒颗粒，其结构分裸露病毒和包膜病毒。裸露病毒的病毒体由核心和衣壳组成，包膜病毒的病毒体由核心、衣壳和包膜组成。\n1. 核心：位于病毒体的中心，主要成分是核酸（DNA或RNA），构成病毒基因组，其功能是控制病毒的遗传和变异，决定病毒的增殖和感染性。\n2. 衣壳：包绕在核酸外面的蛋白质外壳，其功能是保护病毒核酸免受核酸酶破坏，介导病毒进入宿主细胞，构成病毒体的主要抗原成分。\n3. 包膜：包绕在病毒核衣壳外面的膜，化学成分是脂质和蛋白质，脂质来源于宿主细胞膜或核膜，蛋白质是病毒基因编码的产物，构成病毒的刺突。包膜可维护病毒体结构的完整性，但对脂溶剂敏感，脂溶剂能破坏包膜而使病毒失去感染性；刺突是包膜病毒重要的表面抗原，可决定包膜病毒对宿主细胞的选择性，与病毒致病有关。"
+  },
+  {
+    "q": "以双链DNA病毒为例简述病毒的生物合成。",
+    "a": "病毒核酸从衣壳中释放后，即利用宿主细胞提供的低分子物质大量合成病毒核酸和蛋白质。大多数双链DNA病毒在细胞核内合成DNA，在细胞质内合成病毒蛋白。\n双链DNA病毒首先利用细胞核内依赖DNA的RNA聚合酶，以亲代病毒的DNA分子作为模板，转录出早期mRNA，再在胞质核糖体上翻译成早期蛋白。早期蛋白为非结构蛋白，主要为复制子代病毒DNA所需的DNA多聚酶及脱氧胸腺嘧啶激酶。然后在早期蛋白作用下，以亲代DNA分子作为模板进行子代病毒DNA复制；最后以子代DNA分子为模板，转录晚期mRNA，翻译出晚期蛋白即病毒结构蛋白，构成病毒的衣壳蛋白和包膜刺突。"
+  }
+];
+
+const ERR_TAG_OPTIONS = ["概念混淆", "审题失误", "漏选", "记忆模糊", "口径差异"];
+
+// =========================================================================
+// 2. 容错本地持久化与多轮次状态
+// =========================================================================
+function makeRound(id, name, poolIds) {
+  return {
+    id, name,
+    createdAt: Date.now(),
+    updatedAt: Date.now(),
+    poolIds: poolIds || QUESTIONS.map(q => q.id),
+    drafts: {},     // { qId: ["A"] }
+    elims: {},      // { qId: ["C"] }
+    results: {}     // { qId: { sel, status: 'ok'|'miss'|'err', ts } }
+  };
+}
+
+function emptyState() {
+  const r1 = makeRound("r1", "第 1 轮");
+  return {
+    version: 1,
+    theme: "light",
+    updatedAt: 0,
+    activeRoundId: r1.id,
+    rounds: [r1],
+    stars: [],
+    notes: {},        // { qId: "note text" }
+    errTags: {},      // { qId: ["概念混淆"] }
+    ansOverrides: {}  // { qId: ["B"] }
+  };
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return emptyState();
+    const p = JSON.parse(raw);
+    if (!p || !Array.isArray(p.rounds) || p.rounds.length === 0) return emptyState();
+    p.stars = Array.isArray(p.stars) ? p.stars : [];
+    p.notes = p.notes || {};
+    p.errTags = p.errTags || {};
+    p.ansOverrides = p.ansOverrides || {};
+    p.theme = p.theme === "dark" ? "dark" : "light";
+    p.rounds.forEach(r => {
+      r.drafts = r.drafts || {};
+      r.elims = r.elims || {};
+      r.results = r.results || {};
+      if (!Array.isArray(r.poolIds) || r.poolIds.length === 0) r.poolIds = QUESTIONS.map(q => q.id);
+    });
+    return p;
+  } catch (e) {
+    return emptyState();
+  }
+}
+
+function saveLocal() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {}
+}
+
+let state = loadState();
+let studyMode = "quiz";   // 'quiz' | 'review' | 'focus' | 'terms' | 'essay'
+let viewMode = "list";    // 'list' | 'single'
+let gridFilter = "all";
+let topicFilter = null;
+let focusQId = QUESTIONS[0].id;
+let editTargetQId = null;
+
+document.documentElement.setAttribute("data-theme", state.theme);
+
+function getRound() {
+  let r = state.rounds.find(x => x.id === state.activeRoundId);
+  if (!r) { r = state.rounds[0]; state.activeRoundId = r.id; }
+  return r;
+}
+
+function getAns(q) {
+  return (state.ansOverrides && state.ansOverrides[q.id]) ? state.ansOverrides[q.id] : q.ans;
+}
+
+function gradeQuestion(q, selected) {
+  const ans = getAns(q);
+  const selSet = new Set(selected || []);
+  const ansSet = new Set(ans);
+  if (q.type === "A") {
+    return (selSet.size === 1 && ansSet.has([...selSet][0])) ? "ok" : "err";
+  }
+  // X type strict grading: ok / miss / err
+  if (selSet.size === 0) return "err";
+  let hasWrong = false;
+  for (const k of selSet) if (!ansSet.has(k)) hasWrong = true;
+  if (hasWrong) return "err";
+  if (selSet.size === ansSet.size) return "ok";
+  return "miss";
+}
+
+function regradeAll() {
+  state.rounds.forEach(r => {
+    for (const [qid, res] of Object.entries(r.results || {})) {
+      const q = QUESTIONS.find(x => x.id === qid);
+      if (q) res.status = gradeQuestion(q, res.sel);
+    }
+  });
+}
+
+function getHistoryStats(qid) {
+  const seq = [];
+  let wrongCnt = 0;
+  let consecOk = 0;
+  state.rounds.forEach((r, idx) => {
+    const res = r.results[qid];
+    if (res) {
+      const label = res.status === "ok" ? "全对" : (res.status === "miss" ? "漏选" : "错选");
+      seq.push(`R${idx+1}${label}`);
+      if (res.status !== "ok") { wrongCnt++; consecOk = 0; }
+      else consecOk++;
+    }
+  });
+  return { seq, wrongCnt, consecOk };
+}
+
+function getVisibleQuestions() {
+  const r = getRound();
+  let list = QUESTIONS.filter(q => r.poolIds.includes(q.id));
+  if (studyMode === "focus") {
+    list = QUESTIONS.filter(q => {
+      const h = getHistoryStats(q.id);
+      return state.stars.includes(q.id) || h.wrongCnt > 0;
+    });
+  } else if (studyMode === "review") {
+    list = QUESTIONS;
+  }
+  if (topicFilter) {
+    list = list.filter(q => q.topics.includes(topicFilter));
+  }
+  return list;
+}
+
+// =========================================================================
+// 3. 同步状态与后台非阻塞云端连接（4秒超时，失败静默降级纯本地）
+// =========================================================================
+let fb = { ready: false, user: null, auth: null, db: null, fns: null };
+let syncTimer = null;
+
+function setSyncPill(kind, txt) {
+  const el = document.getElementById("syncPill");
+  el.className = "sync-pill" + (kind ? " " + kind : "");
+  el.textContent = txt;
+}
+
+function touchState() {
+  state.updatedAt = Date.now();
+  saveLocal();
+  if (fb.user && fb.db) {
+    setSyncPill("syncing", "🔄 同步中...");
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(() => pushCloud(), 700);
+  } else {
+    setSyncPill("", "📱 已暂存本地");
+  }
+}
+
+function totalAnsweredCount(st) {
+  return (st.rounds || []).reduce((s, r) => s + Object.keys(r.results || {}).length, 0);
+}
+
+function mergeStates(local, remote) {
+  const lc = totalAnsweredCount(local), rc = totalAnsweredCount(remote);
+  if (rc === 0 && lc > 0) return { merged: local, needPush: true };
+  if (lc === 0 && rc > 0) return { merged: remote, needPush: false };
+  const rMap = new Map();
+  (remote.rounds || []).forEach(r => rMap.set(r.id, JSON.parse(JSON.stringify(r))));
+  let needPush = false;
+  (local.rounds || []).forEach(lr => {
+    if (!rMap.has(lr.id)) {
+      rMap.set(lr.id, JSON.parse(JSON.stringify(lr)));
+      needPush = true;
+    } else {
+      const mr = rMap.get(lr.id);
+      mr.results = mr.results || {};
+      mr.drafts = mr.drafts || {};
+      mr.elims = mr.elims || {};
+      for (const [k, v] of Object.entries(lr.results || {})) {
+        if (!mr.results[k] || (v.ts || 0) > (mr.results[k].ts || 0)) {
+          mr.results[k] = v; needPush = true;
+        }
+      }
+      for (const [k, v] of Object.entries(lr.elims || {})) {
+        if (!mr.elims[k]) { mr.elims[k] = v; needPush = true; }
+      }
+    }
+  });
+  const stars = Array.from(new Set([...(remote.stars || []), ...(local.stars || [])]));
+  if (stars.length !== (remote.stars || []).length) needPush = true;
+  const notes = Object.assign({}, remote.notes || {}, local.notes || {});
+  const errTags = Object.assign({}, remote.errTags || {}, local.errTags || {});
+  const ansOverrides = Object.assign({}, remote.ansOverrides || {}, local.ansOverrides || {});
+  const rounds = Array.from(rMap.values()).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+  const useLocal = (local.updatedAt || 0) >= (remote.updatedAt || 0);
+  return {
+    merged: {
+      version: 1,
+      theme: local.theme,
+      updatedAt: Math.max(local.updatedAt || 0, remote.updatedAt || 0),
+      activeRoundId: useLocal ? local.activeRoundId : (remote.activeRoundId || rounds[0].id),
+      rounds, stars, notes, errTags, ansOverrides
+    },
+    needPush
+  };
+}
+
+async function pullCloud() {
+  if (!fb.user || !fb.db) return;
+  setSyncPill("syncing", "🔄 同步中...");
+  try {
+    const ref = fb.fns.doc(fb.db, "artifacts", APP_ID, "users", fb.user.uid, "progress", "state");
+    const snap = await Promise.race([
+      fb.fns.getDoc(ref),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 4000))
+    ]);
+    if (snap && snap.exists()) {
+      const remote = snap.data().payload;
+      if (remote) {
+        const { merged, needPush } = mergeStates(state, remote);
+        state = merged;
+        saveLocal();
+        renderAll();
+        if (needPush) await pushCloud();
+        else setSyncPill("ok", "☁️ 云端已保存");
+      }
+    } else {
+      await pushCloud();
+    }
+  } catch (e) {
+    setSyncPill("err", "⚠️ 同步失败·重试");
+  }
+}
+
+async function pushCloud() {
+  if (!fb.user || !fb.db) return;
+  try {
+    const ref = fb.fns.doc(fb.db, "artifacts", APP_ID, "users", fb.user.uid, "progress", "state");
+    await Promise.race([
+      fb.fns.setDoc(ref, {
+        payload: state,
+        totalAnswered: totalAnsweredCount(state),
+        updatedAt: fb.fns.serverTimestamp()
+      }, { merge: true }),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 4000))
+    ]);
+    setSyncPill("ok", "☁️ 云端已保存");
+  } catch (e) {
+    setSyncPill("err", "⚠️ 同步失败·重试");
+  }
+}
+
+async function initFirebaseBackground() {
+  try {
+    const loadWithTimeout = (url) => Promise.race([
+      import(url),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("cdn timeout")), 4000))
+    ]);
+    const [appMod, authMod, fsMod] = await Promise.all([
+      loadWithTimeout("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"),
+      loadWithTimeout("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js"),
+      loadWithTimeout("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js")
+    ]);
+    const app = appMod.initializeApp(FIREBASE_CONFIG);
+    fb.auth = authMod.getAuth(app);
+    fb.db = fsMod.getFirestore(app);
+    fb.fns = {
+      signInWithEmailAndPassword: authMod.signInWithEmailAndPassword,
+      createUserWithEmailAndPassword: authMod.createUserWithEmailAndPassword,
+      sendPasswordResetEmail: authMod.sendPasswordResetEmail,
+      signOut: authMod.signOut,
+      onAuthStateChanged: authMod.onAuthStateChanged,
+      doc: fsMod.doc,
+      getDoc: fsMod.getDoc,
+      setDoc: fsMod.setDoc,
+      serverTimestamp: fsMod.serverTimestamp
+    };
+    fb.ready = true;
+    fb.fns.onAuthStateChanged(fb.auth, async (u) => {
+      fb.user = u;
+      document.getElementById("btnAuth").textContent = u ? "已登录云端" : "云端登录";
+      if (u) await pullCloud();
+      else setSyncPill("", "📱 已暂存本地");
+    });
+  } catch (e) {
+    // Offline or blocked CDN: silently remain in pure localStorage mode
+    fb.ready = false;
+    setSyncPill("", "📱 已暂存本地");
+  }
+}
+
+// =========================================================================
+// 4. 渲染逻辑（首屏同步快渲染，零阻塞）
+// =========================================================================
+function escapeHtml(s) {
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+
+function renderTopStats() {
+  const r = getRound();
+  const total = r.poolIds.length;
+  const doneIds = r.poolIds.filter(id => r.results[id]);
+  const okCnt = doneIds.filter(id => r.results[id].status === "ok").length;
+  const missCnt = doneIds.filter(id => r.results[id].status === "miss").length;
+  const errCnt = doneIds.filter(id => r.results[id].status === "err").length;
+  const pct = total ? Math.round((doneIds.length / total) * 100) : 0;
+
+  document.getElementById("roundBadge").textContent = `${r.name} · ${doneIds.length}/${total}`;
+  document.getElementById("progFill").style.width = pct + "%";
+  document.getElementById("stDone").textContent = `${doneIds.length}/${total}`;
+  document.getElementById("stAcc").textContent = doneIds.length ? Math.round((okCnt / doneIds.length) * 100) + "%" : "-";
+  document.getElementById("stMiss").textContent = String(missCnt);
+  document.getElementById("stErr").textContent = String(errCnt);
+
+  // Rounds bar
+  const rb = document.getElementById("roundsBar");
+  rb.innerHTML = "";
+  state.rounds.forEach(rd => {
+    const d = rd.poolIds.filter(id => rd.results[id]);
+    const ok = d.filter(id => rd.results[id].status === "ok").length;
+    const acc = d.length ? Math.round((ok / d.length) * 100) + "%" : "未做";
+    const chip = document.createElement("button");
+    chip.className = "round-chip" + (rd.id === r.id ? " active" : "");
+    chip.textContent = `${rd.name} (${d.length}/${rd.poolIds.length} · ${acc})`;
+    chip.onclick = () => {
+      state.activeRoundId = rd.id;
+      touchState(); renderAll();
+    };
+    rb.appendChild(chip);
+  });
+
+  // Nav grid
+  const gn = document.getElementById("gridNav");
+  gn.innerHTML = "";
+  const poolQs = QUESTIONS.filter(q => r.poolIds.includes(q.id));
+  const filtered = poolQs.filter(q => {
+    const res = r.results[q.id];
+    if (gridFilter === "A") return q.type === "A";
+    if (gridFilter === "X") return q.type === "X";
+    if (gridFilter === "unanswered") return !res;
+    if (gridFilter === "wrong") return res && res.status !== "ok";
+    if (gridFilter === "star") return state.stars.includes(q.id);
+    return true;
+  });
+  filtered.forEach(q => {
+    const cell = document.createElement("button");
+    cell.className = "cell";
+    const res = r.results[q.id];
+    if (res) cell.classList.add(res.status);
+    if (state.stars.includes(q.id)) cell.classList.add("star");
+    if (q.id === focusQId) cell.classList.add("cur");
+    cell.textContent = q.id;
+    cell.onclick = () => {
+      focusQId = q.id;
+      if (studyMode === "terms" || studyMode === "essay" || studyMode === "blanks") setMode("quiz");
+      renderAll();
+      setTimeout(() => {
+        const el = document.getElementById("qc_" + q.id);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 30);
+    };
+    gn.appendChild(cell);
+  });
+
+  // Topic stats
+  const tMap = {};
+  QUESTIONS.forEach(q => {
+    const h = getHistoryStats(q.id);
+    q.topics.forEach(t => {
+      if (!tMap[t]) tMap[t] = { total: 0, attempts: 0, errors: 0 };
+      tMap[t].total++;
+      state.rounds.forEach(rd => {
+        const rs = rd.results[q.id];
+        if (rs) {
+          tMap[t].attempts++;
+          if (rs.status !== "ok") tMap[t].errors++;
+        }
+      });
+    });
+  });
+  const ts = document.getElementById("topicStats");
+  ts.innerHTML = "";
+  Object.entries(tMap)
+    .sort((a, b) => b[1].errors - a[1].errors)
+    .forEach(([t, v]) => {
+      const row = document.createElement("div");
+      row.className = "topic-row";
+      const acc = v.attempts ? Math.round(((v.attempts - v.errors) / v.attempts) * 100) + "%" : "未测";
+      row.innerHTML = `<span><strong>${escapeHtml(t)}</strong> (${v.total}题)</span><span class="muted">错${v.errors} · ${acc}</span>`;
+      row.onclick = () => {
+        topicFilter = (topicFilter === t) ? null : t;
+        renderAll();
+      };
+      ts.appendChild(row);
+    });
+
+  // Filter banner
+  const fbEl = document.getElementById("filterBanner");
+  if (topicFilter) {
+    fbEl.classList.remove("hidden");
+    document.getElementById("filterBannerText").textContent = `当前筛选考点：${topicFilter}`;
+  } else {
+    fbEl.classList.add("hidden");
+  }
+}
+
+function buildQuestionCard(q) {
+  const r = getRound();
+  const res = r.results[q.id];
+  const ans = getAns(q);
+  const isReview = (studyMode === "review");
+  const showExp = !!res || isReview;
+  const sel = res ? res.sel : (r.drafts[q.id] || []);
+  const elims = r.elims[q.id] || [];
+  const isStar = state.stars.includes(q.id);
+  const hist = getHistoryStats(q.id);
+  const isOverride = !!state.ansOverrides[q.id];
+
+  const card = document.createElement("article");
+  card.className = "card q-card";
+  card.id = "qc_" + q.id;
+  if (q.id === focusQId) card.style.borderColor = "var(--primary)";
+
+  let statusBadge = "";
+  if (res) {
+    if (res.status === "ok") statusBadge = `<span class="badge b-ok">全对</span>`;
+    else if (res.status === "miss") statusBadge = `<span class="badge b-miss">漏选</span>`;
+    else if (res.giveup) statusBadge = `<span class="badge b-err">不会/未答</span>`;
+    else statusBadge = `<span class="badge b-err">错选</span>`;
+  }
+  let histBadge = "";
+  if (hist.consecOk >= 2) histBadge = `<span class="badge b-ok">连对${hist.consecOk}次已掌握</span>`;
+  else if (hist.seq.length) histBadge = `<span class="badge">${hist.seq.join(" → ")}</span>`;
+  if (hist.wrongCnt >= 2) histBadge += `<span class="badge b-err">累计错${hist.wrongCnt}次</span>`;
+
+  const topicHtml = q.topics.map(t => `<span class="badge b-topic" data-topic="${escapeHtml(t)}">#${escapeHtml(t)}</span>`).join("");
+
+  let optsHtml = "";
+  ["A","B","C","D","E"].forEach(k => {
+    if (!q.options[k]) return;
+    const isSel = sel.includes(k);
+    const isAns = ans.includes(k);
+    const isElim = elims.includes(k);
+    let cls = "opt-btn";
+    if (showExp) {
+      if (isAns && (isSel || isReview)) cls += " c-ok";
+      else if (isAns && !isSel) cls += " c-miss";
+      else if (!isAns && isSel) cls += " c-err";
+    } else {
+      if (isSel) cls += " sel";
+    }
+    if (isElim && !showExp) cls += " elim";
+    optsHtml += `
+      <div class="opt-row">
+        <button class="${cls}" data-opt="${k}" ${showExp && !isReview ? "disabled" : ""}>
+          <span class="opt-k">${k}</span>
+          <span class="opt-txt">${escapeHtml(q.options[k])}</span>
+        </button>
+        ${!showExp ? `<button class="elim-btn ${isElim ? "on" : ""}" data-elim="${k}" title="排除选项 (Shift+${k})">✕</button>` : ""}
+      </div>
+    `;
+  });
+
+  let expHtml = "";
+  if (showExp) {
+    const sumCls = res ? res.status : "";
+    const sumTxt = res
+      ? (res.status === "ok" ? "✓ 全对" : (res.status === "miss" ? "△ 漏选（未选全正确答案）" : (res.giveup ? "✗ 不会/直接看答案（已记入错题与重点）" : "✗ 错选（含多选或错项）")))
+      : "背题复盘模式";
+    const cards = ["A","B","C","D","E"].filter(k => q.options[k]).map(k => {
+      const isAns = ans.includes(k);
+      const isSel = sel.includes(k);
+      let badge = "";
+      let cardCls = "exp-card";
+      if (res) {
+        if (isAns && isSel) { badge = `<span class="tag-mini b-ok">已选且正确</span>`; cardCls += " is-ok"; }
+        else if (isAns && !isSel) { badge = `<span class="tag-mini b-miss">你漏选了</span>`; cardCls += " is-miss"; }
+        else if (!isAns && isSel) { badge = `<span class="tag-mini b-err">你误选了</span>`; cardCls += " is-err"; }
+        else { badge = `<span class="tag-mini badge">未选且非答案</span>`; }
+      } else {
+        if (isAns) { badge = `<span class="tag-mini b-ok">标准答案</span>`; cardCls += " is-ok"; }
+      }
+      return `
+        <div class="${cardCls}">
+          <div class="exp-card-head">
+            <span>${k}.</span>
+            ${badge}
+          </div>
+          <div>${escapeHtml(q.explanations[k] || "暂无解析")}</div>
+        </div>
+      `;
+    }).join("");
+
+    const vNote = q.verifyNote ? `<div class="note-box">${escapeHtml(q.verifyNote)}</div>` : "";
+    const tNote = q.textbookNote ? `<div class="tb-box">📘 教材口径提示：${escapeHtml(q.textbookNote)}</div>` : "";
+
+    const curTags = state.errTags[q.id] || [];
+    const tagsHtml = ERR_TAG_OPTIONS.map(tg => `<button class="err-tag ${curTags.includes(tg) ? "on" : ""}" data-etag="${tg}">${tg}</button>`).join("");
+    const noteVal = state.notes[q.id] || "";
+
+    expHtml = `
+      <div class="exp-wrap">
+        <div class="exp-summary ${sumCls}">
+          <span>${sumTxt}</span>
+          <span>标答：<strong>${ans.join("、")}</strong>${isOverride ? "（已手动修改）" : ""} ${res ? `｜ 你的选择：${sel.join("、") || "未选"}` : ""}</span>
+        </div>
+        ${vNote}${tNote}
+        <div class="exp-list">${cards}</div>
+        <div class="meta-editor">
+          <div class="err-tags"><span class="muted">错因标签：</span>${tagsHtml}</div>
+          <textarea data-note="${q.id}" placeholder="跨轮次个人笔记（自动保存）...">${escapeHtml(noteVal)}</textarea>
+        </div>
+      </div>
+    `;
+  }
+
+  card.innerHTML = `
+    <div class="q-head">
+      <div class="badges">
+        <span class="badge">${q.id}</span>
+        <span class="badge ${q.subType === "B" ? "b-b" : (q.type === "A" ? "b-a" : "b-x")}">${q.subType === "B" ? "B型单选" : (q.type === "A" ? "A型单选" : "X型多选")}</span>
+        ${statusBadge}
+        ${histBadge}
+        ${topicHtml}
+      </div>
+      <div class="row-wrap">
+        <button class="btn" data-edit-ans="${q.id}" title="手动修改本题标答">改标答</button>
+        <button class="btn ${isStar ? "b-star" : ""}" data-star="${q.id}" title="收藏为重点 (F)">${isStar ? "★ 重点" : "☆ 重点"}</button>
+      </div>
+    </div>
+    <div class="q-stem">${q.num}. ${escapeHtml(q.q)}</div>
+    <div class="opts">${optsHtml}</div>
+    ${!showExp ? `
+      <div class="q-foot">
+        <span class="muted">已选：<strong>${sel.length ? [...sel].sort().join("、") : "未选"}</strong></span>
+        <div class="row-wrap">
+          ${studyMode === "quiz" ? `<button class="btn" data-giveup="${q.id}" title="不会做，直接记为错题并查看答案与解析">不会/看答案</button>` : ""}
+          <button class="btn btn-p" data-submit="${q.id}" ${sel.length === 0 ? "disabled" : ""}>提交本题</button>
+        </div>
+      </div>
+    ` : (res ? `
+      <div class="q-foot" style="justify-content:flex-end;">
+        <button class="btn" data-redo="${q.id}">重做本题（本轮）</button>
+      </div>
+    ` : "")}
+    ${expHtml}
+  `;
+
+  // Bind events
+  card.addEventListener("click", () => { focusQId = q.id; });
+  card.querySelectorAll("[data-topic]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const t = b.dataset.topic;
+      topicFilter = (topicFilter === t) ? null : t;
+      renderAll();
+    };
+  });
+  card.querySelectorAll("[data-opt]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      if (res || isReview) return;
+      const k = b.dataset.opt;
+      r.drafts[q.id] = r.drafts[q.id] || [];
+      if (q.type === "A") {
+        r.drafts[q.id] = [k];
+      } else {
+        const s = new Set(r.drafts[q.id]);
+        if (s.has(k)) s.delete(k); else s.add(k);
+        r.drafts[q.id] = Array.from(s).sort();
+      }
+      touchState(); renderAll();
+    };
+  });
+  card.querySelectorAll("[data-elim]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const k = b.dataset.elim;
+      const s = new Set(r.elims[q.id] || []);
+      if (s.has(k)) s.delete(k); else s.add(k);
+      r.elims[q.id] = Array.from(s);
+      touchState(); renderAll();
+    };
+  });
+  const giveupBtn = card.querySelector("[data-giveup]");
+  if (giveupBtn) giveupBtn.onclick = (e) => {
+    e.stopPropagation();
+    giveUpQuestion(q.id);
+  };
+  const subBtn = card.querySelector("[data-submit]");
+  if (subBtn) subBtn.onclick = (e) => {
+    e.stopPropagation();
+    submitQuestion(q.id);
+  };
+  const redoBtn = card.querySelector("[data-redo]");
+  if (redoBtn) redoBtn.onclick = (e) => {
+    e.stopPropagation();
+    delete r.results[q.id];
+    touchState(); renderAll();
+  };
+  card.querySelector("[data-star]").onclick = (e) => {
+    e.stopPropagation();
+    const idx = state.stars.indexOf(q.id);
+    if (idx >= 0) state.stars.splice(idx, 1); else state.stars.push(q.id);
+    touchState(); renderAll();
+  };
+  card.querySelector("[data-edit-ans]").onclick = (e) => {
+    e.stopPropagation();
+    openEditAnsModal(q);
+  };
+  card.querySelectorAll("[data-etag]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const tg = b.dataset.etag;
+      const s = new Set(state.errTags[q.id] || []);
+      if (s.has(tg)) s.delete(tg); else s.add(tg);
+      state.errTags[q.id] = Array.from(s);
+      touchState(); renderAll();
+    };
+  });
+  const ta = card.querySelector("[data-note]");
+  if (ta) {
+    ta.oninput = () => {
+      state.notes[q.id] = ta.value;
+      touchState();
+    };
+  }
+  return card;
+}
+
+function giveUpQuestion(qid) {
+  const r = getRound();
+  const q = QUESTIONS.find(x => x.id === qid);
+  if (!q || r.results[qid]) return;
+  r.results[qid] = {
+    sel: [],
+    status: "err",
+    giveup: true,
+    ts: Date.now()
+  };
+  delete r.drafts[qid];
+  r.updatedAt = Date.now();
+  touchState();
+  renderAll();
+}
+
+function submitQuestion(qid) {
+  const r = getRound();
+  const q = QUESTIONS.find(x => x.id === qid);
+  if (!q) return;
+  const picked = r.drafts[qid] || [];
+  if (picked.length === 0) return;
+  r.results[qid] = {
+    sel: [...picked].sort(),
+    status: gradeQuestion(q, picked),
+    ts: Date.now()
+  };
+  delete r.drafts[qid];
+  r.updatedAt = Date.now();
+  touchState();
+  renderAll();
+}
+
+function renderMainArea() {
+  const qa = document.getElementById("quizArea");
+  const sa = document.getElementById("studyArea");
+  const sn = document.getElementById("singleNav");
+
+  if (studyMode === "blanks") {
+    qa.classList.add("hidden"); sn.classList.add("hidden");
+    sa.classList.remove("hidden");
+    const formatBlank = (str) => escapeHtml(str).replace(/\{\{([\s\S]*?)\}\}/g, (_, ans) => `<span class="blank-ans${window._maskBlanks ? " masked" : ""}">${ans}</span>`);
+    sa.innerHTML = `<div class="study-head-bar"><strong>填空题完整版（${BLANKS.length} 题 · 蓝色为填空答案）</strong><button class="btn" id="btnToggleBlanks">${window._maskBlanks ? "显示蓝色答案" : "隐藏答案自测"}</button></div>` +
+      BLANKS.map((line, idx) => `<div class="study-item"><div class="study-a" style="font-size:14.5px;line-height:1.75;"><strong>${idx + 1}. </strong>${formatBlank(line)}</div></div>`).join("");
+    const tb = document.getElementById("btnToggleBlanks");
+    if (tb) tb.onclick = () => { window._maskBlanks = !window._maskBlanks; renderMainArea(); };
+    return;
+  }
+
+  if (studyMode === "terms" || studyMode === "essay") {
+    qa.classList.add("hidden"); sn.classList.add("hidden");
+    sa.classList.remove("hidden");
+    const items = studyMode === "terms" ? TERMS : ESSAYS;
+    sa.innerHTML = `<strong style="display:block;margin-bottom:10px;">${studyMode === "terms" ? "一、名词解释（4 题）" : "三、问答题（2 题）"}</strong>` +
+      items.map((it, idx) => `<div class="study-item"><div class="study-q">${idx + 1}. ${escapeHtml(it.t || it.term || it.q || "")}</div><div class="study-a">${escapeHtml(it.a || it.answer || "")}</div></div>`).join("");
+    return;
+  }
+
+  sa.classList.add("hidden");
+  qa.classList.remove("hidden");
+  qa.innerHTML = "";
+  const list = getVisibleQuestions();
+
+  if (list.length === 0) {
+    qa.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);padding:32px;">当前筛选/模式下暂无题目</div>`;
+    sn.classList.add("hidden");
+    return;
+  }
+
+  if (viewMode === "single") {
+    sn.classList.remove("hidden");
+    let idx = list.findIndex(q => q.id === focusQId);
+    if (idx < 0) { idx = 0; focusQId = list[0].id; }
+    qa.appendChild(buildQuestionCard(list[idx]));
+    document.getElementById("singlePos").textContent = `${idx + 1} / ${list.length}`;
+    document.getElementById("btnPrev").disabled = idx === 0;
+    document.getElementById("btnNext").disabled = idx === list.length - 1;
+  } else {
+    sn.classList.add("hidden");
+    list.forEach(q => qa.appendChild(buildQuestionCard(q)));
+  }
+}
+
+function renderAll() {
+  document.querySelectorAll("#modeSeg [data-mode]").forEach(b => {
+    b.classList.toggle("btn-active", b.dataset.mode === studyMode);
+  });
+  document.getElementById("btnViewToggle").textContent = viewMode === "list" ? "切换单题专注" : "切换整卷列表";
+  renderTopStats();
+  renderMainArea();
+}
+
+function setMode(m) {
+  studyMode = m;
+  renderAll();
+}
+
+// =========================================================================
+// 5. 交互事件与弹窗逻辑
+// =========================================================================
+document.getElementById("btnTheme").onclick = () => {
+  state.theme = state.theme === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", state.theme);
+  touchState();
+};
+
+document.getElementById("modeSeg").onclick = (e) => {
+  const b = e.target.closest("[data-mode]");
+  if (b) setMode(b.dataset.mode);
+};
+
+document.getElementById("btnViewToggle").onclick = () => {
+  viewMode = viewMode === "list" ? "single" : "list";
+  renderAll();
+};
+
+document.getElementById("btnPanelStats").onclick = () => {
+  document.getElementById("statsPanel").classList.toggle("hidden");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
+document.getElementById("btnCloseStats").onclick = () => {
+  document.getElementById("statsPanel").classList.add("hidden");
+};
+document.getElementById("btnClearFilter").onclick = () => {
+  topicFilter = null; renderAll();
+};
+
+document.getElementById("gridFilter").onclick = (e) => {
+  const b = e.target.closest("[data-gf]");
+  if (!b) return;
+  gridFilter = b.dataset.gf;
+  document.querySelectorAll("#gridFilter [data-gf]").forEach(x => x.classList.toggle("btn-active", x === b));
+  renderTopStats();
+};
+
+document.getElementById("btnSubmitAll").onclick = () => {
+  const r = getRound();
+  let count = 0;
+  r.poolIds.forEach(id => {
+    if (!r.results[id] && r.drafts[id] && r.drafts[id].length > 0) {
+      const q = QUESTIONS.find(x => x.id === id);
+      r.results[id] = { sel: [...r.drafts[id]].sort(), status: gradeQuestion(q, r.drafts[id]), ts: Date.now() };
+      delete r.drafts[id];
+      count++;
+    }
+  });
+  if (count > 0) { touchState(); renderAll(); }
+  else alert("当前没有已勾选但未提交的题目。");
+};
+
+document.getElementById("btnPrev").onclick = () => {
+  const list = getVisibleQuestions();
+  const idx = list.findIndex(q => q.id === focusQId);
+  if (idx > 0) { focusQId = list[idx - 1].id; renderAll(); window.scrollTo(0, 0); }
+};
+document.getElementById("btnNext").onclick = () => {
+  const list = getVisibleQuestions();
+  const idx = list.findIndex(q => q.id === focusQId);
+  if (idx < list.length - 1) { focusQId = list[idx + 1].id; renderAll(); window.scrollTo(0, 0); }
+};
+
+// Modals open/close
+document.querySelectorAll("[data-close]").forEach(b => {
+  b.onclick = () => document.getElementById(b.dataset.close).classList.remove("open");
+});
+document.querySelectorAll(".modal-bg").forEach(bg => {
+  bg.addEventListener("click", (e) => { if (e.target === bg) bg.classList.remove("open"); });
+});
+
+// New Round
+document.getElementById("btnNewRound").onclick = () => {
+  document.getElementById("newRoundModal").classList.add("open");
+};
+document.getElementById("btnConfirmNewRound").onclick = () => {
+  const scope = document.querySelector('input[name="rscope"]:checked').value;
+  let ids = QUESTIONS.map(q => q.id);
+  if (scope === "wrong") {
+    ids = QUESTIONS.filter(q => getHistoryStats(q.id).wrongCnt > 0).map(q => q.id);
+  } else if (scope === "x_miss_err") {
+    ids = QUESTIONS.filter(q => q.type === "X" && getHistoryStats(q.id).wrongCnt > 0).map(q => q.id);
+  } else if (scope === "star") {
+    ids = QUESTIONS.filter(q => state.stars.includes(q.id)).map(q => q.id);
+  } else if (scope === "smart") {
+    ids = QUESTIONS.filter(q => {
+      const h = getHistoryStats(q.id);
+      return h.wrongCnt > 0 || state.stars.includes(q.id) || h.consecOk < 2;
+    }).map(q => q.id);
+  }
+  if (ids.length === 0) {
+    alert("该筛选范围内暂时没有符合条件的题目，请换个范围。");
+    return;
+  }
+  const n = state.rounds.length + 1;
+  const nr = makeRound("r" + Date.now(), `第 ${n} 轮`, ids);
+  state.rounds.push(nr);
+  state.activeRoundId = nr.id;
+  focusQId = ids[0];
+  studyMode = "quiz";
+  document.getElementById("newRoundModal").classList.remove("open");
+  touchState(); renderAll(); window.scrollTo(0, 0);
+};
+
+// Edit Single Answer
+function openEditAnsModal(q) {
+  editTargetQId = q.id;
+  document.getElementById("editAnsTitle").textContent = `修改 ${q.id} 标答（${q.type === "A" ? "单选" : "多选"}）`;
+  const cur = getAns(q);
+  const box = document.getElementById("editAnsChecks");
+  box.innerHTML = ["A","B","C","D","E"].filter(k => q.options[k]).map(k => `
+    <label class="round-chip"><input type="${q.type === "A" ? "radio" : "checkbox"}" name="edans" value="${k}" ${cur.includes(k) ? "checked" : ""}> ${k}</label>
+  `).join("");
+  document.getElementById("editAnsModal").classList.add("open");
+}
+document.getElementById("btnSaveSingleAns").onclick = () => {
+  const picked = Array.from(document.querySelectorAll('input[name="edans"]:checked')).map(x => x.value).sort();
+  if (!picked.length) return alert("请至少勾选 1 个正确选项。");
+  state.ansOverrides[editTargetQId] = picked;
+  regradeAll();
+  document.getElementById("editAnsModal").classList.remove("open");
+  touchState(); renderAll();
+};
+
+// Backup / Bulk Answers / Markdown / Clear
+document.getElementById("btnPanelBackup").onclick = () => {
+  document.getElementById("backupModal").classList.add("open");
+};
+document.getElementById("btnExportJson").onclick = () => {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `${STORAGE_KEY}_backup.json`;
+  a.click();
+};
+document.getElementById("importJsonFile").onchange = (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    try {
+      const p = JSON.parse(rd.result);
+      if (!p || !Array.isArray(p.rounds)) throw new Error("格式无效");
+      state = p;
+      regradeAll();
+      touchState(); renderAll();
+      alert("导入成功！");
+    } catch (err) {
+      alert("导入失败：" + err.message);
+    }
+  };
+  rd.readAsText(file);
+};
+document.getElementById("btnApplyBulkAns").onclick = () => {
+  const raw = document.getElementById("bulkAnsInput").value.trim();
+  const tokens = raw.split(/\s+/).filter(Boolean);
+  let ok = 0;
+  tokens.forEach(tok => {
+    const m = tok.match(/^([AX]\d+)[:=：]([A-E]+)$/i);
+    if (m) {
+      const id = m[1].toUpperCase();
+      const q = QUESTIONS.find(x => x.id === id);
+      if (q) {
+        state.ansOverrides[id] = Array.from(new Set(m[2].toUpperCase().split(""))).sort();
+        ok++;
+      }
+    }
+  });
+  regradeAll();
+  touchState(); renderAll();
+  document.getElementById("bulkAnsMsg").textContent = `已更新 ${ok} 题标答`;
+};
+document.getElementById("btnResetAnsOverrides").onclick = () => {
+  state.ansOverrides = {};
+  regradeAll();
+  touchState(); renderAll();
+  document.getElementById("bulkAnsMsg").textContent = "已恢复默认标答";
+};
+
+document.getElementById("btnGenMd").onclick = () => {
+  const lines = [`# 微生物-13章-病毒的基本性状 · 复盘报告`, ""];
+  lines.push("## 各轮战绩");
+  state.rounds.forEach(r => {
+    const d = r.poolIds.filter(id => r.results[id]);
+    const ok = d.filter(id => r.results[id].status === "ok").length;
+    lines.push(`- ${r.name}：${d.length}/${r.poolIds.length} 题，全对 ${ok}（${d.length ? Math.round(ok/d.length*100) : 0}%）`);
+  });
+  lines.push("", "## 错题 / 漏选 / 重点题汇总");
+  QUESTIONS.forEach(q => {
+    const h = getHistoryStats(q.id);
+    const st = state.stars.includes(q.id);
+    const note = state.notes[q.id] || "";
+    const tags = (state.errTags[q.id] || []).join("、");
+    if (h.wrongCnt > 0 || st || note) {
+      lines.push(`- **${q.id}** ${q.q}｜标答：**${getAns(q).join("")}**｜${h.seq.join(" → ") || "未做"}${st ? " ★重点" : ""}${tags ? `｜错因：${tags}` : ""}${note ? `\n  笔记：${note}` : ""}`);
+    }
+  });
+  const md = lines.join("\n");
+  const ta = document.getElementById("mdPreview");
+  ta.value = md; ta.classList.remove("hidden");
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(md).then(() => alert("已复制 Markdown 复盘报告到剪贴板！")).catch(() => { ta.select(); });
+  } else {
+    ta.select();
+  }
+};
+
+document.getElementById("btnAskClear").onclick = () => {
+  document.getElementById("clearConfirmModal").classList.add("open");
+};
+document.getElementById("btnDoClear").onclick = () => {
+  state = emptyState();
+  touchState();
+  document.getElementById("clearConfirmModal").classList.remove("open");
+  document.getElementById("backupModal").classList.remove("open");
+  focusQId = QUESTIONS[0].id;
+  renderAll();
+};
+
+// Sync Pill & Auth Modal
+document.getElementById("syncPill").onclick = () => {
+  if (fb.user) pullCloud();
+  else openAuthModal();
+};
+document.getElementById("btnAuth").onclick = openAuthModal;
+let authMode = "login";
+function setAuthMode(mode) {
+  authMode = mode;
+  document.getElementById("authErr").classList.add("hidden");
+  document.getElementById("authOk").classList.add("hidden");
+  document.getElementById("tabLogin").classList.toggle("btn-active", mode === "login");
+  document.getElementById("tabSignup").classList.toggle("btn-active", mode === "signup");
+  document.getElementById("authResetRow").classList.toggle("hidden", mode !== "login");
+  document.getElementById("btnLoginSubmit").textContent = mode === "login" ? "登录同步" : "注册并登录";
+  document.getElementById("authPass").setAttribute("autocomplete", mode === "login" ? "current-password" : "new-password");
+}
+function formatAuthErr(err) {
+  const map = {
+    "auth/invalid-credential": "邮箱或密码不正确，请检查后再试。",
+    "auth/user-not-found": "该邮箱尚未注册，请切换到「注册新账号」。",
+    "auth/wrong-password": "密码不正确，如忘记可点下方重置密码。",
+    "auth/email-already-in-use": "该邮箱已经注册过，请直接切换到「登录」。",
+    "auth/weak-password": "密码至少需要 6 位。",
+    "auth/invalid-email": "邮箱格式不正确。",
+    "auth/too-many-requests": "操作太频繁，请稍后再试。"
+  };
+  return map[err && err.code] || (err && (err.message || err.code)) || "未知错误";
+}
+document.getElementById("tabLogin").onclick = () => setAuthMode("login");
+document.getElementById("tabSignup").onclick = () => setAuthMode("signup");
+document.getElementById("btnResetPass").onclick = async () => {
+  const errEl = document.getElementById("authErr");
+  const okEl = document.getElementById("authOk");
+  errEl.classList.add("hidden"); okEl.classList.add("hidden");
+  if (!fb.ready) {
+    errEl.textContent = "当前环境无法连接云端，请检查网络后再试。";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  const email = document.getElementById("authEmail").value.trim();
+  if (!email) {
+    errEl.textContent = "请先在上方填写你的邮箱地址。";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  try {
+    await fb.fns.sendPasswordResetEmail(fb.auth, email);
+    okEl.textContent = "重置密码邮件已发送至 " + email + "（请留意垃圾箱）。";
+    okEl.classList.remove("hidden");
+  } catch (err) {
+    errEl.textContent = "发送失败：" + formatAuthErr(err);
+    errEl.classList.remove("hidden");
+  }
+};
+function openAuthModal() {
+  document.getElementById("authErr").classList.add("hidden");
+  document.getElementById("authOk").classList.add("hidden");
+  if (fb.user) {
+    document.getElementById("authTabs").classList.add("hidden");
+    document.getElementById("authForm").classList.add("hidden");
+    document.getElementById("authSignedIn").classList.remove("hidden");
+    document.getElementById("authUserLabel").textContent = fb.user.email || fb.user.uid;
+  } else {
+    setAuthMode("login");
+    document.getElementById("authTabs").classList.remove("hidden");
+    document.getElementById("authForm").classList.remove("hidden");
+    document.getElementById("authSignedIn").classList.add("hidden");
+  }
+  document.getElementById("authModal").classList.add("open");
+}
+document.getElementById("authForm").onsubmit = async (e) => {
+  e.preventDefault();
+  const errEl = document.getElementById("authErr");
+  const okEl = document.getElementById("authOk");
+  errEl.classList.add("hidden"); okEl.classList.add("hidden");
+  if (!fb.ready) {
+    errEl.textContent = "当前环境无法连接 Firebase 云端（离线或网络受限），已自动使用本地存储模式。";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  const email = document.getElementById("authEmail").value.trim();
+  const pass = document.getElementById("authPass").value;
+  const btn = document.getElementById("btnLoginSubmit");
+  btn.disabled = true; btn.textContent = authMode === "login" ? "登录中..." : "注册中...";
+  try {
+    if (authMode === "login") {
+      await fb.fns.signInWithEmailAndPassword(fb.auth, email, pass);
+    } else {
+      await fb.fns.createUserWithEmailAndPassword(fb.auth, email, pass);
+    }
+    document.getElementById("authPass").value = "";
+    document.getElementById("authModal").classList.remove("open");
+  } catch (err) {
+    errEl.textContent = (authMode === "login" ? "登录失败：" : "注册失败：") + formatAuthErr(err);
+    errEl.classList.remove("hidden");
+  } finally {
+    btn.disabled = false; btn.textContent = authMode === "login" ? "登录同步" : "注册并登录";
+  }
+};
+document.getElementById("btnLogout").onclick = async () => {
+  if (fb.ready) await fb.fns.signOut(fb.auth);
+  document.getElementById("authModal").classList.remove("open");
+};
+
+// Desktop Shortcuts
+window.addEventListener("keydown", (e) => {
+  if (document.querySelector(".modal-bg.open")) return;
+  if (["INPUT","TEXTAREA","SELECT"].includes(e.target.tagName)) return;
+  if (studyMode === "terms" || studyMode === "essay") return;
+  const q = QUESTIONS.find(x => x.id === focusQId);
+  if (!q) return;
+  const r = getRound();
+  const k = e.key.toUpperCase();
+  if (["A","B","C","D","E"].includes(k) && q.options[k]) {
+    if (e.shiftKey) {
+      if (!r.results[q.id]) {
+        const s = new Set(r.elims[q.id] || []);
+        if (s.has(k)) s.delete(k); else s.add(k);
+        r.elims[q.id] = Array.from(s);
+        touchState(); renderAll();
+      }
+    } else if (!r.results[q.id] && studyMode !== "review") {
+      r.drafts[q.id] = r.drafts[q.id] || [];
+      if (q.type === "A") r.drafts[q.id] = [k];
+      else {
+        const s = new Set(r.drafts[q.id]);
+        if (s.has(k)) s.delete(k); else s.add(k);
+        r.drafts[q.id] = Array.from(s).sort();
+      }
+      touchState(); renderAll();
+    }
+  } else if (k === "F") {
+    const idx = state.stars.indexOf(q.id);
+    if (idx >= 0) state.stars.splice(idx, 1); else state.stars.push(q.id);
+    touchState(); renderAll();
+  } else if (e.key === "Enter") {
+    if (!r.results[q.id] && (r.drafts[q.id] || []).length) submitQuestion(q.id);
+    else if (viewMode === "single") document.getElementById("btnNext").click();
+  } else if (e.key === "ArrowLeft") {
+    const list = getVisibleQuestions();
+    const idx = list.findIndex(x => x.id === focusQId);
+    if (idx > 0) { focusQId = list[idx-1].id; renderAll(); }
+  } else if (e.key === "ArrowRight") {
+    const list = getVisibleQuestions();
+    const idx = list.findIndex(x => x.id === focusQId);
+    if (idx < list.length - 1) { focusQId = list[idx+1].id; renderAll(); }
+  }
+});
+
+// =========================================================================
+// 6. 首屏立即同步渲染 + 后台非阻塞启动云端同步
+// =========================================================================
+renderAll();
+setTimeout(initFirebaseBackground, 50);
+</script>
+</body>
+</html>
