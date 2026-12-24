@@ -1,0 +1,2835 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="免疫-2章-免疫器官和组织">
+<title>免疫-2章-免疫器官和组织</title>
+<style>
+:root {
+  --bg: #f3f5f9;
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+  --surface-3: #eef2f7;
+  --border: #dfe5ee;
+  --text: #16202e;
+  --muted: #64748b;
+  --primary: #2563eb;
+  --primary-h: #1d4ed8;
+  --primary-soft: #eff6ff;
+  --ok: #15803d;
+  --ok-bg: #dcfce7;
+  --ok-bd: #86efac;
+  --miss: #b45309;
+  --miss-bg: #fef3c7;
+  --miss-bd: #fcd34d;
+  --err: #b91c1c;
+  --err-bg: #fee2e2;
+  --err-bd: #fca5a5;
+  --star: #ca8a04;
+  --star-bg: #fef9c3;
+  --info: #1d4ed8;
+  --info-bg: #dbeafe;
+  --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+  --r: 12px;
+  --rs: 8px;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+}
+[data-theme="dark"] {
+  --bg: #0f141c;
+  --surface: #171f2b;
+  --surface-2: #1c2635;
+  --surface-3: #222e40;
+  --border: #2c3a4f;
+  --text: #e6ecf5;
+  --muted: #93a4bc;
+  --primary: #3b82f6;
+  --primary-h: #60a5fa;
+  --primary-soft: #172a4a;
+  --ok: #4ade80;
+  --ok-bg: #112e1d;
+  --ok-bd: #1f5c37;
+  --miss: #fbbf24;
+  --miss-bg: #31250c;
+  --miss-bd: #6b4e16;
+  --err: #f87171;
+  --err-bg: #36171a;
+  --err-bd: #70292f;
+  --star: #facc15;
+  --star-bg: #332a0c;
+  --info: #60a5fa;
+  --info-bg: #162b4d;
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  font-size: 14px;
+  padding-bottom: calc(36px + env(safe-area-inset-bottom));
+}
+.topbar {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding-top: env(safe-area-inset-top);
+}
+.topbar-in {
+  max-width: 1020px; margin: 0 auto;
+  padding: 8px 14px 6px;
+}
+.top-row1 {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+}
+.brand-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+.title { font-size: 15px; font-weight: 700; white-space: nowrap; }
+.sync-pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 11px; color: var(--muted);
+  background: var(--surface-3); border: 1px solid var(--border);
+  padding: 2px 9px; border-radius: 999px; cursor: pointer;
+  white-space: nowrap;
+}
+.sync-pill.ok { color: var(--ok); border-color: var(--ok-bd); background: var(--ok-bg); }
+.sync-pill.err { color: var(--err); border-color: var(--err-bd); background: var(--err-bg); }
+.sync-pill.syncing { color: var(--miss); border-color: var(--miss-bd); background: var(--miss-bg); }
+.top-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.prog-track {
+  height: 4px; background: var(--surface-3); border-radius: 99px;
+  overflow: hidden; margin: 7px 0 6px;
+}
+.prog-fill {
+  height: 100%; background: var(--primary); width: 0%; transition: width .2s;
+}
+.top-row2 {
+  display: flex; flex-direction: column; align-items: stretch; gap: 6px;
+}
+.top-subrow {
+  display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
+}
+.seg { display: contents; }
+.top-row2 .btn { padding: 4px 8px; font-size: 12px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  padding: 5px 10px; border-radius: var(--rs);
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--text); font-size: 12px; font-weight: 600;
+  cursor: pointer; font-family: inherit; white-space: nowrap;
+  transition: background .12s, border-color .12s;
+}
+.btn:hover:not(:disabled) { background: var(--surface-3); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn-p { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn-p:hover:not(:disabled) { background: var(--primary-h); }
+.btn-d { color: var(--err); border-color: var(--err-bd); background: var(--err-bg); }
+.btn-active { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn-icon { padding: 5px 7px; }
+.container { max-width: 1020px; margin: 0 auto; padding: 14px; display: flex; flex-direction: column; gap: 14px; }
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); box-shadow: var(--shadow); padding: 16px;
+}
+.q-card { padding: 16px; }
+.q-head {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 8px; margin-bottom: 8px; flex-wrap: wrap;
+}
+.badges { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.badge {
+  font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+  background: var(--surface-3); color: var(--muted); border: 1px solid var(--border);
+}
+.b-a { background: var(--info-bg); color: var(--info); border-color: transparent; }
+.b-x { background: #ede9fe; color: #6d28d9; border-color: transparent; }
+[data-theme="dark"] .b-x { background: #2e1d52; color: #c4b5fd; }
+.b-ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+.b-miss { background: var(--miss-bg); color: var(--miss); border-color: var(--miss-bd); }
+.b-err { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); }
+.b-star { background: var(--star-bg); color: var(--star); border-color: var(--miss-bd); }
+.b-topic { font-weight: 500; cursor: pointer; }
+.b-topic:hover { border-color: var(--primary); color: var(--primary); }
+.q-stem { font-size: 16px; font-weight: 600; margin: 4px 0 12px; line-height: 1.5; }
+.opts { display: flex; flex-direction: column; gap: 8px; }
+.opt-row { display: flex; align-items: stretch; gap: 6px; }
+.opt-btn {
+  flex: 1; text-align: left; display: flex; align-items: flex-start; gap: 10px;
+  padding: 10px 12px; border-radius: var(--rs);
+  border: 1.5px solid var(--border); background: var(--surface);
+  color: var(--text); font-size: 14px; line-height: 1.45;
+  cursor: pointer; font-family: inherit;
+}
+.opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--surface-2); }
+.opt-btn.sel { border-color: var(--primary); background: var(--primary-soft); }
+.opt-btn.elim .opt-txt { text-decoration: line-through; opacity: .45; }
+.opt-btn.c-ok { border-color: var(--ok-bd); background: var(--ok-bg); }
+.opt-btn.c-err { border-color: var(--err-bd); background: var(--err-bg); }
+.opt-btn.c-miss { border-color: var(--miss-bd); background: var(--miss-bg); border-style: dashed; }
+.opt-k {
+  width: 24px; height: 24px; border-radius: 6px; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700;
+  background: var(--surface-3); border: 1px solid var(--border); color: var(--text);
+}
+.opt-btn.sel .opt-k { background: var(--primary); color: #fff; border-color: var(--primary); }
+.opt-btn.c-ok .opt-k { background: var(--ok); color: #fff; border-color: var(--ok); }
+.opt-btn.c-err .opt-k { background: var(--err); color: #fff; border-color: var(--err); }
+.opt-btn.c-miss .opt-k { background: var(--miss); color: #fff; border-color: var(--miss); }
+.elim-btn {
+  width: 34px; border-radius: var(--rs); border: 1px solid var(--border);
+  background: var(--surface-2); color: var(--muted); cursor: pointer;
+  font-size: 12px; font-weight: 700; flex-shrink: 0;
+}
+.elim-btn.on { background: var(--surface-3); color: var(--text); border-color: var(--muted); }
+.q-foot {
+  margin-top: 12px; display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; flex-wrap: wrap;
+}
+.exp-wrap {
+  margin-top: 14px; border-top: 1px dashed var(--border); padding-top: 12px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.exp-summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  padding: 8px 12px; border-radius: var(--rs); font-size: 13px; font-weight: 600;
+  background: var(--surface-2); border: 1px solid var(--border);
+}
+.exp-summary.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+.exp-summary.miss { background: var(--miss-bg); color: var(--miss); border-color: var(--miss-bd); }
+.exp-summary.err { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); }
+.note-box {
+  font-size: 12px; padding: 8px 10px; border-radius: var(--rs);
+  background: var(--miss-bg); color: var(--miss); border: 1px solid var(--miss-bd);
+}
+.tb-box {
+  font-size: 12px; padding: 8px 10px; border-radius: var(--rs);
+  background: var(--info-bg); color: var(--info); border: 1px solid var(--border);
+}
+.exp-list { display: flex; flex-direction: column; gap: 6px; }
+.exp-card {
+  padding: 9px 11px; border-radius: var(--rs);
+  border: 1px solid var(--border); background: var(--surface-2);
+  font-size: 13px; line-height: 1.5;
+}
+.exp-card.is-ok { border-left: 4px solid var(--ok); }
+.exp-card.is-err { border-left: 4px solid var(--err); }
+.exp-card.is-miss { border-left: 4px solid var(--miss); }
+.exp-card-head {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 3px; font-weight: 700;
+}
+.tag-mini {
+  font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 99px;
+}
+.meta-editor {
+  margin-top: 8px; padding: 10px; border-radius: var(--rs);
+  background: var(--surface-2); border: 1px solid var(--border);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.err-tags { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.err-tag {
+  font-size: 11px; padding: 3px 8px; border-radius: 99px;
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--muted); cursor: pointer;
+}
+.err-tag.on { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); font-weight: 700; }
+textarea, input[type="text"], input[type="email"], input[type="password"], select {
+  font-family: inherit; font-size: 13px; color: var(--text);
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--rs); padding: 7px 10px;
+}
+textarea { width: 100%; resize: vertical; min-height: 54px; }
+.grid-nav {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 6px;
+}
+.cell {
+  height: 36px; border-radius: 7px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); font-size: 11px; font-weight: 700;
+  cursor: pointer; position: relative; display: flex; align-items: center; justify-content: center;
+}
+.cell.cur { outline: 2px solid var(--primary); outline-offset: 1px; }
+.cell.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+.cell.miss { background: var(--miss-bg); color: var(--miss); border-color: var(--miss-bd); }
+.cell.err { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); }
+.cell.star::after {
+  content: "★"; position: absolute; top: -4px; right: 1px; font-size: 9px; color: var(--star);
+}
+.stats-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px;
+}
+.stat-box {
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: var(--rs); padding: 8px 10px; text-align: center;
+}
+.stat-v { font-size: 18px; font-weight: 700; }
+.stat-l { font-size: 11px; color: var(--muted); }
+.topic-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 6px 8px; border-radius: var(--rs); border: 1px solid var(--border);
+  background: var(--surface-2); font-size: 12px; cursor: pointer;
+}
+.topic-row:hover { border-color: var(--primary); }
+.round-chip {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px;
+  border-radius: var(--rs); border: 1px solid var(--border); background: var(--surface-2);
+  font-size: 12px; cursor: pointer;
+}
+.round-chip.active { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); font-weight: 700; }
+.single-nav {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 14px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r);
+}
+.study-item {
+  border: 1px solid var(--border); border-radius: var(--rs);
+  padding: 12px; background: var(--surface-2); margin-bottom: 8px;
+}
+.study-q { font-weight: 700; font-size: 14px; margin-bottom: 6px; }
+.study-a { font-size: 13px; white-space: pre-line; color: var(--text); }
+.modal-bg {
+  position: fixed; inset: 0; background: rgba(0, 0, 0, 0.5);
+  display: none; align-items: center; justify-content: center; padding: 14px; z-index: 100;
+}
+.modal-bg.open { display: flex; }
+.modal {
+  width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 18px; box-shadow: 0 20px 50px rgba(0,0,0,0.28);
+}
+.modal h3 { margin: 0 0 8px; font-size: 16px; }
+.modal-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+.hidden { display: none !important; }
+.muted { color: var(--muted); font-size: 12px; }
+.row-wrap { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+@media (max-width: 640px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .q-stem { font-size: 15px; }
+  .opt-btn { font-size: 13.5px; padding: 9px 10px; }
+  .card, .q-card { padding: 12px; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="top-row1">
+      <div class="brand-wrap">
+        <a class="btn" href="./index.html" style="text-decoration:none;padding:4px 9px;font-size:12px;" title="返回刷题总目录">← 目录</a>
+        <span class="title">免疫-2章-免疫器官和组织</span>
+        <span class="sync-pill" id="syncPill" title="点击重试同步或查看状态">📱 已暂存本地</span>
+        <span class="badge" id="roundBadge">第 1 轮 · 0/42</span>
+      </div>
+      <div class="top-actions">
+        <button class="btn btn-icon" id="btnTheme" title="切换浅色/深色模式" aria-label="切换主题">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <button class="btn" id="btnAuth">云端登录</button>
+      </div>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+    <div class="top-row2">
+      <div class="top-subrow">
+        <button class="btn" id="btnPanelStats" style="border-color:var(--primary);color:var(--primary);">题卡</button>
+        <div class="seg" id="modeSeg">
+          <button class="btn btn-active" data-mode="quiz">刷题</button>
+          <button class="btn" data-mode="review">背题复盘</button>
+          <button class="btn" data-mode="focus">错题与重点</button>
+          <button class="btn" data-mode="terms">名解(4)</button>
+          <button class="btn" data-mode="essay">问答(3)</button>
+        </div>
+      </div>
+      <div class="top-subrow">
+        <button class="btn btn-p" id="btnNewRound">+ 新一轮</button>
+        <button class="btn" id="btnSubmitAll">整卷交卷</button>
+        <button class="btn" id="btnViewToggle">切换单题专注</button>
+        <button class="btn" id="btnPanelBackup">备份/数据</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- Collapsible Filter Banner -->
+  <div class="card hidden" id="filterBanner" style="padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+    <span id="filterBannerText" style="font-size:13px;font-weight:600;"></span>
+    <button class="btn" id="btnClearFilter">清除筛选</button>
+  </div>
+
+  <!-- Stats & Navigation Grid Panel -->
+  <section class="card" id="statsPanel">
+    <div class="row-wrap" style="justify-content:space-between;margin-bottom:10px;">
+      <strong>轮次对比与历史快照</strong>
+      <button class="btn" id="btnCloseStats">收起</button>
+    </div>
+    <div class="row-wrap" id="roundsBar" style="margin-bottom:12px;"></div>
+    <div class="stats-grid">
+      <div class="stat-box"><div class="stat-v" id="stDone">0/42</div><div class="stat-l">本轮已交</div></div>
+      <div class="stat-box"><div class="stat-v" id="stAcc">-</div><div class="stat-l">本轮全对率</div></div>
+      <div class="stat-box"><div class="stat-v" id="stMiss" style="color:var(--miss);">0</div><div class="stat-l">漏选(X型)</div></div>
+      <div class="stat-box"><div class="stat-v" id="stErr" style="color:var(--err);">0</div><div class="stat-l">错选/多选</div></div>
+    </div>
+    <div style="margin-bottom:10px;">
+      <div class="row-wrap" style="justify-content:space-between;margin-bottom:6px;">
+        <strong style="font-size:13px;">题卡导航宫格（点击跳题）</strong>
+        <div class="row-wrap" id="gridFilter">
+          <button class="btn btn-active" data-gf="all">全部</button>
+          <button class="btn" data-gf="A">A型</button>
+          <button class="btn" data-gf="X">X型</button>
+          <button class="btn" data-gf="unanswered">未做</button>
+          <button class="btn" data-gf="wrong">错/漏</button>
+          <button class="btn" data-gf="star">重点</button>
+        </div>
+      </div>
+      <div class="grid-nav" id="gridNav"></div>
+    </div>
+    <div>
+      <strong style="font-size:13px;display:block;margin-bottom:6px;">考点薄弱分析（点击筛选该考点题目）</strong>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px;" id="topicStats"></div>
+    </div>
+  </section>
+
+  <!-- Quiz / Review Container -->
+  <div id="quizArea" style="display:flex;flex-direction:column;gap:12px;"></div>
+
+  <!-- Single View Footer Nav -->
+  <div class="single-nav hidden" id="singleNav">
+    <button class="btn" id="btnPrev">← 上一题</button>
+    <span class="muted" id="singlePos" style="font-weight:700;">1 / 42</span>
+    <button class="btn btn-p" id="btnNext">下一题 →</button>
+  </div>
+
+  <!-- Study Area (名词解释 & 问答题) -->
+  <section class="card hidden" id="studyArea"></section>
+
+  <div class="muted" style="text-align:center;padding:6px 0;">
+    快捷键：<code>A–E</code> 选择 · <code>Shift+A–E</code> 排除 · <code>Enter</code> 提交/下一题 · <code>←/→</code> 切题 · <code>F</code> 标为重点
+  </div>
+</main>
+
+<!-- Modal: Start New Round -->
+<div class="modal-bg" id="newRoundModal">
+  <div class="modal">
+    <h3>开启新一轮复习（保留全部历史记录）</h3>
+    <p class="muted">之前各轮的作答、正确率快照、错因与笔记都会完整保留。请选择本轮刷题范围：</p>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;" id="scopeOpts">
+      <label class="round-chip"><input type="radio" name="rscope" value="all" checked> 全卷重刷（42 题）</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="wrong"> 仅刷错题（历史错过或上一轮未全对）</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="x_miss_err"> 仅刷 X 型漏选或错选题</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="star"> 仅刷重点收藏题</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="smart"> 智能复盘池（错题 + 重点 + 尚未连对2次）</label>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" data-close="newRoundModal">取消</button>
+      <button class="btn btn-p" id="btnConfirmNewRound">开始新轮次</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Backup / Data / Bulk Answer / Clear -->
+<div class="modal-bg" id="backupModal">
+  <div class="modal">
+    <h3>备份、标答校对与数据管理</h3>
+    <div style="display:flex;flex-direction:column;gap:12px;margin-top:10px;">
+      <div style="padding:10px;border:1px solid var(--border);border-radius:var(--rs);background:var(--surface-2);">
+        <strong style="font-size:13px;">进度备份（JSON）</strong>
+        <div class="row-wrap" style="margin-top:8px;">
+          <button class="btn" id="btnExportJson">导出 JSON 备份</button>
+          <label class="btn" style="margin:0;">导入 JSON 备份<input type="file" id="importJsonFile" accept=".json" class="hidden"></label>
+        </div>
+      </div>
+
+      <div style="padding:10px;border:1px solid var(--border);border-radius:var(--rs);background:var(--surface-2);">
+        <strong style="font-size:13px;">Markdown 复盘报告</strong>
+        <div class="row-wrap" style="margin-top:8px;">
+          <button class="btn btn-p" id="btnGenMd">一键复制复盘报告</button>
+        </div>
+        <textarea id="mdPreview" class="hidden" style="margin-top:8px;min-height:110px;" readonly></textarea>
+      </div>
+
+      <div style="padding:10px;border:1px solid var(--border);border-radius:var(--rs);background:var(--surface-2);">
+        <strong style="font-size:13px;">批量粘贴标答（校对书后答案）</strong>
+        <div class="muted" style="margin:4px 0;">格式示例：<code>A1:B A2:D X3:ABDE</code>（空格或换行分隔，留空不改）</div>
+        <textarea id="bulkAnsInput" placeholder="例如：&#10;A26:E&#10;X3:ABDE&#10;X18:ABCD"></textarea>
+        <div class="row-wrap" style="margin-top:6px;">
+          <button class="btn" id="btnApplyBulkAns">应用批量标答</button>
+          <button class="btn" id="btnResetAnsOverrides">恢复默认标答</button>
+          <span class="muted" id="bulkAnsMsg"></span>
+        </div>
+      </div>
+
+      <div style="padding:10px;border:1px solid var(--err-bd);border-radius:var(--rs);background:var(--err-bg);">
+        <strong style="font-size:13px;color:var(--err);">危险区域（彻底抹除，与「开启新一轮」不同）</strong>
+        <div class="muted" style="margin:4px 0 8px;">仅当你确定要删除全部轮次、错题、笔记与收藏时使用。</div>
+        <button class="btn btn-d" id="btnAskClear">清空作答记录</button>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" data-close="backupModal">关闭</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Double-Confirm Clear -->
+<div class="modal-bg" id="clearConfirmModal">
+  <div class="modal">
+    <h3 style="color:var(--err);">二次确认：清空全部作答记录</h3>
+    <p class="muted">此操作会永久清空本套题所有轮次的历史快照、作答、错因标签与个人笔记，无法撤销。如只是想重刷，请点取消并改用「+ 新一轮」。</p>
+    <div class="modal-foot">
+      <button class="btn" data-close="clearConfirmModal">取消</button>
+      <button class="btn btn-d" id="btnDoClear">确定彻底清空</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Manual Edit Answer for Single Question -->
+<div class="modal-bg" id="editAnsModal">
+  <div class="modal">
+    <h3 id="editAnsTitle">修改标答</h3>
+    <p class="muted">对照书后参考答案勾选本题正确选项，保存后将立即按新标答重新判分。</p>
+    <div class="row-wrap" id="editAnsChecks" style="margin:10px 0;"></div>
+    <div class="modal-foot">
+      <button class="btn" data-close="editAnsModal">取消</button>
+      <button class="btn btn-p" id="btnSaveSingleAns">保存标答</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Cloud Auth (Login / Register / Password Reset) -->
+<div class="modal-bg" id="authModal">
+  <div class="modal">
+    <h3 id="authTitle">云端同步账号</h3>
+    <p class="muted" id="authDesc">登录或免费注册邮箱账号，实现手机与电脑跨设备云端同步（每人进度完全独立、互不可见）。未登录也可离线完整使用。</p>
+    <div id="authErr" class="note-box hidden" style="margin-bottom:10px;background:var(--err-bg);color:var(--err);border-color:var(--err-bd);"></div>
+    <div id="authOk" class="note-box hidden" style="margin-bottom:10px;background:var(--ok-bg);color:var(--ok);border-color:var(--ok-bd);"></div>
+    <div id="authTabs" class="seg" style="margin-bottom:12px;">
+      <button type="button" class="btn btn-active" id="tabLogin">登录</button>
+      <button type="button" class="btn" id="tabSignup">注册新账号</button>
+    </div>
+    <form id="authForm">
+      <div style="margin-bottom:8px;">
+        <div class="muted" style="margin-bottom:3px;">邮箱</div>
+        <input type="email" id="authEmail" required style="width:100%;" placeholder="your@email.com" autocomplete="email">
+      </div>
+      <div style="margin-bottom:6px;">
+        <div class="muted" style="margin-bottom:3px;">密码</div>
+        <input type="password" id="authPass" required minlength="6" style="width:100%;" placeholder="至少 6 位" autocomplete="current-password">
+      </div>
+      <div id="authResetRow" style="text-align:right;margin-bottom:10px;">
+        <button type="button" id="btnResetPass" style="background:none;border:none;color:var(--pri);font-size:12px;cursor:pointer;padding:2px 0;">忘记密码？发送重置邮件</button>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" data-close="authModal">取消</button>
+        <button type="submit" class="btn btn-p" id="btnLoginSubmit">登录同步</button>
+      </div>
+    </form>
+    <div id="authSignedIn" class="hidden">
+      <div class="tb-box" style="margin-bottom:10px;">当前已登录：<strong id="authUserLabel"></strong></div>
+      <div class="modal-foot">
+        <button class="btn" data-close="authModal">关闭</button>
+        <button class="btn btn-d" id="btnLogout">退出登录</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// =========================================================================
+// 1. 独立题库区（QUESTIONS）— 方便后续核对、勘误或追加
+// =========================================================================
+const STORAGE_KEY = "quiz_immunology_ch02_ax_v1";
+const APP_ID = "med-quiz-ch02";
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyB-cPNJswjxIxMDrpO90zhWvgZi35LtHH0",
+  authDomain: "homework-1ed6a.firebaseapp.com",
+  projectId: "homework-1ed6a",
+  storageBucket: "homework-1ed6a.firebasestorage.app",
+  messagingSenderId: "30011273248",
+  appId: "1:30011273248:web:e80a38bb0e2bf5006fcc45",
+  measurementId: "G-1MVZ40WLJB"
+};
+
+const QUESTIONS = [
+  {
+    "id": "A1",
+    "num": 1,
+    "type": "A",
+    "q": "中枢免疫器官是",
+    "options": {
+      "A": "T细胞分化成熟的部位",
+      "B": "B细胞分化成熟的部位",
+      "C": "T细胞和B细胞分化成熟的部位",
+      "D": "B细胞聚集和启动免疫应答的部位",
+      "E": "免疫细胞发生、分化、发育和成熟的部位"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "中枢免疫器官",
+      "基本概念"
+    ],
+    "explanations": {
+      "A": "胸腺是T细胞分化成熟的部位，但这仅涵盖中枢免疫器官功能的一部分，不够全面。",
+      "B": "骨髓（禽类为法氏囊/腔上囊）是B细胞分化成熟的部位，同样只是中枢免疫器官功能的一部分。",
+      "C": "中枢免疫器官不仅支持T、B细胞分化成熟，还包括各类血细胞及NK细胞等固有免疫细胞的发生、分化与发育。",
+      "D": "淋巴细胞聚集定居、接受抗原刺激并启动免疫应答的部位是外周免疫器官（次级淋巴器官），而非中枢免疫器官。",
+      "E": "正确。中枢免疫器官又称初级淋巴器官，是各类免疫细胞发生、分化、发育和成熟的场所，哺乳动物包括骨髓和胸腺。"
+    }
+  },
+  {
+    "id": "A2",
+    "num": 2,
+    "type": "A",
+    "q": "哺乳动物的中枢免疫器官包括",
+    "options": {
+      "A": "胸腺和骨髓",
+      "B": "淋巴结和脾脏",
+      "C": "腔上囊和胸腺",
+      "D": "骨髓和黏膜相关淋巴组织",
+      "E": "扁桃体、骨髓、淋巴结"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "中枢免疫器官",
+      "组成"
+    ],
+    "explanations": {
+      "A": "正确。人及其他哺乳动物的中枢免疫器官包括骨髓和胸腺。",
+      "B": "淋巴结和脾脏属于外周免疫器官（次级淋巴器官）。",
+      "C": "腔上囊（法氏囊）是鸟类/禽类特有的中枢免疫器官（B细胞发育场所），哺乳动物无此器官。",
+      "D": "黏膜相关淋巴组织（MALT）属于外周免疫器官，不属于中枢免疫器官。",
+      "E": "扁桃体（属MALT）和淋巴结均为外周免疫器官，只有骨髓是中枢免疫器官。"
+    }
+  },
+  {
+    "id": "A3",
+    "num": 3,
+    "type": "A",
+    "q": "人类淋巴细胞发生、发育、分化成熟的场所是",
+    "options": {
+      "A": "胸腺和淋巴结",
+      "B": "胸腺和脾脏",
+      "C": "骨髓和黏膜免疫系统",
+      "D": "骨髓和胸腺",
+      "E": "淋巴结和脾脏"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "中枢免疫器官",
+      "淋巴细胞发育"
+    ],
+    "explanations": {
+      "A": "淋巴结是外周免疫器官，是成熟淋巴细胞定居和发生免疫应答的场所，并非分化成熟场所。",
+      "B": "脾脏是人体最大的外周免疫器官，不负责淋巴细胞的中枢分化成熟。",
+      "C": "黏膜免疫系统（MALT）属于外周免疫器官，主要介导黏膜局部免疫应答。",
+      "D": "正确。人类淋巴细胞均起源于骨髓造血干细胞，B细胞和NK细胞在骨髓分化成熟，T细胞迁移至胸腺分化成熟，故场所为骨髓和胸腺。",
+      "E": "淋巴结和脾脏均为外周免疫器官。"
+    }
+  },
+  {
+    "id": "A4",
+    "num": 4,
+    "type": "A",
+    "q": "机体骨髓缺陷时",
+    "options": {
+      "A": "细胞免疫功能正常，体液免疫功能缺陷",
+      "B": "细胞免疫功能缺陷，体液免疫功能正常",
+      "C": "胸腺发育不良，脾脏淋巴滤泡发育正常",
+      "D": "胸腺发育正常，脾脏淋巴滤泡发育不良",
+      "E": "细胞免疫功能缺乏，体液免疫功能缺陷"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "骨髓功能",
+      "免疫缺陷机制"
+    ],
+    "explanations": {
+      "A": "骨髓是造血干细胞（HSC）所在处，T细胞前体也起源于骨髓，因此骨髓缺陷时细胞免疫不可能正常。",
+      "B": "骨髓既是B细胞起源地也是其分化成熟场所，骨髓缺陷时体液免疫必然严重缺陷。",
+      "C": "骨髓缺陷导致B细胞缺乏，脾脏淋巴滤泡（B细胞区）发育不良而非正常。",
+      "D": "骨髓无法提供迁移至胸腺的前体T细胞，胸腺发育也会受累。",
+      "E": "正确。骨髓是各类血细胞及免疫细胞（包括T、B细胞前体）的共同发源地，也是B细胞分化成熟场所；骨髓缺陷会同时导致T细胞和B细胞生成障碍，表现为细胞免疫与体液免疫联合缺陷。"
+    }
+  },
+  {
+    "id": "A5",
+    "num": 5,
+    "type": "A",
+    "q": "机体再次体液免疫应答发生的主要部位是",
+    "options": {
+      "A": "骨髓",
+      "B": "淋巴结",
+      "C": "胸腺",
+      "D": "脾脏",
+      "E": "黏膜相关淋巴组织"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "骨髓功能",
+      "再次体液免疫应答"
+    ],
+    "explanations": {
+      "A": "正确。骨髓不仅是中枢免疫器官，也是发生再次体液免疫应答并持久产生高亲和力抗体（主要由迁入骨髓的长寿浆细胞分泌）的主要部位。",
+      "B": "淋巴结是外周抗原引发初次体液免疫应答及生发中心形成的重要场所，但不是再次体液应答持久产抗体的最主要部位。",
+      "C": "胸腺是T细胞分化成熟的中枢免疫器官，不参与抗体产生。",
+      "D": "脾脏是血源性抗原引发免疫应答的主要部位，同样不是再次体液应答持久产抗体的最主要场所。",
+      "E": "MALT主要介导黏膜局部免疫应答并产生SIgA。"
+    }
+  },
+  {
+    "id": "A6",
+    "num": 6,
+    "type": "A",
+    "q": "切除胸腺的新生鼠的淋巴结中缺乏何种细胞",
+    "options": {
+      "A": "巨噬细胞",
+      "B": "B淋巴细胞",
+      "C": "T淋巴细胞",
+      "D": "干细胞",
+      "E": "粒细胞"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "胸腺功能",
+      "新生期胸腺切除"
+    ],
+    "explanations": {
+      "A": "巨噬细胞由骨髓单核细胞系分化而来，不依赖胸腺发育。",
+      "B": "B淋巴细胞在骨髓中分化成熟，新生期切除胸腺不直接影响B细胞的生成与浅皮质区定居。",
+      "C": "正确。胸腺是T细胞（尤其是αβT细胞）分化成熟的必需场所，新生期切除胸腺后，外周淋巴结深皮质区（胸腺依赖区）显著缺乏T淋巴细胞。",
+      "D": "造血干细胞位于骨髓，与胸腺切除无直接缺失关系。",
+      "E": "粒细胞在骨髓髓系分化成熟，不受胸腺切除直接影响。"
+    }
+  },
+  {
+    "id": "A7",
+    "num": 7,
+    "type": "A",
+    "q": "动物新生期切除胸腺的后果是",
+    "options": {
+      "A": "细胞免疫功能缺陷，体液免疫功能正常",
+      "B": "细胞免疫功能正常，体液免疫功能缺陷",
+      "C": "细胞和体液免疫功能均不受影响",
+      "D": "细胞免疫功能缺陷，体液免疫功能受损",
+      "E": "机体造血和免疫功能均有损害"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "胸腺功能",
+      "新生期胸腺切除"
+    ],
+    "explanations": {
+      "A": "易错干扰项！虽然B细胞在骨髓成熟，但绝大多数蛋白质抗原（TD-Ag）诱导体液免疫应答必须依赖辅助性T细胞（Th）辅助，因此缺T细胞后体液免疫并非“正常”，而是明显受损。",
+      "B": "新生期切除胸腺最直接受累的是T细胞介导的细胞免疫，不可能正常。",
+      "C": "新生期外周T细胞库尚未建立，切除胸腺会造成严重免疫障碍。",
+      "D": "正确。切除胸腺导致成熟T细胞缺乏，一方面直接引起细胞免疫功能缺陷，另一方面因缺乏Th细胞辅助，对TD-Ag的体液免疫应答也显著受损（仅对TI-Ag仍有部分体液应答）。",
+      "E": "造血功能主要由骨髓承担，新生期切除胸腺不损害骨髓造血。"
+    }
+  },
+  {
+    "id": "A8",
+    "num": 8,
+    "type": "A",
+    "q": "DiGeorge综合征患儿缺乏",
+    "options": {
+      "A": "T细胞",
+      "B": "B细胞",
+      "C": "T细胞和B细胞",
+      "D": "巨噬细胞",
+      "E": "树突状细胞"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "胸腺功能",
+      "DiGeorge综合征"
+    ],
+    "explanations": {
+      "A": "正确。DiGeorge综合征为先天性胸腺发育不全（22q11.2微缺失导致第3、4咽囊发育障碍），患儿因缺乏胸腺微环境而表现为T细胞发育障碍和细胞免疫缺陷。",
+      "B": "患儿骨髓正常，B细胞数量通常正常或仅轻度变化（但因缺Th辅助，TD-Ag抗体应答可受影响）。",
+      "C": "同时缺乏T、B细胞的是重症联合免疫缺陷病（SCID），而非典型的DiGeorge综合征。",
+      "D": "巨噬细胞在骨髓髓系分化成熟，不受胸腺发育不全直接影响。",
+      "E": "树突状细胞主要源自骨髓前体，不是DiGeorge综合征的特征性缺失细胞。"
+    }
+  },
+  {
+    "id": "A9",
+    "num": 9,
+    "type": "A",
+    "q": "中枢免疫器官与外周免疫器官的区别是",
+    "options": {
+      "A": "中枢免疫器官是T细胞分化成熟的部位",
+      "B": "外周免疫器官是B细胞分化成熟的场所",
+      "C": "中枢免疫器官是免疫细胞分化成熟的部位，而外周免疫器官是免疫细胞分布、定居及发生免疫应答的场所",
+      "D": "外周免疫器官是T细胞分化成熟的场所",
+      "E": "中枢免疫器官是B细胞分化成熟的场所"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "中枢免疫器官",
+      "外周免疫器官",
+      "功能对比"
+    ],
+    "explanations": {
+      "A": "仅提及中枢免疫器官中的胸腺功能，未对比外周免疫器官，表述片面。",
+      "B": "错误，B细胞在骨髓（中枢免疫器官）分化成熟，而非外周免疫器官。",
+      "C": "正确。准确概括了两者的本质分工：中枢免疫器官负责免疫细胞的发生、分化与成熟，外周免疫器官负责成熟免疫细胞的定居及接受抗原刺激发生免疫应答。",
+      "D": "错误，T细胞在胸腺（中枢免疫器官）分化成熟。",
+      "E": "仅提及骨髓对B细胞的作用，未体现中枢与外周的区别。"
+    }
+  },
+  {
+    "id": "A10",
+    "num": 10,
+    "type": "A",
+    "q": "人体成熟免疫细胞定居、发生免疫应答的场所是",
+    "options": {
+      "A": "骨髓和淋巴结",
+      "B": "肝脏和脾脏",
+      "C": "胸腺和骨髓",
+      "D": "外周淋巴器官",
+      "E": "腔上囊和骨髓"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "外周免疫器官",
+      "基本概念"
+    ],
+    "explanations": {
+      "A": "骨髓是中枢免疫器官，虽可发生再次体液免疫应答，但成熟免疫细胞主要定居和初次应答的场所统称为外周淋巴器官。",
+      "B": "肝脏不是经典的免疫器官（仅在胚胎期造血）。",
+      "C": "胸腺和骨髓属于中枢免疫器官，负责细胞分化成熟。",
+      "D": "正确。外周淋巴器官（外周免疫器官，包括淋巴结、脾脏、MALT）是成熟T、B细胞定居以及接受外来抗原刺激发生免疫应答的主要场所。",
+      "E": "腔上囊仅存在于禽类，且二者均为中枢免疫器官。"
+    }
+  },
+  {
+    "id": "A11",
+    "num": 11,
+    "type": "A",
+    "q": "不属于外周免疫器官的是",
+    "options": {
+      "A": "脾脏",
+      "B": "淋巴结",
+      "C": "黏膜相关淋巴组织",
+      "D": "皮肤相关淋巴组织",
+      "E": "胸腺"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "外周免疫器官",
+      "中枢免疫器官"
+    ],
+    "explanations": {
+      "A": "脾脏是人体最大的外周免疫器官。",
+      "B": "淋巴结是典型的外周免疫器官。",
+      "C": "黏膜相关淋巴组织（MALT）属于外周免疫器官/组织。",
+      "D": "皮肤相关淋巴组织（SALT）也属于外周免疫组织。",
+      "E": "正确（本题选不属于的）。胸腺属于中枢免疫器官（初级淋巴器官），是T细胞分化成熟的场所。"
+    }
+  },
+  {
+    "id": "A12",
+    "num": 12,
+    "type": "A",
+    "q": "人体绝大多数T细胞分化成熟的场所是",
+    "options": {
+      "A": "骨髓",
+      "B": "法氏囊",
+      "C": "脾脏",
+      "D": "胸腺",
+      "E": "淋巴结"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "胸腺功能",
+      "T细胞发育"
+    ],
+    "explanations": {
+      "A": "骨髓是造血干细胞所在地及B细胞、NK细胞分化成熟场所，T细胞仅在此起源，随后迁往胸腺成熟。",
+      "B": "法氏囊（腔上囊）是禽类B细胞分化成熟器官，人体无此器官。",
+      "C": "脾脏是外周免疫器官，供成熟T、B细胞定居和应答。",
+      "D": "正确。胸腺是人体绝大多数T细胞（特别是αβT细胞）经过阳性选择与阴性选择分化成熟的场所。",
+      "E": "淋巴结是外周免疫器官，不负责T细胞中枢分化成熟。"
+    }
+  },
+  {
+    "id": "A13",
+    "num": 13,
+    "type": "A",
+    "q": "人类B细胞分化成熟的场所是",
+    "options": {
+      "A": "胸腺",
+      "B": "腔上囊",
+      "C": "骨髓",
+      "D": "脾脏",
+      "E": "淋巴结"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "骨髓功能",
+      "B细胞发育"
+    ],
+    "explanations": {
+      "A": "胸腺是T细胞分化成熟的场所。",
+      "B": "腔上囊（法氏囊）是鸟类/禽类B细胞分化成熟的场所，人类无腔上囊。",
+      "C": "正确。人类及其他哺乳动物的B细胞在骨髓（相当于禽类腔上囊）中完成分化成熟。",
+      "D": "脾脏是成熟B细胞定居和应答的外周免疫器官。",
+      "E": "淋巴结是成熟B细胞定居和应答的外周免疫器官。"
+    }
+  },
+  {
+    "id": "A14",
+    "num": 14,
+    "type": "A",
+    "q": "T细胞主要寄居于淋巴结的",
+    "options": {
+      "A": "髓质区",
+      "B": "浅皮质区",
+      "C": "深皮质区",
+      "D": "初级淋巴滤泡",
+      "E": "次级淋巴滤泡"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "淋巴结结构",
+      "T细胞区"
+    ],
+    "explanations": {
+      "A": "髓质区由髓索和髓窦组成，髓索内主要含B细胞、浆细胞和巨噬细胞。",
+      "B": "浅皮质区又称非胸腺依赖区，是B细胞定居的场所。",
+      "C": "正确。淋巴结的深皮质区（又称副皮质区、胸腺依赖区）是成熟T细胞主要寄居的区域，且富含高内皮微静脉（HEV）。",
+      "D": "初级淋巴滤泡位于浅皮质区，主要由未受抗原刺激的初始B细胞组成。",
+      "E": "次级淋巴滤泡位于浅皮质区，是B细胞受抗原刺激后形成生发中心的结构。"
+    }
+  },
+  {
+    "id": "A15",
+    "num": 15,
+    "type": "A",
+    "q": "B细胞主要位于淋巴结的",
+    "options": {
+      "A": "被膜下淋巴窦",
+      "B": "深皮质区",
+      "C": "浅皮质区",
+      "D": "中间窦",
+      "E": "髓质区"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "淋巴结结构",
+      "B细胞区"
+    ],
+    "explanations": {
+      "A": "被膜下淋巴窦是淋巴液进入淋巴结后的通道，主要含巨噬细胞等吞噬细胞过滤抗原。",
+      "B": "深皮质区（副皮质区）是T细胞定居区（胸腺依赖区）。",
+      "C": "正确。浅皮质区（非胸腺依赖区）是成熟B细胞聚集定居形成淋巴滤泡的主要部位。",
+      "D": "中间窦（皮质旁窦）是淋巴液从被膜下窦流向髓窦的通道，并非B细胞主要定居区。",
+      "E": "髓质区髓索虽含有部分B细胞和浆细胞，但B细胞最主要定居场所仍是浅皮质区。"
+    }
+  },
+  {
+    "id": "A16",
+    "num": 16,
+    "type": "A",
+    "q": "淋巴结生发中心的细胞主要是",
+    "options": {
+      "A": "T细胞",
+      "B": "B细胞",
+      "C": "树突状细胞",
+      "D": "巨噬细胞",
+      "E": "NK细胞"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "淋巴结结构",
+      "生发中心"
+    ],
+    "explanations": {
+      "A": "生发中心内虽有少量滤泡辅助性T细胞（Tfh）协助B细胞分化，但不是生发中心最主要的细胞群体。",
+      "B": "正确。初级淋巴滤泡内的初始B细胞受抗原刺激后，在滤泡内大量增殖分化形成生发中心（次级淋巴滤泡），其中主要细胞为增殖分化的B淋巴母细胞（中心母细胞、中心细胞）。",
+      "C": "生发中心内有滤泡树突状细胞（FDC）提供抗原复合物支持，但数量远少于增殖的B细胞。",
+      "D": "生发中心内有可吞噬凋亡B细胞的可染体巨噬细胞，但非主要细胞。",
+      "E": "NK细胞不是生发中心的主要细胞成分。"
+    }
+  },
+  {
+    "id": "A17",
+    "num": 17,
+    "type": "A",
+    "q": "淋巴结中未活化的初始B细胞主要分布于",
+    "options": {
+      "A": "初级淋巴滤泡",
+      "B": "次级淋巴滤泡",
+      "C": "髓质区",
+      "D": "生发中心",
+      "E": "深皮质区"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "淋巴结结构",
+      "初级淋巴滤泡"
+    ],
+    "explanations": {
+      "A": "正确。浅皮质区中的初级淋巴滤泡（淋巴小结）主要含未受抗原刺激的初始（休止期）B细胞。",
+      "B": "次级淋巴滤泡是受到抗原刺激、出现生发中心后的淋巴滤泡，含大量活化增殖的B细胞。",
+      "C": "髓质区髓索主要含已分化的浆细胞、巨噬细胞及部分B细胞。",
+      "D": "生发中心位于次级淋巴滤泡内，是B细胞受抗原刺激后强烈增殖、发生体细胞高频突变和类别转换的部位。",
+      "E": "深皮质区是T细胞定居区。"
+    }
+  },
+  {
+    "id": "A18",
+    "num": 18,
+    "type": "A",
+    "q": "淋巴结内T细胞约占淋巴细胞总数的",
+    "options": {
+      "A": "10%",
+      "B": "25%",
+      "C": "35%",
+      "D": "55%",
+      "E": "75%"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "淋巴结结构",
+      "淋巴细胞比例"
+    ],
+    "explanations": {
+      "A": "比例过低，不符合淋巴结淋巴细胞构成。",
+      "B": "25%是淋巴结内B细胞约占的比例，注意与T细胞区分。",
+      "C": "不符合教材数据（脾脏T细胞约占40%）。",
+      "D": "不符合教材数据。",
+      "E": "正确。淋巴结内T细胞约占淋巴细胞总数的75%，B细胞约占25%（与脾脏中B细胞约60%、T细胞约40%形成鲜明对比，常考对比题）。"
+    }
+  },
+  {
+    "id": "A19",
+    "num": 19,
+    "type": "A",
+    "q": "机体受外源抗原刺激后，发生免疫应答的主要部位是",
+    "options": {
+      "A": "骨髓",
+      "B": "淋巴结",
+      "C": "胸腺",
+      "D": "腔上囊",
+      "E": "外周血"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "淋巴结功能",
+      "外周免疫器官"
+    ],
+    "explanations": {
+      "A": "骨髓是中枢免疫器官，虽是再次体液免疫应答产抗体的主要部位，但外源抗原经组织进入后初次启动应答的主要场所是引流淋巴结。",
+      "B": "正确。淋巴结是典型的外周免疫器官，引流局部组织淋巴液，是机体接受外源抗原刺激后发生免疫应答的主要部位。",
+      "C": "胸腺是T细胞分化成熟的中枢免疫器官，不是对外源抗原发生免疫应答的部位。",
+      "D": "腔上囊是禽类中枢免疫器官。",
+      "E": "外周血是免疫细胞循环运输的通道，并非发生适应性免疫应答的主要场所。"
+    }
+  },
+  {
+    "id": "A20",
+    "num": 20,
+    "type": "A",
+    "q": "淋巴结所不具有的作用是",
+    "options": {
+      "A": "参与T细胞选择性发育过程",
+      "B": "提供成熟淋巴细胞寄居的场所",
+      "C": "提供免疫应答的场所",
+      "D": "过滤淋巴液中的病原体",
+      "E": "参与淋巴细胞再循环"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "淋巴结功能",
+      "胸腺功能对比"
+    ],
+    "explanations": {
+      "A": "正确（本题选不具有的）。T细胞的阳性选择和阴性选择性发育过程是在中枢免疫器官胸腺中完成的，而非外周淋巴结。",
+      "B": "淋巴结为成熟T细胞（深皮质区）和B细胞（浅皮质区）提供定居场所。",
+      "C": "淋巴结是外源抗原刺激发生适应性免疫应答的重要场所。",
+      "D": "淋巴液流经淋巴结窦道时，巨噬细胞可吞噬清除其中的病原体和异物，发挥淋巴液过滤作用。",
+      "E": "淋巴结深皮质区有高内皮微静脉（HEV），是淋巴细胞从血液进入淋巴结参与再循环的关键通道。"
+    }
+  },
+  {
+    "id": "A21",
+    "num": 21,
+    "type": "A",
+    "q": "人体内单位体积最大的免疫器官是",
+    "options": {
+      "A": "扁桃体",
+      "B": "阑尾",
+      "C": "脾脏",
+      "D": "胸腺",
+      "E": "淋巴结"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "脾脏结构与功能"
+    ],
+    "explanations": {
+      "A": "扁桃体属于黏膜相关淋巴组织（MALT），体积远小于脾脏。",
+      "B": "阑尾属于肠相关淋巴组织（GALT），体积很小。",
+      "C": "正确。脾脏是人体最大的外周免疫器官（也是体内体积最大的单一免疫器官）。",
+      "D": "胸腺在青春期后逐渐萎缩，体积小于脾脏。",
+      "E": "单个淋巴结体积较小（黄豆至蚕豆大小）。"
+    }
+  },
+  {
+    "id": "A22",
+    "num": 22,
+    "type": "A",
+    "q": "脾脏富含T细胞的部位是",
+    "options": {
+      "A": "动脉周围淋巴鞘",
+      "B": "淋巴滤泡（脾小结）",
+      "C": "髓索",
+      "D": "血窦",
+      "E": "红髓"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "脾脏结构与功能",
+      "T细胞区"
+    ],
+    "explanations": {
+      "A": "正确。脾脏白髓中的中央动脉周围淋巴鞘（PALS）是T细胞聚集区，相当于淋巴结的深皮质区。",
+      "B": "脾小结（淋巴滤泡）位于PALS旁侧，是B细胞聚集区，相当于淋巴结的浅皮质区。",
+      "C": "髓索是淋巴结髓质的结构（脾脏红髓对应结构称脾索），且富含浆细胞、B细胞和巨噬细胞。",
+      "D": "血窦（脾血窦）位于红髓，主要含红细胞和巨噬细胞，起滤血作用。",
+      "E": "红髓由脾索和脾血窦组成，主要进行储血、滤血及清除衰老红细胞，并非T细胞主要聚集区。"
+    }
+  },
+  {
+    "id": "A23",
+    "num": 23,
+    "type": "A",
+    "q": "脾脏中B细胞约占淋巴细胞总数的",
+    "options": {
+      "A": "10%",
+      "B": "20%",
+      "C": "40%",
+      "D": "60%",
+      "E": "70%"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "脾脏结构与功能",
+      "淋巴细胞比例"
+    ],
+    "explanations": {
+      "A": "比例过低，不符合脾脏细胞构成。",
+      "B": "接近淋巴结中B细胞比例（约25%），而非脾脏。",
+      "C": "约40%是脾脏中T细胞占淋巴细胞总数的比例，注意不要与B细胞混淆。",
+      "D": "正确。脾脏中B细胞约占淋巴细胞总数的60%，T细胞约占40%（与淋巴结中T细胞约75%、B细胞约25%相反）。",
+      "E": "接近淋巴结中T细胞比例（约75%），而非脾脏B细胞比例。"
+    }
+  },
+  {
+    "id": "A24",
+    "num": 24,
+    "type": "A",
+    "q": "脾脏所不具有的作用是",
+    "options": {
+      "A": "T、B细胞寄居的场所",
+      "B": "免疫应答的场所",
+      "C": "主要过滤淋巴液的病原体",
+      "D": "产生抗体的重要免疫器官",
+      "E": "是人体最大的外周免疫器官"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "脾脏结构与功能",
+      "淋巴结与脾脏对比"
+    ],
+    "explanations": {
+      "A": "脾脏白髓是成熟T细胞（PALS）和B细胞（脾小结）定居的场所。",
+      "B": "脾脏是对血源性抗原发生免疫应答的重要场所。",
+      "C": "正确（本题选不具有的）。脾脏无输入淋巴管，它主要过滤“血液”中的病原体、免疫复合物和衰老红细胞；过滤“淋巴液”中的病原体是淋巴结的功能。",
+      "D": "脾脏富含B细胞（约占60%），是合成和产生抗体的重要外周免疫器官。",
+      "E": "脾脏确实是人体最大的外周免疫器官。"
+    }
+  },
+  {
+    "id": "A25",
+    "num": 25,
+    "type": "A",
+    "q": "可作为机体抗感染免疫第一道防线的外周免疫器官是",
+    "options": {
+      "A": "骨髓",
+      "B": "脾脏",
+      "C": "淋巴结",
+      "D": "胸腺",
+      "E": "黏膜相关淋巴组织"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "黏膜免疫系统",
+      "外周免疫器官"
+    ],
+    "explanations": {
+      "A": "骨髓是中枢免疫器官，不直接接触外界入侵病原体。",
+      "B": "脾脏位于腹腔内，主要滤过血液中的血源性抗原，不是第一道防线。",
+      "C": "淋巴结引流局部组织淋巴液，位于皮下或深部，不是黏膜表面第一道防线。",
+      "D": "胸腺是中枢免疫器官。",
+      "E": "正确。黏膜相关淋巴组织（MALT）分布于呼吸道、胃肠道和泌尿生殖道黏膜下，直接面对外界病原体入侵门户，通过分泌SIgA和局部免疫应答构成机体抗感染免疫的第一道防线。"
+    }
+  },
+  {
+    "id": "A26",
+    "num": 26,
+    "type": "A",
+    "q": "属于黏膜相关淋巴组织的是",
+    "options": {
+      "A": "骨髓",
+      "B": "胸腺",
+      "C": "脾脏",
+      "D": "扁桃体",
+      "E": "淋巴结"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "黏膜免疫系统",
+      "组成"
+    ],
+    "explanations": {
+      "A": "骨髓属于中枢免疫器官。",
+      "B": "胸腺属于中枢免疫器官。",
+      "C": "脾脏属于有被膜的外周免疫器官，不属于MALT。",
+      "D": "正确。扁桃体（腭扁桃体、咽扁桃体、舌扁桃体）属于鼻/咽相关淋巴组织（NALT），是典型的黏膜相关淋巴组织（MALT）。",
+      "E": "淋巴结是有被膜的外周免疫器官，不属于MALT。"
+    }
+  },
+  {
+    "id": "A27",
+    "num": 27,
+    "type": "A",
+    "q": "分泌SIgA的浆细胞主要分布于",
+    "options": {
+      "A": "淋巴结浅皮质区",
+      "B": "淋巴结的副皮质区",
+      "C": "脾小结",
+      "D": "脾脏中央动物周围淋巴鞘",
+      "E": "派尔集合淋巴结"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "黏膜免疫系统",
+      "SIgA"
+    ],
+    "textbookNote": "原书选项D印为“脾脏中央动物周围淋巴鞘”，规范应为“脾脏中央动脉周围淋巴鞘”。",
+    "explanations": {
+      "A": "淋巴结浅皮质区主要为初始及增殖B细胞，并非分泌SIgA的浆细胞主要分布区。",
+      "B": "淋巴结副皮质区是T细胞定居区。",
+      "C": "脾小结主要为B细胞聚集区，以产生血清IgM/IgG为主，非SIgA主要来源。",
+      "D": "脾脏中央动脉周围淋巴鞘（PALS，原书误印为“动物”）是T细胞聚集区。",
+      "E": "正确。派尔集合淋巴结（Peyer's patches）属于肠相关淋巴组织（GALT），是黏膜免疫系统的重要组成部分，其B细胞活化后主要分化为分泌SIgA的浆细胞并归巢至黏膜固有层。"
+    }
+  },
+  {
+    "id": "A28",
+    "num": 28,
+    "type": "A",
+    "q": "可抵御侵入肠道病原微生物感染的免疫组织是",
+    "options": {
+      "A": "舌扁桃体",
+      "B": "GALT",
+      "C": "PALS",
+      "D": "次级淋巴滤泡",
+      "E": "生发中心"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "黏膜免疫系统",
+      "GALT"
+    ],
+    "explanations": {
+      "A": "舌扁桃体位于口腔咽部，主要抵御经口咽进入的病原体，非肠道专属。",
+      "B": "正确。GALT（gut-associated lymphoid tissue，肠相关淋巴组织，包括派尔集合淋巴结、阑尾、肠黏膜固有层及上皮内淋巴细胞）是抵御侵入肠道病原微生物的主要黏膜免疫组织。",
+      "C": "PALS是脾脏动脉周围淋巴鞘，位于脾脏白髓，非肠道免疫组织。",
+      "D": "次级淋巴滤泡是外周淋巴器官普遍存在的结构，不特指肠道。",
+      "E": "生发中心是次级淋巴滤泡内的B细胞增殖区，不特指肠道。"
+    }
+  },
+  {
+    "id": "A29",
+    "num": 29,
+    "type": "A",
+    "q": "关于免疫组织叙述错误的是",
+    "options": {
+      "A": "中枢免疫器官是免疫细胞发育、分化、成熟的场所",
+      "B": "免疫应答只发生在外周免疫器官",
+      "C": "禽类新生期切除腔上囊后，体液免疫功能缺陷",
+      "D": "黏膜相关淋巴组织中的B细胞主要分泌SIgA",
+      "E": "淋巴细胞归巢是指成熟的淋巴细胞在外周淋巴器官定居"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "中枢免疫器官",
+      "外周免疫器官",
+      "综合辨析"
+    ],
+    "explanations": {
+      "A": "正确表述。中枢免疫器官（骨髓、胸腺等）是免疫细胞发生、分化、发育和成熟的场所。",
+      "B": "正确（本题选错误的）。骨髓作为中枢免疫器官，同时也是机体发生再次体液免疫应答、持久产生抗体的主要部位，因此“免疫应答只发生在外周免疫器官”说法过于绝对。",
+      "C": "正确表述。腔上囊是禽类B细胞分化成熟器官，新生期切除会导致B细胞缺乏、体液免疫功能缺陷。",
+      "D": "正确表述。MALT中的B细胞受局部微环境调控，类别转换后主要分泌分泌型IgA（SIgA）。",
+      "E": "正确表述。成熟淋巴细胞经血液选择性迁移并定居于外周淋巴器官特定区域的过程称为淋巴细胞归巢。"
+    }
+  },
+  {
+    "id": "A30",
+    "num": 30,
+    "type": "A",
+    "q": "淋巴细胞归巢受体的配体是",
+    "options": {
+      "A": "血管细胞黏附分子",
+      "B": "黏膜地址素",
+      "C": "血管地址素",
+      "D": "L-选择素",
+      "E": "P-选择素"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "淋巴细胞归巢",
+      "分子机制"
+    ],
+    "explanations": {
+      "A": "血管细胞黏附分子（如VCAM-1）参与白细胞炎症渗出，不是归巢受体的统称配体。",
+      "B": "黏膜地址素（MAdCAM-1）只是分布在黏膜组织HEV上的特定一类血管地址素，表述不如“血管地址素”全面。",
+      "C": "正确。淋巴细胞归巢的分子基础是淋巴细胞表面的归巢受体（LHR）与特定组织高内皮微静脉（HEV）内皮细胞表面相应的血管地址素（vascular addressin）的特异性结合。",
+      "D": "L-选择素（CD62L）本身是淋巴细胞表面的归巢受体，而不是配体。",
+      "E": "P-选择素表达于活化的血管内皮细胞和血小板，主要介导中性粒细胞等在炎症部位滚动黏附。"
+    }
+  },
+  {
+    "id": "A31",
+    "num": 31,
+    "type": "A",
+    "q": "假设你患了细菌性咽炎，颈部淋巴结发炎。这时T淋巴细胞可能被招募到局部发挥抗感染作用。这一机制称为",
+    "options": {
+      "A": "类别转换",
+      "B": "免疫抑制",
+      "C": "MHC限制性",
+      "D": "淋巴细胞再循环",
+      "E": "免疫监视"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "淋巴细胞再循环",
+      "临床情景"
+    ],
+    "explanations": {
+      "A": "类别转换是B细胞在体液免疫应答中改变抗体Ig重链恒定区（如IgM转为IgG/IgA）的过程。",
+      "B": "免疫抑制指下调免疫应答的过程，与招募T细胞抗感染相反。",
+      "C": "MHC限制性是指TCR识别抗原肽时必须同时识别自身MHC分子，与淋巴细胞定向循环招募机制不同。",
+      "D": "正确。通过淋巴细胞再循环，外周血中的T细胞穿越颈部淋巴结的HEV被招募到局部发炎淋巴结，增加与抗原提呈细胞（APC）接触机会并发挥抗感染免疫作用。",
+      "E": "免疫监视主要指免疫系统识别并清除体内突变肿瘤细胞及病毒感染靶细胞的功能。"
+    }
+  },
+  {
+    "id": "X1",
+    "num": 1,
+    "type": "X",
+    "q": "关于中枢免疫器官和外周免疫器官，叙述正确的是",
+    "options": {
+      "A": "中枢免疫器官是T细胞的发育成熟场所",
+      "B": "中枢免疫器官是免疫细胞分化成熟的部位",
+      "C": "外周免疫器官是免疫细胞定居及发生免疫应答的场所",
+      "D": "与淋巴细胞再循环有关的是外周免疫器官",
+      "E": "淋巴细胞归巢是成熟淋巴细胞从外周淋巴组织重新回到中枢免疫器官"
+    },
+    "ans": [
+      "B",
+      "C",
+      "D"
+    ],
+    "topics": [
+      "中枢免疫器官",
+      "外周免疫器官",
+      "淋巴细胞再循环"
+    ],
+    "explanations": {
+      "A": "表述片面（本题标答未选A）。中枢免疫器官包括骨髓和胸腺，不仅是T细胞（胸腺）也是B细胞和NK细胞（骨髓）的发育成熟场所，仅说“T细胞”不能代表中枢免疫器官全貌。",
+      "B": "正确。中枢免疫器官是各类免疫细胞发生、分化、发育和成熟的场所。",
+      "C": "正确。外周免疫器官（淋巴结、脾脏、MALT）是成熟免疫细胞定居及接受抗原刺激发生免疫应答的场所。",
+      "D": "正确。淋巴细胞再循环主要在血液、淋巴液与外周免疫器官（经HEV进出淋巴结、MALT及脾脏）之间反复进行。",
+      "E": "错误。淋巴细胞归巢是指血液中的成熟淋巴细胞选择性迁移并定居到“外周免疫器官”特定区域或特定组织的过程，而非回到中枢免疫器官。"
+    }
+  },
+  {
+    "id": "X2",
+    "num": 2,
+    "type": "X",
+    "q": "关于骨髓的功能，叙述正确的是",
+    "options": {
+      "A": "血细胞和免疫细胞的发生场所",
+      "B": "B细胞的分化成熟场所",
+      "C": "是体液免疫应答的发生场所",
+      "D": "是再次体液免疫应答发生的主要部位",
+      "E": "是T细胞的发育成熟的场所"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "topics": [
+      "骨髓功能"
+    ],
+    "explanations": {
+      "A": "正确。骨髓含多能造血干细胞，是各类血细胞及免疫细胞发生的场所。",
+      "B": "正确。哺乳动物骨髓是B细胞（及NK细胞）分化成熟的场所。",
+      "C": "正确。骨髓也是体液免疫应答发生的场所之一。",
+      "D": "正确。再次免疫应答中活化的记忆B细胞和长寿浆细胞大量迁回骨髓，使骨髓成为再次体液免疫应答和持久产生抗体的主要部位。",
+      "E": "错误。T细胞虽起源于骨髓前体细胞，但其发育成熟的场所是胸腺而非骨髓。"
+    }
+  },
+  {
+    "id": "X3",
+    "num": 3,
+    "type": "X",
+    "q": "实验动物新生期切除胸腺后，淋巴结内",
+    "options": {
+      "A": "深皮质区缺乏T细胞",
+      "B": "生发中心形成不受影响",
+      "C": "胸腺依赖区T细胞数目不受影响",
+      "D": "生发中心形成受影响",
+      "E": "浅皮质区无明显影响"
+    },
+    "ans": [
+      "A",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "胸腺功能",
+      "淋巴结结构",
+      "新生期胸腺切除"
+    ],
+    "explanations": {
+      "A": "正确。深皮质区（副皮质区）为胸腺依赖区，新生期切除胸腺后T细胞无法成熟输出，导致深皮质区显著缺乏T细胞。",
+      "B": "错误。生发中心的形成依赖滤泡辅助性T细胞（Tfh）与B细胞的协同作用，缺T细胞后生发中心难以正常形成。",
+      "C": "错误。胸腺依赖区即深皮质区，T细胞数目会急剧减少甚至缺如。",
+      "D": "正确。因缺乏Th/Tfh细胞辅助，受TD-Ag刺激后的B细胞生发中心形成明显受影响。",
+      "E": "正确。浅皮质区（非胸腺依赖区）主要定居在骨髓成熟的B细胞，初级淋巴滤泡的基本结构无明显直接影响。"
+    }
+  },
+  {
+    "id": "X4",
+    "num": 4,
+    "type": "X",
+    "q": "B细胞主要位于外周免疫器官中的",
+    "options": {
+      "A": "淋巴结的浅皮质区",
+      "B": "淋巴结的深皮质区",
+      "C": "脾脏的PALS",
+      "D": "脾脏白髓的动脉周围淋巴鞘旁侧的淋巴滤泡",
+      "E": "脾索"
+    },
+    "ans": [
+      "A",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "外周免疫器官",
+      "B细胞区"
+    ],
+    "textbookNote": "脾索属于脾脏红髓，内含巨噬细胞、浆细胞及部分B细胞，原书参考答案将其纳入正确选项（ADE）。",
+    "explanations": {
+      "A": "正确。淋巴结浅皮质区（非胸腺依赖区）是成熟B细胞主要聚集区。",
+      "B": "错误。淋巴结深皮质区（副皮质区）是T细胞定居区。",
+      "C": "错误。脾脏的PALS（中央动脉周围淋巴鞘）是T细胞定居区。",
+      "D": "正确。脾脏白髓中位于PALS旁侧的淋巴滤泡（脾小结）是B细胞主要聚集区。",
+      "E": "正确。脾索位于脾脏红髓，含有较多B细胞、分化而来的浆细胞及巨噬细胞。"
+    }
+  },
+  {
+    "id": "X5",
+    "num": 5,
+    "type": "X",
+    "q": "T细胞主要位于外周免疫器官中的",
+    "options": {
+      "A": "脾动脉周围淋巴鞘",
+      "B": "淋巴结浅皮质区淋巴滤泡",
+      "C": "淋巴结浅皮质区生发中心",
+      "D": "淋巴结副皮质区",
+      "E": "脾索"
+    },
+    "ans": [
+      "A",
+      "D"
+    ],
+    "topics": [
+      "外周免疫器官",
+      "T细胞区"
+    ],
+    "explanations": {
+      "A": "正确。脾脏中央动脉周围淋巴鞘（PALS）是脾脏中T细胞主要聚集区。",
+      "B": "错误。淋巴结浅皮质区淋巴滤泡是B细胞主要定居区。",
+      "C": "错误。生发中心主要是活化增殖的B淋巴母细胞。",
+      "D": "正确。淋巴结副皮质区（深皮质区、胸腺依赖区）是淋巴结中T细胞主要定居区。",
+      "E": "错误。脾索富含B细胞、浆细胞和巨噬细胞，不是T细胞主要聚集区。"
+    }
+  },
+  {
+    "id": "X6",
+    "num": 6,
+    "type": "X",
+    "q": "淋巴结的免疫功能包括",
+    "options": {
+      "A": "各种免疫细胞定居的场所",
+      "B": "机体淋巴液的滤过器",
+      "C": "免疫应答发生的场所",
+      "D": "产生抗体的场所",
+      "E": "各种免疫细胞发育的场所"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "topics": [
+      "淋巴结功能"
+    ],
+    "explanations": {
+      "A": "正确。淋巴结是成熟T、B细胞及巨噬细胞、DC等定居的场所。",
+      "B": "正确。淋巴液流经淋巴窦时可被巨噬细胞滤过清除病原体与异物。",
+      "C": "正确。淋巴结是外源抗原引发适应性免疫应答的重要场所。",
+      "D": "正确。B细胞在淋巴结生发中心活化后可迁至髓索分化为浆细胞并产生抗体。",
+      "E": "错误。免疫细胞发生、发育和成熟的场所是中枢免疫器官（骨髓和胸腺），而非淋巴结。"
+    }
+  },
+  {
+    "id": "X7",
+    "num": 7,
+    "type": "X",
+    "q": "关于脾脏的叙述，正确的是",
+    "options": {
+      "A": "脾脏是人体最大的外周免疫器官",
+      "B": "脾脏无淋巴管",
+      "C": "脾实质可分为白髓和红髓",
+      "D": "脾脏PALS为其T细胞区",
+      "E": "体内约50%的循环血液流经脾脏"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "topics": [
+      "脾脏结构与功能"
+    ],
+    "explanations": {
+      "A": "正确。脾脏是人体体积最大的外周免疫器官。",
+      "B": "正确。脾脏无输入淋巴管（经典教材表述为无淋巴管/无输入淋巴管），抗原主要经血液进入脾脏。",
+      "C": "正确。脾实质由白髓（含PALS、脾小结）、边缘区和红髓（含脾索、脾血窦）构成。",
+      "D": "正确。白髓中的中央动脉周围淋巴鞘（PALS）富含T细胞，为T细胞区。",
+      "E": "错误。安静状态下流经脾脏的血液约占心输出量的5%左右，远非50%。"
+    }
+  },
+  {
+    "id": "X8",
+    "num": 8,
+    "type": "X",
+    "q": "脾脏的免疫功能包括",
+    "options": {
+      "A": "各种免疫细胞定居的场所",
+      "B": "机体血液的滤过器",
+      "C": "主要过滤淋巴液中的病原体",
+      "D": "产生抗体的场所",
+      "E": "合成一些生物活性物质"
+    },
+    "ans": [
+      "A",
+      "B",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "脾脏结构与功能"
+    ],
+    "explanations": {
+      "A": "正确。脾脏是大量成熟T、B细胞（B约60%、T约40%）及APC定居的场所。",
+      "B": "正确。脾脏红髓巨噬细胞可滤过血液中的病原体、免疫复合物及衰老红细胞，被称为血液滤过器。",
+      "C": "错误。过滤淋巴液中病原体是淋巴结的功能，脾脏无输入淋巴管，过滤的是血液。",
+      "D": "正确。脾脏对血源性抗原应答后，B细胞分化为浆细胞，是产生抗体的重要场所。",
+      "E": "正确。脾脏可合成补体成分、促吞噬肽（tuftsin）等多种生物活性物质。"
+    }
+  },
+  {
+    "id": "X9",
+    "num": 9,
+    "type": "X",
+    "q": "黏膜免疫系统主要包括",
+    "options": {
+      "A": "肠相关淋巴组织",
+      "B": "淋巴结",
+      "C": "鼻相关淋巴组织",
+      "D": "支气管相关淋巴组织",
+      "E": "脾脏"
+    },
+    "ans": [
+      "A",
+      "C",
+      "D"
+    ],
+    "topics": [
+      "黏膜免疫系统",
+      "组成"
+    ],
+    "explanations": {
+      "A": "正确。肠相关淋巴组织（GALT，如派尔集合淋巴结、阑尾等）是MALT的重要组成。",
+      "B": "错误。淋巴结属于有被膜的独立外周免疫器官，不属于黏膜免疫系统。",
+      "C": "正确。鼻相关淋巴组织（NALT，包括咽扁桃体、腭扁桃体、舌扁桃体等）属于MALT。",
+      "D": "正确。支气管相关淋巴组织（BALT）分布于呼吸道黏膜下，属于MALT。",
+      "E": "错误。脾脏是有被膜的外周免疫器官，不属于黏膜免疫系统。"
+    }
+  },
+  {
+    "id": "X10",
+    "num": 10,
+    "type": "X",
+    "q": "黏膜相关淋巴组织的功能主要包括",
+    "options": {
+      "A": "参与黏膜局部抗感染",
+      "B": "产生SIgA",
+      "C": "分泌各类Ig",
+      "D": "分泌多种炎性细胞因子",
+      "E": "发挥免疫调节作用"
+    },
+    "ans": [
+      "A",
+      "B"
+    ],
+    "topics": [
+      "黏膜免疫系统",
+      "功能"
+    ],
+    "explanations": {
+      "A": "正确。MALT是呼吸道、消化道和泌尿生殖道黏膜局部抗感染免疫应答的主要执行者。",
+      "B": "正确。产生分泌型IgA（SIgA）并转运至黏膜表面阻断病原体黏附，是MALT最具代表性的核心功能。",
+      "C": "错误。MALT以产生SIgA为主，并非以“分泌各类Ig”为主要特征。",
+      "D": "错误。黏膜免疫系统通常倾向于维持黏膜稳态与口服耐受，而非以分泌多种炎性细胞因子为主要功能。",
+      "E": "虽有口服耐受等调节机制，但按本书教材精要及参考答案，MALT最主要的两大核心功能明确归结为“参与黏膜局部抗感染（局部免疫应答）”和“产生SIgA”。"
+    }
+  },
+  {
+    "id": "X11",
+    "num": 11,
+    "type": "X",
+    "q": "淋巴细胞再循环的生物学意义包括",
+    "options": {
+      "A": "增加抗原与APC的接触机会",
+      "B": "将抗原信息传递给全身的淋巴细胞",
+      "C": "使淋巴细胞分布更合理",
+      "D": "给淋巴组织补充新的淋巴细胞",
+      "E": "可特异性增强淋巴细胞的功能"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "topics": [
+      "淋巴细胞再循环",
+      "生物学意义"
+    ],
+    "explanations": {
+      "A": "正确。再循环使淋巴细胞不断巡逻外周淋巴器官，大幅增加特异性淋巴细胞与携带抗原的APC相遇的机会（有利于免疫应答启动）。",
+      "B": "正确。活化的效应/记忆淋巴细胞经再循环播散至全身淋巴组织，将局部抗原信息传递至全身，使免疫系统成为有机整体。",
+      "C": "正确。动态循环使淋巴细胞在全身各淋巴器官和组织中分布更为合理。",
+      "D": "正确。外周淋巴组织可不断从再循环池中获得新的淋巴细胞补充。",
+      "E": "错误。淋巴细胞再循环是细胞在体内迁移分布的生理过程，本身并不“特异性增强”单个淋巴细胞的固有功能。"
+    }
+  }
+];
+const TERMS = [
+  {
+    "id": "T1",
+    "num": 1,
+    "term": "中枢免疫器官（central immune organ）",
+    "answer": "又称初级淋巴器官，是免疫细胞发生、分化、发育和成熟的场所。人或其他哺乳类动物的中枢免疫器官包括骨髓和胸腺。"
+  },
+  {
+    "id": "T2",
+    "num": 2,
+    "term": "外周免疫器官（peripheral immune organ）",
+    "answer": "又称次级淋巴器官，是成熟淋巴细胞（T、B细胞）定居的场所，也是淋巴细胞接受外来抗原刺激发生免疫应答的主要部位。外周免疫器官包括淋巴结、脾脏和黏膜相关淋巴组织等。"
+  },
+  {
+    "id": "T3",
+    "num": 3,
+    "term": "黏膜免疫系统（mucosal immune system，MIS）",
+    "answer": "又称为黏膜相关淋巴组织（MALT），主要指呼吸道、胃肠道及泌尿生殖道黏膜固有层和上皮细胞下散在的淋巴组织，以及含有生发中心的淋巴组织，是发生黏膜局部免疫应答的主要部位。主要由肠相关淋巴组织、鼻相关淋巴组织及支气管相关淋巴组织等组成。主要功能包括：参与黏膜局部免疫应答；产生SIgA。"
+  },
+  {
+    "id": "T4",
+    "num": 4,
+    "term": "淋巴细胞归巢（lymphocyte homing）",
+    "answer": "血液中的淋巴细胞可选择性地趋向迁移并定居在外周免疫器官的特定区域或特定组织的过程，称为淋巴细胞归巢。其分子基础是淋巴细胞表面的归巢受体与特定组织HEV表面相应的地址素的相互作用。"
+  }
+];
+const ESSAYS = [
+  {
+    "id": "E1",
+    "num": 1,
+    "q": "简述中枢免疫器官的组成及其功能。",
+    "answer": "中枢免疫器官又称初级淋巴器官，是免疫细胞发生、分化、发育和成熟的场所。人或其他哺乳类动物的中枢免疫器官包括骨髓和胸腺。\n\n（1）骨髓的功能主要包括：\n① 各类血细胞及免疫细胞发生的场所；\n② B细胞和NK细胞分化成熟的场所；\n③ 体液免疫应答发生的场所：骨髓是发生再次体液免疫应答和产生抗体的主要部位。\n\n（2）胸腺的功能主要包括：\n① T细胞分化、成熟的场所：胸腺是T细胞（特别是αβT细胞）发育的主要场所；\n② 免疫调节作用；\n③ 自身耐受的建立与维持。"
+  },
+  {
+    "id": "E2",
+    "num": 2,
+    "q": "简述淋巴结的结构、细胞分布特点及其功能。",
+    "answer": "淋巴结的结构包括浅皮质区和深皮质区：\n① 浅皮质区：是成熟B细胞定居的场所，又称为非胸腺依赖区。大量B细胞聚集于此，形成初级淋巴滤泡，或称淋巴小结。初级淋巴滤泡主要含未受抗原刺激的初始B细胞，当其受抗原刺激后，淋巴滤泡内出现生发中心，称为次级淋巴滤泡，内含大量增殖分化的B淋巴母细胞，后者可向内迁移至髓质分化为浆细胞并产生特异性抗体。\n② 深皮质区：也称副皮质区，成熟T细胞定居的场所，又称为胸腺依赖区。该区域中有许多由高立方内皮细胞组成的毛细血管后微静脉（PCV），也称高内皮微静脉（HEV），是沟通血液循环和淋巴循环的重要通道。\n\n淋巴结的功能主要有：\n① T细胞和B细胞定居的场所；\n② 免疫应答发生的场所；\n③ 参与淋巴细胞再循环；\n④ 过滤作用，主要是针对淋巴液的过滤作用。"
+  },
+  {
+    "id": "E3",
+    "num": 3,
+    "q": "简述淋巴细胞再循环及其生物学意义。",
+    "answer": "淋巴细胞再循环（lymphocyte recirculation）是指淋巴细胞在血液、淋巴液、淋巴器官和组织间反复循环的过程。定居在外周免疫器官的淋巴细胞，由输出淋巴管经淋巴干、胸导管或右淋巴导管进入血液循环；再经血液循环到达外周免疫器官后，穿越HEV，又重新分布于全身淋巴器官和组织。参与再循环的淋巴细胞主要为T细胞，约占80%以上，其次是B细胞。\n\n其生物学意义包括：\n① 使淋巴细胞分布更为合理；\n② 有助于淋巴组织补充淋巴细胞；\n③ 对免疫应答有利；\n④ 使免疫系统成为一有机整体。"
+  }
+];
+const ERR_TAG_OPTIONS = ["概念混淆", "审题失误", "漏选", "记忆模糊", "口径差异"];
+
+// =========================================================================
+// 2. 容错本地持久化与多轮次状态
+// =========================================================================
+function makeRound(id, name, poolIds) {
+  return {
+    id, name,
+    createdAt: Date.now(),
+    updatedAt: Date.now(),
+    poolIds: poolIds || QUESTIONS.map(q => q.id),
+    drafts: {},     // { qId: ["A"] }
+    elims: {},      // { qId: ["C"] }
+    results: {}     // { qId: { sel, status: 'ok'|'miss'|'err', ts } }
+  };
+}
+
+function emptyState() {
+  const r1 = makeRound("r1", "第 1 轮");
+  return {
+    version: 1,
+    theme: "light",
+    updatedAt: 0,
+    activeRoundId: r1.id,
+    rounds: [r1],
+    stars: [],
+    notes: {},        // { qId: "note text" }
+    errTags: {},      // { qId: ["概念混淆"] }
+    ansOverrides: {}  // { qId: ["B"] }
+  };
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return emptyState();
+    const p = JSON.parse(raw);
+    if (!p || !Array.isArray(p.rounds) || p.rounds.length === 0) return emptyState();
+    p.stars = Array.isArray(p.stars) ? p.stars : [];
+    p.notes = p.notes || {};
+    p.errTags = p.errTags || {};
+    p.ansOverrides = p.ansOverrides || {};
+    p.theme = p.theme === "dark" ? "dark" : "light";
+    p.rounds.forEach(r => {
+      r.drafts = r.drafts || {};
+      r.elims = r.elims || {};
+      r.results = r.results || {};
+      if (!Array.isArray(r.poolIds) || r.poolIds.length === 0) r.poolIds = QUESTIONS.map(q => q.id);
+    });
+    return p;
+  } catch (e) {
+    return emptyState();
+  }
+}
+
+function saveLocal() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {}
+}
+
+let state = loadState();
+let studyMode = "quiz";   // 'quiz' | 'review' | 'focus' | 'terms' | 'essay'
+let viewMode = "list";    // 'list' | 'single'
+let gridFilter = "all";
+let topicFilter = null;
+let focusQId = QUESTIONS[0].id;
+let editTargetQId = null;
+
+document.documentElement.setAttribute("data-theme", state.theme);
+
+function getRound() {
+  let r = state.rounds.find(x => x.id === state.activeRoundId);
+  if (!r) { r = state.rounds[0]; state.activeRoundId = r.id; }
+  return r;
+}
+
+function getAns(q) {
+  return (state.ansOverrides && state.ansOverrides[q.id]) ? state.ansOverrides[q.id] : q.ans;
+}
+
+function gradeQuestion(q, selected) {
+  const ans = getAns(q);
+  const selSet = new Set(selected || []);
+  const ansSet = new Set(ans);
+  if (q.type === "A") {
+    return (selSet.size === 1 && ansSet.has([...selSet][0])) ? "ok" : "err";
+  }
+  // X type strict grading: ok / miss / err
+  if (selSet.size === 0) return "err";
+  let hasWrong = false;
+  for (const k of selSet) if (!ansSet.has(k)) hasWrong = true;
+  if (hasWrong) return "err";
+  if (selSet.size === ansSet.size) return "ok";
+  return "miss";
+}
+
+function regradeAll() {
+  state.rounds.forEach(r => {
+    for (const [qid, res] of Object.entries(r.results || {})) {
+      const q = QUESTIONS.find(x => x.id === qid);
+      if (q) res.status = gradeQuestion(q, res.sel);
+    }
+  });
+}
+
+function getHistoryStats(qid) {
+  const seq = [];
+  let wrongCnt = 0;
+  let consecOk = 0;
+  state.rounds.forEach((r, idx) => {
+    const res = r.results[qid];
+    if (res) {
+      const label = res.status === "ok" ? "全对" : (res.status === "miss" ? "漏选" : "错选");
+      seq.push(`R${idx+1}${label}`);
+      if (res.status !== "ok") { wrongCnt++; consecOk = 0; }
+      else consecOk++;
+    }
+  });
+  return { seq, wrongCnt, consecOk };
+}
+
+function getVisibleQuestions() {
+  const r = getRound();
+  let list = QUESTIONS.filter(q => r.poolIds.includes(q.id));
+  if (studyMode === "focus") {
+    list = QUESTIONS.filter(q => {
+      const h = getHistoryStats(q.id);
+      return state.stars.includes(q.id) || h.wrongCnt > 0;
+    });
+  } else if (studyMode === "review") {
+    list = QUESTIONS;
+  }
+  if (topicFilter) {
+    list = list.filter(q => q.topics.includes(topicFilter));
+  }
+  return list;
+}
+
+// =========================================================================
+// 3. 同步状态与后台非阻塞云端连接（4秒超时，失败静默降级纯本地）
+// =========================================================================
+let fb = { ready: false, user: null, auth: null, db: null, fns: null };
+let syncTimer = null;
+
+function setSyncPill(kind, txt) {
+  const el = document.getElementById("syncPill");
+  el.className = "sync-pill" + (kind ? " " + kind : "");
+  el.textContent = txt;
+}
+
+function touchState() {
+  state.updatedAt = Date.now();
+  saveLocal();
+  if (fb.user && fb.db) {
+    setSyncPill("syncing", "🔄 同步中...");
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(() => pushCloud(), 700);
+  } else {
+    setSyncPill("", "📱 已暂存本地");
+  }
+}
+
+function totalAnsweredCount(st) {
+  return (st.rounds || []).reduce((s, r) => s + Object.keys(r.results || {}).length, 0);
+}
+
+function mergeStates(local, remote) {
+  const lc = totalAnsweredCount(local), rc = totalAnsweredCount(remote);
+  if (rc === 0 && lc > 0) return { merged: local, needPush: true };
+  if (lc === 0 && rc > 0) return { merged: remote, needPush: false };
+  const rMap = new Map();
+  (remote.rounds || []).forEach(r => rMap.set(r.id, JSON.parse(JSON.stringify(r))));
+  let needPush = false;
+  (local.rounds || []).forEach(lr => {
+    if (!rMap.has(lr.id)) {
+      rMap.set(lr.id, JSON.parse(JSON.stringify(lr)));
+      needPush = true;
+    } else {
+      const mr = rMap.get(lr.id);
+      mr.results = mr.results || {};
+      mr.drafts = mr.drafts || {};
+      mr.elims = mr.elims || {};
+      for (const [k, v] of Object.entries(lr.results || {})) {
+        if (!mr.results[k] || (v.ts || 0) > (mr.results[k].ts || 0)) {
+          mr.results[k] = v; needPush = true;
+        }
+      }
+      for (const [k, v] of Object.entries(lr.elims || {})) {
+        if (!mr.elims[k]) { mr.elims[k] = v; needPush = true; }
+      }
+    }
+  });
+  const stars = Array.from(new Set([...(remote.stars || []), ...(local.stars || [])]));
+  if (stars.length !== (remote.stars || []).length) needPush = true;
+  const notes = Object.assign({}, remote.notes || {}, local.notes || {});
+  const errTags = Object.assign({}, remote.errTags || {}, local.errTags || {});
+  const ansOverrides = Object.assign({}, remote.ansOverrides || {}, local.ansOverrides || {});
+  const rounds = Array.from(rMap.values()).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+  const useLocal = (local.updatedAt || 0) >= (remote.updatedAt || 0);
+  return {
+    merged: {
+      version: 1,
+      theme: local.theme,
+      updatedAt: Math.max(local.updatedAt || 0, remote.updatedAt || 0),
+      activeRoundId: useLocal ? local.activeRoundId : (remote.activeRoundId || rounds[0].id),
+      rounds, stars, notes, errTags, ansOverrides
+    },
+    needPush
+  };
+}
+
+async function pullCloud() {
+  if (!fb.user || !fb.db) return;
+  setSyncPill("syncing", "🔄 同步中...");
+  try {
+    const ref = fb.fns.doc(fb.db, "artifacts", APP_ID, "users", fb.user.uid, "progress", "state");
+    const snap = await Promise.race([
+      fb.fns.getDoc(ref),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 4000))
+    ]);
+    if (snap && snap.exists()) {
+      const remote = snap.data().payload;
+      if (remote) {
+        const { merged, needPush } = mergeStates(state, remote);
+        state = merged;
+        saveLocal();
+        renderAll();
+        if (needPush) await pushCloud();
+        else setSyncPill("ok", "☁️ 云端已保存");
+      }
+    } else {
+      await pushCloud();
+    }
+  } catch (e) {
+    setSyncPill("err", "⚠️ 同步失败·重试");
+  }
+}
+
+async function pushCloud() {
+  if (!fb.user || !fb.db) return;
+  try {
+    const ref = fb.fns.doc(fb.db, "artifacts", APP_ID, "users", fb.user.uid, "progress", "state");
+    await Promise.race([
+      fb.fns.setDoc(ref, {
+        payload: state,
+        totalAnswered: totalAnsweredCount(state),
+        updatedAt: fb.fns.serverTimestamp()
+      }, { merge: true }),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 4000))
+    ]);
+    setSyncPill("ok", "☁️ 云端已保存");
+  } catch (e) {
+    setSyncPill("err", "⚠️ 同步失败·重试");
+  }
+}
+
+async function initFirebaseBackground() {
+  try {
+    const loadWithTimeout = (url) => Promise.race([
+      import(url),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("cdn timeout")), 4000))
+    ]);
+    const [appMod, authMod, fsMod] = await Promise.all([
+      loadWithTimeout("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"),
+      loadWithTimeout("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js"),
+      loadWithTimeout("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js")
+    ]);
+    const app = appMod.initializeApp(FIREBASE_CONFIG);
+    fb.auth = authMod.getAuth(app);
+    fb.db = fsMod.getFirestore(app);
+    fb.fns = {
+      signInWithEmailAndPassword: authMod.signInWithEmailAndPassword,
+      createUserWithEmailAndPassword: authMod.createUserWithEmailAndPassword,
+      sendPasswordResetEmail: authMod.sendPasswordResetEmail,
+      signOut: authMod.signOut,
+      onAuthStateChanged: authMod.onAuthStateChanged,
+      doc: fsMod.doc,
+      getDoc: fsMod.getDoc,
+      setDoc: fsMod.setDoc,
+      serverTimestamp: fsMod.serverTimestamp
+    };
+    fb.ready = true;
+    fb.fns.onAuthStateChanged(fb.auth, async (u) => {
+      fb.user = u;
+      document.getElementById("btnAuth").textContent = u ? "已登录云端" : "云端登录";
+      if (u) await pullCloud();
+      else setSyncPill("", "📱 已暂存本地");
+    });
+  } catch (e) {
+    // Offline or blocked CDN: silently remain in pure localStorage mode
+    fb.ready = false;
+    setSyncPill("", "📱 已暂存本地");
+  }
+}
+
+// =========================================================================
+// 4. 渲染逻辑（首屏同步快渲染，零阻塞）
+// =========================================================================
+function escapeHtml(s) {
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+
+function renderTopStats() {
+  const r = getRound();
+  const total = r.poolIds.length;
+  const doneIds = r.poolIds.filter(id => r.results[id]);
+  const okCnt = doneIds.filter(id => r.results[id].status === "ok").length;
+  const missCnt = doneIds.filter(id => r.results[id].status === "miss").length;
+  const errCnt = doneIds.filter(id => r.results[id].status === "err").length;
+  const pct = total ? Math.round((doneIds.length / total) * 100) : 0;
+
+  document.getElementById("roundBadge").textContent = `${r.name} · ${doneIds.length}/${total}`;
+  document.getElementById("progFill").style.width = pct + "%";
+  document.getElementById("stDone").textContent = `${doneIds.length}/${total}`;
+  document.getElementById("stAcc").textContent = doneIds.length ? Math.round((okCnt / doneIds.length) * 100) + "%" : "-";
+  document.getElementById("stMiss").textContent = String(missCnt);
+  document.getElementById("stErr").textContent = String(errCnt);
+
+  // Rounds bar
+  const rb = document.getElementById("roundsBar");
+  rb.innerHTML = "";
+  state.rounds.forEach(rd => {
+    const d = rd.poolIds.filter(id => rd.results[id]);
+    const ok = d.filter(id => rd.results[id].status === "ok").length;
+    const acc = d.length ? Math.round((ok / d.length) * 100) + "%" : "未做";
+    const chip = document.createElement("button");
+    chip.className = "round-chip" + (rd.id === r.id ? " active" : "");
+    chip.textContent = `${rd.name} (${d.length}/${rd.poolIds.length} · ${acc})`;
+    chip.onclick = () => {
+      state.activeRoundId = rd.id;
+      touchState(); renderAll();
+    };
+    rb.appendChild(chip);
+  });
+
+  // Nav grid
+  const gn = document.getElementById("gridNav");
+  gn.innerHTML = "";
+  const poolQs = QUESTIONS.filter(q => r.poolIds.includes(q.id));
+  const filtered = poolQs.filter(q => {
+    const res = r.results[q.id];
+    if (gridFilter === "A") return q.type === "A";
+    if (gridFilter === "X") return q.type === "X";
+    if (gridFilter === "unanswered") return !res;
+    if (gridFilter === "wrong") return res && res.status !== "ok";
+    if (gridFilter === "star") return state.stars.includes(q.id);
+    return true;
+  });
+  filtered.forEach(q => {
+    const cell = document.createElement("button");
+    cell.className = "cell";
+    const res = r.results[q.id];
+    if (res) cell.classList.add(res.status);
+    if (state.stars.includes(q.id)) cell.classList.add("star");
+    if (q.id === focusQId) cell.classList.add("cur");
+    cell.textContent = q.id;
+    cell.onclick = () => {
+      focusQId = q.id;
+      if (studyMode === "terms" || studyMode === "essay") setMode("quiz");
+      renderAll();
+      setTimeout(() => {
+        const el = document.getElementById("qc_" + q.id);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 30);
+    };
+    gn.appendChild(cell);
+  });
+
+  // Topic stats
+  const tMap = {};
+  QUESTIONS.forEach(q => {
+    const h = getHistoryStats(q.id);
+    q.topics.forEach(t => {
+      if (!tMap[t]) tMap[t] = { total: 0, attempts: 0, errors: 0 };
+      tMap[t].total++;
+      state.rounds.forEach(rd => {
+        const rs = rd.results[q.id];
+        if (rs) {
+          tMap[t].attempts++;
+          if (rs.status !== "ok") tMap[t].errors++;
+        }
+      });
+    });
+  });
+  const ts = document.getElementById("topicStats");
+  ts.innerHTML = "";
+  Object.entries(tMap)
+    .sort((a, b) => b[1].errors - a[1].errors)
+    .forEach(([t, v]) => {
+      const row = document.createElement("div");
+      row.className = "topic-row";
+      const acc = v.attempts ? Math.round(((v.attempts - v.errors) / v.attempts) * 100) + "%" : "未测";
+      row.innerHTML = `<span><strong>${escapeHtml(t)}</strong> (${v.total}题)</span><span class="muted">错${v.errors} · ${acc}</span>`;
+      row.onclick = () => {
+        topicFilter = (topicFilter === t) ? null : t;
+        renderAll();
+      };
+      ts.appendChild(row);
+    });
+
+  // Filter banner
+  const fbEl = document.getElementById("filterBanner");
+  if (topicFilter) {
+    fbEl.classList.remove("hidden");
+    document.getElementById("filterBannerText").textContent = `当前筛选考点：${topicFilter}`;
+  } else {
+    fbEl.classList.add("hidden");
+  }
+}
+
+function buildQuestionCard(q) {
+  const r = getRound();
+  const res = r.results[q.id];
+  const ans = getAns(q);
+  const isReview = (studyMode === "review");
+  const showExp = !!res || isReview;
+  const sel = res ? res.sel : (r.drafts[q.id] || []);
+  const elims = r.elims[q.id] || [];
+  const isStar = state.stars.includes(q.id);
+  const hist = getHistoryStats(q.id);
+  const isOverride = !!state.ansOverrides[q.id];
+
+  const card = document.createElement("article");
+  card.className = "card q-card";
+  card.id = "qc_" + q.id;
+  if (q.id === focusQId) card.style.borderColor = "var(--primary)";
+
+  let statusBadge = "";
+  if (res) {
+    if (res.status === "ok") statusBadge = `<span class="badge b-ok">全对</span>`;
+    else if (res.status === "miss") statusBadge = `<span class="badge b-miss">漏选</span>`;
+    else statusBadge = `<span class="badge b-err">错选</span>`;
+  }
+  let histBadge = "";
+  if (hist.consecOk >= 2) histBadge = `<span class="badge b-ok">连对${hist.consecOk}次已掌握</span>`;
+  else if (hist.seq.length) histBadge = `<span class="badge">${hist.seq.join(" → ")}</span>`;
+  if (hist.wrongCnt >= 2) histBadge += `<span class="badge b-err">累计错${hist.wrongCnt}次</span>`;
+
+  const topicHtml = q.topics.map(t => `<span class="badge b-topic" data-topic="${escapeHtml(t)}">#${escapeHtml(t)}</span>`).join("");
+
+  let optsHtml = "";
+  ["A","B","C","D","E"].forEach(k => {
+    if (!q.options[k]) return;
+    const isSel = sel.includes(k);
+    const isAns = ans.includes(k);
+    const isElim = elims.includes(k);
+    let cls = "opt-btn";
+    if (showExp) {
+      if (isAns && (isSel || isReview)) cls += " c-ok";
+      else if (isAns && !isSel) cls += " c-miss";
+      else if (!isAns && isSel) cls += " c-err";
+    } else {
+      if (isSel) cls += " sel";
+    }
+    if (isElim && !showExp) cls += " elim";
+    optsHtml += `
+      <div class="opt-row">
+        <button class="${cls}" data-opt="${k}" ${showExp && !isReview ? "disabled" : ""}>
+          <span class="opt-k">${k}</span>
+          <span class="opt-txt">${escapeHtml(q.options[k])}</span>
+        </button>
+        ${!showExp ? `<button class="elim-btn ${isElim ? "on" : ""}" data-elim="${k}" title="排除选项 (Shift+${k})">✕</button>` : ""}
+      </div>
+    `;
+  });
+
+  let expHtml = "";
+  if (showExp) {
+    const sumCls = res ? res.status : "";
+    const sumTxt = res
+      ? (res.status === "ok" ? "✓ 全对" : (res.status === "miss" ? "△ 漏选（未选全正确答案）" : "✗ 错选（含多选或错项）"))
+      : "背题复盘模式";
+    const cards = ["A","B","C","D","E"].filter(k => q.options[k]).map(k => {
+      const isAns = ans.includes(k);
+      const isSel = sel.includes(k);
+      let badge = "";
+      let cardCls = "exp-card";
+      if (res) {
+        if (isAns && isSel) { badge = `<span class="tag-mini b-ok">已选且正确</span>`; cardCls += " is-ok"; }
+        else if (isAns && !isSel) { badge = `<span class="tag-mini b-miss">你漏选了</span>`; cardCls += " is-miss"; }
+        else if (!isAns && isSel) { badge = `<span class="tag-mini b-err">你误选了</span>`; cardCls += " is-err"; }
+        else { badge = `<span class="tag-mini badge">未选且非答案</span>`; }
+      } else {
+        if (isAns) { badge = `<span class="tag-mini b-ok">标准答案</span>`; cardCls += " is-ok"; }
+      }
+      return `
+        <div class="${cardCls}">
+          <div class="exp-card-head">
+            <span>${k}.</span>
+            ${badge}
+          </div>
+          <div>${escapeHtml(q.explanations[k] || "暂无解析")}</div>
+        </div>
+      `;
+    }).join("");
+
+    const vNote = q.verifyNote ? `<div class="note-box">${escapeHtml(q.verifyNote)}</div>` : "";
+    const tNote = q.textbookNote ? `<div class="tb-box">📘 教材口径提示：${escapeHtml(q.textbookNote)}</div>` : "";
+
+    const curTags = state.errTags[q.id] || [];
+    const tagsHtml = ERR_TAG_OPTIONS.map(tg => `<button class="err-tag ${curTags.includes(tg) ? "on" : ""}" data-etag="${tg}">${tg}</button>`).join("");
+    const noteVal = state.notes[q.id] || "";
+
+    expHtml = `
+      <div class="exp-wrap">
+        <div class="exp-summary ${sumCls}">
+          <span>${sumTxt}</span>
+          <span>标答：<strong>${ans.join("、")}</strong>${isOverride ? "（已手动修改）" : ""} ${res ? `｜ 你的选择：${sel.join("、") || "未选"}` : ""}</span>
+        </div>
+        ${vNote}${tNote}
+        <div class="exp-list">${cards}</div>
+        <div class="meta-editor">
+          <div class="err-tags"><span class="muted">错因标签：</span>${tagsHtml}</div>
+          <textarea data-note="${q.id}" placeholder="跨轮次个人笔记（自动保存）...">${escapeHtml(noteVal)}</textarea>
+        </div>
+      </div>
+    `;
+  }
+
+  card.innerHTML = `
+    <div class="q-head">
+      <div class="badges">
+        <span class="badge">${q.id}</span>
+        <span class="badge ${q.type === "A" ? "b-a" : "b-x"}">${q.type === "A" ? "A型单选" : "X型多选"}</span>
+        ${statusBadge}
+        ${histBadge}
+        ${topicHtml}
+      </div>
+      <div class="row-wrap">
+        <button class="btn" data-edit-ans="${q.id}" title="手动修改本题标答">改标答</button>
+        <button class="btn ${isStar ? "b-star" : ""}" data-star="${q.id}" title="收藏为重点 (F)">${isStar ? "★ 重点" : "☆ 重点"}</button>
+      </div>
+    </div>
+    <div class="q-stem">${q.num}. ${escapeHtml(q.q)}</div>
+    <div class="opts">${optsHtml}</div>
+    ${!showExp ? `
+      <div class="q-foot">
+        <span class="muted">已选：<strong>${sel.length ? [...sel].sort().join("、") : "未选"}</strong></span>
+        <button class="btn btn-p" data-submit="${q.id}" ${sel.length === 0 ? "disabled" : ""}>提交本题</button>
+      </div>
+    ` : (res ? `
+      <div class="q-foot" style="justify-content:flex-end;">
+        <button class="btn" data-redo="${q.id}">重做本题（本轮）</button>
+      </div>
+    ` : "")}
+    ${expHtml}
+  `;
+
+  // Bind events
+  card.addEventListener("click", () => { focusQId = q.id; });
+  card.querySelectorAll("[data-topic]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const t = b.dataset.topic;
+      topicFilter = (topicFilter === t) ? null : t;
+      renderAll();
+    };
+  });
+  card.querySelectorAll("[data-opt]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      if (res || isReview) return;
+      const k = b.dataset.opt;
+      r.drafts[q.id] = r.drafts[q.id] || [];
+      if (q.type === "A") {
+        r.drafts[q.id] = [k];
+      } else {
+        const s = new Set(r.drafts[q.id]);
+        if (s.has(k)) s.delete(k); else s.add(k);
+        r.drafts[q.id] = Array.from(s).sort();
+      }
+      touchState(); renderAll();
+    };
+  });
+  card.querySelectorAll("[data-elim]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const k = b.dataset.elim;
+      const s = new Set(r.elims[q.id] || []);
+      if (s.has(k)) s.delete(k); else s.add(k);
+      r.elims[q.id] = Array.from(s);
+      touchState(); renderAll();
+    };
+  });
+  const subBtn = card.querySelector("[data-submit]");
+  if (subBtn) subBtn.onclick = (e) => {
+    e.stopPropagation();
+    submitQuestion(q.id);
+  };
+  const redoBtn = card.querySelector("[data-redo]");
+  if (redoBtn) redoBtn.onclick = (e) => {
+    e.stopPropagation();
+    delete r.results[q.id];
+    touchState(); renderAll();
+  };
+  card.querySelector("[data-star]").onclick = (e) => {
+    e.stopPropagation();
+    const idx = state.stars.indexOf(q.id);
+    if (idx >= 0) state.stars.splice(idx, 1); else state.stars.push(q.id);
+    touchState(); renderAll();
+  };
+  card.querySelector("[data-edit-ans]").onclick = (e) => {
+    e.stopPropagation();
+    openEditAnsModal(q);
+  };
+  card.querySelectorAll("[data-etag]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const tg = b.dataset.etag;
+      const s = new Set(state.errTags[q.id] || []);
+      if (s.has(tg)) s.delete(tg); else s.add(tg);
+      state.errTags[q.id] = Array.from(s);
+      touchState(); renderAll();
+    };
+  });
+  const ta = card.querySelector("[data-note]");
+  if (ta) {
+    ta.oninput = () => {
+      state.notes[q.id] = ta.value;
+      touchState();
+    };
+  }
+  return card;
+}
+
+function submitQuestion(qid) {
+  const r = getRound();
+  const q = QUESTIONS.find(x => x.id === qid);
+  if (!q) return;
+  const picked = r.drafts[qid] || [];
+  if (picked.length === 0) return;
+  r.results[qid] = {
+    sel: [...picked].sort(),
+    status: gradeQuestion(q, picked),
+    ts: Date.now()
+  };
+  delete r.drafts[qid];
+  r.updatedAt = Date.now();
+  touchState();
+  renderAll();
+}
+
+function renderMainArea() {
+  const qa = document.getElementById("quizArea");
+  const sa = document.getElementById("studyArea");
+  const sn = document.getElementById("singleNav");
+
+  if (studyMode === "terms" || studyMode === "essay") {
+    qa.classList.add("hidden"); sn.classList.add("hidden");
+    sa.classList.remove("hidden");
+    const items = studyMode === "terms" ? TERMS : ESSAYS;
+    sa.innerHTML = `<strong style="display:block;margin-bottom:10px;">${studyMode === "terms" ? "一、名词解释（4 题）" : "三、问答题（3 题）"}</strong>` +
+      items.map((it, idx) => `<div class="study-item"><div class="study-q">${idx + 1}. ${escapeHtml(it.t || it.term || it.q || "")}</div><div class="study-a">${escapeHtml(it.a || it.answer || "")}</div></div>`).join("");
+    return;
+  }
+
+  sa.classList.add("hidden");
+  qa.classList.remove("hidden");
+  qa.innerHTML = "";
+  const list = getVisibleQuestions();
+
+  if (list.length === 0) {
+    qa.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);padding:32px;">当前筛选/模式下暂无题目</div>`;
+    sn.classList.add("hidden");
+    return;
+  }
+
+  if (viewMode === "single") {
+    sn.classList.remove("hidden");
+    let idx = list.findIndex(q => q.id === focusQId);
+    if (idx < 0) { idx = 0; focusQId = list[0].id; }
+    qa.appendChild(buildQuestionCard(list[idx]));
+    document.getElementById("singlePos").textContent = `${idx + 1} / ${list.length}`;
+    document.getElementById("btnPrev").disabled = idx === 0;
+    document.getElementById("btnNext").disabled = idx === list.length - 1;
+  } else {
+    sn.classList.add("hidden");
+    list.forEach(q => qa.appendChild(buildQuestionCard(q)));
+  }
+}
+
+function renderAll() {
+  document.querySelectorAll("#modeSeg [data-mode]").forEach(b => {
+    b.classList.toggle("btn-active", b.dataset.mode === studyMode);
+  });
+  document.getElementById("btnViewToggle").textContent = viewMode === "list" ? "切换单题专注" : "切换整卷列表";
+  renderTopStats();
+  renderMainArea();
+}
+
+function setMode(m) {
+  studyMode = m;
+  renderAll();
+}
+
+// =========================================================================
+// 5. 交互事件与弹窗逻辑
+// =========================================================================
+document.getElementById("btnTheme").onclick = () => {
+  state.theme = state.theme === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", state.theme);
+  touchState();
+};
+
+document.getElementById("modeSeg").onclick = (e) => {
+  const b = e.target.closest("[data-mode]");
+  if (b) setMode(b.dataset.mode);
+};
+
+document.getElementById("btnViewToggle").onclick = () => {
+  viewMode = viewMode === "list" ? "single" : "list";
+  renderAll();
+};
+
+document.getElementById("btnPanelStats").onclick = () => {
+  document.getElementById("statsPanel").classList.toggle("hidden");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
+document.getElementById("btnCloseStats").onclick = () => {
+  document.getElementById("statsPanel").classList.add("hidden");
+};
+document.getElementById("btnClearFilter").onclick = () => {
+  topicFilter = null; renderAll();
+};
+
+document.getElementById("gridFilter").onclick = (e) => {
+  const b = e.target.closest("[data-gf]");
+  if (!b) return;
+  gridFilter = b.dataset.gf;
+  document.querySelectorAll("#gridFilter [data-gf]").forEach(x => x.classList.toggle("btn-active", x === b));
+  renderTopStats();
+};
+
+document.getElementById("btnSubmitAll").onclick = () => {
+  const r = getRound();
+  let count = 0;
+  r.poolIds.forEach(id => {
+    if (!r.results[id] && r.drafts[id] && r.drafts[id].length > 0) {
+      const q = QUESTIONS.find(x => x.id === id);
+      r.results[id] = { sel: [...r.drafts[id]].sort(), status: gradeQuestion(q, r.drafts[id]), ts: Date.now() };
+      delete r.drafts[id];
+      count++;
+    }
+  });
+  if (count > 0) { touchState(); renderAll(); }
+  else alert("当前没有已勾选但未提交的题目。");
+};
+
+document.getElementById("btnPrev").onclick = () => {
+  const list = getVisibleQuestions();
+  const idx = list.findIndex(q => q.id === focusQId);
+  if (idx > 0) { focusQId = list[idx - 1].id; renderAll(); window.scrollTo(0, 0); }
+};
+document.getElementById("btnNext").onclick = () => {
+  const list = getVisibleQuestions();
+  const idx = list.findIndex(q => q.id === focusQId);
+  if (idx < list.length - 1) { focusQId = list[idx + 1].id; renderAll(); window.scrollTo(0, 0); }
+};
+
+// Modals open/close
+document.querySelectorAll("[data-close]").forEach(b => {
+  b.onclick = () => document.getElementById(b.dataset.close).classList.remove("open");
+});
+document.querySelectorAll(".modal-bg").forEach(bg => {
+  bg.addEventListener("click", (e) => { if (e.target === bg) bg.classList.remove("open"); });
+});
+
+// New Round
+document.getElementById("btnNewRound").onclick = () => {
+  document.getElementById("newRoundModal").classList.add("open");
+};
+document.getElementById("btnConfirmNewRound").onclick = () => {
+  const scope = document.querySelector('input[name="rscope"]:checked').value;
+  let ids = QUESTIONS.map(q => q.id);
+  if (scope === "wrong") {
+    ids = QUESTIONS.filter(q => getHistoryStats(q.id).wrongCnt > 0).map(q => q.id);
+  } else if (scope === "x_miss_err") {
+    ids = QUESTIONS.filter(q => q.type === "X" && getHistoryStats(q.id).wrongCnt > 0).map(q => q.id);
+  } else if (scope === "star") {
+    ids = QUESTIONS.filter(q => state.stars.includes(q.id)).map(q => q.id);
+  } else if (scope === "smart") {
+    ids = QUESTIONS.filter(q => {
+      const h = getHistoryStats(q.id);
+      return h.wrongCnt > 0 || state.stars.includes(q.id) || h.consecOk < 2;
+    }).map(q => q.id);
+  }
+  if (ids.length === 0) {
+    alert("该筛选范围内暂时没有符合条件的题目，请换个范围。");
+    return;
+  }
+  const n = state.rounds.length + 1;
+  const nr = makeRound("r" + Date.now(), `第 ${n} 轮`, ids);
+  state.rounds.push(nr);
+  state.activeRoundId = nr.id;
+  focusQId = ids[0];
+  studyMode = "quiz";
+  document.getElementById("newRoundModal").classList.remove("open");
+  touchState(); renderAll(); window.scrollTo(0, 0);
+};
+
+// Edit Single Answer
+function openEditAnsModal(q) {
+  editTargetQId = q.id;
+  document.getElementById("editAnsTitle").textContent = `修改 ${q.id} 标答（${q.type === "A" ? "单选" : "多选"}）`;
+  const cur = getAns(q);
+  const box = document.getElementById("editAnsChecks");
+  box.innerHTML = ["A","B","C","D","E"].filter(k => q.options[k]).map(k => `
+    <label class="round-chip"><input type="${q.type === "A" ? "radio" : "checkbox"}" name="edans" value="${k}" ${cur.includes(k) ? "checked" : ""}> ${k}</label>
+  `).join("");
+  document.getElementById("editAnsModal").classList.add("open");
+}
+document.getElementById("btnSaveSingleAns").onclick = () => {
+  const picked = Array.from(document.querySelectorAll('input[name="edans"]:checked')).map(x => x.value).sort();
+  if (!picked.length) return alert("请至少勾选 1 个正确选项。");
+  state.ansOverrides[editTargetQId] = picked;
+  regradeAll();
+  document.getElementById("editAnsModal").classList.remove("open");
+  touchState(); renderAll();
+};
+
+// Backup / Bulk Answers / Markdown / Clear
+document.getElementById("btnPanelBackup").onclick = () => {
+  document.getElementById("backupModal").classList.add("open");
+};
+document.getElementById("btnExportJson").onclick = () => {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `${STORAGE_KEY}_backup.json`;
+  a.click();
+};
+document.getElementById("importJsonFile").onchange = (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    try {
+      const p = JSON.parse(rd.result);
+      if (!p || !Array.isArray(p.rounds)) throw new Error("格式无效");
+      state = p;
+      regradeAll();
+      touchState(); renderAll();
+      alert("导入成功！");
+    } catch (err) {
+      alert("导入失败：" + err.message);
+    }
+  };
+  rd.readAsText(file);
+};
+document.getElementById("btnApplyBulkAns").onclick = () => {
+  const raw = document.getElementById("bulkAnsInput").value.trim();
+  const tokens = raw.split(/\s+/).filter(Boolean);
+  let ok = 0;
+  tokens.forEach(tok => {
+    const m = tok.match(/^([AX]\d+)[:=：]([A-E]+)$/i);
+    if (m) {
+      const id = m[1].toUpperCase();
+      const q = QUESTIONS.find(x => x.id === id);
+      if (q) {
+        state.ansOverrides[id] = Array.from(new Set(m[2].toUpperCase().split(""))).sort();
+        ok++;
+      }
+    }
+  });
+  regradeAll();
+  touchState(); renderAll();
+  document.getElementById("bulkAnsMsg").textContent = `已更新 ${ok} 题标答`;
+};
+document.getElementById("btnResetAnsOverrides").onclick = () => {
+  state.ansOverrides = {};
+  regradeAll();
+  touchState(); renderAll();
+  document.getElementById("bulkAnsMsg").textContent = "已恢复默认标答";
+};
+
+document.getElementById("btnGenMd").onclick = () => {
+  const lines = [`# 免疫-2章-免疫器官和组织 · 复盘报告`, ""];
+  lines.push("## 各轮战绩");
+  state.rounds.forEach(r => {
+    const d = r.poolIds.filter(id => r.results[id]);
+    const ok = d.filter(id => r.results[id].status === "ok").length;
+    lines.push(`- ${r.name}：${d.length}/${r.poolIds.length} 题，全对 ${ok}（${d.length ? Math.round(ok/d.length*100) : 0}%）`);
+  });
+  lines.push("", "## 错题 / 漏选 / 重点题汇总");
+  QUESTIONS.forEach(q => {
+    const h = getHistoryStats(q.id);
+    const st = state.stars.includes(q.id);
+    const note = state.notes[q.id] || "";
+    const tags = (state.errTags[q.id] || []).join("、");
+    if (h.wrongCnt > 0 || st || note) {
+      lines.push(`- **${q.id}** ${q.q}｜标答：**${getAns(q).join("")}**｜${h.seq.join(" → ") || "未做"}${st ? " ★重点" : ""}${tags ? `｜错因：${tags}` : ""}${note ? `\n  笔记：${note}` : ""}`);
+    }
+  });
+  const md = lines.join("\n");
+  const ta = document.getElementById("mdPreview");
+  ta.value = md; ta.classList.remove("hidden");
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(md).then(() => alert("已复制 Markdown 复盘报告到剪贴板！")).catch(() => { ta.select(); });
+  } else {
+    ta.select();
+  }
+};
+
+document.getElementById("btnAskClear").onclick = () => {
+  document.getElementById("clearConfirmModal").classList.add("open");
+};
+document.getElementById("btnDoClear").onclick = () => {
+  state = emptyState();
+  touchState();
+  document.getElementById("clearConfirmModal").classList.remove("open");
+  document.getElementById("backupModal").classList.remove("open");
+  focusQId = QUESTIONS[0].id;
+  renderAll();
+};
+
+// Sync Pill & Auth Modal
+document.getElementById("syncPill").onclick = () => {
+  if (fb.user) pullCloud();
+  else openAuthModal();
+};
+document.getElementById("btnAuth").onclick = openAuthModal;
+let authMode = "login";
+function setAuthMode(mode) {
+  authMode = mode;
+  document.getElementById("authErr").classList.add("hidden");
+  document.getElementById("authOk").classList.add("hidden");
+  document.getElementById("tabLogin").classList.toggle("btn-active", mode === "login");
+  document.getElementById("tabSignup").classList.toggle("btn-active", mode === "signup");
+  document.getElementById("authResetRow").classList.toggle("hidden", mode !== "login");
+  document.getElementById("btnLoginSubmit").textContent = mode === "login" ? "登录同步" : "注册并登录";
+  document.getElementById("authPass").setAttribute("autocomplete", mode === "login" ? "current-password" : "new-password");
+}
+function formatAuthErr(err) {
+  const map = {
+    "auth/invalid-credential": "邮箱或密码不正确，请检查后再试。",
+    "auth/user-not-found": "该邮箱尚未注册，请切换到「注册新账号」。",
+    "auth/wrong-password": "密码不正确，如忘记可点下方重置密码。",
+    "auth/email-already-in-use": "该邮箱已经注册过，请直接切换到「登录」。",
+    "auth/weak-password": "密码至少需要 6 位。",
+    "auth/invalid-email": "邮箱格式不正确。",
+    "auth/too-many-requests": "操作太频繁，请稍后再试。"
+  };
+  return map[err && err.code] || (err && (err.message || err.code)) || "未知错误";
+}
+document.getElementById("tabLogin").onclick = () => setAuthMode("login");
+document.getElementById("tabSignup").onclick = () => setAuthMode("signup");
+document.getElementById("btnResetPass").onclick = async () => {
+  const errEl = document.getElementById("authErr");
+  const okEl = document.getElementById("authOk");
+  errEl.classList.add("hidden"); okEl.classList.add("hidden");
+  if (!fb.ready) {
+    errEl.textContent = "当前环境无法连接云端，请检查网络后再试。";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  const email = document.getElementById("authEmail").value.trim();
+  if (!email) {
+    errEl.textContent = "请先在上方填写你的邮箱地址。";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  try {
+    await fb.fns.sendPasswordResetEmail(fb.auth, email);
+    okEl.textContent = "重置密码邮件已发送至 " + email + "（请留意垃圾箱）。";
+    okEl.classList.remove("hidden");
+  } catch (err) {
+    errEl.textContent = "发送失败：" + formatAuthErr(err);
+    errEl.classList.remove("hidden");
+  }
+};
+function openAuthModal() {
+  document.getElementById("authErr").classList.add("hidden");
+  document.getElementById("authOk").classList.add("hidden");
+  if (fb.user) {
+    document.getElementById("authTabs").classList.add("hidden");
+    document.getElementById("authForm").classList.add("hidden");
+    document.getElementById("authSignedIn").classList.remove("hidden");
+    document.getElementById("authUserLabel").textContent = fb.user.email || fb.user.uid;
+  } else {
+    setAuthMode("login");
+    document.getElementById("authTabs").classList.remove("hidden");
+    document.getElementById("authForm").classList.remove("hidden");
+    document.getElementById("authSignedIn").classList.add("hidden");
+  }
+  document.getElementById("authModal").classList.add("open");
+}
+document.getElementById("authForm").onsubmit = async (e) => {
+  e.preventDefault();
+  const errEl = document.getElementById("authErr");
+  const okEl = document.getElementById("authOk");
+  errEl.classList.add("hidden"); okEl.classList.add("hidden");
+  if (!fb.ready) {
+    errEl.textContent = "当前环境无法连接 Firebase 云端（离线或网络受限），已自动使用本地存储模式。";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  const email = document.getElementById("authEmail").value.trim();
+  const pass = document.getElementById("authPass").value;
+  const btn = document.getElementById("btnLoginSubmit");
+  btn.disabled = true; btn.textContent = authMode === "login" ? "登录中..." : "注册中...";
+  try {
+    if (authMode === "login") {
+      await fb.fns.signInWithEmailAndPassword(fb.auth, email, pass);
+    } else {
+      await fb.fns.createUserWithEmailAndPassword(fb.auth, email, pass);
+    }
+    document.getElementById("authPass").value = "";
+    document.getElementById("authModal").classList.remove("open");
+  } catch (err) {
+    errEl.textContent = (authMode === "login" ? "登录失败：" : "注册失败：") + formatAuthErr(err);
+    errEl.classList.remove("hidden");
+  } finally {
+    btn.disabled = false; btn.textContent = authMode === "login" ? "登录同步" : "注册并登录";
+  }
+};
+document.getElementById("btnLogout").onclick = async () => {
+  if (fb.ready) await fb.fns.signOut(fb.auth);
+  document.getElementById("authModal").classList.remove("open");
+};
+
+// Desktop Shortcuts
+window.addEventListener("keydown", (e) => {
+  if (document.querySelector(".modal-bg.open")) return;
+  if (["INPUT","TEXTAREA","SELECT"].includes(e.target.tagName)) return;
+  if (studyMode === "terms" || studyMode === "essay") return;
+  const q = QUESTIONS.find(x => x.id === focusQId);
+  if (!q) return;
+  const r = getRound();
+  const k = e.key.toUpperCase();
+  if (["A","B","C","D","E"].includes(k) && q.options[k]) {
+    if (e.shiftKey) {
+      if (!r.results[q.id]) {
+        const s = new Set(r.elims[q.id] || []);
+        if (s.has(k)) s.delete(k); else s.add(k);
+        r.elims[q.id] = Array.from(s);
+        touchState(); renderAll();
+      }
+    } else if (!r.results[q.id] && studyMode !== "review") {
+      r.drafts[q.id] = r.drafts[q.id] || [];
+      if (q.type === "A") r.drafts[q.id] = [k];
+      else {
+        const s = new Set(r.drafts[q.id]);
+        if (s.has(k)) s.delete(k); else s.add(k);
+        r.drafts[q.id] = Array.from(s).sort();
+      }
+      touchState(); renderAll();
+    }
+  } else if (k === "F") {
+    const idx = state.stars.indexOf(q.id);
+    if (idx >= 0) state.stars.splice(idx, 1); else state.stars.push(q.id);
+    touchState(); renderAll();
+  } else if (e.key === "Enter") {
+    if (!r.results[q.id] && (r.drafts[q.id] || []).length) submitQuestion(q.id);
+    else if (viewMode === "single") document.getElementById("btnNext").click();
+  } else if (e.key === "ArrowLeft") {
+    const list = getVisibleQuestions();
+    const idx = list.findIndex(x => x.id === focusQId);
+    if (idx > 0) { focusQId = list[idx-1].id; renderAll(); }
+  } else if (e.key === "ArrowRight") {
+    const list = getVisibleQuestions();
+    const idx = list.findIndex(x => x.id === focusQId);
+    if (idx < list.length - 1) { focusQId = list[idx+1].id; renderAll(); }
+  }
+});
+
+// =========================================================================
+// 6. 首屏立即同步渲染 + 后台非阻塞启动云端同步
+// =========================================================================
+renderAll();
+setTimeout(initFirebaseBackground, 50);
+</script>
+</body>
+</html>

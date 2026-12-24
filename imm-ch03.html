@@ -1,0 +1,3570 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="免疫-3章-抗原">
+<title>免疫-3章-抗原</title>
+<style>
+:root {
+  --bg: #f3f5f9;
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+  --surface-3: #eef2f7;
+  --border: #dfe5ee;
+  --text: #16202e;
+  --muted: #64748b;
+  --primary: #2563eb;
+  --primary-h: #1d4ed8;
+  --primary-soft: #eff6ff;
+  --ok: #15803d;
+  --ok-bg: #dcfce7;
+  --ok-bd: #86efac;
+  --miss: #b45309;
+  --miss-bg: #fef3c7;
+  --miss-bd: #fcd34d;
+  --err: #b91c1c;
+  --err-bg: #fee2e2;
+  --err-bd: #fca5a5;
+  --star: #ca8a04;
+  --star-bg: #fef9c3;
+  --info: #1d4ed8;
+  --info-bg: #dbeafe;
+  --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+  --r: 12px;
+  --rs: 8px;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+}
+[data-theme="dark"] {
+  --bg: #0f141c;
+  --surface: #171f2b;
+  --surface-2: #1c2635;
+  --surface-3: #222e40;
+  --border: #2c3a4f;
+  --text: #e6ecf5;
+  --muted: #93a4bc;
+  --primary: #3b82f6;
+  --primary-h: #60a5fa;
+  --primary-soft: #172a4a;
+  --ok: #4ade80;
+  --ok-bg: #112e1d;
+  --ok-bd: #1f5c37;
+  --miss: #fbbf24;
+  --miss-bg: #31250c;
+  --miss-bd: #6b4e16;
+  --err: #f87171;
+  --err-bg: #36171a;
+  --err-bd: #70292f;
+  --star: #facc15;
+  --star-bg: #332a0c;
+  --info: #60a5fa;
+  --info-bg: #162b4d;
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  font-size: 14px;
+  padding-bottom: calc(36px + env(safe-area-inset-bottom));
+}
+.topbar {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding-top: env(safe-area-inset-top);
+}
+.topbar-in {
+  max-width: 1020px; margin: 0 auto;
+  padding: 8px 14px 6px;
+}
+.top-row1 {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+}
+.brand-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+.title { font-size: 15px; font-weight: 700; white-space: nowrap; }
+.sync-pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 11px; color: var(--muted);
+  background: var(--surface-3); border: 1px solid var(--border);
+  padding: 2px 9px; border-radius: 999px; cursor: pointer;
+  white-space: nowrap;
+}
+.sync-pill.ok { color: var(--ok); border-color: var(--ok-bd); background: var(--ok-bg); }
+.sync-pill.err { color: var(--err); border-color: var(--err-bd); background: var(--err-bg); }
+.sync-pill.syncing { color: var(--miss); border-color: var(--miss-bd); background: var(--miss-bg); }
+.top-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.prog-track {
+  height: 4px; background: var(--surface-3); border-radius: 99px;
+  overflow: hidden; margin: 7px 0 6px;
+}
+.prog-fill {
+  height: 100%; background: var(--primary); width: 0%; transition: width .2s;
+}
+.top-row2 {
+  display: flex; flex-direction: column; align-items: stretch; gap: 6px;
+}
+.top-subrow {
+  display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
+}
+.seg { display: contents; }
+.top-row2 .btn { padding: 4px 8px; font-size: 12px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  padding: 5px 10px; border-radius: var(--rs);
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--text); font-size: 12px; font-weight: 600;
+  cursor: pointer; font-family: inherit; white-space: nowrap;
+  transition: background .12s, border-color .12s;
+}
+.btn:hover:not(:disabled) { background: var(--surface-3); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn-p { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn-p:hover:not(:disabled) { background: var(--primary-h); }
+.btn-d { color: var(--err); border-color: var(--err-bd); background: var(--err-bg); }
+.btn-active { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn-icon { padding: 5px 7px; }
+.container { max-width: 1020px; margin: 0 auto; padding: 14px; display: flex; flex-direction: column; gap: 14px; }
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); box-shadow: var(--shadow); padding: 16px;
+}
+.q-card { padding: 16px; }
+.q-head {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 8px; margin-bottom: 8px; flex-wrap: wrap;
+}
+.badges { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.badge {
+  font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+  background: var(--surface-3); color: var(--muted); border: 1px solid var(--border);
+}
+.b-a { background: var(--info-bg); color: var(--info); border-color: transparent; }
+.b-x { background: #ede9fe; color: #6d28d9; border-color: transparent; }
+[data-theme="dark"] .b-x { background: #2e1d52; color: #c4b5fd; }
+.b-ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+.b-miss { background: var(--miss-bg); color: var(--miss); border-color: var(--miss-bd); }
+.b-err { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); }
+.b-star { background: var(--star-bg); color: var(--star); border-color: var(--miss-bd); }
+.b-topic { font-weight: 500; cursor: pointer; }
+.b-topic:hover { border-color: var(--primary); color: var(--primary); }
+.q-stem { font-size: 16px; font-weight: 600; margin: 4px 0 12px; line-height: 1.5; }
+.opts { display: flex; flex-direction: column; gap: 8px; }
+.opt-row { display: flex; align-items: stretch; gap: 6px; }
+.opt-btn {
+  flex: 1; text-align: left; display: flex; align-items: flex-start; gap: 10px;
+  padding: 10px 12px; border-radius: var(--rs);
+  border: 1.5px solid var(--border); background: var(--surface);
+  color: var(--text); font-size: 14px; line-height: 1.45;
+  cursor: pointer; font-family: inherit;
+}
+.opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--surface-2); }
+.opt-btn.sel { border-color: var(--primary); background: var(--primary-soft); }
+.opt-btn.elim .opt-txt { text-decoration: line-through; opacity: .45; }
+.opt-btn.c-ok { border-color: var(--ok-bd); background: var(--ok-bg); }
+.opt-btn.c-err { border-color: var(--err-bd); background: var(--err-bg); }
+.opt-btn.c-miss { border-color: var(--miss-bd); background: var(--miss-bg); border-style: dashed; }
+.opt-k {
+  width: 24px; height: 24px; border-radius: 6px; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700;
+  background: var(--surface-3); border: 1px solid var(--border); color: var(--text);
+}
+.opt-btn.sel .opt-k { background: var(--primary); color: #fff; border-color: var(--primary); }
+.opt-btn.c-ok .opt-k { background: var(--ok); color: #fff; border-color: var(--ok); }
+.opt-btn.c-err .opt-k { background: var(--err); color: #fff; border-color: var(--err); }
+.opt-btn.c-miss .opt-k { background: var(--miss); color: #fff; border-color: var(--miss); }
+.elim-btn {
+  width: 34px; border-radius: var(--rs); border: 1px solid var(--border);
+  background: var(--surface-2); color: var(--muted); cursor: pointer;
+  font-size: 12px; font-weight: 700; flex-shrink: 0;
+}
+.elim-btn.on { background: var(--surface-3); color: var(--text); border-color: var(--muted); }
+.q-foot {
+  margin-top: 12px; display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; flex-wrap: wrap;
+}
+.exp-wrap {
+  margin-top: 14px; border-top: 1px dashed var(--border); padding-top: 12px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.exp-summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  padding: 8px 12px; border-radius: var(--rs); font-size: 13px; font-weight: 600;
+  background: var(--surface-2); border: 1px solid var(--border);
+}
+.exp-summary.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+.exp-summary.miss { background: var(--miss-bg); color: var(--miss); border-color: var(--miss-bd); }
+.exp-summary.err { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); }
+.note-box {
+  font-size: 12px; padding: 8px 10px; border-radius: var(--rs);
+  background: var(--miss-bg); color: var(--miss); border: 1px solid var(--miss-bd);
+}
+.tb-box {
+  font-size: 12px; padding: 8px 10px; border-radius: var(--rs);
+  background: var(--info-bg); color: var(--info); border: 1px solid var(--border);
+}
+.exp-list { display: flex; flex-direction: column; gap: 6px; }
+.exp-card {
+  padding: 9px 11px; border-radius: var(--rs);
+  border: 1px solid var(--border); background: var(--surface-2);
+  font-size: 13px; line-height: 1.5;
+}
+.exp-card.is-ok { border-left: 4px solid var(--ok); }
+.exp-card.is-err { border-left: 4px solid var(--err); }
+.exp-card.is-miss { border-left: 4px solid var(--miss); }
+.exp-card-head {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 3px; font-weight: 700;
+}
+.tag-mini {
+  font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 99px;
+}
+.meta-editor {
+  margin-top: 8px; padding: 10px; border-radius: var(--rs);
+  background: var(--surface-2); border: 1px solid var(--border);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.err-tags { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.err-tag {
+  font-size: 11px; padding: 3px 8px; border-radius: 99px;
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--muted); cursor: pointer;
+}
+.err-tag.on { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); font-weight: 700; }
+textarea, input[type="text"], input[type="email"], input[type="password"], select {
+  font-family: inherit; font-size: 13px; color: var(--text);
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--rs); padding: 7px 10px;
+}
+textarea { width: 100%; resize: vertical; min-height: 54px; }
+.grid-nav {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 6px;
+}
+.cell {
+  height: 36px; border-radius: 7px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); font-size: 11px; font-weight: 700;
+  cursor: pointer; position: relative; display: flex; align-items: center; justify-content: center;
+}
+.cell.cur { outline: 2px solid var(--primary); outline-offset: 1px; }
+.cell.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+.cell.miss { background: var(--miss-bg); color: var(--miss); border-color: var(--miss-bd); }
+.cell.err { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); }
+.cell.star::after {
+  content: "★"; position: absolute; top: -4px; right: 1px; font-size: 9px; color: var(--star);
+}
+.stats-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px;
+}
+.stat-box {
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: var(--rs); padding: 8px 10px; text-align: center;
+}
+.stat-v { font-size: 18px; font-weight: 700; }
+.stat-l { font-size: 11px; color: var(--muted); }
+.topic-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 6px 8px; border-radius: var(--rs); border: 1px solid var(--border);
+  background: var(--surface-2); font-size: 12px; cursor: pointer;
+}
+.topic-row:hover { border-color: var(--primary); }
+.round-chip {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px;
+  border-radius: var(--rs); border: 1px solid var(--border); background: var(--surface-2);
+  font-size: 12px; cursor: pointer;
+}
+.round-chip.active { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); font-weight: 700; }
+.single-nav {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 14px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r);
+}
+.study-item {
+  border: 1px solid var(--border); border-radius: var(--rs);
+  padding: 12px; background: var(--surface-2); margin-bottom: 8px;
+}
+.study-q { font-weight: 700; font-size: 14px; margin-bottom: 6px; }
+.study-a { font-size: 13px; white-space: pre-line; color: var(--text); }
+.modal-bg {
+  position: fixed; inset: 0; background: rgba(0, 0, 0, 0.5);
+  display: none; align-items: center; justify-content: center; padding: 14px; z-index: 100;
+}
+.modal-bg.open { display: flex; }
+.modal {
+  width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 18px; box-shadow: 0 20px 50px rgba(0,0,0,0.28);
+}
+.modal h3 { margin: 0 0 8px; font-size: 16px; }
+.modal-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+.hidden { display: none !important; }
+.muted { color: var(--muted); font-size: 12px; }
+.row-wrap { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+@media (max-width: 640px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .q-stem { font-size: 15px; }
+  .opt-btn { font-size: 13.5px; padding: 9px 10px; }
+  .card, .q-card { padding: 12px; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="top-row1">
+      <div class="brand-wrap">
+        <a class="btn" href="./index.html" style="text-decoration:none;padding:4px 9px;font-size:12px;" title="返回刷题总目录">← 目录</a>
+        <span class="title">免疫-3章-抗原</span>
+        <span class="sync-pill" id="syncPill" title="点击重试同步或查看状态">📱 已暂存本地</span>
+        <span class="badge" id="roundBadge">第 1 轮 · 0/66</span>
+      </div>
+      <div class="top-actions">
+        <button class="btn btn-icon" id="btnTheme" title="切换浅色/深色模式" aria-label="切换主题">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <button class="btn" id="btnAuth">云端登录</button>
+      </div>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+    <div class="top-row2">
+      <div class="top-subrow">
+        <button class="btn" id="btnPanelStats" style="border-color:var(--primary);color:var(--primary);">题卡</button>
+        <div class="seg" id="modeSeg">
+          <button class="btn btn-active" data-mode="quiz">刷题</button>
+          <button class="btn" data-mode="review">背题复盘</button>
+          <button class="btn" data-mode="focus">错题与重点</button>
+          <button class="btn" data-mode="terms">名解(15)</button>
+          <button class="btn" data-mode="essay">问答(5)</button>
+        </div>
+      </div>
+      <div class="top-subrow">
+        <button class="btn btn-p" id="btnNewRound">+ 新一轮</button>
+        <button class="btn" id="btnSubmitAll">整卷交卷</button>
+        <button class="btn" id="btnViewToggle">切换单题专注</button>
+        <button class="btn" id="btnPanelBackup">备份/数据</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- Collapsible Filter Banner -->
+  <div class="card hidden" id="filterBanner" style="padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+    <span id="filterBannerText" style="font-size:13px;font-weight:600;"></span>
+    <button class="btn" id="btnClearFilter">清除筛选</button>
+  </div>
+
+  <!-- Stats & Navigation Grid Panel -->
+  <section class="card" id="statsPanel">
+    <div class="row-wrap" style="justify-content:space-between;margin-bottom:10px;">
+      <strong>轮次对比与历史快照</strong>
+      <button class="btn" id="btnCloseStats">收起</button>
+    </div>
+    <div class="row-wrap" id="roundsBar" style="margin-bottom:12px;"></div>
+    <div class="stats-grid">
+      <div class="stat-box"><div class="stat-v" id="stDone">0/66</div><div class="stat-l">本轮已交</div></div>
+      <div class="stat-box"><div class="stat-v" id="stAcc">-</div><div class="stat-l">本轮全对率</div></div>
+      <div class="stat-box"><div class="stat-v" id="stMiss" style="color:var(--miss);">0</div><div class="stat-l">漏选(X型)</div></div>
+      <div class="stat-box"><div class="stat-v" id="stErr" style="color:var(--err);">0</div><div class="stat-l">错选/多选</div></div>
+    </div>
+    <div style="margin-bottom:10px;">
+      <div class="row-wrap" style="justify-content:space-between;margin-bottom:6px;">
+        <strong style="font-size:13px;">题卡导航宫格（点击跳题）</strong>
+        <div class="row-wrap" id="gridFilter">
+          <button class="btn btn-active" data-gf="all">全部</button>
+          <button class="btn" data-gf="A">A型</button>
+          <button class="btn" data-gf="X">X型</button>
+          <button class="btn" data-gf="unanswered">未做</button>
+          <button class="btn" data-gf="wrong">错/漏</button>
+          <button class="btn" data-gf="star">重点</button>
+        </div>
+      </div>
+      <div class="grid-nav" id="gridNav"></div>
+    </div>
+    <div>
+      <strong style="font-size:13px;display:block;margin-bottom:6px;">考点薄弱分析（点击筛选该考点题目）</strong>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px;" id="topicStats"></div>
+    </div>
+  </section>
+
+  <!-- Quiz / Review Container -->
+  <div id="quizArea" style="display:flex;flex-direction:column;gap:12px;"></div>
+
+  <!-- Single View Footer Nav -->
+  <div class="single-nav hidden" id="singleNav">
+    <button class="btn" id="btnPrev">← 上一题</button>
+    <span class="muted" id="singlePos" style="font-weight:700;">1 / 66</span>
+    <button class="btn btn-p" id="btnNext">下一题 →</button>
+  </div>
+
+  <!-- Study Area (名词解释 & 问答题) -->
+  <section class="card hidden" id="studyArea"></section>
+
+  <div class="muted" style="text-align:center;padding:6px 0;">
+    快捷键：<code>A–E</code> 选择 · <code>Shift+A–E</code> 排除 · <code>Enter</code> 提交/下一题 · <code>←/→</code> 切题 · <code>F</code> 标为重点
+  </div>
+</main>
+
+<!-- Modal: Start New Round -->
+<div class="modal-bg" id="newRoundModal">
+  <div class="modal">
+    <h3>开启新一轮复习（保留全部历史记录）</h3>
+    <p class="muted">之前各轮的作答、正确率快照、错因与笔记都会完整保留。请选择本轮刷题范围：</p>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;" id="scopeOpts">
+      <label class="round-chip"><input type="radio" name="rscope" value="all" checked> 全卷重刷（66 题）</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="wrong"> 仅刷错题（历史错过或上一轮未全对）</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="x_miss_err"> 仅刷 X 型漏选或错选题</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="star"> 仅刷重点收藏题</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="smart"> 智能复盘池（错题 + 重点 + 尚未连对2次）</label>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" data-close="newRoundModal">取消</button>
+      <button class="btn btn-p" id="btnConfirmNewRound">开始新轮次</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Backup / Data / Bulk Answer / Clear -->
+<div class="modal-bg" id="backupModal">
+  <div class="modal">
+    <h3>备份、标答校对与数据管理</h3>
+    <div style="display:flex;flex-direction:column;gap:12px;margin-top:10px;">
+      <div style="padding:10px;border:1px solid var(--border);border-radius:var(--rs);background:var(--surface-2);">
+        <strong style="font-size:13px;">进度备份（JSON）</strong>
+        <div class="row-wrap" style="margin-top:8px;">
+          <button class="btn" id="btnExportJson">导出 JSON 备份</button>
+          <label class="btn" style="margin:0;">导入 JSON 备份<input type="file" id="importJsonFile" accept=".json" class="hidden"></label>
+        </div>
+      </div>
+
+      <div style="padding:10px;border:1px solid var(--border);border-radius:var(--rs);background:var(--surface-2);">
+        <strong style="font-size:13px;">Markdown 复盘报告</strong>
+        <div class="row-wrap" style="margin-top:8px;">
+          <button class="btn btn-p" id="btnGenMd">一键复制复盘报告</button>
+        </div>
+        <textarea id="mdPreview" class="hidden" style="margin-top:8px;min-height:110px;" readonly></textarea>
+      </div>
+
+      <div style="padding:10px;border:1px solid var(--border);border-radius:var(--rs);background:var(--surface-2);">
+        <strong style="font-size:13px;">批量粘贴标答（校对书后答案）</strong>
+        <div class="muted" style="margin:4px 0;">格式示例：<code>A1:B A2:D X3:ABDE</code>（空格或换行分隔，留空不改）</div>
+        <textarea id="bulkAnsInput" placeholder="例如：&#10;A26:E&#10;X3:ABDE&#10;X18:ABCD"></textarea>
+        <div class="row-wrap" style="margin-top:6px;">
+          <button class="btn" id="btnApplyBulkAns">应用批量标答</button>
+          <button class="btn" id="btnResetAnsOverrides">恢复默认标答</button>
+          <span class="muted" id="bulkAnsMsg"></span>
+        </div>
+      </div>
+
+      <div style="padding:10px;border:1px solid var(--err-bd);border-radius:var(--rs);background:var(--err-bg);">
+        <strong style="font-size:13px;color:var(--err);">危险区域（彻底抹除，与「开启新一轮」不同）</strong>
+        <div class="muted" style="margin:4px 0 8px;">仅当你确定要删除全部轮次、错题、笔记与收藏时使用。</div>
+        <button class="btn btn-d" id="btnAskClear">清空作答记录</button>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" data-close="backupModal">关闭</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Double-Confirm Clear -->
+<div class="modal-bg" id="clearConfirmModal">
+  <div class="modal">
+    <h3 style="color:var(--err);">二次确认：清空全部作答记录</h3>
+    <p class="muted">此操作会永久清空本套题所有轮次的历史快照、作答、错因标签与个人笔记，无法撤销。如只是想重刷，请点取消并改用「+ 新一轮」。</p>
+    <div class="modal-foot">
+      <button class="btn" data-close="clearConfirmModal">取消</button>
+      <button class="btn btn-d" id="btnDoClear">确定彻底清空</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Manual Edit Answer for Single Question -->
+<div class="modal-bg" id="editAnsModal">
+  <div class="modal">
+    <h3 id="editAnsTitle">修改标答</h3>
+    <p class="muted">对照书后参考答案勾选本题正确选项，保存后将立即按新标答重新判分。</p>
+    <div class="row-wrap" id="editAnsChecks" style="margin:10px 0;"></div>
+    <div class="modal-foot">
+      <button class="btn" data-close="editAnsModal">取消</button>
+      <button class="btn btn-p" id="btnSaveSingleAns">保存标答</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Cloud Auth (Login / Register / Password Reset) -->
+<div class="modal-bg" id="authModal">
+  <div class="modal">
+    <h3 id="authTitle">云端同步账号</h3>
+    <p class="muted" id="authDesc">登录或免费注册邮箱账号，实现手机与电脑跨设备云端同步（每人进度完全独立、互不可见）。未登录也可离线完整使用。</p>
+    <div id="authErr" class="note-box hidden" style="margin-bottom:10px;background:var(--err-bg);color:var(--err);border-color:var(--err-bd);"></div>
+    <div id="authOk" class="note-box hidden" style="margin-bottom:10px;background:var(--ok-bg);color:var(--ok);border-color:var(--ok-bd);"></div>
+    <div id="authTabs" class="seg" style="margin-bottom:12px;">
+      <button type="button" class="btn btn-active" id="tabLogin">登录</button>
+      <button type="button" class="btn" id="tabSignup">注册新账号</button>
+    </div>
+    <form id="authForm">
+      <div style="margin-bottom:8px;">
+        <div class="muted" style="margin-bottom:3px;">邮箱</div>
+        <input type="email" id="authEmail" required style="width:100%;" placeholder="your@email.com" autocomplete="email">
+      </div>
+      <div style="margin-bottom:6px;">
+        <div class="muted" style="margin-bottom:3px;">密码</div>
+        <input type="password" id="authPass" required minlength="6" style="width:100%;" placeholder="至少 6 位" autocomplete="current-password">
+      </div>
+      <div id="authResetRow" style="text-align:right;margin-bottom:10px;">
+        <button type="button" id="btnResetPass" style="background:none;border:none;color:var(--pri);font-size:12px;cursor:pointer;padding:2px 0;">忘记密码？发送重置邮件</button>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" data-close="authModal">取消</button>
+        <button type="submit" class="btn btn-p" id="btnLoginSubmit">登录同步</button>
+      </div>
+    </form>
+    <div id="authSignedIn" class="hidden">
+      <div class="tb-box" style="margin-bottom:10px;">当前已登录：<strong id="authUserLabel"></strong></div>
+      <div class="modal-foot">
+        <button class="btn" data-close="authModal">关闭</button>
+        <button class="btn btn-d" id="btnLogout">退出登录</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// =========================================================================
+// 1. 独立题库区（QUESTIONS）— 方便后续核对、勘误或追加
+// =========================================================================
+const STORAGE_KEY = "quiz_immunology_ch03_ax_v1";
+const APP_ID = "med-quiz-ch03";
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyB-cPNJswjxIxMDrpO90zhWvgZi35LtHH0",
+  authDomain: "homework-1ed6a.firebaseapp.com",
+  projectId: "homework-1ed6a",
+  storageBucket: "homework-1ed6a.firebasestorage.app",
+  messagingSenderId: "30011273248",
+  appId: "1:30011273248:web:e80a38bb0e2bf5006fcc45",
+  measurementId: "G-1MVZ40WLJB"
+};
+
+const QUESTIONS = [
+  {
+    "id": "A1",
+    "num": 1,
+    "type": "A",
+    "q": "抗原的基本特性是",
+    "options": {
+      "A": "抗原性和异物性",
+      "B": "免疫原性和免疫反应性",
+      "C": "异物性和特异性",
+      "D": "理化复杂性和特异性",
+      "E": "异物性和免疫反应性"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "抗原基本特性",
+      "基本概念"
+    ],
+    "explanations": {
+      "A": "异物性是决定免疫原性的首要条件（本质），而非与“抗原性”并列的两大基本特性。",
+      "B": "正确。完全抗原具备两大基本特性：免疫原性（刺激机体产生抗体或致敏淋巴细胞的能力）和免疫反应性/抗原性（与相应免疫应答产物发生特异性结合的能力）。",
+      "C": "异物性是免疫原性的本质，特异性是免疫反应的特点，均非抗原的两大基本特性标准表述。",
+      "D": "理化复杂性是影响免疫原性的理化因素之一，不是基本特性。",
+      "E": "遗漏了核心特性“免疫原性”。"
+    }
+  },
+  {
+    "id": "A2",
+    "num": 2,
+    "type": "A",
+    "q": "通常所称的抗原的两种性能是指其",
+    "options": {
+      "A": "既具有免疫原性，又具有与抗体或效应T细胞发生特异性结合的能力",
+      "B": "既可能刺激体液免疫又可能刺激细胞免疫",
+      "C": "既可以作为免疫原又可能引起免疫耐受",
+      "D": "既可能引起生理性免疫又可能引起超敏反应",
+      "E": "既能与BCR结合又能与TCR结合"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "抗原基本特性",
+      "免疫原性与免疫反应性"
+    ],
+    "explanations": {
+      "A": "正确。即免疫原性（诱导免疫应答）和免疫反应性（与抗体或效应T细胞发生特异性结合）这两种基本性能。",
+      "B": "体液免疫和细胞免疫是适应性免疫应答的两种类型（且TI-Ag只诱导B细胞体液免疫），并非抗原的两种性能。",
+      "C": "免疫原与耐受原是抗原在不同条件下的功能表现，而非抗原本身的两大基本性能。",
+      "D": "生理保护与病理损伤是免疫应答的结局，不是抗原的基本性能。",
+      "E": "BCR与TCR识别的表位类型不同（如TI-Ag不含T表位，不能被TCR识别）。"
+    }
+  },
+  {
+    "id": "A3",
+    "num": 3,
+    "type": "A",
+    "q": "抗原免疫原性的本质是",
+    "options": {
+      "A": "复杂的化学结构",
+      "B": "分子量大",
+      "C": "表位",
+      "D": "异物性",
+      "E": "化学成分是蛋白质"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "免疫原性",
+      "异物性"
+    ],
+    "explanations": {
+      "A": "结构复杂性只是影响免疫原性强弱的理化因素，不是本质。",
+      "B": "分子量大（通常≥10kDa）有助于增强免疫原性，但自身大分子蛋白无免疫原性，可见分子量不是本质。",
+      "C": "表位是决定抗原“特异性”的分子结构基础，而非免疫原性的本质。",
+      "D": "正确。异物性（非己性）是抗原免疫原性的首要条件和本质；亲缘关系越远、组织结构差异越大，免疫原性越强。",
+      "E": "蛋白质免疫原性最强，但自身蛋白质对自身通常无免疫原性，且多糖等非蛋白物质也可具免疫原性。"
+    }
+  },
+  {
+    "id": "A4",
+    "num": 4,
+    "type": "A",
+    "q": "免疫反应性是指抗原能够",
+    "options": {
+      "A": "刺激机体发生免疫应答的性能",
+      "B": "与相应抗体特异性结合，发生免疫反应的性能",
+      "C": "刺激机体产生抗体的性能",
+      "D": "与相应免疫应答产物特异性结合，发生免疫反应的性能",
+      "E": "与致敏淋巴细胞特异性结合，发生免疫反应的性能"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "免疫反应性",
+      "基本概念"
+    ],
+    "explanations": {
+      "A": "这是“免疫原性”的定义，而非免疫反应性。",
+      "B": "只包含了与抗体结合，遗漏了与致敏淋巴细胞（效应T细胞）的结合，表述不完整。",
+      "C": "这是体液免疫层面的免疫原性，不是免疫反应性。",
+      "D": "正确。免疫反应性（抗原性）是指抗原能与其诱导产生的相应免疫应答产物（包括特异性抗体或致敏淋巴细胞）发生特异性结合并发生免疫反应的性能。",
+      "E": "只包含了与致敏淋巴细胞结合，遗漏了与相应抗体的结合，表述不完整。"
+    }
+  },
+  {
+    "id": "A5",
+    "num": 5,
+    "type": "A",
+    "q": "免疫学中的非己物质不包括",
+    "options": {
+      "A": "异种物质",
+      "B": "同种异体物质",
+      "C": "结构发生改变的自身物质",
+      "D": "胚胎期免疫细胞未接触过的自身物质",
+      "E": "胚胎期母体未接触过的物质"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "异物性",
+      "非己物质"
+    ],
+    "explanations": {
+      "A": "异种物质（如病原体、异种动物血清）是最典型的非己物质。",
+      "B": "同种异体物质（如不同个体间的血型抗原、HLA）属于非己物质。",
+      "C": "结构发生改变或修饰的自身物质（如变性蛋白、癌变细胞）会被免疫系统识别为非己。",
+      "D": "胚胎期未与自身免疫细胞接触过的隐蔽自身物质（如眼晶状体蛋白、精子）释放入血后被视为非己。",
+      "E": "正确（本题选不包括的）。判断是否为“非己”以个体自身的免疫系统在胚胎期是否接触过为标准，与“母体”是否接触过无关。"
+    }
+  },
+  {
+    "id": "A6",
+    "num": 6,
+    "type": "A",
+    "q": "对人体没有免疫原性的物质是",
+    "options": {
+      "A": "异体给予的血型相同的全血",
+      "B": "异体移植的肝脏",
+      "C": "自身移植的皮肤",
+      "D": "自身的眼晶状体蛋白",
+      "E": "自身变性的IgG"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "异物性",
+      "自身耐受"
+    ],
+    "explanations": {
+      "A": "即使ABO血型相同，异体全血中仍存在白细胞HLA及其他次要血型抗原等个体差异，具有同种异型免疫原性。",
+      "B": "异体移植肝脏带有供者MHC（HLA）等强同种异型抗原，具有极强免疫原性。",
+      "C": "正确。自身移植的皮肤与受体基因型及自身成分完全一致，无异物性，因此对人体没有免疫原性，不引起排斥反应。",
+      "D": "眼晶状体蛋白属于隐蔽自身抗原，胚胎期未接触免疫系统，外伤释放入血后对人体有免疫原性。",
+      "E": "自身变性的IgG空间构象发生改变，暴露出新表位，可诱导产生类风湿因子（RF）等自身抗体，具有免疫原性。"
+    }
+  },
+  {
+    "id": "A7",
+    "num": 7,
+    "type": "A",
+    "q": "完全抗原必须具备的基本特性是",
+    "options": {
+      "A": "既有免疫原性，又有免疫反应性",
+      "B": "分子量大、化学结构复杂",
+      "C": "有免疫原性，无免疫反应性",
+      "D": "有免疫反应性，无免疫原性",
+      "E": "与蛋白质载体结合后，可获得免疫原性"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "完全抗原",
+      "半抗原对比"
+    ],
+    "explanations": {
+      "A": "正确。完全抗原（免疫原）是指同时具备免疫原性和免疫反应性两种基本特性的物质。",
+      "B": "这是强免疫原的常见理化特征，但不是定义完全抗原的“基本特性”。",
+      "C": "不存在“有免疫原性而无免疫反应性”的抗原（凡能诱导免疫应答者必能与相应应答产物结合）。",
+      "D": "这是半抗原（不完全抗原）的特性。",
+      "E": "这是半抗原转化为完全抗原的条件，而非完全抗原本身的特性。"
+    }
+  },
+  {
+    "id": "A8",
+    "num": 8,
+    "type": "A",
+    "q": "与蛋白质载体结合后才具有免疫原性的物质是",
+    "options": {
+      "A": "完全抗原",
+      "B": "TD抗原",
+      "C": "TI抗原",
+      "D": "半抗原",
+      "E": "超抗原"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "半抗原",
+      "半抗原-载体效应"
+    ],
+    "explanations": {
+      "A": "完全抗原本身即具备免疫原性，无需再与载体结合。",
+      "B": "TD抗原（胸腺依赖性抗原，多为蛋白质）本身就是完全抗原，具有免疫原性。",
+      "C": "TI抗原（胸腺非依赖性抗原，如细菌多糖、LPS）本身可直接激活B细胞产生IgM，具免疫原性。",
+      "D": "正确。半抗原（如青霉素降解产物青霉烯酸等小分子）本身只有免疫反应性而无免疫原性，必须与蛋白质载体共价结合形成“半抗原-载体复合物”后才能获得免疫原性。",
+      "E": "超抗原能直接交联MHCⅡ与TCR Vβ链强力激活T细胞，不需要载体结合。"
+    }
+  },
+  {
+    "id": "A9",
+    "num": 9,
+    "type": "A",
+    "q": "半抗原的特性包括",
+    "options": {
+      "A": "其化学成分通常是多肽",
+      "B": "只有免疫原性，而无免疫反应性",
+      "C": "只有免疫反应性，而无免疫原性",
+      "D": "只有与蛋白质载体结合后才能与相应抗体结合",
+      "E": "仅能刺激B细胞活化"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "半抗原"
+    ],
+    "explanations": {
+      "A": "半抗原多为小分子化学物质、药物或简单多糖/脂类，并非通常为多肽。",
+      "B": "正好说反了，半抗原缺乏免疫原性。",
+      "C": "正确。半抗原又称不完全抗原，指只具有免疫反应性（能与相应抗体结合）而不具有免疫原性（单独不能诱导免疫应答）的物质。",
+      "D": "错误。半抗原本身即可在体外与相应特异性抗体直接结合（免疫反应性），只是在“诱导抗体产生”阶段才需与载体结合。",
+      "E": "半抗原单独进入体内不能刺激B细胞活化产生抗体。"
+    }
+  },
+  {
+    "id": "A10",
+    "num": 10,
+    "type": "A",
+    "q": "免疫原性最强的物质是",
+    "options": {
+      "A": "蛋白质",
+      "B": "类脂",
+      "C": "多糖",
+      "D": "核酸",
+      "E": "脂肪"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "免疫原性影响因素",
+      "化学性质"
+    ],
+    "explanations": {
+      "A": "正确。蛋白质分子量大、氨基酸种类多、空间构象复杂且常含芳香族氨基酸，因此免疫原性最强。",
+      "B": "类脂化学结构简单、种属间高度保守，一般无免疫原性（多作半抗原）。",
+      "C": "多糖具有一定的免疫原性（常为TI-Ag），但弱于蛋白质。",
+      "D": "纯核酸分子结构较为单一且物种间相似，免疫原性很弱。",
+      "E": "脂肪（脂类）通常无免疫原性。"
+    }
+  },
+  {
+    "id": "A11",
+    "num": 11,
+    "type": "A",
+    "q": "下列哪些物质没有免疫原性",
+    "options": {
+      "A": "自身组织蛋白",
+      "B": "细菌多糖",
+      "C": "抗体",
+      "D": "化学药品",
+      "E": "抗毒素"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "半抗原",
+      "免疫原性"
+    ],
+    "explanations": {
+      "A": "自身组织蛋白在免疫隔离抗原释放或结构修饰改变（如外伤、感染）后可成为自身抗原而具有免疫原性。",
+      "B": "细菌多糖（如肺炎链球菌荚膜多糖）属于TI-Ag，具有免疫原性。",
+      "C": "抗体本身是免疫球蛋白（蛋白质），具有同种型、同种异型及独特型抗原表位，具有免疫原性。",
+      "D": "正确。绝大多数小分子化学药品（如青霉素、磺胺等）分子量小、结构简单，属于半抗原，本身没有免疫原性，需与体内载体蛋白结合后才获免疫原性。",
+      "E": "抗毒素（如马血清破伤风抗毒素）为异种动物蛋白质，对人具有强免疫原性。"
+    }
+  },
+  {
+    "id": "A12",
+    "num": 12,
+    "type": "A",
+    "q": "存在于抗原分子表面的，决定抗原特异性的特殊化学基团称为",
+    "options": {
+      "A": "表位",
+      "B": "类属抗原",
+      "C": "抗原结合价",
+      "D": "异嗜性抗原",
+      "E": "超抗原"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "抗原表位",
+      "基本概念"
+    ],
+    "explanations": {
+      "A": "正确。表位（epitope，又称抗原决定簇/基）是指抗原分子中决定抗原特异性的特殊化学基团，是与TCR、BCR或抗体特异性结合的最小结构与功能单位。",
+      "B": "类属抗原指同属不同种微生物间共有的抗原成分，不是单个化学基团概念。",
+      "C": "抗原结合价是指一个抗原分子上能与抗体分子结合的抗原表位总数。",
+      "D": "异嗜性抗原是指存在于人、动物及微生物等不同种属之间的共同抗原。",
+      "E": "超抗原是极低浓度即可非特异性激活大量T细胞克隆的蛋白分子。"
+    }
+  },
+  {
+    "id": "A13",
+    "num": 13,
+    "type": "A",
+    "q": "决定抗原特异性的分子基础是",
+    "options": {
+      "A": "抗原表位",
+      "B": "抗原的大小",
+      "C": "抗原的电荷性质",
+      "D": "载体的性质",
+      "E": "抗原的物理性状"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "抗原表位",
+      "抗原特异性"
+    ],
+    "explanations": {
+      "A": "正确。抗原表位（抗原决定簇）的性质、数目、位置和空间构型共同决定了抗原的特异性。",
+      "B": "分子量大小影响免疫原性强弱，不决定特异性。",
+      "C": "电荷性质可影响理化稳定性及与细胞接触，不是特异性的分子基础。",
+      "D": "载体提供T细胞表位以辅助免疫原性，不单独决定半抗原表位的特异性。",
+      "E": "物理性状（如颗粒性vs可溶性、聚合vs单体）主要影响免疫原性强弱。"
+    }
+  },
+  {
+    "id": "A14",
+    "num": 14,
+    "type": "A",
+    "q": "抗原表位的叙述，正确的是",
+    "options": {
+      "A": "是抗原特异性的分子结构基础",
+      "B": "是抗原免疫原性的本质",
+      "C": "一个抗原分子上仅有一个表位",
+      "D": "只能被B细胞识别",
+      "E": "所有表位都能激发免疫应答"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "抗原表位"
+    ],
+    "explanations": {
+      "A": "正确。抗原表位是决定抗原特异性的最小结构与功能单位，即分子结构基础。",
+      "B": "抗原免疫原性的本质是“异物性”，而非表位。",
+      "C": "天然大分子抗原表面通常含有多个、多种抗原表位（多价抗原）。",
+      "D": "表位分为T细胞表位和B细胞表位，分别可被TCR和BCR/抗体识别。",
+      "E": "并非所有表位都能激发免疫应答，位于分子内部且不易接近的隐蔽表位或单独存在的半抗原表位不能直接激发免疫应答。"
+    }
+  },
+  {
+    "id": "A15",
+    "num": 15,
+    "type": "A",
+    "q": "关于表位的叙述，错误的是",
+    "options": {
+      "A": "又称为抗原决定簇",
+      "B": "是抗原分子中决定抗原特异性的特殊化学基团",
+      "C": "是TCR或BCR及抗体特异结合的基本单位",
+      "D": "构象表位只能被BCR或抗体识别",
+      "E": "线性表位只能被T细胞识别"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "抗原表位",
+      "构象表位与线性表位"
+    ],
+    "explanations": {
+      "A": "正确表述。表位又称抗原决定簇（或抗原决定基）。",
+      "B": "正确表述。表位是决定抗原特异性的特殊化学基团。",
+      "C": "正确表述。表位是与TCR、BCR及抗体特异性结合的最小结构与功能单位。",
+      "D": "正确表述。T细胞识别的表位必须经APC降解为线性短肽，故天然空间折叠形成的构象表位只能被BCR或抗体识别。",
+      "E": "正确（本题选错误的）。线性表位（顺序表位）既可被T细胞（TCR）识别，位于抗原表面的线性表位也可被B细胞（BCR）或抗体识别，并非“只能被T细胞识别”。"
+    }
+  },
+  {
+    "id": "A16",
+    "num": 16,
+    "type": "A",
+    "q": "关于T细胞表位的叙述，错误的是",
+    "options": {
+      "A": "主要为小分子多肽",
+      "B": "是线性表位",
+      "C": "由8～12个氨基酸组成",
+      "D": "位于抗原分子的任意部位",
+      "E": "不需要APC及MHC分子参与提呈"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "T细胞表位",
+      "B细胞表位对比"
+    ],
+    "explanations": {
+      "A": "正确表述。T细胞表位主要是蛋白质抗原经降解产生的小分子线性多肽。",
+      "B": "正确表述。T细胞表位为连续线性排列的顺序表位（线性表位）。",
+      "C": "正确表述。MHCⅠ类分子提呈的CD8+T细胞表位通常为8～12个氨基酸残基（MHCⅡ类提呈的为12～17个氨基酸残基）。",
+      "D": "正确表述。因为需经APC蛋白酶体或溶酶体降解，故原位于抗原分子表面或内部的任意部位均可成为T细胞表位。",
+      "E": "正确（本题选错误的）。T细胞不能直接识别天然游离抗原，T细胞表位必须经APC加工处理并与自身MHC分子结合形成抗原肽-MHC复合物后才能被TCR识别（MHC限制性）。"
+    }
+  },
+  {
+    "id": "A17",
+    "num": 17,
+    "type": "A",
+    "q": "B细胞识别的抗原表位是",
+    "options": {
+      "A": "构象表位",
+      "B": "线性表位",
+      "C": "构象表位和线性表位",
+      "D": "APC加工提呈的抗原肽",
+      "E": "MHCⅠ类分子结合的表位"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "B细胞表位"
+    ],
+    "textbookNote": "原书印刷时选项编号重复了两个“C.”（缺E），本题按A–E顺序顺延整理为D、E，原书参考答案仍为C（构象表位和线性表位）。",
+    "explanations": {
+      "A": "B细胞虽主要识别构象表位，但也能识别暴露于抗原表面的线性表位，仅选A不全面。",
+      "B": "B细胞不仅识别线性表位，更主要识别构象表位，仅选B不全面。",
+      "C": "正确。B细胞（通过BCR）可直接识别天然抗原表面的构象表位（为主），也可识别抗原表面的线性表位，故两者皆可识别。",
+      "D": "APC加工提呈的抗原肽是T细胞（TCR）识别的对象，B细胞无需APC提呈。",
+      "E": "MHCⅠ类分子结合提呈的是内源性抗原肽，供CD8+T细胞识别。"
+    }
+  },
+  {
+    "id": "A18",
+    "num": 18,
+    "type": "A",
+    "q": "B细胞表位",
+    "options": {
+      "A": "主要为顺序表位",
+      "B": "是由抗原提呈细胞加工的抗原多肽",
+      "C": "能同时被T细胞识别",
+      "D": "位于抗原分子的表面或转折处",
+      "E": "需要MHC分子提呈"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "B细胞表位"
+    ],
+    "explanations": {
+      "A": "B细胞表位主要为构象表位（仅少数为顺序/线性表位）；顺序表位主要是T细胞表位特征。",
+      "B": "由APC加工处理的抗原多肽是T细胞表位；B细胞直接识别天然未加工抗原。",
+      "C": "B细胞表位与T细胞表位在化学性质、构象及识别方式上显著不同，一般不能同时被T细胞识别。",
+      "D": "正确。B细胞直接通过BCR结合天然抗原，因此B细胞表位必须位于抗原分子表面或肽链转折处等易接近部位。",
+      "E": "B细胞表位的识别不依赖MHC分子提呈，无MHC限制性。"
+    }
+  },
+  {
+    "id": "A19",
+    "num": 19,
+    "type": "A",
+    "q": "不属于B细胞抗原表位特性的是",
+    "options": {
+      "A": "由BCR识别",
+      "B": "多位于抗原分子表面",
+      "C": "多为构象表位",
+      "D": "多为天然的多肽、多糖、脂多糖等",
+      "E": "多为线性肽链"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "B细胞表位",
+      "T/B表位对比"
+    ],
+    "explanations": {
+      "A": "正确特性。B细胞表位由B细胞表面抗原受体（BCR）及分泌型抗体直接识别。",
+      "B": "正确特性。位于抗原分子表面，易于与BCR直接接触结合。",
+      "C": "正确特性。绝大多数B细胞表位是空间折叠形成的不连续构象表位。",
+      "D": "正确特性。B细胞表位化学性质多样，可为天然蛋白质/多肽、多糖、脂多糖甚至有机化合物。",
+      "E": "正确（本题选不属于的）。“多为线性肽链（顺序表位）”是T细胞表位的典型特征，而非B细胞表位。"
+    }
+  },
+  {
+    "id": "A20",
+    "num": 20,
+    "type": "A",
+    "q": "某个抗原大分子表面有3种抗原表位，每种表位的数量有10个，分别可与5个相应IgG分子结合，该抗原的结合价为",
+    "options": {
+      "A": "3价",
+      "B": "5价",
+      "C": "10价",
+      "D": "15价",
+      "E": "30价"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "抗原结合价",
+      "抗原表位"
+    ],
+    "textbookNote": "原书参考答案为E（30价，按总表位数 3种×10个=30 计算）；部分教材将受空间位阻限制、实际可同时结合的抗体数称为“功能价/有效结合价”（按题干3×5=15价），考试请以本校学习指导标答E为准。",
+    "explanations": {
+      "A": "3仅为抗原表位的“种类”数，并非结合价。",
+      "B": "5仅为每种表位可结合的抗体数，未乘以表位种类。",
+      "C": "10仅为单一种类表位的数量。",
+      "D": "若按实际可同时结合IgG的功能价计算为3×5=15价，但本题学习指导按“总表位数”定义抗原结合价（见教材口径提示）。",
+      "E": "正确（按本书参考答案）。抗原分子表面共有3种表位、每种10个，总表位数为3×10=30个，原书据此计为30价。"
+    }
+  },
+  {
+    "id": "A21",
+    "num": 21,
+    "type": "A",
+    "q": "关于抗原，正确的叙述是",
+    "options": {
+      "A": "所有抗原在刺激机体产生抗体过程中都需要T细胞的辅助",
+      "B": "单独用半抗原免疫动物也能产生抗体",
+      "C": "半抗原与载体结合再免疫动物才能产生抗体，该抗体可在试管内与半抗原特异性结合",
+      "D": "所有抗原均能诱导免疫记忆",
+      "E": "所有抗原必须与佐剂结合，才能刺激产生免疫反应"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "半抗原-载体效应",
+      "抗原综合辨析"
+    ],
+    "explanations": {
+      "A": "错误。TI-Ag（胸腺非依赖性抗原）刺激B细胞产生抗体无需T细胞辅助。",
+      "B": "错误。半抗原缺乏免疫原性，单独免疫动物不能诱生抗体。",
+      "C": "正确。半抗原必须与蛋白质载体结合获得免疫原性后才能诱生抗半抗原抗体；而所产生的抗体因半抗原具备免疫反应性，可在体外（试管内）直接与游离半抗原特异性结合。",
+      "D": "错误。TI-Ag只能诱导B细胞产生IgM，不能诱导免疫记忆和再次应答。",
+      "E": "错误。强免疫原（如异种蛋白、微生物）无需佐剂即可诱发免疫应答，佐剂只是非特异性增强剂。"
+    }
+  },
+  {
+    "id": "A22",
+    "num": 22,
+    "type": "A",
+    "q": "关于抗原，错误的叙述是",
+    "options": {
+      "A": "常为大分子物质",
+      "B": "抗原均具有“异物性”",
+      "C": "具有免疫原性的抗原一定具有免疫反应性",
+      "D": "具有免疫反应性的抗原一定具有免疫原性",
+      "E": "以表位与TCR/BCR和抗体结合"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "抗原基本特性",
+      "半抗原"
+    ],
+    "explanations": {
+      "A": "正确表述。具有良好免疫原性的完全抗原通常分子量≥10kDa，为大分子物质。",
+      "B": "正确表述。异物性（非己性）是抗原免疫原性的本质。",
+      "C": "正确表述。凡能刺激机体产生免疫应答产物（免疫原性）的抗原，必然能与该产物特异性结合（免疫反应性）。",
+      "D": "正确（本题选错误的）。半抗原具有免疫反应性，但没有免疫原性，因此“具有免疫反应性的一定具有免疫原性”不成立。",
+      "E": "正确表述。抗原通过其表位（抗原决定簇）与TCR、BCR及抗体特异性结合。"
+    }
+  },
+  {
+    "id": "A23",
+    "num": 23,
+    "type": "A",
+    "q": "对免疫原性好的抗原的描述，不正确的是",
+    "options": {
+      "A": "异物性强",
+      "B": "容易被机体吸收消化",
+      "C": "分子量大",
+      "D": "有合适的化学活性基团",
+      "E": "物理性状为颗粒型抗原"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "免疫原性影响因素"
+    ],
+    "explanations": {
+      "A": "正确特征。异物性越强、亲缘关系越远，免疫原性越好。",
+      "B": "正确（本题选不正确的）。如果抗原极易被机体迅速降解、吸收和清除（如口服被消化酶破坏），在体内滞留时间过短，反而难以充分刺激免疫系统，免疫原性差（如明胶易降解且缺芳香族氨基酸，免疫原性极弱）。",
+      "C": "正确特征。分子量越大（常≥10kDa），表面表位越多、结构越稳定，免疫原性越强。",
+      "D": "正确特征。含芳香族氨基酸（如酪氨酸、苯丙氨酸）等合适活性基团可显著增强免疫原性。",
+      "E": "正确特征。颗粒性抗原或聚合态蛋白更易被APC吞噬处理，免疫原性明显强于可溶性单体抗原。"
+    }
+  },
+  {
+    "id": "A24",
+    "num": 24,
+    "type": "A",
+    "q": "接种牛痘疫苗后机体产生了对天花病毒的免疫力，反映了这两种抗原分子的",
+    "options": {
+      "A": "特异性",
+      "B": "交叉反应性",
+      "C": "分子量较大",
+      "D": "异种性",
+      "E": "化学结构复杂"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "交叉反应",
+      "共同表位"
+    ],
+    "explanations": {
+      "A": "特异性强调一对一精准识别，而用牛痘病毒预防天花病毒体现的是两种不同病毒间因共同表位产生的交叉保护。",
+      "B": "正确。牛痘病毒与天花病毒存在相同或相似的共同抗原表位，接种牛痘诱导的抗体和效应T细胞可与天花病毒发生交叉反应并提供免疫保护。",
+      "C": "分子量大小与跨病毒免疫保护无直接对应关系。",
+      "D": "异种性决定免疫原性强弱，不能解释针对另一种病毒的交叉保护。",
+      "E": "化学结构复杂增强免疫原性，但不解释两种病毒间的交叉免疫保护。"
+    }
+  },
+  {
+    "id": "A25",
+    "num": 25,
+    "type": "A",
+    "q": "交叉反应的发生是因为",
+    "options": {
+      "A": "抗体与具有相同或相似表位的不同抗原发生结合",
+      "B": "一种抗原具有多个抗原表位",
+      "C": "一个抗体分子至少为2价",
+      "D": "抗原与多种抗体分子的非特异性结合",
+      "E": "异嗜性抗原的存在"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "交叉反应",
+      "分子机制"
+    ],
+    "explanations": {
+      "A": "正确。交叉反应的本质是不同抗原分子之间存在相同或相似的共同抗原表位，致使由甲抗原诱生的特异性抗体或致敏淋巴细胞也能与乙抗原上的该表位特异性结合。",
+      "B": "一种抗原有多个表位说明抗原是多价的，若不同抗原间无共同表位并不会发生交叉反应。",
+      "C": "抗体至少2价决定了抗体可交联抗原形成凝集/沉淀，不是交叉反应的原因。",
+      "D": "交叉反应仍然是“特异性”结合（针对共同表位），而非“非特异性”结合。",
+      "E": "异嗜性抗原只是引起交叉反应的一种常见特殊情形（跨种属），不能涵盖同种属或相近病原体间（如牛痘与天花）的全部交叉反应。"
+    }
+  },
+  {
+    "id": "A26",
+    "num": 26,
+    "type": "A",
+    "q": "同种型ABO血型抗体",
+    "options": {
+      "A": "与肠道菌群可起交叉反应",
+      "B": "属于SIgA",
+      "C": "可致靶细胞脱颗粒",
+      "D": "可通过胎盘",
+      "E": "可存在于AB型个体中"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "异嗜性抗原",
+      "ABO血型抗体"
+    ],
+    "explanations": {
+      "A": "正确。大肠埃希菌等肠道正常菌群表面含有与人类A、B血型物质相同或相似的异嗜性抗原表位，新生儿定植肠道菌群后经交叉免疫刺激产生天然抗A、抗B血型抗体。",
+      "B": "天然ABO血型抗体主要属于血清IgM类，而非分泌型IgA（SIgA）。",
+      "C": "引起肥大细胞/嗜碱性粒细胞脱颗粒的是IgE，不是ABO血型抗体（IgM主要介导补体溶血）。",
+      "D": "天然ABO血型抗体为五聚体IgM，分子量极大，不能通过胎盘（仅IgG可通过胎盘）。",
+      "E": "AB型个体红细胞表面同时表达A、B抗原，对自身A、B抗原耐受，血清中不含抗A、抗B抗体。"
+    }
+  },
+  {
+    "id": "A27",
+    "num": 27,
+    "type": "A",
+    "q": "TD-Ag是指",
+    "options": {
+      "A": "是指在胸腺中加工处理的抗原",
+      "B": "可直接激活B细胞产生抗体",
+      "C": "不能诱导产生免疫记忆",
+      "D": "只能诱导产生IgM类抗体",
+      "E": "只有在T细胞辅助下才能产生针对这种抗原的抗体"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "TD-Ag",
+      "抗原分类"
+    ],
+    "explanations": {
+      "A": "“胸腺依赖”指依赖胸腺发育而来的T细胞辅助，并非抗原进入胸腺加工处理。",
+      "B": "可直接激活B细胞产生抗体的是TI-Ag，TD-Ag不能单独直接激活B细胞。",
+      "C": "TD-Ag能诱导生发中心形成，产生显著的免疫记忆和再次应答。",
+      "D": "TD-Ag在T细胞辅助下可发生抗体类别转换，产生IgG、IgM、IgA、IgE等多种抗体；只产IgM的是TI-Ag。",
+      "E": "正确。TD-Ag（胸腺依赖性抗原/T细胞依赖性抗原）是指刺激B细胞产生抗体时必须依赖T细胞（Th）辅助的抗原，绝大多数蛋白质抗原属此类。"
+    }
+  },
+  {
+    "id": "A28",
+    "num": 28,
+    "type": "A",
+    "q": "TD-Ag引起免疫应答的特点",
+    "options": {
+      "A": "产生免疫应答的细胞为B1细胞",
+      "B": "只引起体液免疫应答",
+      "C": "可直接诱导T、B细胞产生免疫应答",
+      "D": "只引起细胞免疫应答",
+      "E": "可产生免疫记忆"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "TD-Ag",
+      "TD-Ag与TI-Ag对比"
+    ],
+    "explanations": {
+      "A": "对TD-Ag发生经典体液应答的主要是B2细胞（B1细胞主要对TI-Ag产生天然IgM）。",
+      "B": "TD-Ag既含B表位又含T表位，可同时诱导体液免疫和细胞免疫应答。",
+      "C": "TD-Ag需经APC加工提呈后才能激活T细胞，且B细胞活化需要Th辅助，并非“直接诱导”。",
+      "D": "TD-Ag既能引起细胞免疫，也能引起体液免疫。",
+      "E": "正确。TD-Ag诱导的应答可形成记忆T细胞和记忆B细胞，产生免疫记忆和再次应答，这是其与TI-Ag的核心区别之一。"
+    }
+  },
+  {
+    "id": "A29",
+    "num": 29,
+    "type": "A",
+    "q": "有的抗原称为TI-Ag，这是因为",
+    "options": {
+      "A": "抗原来源于非胸腺组织",
+      "B": "它诱生的抗体是在骨髓中产生的",
+      "C": "它诱生的抗体属于IgG类抗体",
+      "D": "抗原往往具有复杂和不相同的抗原表位",
+      "E": "它能直接刺激B细胞产生抗体，无需T细胞辅助"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "TI-Ag",
+      "抗原分类"
+    ],
+    "explanations": {
+      "A": "TI（胸腺非依赖）指应答过程不依赖胸腺来源的T细胞，与抗原组织来源无关。",
+      "B": "抗体产生的解剖部位并非命名TI-Ag的依据。",
+      "C": "TI-Ag诱生的抗体主要为IgM类，很少发生向IgG的类别转换。",
+      "D": "相反，TI-Ag（尤其是TI-2）往往具有简单、高度重复排列的相同B细胞表位。",
+      "E": "正确。TI-Ag（胸腺非依赖性抗原）能直接刺激B细胞活化增殖并产生抗体（IgM），无需T细胞辅助。"
+    }
+  },
+  {
+    "id": "A30",
+    "num": 30,
+    "type": "A",
+    "q": "关于TD-Ag和TI-Ag的特点，错误的是",
+    "options": {
+      "A": "TI-Ag诱生的抗体主要为IgG",
+      "B": "TD-Ag能诱导产生免疫记忆和二次应答",
+      "C": "TI-Ag仅含有B细胞表位",
+      "D": "TD-Ag能诱发细胞免疫和体液免疫",
+      "E": "绝大多数的蛋白质抗原是TD抗原"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "TD-Ag与TI-Ag对比"
+    ],
+    "explanations": {
+      "A": "正确（本题选错误的）。TI-Ag因缺乏T细胞辅助，B细胞无法发生充分的抗体类别转换，其诱生的抗体主要为IgM，而非IgG。",
+      "B": "正确表述。TD-Ag可形成记忆细胞，产生免疫记忆和再次（二次）应答。",
+      "C": "正确表述。TI-Ag由重复的B细胞表位组成，不含T细胞表位。",
+      "D": "正确表述。TD-Ag同时具有T、B表位，可同时诱发细胞免疫和体液免疫。",
+      "E": "正确表述。绝大多数蛋白质抗原均属于TD-Ag。"
+    }
+  },
+  {
+    "id": "A31",
+    "num": 31,
+    "type": "A",
+    "q": "动物来源的破伤风抗毒素对人而言是",
+    "options": {
+      "A": "半抗原",
+      "B": "抗体",
+      "C": "抗原",
+      "D": "即是抗体，又是抗原",
+      "E": "超抗原"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "异种抗原",
+      "抗毒素两重性"
+    ],
+    "textbookNote": "原书选项D印为“即是抗体，又是抗原”（通假/笔误，规范写作“既是抗体，又是抗原”）。",
+    "explanations": {
+      "A": "抗毒素为大分子马血清免疫球蛋白，是完全抗原而非半抗原。",
+      "B": "仅看到了其中和破伤风外毒素的抗体功能，忽略了其作为异种蛋白的抗原性。",
+      "C": "仅看到了其对人体的异种抗原性，忽略了其特异性抗体功能。",
+      "D": "正确。治疗用动物（马）血清抗毒素具有两重性：① 含有特异性抗毒素抗体，可中和破伤风外毒素；② 对人而言是异种蛋白质抗原，可诱导机体产生抗马血清抗体，反复使用可能引起超敏反应（如血清病、过敏性休克）。",
+      "E": "抗毒素不是超抗原。"
+    }
+  },
+  {
+    "id": "A32",
+    "num": 32,
+    "type": "A",
+    "q": "对抗毒素的叙述，错误的是",
+    "options": {
+      "A": "可用于紧急预防外毒素所致的疾病",
+      "B": "可用于治疗外毒素引起的疾病",
+      "C": "可中和病毒的感染",
+      "D": "使用时可能发生血清过敏性休克",
+      "E": "使用前必须做皮试"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "抗毒素",
+      "异种抗原"
+    ],
+    "explanations": {
+      "A": "正确表述。如受伤后紧急注射破伤风抗毒素（TAT）可提供人工被动免疫紧急预防。",
+      "B": "正确表述。抗毒素可直接中和游离细菌外毒素（如白喉、破伤风、肉毒毒素）用于临床治疗。",
+      "C": "正确（本题选错误的）。抗毒素是针对细菌“外毒素”的特异性抗体，具有高度特异性，不能中和病毒感染。",
+      "D": "正确表述。马血清抗毒素为异种蛋白，易诱发Ⅰ型（过敏性休克）或Ⅲ型（血清病）超敏反应。",
+      "E": "正确表述。为预防Ⅰ型超敏反应，使用异种抗毒素前必须做皮肤敏感试验，阳性者需脱敏注射。"
+    }
+  },
+  {
+    "id": "A33",
+    "num": 33,
+    "type": "A",
+    "q": "对类毒素叙述，正确的是",
+    "options": {
+      "A": "主要有类脂和糖基组成",
+      "B": "具有与外毒素类似的毒性",
+      "C": "与外毒素有相同的免疫原性",
+      "D": "是细菌分泌的代谢产物",
+      "E": "能中和细菌外毒素"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "类毒素",
+      "外毒素与抗毒素对比"
+    ],
+    "explanations": {
+      "A": "类脂和糖基（脂多糖LPS）是革兰阴性菌“内毒素”的组成，类毒素来源于蛋白质性质的外毒素。",
+      "B": "类毒素经甲醛（0.3%～0.4%福尔马林）脱毒处理，已完全失去毒性。",
+      "C": "正确。类毒素是外毒素经甲醛脱毒后制成的生物制品，失去了毒性但完整保留了与原外毒素相同的免疫原性，可用于人工主动免疫预防接种（如百白破疫苗）。",
+      "D": "外毒素才是细菌分泌的代谢产物，类毒素是人工化学脱毒改性的制剂。",
+      "E": "能直接中和细菌外毒素的是“抗毒素”（抗体），类毒素是抗原（疫苗），需诱导机体产生抗毒素后才能起保护作用。"
+    }
+  },
+  {
+    "id": "A34",
+    "num": 34,
+    "type": "A",
+    "q": "内源性抗原",
+    "options": {
+      "A": "主要为细菌抗原",
+      "B": "经MHCⅡ类途径提呈",
+      "C": "主要提呈给CD4+T细胞",
+      "D": "主要提呈给CD8+T细胞",
+      "E": "主要提呈给γδTL"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "内源性抗原",
+      "抗原提呈途径"
+    ],
+    "explanations": {
+      "A": "绝大多数胞外细菌抗原经吞噬进入APC，属于外源性抗原；内源性抗原主要是病毒蛋白、肿瘤抗原等在细胞内合成的抗原。",
+      "B": "内源性抗原在胞质内经蛋白酶体降解后，经MHCⅠ类分子途径提呈（而非MHCⅡ类）。",
+      "C": "提呈给CD4+T细胞的是经MHCⅡ类途径提呈的外源性抗原。",
+      "D": "正确。内源性抗原在APC胞质内合成并加工为短肽，与MHCⅠ类分子结合后提呈于细胞表面，被CD8+T细胞（CTL）的TCR识别。",
+      "E": "γδT细胞多识别非肽类抗原或热休克蛋白等，不受经典MHCⅠ/Ⅱ限制。"
+    }
+  },
+  {
+    "id": "A35",
+    "num": 35,
+    "type": "A",
+    "q": "外源性抗原",
+    "options": {
+      "A": "包括肿瘤抗原和病毒感染细胞合成的抗原",
+      "B": "经MHCⅠ类途径提呈",
+      "C": "主要提呈给CD4+T细胞",
+      "D": "主要提呈给CD8+T细胞",
+      "E": "主要提呈给γδTL"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "外源性抗原",
+      "抗原提呈途径"
+    ],
+    "explanations": {
+      "A": "肿瘤抗原和病毒感染细胞内合成的病毒蛋白属于内源性抗原。",
+      "B": "外源性抗原经内体/溶酶体降解后与MHCⅡ类分子结合提呈（而非MHCⅠ类）。",
+      "C": "正确。外源性抗原（如细菌蛋白等）经吞噬、胞饮等进入APC，在内体/溶酶体中被降解为抗原肽，与MHCⅡ类分子结合后提呈给CD4+T细胞（Th）识别。",
+      "D": "提呈给CD8+T细胞的是内源性抗原-MHCⅠ类复合物。",
+      "E": "γδT细胞不通过经典外源性MHCⅡ途径识别抗原。"
+    }
+  },
+  {
+    "id": "A36",
+    "num": 36,
+    "type": "A",
+    "q": "存在于不同种属之间的共同抗原称为",
+    "options": {
+      "A": "异种抗原",
+      "B": "交叉抗原",
+      "C": "超抗原",
+      "D": "异嗜性抗原",
+      "E": "类属抗原"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "异嗜性抗原",
+      "抗原分类"
+    ],
+    "explanations": {
+      "A": "异种抗原泛指来自另一物种的所有外来抗原，并不强调“不同种属间共有”。",
+      "B": "交叉抗原泛指具有相同或相似表位的不同抗原，不特指跨种属（如人、动物、微生物间）。",
+      "C": "超抗原是可非特异性激活大量T细胞克隆的强免疫刺激剂。",
+      "D": "正确。异嗜性抗原（Forssman抗原等）是指存在于人、动物及微生物等不同种属之间的共同抗原，如溶血性链球菌表面成分与人肾小球基底膜及心肌组织间的共同抗原。",
+      "E": "类属抗原指同属不同种的微生物间共有的抗原，范围限于同属内。"
+    }
+  },
+  {
+    "id": "A37",
+    "num": 37,
+    "type": "A",
+    "q": "人类不同个体间进行器官移植时，导致移植排斥反应的抗原属于",
+    "options": {
+      "A": "异种抗原",
+      "B": "同种异型抗原",
+      "C": "异嗜性抗原",
+      "D": "自身抗原",
+      "E": "隐蔽抗原"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "同种异型抗原",
+      "移植免疫"
+    ],
+    "explanations": {
+      "A": "异种抗原来自不同物种（如猪器官移植给人），而题干强调“人类不同个体间”。",
+      "B": "正确。同种异型抗原（同种异体抗原）指同一种属不同个体之间存在的抗原差异，如HLA（主要组织相容性抗原）和血型抗原，是引起同种异体器官移植排斥反应的主要抗原。",
+      "C": "异嗜性抗原是不同种属间的共同抗原。",
+      "D": "自身抗原来自个体自身组织成分。",
+      "E": "隐蔽抗原是与自身免疫系统隔绝的自身成分。"
+    }
+  },
+  {
+    "id": "A38",
+    "num": 38,
+    "type": "A",
+    "q": "在人体，隐蔽的自身抗原物质是",
+    "options": {
+      "A": "ABO血型物质",
+      "B": "甲胎蛋白",
+      "C": "眼晶状体蛋白",
+      "D": "受辐射或药物影响的细胞",
+      "E": "HLA抗原"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "自身抗原",
+      "隐蔽抗原"
+    ],
+    "explanations": {
+      "A": "ABO血型物质表达于红细胞等表面，属于同种异型抗原，并非隐蔽抗原。",
+      "B": "甲胎蛋白（AFP）为胚胎期高表达、出生后极低的胚胎抗原（肿瘤相关抗原），并非解剖屏障隔绝的隐蔽自身抗原。",
+      "C": "正确。眼晶状体蛋白、眼葡萄膜色素蛋白、精子、神经髓鞘碱性蛋白等因血-眼、血-睾、血-脑等生理屏障与免疫系统长期隔绝，属于典型的隐蔽自身抗原。",
+      "D": "受辐射或药物影响而发生结构改变的细胞属于“修饰/改变的自身抗原”，不是原本解剖隔离的隐蔽抗原。",
+      "E": "HLA抗原广泛表达于有核细胞表面，属于同种异型抗原。"
+    }
+  },
+  {
+    "id": "A39",
+    "num": 39,
+    "type": "A",
+    "q": "最易诱导免疫应答的免疫途径是",
+    "options": {
+      "A": "皮内注射",
+      "B": "口服",
+      "C": "皮下注射",
+      "D": "腹腔注射",
+      "E": "静脉注射"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "免疫原性影响因素",
+      "免疫途径"
+    ],
+    "explanations": {
+      "A": "正确。皮肤真皮层富含朗格汉斯细胞（树突状细胞）且引流至局部淋巴结，抗原滞留时间长，因此皮内注射（>皮下>肌内>腹腔>静脉>口服）是最易诱导强免疫应答的途径。",
+      "B": "口服途径极易诱导口服免疫耐受，最难诱发全身免疫应答。",
+      "C": "皮下注射免疫效果较好，但仅次于皮内注射。",
+      "D": "腹腔注射效果弱于皮内和皮下注射。",
+      "E": "静脉注射抗原迅速分散入血并易诱导免疫耐受，效果不如皮内注射。"
+    }
+  },
+  {
+    "id": "A40",
+    "num": 40,
+    "type": "A",
+    "q": "用免疫原性较弱的抗原制备抗体，最佳免疫途径是",
+    "options": {
+      "A": "肌内注射",
+      "B": "腹腔注射",
+      "C": "静脉注射",
+      "D": "皮内注射",
+      "E": "加佐剂皮内注射"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "佐剂",
+      "免疫途径"
+    ],
+    "explanations": {
+      "A": "肌内注射吸收较快，且未加佐剂，对弱免疫原刺激不足。",
+      "B": "腹腔注射单独用于弱免疫原时抗体效价低。",
+      "C": "静脉注射对弱免疫原不仅难以刺激产抗体，还易诱发免疫耐受。",
+      "D": "单纯皮内注射虽优于其他途径，但针对“免疫原性较弱的抗原”，联合佐剂才能显著延长抗原滞留并激活APC。",
+      "E": "正确。对于免疫原性较弱的抗原，常将其与弗氏佐剂等混合乳化后采用皮内（多点）注射，兼得皮内丰富DC与佐剂非特异性免疫增强双重优势，为制备抗体的最佳方案。"
+    }
+  },
+  {
+    "id": "A41",
+    "num": 41,
+    "type": "A",
+    "q": "对超抗原的叙述，错误的是",
+    "options": {
+      "A": "仅需极低浓度就可激活多个淋巴细胞克隆",
+      "B": "作用无MHC限制性",
+      "C": "具有高度的抗原特异性",
+      "D": "不需要抗原提呈细胞加工处理",
+      "E": "与自身免疫病发生有关"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "超抗原",
+      "非特异性免疫刺激剂"
+    ],
+    "explanations": {
+      "A": "正确表述。超抗原只需极低浓度（1～10 ng/ml）即可非特异性激活2%～20%的T细胞克隆（普通抗原仅激活约1/10^4～1/10^6）。",
+      "B": "正确表述。超抗原直接以完整分子形式结合MHCⅡ类分子肽结合槽外侧与TCR Vβ链外侧，作用无MHC限制性。",
+      "C": "正确（本题选错误的）。超抗原是非特异性多克隆T细胞激活剂，只识别TCR β链可变区（Vβ）特定家族，而不具备普通抗原那种高度的抗原特异性。",
+      "D": "正确表述。超抗原无需经APC摄取降解加工，直接以完整蛋白桥联MHCⅡ与TCR。",
+      "E": "正确表述。超抗原可异常激活包括自身反应性T细胞在内的大量T细胞克隆，引起细胞因子风暴、免疫抑制或自身免疫病。"
+    }
+  },
+  {
+    "id": "A42",
+    "num": 42,
+    "type": "A",
+    "q": "对于佐剂的叙述，下述哪项是错误的",
+    "options": {
+      "A": "可刺激单核/巨噬细胞，增加它对抗原的处理和提呈",
+      "B": "最常用于动物实验的是弗氏佐剂",
+      "C": "与抗原混合后可增加抗原在体内的存留时间",
+      "D": "增强辅助性T细胞的作用",
+      "E": "佐剂是特异性免疫增强剂"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "佐剂",
+      "非特异性免疫刺激剂"
+    ],
+    "explanations": {
+      "A": "正确表述。佐剂可募集并活化巨噬细胞、DC等APC，增强其对抗原的加工和提呈能力。",
+      "B": "正确表述。动物实验中最常用弗氏完全佐剂（CFA）和弗氏不完全佐剂（IFA）。",
+      "C": "正确表述。佐剂可改变抗原物理性状（形成抗原储库/乳滴），延缓降解、延长抗原在体内滞留时间。",
+      "D": "正确表述。佐剂通过促进APC表达共刺激分子及细胞因子，增强Th细胞活化和免疫应答。",
+      "E": "正确（本题选错误的）。佐剂属于“非特异性”免疫增强物质，本身不决定免疫应答的抗原特异性。"
+    }
+  },
+  {
+    "id": "A43",
+    "num": 43,
+    "type": "A",
+    "q": "关于佐剂的免疫生物学作用，错误的是",
+    "options": {
+      "A": "可增强免疫原性",
+      "B": "可改变抗体类别",
+      "C": "可提高抗体水平",
+      "D": "可改变抗原特异性",
+      "E": "引发迟发型超敏反应"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "佐剂",
+      "生物学作用"
+    ],
+    "explanations": {
+      "A": "正确作用。佐剂可显著增强弱免疫原的免疫原性。",
+      "B": "正确作用。不同佐剂可偏向诱导Th1或Th2应答，从而改变所产生的抗体类别（如IgG亚类、IgE等）。",
+      "C": "正确作用。佐剂能扩大免疫应答，显著提高特异性抗体滴度。",
+      "D": "正确（本题选错误的）。抗原特异性仅由抗原分子自身的表位结构决定，佐剂是非特异性增强剂，绝不会改变抗原的特异性。",
+      "E": "正确作用。如弗氏完全佐剂（含灭活结核分枝杆菌）可强烈诱导Th1细胞介导的迟发型超敏反应（DTH）。"
+    }
+  },
+  {
+    "id": "A44",
+    "num": 44,
+    "type": "A",
+    "q": "有丝分裂原不包括",
+    "options": {
+      "A": "刀豆蛋白A",
+      "B": "花生四烯酸",
+      "C": "细菌脂多糖（LPS）",
+      "D": "美洲商陆",
+      "E": "植物血凝素"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "丝裂原",
+      "非特异性免疫刺激剂"
+    ],
+    "explanations": {
+      "A": "刀豆蛋白A（ConA）是经典的T细胞有丝分裂原。",
+      "B": "正确（本题选不包括的）。花生四烯酸是细胞膜磷脂释放的二十碳四烯酸，是前列腺素、白三烯等脂类炎性介质的前体，不属于淋巴细胞有丝分裂原。",
+      "C": "细菌脂多糖（LPS）是小鼠B细胞的经典有丝分裂原（对人B细胞作用较弱）。",
+      "D": "美洲商陆（PWM）是人T细胞和B细胞共同的有丝分裂原。",
+      "E": "植物血凝素（PHA）是经典的T细胞有丝分裂原。"
+    }
+  },
+  {
+    "id": "A45",
+    "num": 45,
+    "type": "A",
+    "q": "人T细胞、B细胞共有的有丝分裂原受体是",
+    "options": {
+      "A": "细菌脂多糖（LPS）受体",
+      "B": "美洲商陆（PWM）受体",
+      "C": "植物血凝素（PHA）受体",
+      "D": "葡萄球菌A蛋白（SPA）受体",
+      "E": "刀豆蛋白A（Con-A）受体"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "丝裂原",
+      "T/B丝裂原对比"
+    ],
+    "explanations": {
+      "A": "LPS主要作用于小鼠B细胞（TLR4），不是人T、B细胞共同丝裂原。",
+      "B": "正确。美洲商陆（PWM）可同时刺激人T细胞和B细胞发生有丝分裂，因此PWM受体是人T、B细胞共有的有丝分裂原受体。",
+      "C": "植物血凝素（PHA）仅作用于T细胞，为T细胞丝裂原。",
+      "D": "葡萄球菌A蛋白（SPA）为人B细胞丝裂原（同时可结合IgG Fc段）。",
+      "E": "刀豆蛋白A（ConA）仅作用于T细胞，为T细胞丝裂原。"
+    }
+  },
+  {
+    "id": "A46",
+    "num": 46,
+    "type": "A",
+    "q": "只能作用于T细胞的有丝分裂原是",
+    "options": {
+      "A": "脂多糖",
+      "B": "刀豆蛋白A",
+      "C": "商陆丝裂原",
+      "D": "葡萄球菌蛋白A",
+      "E": "超抗原"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "丝裂原",
+      "T细胞丝裂原"
+    ],
+    "explanations": {
+      "A": "脂多糖（LPS）是小鼠B细胞丝裂原，不作用于T细胞。",
+      "B": "正确。刀豆蛋白A（ConA）与植物血凝素（PHA）一样，只能选择性作用于T细胞，是典型的T细胞有丝分裂原。",
+      "C": "商陆丝裂原（PWM）对T细胞和B细胞均有刺激作用。",
+      "D": "葡萄球菌蛋白A（SPA）为人B细胞丝裂原。",
+      "E": "超抗原不属于传统分类中的“有丝分裂原”（丝裂原可激活某类淋巴细胞全部克隆，超抗原仅激活特定Vβ家族2%～20%的T细胞克隆）。"
+    }
+  },
+  {
+    "id": "X1",
+    "num": 1,
+    "type": "X",
+    "q": "下列关于抗原免疫原性的描述，正确的是",
+    "options": {
+      "A": "抗原对机体免疫系统来说必须是“异物”",
+      "B": "异物均是抗原",
+      "C": "抗原与机体的亲缘关系越远，免疫原性越强",
+      "D": "只有化学结构与宿主自身成分不同的物质才具有免疫原性",
+      "E": "自身成分不具有免疫原性"
+    },
+    "ans": [
+      "A",
+      "C"
+    ],
+    "topics": [
+      "免疫原性",
+      "异物性"
+    ],
+    "explanations": {
+      "A": "正确。异物性（非己性）是抗原具有免疫原性的首要条件和本质。",
+      "B": "错误。并非所有异物都是抗原，例如极小分子化合物（如葡萄糖、氯化钠）或简单无机物虽是外来异物但无免疫原性。",
+      "C": "正确。种属亲缘关系越远，组织蛋白结构差异越大，异物性越强，因而免疫原性越强。",
+      "D": "错误。隐蔽自身抗原（如眼晶状体蛋白、精子）其化学结构原本就是宿主自身成分，因胚胎期未接触免疫系统，外伤释放入血后同样具有免疫原性。",
+      "E": "错误。自身成分在隐蔽抗原释放、结构修饰改变（感染、外伤、药物）或自身耐受打破时均可具有免疫原性。"
+    }
+  },
+  {
+    "id": "X2",
+    "num": 2,
+    "type": "X",
+    "q": "对抗原特性的描述，正确的是",
+    "options": {
+      "A": "异物性越强，免疫原性越强",
+      "B": "抗原一定是机体外的异物",
+      "C": "是异物的物质一定是抗原",
+      "D": "自身组织成分可以是抗原",
+      "E": "自身组织成分不具有免疫原性"
+    },
+    "ans": [
+      "A",
+      "D"
+    ],
+    "topics": [
+      "抗原基本特性",
+      "自身抗原"
+    ],
+    "explanations": {
+      "A": "正确。异物性是免疫原性的本质，异物性越强（亲缘关系越远），免疫原性通常越强。",
+      "B": "错误。自身隐蔽抗原或修饰改变的自身成分（如肿瘤细胞、变性IgG）来自机体内，也可成为抗原。",
+      "C": "错误。异物必须同时满足分子量、化学结构复杂性等条件才具免疫原性，并非所有异物都是抗原。",
+      "D": "正确。隐蔽自身抗原释放或自身组织经感染、辐射、药物修饰改变后，均可成为自身抗原。",
+      "E": "错误。与D相反，自身组织成分在特定条件下（如隐蔽抗原释放或结构改变）具有免疫原性。"
+    }
+  },
+  {
+    "id": "X3",
+    "num": 3,
+    "type": "X",
+    "q": "有关表位组成的叙述，正确的是",
+    "options": {
+      "A": "由5～15个氨基酸残基",
+      "B": "5～7个多糖残基",
+      "C": "5～7个核苷酸",
+      "D": "大分子蛋白质",
+      "E": "蛋白质载体"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C"
+    ],
+    "topics": [
+      "抗原表位",
+      "化学组成"
+    ],
+    "explanations": {
+      "A": "正确。蛋白质抗原的表位通常由5～15个氨基酸残基组成。",
+      "B": "正确。多糖抗原的表位通常由5～7个单糖/多糖残基组成。",
+      "C": "正确。核酸抗原的表位通常由5～7个核苷酸组成。",
+      "D": "错误。表位只是大分子抗原上的极小特殊化学基团，并非整个大分子蛋白质。",
+      "E": "错误。蛋白质载体是赋予半抗原免疫原性的大分子，不是单个表位的定义组成。"
+    }
+  },
+  {
+    "id": "X4",
+    "num": 4,
+    "type": "X",
+    "q": "抗原抗体发生交叉反应的原因是",
+    "options": {
+      "A": "颗粒性抗原间有相同的分子",
+      "B": "可溶性抗原间有相同的表位",
+      "C": "可溶性抗原间有相似的表位",
+      "D": "抗原分子量大",
+      "E": "抗原分子含有芳香族氨基酸"
+    },
+    "ans": [
+      "B",
+      "C"
+    ],
+    "topics": [
+      "交叉反应",
+      "共同表位"
+    ],
+    "explanations": {
+      "A": "错误（原书标答未选A）。交叉反应的根本原因是不同抗原间存在相同或相似的“抗原表位”，而非宽泛地说“相同的分子”。",
+      "B": "正确。不同可溶性抗原分子上具有相同的抗原表位时，同一抗体可与之结合发生交叉反应。",
+      "C": "正确。不同可溶性抗原分子上具有结构相似的抗原表位时，抗体也可与之发生交叉反应（亲和力可能略低）。",
+      "D": "错误。分子量大影响免疫原性强弱，不是产生交叉反应的原因。",
+      "E": "错误。含芳香族氨基酸增强免疫原性，不是产生交叉反应的原因。"
+    }
+  },
+  {
+    "id": "X5",
+    "num": 5,
+    "type": "X",
+    "q": "半抗原-载体效应是",
+    "options": {
+      "A": "Th识别载体表位",
+      "B": "CTL识别半抗原表位",
+      "C": "B细胞识别半抗原表位",
+      "D": "B细胞识别载体表位",
+      "E": "Th识别半抗原表位"
+    },
+    "ans": [
+      "A",
+      "C"
+    ],
+    "topics": [
+      "半抗原-载体效应",
+      "T-B细胞协同"
+    ],
+    "explanations": {
+      "A": "正确。半抗原-载体复合物中，蛋白质载体经APC/B细胞加工提呈载体肽段，被辅助性T细胞（Th）的TCR识别，从而活化Th细胞提供第二信号。",
+      "B": "错误。半抗原-载体效应是诱导抗半抗原抗体产生的体液免疫过程，由Th与B细胞协同完成，而非CTL。",
+      "C": "正确。半抗原特异性B细胞通过BCR直接结合复合物中的半抗原表位，内化并提呈载体表位给Th细胞，获得Th辅助后产生抗半抗原抗体。",
+      "D": "错误。在产生抗半抗原抗体的经典载体效应中，B细胞通过BCR特异性识别的是半抗原表位，而载体负责提供T细胞表位。",
+      "E": "错误。半抗原多为非肽类小分子，不能作为T细胞表位被Th细胞识别。"
+    }
+  },
+  {
+    "id": "X6",
+    "num": 6,
+    "type": "X",
+    "q": "T细胞表位和B细胞表位的特点有",
+    "options": {
+      "A": "T细胞表位可位于抗原分子的任意部位",
+      "B": "B细胞表位主要是位于抗原分子表面的天然表位",
+      "C": "B细胞表位不依赖APC而直接被B细胞识别",
+      "D": "T细胞表位有构象表位和线性表位两种类型",
+      "E": "T细胞表位需MHC分子提呈"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C",
+      "E"
+    ],
+    "topics": [
+      "T细胞表位",
+      "B细胞表位",
+      "对比总结"
+    ],
+    "explanations": {
+      "A": "正确。T细胞表位经APC降解暴露，故无论原本在抗原表面还是内部均可被识别。",
+      "B": "正确。B细胞表位主要位于天然抗原分子表面或转折处，以构象表位为主。",
+      "C": "正确。B细胞通过BCR直接结合天然抗原的B细胞表位，不需要APC加工和MHC提呈。",
+      "D": "错误。T细胞表位经降解后全部是线性表位（顺序表位），没有构象表位；兼具构象表位和线性表位两种类型的是B细胞表位。",
+      "E": "正确。T细胞表位必须与APC表面的MHCⅠ类或MHCⅡ类分子结合成复合物后才能被TCR识别。"
+    }
+  },
+  {
+    "id": "X7",
+    "num": 7,
+    "type": "X",
+    "q": "与抗原免疫原性有关的因素包括",
+    "options": {
+      "A": "抗原的异物性",
+      "B": "抗原的化学组成",
+      "C": "抗原的分子大小",
+      "D": "抗原的分子构象",
+      "E": "抗原进入机体的途径"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "免疫原性影响因素"
+    ],
+    "explanations": {
+      "A": "正确。异物性是决定免疫原性的首要条件和本质。",
+      "B": "正确。蛋白质>多糖>核酸>脂类，含芳香族氨基酸多、结构复杂者免疫原性强。",
+      "C": "正确。分子量通常需≥10kDa才具有良好的免疫原性，分子量越大一般免疫原性越强。",
+      "D": "正确。分子构象与易接近性影响抗原表位能否有效接触淋巴细胞受体及被APC加工。",
+      "E": "正确。免疫途径显著影响免疫原性表现，如皮内>皮下>肌内>腹腔>静脉>口服。"
+    }
+  },
+  {
+    "id": "X8",
+    "num": 8,
+    "type": "X",
+    "q": "TD-Ag",
+    "options": {
+      "A": "通常是蛋白质",
+      "B": "既有T细胞表位又有B细胞表位",
+      "C": "诱导产生抗体需T细胞辅助",
+      "D": "可引起较强的IgG应答",
+      "E": "能产生免疫记忆和二次应答"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "TD-Ag"
+    ],
+    "explanations": {
+      "A": "正确。绝大多数蛋白质抗原均属于胸腺依赖性抗原（TD-Ag）。",
+      "B": "正确。TD-Ag结构复杂，同时含有T细胞表位和B细胞表位。",
+      "C": "正确。TD-Ag刺激B细胞产生抗体必须依赖Th细胞的辅助信号与细胞因子。",
+      "D": "正确。在Th细胞辅助下B细胞可发生抗体类别转换和亲和力成熟，产生大量高亲和力IgG（以及IgA、IgE等）。",
+      "E": "正确。TD-Ag可诱导生发中心反应，形成记忆B细胞和记忆T细胞，产生免疫记忆和强烈二次应答。"
+    }
+  },
+  {
+    "id": "X9",
+    "num": 9,
+    "type": "X",
+    "q": "属于TD-Ag的物质是",
+    "options": {
+      "A": "细菌脂多糖",
+      "B": "破伤风抗毒素",
+      "C": "牛丙种球蛋白",
+      "D": "聚合鞭毛素",
+      "E": "抗狂犬病毒血清"
+    },
+    "ans": [
+      "B",
+      "C",
+      "E"
+    ],
+    "topics": [
+      "TD-Ag",
+      "TI-Ag",
+      "实例辨析"
+    ],
+    "explanations": {
+      "A": "错误。细菌脂多糖（LPS）属于典型的TI-1型抗原。",
+      "B": "正确。破伤风抗毒素（异种马血清免疫球蛋白）为蛋白质抗原，属于TD-Ag。",
+      "C": "正确。牛丙种球蛋白是异种蛋白质抗原，属于典型的TD-Ag。",
+      "D": "错误。聚合鞭毛素具有高度重复的相同B细胞表位，属于典型的TI-2型抗原。",
+      "E": "正确。抗狂犬病毒血清（动物免疫血清蛋白）为蛋白质抗原，属于TD-Ag。"
+    }
+  },
+  {
+    "id": "X10",
+    "num": 10,
+    "type": "X",
+    "q": "TD-Ag的特性包括",
+    "options": {
+      "A": "具有T表位和B表位",
+      "B": "需要T细胞辅助",
+      "C": "能刺激机体产生体液免疫和细胞免疫",
+      "D": "刺激机体产生各类Ig",
+      "E": "无免疫记忆性"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "topics": [
+      "TD-Ag"
+    ],
+    "explanations": {
+      "A": "正确。TD-Ag同时具有T细胞表位和B细胞表位。",
+      "B": "正确。诱导抗体产生必须依赖T细胞（Th）辅助。",
+      "C": "正确。TD-Ag既可诱导体液免疫，也可诱导细胞免疫。",
+      "D": "正确。在T细胞辅助下可发生类别转换，产生IgM、IgG、IgA、IgE等各类免疫球蛋白。",
+      "E": "错误。TD-Ag具有显著的免疫记忆性（无免疫记忆的是TI-Ag）。"
+    }
+  },
+  {
+    "id": "X11",
+    "num": 11,
+    "type": "X",
+    "q": "TI-Ag",
+    "options": {
+      "A": "在胸腺中加工处理的抗原",
+      "B": "可直接激活B细胞产生抗体",
+      "C": "易于诱导细胞免疫应答",
+      "D": "不能诱导产生再次应答",
+      "E": "能被T细胞抗原受体直接识别"
+    },
+    "ans": [
+      "B",
+      "D"
+    ],
+    "topics": [
+      "TI-Ag"
+    ],
+    "explanations": {
+      "A": "错误。TI-Ag是指不依赖胸腺来源的T细胞辅助即可激活B细胞的抗原，并非在胸腺中加工处理。",
+      "B": "正确。TI-Ag（如LPS、肺炎链球菌荚膜多糖）可直接交联BCR或结合丝裂原受体激活B细胞产生IgM抗体。",
+      "C": "错误。TI-Ag仅含B细胞表位、不含T细胞表位，只能诱导体液免疫，不能诱导细胞免疫应答。",
+      "D": "正确。TI-Ag不能诱导生发中心反应和记忆B细胞形成，因此无免疫记忆和再次应答。",
+      "E": "错误。TI-Ag缺乏T细胞表位，不能被TCR识别。"
+    }
+  },
+  {
+    "id": "X12",
+    "num": 12,
+    "type": "X",
+    "q": "TI-Ag的特性包括",
+    "options": {
+      "A": "具有B表位",
+      "B": "需要Th细胞辅助",
+      "C": "能刺激机体产生体液免疫和细胞免疫",
+      "D": "只刺激产生IgM",
+      "E": "能产生免疫记忆和二次应答"
+    },
+    "ans": [
+      "A",
+      "D"
+    ],
+    "topics": [
+      "TI-Ag"
+    ],
+    "explanations": {
+      "A": "正确。TI-Ag由重复排列的B细胞表位构成，不含T细胞表位。",
+      "B": "错误。TI-Ag激活B细胞无需Th细胞辅助。",
+      "C": "错误。TI-Ag仅诱导体液免疫，不诱导细胞免疫。",
+      "D": "正确。因缺乏Th细胞提供的CD40L及细胞因子信号，B细胞一般不发生类别转换，只产生IgM类抗体。",
+      "E": "错误。TI-Ag无免疫记忆，不能产生典型的二次应答。"
+    }
+  },
+  {
+    "id": "X13",
+    "num": 13,
+    "type": "X",
+    "q": "关于TD-Ag和TI-Ag的特点，错误的是",
+    "options": {
+      "A": "TD-Ag由T细胞表位和B细胞表位组成",
+      "B": "LPS等TI-1抗原既含有B细胞表位，又具有丝裂原性质",
+      "C": "肺炎球菌荚膜多糖等TI-2抗原含多个重复的B细胞表位",
+      "D": "TD-Ag仅能刺激细胞免疫",
+      "E": "绝大多数的蛋白质抗原是TI抗原"
+    },
+    "ans": [
+      "D",
+      "E"
+    ],
+    "topics": [
+      "TD-Ag与TI-Ag对比",
+      "TI-1与TI-2"
+    ],
+    "explanations": {
+      "A": "正确表述。TD-Ag兼具T细胞表位和B细胞表位。",
+      "B": "正确表述。TI-1抗原（如细菌LPS）高浓度时凭借丝裂原性质多克隆激活B细胞，低浓度时通过B表位特异性激活B细胞。",
+      "C": "正确表述。TI-2抗原（如细菌荚膜多糖、聚合鞭毛素）含高度重复的B细胞表位，通过广泛交联成熟B细胞表面的BCR使其活化。",
+      "D": "正确（本题选错误的）。TD-Ag既能刺激细胞免疫，也能在Th辅助下刺激B细胞产生强体液免疫，并非“仅能刺激细胞免疫”。",
+      "E": "正确（本题选错误的）。绝大多数蛋白质抗原是TD-Ag（胸腺依赖性抗原），而非TI抗原。"
+    }
+  },
+  {
+    "id": "X14",
+    "num": 14,
+    "type": "X",
+    "q": "抗原进入机体后，机体针对该Ag可能产生下列情况",
+    "options": {
+      "A": "吞噬细胞被激活",
+      "B": "不产生免疫应答",
+      "C": "产生特异性Ab",
+      "D": "产生效应CTL",
+      "E": "MBL含量增高"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "免疫应答结局",
+      "固有与适应性免疫"
+    ],
+    "explanations": {
+      "A": "正确。外来抗原（如病原体）可首先激活巨噬细胞、中性粒细胞等固有免疫吞噬细胞。",
+      "B": "正确。在抗原剂量过大/过小、口服途径或自身抗原等条件下，可诱导免疫耐受而不产生正免疫应答。",
+      "C": "正确。抗原激活体液免疫应答后，B细胞分化为浆细胞产生特异性抗体（Ab）。",
+      "D": "正确。内源性抗原（或经交叉提呈的抗原）可激活CD8+T细胞分化为效应杀伤性T细胞（CTL）。",
+      "E": "正确。病原体感染或炎症刺激可诱导肝脏急性期反应，使甘露糖结合凝集素（MBL）等急性期蛋白含量增高。"
+    }
+  },
+  {
+    "id": "X15",
+    "num": 15,
+    "type": "X",
+    "q": "使自身成分成为自身抗原的因素可能有",
+    "options": {
+      "A": "大面积烧伤",
+      "B": "外伤",
+      "C": "辐射",
+      "D": "药物",
+      "E": "感染"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "自身抗原",
+      "形成机制"
+    ],
+    "explanations": {
+      "A": "正确。大面积烧伤可导致自身组织蛋白变性、结构改变，形成新的抗原表位成为自身抗原。",
+      "B": "正确。外伤（如眼球穿通伤、睾丸外伤）可破坏解剖屏障使隐蔽自身抗原释放入血，诱发交感性眼炎等自身免疫病。",
+      "C": "正确。辐射可损伤细胞DNA或使自身蛋白构象/化学结构发生改变，从而成为自身抗原。",
+      "D": "正确。某些药物（半抗原）与自身细胞膜蛋白或血浆蛋白结合修饰后，可使自身成分转化为自身抗原。",
+      "E": "正确。病原体感染可通过修饰自身组织蛋白、破坏解剖屏障或分子模拟等方式促使自身成分成为自身抗原。"
+    }
+  },
+  {
+    "id": "X16",
+    "num": 16,
+    "type": "X",
+    "q": "属隐蔽抗原的是",
+    "options": {
+      "A": "神经髓鞘蛋白",
+      "B": "眼葡萄膜色素蛋白",
+      "C": "甲胎蛋白",
+      "D": "精子",
+      "E": "卵子"
+    },
+    "ans": [
+      "A",
+      "B",
+      "D"
+    ],
+    "topics": [
+      "隐蔽抗原",
+      "自身抗原"
+    ],
+    "explanations": {
+      "A": "正确。神经髓鞘碱性蛋白受血-脑屏障隔绝，属于典型的隐蔽自身抗原。",
+      "B": "正确。眼葡萄膜色素蛋白及眼晶状体蛋白受血-眼屏障隔绝，属于典型的隐蔽自身抗原（眼球外伤可致交感性眼炎）。",
+      "C": "错误。甲胎蛋白（AFP）是胚胎期表达、成年后受抑制而在肝癌时重现的胚胎抗原（肿瘤相关抗原），不属于隐蔽抗原。",
+      "D": "正确。精子在青春期才产生且受血-睾屏障隔绝，未在胚胎期接触免疫系统，属于典型隐蔽自身抗原。",
+      "E": "错误。卵子在胚胎期即已形成原始卵泡，并不属于经典教材列举的隐蔽抗原代表。"
+    }
+  },
+  {
+    "id": "X17",
+    "num": 17,
+    "type": "X",
+    "q": "属于内源性抗原的是",
+    "options": {
+      "A": "眼晶体蛋白",
+      "B": "肿瘤细胞合成的肿瘤抗原",
+      "C": "细菌毒素",
+      "D": "病毒感染细胞合成的病毒蛋白",
+      "E": "睾丸蛋白"
+    },
+    "ans": [
+      "B",
+      "D"
+    ],
+    "topics": [
+      "内源性抗原",
+      "抗原分类"
+    ],
+    "explanations": {
+      "A": "错误。眼晶状体蛋白属于隐蔽自身抗原，不是在APC内新合成的内源性异物抗原。",
+      "B": "正确。肿瘤细胞内合成的肿瘤抗原在胞质内经蛋白酶体加工、经MHCⅠ类途径提呈，是典型的内源性抗原。",
+      "C": "错误。细菌毒素由胞外细菌分泌，经APC吞噬/内吞摄取，属于外源性抗原。",
+      "D": "正确。病毒感染靶细胞后在宿主细胞胞质内新合成的病毒蛋白，经MHCⅠ类途径提呈给CD8+T细胞，是典型的内源性抗原。",
+      "E": "错误。睾丸蛋白/精子属于隐蔽自身抗原，不属于经典内源性抗原。"
+    }
+  },
+  {
+    "id": "X18",
+    "num": 18,
+    "type": "X",
+    "q": "超抗原",
+    "options": {
+      "A": "只需极低浓度即可激活全部T细胞克隆而产生极强的免疫应答",
+      "B": "无需APC加工",
+      "C": "不受MHC限制",
+      "D": "可诱导大量IgG和IgM的产生",
+      "E": "通常作为致病物质而参与病理过程"
+    },
+    "ans": [
+      "B",
+      "C",
+      "E"
+    ],
+    "topics": [
+      "超抗原"
+    ],
+    "explanations": {
+      "A": "错误（注意关键词“全部”！）。超抗原仅激活表达特定Vβ家族的2%～20%的T细胞克隆，而非“全部”T细胞克隆（激活全部克隆的是丝裂原）。",
+      "B": "正确。超抗原不需经APC摄取降解加工，直接以完整蛋白分子桥联APC的MHCⅡ与T细胞的TCR。",
+      "C": "正确。超抗原结合于MHCⅡ类分子抗原肽结合槽外侧，故其作用无MHC限制性。",
+      "D": "错误。绝大多数经典超抗原（如金葡菌肠毒素SE）主要激活T细胞而非直接诱导大量IgG/IgM抗体产生，且常导致T细胞活化后凋亡或无能而致免疫抑制。",
+      "E": "正确。超抗原（如金葡菌肠毒素、中毒性休克综合征毒素TSST-1）常引起大量细胞因子风暴、中毒性休克或诱发自身免疫病，主要参与病理过程。"
+    }
+  },
+  {
+    "id": "X19",
+    "num": 19,
+    "type": "X",
+    "q": "佐剂的作用包括",
+    "options": {
+      "A": "增强抗原的免疫原性",
+      "B": "增强机体的免疫应答能力",
+      "C": "可延长抗原在体内的存留时间",
+      "D": "可提高APC处理、提呈抗原的能力",
+      "E": "可增加抗原分子表面的化学基团"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "topics": [
+      "佐剂",
+      "作用机制"
+    ],
+    "explanations": {
+      "A": "正确。佐剂可使弱免疫原或原本无免疫原性的物质获得或增强免疫原性。",
+      "B": "正确。佐剂能非特异性刺激淋巴细胞增殖分化，增强和扩大机体的免疫应答能力。",
+      "C": "正确。佐剂改变抗原物理性状（如油包水乳剂），延缓降解吸收，延长抗原在体内滞留时间。",
+      "D": "正确。佐剂可招募并活化巨噬细胞、DC等APC，提高其吞噬、加工和提呈抗原的能力及共刺激分子表达。",
+      "E": "错误。佐剂只是与抗原混合或预先注射的非特异性免疫增强剂，不会通过化学修饰增加抗原分子表面的化学基团（不改变抗原特异性）。"
+    }
+  },
+  {
+    "id": "X20",
+    "num": 20,
+    "type": "X",
+    "q": "只能作用于T细胞的有丝分裂原是",
+    "options": {
+      "A": "脂多糖",
+      "B": "刀豆蛋白A",
+      "C": "商陆丝裂原",
+      "D": "葡萄球菌蛋白A",
+      "E": "植物血凝素"
+    },
+    "ans": [
+      "B",
+      "E"
+    ],
+    "topics": [
+      "丝裂原",
+      "T细胞丝裂原"
+    ],
+    "explanations": {
+      "A": "错误。脂多糖（LPS）为小鼠B细胞丝裂原。",
+      "B": "正确。刀豆蛋白A（ConA）只能作用于T细胞，为经典T细胞丝裂原。",
+      "C": "错误。商陆丝裂原（PWM）可同时作用于人T细胞和B细胞。",
+      "D": "错误。葡萄球菌A蛋白（SPA）为人B细胞丝裂原。",
+      "E": "正确。植物血凝素（PHA）只能作用于T细胞，为经典T细胞丝裂原（常用于体外T淋巴细胞转化试验）。"
+    }
+  }
+];
+const TERMS = [
+  {
+    "id": "T1",
+    "num": 1,
+    "term": "抗原（antigen）",
+    "answer": "是指能被T细胞、B细胞的特异性抗原受体（TCR或BCR）识别及结合，激活T细胞、B细胞增殖、分化、产生免疫应答产物（抗体或致敏淋巴细胞），并与效应产物特异性结合，进而发挥适应性免疫应答效应的物质。抗原的基本特性包括免疫原性和免疫反应性。"
+  },
+  {
+    "id": "T2",
+    "num": 2,
+    "term": "免疫原性（immunogenicity）",
+    "answer": "是指抗原能刺激机体产生免疫应答，诱导机体产生特异性抗体或致敏淋巴细胞的能力。"
+  },
+  {
+    "id": "T3",
+    "num": 3,
+    "term": "免疫反应性（immunoreactivity）",
+    "answer": "是指抗原能与其诱导产生的抗体或致敏淋巴细胞发生特异性结合的能力。"
+  },
+  {
+    "id": "T4",
+    "num": 4,
+    "term": "半抗原（hapten）",
+    "answer": "是指仅具备免疫反应性，不具备免疫原性的物质，又称为不完全抗原，如青霉烯酸等小分子化合物及药物等。"
+  },
+  {
+    "id": "T5",
+    "num": 5,
+    "term": "表位（epitope）",
+    "answer": "是指抗原分子中决定抗原特异性的特殊化学基团，又称抗原决定簇（基），它是抗原与TCR、BCR或抗体特异性结合的最小结构与功能单位，通常由5～15个氨基酸残基、5～7个多糖残基或核苷酸组成。其分类包括：顺序表位和构象表位，T细胞表位和B细胞表位。"
+  },
+  {
+    "id": "T6",
+    "num": 6,
+    "term": "交叉反应（cross-reaction）",
+    "answer": "由某些抗原诱生的特异性抗体或致敏淋巴细胞，不仅可与自身抗原表位发生特异性结合，还可与其他抗原中的共同抗原表位反应，称为交叉反应，如用BCG预防人结核、用牛痘预防人痘、机体感染链球菌导致风湿性心脏病等均涉及交叉反应。"
+  },
+  {
+    "id": "T7",
+    "num": 7,
+    "term": "TD-Ag",
+    "answer": "即胸腺依赖性抗原，指刺激B细胞产生抗体时必须依赖T细胞辅助，又称T细胞依赖性抗原。绝大多数蛋白质抗原均属TD-Ag。其特点主要有：包含B细胞和T细胞两种表位；必需T细胞辅助；可诱导体液免疫和细胞免疫；诱导产生IgG、IgM、IgA等抗体类型；有免疫记忆。"
+  },
+  {
+    "id": "T8",
+    "num": 8,
+    "term": "TI-Ag",
+    "answer": "即胸腺非依赖性抗原，指刺激机体产生抗体时无需T细胞的辅助，又称T细胞非依赖性抗原，如细菌脂多糖（LPS）、荚膜多糖等。其特点主要有：只有B细胞表位；无需T细胞辅助；只能诱导体液免疫；诱导产生IgM类抗体；无免疫记忆。"
+  },
+  {
+    "id": "T9",
+    "num": 9,
+    "term": "异嗜性抗原（heterophilic antigen）",
+    "answer": "存在于人、动物及微生物等不同种属之间的共同抗原，如溶血性链球菌的表面成分与人肾小球基底膜及心肌组织存在的共同抗原。"
+  },
+  {
+    "id": "T10",
+    "num": 10,
+    "term": "同种异型抗原（allogenic antigen）",
+    "answer": "指同一种属不同个体之间所存在的抗原，亦称同种抗原或同种异体抗原，如血型抗原、HLA等。"
+  },
+  {
+    "id": "T11",
+    "num": 11,
+    "term": "内源性抗原（endogenous antigen）",
+    "answer": "指在抗原提呈细胞（APC）内新合成的抗原，如病毒蛋白、肿瘤抗原等。此类抗原在胞质内被加工处理为短肽，与MHCⅠ类分子结合成复合物，提呈于APC表面，被CD8+T细胞TCR识别。"
+  },
+  {
+    "id": "T12",
+    "num": 12,
+    "term": "外源性抗原（exogenous antigen）",
+    "answer": "指细菌蛋白等外来抗原，通过吞噬、胞饮和受体介导的内吞等作用进入巨噬细胞等APC后，在内体溶酶体中被降解为抗原短肽，与MHCⅡ类分子结合为复合物，提呈给CD4+T细胞TCR识别。"
+  },
+  {
+    "id": "T13",
+    "num": 13,
+    "term": "超抗原（super antigen）",
+    "answer": "只需极低浓度（1～10ng/ml）即可非特异性地激活2%～20%T细胞克隆，产生极强的免疫应答，这类物质被称为超抗原。例如金黄色葡萄球菌肠毒素A～E等。SAg具有非特异性激活T细胞克隆、无MHC限制性、主要参与病理过程等特点。"
+  },
+  {
+    "id": "T14",
+    "num": 14,
+    "term": "佐剂（adjuvant）",
+    "answer": "是指预先或与抗原同时注入体内，可增强机体对该抗原的免疫应答或改变免疫应答类型的非特异性免疫增强性物质，如弗氏完全佐剂（CFA）和弗氏不完全佐剂（IFA）等。"
+  },
+  {
+    "id": "T15",
+    "num": 15,
+    "term": "丝裂原（mitogen）",
+    "answer": "又称有丝分裂原，其可通过与淋巴细胞表面相应受体结合，刺激静止淋巴细胞转化为淋巴母细胞并发生有丝分裂，从而激活某一类淋巴细胞的全部克隆，为一种淋巴细胞非特异性多克隆激活剂。常用于体外机体免疫细胞活性的检测。例如，ConA、PHA为人T细胞丝裂原，SPA为人B细胞丝裂原，PWM为人T细胞和B细胞的共同的丝裂原。"
+  }
+];
+const ESSAYS = [
+  {
+    "id": "E1",
+    "num": 1,
+    "q": "简述影响抗原免疫原性的主要因素。",
+    "answer": "影响抗原物质免疫原性的因素很多：\n① 抗原的异物性：即该物质应该被机体免疫系统作为非己成分加以识别，异物性是免疫原性的首要条件，抗原免疫原性的本质就是异物性。一般而言抗原与机体之间的亲缘关系越远，组织结构差异越大，其免疫原性就越强。如各种病原体、动物蛋白等，对人是强抗原。\n② 抗原的理化性质：包括抗原的化学性质、分子量、结构复杂性、分子构象与易接近性、物理状态等因素。通常，蛋白质是良好的免疫原，其分子量越大、含芳香族氨基酸越多、结构越复杂，其免疫原性就越强；核酸和多糖的免疫原性弱，脂质一般无免疫原性。\n③ 宿主因素：宿主有关的遗传、年龄、性别、健康状况等因素。\n④ 抗原进入机体的方式：包括抗原的剂量、进入机体的途径（以皮内免疫最佳）、免疫的次数及佐剂的使用等。"
+  },
+  {
+    "id": "E2",
+    "num": 2,
+    "q": "简述抗原特异性的结构基础。",
+    "answer": "决定抗原特异性的结构基础是抗原分子中的表位。表位是抗原分子中决定抗原特异性的特殊化学基团，是抗原与TCR、BCR或抗体特异性结合的最小结构与功能单位，通常由5～15个氨基酸残基、5～7个多糖残基或核苷酸组成，其性质、数目、位置和空间构型决定了抗原的特异性。\n\n天然抗原通常有多个、多种表位：\n① 据表位的结构特点，将其分为顺序表位和构象表位：前者是由连续性线性排列的短肽构成，主要由TCR识别和结合；后者一般由序列不连续、在空间上形成特定构象的氨基酸构成，主要由BCR和Ab识别和结合。\n② 根据T细胞、B细胞所识别的抗原表位的不同，可将表位分为T细胞表位和B细胞表位：前者一般为线性表位，后者一般为构象表位。"
+  },
+  {
+    "id": "E3",
+    "num": 3,
+    "q": "如何理解抗原抗体结合的特异性和交叉反应性？",
+    "answer": "决定抗原特异性的是抗原分子中的某些特殊化学基团，即抗原表位。抗原与抗体结合，实际上是抗原分子上的抗原表位与相应的抗体的V区结合。天然大分子抗原通常具有多种多个不同的表位，可刺激机体产生针对不同表位的多种特异性抗体。\n\n不同抗原之间可以存在有相同或相似的抗原表位，如甲抗原和乙抗原都具有A表位，则甲抗原刺激产生的抗体，不但能与甲抗原特异性结合，也能与乙抗原结合。这种抗体对具有相同或相似表位的不同抗原的反应，即为交叉反应。如机体感染链球菌导致风湿性心脏病，其主要原因为链球菌胞壁成分与人心肌瓣膜成分有交叉抗原存在，其诱导的抗体与T细胞可交叉攻击心肌。\n\n交叉抗原的存在和发生并非否定抗原的特异性，而是由于抗原的异质性和共同表位所致。"
+  },
+  {
+    "id": "E4",
+    "num": 4,
+    "q": "试比较TD-Ag与TI-Ag的特点。",
+    "answer": "① TD-Ag：即胸腺依赖性抗原，指刺激B细胞产生抗体时必须依赖T细胞辅助，又称T细胞依赖性抗原。绝大多数蛋白质抗原均属TD-Ag。其特点主要有：包含B细胞和T细胞两种表位；必需T细胞辅助；可诱导体液免疫和细胞免疫；诱导产生IgG、IgM、IgA等抗体类型；有免疫记忆。\n\n② TI-Ag：即胸腺非依赖性抗原，指刺激机体产生抗体时无需T细胞的辅助，又称T细胞非依赖性抗原，如细菌脂多糖（LPS）、荚膜多糖等。其特点主要有：只有B细胞表位；无需T细胞辅助；只能诱导体液免疫；诱导产生IgM类抗体；无免疫记忆。"
+  },
+  {
+    "id": "E5",
+    "num": 5,
+    "q": "简述佐剂的作用机制和用途。",
+    "answer": "（1）佐剂的作用机制主要包括：\n① 改变抗原物理性状，延缓抗原降解，延长抗原在体内滞留时间；\n② 刺激巨噬细胞等APC，增强其对抗原的加工和提呈；\n③ 刺激淋巴细胞增殖分化，增强和扩大免疫应答等。\n\n（2）佐剂的主要用途包括：\n① 增强特异性免疫应答，用于预防接种及制备动物免疫血清；\n② 作为非特异性免疫增强剂，用于抗肿瘤与抗感染的辅助治疗。"
+  }
+];
+const ERR_TAG_OPTIONS = ["概念混淆", "审题失误", "漏选", "记忆模糊", "口径差异"];
+
+// =========================================================================
+// 2. 容错本地持久化与多轮次状态
+// =========================================================================
+function makeRound(id, name, poolIds) {
+  return {
+    id, name,
+    createdAt: Date.now(),
+    updatedAt: Date.now(),
+    poolIds: poolIds || QUESTIONS.map(q => q.id),
+    drafts: {},     // { qId: ["A"] }
+    elims: {},      // { qId: ["C"] }
+    results: {}     // { qId: { sel, status: 'ok'|'miss'|'err', ts } }
+  };
+}
+
+function emptyState() {
+  const r1 = makeRound("r1", "第 1 轮");
+  return {
+    version: 1,
+    theme: "light",
+    updatedAt: 0,
+    activeRoundId: r1.id,
+    rounds: [r1],
+    stars: [],
+    notes: {},        // { qId: "note text" }
+    errTags: {},      // { qId: ["概念混淆"] }
+    ansOverrides: {}  // { qId: ["B"] }
+  };
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return emptyState();
+    const p = JSON.parse(raw);
+    if (!p || !Array.isArray(p.rounds) || p.rounds.length === 0) return emptyState();
+    p.stars = Array.isArray(p.stars) ? p.stars : [];
+    p.notes = p.notes || {};
+    p.errTags = p.errTags || {};
+    p.ansOverrides = p.ansOverrides || {};
+    p.theme = p.theme === "dark" ? "dark" : "light";
+    p.rounds.forEach(r => {
+      r.drafts = r.drafts || {};
+      r.elims = r.elims || {};
+      r.results = r.results || {};
+      if (!Array.isArray(r.poolIds) || r.poolIds.length === 0) r.poolIds = QUESTIONS.map(q => q.id);
+    });
+    return p;
+  } catch (e) {
+    return emptyState();
+  }
+}
+
+function saveLocal() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {}
+}
+
+let state = loadState();
+let studyMode = "quiz";   // 'quiz' | 'review' | 'focus' | 'terms' | 'essay'
+let viewMode = "list";    // 'list' | 'single'
+let gridFilter = "all";
+let topicFilter = null;
+let focusQId = QUESTIONS[0].id;
+let editTargetQId = null;
+
+document.documentElement.setAttribute("data-theme", state.theme);
+
+function getRound() {
+  let r = state.rounds.find(x => x.id === state.activeRoundId);
+  if (!r) { r = state.rounds[0]; state.activeRoundId = r.id; }
+  return r;
+}
+
+function getAns(q) {
+  return (state.ansOverrides && state.ansOverrides[q.id]) ? state.ansOverrides[q.id] : q.ans;
+}
+
+function gradeQuestion(q, selected) {
+  const ans = getAns(q);
+  const selSet = new Set(selected || []);
+  const ansSet = new Set(ans);
+  if (q.type === "A") {
+    return (selSet.size === 1 && ansSet.has([...selSet][0])) ? "ok" : "err";
+  }
+  // X type strict grading: ok / miss / err
+  if (selSet.size === 0) return "err";
+  let hasWrong = false;
+  for (const k of selSet) if (!ansSet.has(k)) hasWrong = true;
+  if (hasWrong) return "err";
+  if (selSet.size === ansSet.size) return "ok";
+  return "miss";
+}
+
+function regradeAll() {
+  state.rounds.forEach(r => {
+    for (const [qid, res] of Object.entries(r.results || {})) {
+      const q = QUESTIONS.find(x => x.id === qid);
+      if (q) res.status = gradeQuestion(q, res.sel);
+    }
+  });
+}
+
+function getHistoryStats(qid) {
+  const seq = [];
+  let wrongCnt = 0;
+  let consecOk = 0;
+  state.rounds.forEach((r, idx) => {
+    const res = r.results[qid];
+    if (res) {
+      const label = res.status === "ok" ? "全对" : (res.status === "miss" ? "漏选" : "错选");
+      seq.push(`R${idx+1}${label}`);
+      if (res.status !== "ok") { wrongCnt++; consecOk = 0; }
+      else consecOk++;
+    }
+  });
+  return { seq, wrongCnt, consecOk };
+}
+
+function getVisibleQuestions() {
+  const r = getRound();
+  let list = QUESTIONS.filter(q => r.poolIds.includes(q.id));
+  if (studyMode === "focus") {
+    list = QUESTIONS.filter(q => {
+      const h = getHistoryStats(q.id);
+      return state.stars.includes(q.id) || h.wrongCnt > 0;
+    });
+  } else if (studyMode === "review") {
+    list = QUESTIONS;
+  }
+  if (topicFilter) {
+    list = list.filter(q => q.topics.includes(topicFilter));
+  }
+  return list;
+}
+
+// =========================================================================
+// 3. 同步状态与后台非阻塞云端连接（4秒超时，失败静默降级纯本地）
+// =========================================================================
+let fb = { ready: false, user: null, auth: null, db: null, fns: null };
+let syncTimer = null;
+
+function setSyncPill(kind, txt) {
+  const el = document.getElementById("syncPill");
+  el.className = "sync-pill" + (kind ? " " + kind : "");
+  el.textContent = txt;
+}
+
+function touchState() {
+  state.updatedAt = Date.now();
+  saveLocal();
+  if (fb.user && fb.db) {
+    setSyncPill("syncing", "🔄 同步中...");
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(() => pushCloud(), 700);
+  } else {
+    setSyncPill("", "📱 已暂存本地");
+  }
+}
+
+function totalAnsweredCount(st) {
+  return (st.rounds || []).reduce((s, r) => s + Object.keys(r.results || {}).length, 0);
+}
+
+function mergeStates(local, remote) {
+  const lc = totalAnsweredCount(local), rc = totalAnsweredCount(remote);
+  if (rc === 0 && lc > 0) return { merged: local, needPush: true };
+  if (lc === 0 && rc > 0) return { merged: remote, needPush: false };
+  const rMap = new Map();
+  (remote.rounds || []).forEach(r => rMap.set(r.id, JSON.parse(JSON.stringify(r))));
+  let needPush = false;
+  (local.rounds || []).forEach(lr => {
+    if (!rMap.has(lr.id)) {
+      rMap.set(lr.id, JSON.parse(JSON.stringify(lr)));
+      needPush = true;
+    } else {
+      const mr = rMap.get(lr.id);
+      mr.results = mr.results || {};
+      mr.drafts = mr.drafts || {};
+      mr.elims = mr.elims || {};
+      for (const [k, v] of Object.entries(lr.results || {})) {
+        if (!mr.results[k] || (v.ts || 0) > (mr.results[k].ts || 0)) {
+          mr.results[k] = v; needPush = true;
+        }
+      }
+      for (const [k, v] of Object.entries(lr.elims || {})) {
+        if (!mr.elims[k]) { mr.elims[k] = v; needPush = true; }
+      }
+    }
+  });
+  const stars = Array.from(new Set([...(remote.stars || []), ...(local.stars || [])]));
+  if (stars.length !== (remote.stars || []).length) needPush = true;
+  const notes = Object.assign({}, remote.notes || {}, local.notes || {});
+  const errTags = Object.assign({}, remote.errTags || {}, local.errTags || {});
+  const ansOverrides = Object.assign({}, remote.ansOverrides || {}, local.ansOverrides || {});
+  const rounds = Array.from(rMap.values()).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+  const useLocal = (local.updatedAt || 0) >= (remote.updatedAt || 0);
+  return {
+    merged: {
+      version: 1,
+      theme: local.theme,
+      updatedAt: Math.max(local.updatedAt || 0, remote.updatedAt || 0),
+      activeRoundId: useLocal ? local.activeRoundId : (remote.activeRoundId || rounds[0].id),
+      rounds, stars, notes, errTags, ansOverrides
+    },
+    needPush
+  };
+}
+
+async function pullCloud() {
+  if (!fb.user || !fb.db) return;
+  setSyncPill("syncing", "🔄 同步中...");
+  try {
+    const ref = fb.fns.doc(fb.db, "artifacts", APP_ID, "users", fb.user.uid, "progress", "state");
+    const snap = await Promise.race([
+      fb.fns.getDoc(ref),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 4000))
+    ]);
+    if (snap && snap.exists()) {
+      const remote = snap.data().payload;
+      if (remote) {
+        const { merged, needPush } = mergeStates(state, remote);
+        state = merged;
+        saveLocal();
+        renderAll();
+        if (needPush) await pushCloud();
+        else setSyncPill("ok", "☁️ 云端已保存");
+      }
+    } else {
+      await pushCloud();
+    }
+  } catch (e) {
+    setSyncPill("err", "⚠️ 同步失败·重试");
+  }
+}
+
+async function pushCloud() {
+  if (!fb.user || !fb.db) return;
+  try {
+    const ref = fb.fns.doc(fb.db, "artifacts", APP_ID, "users", fb.user.uid, "progress", "state");
+    await Promise.race([
+      fb.fns.setDoc(ref, {
+        payload: state,
+        totalAnswered: totalAnsweredCount(state),
+        updatedAt: fb.fns.serverTimestamp()
+      }, { merge: true }),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 4000))
+    ]);
+    setSyncPill("ok", "☁️ 云端已保存");
+  } catch (e) {
+    setSyncPill("err", "⚠️ 同步失败·重试");
+  }
+}
+
+async function initFirebaseBackground() {
+  try {
+    const loadWithTimeout = (url) => Promise.race([
+      import(url),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("cdn timeout")), 4000))
+    ]);
+    const [appMod, authMod, fsMod] = await Promise.all([
+      loadWithTimeout("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"),
+      loadWithTimeout("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js"),
+      loadWithTimeout("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js")
+    ]);
+    const app = appMod.initializeApp(FIREBASE_CONFIG);
+    fb.auth = authMod.getAuth(app);
+    fb.db = fsMod.getFirestore(app);
+    fb.fns = {
+      signInWithEmailAndPassword: authMod.signInWithEmailAndPassword,
+      createUserWithEmailAndPassword: authMod.createUserWithEmailAndPassword,
+      sendPasswordResetEmail: authMod.sendPasswordResetEmail,
+      signOut: authMod.signOut,
+      onAuthStateChanged: authMod.onAuthStateChanged,
+      doc: fsMod.doc,
+      getDoc: fsMod.getDoc,
+      setDoc: fsMod.setDoc,
+      serverTimestamp: fsMod.serverTimestamp
+    };
+    fb.ready = true;
+    fb.fns.onAuthStateChanged(fb.auth, async (u) => {
+      fb.user = u;
+      document.getElementById("btnAuth").textContent = u ? "已登录云端" : "云端登录";
+      if (u) await pullCloud();
+      else setSyncPill("", "📱 已暂存本地");
+    });
+  } catch (e) {
+    // Offline or blocked CDN: silently remain in pure localStorage mode
+    fb.ready = false;
+    setSyncPill("", "📱 已暂存本地");
+  }
+}
+
+// =========================================================================
+// 4. 渲染逻辑（首屏同步快渲染，零阻塞）
+// =========================================================================
+function escapeHtml(s) {
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+
+function renderTopStats() {
+  const r = getRound();
+  const total = r.poolIds.length;
+  const doneIds = r.poolIds.filter(id => r.results[id]);
+  const okCnt = doneIds.filter(id => r.results[id].status === "ok").length;
+  const missCnt = doneIds.filter(id => r.results[id].status === "miss").length;
+  const errCnt = doneIds.filter(id => r.results[id].status === "err").length;
+  const pct = total ? Math.round((doneIds.length / total) * 100) : 0;
+
+  document.getElementById("roundBadge").textContent = `${r.name} · ${doneIds.length}/${total}`;
+  document.getElementById("progFill").style.width = pct + "%";
+  document.getElementById("stDone").textContent = `${doneIds.length}/${total}`;
+  document.getElementById("stAcc").textContent = doneIds.length ? Math.round((okCnt / doneIds.length) * 100) + "%" : "-";
+  document.getElementById("stMiss").textContent = String(missCnt);
+  document.getElementById("stErr").textContent = String(errCnt);
+
+  // Rounds bar
+  const rb = document.getElementById("roundsBar");
+  rb.innerHTML = "";
+  state.rounds.forEach(rd => {
+    const d = rd.poolIds.filter(id => rd.results[id]);
+    const ok = d.filter(id => rd.results[id].status === "ok").length;
+    const acc = d.length ? Math.round((ok / d.length) * 100) + "%" : "未做";
+    const chip = document.createElement("button");
+    chip.className = "round-chip" + (rd.id === r.id ? " active" : "");
+    chip.textContent = `${rd.name} (${d.length}/${rd.poolIds.length} · ${acc})`;
+    chip.onclick = () => {
+      state.activeRoundId = rd.id;
+      touchState(); renderAll();
+    };
+    rb.appendChild(chip);
+  });
+
+  // Nav grid
+  const gn = document.getElementById("gridNav");
+  gn.innerHTML = "";
+  const poolQs = QUESTIONS.filter(q => r.poolIds.includes(q.id));
+  const filtered = poolQs.filter(q => {
+    const res = r.results[q.id];
+    if (gridFilter === "A") return q.type === "A";
+    if (gridFilter === "X") return q.type === "X";
+    if (gridFilter === "unanswered") return !res;
+    if (gridFilter === "wrong") return res && res.status !== "ok";
+    if (gridFilter === "star") return state.stars.includes(q.id);
+    return true;
+  });
+  filtered.forEach(q => {
+    const cell = document.createElement("button");
+    cell.className = "cell";
+    const res = r.results[q.id];
+    if (res) cell.classList.add(res.status);
+    if (state.stars.includes(q.id)) cell.classList.add("star");
+    if (q.id === focusQId) cell.classList.add("cur");
+    cell.textContent = q.id;
+    cell.onclick = () => {
+      focusQId = q.id;
+      if (studyMode === "terms" || studyMode === "essay") setMode("quiz");
+      renderAll();
+      setTimeout(() => {
+        const el = document.getElementById("qc_" + q.id);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 30);
+    };
+    gn.appendChild(cell);
+  });
+
+  // Topic stats
+  const tMap = {};
+  QUESTIONS.forEach(q => {
+    const h = getHistoryStats(q.id);
+    q.topics.forEach(t => {
+      if (!tMap[t]) tMap[t] = { total: 0, attempts: 0, errors: 0 };
+      tMap[t].total++;
+      state.rounds.forEach(rd => {
+        const rs = rd.results[q.id];
+        if (rs) {
+          tMap[t].attempts++;
+          if (rs.status !== "ok") tMap[t].errors++;
+        }
+      });
+    });
+  });
+  const ts = document.getElementById("topicStats");
+  ts.innerHTML = "";
+  Object.entries(tMap)
+    .sort((a, b) => b[1].errors - a[1].errors)
+    .forEach(([t, v]) => {
+      const row = document.createElement("div");
+      row.className = "topic-row";
+      const acc = v.attempts ? Math.round(((v.attempts - v.errors) / v.attempts) * 100) + "%" : "未测";
+      row.innerHTML = `<span><strong>${escapeHtml(t)}</strong> (${v.total}题)</span><span class="muted">错${v.errors} · ${acc}</span>`;
+      row.onclick = () => {
+        topicFilter = (topicFilter === t) ? null : t;
+        renderAll();
+      };
+      ts.appendChild(row);
+    });
+
+  // Filter banner
+  const fbEl = document.getElementById("filterBanner");
+  if (topicFilter) {
+    fbEl.classList.remove("hidden");
+    document.getElementById("filterBannerText").textContent = `当前筛选考点：${topicFilter}`;
+  } else {
+    fbEl.classList.add("hidden");
+  }
+}
+
+function buildQuestionCard(q) {
+  const r = getRound();
+  const res = r.results[q.id];
+  const ans = getAns(q);
+  const isReview = (studyMode === "review");
+  const showExp = !!res || isReview;
+  const sel = res ? res.sel : (r.drafts[q.id] || []);
+  const elims = r.elims[q.id] || [];
+  const isStar = state.stars.includes(q.id);
+  const hist = getHistoryStats(q.id);
+  const isOverride = !!state.ansOverrides[q.id];
+
+  const card = document.createElement("article");
+  card.className = "card q-card";
+  card.id = "qc_" + q.id;
+  if (q.id === focusQId) card.style.borderColor = "var(--primary)";
+
+  let statusBadge = "";
+  if (res) {
+    if (res.status === "ok") statusBadge = `<span class="badge b-ok">全对</span>`;
+    else if (res.status === "miss") statusBadge = `<span class="badge b-miss">漏选</span>`;
+    else statusBadge = `<span class="badge b-err">错选</span>`;
+  }
+  let histBadge = "";
+  if (hist.consecOk >= 2) histBadge = `<span class="badge b-ok">连对${hist.consecOk}次已掌握</span>`;
+  else if (hist.seq.length) histBadge = `<span class="badge">${hist.seq.join(" → ")}</span>`;
+  if (hist.wrongCnt >= 2) histBadge += `<span class="badge b-err">累计错${hist.wrongCnt}次</span>`;
+
+  const topicHtml = q.topics.map(t => `<span class="badge b-topic" data-topic="${escapeHtml(t)}">#${escapeHtml(t)}</span>`).join("");
+
+  let optsHtml = "";
+  ["A","B","C","D","E"].forEach(k => {
+    if (!q.options[k]) return;
+    const isSel = sel.includes(k);
+    const isAns = ans.includes(k);
+    const isElim = elims.includes(k);
+    let cls = "opt-btn";
+    if (showExp) {
+      if (isAns && (isSel || isReview)) cls += " c-ok";
+      else if (isAns && !isSel) cls += " c-miss";
+      else if (!isAns && isSel) cls += " c-err";
+    } else {
+      if (isSel) cls += " sel";
+    }
+    if (isElim && !showExp) cls += " elim";
+    optsHtml += `
+      <div class="opt-row">
+        <button class="${cls}" data-opt="${k}" ${showExp && !isReview ? "disabled" : ""}>
+          <span class="opt-k">${k}</span>
+          <span class="opt-txt">${escapeHtml(q.options[k])}</span>
+        </button>
+        ${!showExp ? `<button class="elim-btn ${isElim ? "on" : ""}" data-elim="${k}" title="排除选项 (Shift+${k})">✕</button>` : ""}
+      </div>
+    `;
+  });
+
+  let expHtml = "";
+  if (showExp) {
+    const sumCls = res ? res.status : "";
+    const sumTxt = res
+      ? (res.status === "ok" ? "✓ 全对" : (res.status === "miss" ? "△ 漏选（未选全正确答案）" : "✗ 错选（含多选或错项）"))
+      : "背题复盘模式";
+    const cards = ["A","B","C","D","E"].filter(k => q.options[k]).map(k => {
+      const isAns = ans.includes(k);
+      const isSel = sel.includes(k);
+      let badge = "";
+      let cardCls = "exp-card";
+      if (res) {
+        if (isAns && isSel) { badge = `<span class="tag-mini b-ok">已选且正确</span>`; cardCls += " is-ok"; }
+        else if (isAns && !isSel) { badge = `<span class="tag-mini b-miss">你漏选了</span>`; cardCls += " is-miss"; }
+        else if (!isAns && isSel) { badge = `<span class="tag-mini b-err">你误选了</span>`; cardCls += " is-err"; }
+        else { badge = `<span class="tag-mini badge">未选且非答案</span>`; }
+      } else {
+        if (isAns) { badge = `<span class="tag-mini b-ok">标准答案</span>`; cardCls += " is-ok"; }
+      }
+      return `
+        <div class="${cardCls}">
+          <div class="exp-card-head">
+            <span>${k}.</span>
+            ${badge}
+          </div>
+          <div>${escapeHtml(q.explanations[k] || "暂无解析")}</div>
+        </div>
+      `;
+    }).join("");
+
+    const vNote = q.verifyNote ? `<div class="note-box">${escapeHtml(q.verifyNote)}</div>` : "";
+    const tNote = q.textbookNote ? `<div class="tb-box">📘 教材口径提示：${escapeHtml(q.textbookNote)}</div>` : "";
+
+    const curTags = state.errTags[q.id] || [];
+    const tagsHtml = ERR_TAG_OPTIONS.map(tg => `<button class="err-tag ${curTags.includes(tg) ? "on" : ""}" data-etag="${tg}">${tg}</button>`).join("");
+    const noteVal = state.notes[q.id] || "";
+
+    expHtml = `
+      <div class="exp-wrap">
+        <div class="exp-summary ${sumCls}">
+          <span>${sumTxt}</span>
+          <span>标答：<strong>${ans.join("、")}</strong>${isOverride ? "（已手动修改）" : ""} ${res ? `｜ 你的选择：${sel.join("、") || "未选"}` : ""}</span>
+        </div>
+        ${vNote}${tNote}
+        <div class="exp-list">${cards}</div>
+        <div class="meta-editor">
+          <div class="err-tags"><span class="muted">错因标签：</span>${tagsHtml}</div>
+          <textarea data-note="${q.id}" placeholder="跨轮次个人笔记（自动保存）...">${escapeHtml(noteVal)}</textarea>
+        </div>
+      </div>
+    `;
+  }
+
+  card.innerHTML = `
+    <div class="q-head">
+      <div class="badges">
+        <span class="badge">${q.id}</span>
+        <span class="badge ${q.type === "A" ? "b-a" : "b-x"}">${q.type === "A" ? "A型单选" : "X型多选"}</span>
+        ${statusBadge}
+        ${histBadge}
+        ${topicHtml}
+      </div>
+      <div class="row-wrap">
+        <button class="btn" data-edit-ans="${q.id}" title="手动修改本题标答">改标答</button>
+        <button class="btn ${isStar ? "b-star" : ""}" data-star="${q.id}" title="收藏为重点 (F)">${isStar ? "★ 重点" : "☆ 重点"}</button>
+      </div>
+    </div>
+    <div class="q-stem">${q.num}. ${escapeHtml(q.q)}</div>
+    <div class="opts">${optsHtml}</div>
+    ${!showExp ? `
+      <div class="q-foot">
+        <span class="muted">已选：<strong>${sel.length ? [...sel].sort().join("、") : "未选"}</strong></span>
+        <button class="btn btn-p" data-submit="${q.id}" ${sel.length === 0 ? "disabled" : ""}>提交本题</button>
+      </div>
+    ` : (res ? `
+      <div class="q-foot" style="justify-content:flex-end;">
+        <button class="btn" data-redo="${q.id}">重做本题（本轮）</button>
+      </div>
+    ` : "")}
+    ${expHtml}
+  `;
+
+  // Bind events
+  card.addEventListener("click", () => { focusQId = q.id; });
+  card.querySelectorAll("[data-topic]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const t = b.dataset.topic;
+      topicFilter = (topicFilter === t) ? null : t;
+      renderAll();
+    };
+  });
+  card.querySelectorAll("[data-opt]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      if (res || isReview) return;
+      const k = b.dataset.opt;
+      r.drafts[q.id] = r.drafts[q.id] || [];
+      if (q.type === "A") {
+        r.drafts[q.id] = [k];
+      } else {
+        const s = new Set(r.drafts[q.id]);
+        if (s.has(k)) s.delete(k); else s.add(k);
+        r.drafts[q.id] = Array.from(s).sort();
+      }
+      touchState(); renderAll();
+    };
+  });
+  card.querySelectorAll("[data-elim]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const k = b.dataset.elim;
+      const s = new Set(r.elims[q.id] || []);
+      if (s.has(k)) s.delete(k); else s.add(k);
+      r.elims[q.id] = Array.from(s);
+      touchState(); renderAll();
+    };
+  });
+  const subBtn = card.querySelector("[data-submit]");
+  if (subBtn) subBtn.onclick = (e) => {
+    e.stopPropagation();
+    submitQuestion(q.id);
+  };
+  const redoBtn = card.querySelector("[data-redo]");
+  if (redoBtn) redoBtn.onclick = (e) => {
+    e.stopPropagation();
+    delete r.results[q.id];
+    touchState(); renderAll();
+  };
+  card.querySelector("[data-star]").onclick = (e) => {
+    e.stopPropagation();
+    const idx = state.stars.indexOf(q.id);
+    if (idx >= 0) state.stars.splice(idx, 1); else state.stars.push(q.id);
+    touchState(); renderAll();
+  };
+  card.querySelector("[data-edit-ans]").onclick = (e) => {
+    e.stopPropagation();
+    openEditAnsModal(q);
+  };
+  card.querySelectorAll("[data-etag]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const tg = b.dataset.etag;
+      const s = new Set(state.errTags[q.id] || []);
+      if (s.has(tg)) s.delete(tg); else s.add(tg);
+      state.errTags[q.id] = Array.from(s);
+      touchState(); renderAll();
+    };
+  });
+  const ta = card.querySelector("[data-note]");
+  if (ta) {
+    ta.oninput = () => {
+      state.notes[q.id] = ta.value;
+      touchState();
+    };
+  }
+  return card;
+}
+
+function submitQuestion(qid) {
+  const r = getRound();
+  const q = QUESTIONS.find(x => x.id === qid);
+  if (!q) return;
+  const picked = r.drafts[qid] || [];
+  if (picked.length === 0) return;
+  r.results[qid] = {
+    sel: [...picked].sort(),
+    status: gradeQuestion(q, picked),
+    ts: Date.now()
+  };
+  delete r.drafts[qid];
+  r.updatedAt = Date.now();
+  touchState();
+  renderAll();
+}
+
+function renderMainArea() {
+  const qa = document.getElementById("quizArea");
+  const sa = document.getElementById("studyArea");
+  const sn = document.getElementById("singleNav");
+
+  if (studyMode === "terms" || studyMode === "essay") {
+    qa.classList.add("hidden"); sn.classList.add("hidden");
+    sa.classList.remove("hidden");
+    const items = studyMode === "terms" ? TERMS : ESSAYS;
+    sa.innerHTML = `<strong style="display:block;margin-bottom:10px;">${studyMode === "terms" ? "一、名词解释（15 题）" : "三、问答题（5 题）"}</strong>` +
+      items.map((it, idx) => `<div class="study-item"><div class="study-q">${idx + 1}. ${escapeHtml(it.t || it.term || it.q || "")}</div><div class="study-a">${escapeHtml(it.a || it.answer || "")}</div></div>`).join("");
+    return;
+  }
+
+  sa.classList.add("hidden");
+  qa.classList.remove("hidden");
+  qa.innerHTML = "";
+  const list = getVisibleQuestions();
+
+  if (list.length === 0) {
+    qa.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);padding:32px;">当前筛选/模式下暂无题目</div>`;
+    sn.classList.add("hidden");
+    return;
+  }
+
+  if (viewMode === "single") {
+    sn.classList.remove("hidden");
+    let idx = list.findIndex(q => q.id === focusQId);
+    if (idx < 0) { idx = 0; focusQId = list[0].id; }
+    qa.appendChild(buildQuestionCard(list[idx]));
+    document.getElementById("singlePos").textContent = `${idx + 1} / ${list.length}`;
+    document.getElementById("btnPrev").disabled = idx === 0;
+    document.getElementById("btnNext").disabled = idx === list.length - 1;
+  } else {
+    sn.classList.add("hidden");
+    list.forEach(q => qa.appendChild(buildQuestionCard(q)));
+  }
+}
+
+function renderAll() {
+  document.querySelectorAll("#modeSeg [data-mode]").forEach(b => {
+    b.classList.toggle("btn-active", b.dataset.mode === studyMode);
+  });
+  document.getElementById("btnViewToggle").textContent = viewMode === "list" ? "切换单题专注" : "切换整卷列表";
+  renderTopStats();
+  renderMainArea();
+}
+
+function setMode(m) {
+  studyMode = m;
+  renderAll();
+}
+
+// =========================================================================
+// 5. 交互事件与弹窗逻辑
+// =========================================================================
+document.getElementById("btnTheme").onclick = () => {
+  state.theme = state.theme === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", state.theme);
+  touchState();
+};
+
+document.getElementById("modeSeg").onclick = (e) => {
+  const b = e.target.closest("[data-mode]");
+  if (b) setMode(b.dataset.mode);
+};
+
+document.getElementById("btnViewToggle").onclick = () => {
+  viewMode = viewMode === "list" ? "single" : "list";
+  renderAll();
+};
+
+document.getElementById("btnPanelStats").onclick = () => {
+  document.getElementById("statsPanel").classList.toggle("hidden");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
+document.getElementById("btnCloseStats").onclick = () => {
+  document.getElementById("statsPanel").classList.add("hidden");
+};
+document.getElementById("btnClearFilter").onclick = () => {
+  topicFilter = null; renderAll();
+};
+
+document.getElementById("gridFilter").onclick = (e) => {
+  const b = e.target.closest("[data-gf]");
+  if (!b) return;
+  gridFilter = b.dataset.gf;
+  document.querySelectorAll("#gridFilter [data-gf]").forEach(x => x.classList.toggle("btn-active", x === b));
+  renderTopStats();
+};
+
+document.getElementById("btnSubmitAll").onclick = () => {
+  const r = getRound();
+  let count = 0;
+  r.poolIds.forEach(id => {
+    if (!r.results[id] && r.drafts[id] && r.drafts[id].length > 0) {
+      const q = QUESTIONS.find(x => x.id === id);
+      r.results[id] = { sel: [...r.drafts[id]].sort(), status: gradeQuestion(q, r.drafts[id]), ts: Date.now() };
+      delete r.drafts[id];
+      count++;
+    }
+  });
+  if (count > 0) { touchState(); renderAll(); }
+  else alert("当前没有已勾选但未提交的题目。");
+};
+
+document.getElementById("btnPrev").onclick = () => {
+  const list = getVisibleQuestions();
+  const idx = list.findIndex(q => q.id === focusQId);
+  if (idx > 0) { focusQId = list[idx - 1].id; renderAll(); window.scrollTo(0, 0); }
+};
+document.getElementById("btnNext").onclick = () => {
+  const list = getVisibleQuestions();
+  const idx = list.findIndex(q => q.id === focusQId);
+  if (idx < list.length - 1) { focusQId = list[idx + 1].id; renderAll(); window.scrollTo(0, 0); }
+};
+
+// Modals open/close
+document.querySelectorAll("[data-close]").forEach(b => {
+  b.onclick = () => document.getElementById(b.dataset.close).classList.remove("open");
+});
+document.querySelectorAll(".modal-bg").forEach(bg => {
+  bg.addEventListener("click", (e) => { if (e.target === bg) bg.classList.remove("open"); });
+});
+
+// New Round
+document.getElementById("btnNewRound").onclick = () => {
+  document.getElementById("newRoundModal").classList.add("open");
+};
+document.getElementById("btnConfirmNewRound").onclick = () => {
+  const scope = document.querySelector('input[name="rscope"]:checked').value;
+  let ids = QUESTIONS.map(q => q.id);
+  if (scope === "wrong") {
+    ids = QUESTIONS.filter(q => getHistoryStats(q.id).wrongCnt > 0).map(q => q.id);
+  } else if (scope === "x_miss_err") {
+    ids = QUESTIONS.filter(q => q.type === "X" && getHistoryStats(q.id).wrongCnt > 0).map(q => q.id);
+  } else if (scope === "star") {
+    ids = QUESTIONS.filter(q => state.stars.includes(q.id)).map(q => q.id);
+  } else if (scope === "smart") {
+    ids = QUESTIONS.filter(q => {
+      const h = getHistoryStats(q.id);
+      return h.wrongCnt > 0 || state.stars.includes(q.id) || h.consecOk < 2;
+    }).map(q => q.id);
+  }
+  if (ids.length === 0) {
+    alert("该筛选范围内暂时没有符合条件的题目，请换个范围。");
+    return;
+  }
+  const n = state.rounds.length + 1;
+  const nr = makeRound("r" + Date.now(), `第 ${n} 轮`, ids);
+  state.rounds.push(nr);
+  state.activeRoundId = nr.id;
+  focusQId = ids[0];
+  studyMode = "quiz";
+  document.getElementById("newRoundModal").classList.remove("open");
+  touchState(); renderAll(); window.scrollTo(0, 0);
+};
+
+// Edit Single Answer
+function openEditAnsModal(q) {
+  editTargetQId = q.id;
+  document.getElementById("editAnsTitle").textContent = `修改 ${q.id} 标答（${q.type === "A" ? "单选" : "多选"}）`;
+  const cur = getAns(q);
+  const box = document.getElementById("editAnsChecks");
+  box.innerHTML = ["A","B","C","D","E"].filter(k => q.options[k]).map(k => `
+    <label class="round-chip"><input type="${q.type === "A" ? "radio" : "checkbox"}" name="edans" value="${k}" ${cur.includes(k) ? "checked" : ""}> ${k}</label>
+  `).join("");
+  document.getElementById("editAnsModal").classList.add("open");
+}
+document.getElementById("btnSaveSingleAns").onclick = () => {
+  const picked = Array.from(document.querySelectorAll('input[name="edans"]:checked')).map(x => x.value).sort();
+  if (!picked.length) return alert("请至少勾选 1 个正确选项。");
+  state.ansOverrides[editTargetQId] = picked;
+  regradeAll();
+  document.getElementById("editAnsModal").classList.remove("open");
+  touchState(); renderAll();
+};
+
+// Backup / Bulk Answers / Markdown / Clear
+document.getElementById("btnPanelBackup").onclick = () => {
+  document.getElementById("backupModal").classList.add("open");
+};
+document.getElementById("btnExportJson").onclick = () => {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `${STORAGE_KEY}_backup.json`;
+  a.click();
+};
+document.getElementById("importJsonFile").onchange = (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    try {
+      const p = JSON.parse(rd.result);
+      if (!p || !Array.isArray(p.rounds)) throw new Error("格式无效");
+      state = p;
+      regradeAll();
+      touchState(); renderAll();
+      alert("导入成功！");
+    } catch (err) {
+      alert("导入失败：" + err.message);
+    }
+  };
+  rd.readAsText(file);
+};
+document.getElementById("btnApplyBulkAns").onclick = () => {
+  const raw = document.getElementById("bulkAnsInput").value.trim();
+  const tokens = raw.split(/\s+/).filter(Boolean);
+  let ok = 0;
+  tokens.forEach(tok => {
+    const m = tok.match(/^([AX]\d+)[:=：]([A-E]+)$/i);
+    if (m) {
+      const id = m[1].toUpperCase();
+      const q = QUESTIONS.find(x => x.id === id);
+      if (q) {
+        state.ansOverrides[id] = Array.from(new Set(m[2].toUpperCase().split(""))).sort();
+        ok++;
+      }
+    }
+  });
+  regradeAll();
+  touchState(); renderAll();
+  document.getElementById("bulkAnsMsg").textContent = `已更新 ${ok} 题标答`;
+};
+document.getElementById("btnResetAnsOverrides").onclick = () => {
+  state.ansOverrides = {};
+  regradeAll();
+  touchState(); renderAll();
+  document.getElementById("bulkAnsMsg").textContent = "已恢复默认标答";
+};
+
+document.getElementById("btnGenMd").onclick = () => {
+  const lines = [`# 免疫-3章-抗原 · 复盘报告`, ""];
+  lines.push("## 各轮战绩");
+  state.rounds.forEach(r => {
+    const d = r.poolIds.filter(id => r.results[id]);
+    const ok = d.filter(id => r.results[id].status === "ok").length;
+    lines.push(`- ${r.name}：${d.length}/${r.poolIds.length} 题，全对 ${ok}（${d.length ? Math.round(ok/d.length*100) : 0}%）`);
+  });
+  lines.push("", "## 错题 / 漏选 / 重点题汇总");
+  QUESTIONS.forEach(q => {
+    const h = getHistoryStats(q.id);
+    const st = state.stars.includes(q.id);
+    const note = state.notes[q.id] || "";
+    const tags = (state.errTags[q.id] || []).join("、");
+    if (h.wrongCnt > 0 || st || note) {
+      lines.push(`- **${q.id}** ${q.q}｜标答：**${getAns(q).join("")}**｜${h.seq.join(" → ") || "未做"}${st ? " ★重点" : ""}${tags ? `｜错因：${tags}` : ""}${note ? `\n  笔记：${note}` : ""}`);
+    }
+  });
+  const md = lines.join("\n");
+  const ta = document.getElementById("mdPreview");
+  ta.value = md; ta.classList.remove("hidden");
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(md).then(() => alert("已复制 Markdown 复盘报告到剪贴板！")).catch(() => { ta.select(); });
+  } else {
+    ta.select();
+  }
+};
+
+document.getElementById("btnAskClear").onclick = () => {
+  document.getElementById("clearConfirmModal").classList.add("open");
+};
+document.getElementById("btnDoClear").onclick = () => {
+  state = emptyState();
+  touchState();
+  document.getElementById("clearConfirmModal").classList.remove("open");
+  document.getElementById("backupModal").classList.remove("open");
+  focusQId = QUESTIONS[0].id;
+  renderAll();
+};
+
+// Sync Pill & Auth Modal
+document.getElementById("syncPill").onclick = () => {
+  if (fb.user) pullCloud();
+  else openAuthModal();
+};
+document.getElementById("btnAuth").onclick = openAuthModal;
+let authMode = "login";
+function setAuthMode(mode) {
+  authMode = mode;
+  document.getElementById("authErr").classList.add("hidden");
+  document.getElementById("authOk").classList.add("hidden");
+  document.getElementById("tabLogin").classList.toggle("btn-active", mode === "login");
+  document.getElementById("tabSignup").classList.toggle("btn-active", mode === "signup");
+  document.getElementById("authResetRow").classList.toggle("hidden", mode !== "login");
+  document.getElementById("btnLoginSubmit").textContent = mode === "login" ? "登录同步" : "注册并登录";
+  document.getElementById("authPass").setAttribute("autocomplete", mode === "login" ? "current-password" : "new-password");
+}
+function formatAuthErr(err) {
+  const map = {
+    "auth/invalid-credential": "邮箱或密码不正确，请检查后再试。",
+    "auth/user-not-found": "该邮箱尚未注册，请切换到「注册新账号」。",
+    "auth/wrong-password": "密码不正确，如忘记可点下方重置密码。",
+    "auth/email-already-in-use": "该邮箱已经注册过，请直接切换到「登录」。",
+    "auth/weak-password": "密码至少需要 6 位。",
+    "auth/invalid-email": "邮箱格式不正确。",
+    "auth/too-many-requests": "操作太频繁，请稍后再试。"
+  };
+  return map[err && err.code] || (err && (err.message || err.code)) || "未知错误";
+}
+document.getElementById("tabLogin").onclick = () => setAuthMode("login");
+document.getElementById("tabSignup").onclick = () => setAuthMode("signup");
+document.getElementById("btnResetPass").onclick = async () => {
+  const errEl = document.getElementById("authErr");
+  const okEl = document.getElementById("authOk");
+  errEl.classList.add("hidden"); okEl.classList.add("hidden");
+  if (!fb.ready) {
+    errEl.textContent = "当前环境无法连接云端，请检查网络后再试。";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  const email = document.getElementById("authEmail").value.trim();
+  if (!email) {
+    errEl.textContent = "请先在上方填写你的邮箱地址。";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  try {
+    await fb.fns.sendPasswordResetEmail(fb.auth, email);
+    okEl.textContent = "重置密码邮件已发送至 " + email + "（请留意垃圾箱）。";
+    okEl.classList.remove("hidden");
+  } catch (err) {
+    errEl.textContent = "发送失败：" + formatAuthErr(err);
+    errEl.classList.remove("hidden");
+  }
+};
+function openAuthModal() {
+  document.getElementById("authErr").classList.add("hidden");
+  document.getElementById("authOk").classList.add("hidden");
+  if (fb.user) {
+    document.getElementById("authTabs").classList.add("hidden");
+    document.getElementById("authForm").classList.add("hidden");
+    document.getElementById("authSignedIn").classList.remove("hidden");
+    document.getElementById("authUserLabel").textContent = fb.user.email || fb.user.uid;
+  } else {
+    setAuthMode("login");
+    document.getElementById("authTabs").classList.remove("hidden");
+    document.getElementById("authForm").classList.remove("hidden");
+    document.getElementById("authSignedIn").classList.add("hidden");
+  }
+  document.getElementById("authModal").classList.add("open");
+}
+document.getElementById("authForm").onsubmit = async (e) => {
+  e.preventDefault();
+  const errEl = document.getElementById("authErr");
+  const okEl = document.getElementById("authOk");
+  errEl.classList.add("hidden"); okEl.classList.add("hidden");
+  if (!fb.ready) {
+    errEl.textContent = "当前环境无法连接 Firebase 云端（离线或网络受限），已自动使用本地存储模式。";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  const email = document.getElementById("authEmail").value.trim();
+  const pass = document.getElementById("authPass").value;
+  const btn = document.getElementById("btnLoginSubmit");
+  btn.disabled = true; btn.textContent = authMode === "login" ? "登录中..." : "注册中...";
+  try {
+    if (authMode === "login") {
+      await fb.fns.signInWithEmailAndPassword(fb.auth, email, pass);
+    } else {
+      await fb.fns.createUserWithEmailAndPassword(fb.auth, email, pass);
+    }
+    document.getElementById("authPass").value = "";
+    document.getElementById("authModal").classList.remove("open");
+  } catch (err) {
+    errEl.textContent = (authMode === "login" ? "登录失败：" : "注册失败：") + formatAuthErr(err);
+    errEl.classList.remove("hidden");
+  } finally {
+    btn.disabled = false; btn.textContent = authMode === "login" ? "登录同步" : "注册并登录";
+  }
+};
+document.getElementById("btnLogout").onclick = async () => {
+  if (fb.ready) await fb.fns.signOut(fb.auth);
+  document.getElementById("authModal").classList.remove("open");
+};
+
+// Desktop Shortcuts
+window.addEventListener("keydown", (e) => {
+  if (document.querySelector(".modal-bg.open")) return;
+  if (["INPUT","TEXTAREA","SELECT"].includes(e.target.tagName)) return;
+  if (studyMode === "terms" || studyMode === "essay") return;
+  const q = QUESTIONS.find(x => x.id === focusQId);
+  if (!q) return;
+  const r = getRound();
+  const k = e.key.toUpperCase();
+  if (["A","B","C","D","E"].includes(k) && q.options[k]) {
+    if (e.shiftKey) {
+      if (!r.results[q.id]) {
+        const s = new Set(r.elims[q.id] || []);
+        if (s.has(k)) s.delete(k); else s.add(k);
+        r.elims[q.id] = Array.from(s);
+        touchState(); renderAll();
+      }
+    } else if (!r.results[q.id] && studyMode !== "review") {
+      r.drafts[q.id] = r.drafts[q.id] || [];
+      if (q.type === "A") r.drafts[q.id] = [k];
+      else {
+        const s = new Set(r.drafts[q.id]);
+        if (s.has(k)) s.delete(k); else s.add(k);
+        r.drafts[q.id] = Array.from(s).sort();
+      }
+      touchState(); renderAll();
+    }
+  } else if (k === "F") {
+    const idx = state.stars.indexOf(q.id);
+    if (idx >= 0) state.stars.splice(idx, 1); else state.stars.push(q.id);
+    touchState(); renderAll();
+  } else if (e.key === "Enter") {
+    if (!r.results[q.id] && (r.drafts[q.id] || []).length) submitQuestion(q.id);
+    else if (viewMode === "single") document.getElementById("btnNext").click();
+  } else if (e.key === "ArrowLeft") {
+    const list = getVisibleQuestions();
+    const idx = list.findIndex(x => x.id === focusQId);
+    if (idx > 0) { focusQId = list[idx-1].id; renderAll(); }
+  } else if (e.key === "ArrowRight") {
+    const list = getVisibleQuestions();
+    const idx = list.findIndex(x => x.id === focusQId);
+    if (idx < list.length - 1) { focusQId = list[idx+1].id; renderAll(); }
+  }
+});
+
+// =========================================================================
+// 6. 首屏立即同步渲染 + 后台非阻塞启动云端同步
+// =========================================================================
+renderAll();
+setTimeout(initFirebaseBackground, 50);
+</script>
+</body>
+</html>
