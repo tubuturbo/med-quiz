@@ -1,0 +1,3497 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="免疫-6章-细胞因子、分化抗原和黏附分子">
+<title>免疫-6章-细胞因子、分化抗原和黏附分子</title>
+<style>
+:root {
+  --bg: #f3f5f9;
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+  --surface-3: #eef2f7;
+  --border: #dfe5ee;
+  --text: #16202e;
+  --muted: #64748b;
+  --primary: #2563eb;
+  --primary-h: #1d4ed8;
+  --primary-soft: #eff6ff;
+  --ok: #15803d;
+  --ok-bg: #dcfce7;
+  --ok-bd: #86efac;
+  --miss: #b45309;
+  --miss-bg: #fef3c7;
+  --miss-bd: #fcd34d;
+  --err: #b91c1c;
+  --err-bg: #fee2e2;
+  --err-bd: #fca5a5;
+  --star: #ca8a04;
+  --star-bg: #fef9c3;
+  --info: #1d4ed8;
+  --info-bg: #dbeafe;
+  --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+  --r: 12px;
+  --rs: 8px;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+}
+[data-theme="dark"] {
+  --bg: #0f141c;
+  --surface: #171f2b;
+  --surface-2: #1c2635;
+  --surface-3: #222e40;
+  --border: #2c3a4f;
+  --text: #e6ecf5;
+  --muted: #93a4bc;
+  --primary: #3b82f6;
+  --primary-h: #60a5fa;
+  --primary-soft: #172a4a;
+  --ok: #4ade80;
+  --ok-bg: #112e1d;
+  --ok-bd: #1f5c37;
+  --miss: #fbbf24;
+  --miss-bg: #31250c;
+  --miss-bd: #6b4e16;
+  --err: #f87171;
+  --err-bg: #36171a;
+  --err-bd: #70292f;
+  --star: #facc15;
+  --star-bg: #332a0c;
+  --info: #60a5fa;
+  --info-bg: #162b4d;
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  font-size: 14px;
+  padding-bottom: calc(36px + env(safe-area-inset-bottom));
+}
+.topbar {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding-top: env(safe-area-inset-top);
+}
+.topbar-in {
+  max-width: 1020px; margin: 0 auto;
+  padding: 8px 14px 6px;
+}
+.top-row1 {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+}
+.brand-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+.title { font-size: 15px; font-weight: 700; white-space: nowrap; }
+.sync-pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 11px; color: var(--muted);
+  background: var(--surface-3); border: 1px solid var(--border);
+  padding: 2px 9px; border-radius: 999px; cursor: pointer;
+  white-space: nowrap;
+}
+.sync-pill.ok { color: var(--ok); border-color: var(--ok-bd); background: var(--ok-bg); }
+.sync-pill.err { color: var(--err); border-color: var(--err-bd); background: var(--err-bg); }
+.sync-pill.syncing { color: var(--miss); border-color: var(--miss-bd); background: var(--miss-bg); }
+.top-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.prog-track {
+  height: 4px; background: var(--surface-3); border-radius: 99px;
+  overflow: hidden; margin: 7px 0 6px;
+}
+.prog-fill {
+  height: 100%; background: var(--primary); width: 0%; transition: width .2s;
+}
+.top-row2 {
+  display: flex; flex-direction: column; align-items: stretch; gap: 6px;
+}
+.top-subrow {
+  display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
+}
+.seg { display: contents; }
+.top-row2 .btn { padding: 4px 8px; font-size: 12px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  padding: 5px 10px; border-radius: var(--rs);
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--text); font-size: 12px; font-weight: 600;
+  cursor: pointer; font-family: inherit; white-space: nowrap;
+  transition: background .12s, border-color .12s;
+}
+.btn:hover:not(:disabled) { background: var(--surface-3); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn-p { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn-p:hover:not(:disabled) { background: var(--primary-h); }
+.btn-d { color: var(--err); border-color: var(--err-bd); background: var(--err-bg); }
+.btn-active { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn-icon { padding: 5px 7px; }
+.container { max-width: 1020px; margin: 0 auto; padding: 14px; display: flex; flex-direction: column; gap: 14px; }
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); box-shadow: var(--shadow); padding: 16px;
+}
+.q-card { padding: 16px; }
+.q-head {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 8px; margin-bottom: 8px; flex-wrap: wrap;
+}
+.badges { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.badge {
+  font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+  background: var(--surface-3); color: var(--muted); border: 1px solid var(--border);
+}
+.b-a { background: var(--info-bg); color: var(--info); border-color: transparent; }
+.b-x { background: #ede9fe; color: #6d28d9; border-color: transparent; }
+[data-theme="dark"] .b-x { background: #2e1d52; color: #c4b5fd; }
+.b-ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+.b-miss { background: var(--miss-bg); color: var(--miss); border-color: var(--miss-bd); }
+.b-err { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); }
+.b-star { background: var(--star-bg); color: var(--star); border-color: var(--miss-bd); }
+.b-topic { font-weight: 500; cursor: pointer; }
+.b-topic:hover { border-color: var(--primary); color: var(--primary); }
+.q-stem { font-size: 16px; font-weight: 600; margin: 4px 0 12px; line-height: 1.5; }
+.opts { display: flex; flex-direction: column; gap: 8px; }
+.opt-row { display: flex; align-items: stretch; gap: 6px; }
+.opt-btn {
+  flex: 1; text-align: left; display: flex; align-items: flex-start; gap: 10px;
+  padding: 10px 12px; border-radius: var(--rs);
+  border: 1.5px solid var(--border); background: var(--surface);
+  color: var(--text); font-size: 14px; line-height: 1.45;
+  cursor: pointer; font-family: inherit;
+}
+.opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--surface-2); }
+.opt-btn.sel { border-color: var(--primary); background: var(--primary-soft); }
+.opt-btn.elim .opt-txt { text-decoration: line-through; opacity: .45; }
+.opt-btn.c-ok { border-color: var(--ok-bd); background: var(--ok-bg); }
+.opt-btn.c-err { border-color: var(--err-bd); background: var(--err-bg); }
+.opt-btn.c-miss { border-color: var(--miss-bd); background: var(--miss-bg); border-style: dashed; }
+.opt-k {
+  width: 24px; height: 24px; border-radius: 6px; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700;
+  background: var(--surface-3); border: 1px solid var(--border); color: var(--text);
+}
+.opt-btn.sel .opt-k { background: var(--primary); color: #fff; border-color: var(--primary); }
+.opt-btn.c-ok .opt-k { background: var(--ok); color: #fff; border-color: var(--ok); }
+.opt-btn.c-err .opt-k { background: var(--err); color: #fff; border-color: var(--err); }
+.opt-btn.c-miss .opt-k { background: var(--miss); color: #fff; border-color: var(--miss); }
+.elim-btn {
+  width: 34px; border-radius: var(--rs); border: 1px solid var(--border);
+  background: var(--surface-2); color: var(--muted); cursor: pointer;
+  font-size: 12px; font-weight: 700; flex-shrink: 0;
+}
+.elim-btn.on { background: var(--surface-3); color: var(--text); border-color: var(--muted); }
+.q-foot {
+  margin-top: 12px; display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; flex-wrap: wrap;
+}
+.exp-wrap {
+  margin-top: 14px; border-top: 1px dashed var(--border); padding-top: 12px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.exp-summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  padding: 8px 12px; border-radius: var(--rs); font-size: 13px; font-weight: 600;
+  background: var(--surface-2); border: 1px solid var(--border);
+}
+.exp-summary.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+.exp-summary.miss { background: var(--miss-bg); color: var(--miss); border-color: var(--miss-bd); }
+.exp-summary.err { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); }
+.note-box {
+  font-size: 12px; padding: 8px 10px; border-radius: var(--rs);
+  background: var(--miss-bg); color: var(--miss); border: 1px solid var(--miss-bd);
+}
+.tb-box {
+  font-size: 12px; padding: 8px 10px; border-radius: var(--rs);
+  background: var(--info-bg); color: var(--info); border: 1px solid var(--border);
+}
+.exp-list { display: flex; flex-direction: column; gap: 6px; }
+.exp-card {
+  padding: 9px 11px; border-radius: var(--rs);
+  border: 1px solid var(--border); background: var(--surface-2);
+  font-size: 13px; line-height: 1.5;
+}
+.exp-card.is-ok { border-left: 4px solid var(--ok); }
+.exp-card.is-err { border-left: 4px solid var(--err); }
+.exp-card.is-miss { border-left: 4px solid var(--miss); }
+.exp-card-head {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 3px; font-weight: 700;
+}
+.tag-mini {
+  font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 99px;
+}
+.meta-editor {
+  margin-top: 8px; padding: 10px; border-radius: var(--rs);
+  background: var(--surface-2); border: 1px solid var(--border);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.err-tags { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.err-tag {
+  font-size: 11px; padding: 3px 8px; border-radius: 99px;
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--muted); cursor: pointer;
+}
+.err-tag.on { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); font-weight: 700; }
+textarea, input[type="text"], input[type="email"], input[type="password"], select {
+  font-family: inherit; font-size: 13px; color: var(--text);
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--rs); padding: 7px 10px;
+}
+textarea { width: 100%; resize: vertical; min-height: 54px; }
+.grid-nav {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 6px;
+}
+.cell {
+  height: 36px; border-radius: 7px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); font-size: 11px; font-weight: 700;
+  cursor: pointer; position: relative; display: flex; align-items: center; justify-content: center;
+}
+.cell.cur { outline: 2px solid var(--primary); outline-offset: 1px; }
+.cell.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+.cell.miss { background: var(--miss-bg); color: var(--miss); border-color: var(--miss-bd); }
+.cell.err { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); }
+.cell.star::after {
+  content: "★"; position: absolute; top: -4px; right: 1px; font-size: 9px; color: var(--star);
+}
+.stats-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px;
+}
+.stat-box {
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: var(--rs); padding: 8px 10px; text-align: center;
+}
+.stat-v { font-size: 18px; font-weight: 700; }
+.stat-l { font-size: 11px; color: var(--muted); }
+.topic-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 6px 8px; border-radius: var(--rs); border: 1px solid var(--border);
+  background: var(--surface-2); font-size: 12px; cursor: pointer;
+}
+.topic-row:hover { border-color: var(--primary); }
+.round-chip {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px;
+  border-radius: var(--rs); border: 1px solid var(--border); background: var(--surface-2);
+  font-size: 12px; cursor: pointer;
+}
+.round-chip.active { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); font-weight: 700; }
+.single-nav {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 14px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r);
+}
+.study-item {
+  border: 1px solid var(--border); border-radius: var(--rs);
+  padding: 12px; background: var(--surface-2); margin-bottom: 8px;
+}
+.study-q { font-weight: 700; font-size: 14px; margin-bottom: 6px; }
+.study-a { font-size: 13px; white-space: pre-line; color: var(--text); }
+.modal-bg {
+  position: fixed; inset: 0; background: rgba(0, 0, 0, 0.5);
+  display: none; align-items: center; justify-content: center; padding: 14px; z-index: 100;
+}
+.modal-bg.open { display: flex; }
+.modal {
+  width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 18px; box-shadow: 0 20px 50px rgba(0,0,0,0.28);
+}
+.modal h3 { margin: 0 0 8px; font-size: 16px; }
+.modal-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+.hidden { display: none !important; }
+.muted { color: var(--muted); font-size: 12px; }
+.row-wrap { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+@media (max-width: 640px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .q-stem { font-size: 15px; }
+  .opt-btn { font-size: 13.5px; padding: 9px 10px; }
+  .card, .q-card { padding: 12px; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="top-row1">
+      <div class="brand-wrap">
+        <a class="btn" href="./index.html" style="text-decoration:none;padding:4px 9px;font-size:12px;" title="返回刷题总目录">← 目录</a>
+        <span class="title">免疫-6章-细胞因子、分化抗原和黏附分子</span>
+        <span class="sync-pill" id="syncPill" title="点击重试同步或查看状态">📱 已暂存本地</span>
+        <span class="badge" id="roundBadge">第 1 轮 · 0/67</span>
+      </div>
+      <div class="top-actions">
+        <button class="btn btn-icon" id="btnTheme" title="切换浅色/深色模式" aria-label="切换主题">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <button class="btn" id="btnAuth">云端登录</button>
+      </div>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+    <div class="top-row2">
+      <div class="top-subrow">
+        <button class="btn" id="btnPanelStats" style="border-color:var(--primary);color:var(--primary);">题卡</button>
+        <div class="seg" id="modeSeg">
+          <button class="btn btn-active" data-mode="quiz">刷题</button>
+          <button class="btn" data-mode="review">背题复盘</button>
+          <button class="btn" data-mode="focus">错题与重点</button>
+          <button class="btn" data-mode="terms">名解(10)</button>
+          <button class="btn" data-mode="essay">问答(4)</button>
+        </div>
+      </div>
+      <div class="top-subrow">
+        <button class="btn btn-p" id="btnNewRound">+ 新一轮</button>
+        <button class="btn" id="btnSubmitAll">整卷交卷</button>
+        <button class="btn" id="btnViewToggle">切换单题专注</button>
+        <button class="btn" id="btnPanelBackup">备份/数据</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- Collapsible Filter Banner -->
+  <div class="card hidden" id="filterBanner" style="padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+    <span id="filterBannerText" style="font-size:13px;font-weight:600;"></span>
+    <button class="btn" id="btnClearFilter">清除筛选</button>
+  </div>
+
+  <!-- Stats & Navigation Grid Panel -->
+  <section class="card" id="statsPanel">
+    <div class="row-wrap" style="justify-content:space-between;margin-bottom:10px;">
+      <strong>轮次对比与历史快照</strong>
+      <button class="btn" id="btnCloseStats">收起</button>
+    </div>
+    <div class="row-wrap" id="roundsBar" style="margin-bottom:12px;"></div>
+    <div class="stats-grid">
+      <div class="stat-box"><div class="stat-v" id="stDone">0/67</div><div class="stat-l">本轮已交</div></div>
+      <div class="stat-box"><div class="stat-v" id="stAcc">-</div><div class="stat-l">本轮全对率</div></div>
+      <div class="stat-box"><div class="stat-v" id="stMiss" style="color:var(--miss);">0</div><div class="stat-l">漏选(X型)</div></div>
+      <div class="stat-box"><div class="stat-v" id="stErr" style="color:var(--err);">0</div><div class="stat-l">错选/多选</div></div>
+    </div>
+    <div style="margin-bottom:10px;">
+      <div class="row-wrap" style="justify-content:space-between;margin-bottom:6px;">
+        <strong style="font-size:13px;">题卡导航宫格（点击跳题）</strong>
+        <div class="row-wrap" id="gridFilter">
+          <button class="btn btn-active" data-gf="all">全部</button>
+          <button class="btn" data-gf="A">A型</button>
+          <button class="btn" data-gf="X">X型</button>
+          <button class="btn" data-gf="unanswered">未做</button>
+          <button class="btn" data-gf="wrong">错/漏</button>
+          <button class="btn" data-gf="star">重点</button>
+        </div>
+      </div>
+      <div class="grid-nav" id="gridNav"></div>
+    </div>
+    <div>
+      <strong style="font-size:13px;display:block;margin-bottom:6px;">考点薄弱分析（点击筛选该考点题目）</strong>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px;" id="topicStats"></div>
+    </div>
+  </section>
+
+  <!-- Quiz / Review Container -->
+  <div id="quizArea" style="display:flex;flex-direction:column;gap:12px;"></div>
+
+  <!-- Single View Footer Nav -->
+  <div class="single-nav hidden" id="singleNav">
+    <button class="btn" id="btnPrev">← 上一题</button>
+    <span class="muted" id="singlePos" style="font-weight:700;">1 / 67</span>
+    <button class="btn btn-p" id="btnNext">下一题 →</button>
+  </div>
+
+  <!-- Study Area (名词解释 & 问答题) -->
+  <section class="card hidden" id="studyArea"></section>
+
+  <div class="muted" style="text-align:center;padding:6px 0;">
+    快捷键：<code>A–E</code> 选择 · <code>Shift+A–E</code> 排除 · <code>Enter</code> 提交/下一题 · <code>←/→</code> 切题 · <code>F</code> 标为重点
+  </div>
+</main>
+
+<!-- Modal: Start New Round -->
+<div class="modal-bg" id="newRoundModal">
+  <div class="modal">
+    <h3>开启新一轮复习（保留全部历史记录）</h3>
+    <p class="muted">之前各轮的作答、正确率快照、错因与笔记都会完整保留。请选择本轮刷题范围：</p>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;" id="scopeOpts">
+      <label class="round-chip"><input type="radio" name="rscope" value="all" checked> 全卷重刷（67 题）</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="wrong"> 仅刷错题（历史错过或上一轮未全对）</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="x_miss_err"> 仅刷 X 型漏选或错选题</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="star"> 仅刷重点收藏题</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="smart"> 智能复盘池（错题 + 重点 + 尚未连对2次）</label>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" data-close="newRoundModal">取消</button>
+      <button class="btn btn-p" id="btnConfirmNewRound">开始新轮次</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Backup / Data / Bulk Answer / Clear -->
+<div class="modal-bg" id="backupModal">
+  <div class="modal">
+    <h3>备份、标答校对与数据管理</h3>
+    <div style="display:flex;flex-direction:column;gap:12px;margin-top:10px;">
+      <div style="padding:10px;border:1px solid var(--border);border-radius:var(--rs);background:var(--surface-2);">
+        <strong style="font-size:13px;">进度备份（JSON）</strong>
+        <div class="row-wrap" style="margin-top:8px;">
+          <button class="btn" id="btnExportJson">导出 JSON 备份</button>
+          <label class="btn" style="margin:0;">导入 JSON 备份<input type="file" id="importJsonFile" accept=".json" class="hidden"></label>
+        </div>
+      </div>
+
+      <div style="padding:10px;border:1px solid var(--border);border-radius:var(--rs);background:var(--surface-2);">
+        <strong style="font-size:13px;">Markdown 复盘报告</strong>
+        <div class="row-wrap" style="margin-top:8px;">
+          <button class="btn btn-p" id="btnGenMd">一键复制复盘报告</button>
+        </div>
+        <textarea id="mdPreview" class="hidden" style="margin-top:8px;min-height:110px;" readonly></textarea>
+      </div>
+
+      <div style="padding:10px;border:1px solid var(--border);border-radius:var(--rs);background:var(--surface-2);">
+        <strong style="font-size:13px;">批量粘贴标答（校对书后答案）</strong>
+        <div class="muted" style="margin:4px 0;">格式示例：<code>A1:B A2:D X3:ABDE</code>（空格或换行分隔，留空不改）</div>
+        <textarea id="bulkAnsInput" placeholder="例如：&#10;A26:E&#10;X3:ABDE&#10;X18:ABCD"></textarea>
+        <div class="row-wrap" style="margin-top:6px;">
+          <button class="btn" id="btnApplyBulkAns">应用批量标答</button>
+          <button class="btn" id="btnResetAnsOverrides">恢复默认标答</button>
+          <span class="muted" id="bulkAnsMsg"></span>
+        </div>
+      </div>
+
+      <div style="padding:10px;border:1px solid var(--err-bd);border-radius:var(--rs);background:var(--err-bg);">
+        <strong style="font-size:13px;color:var(--err);">危险区域（彻底抹除，与「开启新一轮」不同）</strong>
+        <div class="muted" style="margin:4px 0 8px;">仅当你确定要删除全部轮次、错题、笔记与收藏时使用。</div>
+        <button class="btn btn-d" id="btnAskClear">清空作答记录</button>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" data-close="backupModal">关闭</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Double-Confirm Clear -->
+<div class="modal-bg" id="clearConfirmModal">
+  <div class="modal">
+    <h3 style="color:var(--err);">二次确认：清空全部作答记录</h3>
+    <p class="muted">此操作会永久清空本套题所有轮次的历史快照、作答、错因标签与个人笔记，无法撤销。如只是想重刷，请点取消并改用「+ 新一轮」。</p>
+    <div class="modal-foot">
+      <button class="btn" data-close="clearConfirmModal">取消</button>
+      <button class="btn btn-d" id="btnDoClear">确定彻底清空</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Manual Edit Answer for Single Question -->
+<div class="modal-bg" id="editAnsModal">
+  <div class="modal">
+    <h3 id="editAnsTitle">修改标答</h3>
+    <p class="muted">对照书后参考答案勾选本题正确选项，保存后将立即按新标答重新判分。</p>
+    <div class="row-wrap" id="editAnsChecks" style="margin:10px 0;"></div>
+    <div class="modal-foot">
+      <button class="btn" data-close="editAnsModal">取消</button>
+      <button class="btn btn-p" id="btnSaveSingleAns">保存标答</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Cloud Auth (Login / Register / Password Reset) -->
+<div class="modal-bg" id="authModal">
+  <div class="modal">
+    <h3 id="authTitle">云端同步账号</h3>
+    <p class="muted" id="authDesc">登录或免费注册邮箱账号，实现手机与电脑跨设备云端同步（每人进度完全独立、互不可见）。未登录也可离线完整使用。</p>
+    <div id="authErr" class="note-box hidden" style="margin-bottom:10px;background:var(--err-bg);color:var(--err);border-color:var(--err-bd);"></div>
+    <div id="authOk" class="note-box hidden" style="margin-bottom:10px;background:var(--ok-bg);color:var(--ok);border-color:var(--ok-bd);"></div>
+    <div id="authTabs" class="seg" style="margin-bottom:12px;">
+      <button type="button" class="btn btn-active" id="tabLogin">登录</button>
+      <button type="button" class="btn" id="tabSignup">注册新账号</button>
+    </div>
+    <form id="authForm">
+      <div style="margin-bottom:8px;">
+        <div class="muted" style="margin-bottom:3px;">邮箱</div>
+        <input type="email" id="authEmail" required style="width:100%;" placeholder="your@email.com" autocomplete="email">
+      </div>
+      <div style="margin-bottom:6px;">
+        <div class="muted" style="margin-bottom:3px;">密码</div>
+        <input type="password" id="authPass" required minlength="6" style="width:100%;" placeholder="至少 6 位" autocomplete="current-password">
+      </div>
+      <div id="authResetRow" style="text-align:right;margin-bottom:10px;">
+        <button type="button" id="btnResetPass" style="background:none;border:none;color:var(--pri);font-size:12px;cursor:pointer;padding:2px 0;">忘记密码？发送重置邮件</button>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" data-close="authModal">取消</button>
+        <button type="submit" class="btn btn-p" id="btnLoginSubmit">登录同步</button>
+      </div>
+    </form>
+    <div id="authSignedIn" class="hidden">
+      <div class="tb-box" style="margin-bottom:10px;">当前已登录：<strong id="authUserLabel"></strong></div>
+      <div class="modal-foot">
+        <button class="btn" data-close="authModal">关闭</button>
+        <button class="btn btn-d" id="btnLogout">退出登录</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// =========================================================================
+// 1. 独立题库区（QUESTIONS）— 方便后续核对、勘误或追加
+// =========================================================================
+const STORAGE_KEY = "quiz_immunology_ch06_ax_v1";
+const APP_ID = "med-quiz-ch06";
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyB-cPNJswjxIxMDrpO90zhWvgZi35LtHH0",
+  authDomain: "homework-1ed6a.firebaseapp.com",
+  projectId: "homework-1ed6a",
+  storageBucket: "homework-1ed6a.firebasestorage.app",
+  messagingSenderId: "30011273248",
+  appId: "1:30011273248:web:e80a38bb0e2bf5006fcc45",
+  measurementId: "G-1MVZ40WLJB"
+};
+
+const QUESTIONS = [
+  {
+    "id": "A1",
+    "num": 1,
+    "type": "A",
+    "q": "关于细胞因子的特性，不正确的是",
+    "options": {
+      "A": "作用具有高度特异性",
+      "B": "来源具有多样性",
+      "C": "分泌方式多样性",
+      "D": "作用具有多效性",
+      "E": "通过受体发挥作用"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "细胞因子共同特性"
+    ],
+    "explanations": {
+      "A": "正确（本题选不正确项）。细胞因子的作用无抗原特异性（受靶细胞表面是否表达相应细胞因子受体限制，而不受MHC限制或抗原特异性限制），故“作用具有高度特异性”错误。",
+      "B": "错误（该表述正确）。多种不同类型细胞均可分泌同一种细胞因子，来源具有多样性（多源性）。",
+      "C": "错误（该表述正确）。细胞因子可通过自分泌、旁分泌和内分泌等多种方式发挥作用。",
+      "D": "错误（该表述正确）。一种细胞因子可作用于多种靶细胞并产生多种生物学效应，即多效性。",
+      "E": "错误（该表述正确）。细胞因子必须与靶细胞表面高亲和力特异性受体（CKR）结合后才能触发胞内信号发挥作用。"
+    }
+  },
+  {
+    "id": "A2",
+    "num": 2,
+    "type": "A",
+    "q": "关于细胞因子的叙述，错误的是",
+    "options": {
+      "A": "一般是小分子量蛋白质",
+      "B": "与细胞因子受体结合后才能发挥作用",
+      "C": "主要以内分泌方式发挥作用",
+      "D": "生物学效应具有拮抗性",
+      "E": "生物学效应具有重叠性"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "细胞因子共同特性"
+    ],
+    "explanations": {
+      "A": "错误（该表述正确）。细胞因子多为小分子多肽或糖蛋白（分子量通常为15~30 kDa）。",
+      "B": "错误（该表述正确）。细胞因子需结合相应细胞因子受体（CKR）方可发挥效应。",
+      "C": "正确（本题选错误项）。细胞因子半衰期短，主要以“自分泌”和“旁分泌”方式在局部发挥作用，仅少数（如IL-1、TNF-α、IL-6、EPO等）可通过血循环以内分泌方式作用于远处靶细胞。",
+      "D": "错误（该表述正确）。不同细胞因子之间可相互抑制，如IFN-γ抑制Th2、IL-4抑制Th1，体现拮抗性。",
+      "E": "错误（该表述正确）。几种不同细胞因子可作用于同一靶细胞产生相同或相似效应，体现重叠性。"
+    }
+  },
+  {
+    "id": "A3",
+    "num": 3,
+    "type": "A",
+    "q": "一种细胞因子作用于多种靶细胞，产生多种生物学效应的现象称为",
+    "options": {
+      "A": "重叠性",
+      "B": "网络性",
+      "C": "协同性",
+      "D": "多效性",
+      "E": "拮抗性"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "细胞因子共同特性"
+    ],
+    "explanations": {
+      "A": "错误。重叠性是指多种不同的细胞因子具有相同或相似的生物学效应。",
+      "B": "错误。网络性是指细胞因子间相互诱生、相互调节，形成复杂的调控网络。",
+      "C": "错误。协同性是指两种或多种细胞因子联合作用时效应明显大于单独作用之和。",
+      "D": "正确。多效性（pleiotropy）指单一细胞因子可作用于多种不同类型的靶细胞，诱导出多种不同的生物学效应（如IL-4可作用于B细胞、T细胞、肥大细胞等）。",
+      "E": "错误。拮抗性是指一种细胞因子可抑制另一种细胞因子的产生或生物学效应。"
+    }
+  },
+  {
+    "id": "A4",
+    "num": 4,
+    "type": "A",
+    "q": "细胞因子不具备的生物学功能是",
+    "options": {
+      "A": "免疫调节作用",
+      "B": "刺激造血作用",
+      "C": "调理促吞噬作用",
+      "D": "介导炎症反应",
+      "E": "参与免疫细胞活化增殖"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "细胞因子生物学活性"
+    ],
+    "explanations": {
+      "A": "错误（具备）。细胞因子广泛调控固有免疫和适应性免疫应答。",
+      "B": "错误（具备）。CSF（G-CSF、GM-CSF、M-CSF、EPO）及IL-3、SCF等可刺激造血干细胞增殖分化。",
+      "C": "正确（不具备）。调理促吞噬作用（通过桥联病原体与吞噬细胞表面受体）是抗体（IgG）和补体活性片段（C3b、C4b、iC3b）的功能，细胞因子不具直接调理作用。",
+      "D": "错误（具备）。IL-1、TNF-α、IL-6、趋化因子等是重要的促炎介质。",
+      "E": "错误（具备）。如IL-2促T细胞增殖、IL-4/5/6促B细胞活化增殖。"
+    }
+  },
+  {
+    "id": "A5",
+    "num": 5,
+    "type": "A",
+    "q": "下列哪类细胞不分泌细胞因子",
+    "options": {
+      "A": "T淋巴细胞",
+      "B": "B淋巴细胞",
+      "C": "NK细胞",
+      "D": "浆细胞",
+      "E": "巨噬细胞"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "细胞因子来源"
+    ],
+    "explanations": {
+      "A": "错误。活化T细胞（Th1、Th2、CTL等）是分泌IL-2、IFN-γ、IL-4、TNF-β等细胞因子的主力。",
+      "B": "错误。活化的B细胞可分泌IL-6、IL-10、TNF等多种细胞因子。",
+      "C": "错误。NK细胞可分泌IFN-γ、TNF-α等细胞因子。",
+      "D": "正确。浆细胞是B细胞终末分化形成的抗体分泌细胞，其核心功能是大量合成和分泌特异性免疫球蛋白（抗体），一般不作为细胞因子分泌细胞。",
+      "E": "错误。单核/巨噬细胞可分泌IL-1、IL-6、IL-12、TNF-α、IL-8等多种重要细胞因子。"
+    }
+  },
+  {
+    "id": "A6",
+    "num": 6,
+    "type": "A",
+    "q": "细胞因子不包括",
+    "options": {
+      "A": "淋巴毒素",
+      "B": "过敏毒素",
+      "C": "白细胞介素",
+      "D": "干扰素",
+      "E": "生长因子"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "细胞因子分类"
+    ],
+    "explanations": {
+      "A": "错误（属于细胞因子）。淋巴毒素（LT）即TNF-β，属于肿瘤坏死因子超家族。",
+      "B": "正确（不属于细胞因子）。过敏毒素（C3a、C4a、C5a）是补体激活过程中产生的补体裂解片段，属于补体系统而非细胞因子。",
+      "C": "错误（属于细胞因子）。白细胞介素（IL）是细胞因子六大类之一。",
+      "D": "错误（属于细胞因子）。干扰素（IFN）是细胞因子六大类之一。",
+      "E": "错误（属于细胞因子）。生长因子（GF，如TGF-β、EGF、VEGF等）属于细胞因子。"
+    }
+  },
+  {
+    "id": "A7",
+    "num": 7,
+    "type": "A",
+    "q": "能介导白细胞间相互作用的细胞因子称为",
+    "options": {
+      "A": "IL",
+      "B": "IFN",
+      "C": "TNF",
+      "D": "GF",
+      "E": "CSF"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "细胞因子分类"
+    ],
+    "explanations": {
+      "A": "正确。白细胞介素（interleukin，IL）因最初发现由白细胞产生又在白细胞之间发挥调节作用而得名。",
+      "B": "错误。干扰素（IFN）因干扰病毒复制而得名。",
+      "C": "错误。肿瘤坏死因子（TNF）因能使肿瘤组织出血坏死而得名。",
+      "D": "错误。生长因子（GF）主要调控细胞生长、增殖和修复。",
+      "E": "错误。集落刺激因子（CSF）因刺激造血祖细胞形成细胞集落而得名。"
+    }
+  },
+  {
+    "id": "A8",
+    "num": 8,
+    "type": "A",
+    "q": "维持TL增殖、分化最重要的细胞因子是",
+    "options": {
+      "A": "IL-2",
+      "B": "IL-3",
+      "C": "TNF-β",
+      "D": "IL-8",
+      "E": "IFN-γ"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "白细胞介素(IL)"
+    ],
+    "textbookNote": "原书题干印作“TL”（即T淋巴细胞），选项B印号误作“A. IL-3”，此处已规范为“B. IL-3”。",
+    "explanations": {
+      "A": "正确。IL-2（旧称T细胞生长因子，TCGF）由活化T细胞自分泌产生，是促进和维持T淋巴细胞（TL）增殖、分化及存活的最重要细胞因子。",
+      "B": "错误。IL-3又称多能集落刺激因子（multi-CSF），主要促进多系造血祖细胞增殖分化。",
+      "C": "错误。TNF-β（淋巴毒素）主要介导炎症反应和直接杀伤肿瘤细胞。",
+      "D": "错误。IL-8（CXCL8）主要趋化中性粒细胞。",
+      "E": "错误。IFN-γ主要活化巨噬细胞、促进Th1分化和增强MHC表达，非维持T细胞增殖的最主要生长因子。"
+    }
+  },
+  {
+    "id": "A9",
+    "num": 9,
+    "type": "A",
+    "q": "能促进Th0细胞分化成Th1细胞的细胞因子是",
+    "options": {
+      "A": "IL-1",
+      "B": "IL-12",
+      "C": "IL-10",
+      "D": "IL-4",
+      "E": "IL-6"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "Th1/Th2分化调控"
+    ],
+    "explanations": {
+      "A": "错误。IL-1主要参与发热和急性期炎症反应，不是Th1分化的关键诱导因子。",
+      "B": "正确。巨噬细胞和树突状细胞分泌的IL-12（及IFN-γ）是诱导初始Th0细胞向Th1细胞分化的最关键细胞因子。",
+      "C": "错误。IL-10抑制巨噬细胞产生IL-12，从而抑制Th1细胞分化。",
+      "D": "错误。IL-4诱导Th0细胞向Th2细胞分化，并抑制Th1分化。",
+      "E": "错误。IL-6主要促进B细胞分化为浆细胞及与TGF-β协同诱导Th17分化。"
+    }
+  },
+  {
+    "id": "A10",
+    "num": 10,
+    "type": "A",
+    "q": "能促进Th0细胞分化成Th2细胞的细胞因子是",
+    "options": {
+      "A": "IL-1",
+      "B": "IL-2",
+      "C": "IL-3",
+      "D": "IL-4",
+      "E": "IL-5"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "Th1/Th2分化调控"
+    ],
+    "explanations": {
+      "A": "错误。IL-1主要为促炎因子。",
+      "B": "错误。IL-2促进T细胞增殖，不特异定向诱导Th2分化。",
+      "C": "错误。IL-3主要刺激造血。",
+      "D": "正确。IL-4是促进Th0向Th2亚群分化的核心细胞因子，同时抑制Th1细胞分化。",
+      "E": "错误。IL-5由Th2细胞分泌，主要促进嗜酸性粒细胞增殖分化及B细胞分泌IgA。"
+    }
+  },
+  {
+    "id": "A11",
+    "num": 11,
+    "type": "A",
+    "q": "T细胞自分泌产生的、具有促进T细胞增殖和分化的细胞因子是",
+    "options": {
+      "A": "IL-1",
+      "B": "IL-2",
+      "C": "IL-4",
+      "D": "IFN-γ",
+      "E": "TNF-α"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "白细胞介素(IL)"
+    ],
+    "explanations": {
+      "A": "错误。IL-1主要由活化的单核/巨噬细胞产生。",
+      "B": "正确。活化T细胞表达高亲和力IL-2R并自分泌IL-2，以自分泌方式强力促进自身克隆扩增与分化。",
+      "C": "错误。IL-4主要促进Th2分化和B细胞增殖及IgE类别转换。",
+      "D": "错误。IFN-γ主要活化巨噬细胞和增强MHC表达，非T细胞自分泌增殖的核心生长因子。",
+      "E": "错误。TNF-α主要由活化的单核/巨噬细胞产生。"
+    }
+  },
+  {
+    "id": "A12",
+    "num": 12,
+    "type": "A",
+    "q": "可用于治疗血小板减少症的细胞因子是",
+    "options": {
+      "A": "IL-3",
+      "B": "IL-4",
+      "C": "IL-7",
+      "D": "M-CSF",
+      "E": "IL-11"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "细胞因子临床应用"
+    ],
+    "explanations": {
+      "A": "错误。IL-3作用于多系造血祖细胞，临床并非首选用于血小板减少症。",
+      "B": "错误。IL-4参与体液免疫和IgE转换，不用于提升血小板。",
+      "C": "错误。IL-7主要促进前T、前B淋巴细胞发育。",
+      "D": "错误。M-CSF刺激单核/巨噬细胞集落形成。",
+      "E": "正确。IL-11能显著刺激巨核细胞成熟与血小板生成，重组人IL-11已广泛应用于化疗后血小板减少症的治疗。"
+    }
+  },
+  {
+    "id": "A13",
+    "num": 13,
+    "type": "A",
+    "q": "刺激嗜酸性粒细胞分化为杀伤蠕虫的效应细胞的细胞因子是",
+    "options": {
+      "A": "IL-1",
+      "B": "IL-2",
+      "C": "IL-4",
+      "D": "IL-5",
+      "E": "IFN-α"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "白细胞介素(IL)"
+    ],
+    "explanations": {
+      "A": "错误。IL-1为促炎因子。",
+      "B": "错误。IL-2主要促进T细胞和NK细胞增殖。",
+      "C": "错误。IL-4主要诱导Th2分化和B细胞产生IgE。",
+      "D": "正确。Th2细胞分泌的IL-5能特异性促进骨髓嗜酸性粒细胞增殖、分化及活化，增强其杀伤蠕虫等寄生虫的能力。",
+      "E": "错误。IFN-α主要发挥抗病毒作用。"
+    }
+  },
+  {
+    "id": "A14",
+    "num": 14,
+    "type": "A",
+    "q": "既有免疫调节作用，又有抗病毒感染功能的细胞因子是",
+    "options": {
+      "A": "IL",
+      "B": "TNF",
+      "C": "IFN",
+      "D": "CSF",
+      "E": "GF"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "干扰素(IFN)"
+    ],
+    "explanations": {
+      "A": "错误。白细胞介素主要介导免疫调节和炎症，不以直接广谱抗病毒为特征。",
+      "B": "错误。TNF主要介导炎症、杀瘤和诱导凋亡。",
+      "C": "正确。干扰素（IFN）分为Ⅰ型（IFN-α、IFN-β，强抗病毒作用）和Ⅱ型（IFN-γ，强免疫调节作用），同时均兼具抗病毒与免疫调节功能。",
+      "D": "错误。集落刺激因子主要刺激造血。",
+      "E": "错误。生长因子主要调控细胞生长和创伤修复。"
+    }
+  },
+  {
+    "id": "A15",
+    "num": 15,
+    "type": "A",
+    "q": "被FDA批准用于治疗乙型病毒性肝炎的细胞因子是",
+    "options": {
+      "A": "IFN-α",
+      "B": "IFN-γ",
+      "C": "G-CSF",
+      "D": "TNF-α",
+      "E": "IL-2"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "干扰素与临床应用"
+    ],
+    "explanations": {
+      "A": "正确。Ⅰ型干扰素IFN-α具有强大的抑制病毒复制和免疫调节作用，是临床获批治疗慢性乙型肝炎和丙型肝炎的一线细胞因子药物。",
+      "B": "错误。IFN-γ主要侧重免疫调节，抗病毒活性弱于Ⅰ型干扰素，不作为乙肝一线抗病毒药物。",
+      "C": "错误。G-CSF用于治疗中性粒细胞减少症。",
+      "D": "错误。TNF-α全身毒性大，不用于乙肝治疗。",
+      "E": "错误。IL-2临床主要用于某些肿瘤（如肾细胞癌、黑色素瘤）的免疫治疗。"
+    }
+  },
+  {
+    "id": "A16",
+    "num": 16,
+    "type": "A",
+    "q": "主要由病毒感染细胞产生的细胞因子是",
+    "options": {
+      "A": "Ⅰ型干扰素",
+      "B": "Ⅱ型干扰素",
+      "C": "TNF",
+      "D": "IL",
+      "E": "趋化因子"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "干扰素(IFN)"
+    ],
+    "explanations": {
+      "A": "正确。Ⅰ型干扰素（IFN-α、IFN-β）主要由病毒感染细胞、白细胞和成纤维细胞产生，诱导邻近细胞产生抗病毒蛋白抑制病毒复制。",
+      "B": "错误。Ⅱ型干扰素（IFN-γ）主要由活化的T细胞（Th1、CTL）和NK细胞产生。",
+      "C": "错误。TNF-α主要由巨噬细胞产生，TNF-β主要由活化T细胞产生。",
+      "D": "错误。白细胞介素主要由各类白细胞产生。",
+      "E": "错误。趋化因子主要由免疫细胞、内皮细胞和上皮细胞在炎症刺激下产生。"
+    }
+  },
+  {
+    "id": "A17",
+    "num": 17,
+    "type": "A",
+    "q": "IFN-γ主要由下列哪种细胞产生",
+    "options": {
+      "A": "巨噬细胞",
+      "B": "成纤维细胞",
+      "C": "树突状细胞",
+      "D": "Th1细胞",
+      "E": "Th2细胞"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "干扰素(IFN)"
+    ],
+    "explanations": {
+      "A": "错误。巨噬细胞主要分泌IL-1、TNF-α、IL-6、IL-12等。",
+      "B": "错误。成纤维细胞主要产生Ⅰ型干扰素IFN-β。",
+      "C": "错误。树突状细胞主要分泌IL-12和Ⅰ型干扰素。",
+      "D": "正确。Ⅱ型干扰素（IFN-γ）主要由活化的Th1细胞、CTL及NK细胞产生，是Th1亚群的标志性细胞因子。",
+      "E": "错误。Th2细胞主要分泌IL-4、IL-5、IL-10、IL-13，不分泌IFN-γ。"
+    }
+  },
+  {
+    "id": "A18",
+    "num": 18,
+    "type": "A",
+    "q": "能增强有核细胞表达MHCⅠ类分子表达的细胞因子是",
+    "options": {
+      "A": "IL",
+      "B": "TNF",
+      "C": "IFN",
+      "D": "CSF",
+      "E": "GF"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "干扰素(IFN)"
+    ],
+    "explanations": {
+      "A": "错误。IL类不是上调所有有核细胞MHCⅠ类分子的代表性细胞因子。",
+      "B": "错误。TNF主要介导促炎和凋亡。",
+      "C": "正确。干扰素（Ⅰ型IFN-α/β及Ⅱ型IFN-γ）均能显著增强有核细胞表面MHCⅠ类分子的表达，促进CTL对病毒感染细胞和肿瘤细胞的识别与杀伤（IFN-γ还可上调MHCⅡ类分子）。",
+      "D": "错误。CSF主要调控造血。",
+      "E": "错误。GF主要促进细胞生长与组织修复。"
+    }
+  },
+  {
+    "id": "A19",
+    "num": 19,
+    "type": "A",
+    "q": "能抑制IFN-γ刺激Th0细胞向Th1细胞分化的细胞因子是",
+    "options": {
+      "A": "IL-2",
+      "B": "IL-12",
+      "C": "IL-4",
+      "D": "TGF-β",
+      "E": "IL-5"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "Th1/Th2分化调控"
+    ],
+    "explanations": {
+      "A": "错误。IL-2促进T细胞增殖，不拮抗Th1分化。",
+      "B": "错误。IL-12与IFN-γ协同促进Th0向Th1分化。",
+      "C": "正确。IL-4一方面诱导Th0向Th2细胞分化，另一方面直接拮抗IFN-γ并抑制Th0向Th1细胞分化，体现典型的细胞因子拮抗性。",
+      "D": "错误。TGF-β广泛抑制淋巴细胞增殖，与Th1/Th2经典互抑对（IFN-γ vs IL-4）不同。",
+      "E": "错误。IL-5主要作用于嗜酸性粒细胞和B细胞。"
+    }
+  },
+  {
+    "id": "A20",
+    "num": 20,
+    "type": "A",
+    "q": "能活化巨噬细胞，杀死细胞内感染的病原菌的细胞因子是",
+    "options": {
+      "A": "IL-2",
+      "B": "IL-4",
+      "C": "TNF",
+      "D": "IFN-γ",
+      "E": "IL-10"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "干扰素(IFN)"
+    ],
+    "explanations": {
+      "A": "错误。IL-2主要促进T细胞和NK细胞增殖。",
+      "B": "错误。IL-4诱导巨噬细胞替代活化（M2型），抑制经典杀菌活性。",
+      "C": "错误。TNF可协同炎症，但最经典的“巨噬细胞激活因子（MAF）”是IFN-γ。",
+      "D": "正确。IFN-γ是最强的巨噬细胞激活因子，能促进巨噬细胞产生氧自由基和NO，增强吞噬杀灭胞内寄生菌（如结核分枝杆菌）的能力。",
+      "E": "错误。IL-10显著抑制巨噬细胞的活化与抗原提呈功能。"
+    }
+  },
+  {
+    "id": "A21",
+    "num": 21,
+    "type": "A",
+    "q": "Th1产生何种细胞因子抑制Th2细胞的活性",
+    "options": {
+      "A": "CSF",
+      "B": "IL-1",
+      "C": "IL-4",
+      "D": "IFN-γ",
+      "E": "TNF"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "Th1/Th2分化调控"
+    ],
+    "explanations": {
+      "A": "错误。CSF主要调控造血。",
+      "B": "错误。IL-1主要由巨噬细胞产生。",
+      "C": "错误。IL-4由Th2产生，促进Th2并抑制Th1。",
+      "D": "正确。Th1细胞分泌的IFN-γ可显著抑制Th2细胞的增殖与活性（同时Th2分泌的IL-4/IL-10反过来抑制Th1）。",
+      "E": "错误。TNF不是Th1特异性抑制Th2的代表性细胞因子。"
+    }
+  },
+  {
+    "id": "A22",
+    "num": 22,
+    "type": "A",
+    "q": "能直接杀伤肿瘤细胞的细胞因子是",
+    "options": {
+      "A": "IL-1",
+      "B": "IFN",
+      "C": "TNF",
+      "D": "IL-6",
+      "E": "IL-4"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "肿瘤坏死因子(TNF)"
+    ],
+    "explanations": {
+      "A": "错误。IL-1主要介导炎症与免疫调节，不直接杀伤肿瘤细胞。",
+      "B": "错误。IFN主要通过增强MHC表达和激活NK/CTL间接抗肿瘤，或抑制细胞增殖。",
+      "C": "正确。TNF（TNF-α和TNF-β）与肿瘤细胞表面TNFR结合后，可直接诱导肿瘤细胞凋亡、引起肿瘤血管栓塞与出血坏死。",
+      "D": "错误。IL-6主要参与急性期反应和B细胞分化。",
+      "E": "错误。IL-4主要调节体液免疫和Th2分化。"
+    }
+  },
+  {
+    "id": "A23",
+    "num": 23,
+    "type": "A",
+    "q": "TNF-α的主要产生细胞是",
+    "options": {
+      "A": "B细胞",
+      "B": "NK",
+      "C": "APC",
+      "D": "巨噬细胞",
+      "E": "活化的T细胞"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "肿瘤坏死因子(TNF)"
+    ],
+    "explanations": {
+      "A": "错误。B细胞不是TNF-α的主要来源。",
+      "B": "错误。NK细胞虽可产生少量TNF-α，但非最主要来源。",
+      "C": "错误。APC范围过宽，教材明确指出TNF-α主要由活化的单核/巨噬细胞产生。",
+      "D": "正确。TNF-α主要由活化的单核/巨噬细胞产生，是介导急性炎症、发热和感染性休克的核心促炎因子。",
+      "E": "错误。活化的T细胞是TNF-β（淋巴毒素）的主要产生细胞。"
+    }
+  },
+  {
+    "id": "A24",
+    "num": 24,
+    "type": "A",
+    "q": "TNF-β的主要产生细胞是",
+    "options": {
+      "A": "树突状细胞",
+      "B": "单核细胞",
+      "C": "巨噬细胞",
+      "D": "B细胞",
+      "E": "活化的T细胞"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "肿瘤坏死因子(TNF)"
+    ],
+    "explanations": {
+      "A": "错误。树突状细胞不以分泌TNF-β为主。",
+      "B": "错误。单核细胞主要产生TNF-α。",
+      "C": "错误。巨噬细胞是TNF-α的主要产生细胞。",
+      "D": "错误。B细胞非TNF-β主要来源。",
+      "E": "正确。TNF-β又称淋巴毒素（LT-α），主要由活化的T淋巴细胞产生。"
+    }
+  },
+  {
+    "id": "A25",
+    "num": 25,
+    "type": "A",
+    "q": "对细胞免疫应答起负调节作用的细胞因子是",
+    "options": {
+      "A": "IL-2、IL-4、IL-5",
+      "B": "IL-2、IL-6、IL-10",
+      "C": "IL-1、IL-6、TGF-β",
+      "D": "IL-4、IL-10、TGF-β",
+      "E": "IL-10、IL-12、TGF-β"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "免疫负调节细胞因子"
+    ],
+    "explanations": {
+      "A": "错误。IL-2促进T细胞增殖和细胞免疫应答，属正调节。",
+      "B": "错误。IL-2促进细胞免疫。",
+      "C": "错误。IL-1和IL-6主要为促炎/免疫激活因子。",
+      "D": "正确。IL-4抑制Th1分化，IL-10抑制巨噬细胞产生IL-12及抗原提呈，TGF-β强力抑制T细胞增殖与效应，三者共同对细胞免疫起负调节作用。",
+      "E": "错误。IL-12强力促进Th1分化和细胞免疫，属正调节因子。"
+    }
+  },
+  {
+    "id": "A26",
+    "num": 26,
+    "type": "A",
+    "q": "下列哪组细胞因子具有趋化作用",
+    "options": {
+      "A": "IL-1、IL-2、IL-8",
+      "B": "IFN、MCP-1",
+      "C": "IL-8、MCP-1",
+      "D": "TNF、IL-4",
+      "E": "IL-1、IL-10"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "趋化因子"
+    ],
+    "explanations": {
+      "A": "错误。IL-1和IL-2不是趋化因子。",
+      "B": "错误。IFN不是趋化因子。",
+      "C": "正确。IL-8（CXCL8，属CXC亚家族，主要趋化中性粒细胞）和MCP-1（CCL2，单核细胞趋化蛋白-1，属CC亚家族，主要趋化单核细胞）均是典型的趋化因子。",
+      "D": "错误。TNF和IL-4均不属于趋化因子家族。",
+      "E": "错误。IL-1和IL-10均无经典趋化因子作用。"
+    }
+  },
+  {
+    "id": "A27",
+    "num": 27,
+    "type": "A",
+    "q": "可抑制多种免疫细胞的增殖、分化的细胞因子是",
+    "options": {
+      "A": "TNF-α",
+      "B": "IL-2",
+      "C": "IL-7",
+      "D": "G-CSF",
+      "E": "TGF-β"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "免疫负调节细胞因子"
+    ],
+    "explanations": {
+      "A": "错误。TNF-α为促炎和杀瘤因子。",
+      "B": "错误。IL-2强力促进T/NK细胞增殖。",
+      "C": "错误。IL-7促进淋巴细胞发育和存活。",
+      "D": "错误。G-CSF刺激粒细胞造血发育。",
+      "E": "正确。转化生长因子-β（TGF-β）是强效的免疫抑制性细胞因子，可抑制T细胞、B细胞、NK细胞及巨噬细胞的增殖、分化与活化。"
+    }
+  },
+  {
+    "id": "A28",
+    "num": 28,
+    "type": "A",
+    "q": "贫血时，可使用的细胞因子是",
+    "options": {
+      "A": "IL-2",
+      "B": "EPO",
+      "C": "GM-CSF",
+      "D": "IFN",
+      "E": "TNF"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "集落刺激因子与临床应用"
+    ],
+    "explanations": {
+      "A": "错误。IL-2作用于淋巴细胞，不用于治疗贫血。",
+      "B": "正确。促红细胞生成素（EPO）主要由肾脏产生，可特异性刺激骨髓红系祖细胞增殖分化为红细胞，广泛用于肾性贫血等贫血的治疗。",
+      "C": "错误。GM-CSF主要刺激粒细胞和巨噬细胞生成，用于白细胞减少症。",
+      "D": "错误。IFN用于抗病毒和某些肿瘤治疗，反可能引起骨髓抑制。",
+      "E": "错误。TNF不用于治疗贫血。"
+    }
+  },
+  {
+    "id": "A29",
+    "num": 29,
+    "type": "A",
+    "q": "下列哪种细胞因子不是活化的T细胞产生的",
+    "options": {
+      "A": "IFN-γ",
+      "B": "IL-2",
+      "C": "IL-4",
+      "D": "TNF-β",
+      "E": "IL-1"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "细胞因子来源"
+    ],
+    "explanations": {
+      "A": "错误（由活化T细胞产生）。IFN-γ主要由Th1和CTL产生。",
+      "B": "错误（由活化T细胞产生）。IL-2主要由活化Th细胞产生。",
+      "C": "错误（由活化T细胞产生）。IL-4主要由Th2细胞产生。",
+      "D": "错误（由活化T细胞产生）。TNF-β主要由活化T细胞产生。",
+      "E": "正确（不是活化T细胞产生）。IL-1主要由活化的单核/巨噬细胞和树突状细胞等产生。"
+    }
+  },
+  {
+    "id": "A30",
+    "num": 30,
+    "type": "A",
+    "q": "刺激B细胞产生IgA的细胞因子是",
+    "options": {
+      "A": "TNF",
+      "B": "IL-4",
+      "C": "IL-2",
+      "D": "TGF-β",
+      "E": "IFN"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "B细胞类别转换调控"
+    ],
+    "explanations": {
+      "A": "错误。TNF不主导IgA类别转换。",
+      "B": "错误。IL-4诱导B细胞类别转换产生IgG1和IgE。",
+      "C": "错误。IL-2主要促增殖，非IgA类别转换开关因子。",
+      "D": "正确。TGF-β（及IL-5协同）可特异性诱导B细胞发生类别转换并分泌IgA。",
+      "E": "错误。IFN-γ主要诱导IgG2a/IgG3等类别转换，抑制IgE。"
+    }
+  },
+  {
+    "id": "A31",
+    "num": 31,
+    "type": "A",
+    "q": "通过内分泌形式作用于远处细胞的细胞因子是",
+    "options": {
+      "A": "IL-1",
+      "B": "IL-2",
+      "C": "IL-3",
+      "D": "IL-4",
+      "E": "IFN"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "细胞因子分泌方式"
+    ],
+    "explanations": {
+      "A": "正确。IL-1（以及TNF-α、IL-6）可经血液循环到达远处器官（如下丘脑体温调节中枢引起发热、肝脏诱导急性期蛋白合成），是典型的以内分泌方式作用的细胞因子。",
+      "B": "错误。IL-2主要以自分泌和旁分泌方式在局部作用于T细胞。",
+      "C": "错误。IL-3主要在骨髓造血微环境旁分泌作用。",
+      "D": "错误。IL-4主要在淋巴器官局部自分泌/旁分泌发挥作用。",
+      "E": "错误。IFN主要在感染局部旁分泌或自分泌发挥作用。"
+    }
+  },
+  {
+    "id": "A32",
+    "num": 32,
+    "type": "A",
+    "q": "参与调节IgE生成的细胞因子是",
+    "options": {
+      "A": "IL-1",
+      "B": "IL-2",
+      "C": "IL-3",
+      "D": "IL-4",
+      "E": "IFN"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "B细胞类别转换调控"
+    ],
+    "explanations": {
+      "A": "错误。IL-1不主导IgE类别转换。",
+      "B": "错误。IL-2不诱导IgE生成。",
+      "C": "错误。IL-3主要刺激造血。",
+      "D": "正确。Th2细胞分泌的IL-4（及IL-13）是诱导B细胞发生类别转换产生IgE的最关键细胞因子。",
+      "E": "错误。IFN-γ抑制IgE的生成，而非促进。"
+    }
+  },
+  {
+    "id": "A33",
+    "num": 33,
+    "type": "A",
+    "q": "下列哪种细胞因子由Th细胞分泌并参与促进CTL的增殖与分化",
+    "options": {
+      "A": "IL-1",
+      "B": "TNF-β",
+      "C": "IFN-γ",
+      "D": "MCP",
+      "E": "IL-8"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "细胞免疫调节"
+    ],
+    "explanations": {
+      "A": "错误。IL-1主要由巨噬细胞分泌。",
+      "B": "错误。TNF-β主要发挥溶瘤和促炎效应。",
+      "C": "正确。在所给选项中，Th1细胞分泌的IFN-γ（与IL-2协同）可促进CTL的活化、增殖与分化，并增强靶细胞MHCⅠ类分子表达利于CTL杀伤。",
+      "D": "错误。MCP主要趋化单核细胞。",
+      "E": "错误。IL-8主要趋化中性粒细胞。"
+    }
+  },
+  {
+    "id": "A34",
+    "num": 34,
+    "type": "A",
+    "q": "可用于治疗白细胞减少症的细胞因子是",
+    "options": {
+      "A": "IL-2",
+      "B": "EGFP",
+      "C": "M-CSF",
+      "D": "IFN-γ",
+      "E": "EPO"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "集落刺激因子与临床应用"
+    ],
+    "explanations": {
+      "A": "错误。IL-2不用于治疗白细胞减少症。",
+      "B": "错误。EGFP为增强型绿色荧光蛋白，不是治疗性细胞因子。",
+      "C": "正确。巨噬细胞集落刺激因子（M-CSF）属于集落刺激因子家族，可刺激单核/巨噬细胞系白细胞增殖分化，可用于辅助治疗白细胞减少症（临床亦常用G-CSF、GM-CSF）。",
+      "D": "错误。IFN-γ不用于提升白细胞。",
+      "E": "错误。EPO用于刺激红细胞生成，治疗贫血而非白细胞减少症。"
+    }
+  },
+  {
+    "id": "A35",
+    "num": 35,
+    "type": "A",
+    "q": "可刺激多种造血干细胞分化的细胞因子是",
+    "options": {
+      "A": "TNF",
+      "B": "SCF",
+      "C": "IL",
+      "D": "TGF",
+      "E": "IFN"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "集落刺激因子"
+    ],
+    "explanations": {
+      "A": "错误。TNF主要介导炎症与凋亡。",
+      "B": "正确。干细胞因子（SCF，c-kit配体）作用于早期多能造血干细胞，与其他造血因子协同刺激多种谱系造血干细胞的存活、增殖与分化。",
+      "C": "错误。IL泛指白细胞介素，并非均作用于多种造血干细胞。",
+      "D": "错误。TGF-β多表现为抑制造血干细胞增殖。",
+      "E": "错误。IFN主要抗病毒与免疫调节。"
+    }
+  },
+  {
+    "id": "A36",
+    "num": 36,
+    "type": "A",
+    "q": "对单核细胞具有趋化作用的细胞因子是",
+    "options": {
+      "A": "IL-2",
+      "B": "IL-8",
+      "C": "SCF",
+      "D": "MCP-1",
+      "E": "TGF-β"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "趋化因子"
+    ],
+    "explanations": {
+      "A": "错误。IL-2促进T细胞增殖，无趋化单核细胞作用。",
+      "B": "错误。IL-8（CXCL8）主要趋化中性粒细胞，而非单核细胞。",
+      "C": "错误。SCF刺激造血干细胞。",
+      "D": "正确。MCP-1即单核细胞趋化蛋白-1（CCL2），属CC亚家族趋化因子，主要对单核/巨噬细胞具有强烈趋化作用。",
+      "E": "错误。TGF-β主要发挥免疫抑制和促创伤修复作用。"
+    }
+  },
+  {
+    "id": "A37",
+    "num": 37,
+    "type": "A",
+    "q": "对巨噬细胞具有抑制作用的细胞因子是",
+    "options": {
+      "A": "IL-2",
+      "B": "IL-6",
+      "C": "IL-8",
+      "D": "IL-10",
+      "E": "IL-12"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "免疫负调节细胞因子"
+    ],
+    "explanations": {
+      "A": "错误。IL-2主要激活T细胞和NK细胞。",
+      "B": "错误。IL-6为促炎因子。",
+      "C": "错误。IL-8趋化中性粒细胞。",
+      "D": "正确。IL-10（旧称细胞因子合成抑制因子，CSIF）可显著抑制巨噬细胞的活化、抗原提呈及IL-12、TNF-α等促炎细胞因子的分泌。",
+      "E": "错误。IL-12由巨噬细胞产生并促进Th1产生IFN-γ进而正向活化巨噬细胞。"
+    }
+  },
+  {
+    "id": "A38",
+    "num": 38,
+    "type": "A",
+    "q": "能刺激中性粒细胞分化和发育的细胞因子是",
+    "options": {
+      "A": "IFN",
+      "B": "G-CSF",
+      "C": "IL-2",
+      "D": "TGF",
+      "E": "TNF"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "集落刺激因子"
+    ],
+    "explanations": {
+      "A": "错误。IFN无特异性刺激中性粒细胞造血发育作用。",
+      "B": "正确。粒细胞集落刺激因子（G-CSF）特异性促进骨髓粒系祖细胞增殖分化为中性粒细胞，临床广泛用于粒细胞缺乏症。",
+      "C": "错误。IL-2作用于T/NK细胞。",
+      "D": "错误。TGF-β多起抑制增殖作用。",
+      "E": "错误。TNF不刺激中性粒细胞骨髓造血分化。"
+    }
+  },
+  {
+    "id": "A39",
+    "num": 39,
+    "type": "A",
+    "q": "黏附分子的正确概念是",
+    "options": {
+      "A": "细胞在正常分化、成熟、活化过程中，出现或消失的表面标记",
+      "B": "介导细胞之间或细胞与基质之间相互接触和结合的一类分子",
+      "C": "由活化的细胞分泌的调节多种细胞生理功能的小分子多肽",
+      "D": "体液中正常存在的具有酶活性和自我调节作用的一组大分子系统",
+      "E": "是一组广泛参与免疫应答并代表个体特异性的抗原分子"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "黏附分子概念"
+    ],
+    "explanations": {
+      "A": "错误。这是白细胞分化抗原（LDA/CD）的概念。",
+      "B": "正确。黏附分子（AM/CAM）即介导细胞与细胞之间或细胞与细胞外基质间相互接触和结合的一类分子。",
+      "C": "错误。这是细胞因子（CK）的概念。",
+      "D": "错误。这是补体系统的概念。",
+      "E": "错误。这是主要组织相容性抗原（MHC/HLA）的概念。"
+    }
+  },
+  {
+    "id": "A40",
+    "num": 40,
+    "type": "A",
+    "q": "白细胞分化抗原是指",
+    "options": {
+      "A": "白细胞表面的全部膜分子",
+      "B": "T淋巴细胞表面的膜分子",
+      "C": "淋巴细胞表面的膜分子",
+      "D": "主要为TCR和BCR",
+      "E": "造血干细胞在分化成熟为不同谱系、各个谱系分化不同阶段，以及成熟细胞活化过程中，表达的细胞表面分子"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "白细胞分化抗原(LDA/CD)"
+    ],
+    "explanations": {
+      "A": "错误。表述不准确，LDA强调分化成熟谱系、阶段及活化过程中动态出现或消失的标志分子。",
+      "B": "错误。不仅限于T淋巴细胞。",
+      "C": "错误。不仅限于淋巴细胞，还包括髓样细胞、血小板、血管内皮细胞等。",
+      "D": "错误。范围过窄，CD分子已命名至CD363以上。",
+      "E": "正确。白细胞分化抗原（LDA）准确定义为造血干细胞在分化成熟为不同谱系、分化的不同阶段以及成熟细胞活化过程中出现或消失的细胞表面分子。"
+    }
+  },
+  {
+    "id": "A41",
+    "num": 41,
+    "type": "A",
+    "q": "LFA-1的配体是",
+    "options": {
+      "A": "LFA-2",
+      "B": "VLA-1",
+      "C": "VLA-2",
+      "D": "LFA-3",
+      "E": "ICAM-1"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "黏附分子配体对"
+    ],
+    "explanations": {
+      "A": "错误。LFA-2（CD2）的配体是LFA-3（CD58）。",
+      "B": "错误。VLA-1属β1整合素，配体为胶原/层黏连蛋白。",
+      "C": "错误。VLA-2属β1整合素，配体为胶原/层黏连蛋白。",
+      "D": "错误。LFA-3（CD58）是CD2（LFA-2）的配体，不是LFA-1的配体（极易混淆点！）。",
+      "E": "正确。LFA-1（CD11a/CD18，属β2整合素）的经典配体是细胞间黏附分子-1（ICAM-1，CD54，属IgSF），二者结合介导白细胞与血管内皮细胞或免疫细胞间的紧密黏附。"
+    }
+  },
+  {
+    "id": "A42",
+    "num": 42,
+    "type": "A",
+    "q": "L-选择素主要分布于",
+    "options": {
+      "A": "白细胞",
+      "B": "血小板",
+      "C": "活化内皮细胞",
+      "D": "红细胞",
+      "E": "巨噬细胞"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "选择素家族"
+    ],
+    "explanations": {
+      "A": "正确。L-选择素（CD62L，“L”即Leukocyte）主要表达于各类白细胞表面（尤其是初始T/B淋巴细胞、中性粒细胞等），介导淋巴细胞归巢和白细胞滚动。",
+      "B": "错误。血小板主要表达P-选择素（CD62P，“P”即Platelet）。",
+      "C": "错误。活化血管内皮细胞主要表达E-选择素（CD62E，“E”即Endothelium）和P-选择素。",
+      "D": "错误。红细胞不表达L-选择素。",
+      "E": "错误。L-选择素广泛分布于各类白细胞，A项最准确全面。"
+    }
+  },
+  {
+    "id": "A43",
+    "num": 43,
+    "type": "A",
+    "q": "E-选择素主要分布于",
+    "options": {
+      "A": "白细胞",
+      "B": "血小板",
+      "C": "活化内皮细胞",
+      "D": "红细胞",
+      "E": "巨噬细胞"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "选择素家族"
+    ],
+    "explanations": {
+      "A": "错误。白细胞表达L-选择素。",
+      "B": "错误。血小板表达P-选择素。",
+      "C": "正确。E-选择素（CD62E，“E”即Endothelium）在IL-1、TNF-α等促炎因子刺激下诱导表达于活化血管内皮细胞表面。",
+      "D": "错误。红细胞不表达E-选择素。",
+      "E": "错误。巨噬细胞不表达E-选择素。"
+    }
+  },
+  {
+    "id": "A44",
+    "num": 44,
+    "type": "A",
+    "q": "介导初始T细胞与高内皮微静脉外周淋巴结地址素结合的分子是",
+    "options": {
+      "A": "β1整合素",
+      "B": "β2整合素",
+      "C": "P-选择素",
+      "D": "L-选择素",
+      "E": "E-选择素"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "淋巴细胞归巢"
+    ],
+    "explanations": {
+      "A": "错误。β1整合素主要介导细胞与细胞外基质黏附或VLA-4/VCAM-1黏附。",
+      "B": "错误。β2整合素（LFA-1）与ICAM-1结合介导后续紧密黏附，而非起始结合外周淋巴结地址素（PNAd）。",
+      "C": "错误。P-选择素分布于血小板和活化内皮细胞。",
+      "D": "正确。初始T细胞表面高表达L-选择素（CD62L，归巢受体），可识别并结合外周淋巴结高内皮微静脉（HEV）表面的外周淋巴结地址素（PNAd），介导初始T细胞归巢至淋巴结。",
+      "E": "错误。E-选择素分布于炎症部位活化内皮细胞。"
+    }
+  },
+  {
+    "id": "A45",
+    "num": 45,
+    "type": "A",
+    "q": "白细胞黏附缺陷症是由于下列哪种分子的基因发生缺陷",
+    "options": {
+      "A": "β1整合素",
+      "B": "β2整合素",
+      "C": "P-选择素",
+      "D": "L-选择素",
+      "E": "E-选择素"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "黏附分子与临床疾病"
+    ],
+    "explanations": {
+      "A": "错误。LAD-1并非β1整合素（CD29）缺陷。",
+      "B": "正确。Ⅰ型白细胞黏附缺陷症（LAD-1）是由于β2整合素共同β链（CD18）基因突变，导致LFA-1、Mac-1、p150/95均表达缺陷，白细胞无法紧密黏附并游出血管，引起反复严重化脓性细菌感染且无脓液形成。",
+      "C": "错误。非P-选择素基因缺陷。",
+      "D": "错误。非L-选择素基因缺陷。",
+      "E": "错误。非E-选择素基因缺陷。"
+    }
+  },
+  {
+    "id": "A46",
+    "num": 46,
+    "type": "A",
+    "q": "淋巴细胞归巢受体的配体是",
+    "options": {
+      "A": "血管细胞黏附分子",
+      "B": "黏膜地址素",
+      "C": "血管地址素",
+      "D": "L-选择素",
+      "E": "整合素"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "淋巴细胞归巢"
+    ],
+    "explanations": {
+      "A": "错误。VCAM-1是VLA-4的配体，不能概括全部归巢受体配体。",
+      "B": "错误。黏膜地址素（MAdCAM-1）仅为血管地址素的一种亚型，不够全面。",
+      "C": "正确。淋巴细胞归巢的分子基础是淋巴细胞表面的归巢受体（LHR）与血管内皮细胞表面相应配体——“血管地址素”（vascular addressin）之间的特异性结合。",
+      "D": "错误。L-选择素本身属于淋巴细胞表面的归巢受体，而非配体。",
+      "E": "错误。整合素表达于白细胞表面，属归巢受体/黏附受体一方。"
+    }
+  },
+  {
+    "id": "A47",
+    "num": 47,
+    "type": "A",
+    "q": "可表达归巢受体的细胞是",
+    "options": {
+      "A": "树突状细胞",
+      "B": "初始T细胞",
+      "C": "红细胞",
+      "D": "巨噬细胞",
+      "E": "中性粒细胞"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "淋巴细胞归巢"
+    ],
+    "explanations": {
+      "A": "错误。经典淋巴细胞归巢受体（LHR）特指表达于淋巴细胞表面。",
+      "B": "正确。初始T细胞高表达L-选择素（CD62L）等淋巴细胞归巢受体，借此不断通过高内皮微静脉归巢至外周淋巴器官参与淋巴细胞再循环。",
+      "C": "错误。红细胞不表达归巢受体。",
+      "D": "错误。巨噬细胞不作为表达典型淋巴细胞归巢受体的代表。",
+      "E": "错误。中性粒细胞参与炎症趋化迁移，非淋巴细胞归巢主体。"
+    }
+  },
+  {
+    "id": "A48",
+    "num": 48,
+    "type": "A",
+    "q": "关于黏附分子间的相互作用，错误的组合是",
+    "options": {
+      "A": "CD80-CD28",
+      "B": "CD86-CTLA4",
+      "C": "LFA1-ICAM1",
+      "D": "E-选择素-sLex",
+      "E": "CD4-CD8"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "黏附分子配体对"
+    ],
+    "explanations": {
+      "A": "错误（正确组合）。APC表面B7-1（CD80）与T细胞CD28结合提供共刺激正信号。",
+      "B": "错误（正确组合）。APC表面B7-2（CD86）与活化T细胞CTLA-4（CD152）结合传递抑制信号。",
+      "C": "错误（正确组合）。LFA-1与ICAM-1结合介导细胞间紧密黏附。",
+      "D": "错误（正确组合）。E-选择素与白细胞表面唾液酸化的路易斯寡糖（sLex）结合介导滚动黏附。",
+      "E": "正确（错误组合）。CD4的配体是MHCⅡ类分子，CD8的配体是MHCⅠ类分子，CD4与CD8之间并不相互结合。"
+    }
+  },
+  {
+    "id": "A49",
+    "num": 49,
+    "type": "A",
+    "q": "能与HIV结合的CD分子是",
+    "options": {
+      "A": "CD3",
+      "B": "CD4",
+      "C": "CD8",
+      "D": "CD28",
+      "E": "CD40"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "CD分子与临床"
+    ],
+    "explanations": {
+      "A": "错误。CD3与TCR组成复合物传递信号，不是HIV受体。",
+      "B": "正确。CD4分子胞膜外区第一结构域是HIV包膜糖蛋白gp120特异性识别结合的部位，故CD4是HIV感染宿主细胞的主要受体。",
+      "C": "错误。CD8是MHCⅠ类分子的辅助受体，不结合HIV gp120。",
+      "D": "错误。CD28是T细胞共刺激受体，配体为B7。",
+      "E": "错误。CD40表达于B细胞/APC，配体为CD40L。"
+    }
+  },
+  {
+    "id": "A50",
+    "num": 50,
+    "type": "A",
+    "q": "下列哪组趋化因子受体是HIV在巨噬细胞和T淋巴细胞上的辅助受体",
+    "options": {
+      "A": "CCR2、CXCR4",
+      "B": "CCR1、CXCR2",
+      "C": "CCR5、CXCR4",
+      "D": "CCR5、CX3CR1",
+      "E": "XCR1、CCR5"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "趋化因子受体与HIV"
+    ],
+    "explanations": {
+      "A": "错误。巨噬细胞上HIV的辅助受体是CCR5，不是CCR2。",
+      "B": "错误。CCR1、CXCR2不是HIV辅助受体。",
+      "C": "正确。HIV除需结合主受体CD4外，还需结合辅助受体才能融合入侵：巨噬细胞嗜性HIV利用CCR5，T细胞嗜性HIV利用CXCR4。",
+      "D": "错误。T细胞上HIV的辅助受体是CXCR4，不是CX3CR1。",
+      "E": "错误。不是XCR1。"
+    }
+  },
+  {
+    "id": "X1",
+    "num": 1,
+    "type": "X",
+    "q": "细胞因子的主要分泌方式有",
+    "options": {
+      "A": "自分泌",
+      "B": "旁分泌",
+      "C": "内分泌",
+      "D": "外分泌",
+      "E": "持续性分泌"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C"
+    ],
+    "topics": [
+      "细胞因子分泌方式"
+    ],
+    "explanations": {
+      "A": "正确。细胞因子作用于分泌它的细胞自身，称自分泌（如T细胞分泌IL-2）。",
+      "B": "正确。细胞因子作用于邻近靶细胞，称旁分泌，是最常见方式之一。",
+      "C": "正确。部分细胞因子（如IL-1、TNF-α、EPO）可经血流作用于远处靶细胞，称内分泌。",
+      "D": "错误。细胞因子不经外分泌腺导管排出体外。",
+      "E": "错误。细胞因子多为短暂、自限性诱导分泌，而非持续性分泌。"
+    }
+  },
+  {
+    "id": "X2",
+    "num": 2,
+    "type": "X",
+    "q": "细胞因子的生物学效应具有",
+    "options": {
+      "A": "多效性",
+      "B": "重叠性",
+      "C": "拮抗性",
+      "D": "协同性",
+      "E": "特异性"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "topics": [
+      "细胞因子共同特性"
+    ],
+    "explanations": {
+      "A": "正确。一种细胞因子可作用于多种靶细胞产生多种效应。",
+      "B": "正确。不同细胞因子可产生相同或相似的生物学效应。",
+      "C": "正确。一种细胞因子可抑制另一种细胞因子的效应（如IFN-γ与IL-4互抑）。",
+      "D": "正确。多种细胞因子联合作用时效应明显增强。",
+      "E": "错误。细胞因子的作用不具抗原特异性（只要细胞表达相应受体即可应答）。"
+    }
+  },
+  {
+    "id": "X3",
+    "num": 3,
+    "type": "X",
+    "q": "关于细胞因子的作用特点的叙述，正确的是",
+    "options": {
+      "A": "产生和作用具有多向性",
+      "B": "以旁分泌、自分泌和内分泌方式发挥作用",
+      "C": "与CKR结合后才发挥作用",
+      "D": "具有高效性和抗原特异性",
+      "E": "以网络形式发挥作用"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C",
+      "E"
+    ],
+    "topics": [
+      "细胞因子共同特性"
+    ],
+    "explanations": {
+      "A": "正确。细胞因子多源性、多效性体现其产生和作用的多向性。",
+      "B": "正确。自分泌、旁分泌、内分泌是细胞因子的三种作用方式。",
+      "C": "正确。细胞因子必须与靶细胞膜上高亲和力受体（CKR）结合方能转导信号。",
+      "D": "错误。细胞因子虽具有高效性（极低浓度即可起效），但不具有“抗原特异性”。",
+      "E": "正确。体内多种细胞因子相互诱生、相互制约，形成细胞因子网络。"
+    }
+  },
+  {
+    "id": "X4",
+    "num": 4,
+    "type": "X",
+    "q": "细胞因子的分泌特点是",
+    "options": {
+      "A": "多细胞来源，一种CK可由不同类型细胞产生",
+      "B": "一种细胞只能产生一种细胞因子",
+      "C": "以自分泌方式作用于产生细胞本身",
+      "D": "以旁分泌方式作用于邻近细胞",
+      "E": "以内分泌方式作用于远处细胞"
+    },
+    "ans": [
+      "A",
+      "C",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "细胞因子分泌方式"
+    ],
+    "explanations": {
+      "A": "正确。细胞因子具有多源性，同一种CK可由多种不同细胞合成（如IL-6、TNF-α）。",
+      "B": "错误。一种活化细胞常可同时分泌多种细胞因子（如巨噬细胞可分泌IL-1、IL-6、IL-12、TNF-α等）。",
+      "C": "正确。自分泌作用于自身。",
+      "D": "正确。旁分泌作用于邻近细胞。",
+      "E": "正确。内分泌经血液作用于远处细胞。"
+    }
+  },
+  {
+    "id": "X5",
+    "num": 5,
+    "type": "X",
+    "q": "细胞膜表面的细胞因子受体结构包括",
+    "options": {
+      "A": "胞膜外区",
+      "B": "跨膜区",
+      "C": "稳定区",
+      "D": "胞质区",
+      "E": "可变区"
+    },
+    "ans": [
+      "A",
+      "B",
+      "D"
+    ],
+    "topics": [
+      "细胞因子受体"
+    ],
+    "explanations": {
+      "A": "正确。胞膜外区负责特异性识别并结合相应细胞因子。",
+      "B": "正确。跨膜区将受体锚定于细胞膜磷脂双分子层中。",
+      "C": "错误。稳定区（恒定区）和可变区是免疫球蛋白/TCR的分区概念。",
+      "D": "正确。胞质区负责启动并向胞内转导活化信号（如JAK-STAT通路）。",
+      "E": "错误。细胞因子受体不具备类似抗体的可变区。"
+    }
+  },
+  {
+    "id": "X6",
+    "num": 6,
+    "type": "X",
+    "q": "细胞因子的生物学活性包括",
+    "options": {
+      "A": "抗菌作用",
+      "B": "抗病毒作用",
+      "C": "中和作用",
+      "D": "调理作用",
+      "E": "刺激造血"
+    },
+    "ans": [
+      "A",
+      "B",
+      "E"
+    ],
+    "topics": [
+      "细胞因子生物学活性"
+    ],
+    "explanations": {
+      "A": "正确。细胞因子（如IFN-γ、TNF-α等）通过调控固有和适应性免疫发挥抗菌效应。",
+      "B": "正确。Ⅰ型/Ⅱ型干扰素等具有显著抗病毒作用。",
+      "C": "错误。中和毒素和病毒是抗体的V区功能。",
+      "D": "错误。调理促吞噬作用由抗体（IgG）和补体（C3b/C4b/iC3b）介导。",
+      "E": "正确。CSF、EPO、SCF、IL-3、IL-11等刺激造血干/祖细胞增殖分化。"
+    }
+  },
+  {
+    "id": "X7",
+    "num": 7,
+    "type": "X",
+    "q": "能刺激B细胞增殖的细胞因子包括",
+    "options": {
+      "A": "TGF-β",
+      "B": "IFN-α",
+      "C": "IL-6",
+      "D": "IL-8",
+      "E": "IL-13"
+    },
+    "ans": [
+      "C",
+      "E"
+    ],
+    "topics": [
+      "体液免疫调节"
+    ],
+    "explanations": {
+      "A": "错误。TGF-β强力抑制B细胞等淋巴细胞增殖。",
+      "B": "错误。IFN-α主要抗病毒和抑制细胞增殖。",
+      "C": "正确。IL-6促进B细胞增殖并分化为抗体分泌细胞（浆细胞）。",
+      "D": "错误。IL-8是趋化中性粒细胞的趋化因子。",
+      "E": "正确。IL-13（与IL-4功能相似）可刺激B细胞活化、增殖和分泌IgE。"
+    }
+  },
+  {
+    "id": "X8",
+    "num": 8,
+    "type": "X",
+    "q": "能促进B细胞在分化过程中发生类别转换的细胞因子包括",
+    "options": {
+      "A": "IL-4",
+      "B": "IL-12",
+      "C": "IL-15",
+      "D": "TGF-β",
+      "E": "CSF"
+    },
+    "ans": [
+      "A",
+      "D"
+    ],
+    "topics": [
+      "B细胞类别转换调控"
+    ],
+    "explanations": {
+      "A": "正确。IL-4促进B细胞类别转换为IgG1和IgE。",
+      "B": "错误。IL-12主要诱导Th0向Th1分化，非直接B细胞类别转换开关因子。",
+      "C": "错误。IL-15主要维持NK细胞和记忆CD8+T细胞存活。",
+      "D": "正确。TGF-β促进B细胞类别转换为IgA。",
+      "E": "错误。CSF主要调控骨髓造血。"
+    }
+  },
+  {
+    "id": "X9",
+    "num": 9,
+    "type": "X",
+    "q": "诱导B细胞活化、参与体液免疫的细胞因子是",
+    "options": {
+      "A": "IL-4",
+      "B": "IL-5",
+      "C": "IL-6",
+      "D": "IL-12",
+      "E": "IFN-γ"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C"
+    ],
+    "topics": [
+      "体液免疫调节"
+    ],
+    "explanations": {
+      "A": "正确。IL-4由Th2分泌，促进B细胞活化、增殖和IgE转换。",
+      "B": "正确。IL-5促进B细胞增殖分化及IgA分泌。",
+      "C": "正确。IL-6促进活化B细胞终末分化为浆细胞分泌抗体。",
+      "D": "错误。IL-12主要介导Th1分化和细胞免疫。",
+      "E": "错误。IFN-γ是Th1细胞免疫的核心效应因子。"
+    }
+  },
+  {
+    "id": "X10",
+    "num": 10,
+    "type": "X",
+    "q": "诱导T细胞活化、参与细胞免疫的细胞因子是",
+    "options": {
+      "A": "IL-2",
+      "B": "IL-10",
+      "C": "IL-12",
+      "D": "IL-13",
+      "E": "IFN-γ"
+    },
+    "ans": [
+      "A",
+      "C",
+      "E"
+    ],
+    "topics": [
+      "细胞免疫调节"
+    ],
+    "explanations": {
+      "A": "正确。IL-2促进T细胞增殖分化及CTL成熟，是细胞免疫的核心生长因子。",
+      "B": "错误。IL-10抑制巨噬细胞和Th1细胞，对细胞免疫起负调节作用。",
+      "C": "正确。IL-12诱导Th0向Th1分化并激活NK/CTL，强力促进细胞免疫。",
+      "D": "错误。IL-13参与体液免疫并抑制巨噬细胞功能。",
+      "E": "正确。IFN-γ促进Th1分化、活化巨噬细胞和CTL，是细胞免疫的关键效应因子。"
+    }
+  },
+  {
+    "id": "X11",
+    "num": 11,
+    "type": "X",
+    "q": "关于IFN-γ的叙述，正确的是",
+    "options": {
+      "A": "能激活CTL",
+      "B": "是一种重要的巨噬细胞激活因子",
+      "C": "能刺激有核细胞表达MHCⅠ类分子",
+      "D": "能增强NK细胞的杀伤活性",
+      "E": "主要由活化T细胞和NK细胞产生"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "干扰素(IFN)"
+    ],
+    "explanations": {
+      "A": "正确。IFN-γ可促进CTL活化并增强其杀伤效应。",
+      "B": "正确。IFN-γ是最重要的巨噬细胞激活因子（MAF），增强其杀灭胞内菌能力。",
+      "C": "正确。IFN-γ可上调有核细胞MHCⅠ类分子及APC表面MHCⅡ类分子的表达。",
+      "D": "正确。IFN-γ可增强NK细胞的杀伤活性。",
+      "E": "正确。IFN-γ主要由活化的T细胞（Th1、CTL）和NK细胞产生。"
+    }
+  },
+  {
+    "id": "X12",
+    "num": 12,
+    "type": "X",
+    "q": "有关TNF-α的叙述，正确的是",
+    "options": {
+      "A": "是一种重要的促炎因子",
+      "B": "能增加血管的通透性",
+      "C": "能引起发热反应",
+      "D": "又称为淋巴毒素",
+      "E": "主要由激活的T细胞产生"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C"
+    ],
+    "topics": [
+      "肿瘤坏死因子(TNF)"
+    ],
+    "explanations": {
+      "A": "正确。TNF-α是介导急性炎症反应的最重要促炎细胞因子之一。",
+      "B": "正确。TNF-α作用于血管内皮细胞，增加血管通透性并上调黏附分子表达，促进白细胞渗出。",
+      "C": "正确。TNF-α为内源性致热原，作用于下丘脑体温调节中枢引起发热。",
+      "D": "错误。又称为淋巴毒素（LT）的是TNF-β，而非TNF-α。",
+      "E": "错误。TNF-α主要由活化的单核/巨噬细胞产生，激活T细胞主要产生TNF-β。"
+    }
+  },
+  {
+    "id": "X13",
+    "num": 13,
+    "type": "X",
+    "q": "能降低免疫效应作用的物质包括",
+    "options": {
+      "A": "Treg",
+      "B": "TGF-β",
+      "C": "IL-2",
+      "D": "B7",
+      "E": "CTLA-4"
+    },
+    "ans": [
+      "A",
+      "B",
+      "E"
+    ],
+    "topics": [
+      "免疫负调节"
+    ],
+    "explanations": {
+      "A": "正确。调节性T细胞（Treg）通过细胞接触和分泌抑制性因子负向调控免疫应答。",
+      "B": "正确。TGF-β强力抑制多种免疫细胞的活化、增殖和效应功能。",
+      "C": "错误。IL-2主要促进效应T细胞和NK细胞增殖，增强免疫效应。",
+      "D": "错误。B7（CD80/CD86）与CD28结合提供T细胞活化第二信号，促进免疫应答。",
+      "E": "正确。CTLA-4（CD152）高亲和力竞争结合B7并向T细胞传递强抑制信号，下调免疫效应。"
+    }
+  },
+  {
+    "id": "X14",
+    "num": 14,
+    "type": "X",
+    "q": "临床上用于防治移植排斥反应的单克隆抗体是",
+    "options": {
+      "A": "抗CD3",
+      "B": "抗CD4",
+      "C": "抗CD8",
+      "D": "抗CD20",
+      "E": "抗CD25"
+    },
+    "ans": [
+      "A",
+      "E"
+    ],
+    "topics": [
+      "CD分子与临床"
+    ],
+    "explanations": {
+      "A": "正确。抗CD3单抗（如OKT3）可阻断TCR/CD3信号或清除T细胞，临床用于防治急性移植排斥反应。",
+      "B": "错误。非教材列举的经典临床抗移植排斥单抗。",
+      "C": "错误。非经典临床抗移植排斥单抗。",
+      "D": "错误。抗CD20单抗（利妥昔单抗）主要用于B细胞淋巴瘤和某些自身免疫病治疗。",
+      "E": "正确。CD25为高亲和力IL-2受体α链，抗CD25单抗（如巴利昔单抗）可阻断活化T细胞增殖，广泛用于预防器官移植排斥反应。"
+    }
+  },
+  {
+    "id": "X15",
+    "num": 15,
+    "type": "X",
+    "q": "机体CD4+的免疫细胞包括",
+    "options": {
+      "A": "Th细胞",
+      "B": "单核/巨噬细胞",
+      "C": "树突状细胞",
+      "D": "神经胶质细胞",
+      "E": "B2细胞"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "topics": [
+      "CD分子与临床"
+    ],
+    "explanations": {
+      "A": "正确。Th细胞（CD4+T细胞）高表达CD4，是HIV最主要靶细胞。",
+      "B": "正确。单核/巨噬细胞表面表达CD4分子，可被HIV感染。",
+      "C": "正确。树突状细胞表达CD4分子，可被HIV感染并传递病毒。",
+      "D": "正确。中枢神经系统小胶质细胞（神经胶质细胞）表达CD4，可受HIV感染引发神经病变。",
+      "E": "错误。B2细胞表面不表达CD4分子。"
+    }
+  },
+  {
+    "id": "X16",
+    "num": 16,
+    "type": "X",
+    "q": "白细胞黏附缺陷是因下列哪些黏附分子功能不全所致",
+    "options": {
+      "A": "LFA-1",
+      "B": "LFA-2",
+      "C": "Mac-1",
+      "D": "IL-8受体",
+      "E": "VLA-1"
+    },
+    "ans": [
+      "A",
+      "C"
+    ],
+    "topics": [
+      "黏附分子与临床疾病"
+    ],
+    "explanations": {
+      "A": "正确。LFA-1（CD11a/CD18）属β2整合素，CD18基因缺陷导致其功能丧失。",
+      "B": "错误。LFA-2（CD2）属于免疫球蛋白超家族，与β2整合素缺陷无关。",
+      "C": "正确。Mac-1（CD11b/CD18，即CR3）同属β2整合素，CD18基因缺陷同样导致其功能不全。",
+      "D": "错误。IL-8受体不是白细胞黏附缺陷症的缺陷分子。",
+      "E": "错误。VLA-1属β1整合素（含CD29），与β2整合素缺陷无关。"
+    }
+  },
+  {
+    "id": "X17",
+    "num": 17,
+    "type": "X",
+    "q": "Ig Fc受体主要分布于",
+    "options": {
+      "A": "T细胞",
+      "B": "B细胞",
+      "C": "NK细胞",
+      "D": "巨噬细胞",
+      "E": "肥大细胞"
+    },
+    "ans": [
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "白细胞分化抗原(LDA/CD)"
+    ],
+    "explanations": {
+      "A": "错误。绝大多数静息T细胞不表达Ig Fc受体。",
+      "B": "正确。B细胞表面表达FcγRⅡB（CD32B），参与B细胞活化的负反馈调节。",
+      "C": "正确。NK细胞表面高表达FcγRⅢ（CD16），介导ADCC作用。",
+      "D": "正确。巨噬细胞表面表达FcγRⅠ/Ⅱ/Ⅲ，介导Fc调理和ADCC作用。",
+      "E": "正确。肥大细胞表面高表达高亲和力FcεRI，结合IgE介导Ⅰ型超敏反应。"
+    }
+  }
+];
+
+const TERMS = [
+  {
+    "t": "细胞因子（cytokine，CK）",
+    "a": "细胞因子是由多种细胞，特别是活化的免疫细胞分泌的、介导细胞与细胞之间相互作用、具有多种生物学功能的小分子多肽物质的统称。细胞因子通过结合相应受体发挥效应，包括调节细胞生长分化、调控免疫应答以及参与炎症等过程。其分类包括：白细胞介素（IL）、干扰素（IFN）、肿瘤坏死因子（TNF）、集落刺激因子（CSF）、趋化因子、生长因子等。"
+  },
+  {
+    "t": "白细胞介素（interleukin，IL）",
+    "a": "因最初发现该类细胞因子是由白细胞产生、又在白细胞之间发挥其生物学作用而命名为白细胞介素。目前已发现38种白细胞介素，即IL-1～IL-38。"
+  },
+  {
+    "t": "干扰素（interferon，IFN）",
+    "a": "因具有干扰病毒复制的功能而得名。根据其来源和理化性质不同，可分为Ⅰ型和Ⅱ型干扰素。Ⅰ型干扰素主要包括IFN-α、IFN-β，由白细胞、病毒感染细胞和成纤维细胞产生，具有抗病毒等功能；Ⅱ型干扰素即IFN-γ，由活化T细胞及NK细胞产生，具有免疫调节等作用。"
+  },
+  {
+    "t": "肿瘤坏死因子（tumor necrosis factor，TNF）",
+    "a": "是在1975年发现的能使肿瘤组织出血、坏死的细胞因子，对多种肿瘤具有细胞毒和抑制生长作用。TNF分为TNF-α和TNF-β两种，前者主要由活化的单核/巨噬细胞产生，是一种重要的炎症因子；后者主要由淋巴细胞产生，又称淋巴毒素（lymphotoxin，LT）。"
+  },
+  {
+    "t": "集落刺激因子（colony stimulating factor，CSF）",
+    "a": "是指能够刺激多能造血干细胞和不同发育分化阶段的造血祖细胞分化、增殖的细胞因子，主要有GM-CSF、M-CSF、G-CSF等。"
+  },
+  {
+    "t": "趋化因子（chemokine）",
+    "a": "是一类由多种细胞分泌的对不同靶细胞具有趋化效应的细胞因子家族，能招募血液中的单核细胞、中性粒细胞和淋巴细胞等到达感染发生部位，参与免疫调节和免疫病理反应。"
+  },
+  {
+    "t": "细胞因子风暴（cytokine storm）",
+    "a": "也称高细胞因子血症，是指机体感染某些病原体后，体液中多种细胞因子（TNF-α、IL-1、IL-6、IL-12、IFN-α、IFN-β、IFN-γ、MCP-1及IL-18等）迅速大量产生的现象，是引起急性呼吸窘迫和多器官功能衰竭的重要原因。"
+  },
+  {
+    "t": "白细胞分化抗原（leukocyte differentiation antigen，LDA）",
+    "a": "LDA是指造血干细胞在分化成熟为不同谱系、分化的不同阶段以及细胞活化过程中，出现或消失的细胞表面分子。LDA大多是跨膜糖蛋白，其结构可分为胞膜外区、跨膜区和胞质区。"
+  },
+  {
+    "t": "分化群（cluster of differentiation，CD）",
+    "a": "以单克隆抗体鉴定为主的方法，将来自不同实验室的单克隆抗体所识别的同一种分化抗原归为同一个分化群，简称CD。CD即为LDA的另一种称谓，目前人CD的编号已从CD1命名至CD363，大致可分为14个组。"
+  },
+  {
+    "t": "黏附分子（adhesion molecule，AM）",
+    "a": "又称为细胞黏附分子（cell adhesion molecule，CAM），是介导细胞与细胞之间或细胞与细胞外基质间相互接触和结合的分子。黏附分子以受体-配体结合的形式发挥作用，参与细胞间的识别、活化和信号转导，细胞的增殖与分化，细胞的伸展与迁移，是免疫应答、炎症发生、凝血、肿瘤转移以及创伤愈合等一系列重要生理和病理过程的分子基础。"
+  }
+];
+
+const ESSAYS = [
+  {
+    "q": "简述细胞因子的分类及生物学活性。",
+    "a": "细胞因子共分为6类，即白细胞介素（IL）、干扰素（IFN）、肿瘤坏死因子（TNF）、集落刺激因子（CSF）、趋化因子、生长因子等。\n细胞因子的生物学活性包括：\n①刺激造血；\n②调控免疫细胞分化、发育、活化及效应；\n③调控机体固有免疫应答和适应性免疫应答，发挥抗菌和抗病毒效应；\n④发挥抗肿瘤作用；\n⑤诱导细胞凋亡；\n⑥创伤修复等。"
+  },
+  {
+    "q": "试述细胞因子是如何介导和调节免疫应答的？",
+    "a": "适应性免疫应答中包括免疫细胞分化、发育、活化及效应等过程都受到细胞因子的调节。\n①在免疫应答识别和激活阶段，多种细胞因子可刺激免疫细胞的活化、增殖和分化。例如，IL-2、IL-7、IL-18等活化T细胞并促进其增殖；IL-4、IL-5、IL-6、IL-13等可促进B细胞活化、增殖和分化为浆细胞；IL-12和IFN-γ可诱导Th0向Th1亚群分化，而IL-4促进Th0向Th2亚群分化；细胞因子还可调控B细胞分泌Ig的类别转换，如IL-4可诱导IgG1和IgE产生，TGF-β和IL-5可诱导IgA的产生。\n②在免疫应答的效应阶段，多种细胞因子刺激免疫细胞对抗原性物质的清除。例如，IFN-γ激活单核/巨噬细胞杀灭胞内寄生菌；IL-2刺激CTL的增殖与分化，IFN-γ激活CTL、刺激有核靶细胞表达MHCⅠ类分子，从而使感染有胞内病原体的靶细胞受到杀伤。\n③在适应性免疫应答发生过程中，有些细胞因子表现出免疫抑制活性，从而发挥负调节作用。例如，TGF-β对淋巴细胞的活化、分化及增殖具有强抑制效应；IL-10和IL-13可抑制巨噬细胞的功能。"
+  },
+  {
+    "q": "简述CD及其单克隆抗体的临床应用。",
+    "a": "CD及其单抗已广泛应用于临床实践中：\n①阐明发病机制：CD4分子胞膜外区第一结构域是HIV外壳蛋白gp120识别和结合的部位，因此人类CD4分子是HIV的主要受体。HIV感染CD4阳性细胞（CD4+T淋巴细胞、单核/巨噬细胞、树突状细胞和神经胶质细胞等）后，选择性使CD4+细胞（主要是CD4+T淋巴细胞）数量下降和功能减低。\n②在疾病诊断中的应用：例如，检测HIV感染者外周血CD4/CD8比值和CD4+细胞的绝对数，可辅助诊断和判断HIV感染者病情。\n③在疾病预防和治疗中的应用：例如，抗CD3、CD25等单克隆抗体作为免疫抑制剂可用于防治移植排斥反应等。"
+  },
+  {
+    "q": "简述黏附分子的分类及其主要功能。",
+    "a": "黏附分子是介导细胞间或与细胞外基质间相互接触和结合的分子的总称。根据其结构特点可分为免疫球蛋白超家族、整合素家族、选择素家族、钙黏蛋白家族等。\n黏附分子的主要功能包括：\n①黏附分子是免疫细胞识别中的辅助受体和协同刺激信号。例如CD4和CD8是T细胞活化的辅助受体；CD28与B7结合提供T细胞活化的第二信号，CD40-CD40L结合提供B细胞活化的第二信号。\n②在炎症过程中，参与白细胞与血管内皮细胞黏附。特定的黏附分子及其相应配体的表达水平和结合的亲和力是不同类型炎症发生过程中的重要分子基础，例如LFA-1/ICAM-1可介导细胞间紧密黏附。\n③参与淋巴细胞归巢。黏附分子参与淋巴细胞的定向游动，包括成熟淋巴细胞向外周淋巴器官归巢、淋巴细胞再循环以及淋巴细胞向外周炎症部位迁移等。其分子基础是表达于淋巴细胞表面的归巢受体（LHR）与表达于内皮细胞上的相应配体，即血管地址素间的相互作用。"
+  }
+];
+
+const ERR_TAG_OPTIONS = ["概念混淆", "审题失误", "漏选", "记忆模糊", "口径差异"];
+
+// =========================================================================
+// 2. 容错本地持久化与多轮次状态
+// =========================================================================
+function makeRound(id, name, poolIds) {
+  return {
+    id, name,
+    createdAt: Date.now(),
+    updatedAt: Date.now(),
+    poolIds: poolIds || QUESTIONS.map(q => q.id),
+    drafts: {},     // { qId: ["A"] }
+    elims: {},      // { qId: ["C"] }
+    results: {}     // { qId: { sel, status: 'ok'|'miss'|'err', ts } }
+  };
+}
+
+function emptyState() {
+  const r1 = makeRound("r1", "第 1 轮");
+  return {
+    version: 1,
+    theme: "light",
+    updatedAt: 0,
+    activeRoundId: r1.id,
+    rounds: [r1],
+    stars: [],
+    notes: {},        // { qId: "note text" }
+    errTags: {},      // { qId: ["概念混淆"] }
+    ansOverrides: {}  // { qId: ["B"] }
+  };
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return emptyState();
+    const p = JSON.parse(raw);
+    if (!p || !Array.isArray(p.rounds) || p.rounds.length === 0) return emptyState();
+    p.stars = Array.isArray(p.stars) ? p.stars : [];
+    p.notes = p.notes || {};
+    p.errTags = p.errTags || {};
+    p.ansOverrides = p.ansOverrides || {};
+    p.theme = p.theme === "dark" ? "dark" : "light";
+    p.rounds.forEach(r => {
+      r.drafts = r.drafts || {};
+      r.elims = r.elims || {};
+      r.results = r.results || {};
+      if (!Array.isArray(r.poolIds) || r.poolIds.length === 0) r.poolIds = QUESTIONS.map(q => q.id);
+    });
+    return p;
+  } catch (e) {
+    return emptyState();
+  }
+}
+
+function saveLocal() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {}
+}
+
+let state = loadState();
+let studyMode = "quiz";   // 'quiz' | 'review' | 'focus' | 'terms' | 'essay'
+let viewMode = "list";    // 'list' | 'single'
+let gridFilter = "all";
+let topicFilter = null;
+let focusQId = QUESTIONS[0].id;
+let editTargetQId = null;
+
+document.documentElement.setAttribute("data-theme", state.theme);
+
+function getRound() {
+  let r = state.rounds.find(x => x.id === state.activeRoundId);
+  if (!r) { r = state.rounds[0]; state.activeRoundId = r.id; }
+  return r;
+}
+
+function getAns(q) {
+  return (state.ansOverrides && state.ansOverrides[q.id]) ? state.ansOverrides[q.id] : q.ans;
+}
+
+function gradeQuestion(q, selected) {
+  const ans = getAns(q);
+  const selSet = new Set(selected || []);
+  const ansSet = new Set(ans);
+  if (q.type === "A") {
+    return (selSet.size === 1 && ansSet.has([...selSet][0])) ? "ok" : "err";
+  }
+  // X type strict grading: ok / miss / err
+  if (selSet.size === 0) return "err";
+  let hasWrong = false;
+  for (const k of selSet) if (!ansSet.has(k)) hasWrong = true;
+  if (hasWrong) return "err";
+  if (selSet.size === ansSet.size) return "ok";
+  return "miss";
+}
+
+function regradeAll() {
+  state.rounds.forEach(r => {
+    for (const [qid, res] of Object.entries(r.results || {})) {
+      const q = QUESTIONS.find(x => x.id === qid);
+      if (q) res.status = gradeQuestion(q, res.sel);
+    }
+  });
+}
+
+function getHistoryStats(qid) {
+  const seq = [];
+  let wrongCnt = 0;
+  let consecOk = 0;
+  state.rounds.forEach((r, idx) => {
+    const res = r.results[qid];
+    if (res) {
+      const label = res.status === "ok" ? "全对" : (res.status === "miss" ? "漏选" : "错选");
+      seq.push(`R${idx+1}${label}`);
+      if (res.status !== "ok") { wrongCnt++; consecOk = 0; }
+      else consecOk++;
+    }
+  });
+  return { seq, wrongCnt, consecOk };
+}
+
+function getVisibleQuestions() {
+  const r = getRound();
+  let list = QUESTIONS.filter(q => r.poolIds.includes(q.id));
+  if (studyMode === "focus") {
+    list = QUESTIONS.filter(q => {
+      const h = getHistoryStats(q.id);
+      return state.stars.includes(q.id) || h.wrongCnt > 0;
+    });
+  } else if (studyMode === "review") {
+    list = QUESTIONS;
+  }
+  if (topicFilter) {
+    list = list.filter(q => q.topics.includes(topicFilter));
+  }
+  return list;
+}
+
+// =========================================================================
+// 3. 同步状态与后台非阻塞云端连接（4秒超时，失败静默降级纯本地）
+// =========================================================================
+let fb = { ready: false, user: null, auth: null, db: null, fns: null };
+let syncTimer = null;
+
+function setSyncPill(kind, txt) {
+  const el = document.getElementById("syncPill");
+  el.className = "sync-pill" + (kind ? " " + kind : "");
+  el.textContent = txt;
+}
+
+function touchState() {
+  state.updatedAt = Date.now();
+  saveLocal();
+  if (fb.user && fb.db) {
+    setSyncPill("syncing", "🔄 同步中...");
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(() => pushCloud(), 700);
+  } else {
+    setSyncPill("", "📱 已暂存本地");
+  }
+}
+
+function totalAnsweredCount(st) {
+  return (st.rounds || []).reduce((s, r) => s + Object.keys(r.results || {}).length, 0);
+}
+
+function mergeStates(local, remote) {
+  const lc = totalAnsweredCount(local), rc = totalAnsweredCount(remote);
+  if (rc === 0 && lc > 0) return { merged: local, needPush: true };
+  if (lc === 0 && rc > 0) return { merged: remote, needPush: false };
+  const rMap = new Map();
+  (remote.rounds || []).forEach(r => rMap.set(r.id, JSON.parse(JSON.stringify(r))));
+  let needPush = false;
+  (local.rounds || []).forEach(lr => {
+    if (!rMap.has(lr.id)) {
+      rMap.set(lr.id, JSON.parse(JSON.stringify(lr)));
+      needPush = true;
+    } else {
+      const mr = rMap.get(lr.id);
+      mr.results = mr.results || {};
+      mr.drafts = mr.drafts || {};
+      mr.elims = mr.elims || {};
+      for (const [k, v] of Object.entries(lr.results || {})) {
+        if (!mr.results[k] || (v.ts || 0) > (mr.results[k].ts || 0)) {
+          mr.results[k] = v; needPush = true;
+        }
+      }
+      for (const [k, v] of Object.entries(lr.elims || {})) {
+        if (!mr.elims[k]) { mr.elims[k] = v; needPush = true; }
+      }
+    }
+  });
+  const stars = Array.from(new Set([...(remote.stars || []), ...(local.stars || [])]));
+  if (stars.length !== (remote.stars || []).length) needPush = true;
+  const notes = Object.assign({}, remote.notes || {}, local.notes || {});
+  const errTags = Object.assign({}, remote.errTags || {}, local.errTags || {});
+  const ansOverrides = Object.assign({}, remote.ansOverrides || {}, local.ansOverrides || {});
+  const rounds = Array.from(rMap.values()).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+  const useLocal = (local.updatedAt || 0) >= (remote.updatedAt || 0);
+  return {
+    merged: {
+      version: 1,
+      theme: local.theme,
+      updatedAt: Math.max(local.updatedAt || 0, remote.updatedAt || 0),
+      activeRoundId: useLocal ? local.activeRoundId : (remote.activeRoundId || rounds[0].id),
+      rounds, stars, notes, errTags, ansOverrides
+    },
+    needPush
+  };
+}
+
+async function pullCloud() {
+  if (!fb.user || !fb.db) return;
+  setSyncPill("syncing", "🔄 同步中...");
+  try {
+    const ref = fb.fns.doc(fb.db, "artifacts", APP_ID, "users", fb.user.uid, "progress", "state");
+    const snap = await Promise.race([
+      fb.fns.getDoc(ref),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 4000))
+    ]);
+    if (snap && snap.exists()) {
+      const remote = snap.data().payload;
+      if (remote) {
+        const { merged, needPush } = mergeStates(state, remote);
+        state = merged;
+        saveLocal();
+        renderAll();
+        if (needPush) await pushCloud();
+        else setSyncPill("ok", "☁️ 云端已保存");
+      }
+    } else {
+      await pushCloud();
+    }
+  } catch (e) {
+    setSyncPill("err", "⚠️ 同步失败·重试");
+  }
+}
+
+async function pushCloud() {
+  if (!fb.user || !fb.db) return;
+  try {
+    const ref = fb.fns.doc(fb.db, "artifacts", APP_ID, "users", fb.user.uid, "progress", "state");
+    await Promise.race([
+      fb.fns.setDoc(ref, {
+        payload: state,
+        totalAnswered: totalAnsweredCount(state),
+        updatedAt: fb.fns.serverTimestamp()
+      }, { merge: true }),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 4000))
+    ]);
+    setSyncPill("ok", "☁️ 云端已保存");
+  } catch (e) {
+    setSyncPill("err", "⚠️ 同步失败·重试");
+  }
+}
+
+async function initFirebaseBackground() {
+  try {
+    const loadWithTimeout = (url) => Promise.race([
+      import(url),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("cdn timeout")), 4000))
+    ]);
+    const [appMod, authMod, fsMod] = await Promise.all([
+      loadWithTimeout("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"),
+      loadWithTimeout("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js"),
+      loadWithTimeout("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js")
+    ]);
+    const app = appMod.initializeApp(FIREBASE_CONFIG);
+    fb.auth = authMod.getAuth(app);
+    fb.db = fsMod.getFirestore(app);
+    fb.fns = {
+      signInWithEmailAndPassword: authMod.signInWithEmailAndPassword,
+      createUserWithEmailAndPassword: authMod.createUserWithEmailAndPassword,
+      sendPasswordResetEmail: authMod.sendPasswordResetEmail,
+      signOut: authMod.signOut,
+      onAuthStateChanged: authMod.onAuthStateChanged,
+      doc: fsMod.doc,
+      getDoc: fsMod.getDoc,
+      setDoc: fsMod.setDoc,
+      serverTimestamp: fsMod.serverTimestamp
+    };
+    fb.ready = true;
+    fb.fns.onAuthStateChanged(fb.auth, async (u) => {
+      fb.user = u;
+      document.getElementById("btnAuth").textContent = u ? "已登录云端" : "云端登录";
+      if (u) await pullCloud();
+      else setSyncPill("", "📱 已暂存本地");
+    });
+  } catch (e) {
+    // Offline or blocked CDN: silently remain in pure localStorage mode
+    fb.ready = false;
+    setSyncPill("", "📱 已暂存本地");
+  }
+}
+
+// =========================================================================
+// 4. 渲染逻辑（首屏同步快渲染，零阻塞）
+// =========================================================================
+function escapeHtml(s) {
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+
+function renderTopStats() {
+  const r = getRound();
+  const total = r.poolIds.length;
+  const doneIds = r.poolIds.filter(id => r.results[id]);
+  const okCnt = doneIds.filter(id => r.results[id].status === "ok").length;
+  const missCnt = doneIds.filter(id => r.results[id].status === "miss").length;
+  const errCnt = doneIds.filter(id => r.results[id].status === "err").length;
+  const pct = total ? Math.round((doneIds.length / total) * 100) : 0;
+
+  document.getElementById("roundBadge").textContent = `${r.name} · ${doneIds.length}/${total}`;
+  document.getElementById("progFill").style.width = pct + "%";
+  document.getElementById("stDone").textContent = `${doneIds.length}/${total}`;
+  document.getElementById("stAcc").textContent = doneIds.length ? Math.round((okCnt / doneIds.length) * 100) + "%" : "-";
+  document.getElementById("stMiss").textContent = String(missCnt);
+  document.getElementById("stErr").textContent = String(errCnt);
+
+  // Rounds bar
+  const rb = document.getElementById("roundsBar");
+  rb.innerHTML = "";
+  state.rounds.forEach(rd => {
+    const d = rd.poolIds.filter(id => rd.results[id]);
+    const ok = d.filter(id => rd.results[id].status === "ok").length;
+    const acc = d.length ? Math.round((ok / d.length) * 100) + "%" : "未做";
+    const chip = document.createElement("button");
+    chip.className = "round-chip" + (rd.id === r.id ? " active" : "");
+    chip.textContent = `${rd.name} (${d.length}/${rd.poolIds.length} · ${acc})`;
+    chip.onclick = () => {
+      state.activeRoundId = rd.id;
+      touchState(); renderAll();
+    };
+    rb.appendChild(chip);
+  });
+
+  // Nav grid
+  const gn = document.getElementById("gridNav");
+  gn.innerHTML = "";
+  const poolQs = QUESTIONS.filter(q => r.poolIds.includes(q.id));
+  const filtered = poolQs.filter(q => {
+    const res = r.results[q.id];
+    if (gridFilter === "A") return q.type === "A";
+    if (gridFilter === "X") return q.type === "X";
+    if (gridFilter === "unanswered") return !res;
+    if (gridFilter === "wrong") return res && res.status !== "ok";
+    if (gridFilter === "star") return state.stars.includes(q.id);
+    return true;
+  });
+  filtered.forEach(q => {
+    const cell = document.createElement("button");
+    cell.className = "cell";
+    const res = r.results[q.id];
+    if (res) cell.classList.add(res.status);
+    if (state.stars.includes(q.id)) cell.classList.add("star");
+    if (q.id === focusQId) cell.classList.add("cur");
+    cell.textContent = q.id;
+    cell.onclick = () => {
+      focusQId = q.id;
+      if (studyMode === "terms" || studyMode === "essay") setMode("quiz");
+      renderAll();
+      setTimeout(() => {
+        const el = document.getElementById("qc_" + q.id);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 30);
+    };
+    gn.appendChild(cell);
+  });
+
+  // Topic stats
+  const tMap = {};
+  QUESTIONS.forEach(q => {
+    const h = getHistoryStats(q.id);
+    q.topics.forEach(t => {
+      if (!tMap[t]) tMap[t] = { total: 0, attempts: 0, errors: 0 };
+      tMap[t].total++;
+      state.rounds.forEach(rd => {
+        const rs = rd.results[q.id];
+        if (rs) {
+          tMap[t].attempts++;
+          if (rs.status !== "ok") tMap[t].errors++;
+        }
+      });
+    });
+  });
+  const ts = document.getElementById("topicStats");
+  ts.innerHTML = "";
+  Object.entries(tMap)
+    .sort((a, b) => b[1].errors - a[1].errors)
+    .forEach(([t, v]) => {
+      const row = document.createElement("div");
+      row.className = "topic-row";
+      const acc = v.attempts ? Math.round(((v.attempts - v.errors) / v.attempts) * 100) + "%" : "未测";
+      row.innerHTML = `<span><strong>${escapeHtml(t)}</strong> (${v.total}题)</span><span class="muted">错${v.errors} · ${acc}</span>`;
+      row.onclick = () => {
+        topicFilter = (topicFilter === t) ? null : t;
+        renderAll();
+      };
+      ts.appendChild(row);
+    });
+
+  // Filter banner
+  const fbEl = document.getElementById("filterBanner");
+  if (topicFilter) {
+    fbEl.classList.remove("hidden");
+    document.getElementById("filterBannerText").textContent = `当前筛选考点：${topicFilter}`;
+  } else {
+    fbEl.classList.add("hidden");
+  }
+}
+
+function buildQuestionCard(q) {
+  const r = getRound();
+  const res = r.results[q.id];
+  const ans = getAns(q);
+  const isReview = (studyMode === "review");
+  const showExp = !!res || isReview;
+  const sel = res ? res.sel : (r.drafts[q.id] || []);
+  const elims = r.elims[q.id] || [];
+  const isStar = state.stars.includes(q.id);
+  const hist = getHistoryStats(q.id);
+  const isOverride = !!state.ansOverrides[q.id];
+
+  const card = document.createElement("article");
+  card.className = "card q-card";
+  card.id = "qc_" + q.id;
+  if (q.id === focusQId) card.style.borderColor = "var(--primary)";
+
+  let statusBadge = "";
+  if (res) {
+    if (res.status === "ok") statusBadge = `<span class="badge b-ok">全对</span>`;
+    else if (res.status === "miss") statusBadge = `<span class="badge b-miss">漏选</span>`;
+    else if (res.giveup) statusBadge = `<span class="badge b-err">不会/未答</span>`;
+    else statusBadge = `<span class="badge b-err">错选</span>`;
+  }
+  let histBadge = "";
+  if (hist.consecOk >= 2) histBadge = `<span class="badge b-ok">连对${hist.consecOk}次已掌握</span>`;
+  else if (hist.seq.length) histBadge = `<span class="badge">${hist.seq.join(" → ")}</span>`;
+  if (hist.wrongCnt >= 2) histBadge += `<span class="badge b-err">累计错${hist.wrongCnt}次</span>`;
+
+  const topicHtml = q.topics.map(t => `<span class="badge b-topic" data-topic="${escapeHtml(t)}">#${escapeHtml(t)}</span>`).join("");
+
+  let optsHtml = "";
+  ["A","B","C","D","E"].forEach(k => {
+    if (!q.options[k]) return;
+    const isSel = sel.includes(k);
+    const isAns = ans.includes(k);
+    const isElim = elims.includes(k);
+    let cls = "opt-btn";
+    if (showExp) {
+      if (isAns && (isSel || isReview)) cls += " c-ok";
+      else if (isAns && !isSel) cls += " c-miss";
+      else if (!isAns && isSel) cls += " c-err";
+    } else {
+      if (isSel) cls += " sel";
+    }
+    if (isElim && !showExp) cls += " elim";
+    optsHtml += `
+      <div class="opt-row">
+        <button class="${cls}" data-opt="${k}" ${showExp && !isReview ? "disabled" : ""}>
+          <span class="opt-k">${k}</span>
+          <span class="opt-txt">${escapeHtml(q.options[k])}</span>
+        </button>
+        ${!showExp ? `<button class="elim-btn ${isElim ? "on" : ""}" data-elim="${k}" title="排除选项 (Shift+${k})">✕</button>` : ""}
+      </div>
+    `;
+  });
+
+  let expHtml = "";
+  if (showExp) {
+    const sumCls = res ? res.status : "";
+    const sumTxt = res
+      ? (res.status === "ok" ? "✓ 全对" : (res.status === "miss" ? "△ 漏选（未选全正确答案）" : (res.giveup ? "✗ 不会/直接看答案（已记入错题与重点）" : "✗ 错选（含多选或错项）")))
+      : "背题复盘模式";
+    const cards = ["A","B","C","D","E"].filter(k => q.options[k]).map(k => {
+      const isAns = ans.includes(k);
+      const isSel = sel.includes(k);
+      let badge = "";
+      let cardCls = "exp-card";
+      if (res) {
+        if (isAns && isSel) { badge = `<span class="tag-mini b-ok">已选且正确</span>`; cardCls += " is-ok"; }
+        else if (isAns && !isSel) { badge = `<span class="tag-mini b-miss">你漏选了</span>`; cardCls += " is-miss"; }
+        else if (!isAns && isSel) { badge = `<span class="tag-mini b-err">你误选了</span>`; cardCls += " is-err"; }
+        else { badge = `<span class="tag-mini badge">未选且非答案</span>`; }
+      } else {
+        if (isAns) { badge = `<span class="tag-mini b-ok">标准答案</span>`; cardCls += " is-ok"; }
+      }
+      return `
+        <div class="${cardCls}">
+          <div class="exp-card-head">
+            <span>${k}.</span>
+            ${badge}
+          </div>
+          <div>${escapeHtml(q.explanations[k] || "暂无解析")}</div>
+        </div>
+      `;
+    }).join("");
+
+    const vNote = q.verifyNote ? `<div class="note-box">${escapeHtml(q.verifyNote)}</div>` : "";
+    const tNote = q.textbookNote ? `<div class="tb-box">📘 教材口径提示：${escapeHtml(q.textbookNote)}</div>` : "";
+
+    const curTags = state.errTags[q.id] || [];
+    const tagsHtml = ERR_TAG_OPTIONS.map(tg => `<button class="err-tag ${curTags.includes(tg) ? "on" : ""}" data-etag="${tg}">${tg}</button>`).join("");
+    const noteVal = state.notes[q.id] || "";
+
+    expHtml = `
+      <div class="exp-wrap">
+        <div class="exp-summary ${sumCls}">
+          <span>${sumTxt}</span>
+          <span>标答：<strong>${ans.join("、")}</strong>${isOverride ? "（已手动修改）" : ""} ${res ? `｜ 你的选择：${sel.join("、") || "未选"}` : ""}</span>
+        </div>
+        ${vNote}${tNote}
+        <div class="exp-list">${cards}</div>
+        <div class="meta-editor">
+          <div class="err-tags"><span class="muted">错因标签：</span>${tagsHtml}</div>
+          <textarea data-note="${q.id}" placeholder="跨轮次个人笔记（自动保存）...">${escapeHtml(noteVal)}</textarea>
+        </div>
+      </div>
+    `;
+  }
+
+  card.innerHTML = `
+    <div class="q-head">
+      <div class="badges">
+        <span class="badge">${q.id}</span>
+        <span class="badge ${q.type === "A" ? "b-a" : "b-x"}">${q.type === "A" ? "A型单选" : "X型多选"}</span>
+        ${statusBadge}
+        ${histBadge}
+        ${topicHtml}
+      </div>
+      <div class="row-wrap">
+        <button class="btn" data-edit-ans="${q.id}" title="手动修改本题标答">改标答</button>
+        <button class="btn ${isStar ? "b-star" : ""}" data-star="${q.id}" title="收藏为重点 (F)">${isStar ? "★ 重点" : "☆ 重点"}</button>
+      </div>
+    </div>
+    <div class="q-stem">${q.num}. ${escapeHtml(q.q)}</div>
+    <div class="opts">${optsHtml}</div>
+    ${!showExp ? `
+      <div class="q-foot">
+        <span class="muted">已选：<strong>${sel.length ? [...sel].sort().join("、") : "未选"}</strong></span>
+        <div class="row-wrap">
+          ${studyMode === "quiz" ? `<button class="btn" data-giveup="${q.id}" title="不会做，直接记为错题并查看答案与解析">不会/看答案</button>` : ""}
+          <button class="btn btn-p" data-submit="${q.id}" ${sel.length === 0 ? "disabled" : ""}>提交本题</button>
+        </div>
+      </div>
+    ` : (res ? `
+      <div class="q-foot" style="justify-content:flex-end;">
+        <button class="btn" data-redo="${q.id}">重做本题（本轮）</button>
+      </div>
+    ` : "")}
+    ${expHtml}
+  `;
+
+  // Bind events
+  card.addEventListener("click", () => { focusQId = q.id; });
+  card.querySelectorAll("[data-topic]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const t = b.dataset.topic;
+      topicFilter = (topicFilter === t) ? null : t;
+      renderAll();
+    };
+  });
+  card.querySelectorAll("[data-opt]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      if (res || isReview) return;
+      const k = b.dataset.opt;
+      r.drafts[q.id] = r.drafts[q.id] || [];
+      if (q.type === "A") {
+        r.drafts[q.id] = [k];
+      } else {
+        const s = new Set(r.drafts[q.id]);
+        if (s.has(k)) s.delete(k); else s.add(k);
+        r.drafts[q.id] = Array.from(s).sort();
+      }
+      touchState(); renderAll();
+    };
+  });
+  card.querySelectorAll("[data-elim]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const k = b.dataset.elim;
+      const s = new Set(r.elims[q.id] || []);
+      if (s.has(k)) s.delete(k); else s.add(k);
+      r.elims[q.id] = Array.from(s);
+      touchState(); renderAll();
+    };
+  });
+  const giveupBtn = card.querySelector("[data-giveup]");
+  if (giveupBtn) giveupBtn.onclick = (e) => {
+    e.stopPropagation();
+    giveUpQuestion(q.id);
+  };
+  const subBtn = card.querySelector("[data-submit]");
+  if (subBtn) subBtn.onclick = (e) => {
+    e.stopPropagation();
+    submitQuestion(q.id);
+  };
+  const redoBtn = card.querySelector("[data-redo]");
+  if (redoBtn) redoBtn.onclick = (e) => {
+    e.stopPropagation();
+    delete r.results[q.id];
+    touchState(); renderAll();
+  };
+  card.querySelector("[data-star]").onclick = (e) => {
+    e.stopPropagation();
+    const idx = state.stars.indexOf(q.id);
+    if (idx >= 0) state.stars.splice(idx, 1); else state.stars.push(q.id);
+    touchState(); renderAll();
+  };
+  card.querySelector("[data-edit-ans]").onclick = (e) => {
+    e.stopPropagation();
+    openEditAnsModal(q);
+  };
+  card.querySelectorAll("[data-etag]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const tg = b.dataset.etag;
+      const s = new Set(state.errTags[q.id] || []);
+      if (s.has(tg)) s.delete(tg); else s.add(tg);
+      state.errTags[q.id] = Array.from(s);
+      touchState(); renderAll();
+    };
+  });
+  const ta = card.querySelector("[data-note]");
+  if (ta) {
+    ta.oninput = () => {
+      state.notes[q.id] = ta.value;
+      touchState();
+    };
+  }
+  return card;
+}
+
+function giveUpQuestion(qid) {
+  const r = getRound();
+  const q = QUESTIONS.find(x => x.id === qid);
+  if (!q || r.results[qid]) return;
+  r.results[qid] = {
+    sel: [],
+    status: "err",
+    giveup: true,
+    ts: Date.now()
+  };
+  delete r.drafts[qid];
+  r.updatedAt = Date.now();
+  touchState();
+  renderAll();
+}
+
+function submitQuestion(qid) {
+  const r = getRound();
+  const q = QUESTIONS.find(x => x.id === qid);
+  if (!q) return;
+  const picked = r.drafts[qid] || [];
+  if (picked.length === 0) return;
+  r.results[qid] = {
+    sel: [...picked].sort(),
+    status: gradeQuestion(q, picked),
+    ts: Date.now()
+  };
+  delete r.drafts[qid];
+  r.updatedAt = Date.now();
+  touchState();
+  renderAll();
+}
+
+function renderMainArea() {
+  const qa = document.getElementById("quizArea");
+  const sa = document.getElementById("studyArea");
+  const sn = document.getElementById("singleNav");
+
+  if (studyMode === "terms" || studyMode === "essay") {
+    qa.classList.add("hidden"); sn.classList.add("hidden");
+    sa.classList.remove("hidden");
+    const items = studyMode === "terms" ? TERMS : ESSAYS;
+    sa.innerHTML = `<strong style="display:block;margin-bottom:10px;">${studyMode === "terms" ? "一、名词解释（10 题）" : "三、问答题（4 题）"}</strong>` +
+      items.map((it, idx) => `<div class="study-item"><div class="study-q">${idx + 1}. ${escapeHtml(it.t || it.term || it.q || "")}</div><div class="study-a">${escapeHtml(it.a || it.answer || "")}</div></div>`).join("");
+    return;
+  }
+
+  sa.classList.add("hidden");
+  qa.classList.remove("hidden");
+  qa.innerHTML = "";
+  const list = getVisibleQuestions();
+
+  if (list.length === 0) {
+    qa.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);padding:32px;">当前筛选/模式下暂无题目</div>`;
+    sn.classList.add("hidden");
+    return;
+  }
+
+  if (viewMode === "single") {
+    sn.classList.remove("hidden");
+    let idx = list.findIndex(q => q.id === focusQId);
+    if (idx < 0) { idx = 0; focusQId = list[0].id; }
+    qa.appendChild(buildQuestionCard(list[idx]));
+    document.getElementById("singlePos").textContent = `${idx + 1} / ${list.length}`;
+    document.getElementById("btnPrev").disabled = idx === 0;
+    document.getElementById("btnNext").disabled = idx === list.length - 1;
+  } else {
+    sn.classList.add("hidden");
+    list.forEach(q => qa.appendChild(buildQuestionCard(q)));
+  }
+}
+
+function renderAll() {
+  document.querySelectorAll("#modeSeg [data-mode]").forEach(b => {
+    b.classList.toggle("btn-active", b.dataset.mode === studyMode);
+  });
+  document.getElementById("btnViewToggle").textContent = viewMode === "list" ? "切换单题专注" : "切换整卷列表";
+  renderTopStats();
+  renderMainArea();
+}
+
+function setMode(m) {
+  studyMode = m;
+  renderAll();
+}
+
+// =========================================================================
+// 5. 交互事件与弹窗逻辑
+// =========================================================================
+document.getElementById("btnTheme").onclick = () => {
+  state.theme = state.theme === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", state.theme);
+  touchState();
+};
+
+document.getElementById("modeSeg").onclick = (e) => {
+  const b = e.target.closest("[data-mode]");
+  if (b) setMode(b.dataset.mode);
+};
+
+document.getElementById("btnViewToggle").onclick = () => {
+  viewMode = viewMode === "list" ? "single" : "list";
+  renderAll();
+};
+
+document.getElementById("btnPanelStats").onclick = () => {
+  document.getElementById("statsPanel").classList.toggle("hidden");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
+document.getElementById("btnCloseStats").onclick = () => {
+  document.getElementById("statsPanel").classList.add("hidden");
+};
+document.getElementById("btnClearFilter").onclick = () => {
+  topicFilter = null; renderAll();
+};
+
+document.getElementById("gridFilter").onclick = (e) => {
+  const b = e.target.closest("[data-gf]");
+  if (!b) return;
+  gridFilter = b.dataset.gf;
+  document.querySelectorAll("#gridFilter [data-gf]").forEach(x => x.classList.toggle("btn-active", x === b));
+  renderTopStats();
+};
+
+document.getElementById("btnSubmitAll").onclick = () => {
+  const r = getRound();
+  let count = 0;
+  r.poolIds.forEach(id => {
+    if (!r.results[id] && r.drafts[id] && r.drafts[id].length > 0) {
+      const q = QUESTIONS.find(x => x.id === id);
+      r.results[id] = { sel: [...r.drafts[id]].sort(), status: gradeQuestion(q, r.drafts[id]), ts: Date.now() };
+      delete r.drafts[id];
+      count++;
+    }
+  });
+  if (count > 0) { touchState(); renderAll(); }
+  else alert("当前没有已勾选但未提交的题目。");
+};
+
+document.getElementById("btnPrev").onclick = () => {
+  const list = getVisibleQuestions();
+  const idx = list.findIndex(q => q.id === focusQId);
+  if (idx > 0) { focusQId = list[idx - 1].id; renderAll(); window.scrollTo(0, 0); }
+};
+document.getElementById("btnNext").onclick = () => {
+  const list = getVisibleQuestions();
+  const idx = list.findIndex(q => q.id === focusQId);
+  if (idx < list.length - 1) { focusQId = list[idx + 1].id; renderAll(); window.scrollTo(0, 0); }
+};
+
+// Modals open/close
+document.querySelectorAll("[data-close]").forEach(b => {
+  b.onclick = () => document.getElementById(b.dataset.close).classList.remove("open");
+});
+document.querySelectorAll(".modal-bg").forEach(bg => {
+  bg.addEventListener("click", (e) => { if (e.target === bg) bg.classList.remove("open"); });
+});
+
+// New Round
+document.getElementById("btnNewRound").onclick = () => {
+  document.getElementById("newRoundModal").classList.add("open");
+};
+document.getElementById("btnConfirmNewRound").onclick = () => {
+  const scope = document.querySelector('input[name="rscope"]:checked').value;
+  let ids = QUESTIONS.map(q => q.id);
+  if (scope === "wrong") {
+    ids = QUESTIONS.filter(q => getHistoryStats(q.id).wrongCnt > 0).map(q => q.id);
+  } else if (scope === "x_miss_err") {
+    ids = QUESTIONS.filter(q => q.type === "X" && getHistoryStats(q.id).wrongCnt > 0).map(q => q.id);
+  } else if (scope === "star") {
+    ids = QUESTIONS.filter(q => state.stars.includes(q.id)).map(q => q.id);
+  } else if (scope === "smart") {
+    ids = QUESTIONS.filter(q => {
+      const h = getHistoryStats(q.id);
+      return h.wrongCnt > 0 || state.stars.includes(q.id) || h.consecOk < 2;
+    }).map(q => q.id);
+  }
+  if (ids.length === 0) {
+    alert("该筛选范围内暂时没有符合条件的题目，请换个范围。");
+    return;
+  }
+  const n = state.rounds.length + 1;
+  const nr = makeRound("r" + Date.now(), `第 ${n} 轮`, ids);
+  state.rounds.push(nr);
+  state.activeRoundId = nr.id;
+  focusQId = ids[0];
+  studyMode = "quiz";
+  document.getElementById("newRoundModal").classList.remove("open");
+  touchState(); renderAll(); window.scrollTo(0, 0);
+};
+
+// Edit Single Answer
+function openEditAnsModal(q) {
+  editTargetQId = q.id;
+  document.getElementById("editAnsTitle").textContent = `修改 ${q.id} 标答（${q.type === "A" ? "单选" : "多选"}）`;
+  const cur = getAns(q);
+  const box = document.getElementById("editAnsChecks");
+  box.innerHTML = ["A","B","C","D","E"].filter(k => q.options[k]).map(k => `
+    <label class="round-chip"><input type="${q.type === "A" ? "radio" : "checkbox"}" name="edans" value="${k}" ${cur.includes(k) ? "checked" : ""}> ${k}</label>
+  `).join("");
+  document.getElementById("editAnsModal").classList.add("open");
+}
+document.getElementById("btnSaveSingleAns").onclick = () => {
+  const picked = Array.from(document.querySelectorAll('input[name="edans"]:checked')).map(x => x.value).sort();
+  if (!picked.length) return alert("请至少勾选 1 个正确选项。");
+  state.ansOverrides[editTargetQId] = picked;
+  regradeAll();
+  document.getElementById("editAnsModal").classList.remove("open");
+  touchState(); renderAll();
+};
+
+// Backup / Bulk Answers / Markdown / Clear
+document.getElementById("btnPanelBackup").onclick = () => {
+  document.getElementById("backupModal").classList.add("open");
+};
+document.getElementById("btnExportJson").onclick = () => {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `${STORAGE_KEY}_backup.json`;
+  a.click();
+};
+document.getElementById("importJsonFile").onchange = (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    try {
+      const p = JSON.parse(rd.result);
+      if (!p || !Array.isArray(p.rounds)) throw new Error("格式无效");
+      state = p;
+      regradeAll();
+      touchState(); renderAll();
+      alert("导入成功！");
+    } catch (err) {
+      alert("导入失败：" + err.message);
+    }
+  };
+  rd.readAsText(file);
+};
+document.getElementById("btnApplyBulkAns").onclick = () => {
+  const raw = document.getElementById("bulkAnsInput").value.trim();
+  const tokens = raw.split(/\s+/).filter(Boolean);
+  let ok = 0;
+  tokens.forEach(tok => {
+    const m = tok.match(/^([AX]\d+)[:=：]([A-E]+)$/i);
+    if (m) {
+      const id = m[1].toUpperCase();
+      const q = QUESTIONS.find(x => x.id === id);
+      if (q) {
+        state.ansOverrides[id] = Array.from(new Set(m[2].toUpperCase().split(""))).sort();
+        ok++;
+      }
+    }
+  });
+  regradeAll();
+  touchState(); renderAll();
+  document.getElementById("bulkAnsMsg").textContent = `已更新 ${ok} 题标答`;
+};
+document.getElementById("btnResetAnsOverrides").onclick = () => {
+  state.ansOverrides = {};
+  regradeAll();
+  touchState(); renderAll();
+  document.getElementById("bulkAnsMsg").textContent = "已恢复默认标答";
+};
+
+document.getElementById("btnGenMd").onclick = () => {
+  const lines = [`# 免疫-6章-细胞因子、分化抗原和黏附分子 · 复盘报告`, ""];
+  lines.push("## 各轮战绩");
+  state.rounds.forEach(r => {
+    const d = r.poolIds.filter(id => r.results[id]);
+    const ok = d.filter(id => r.results[id].status === "ok").length;
+    lines.push(`- ${r.name}：${d.length}/${r.poolIds.length} 题，全对 ${ok}（${d.length ? Math.round(ok/d.length*100) : 0}%）`);
+  });
+  lines.push("", "## 错题 / 漏选 / 重点题汇总");
+  QUESTIONS.forEach(q => {
+    const h = getHistoryStats(q.id);
+    const st = state.stars.includes(q.id);
+    const note = state.notes[q.id] || "";
+    const tags = (state.errTags[q.id] || []).join("、");
+    if (h.wrongCnt > 0 || st || note) {
+      lines.push(`- **${q.id}** ${q.q}｜标答：**${getAns(q).join("")}**｜${h.seq.join(" → ") || "未做"}${st ? " ★重点" : ""}${tags ? `｜错因：${tags}` : ""}${note ? `\n  笔记：${note}` : ""}`);
+    }
+  });
+  const md = lines.join("\n");
+  const ta = document.getElementById("mdPreview");
+  ta.value = md; ta.classList.remove("hidden");
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(md).then(() => alert("已复制 Markdown 复盘报告到剪贴板！")).catch(() => { ta.select(); });
+  } else {
+    ta.select();
+  }
+};
+
+document.getElementById("btnAskClear").onclick = () => {
+  document.getElementById("clearConfirmModal").classList.add("open");
+};
+document.getElementById("btnDoClear").onclick = () => {
+  state = emptyState();
+  touchState();
+  document.getElementById("clearConfirmModal").classList.remove("open");
+  document.getElementById("backupModal").classList.remove("open");
+  focusQId = QUESTIONS[0].id;
+  renderAll();
+};
+
+// Sync Pill & Auth Modal
+document.getElementById("syncPill").onclick = () => {
+  if (fb.user) pullCloud();
+  else openAuthModal();
+};
+document.getElementById("btnAuth").onclick = openAuthModal;
+let authMode = "login";
+function setAuthMode(mode) {
+  authMode = mode;
+  document.getElementById("authErr").classList.add("hidden");
+  document.getElementById("authOk").classList.add("hidden");
+  document.getElementById("tabLogin").classList.toggle("btn-active", mode === "login");
+  document.getElementById("tabSignup").classList.toggle("btn-active", mode === "signup");
+  document.getElementById("authResetRow").classList.toggle("hidden", mode !== "login");
+  document.getElementById("btnLoginSubmit").textContent = mode === "login" ? "登录同步" : "注册并登录";
+  document.getElementById("authPass").setAttribute("autocomplete", mode === "login" ? "current-password" : "new-password");
+}
+function formatAuthErr(err) {
+  const map = {
+    "auth/invalid-credential": "邮箱或密码不正确，请检查后再试。",
+    "auth/user-not-found": "该邮箱尚未注册，请切换到「注册新账号」。",
+    "auth/wrong-password": "密码不正确，如忘记可点下方重置密码。",
+    "auth/email-already-in-use": "该邮箱已经注册过，请直接切换到「登录」。",
+    "auth/weak-password": "密码至少需要 6 位。",
+    "auth/invalid-email": "邮箱格式不正确。",
+    "auth/too-many-requests": "操作太频繁，请稍后再试。"
+  };
+  return map[err && err.code] || (err && (err.message || err.code)) || "未知错误";
+}
+document.getElementById("tabLogin").onclick = () => setAuthMode("login");
+document.getElementById("tabSignup").onclick = () => setAuthMode("signup");
+document.getElementById("btnResetPass").onclick = async () => {
+  const errEl = document.getElementById("authErr");
+  const okEl = document.getElementById("authOk");
+  errEl.classList.add("hidden"); okEl.classList.add("hidden");
+  if (!fb.ready) {
+    errEl.textContent = "当前环境无法连接云端，请检查网络后再试。";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  const email = document.getElementById("authEmail").value.trim();
+  if (!email) {
+    errEl.textContent = "请先在上方填写你的邮箱地址。";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  try {
+    await fb.fns.sendPasswordResetEmail(fb.auth, email);
+    okEl.textContent = "重置密码邮件已发送至 " + email + "（请留意垃圾箱）。";
+    okEl.classList.remove("hidden");
+  } catch (err) {
+    errEl.textContent = "发送失败：" + formatAuthErr(err);
+    errEl.classList.remove("hidden");
+  }
+};
+function openAuthModal() {
+  document.getElementById("authErr").classList.add("hidden");
+  document.getElementById("authOk").classList.add("hidden");
+  if (fb.user) {
+    document.getElementById("authTabs").classList.add("hidden");
+    document.getElementById("authForm").classList.add("hidden");
+    document.getElementById("authSignedIn").classList.remove("hidden");
+    document.getElementById("authUserLabel").textContent = fb.user.email || fb.user.uid;
+  } else {
+    setAuthMode("login");
+    document.getElementById("authTabs").classList.remove("hidden");
+    document.getElementById("authForm").classList.remove("hidden");
+    document.getElementById("authSignedIn").classList.add("hidden");
+  }
+  document.getElementById("authModal").classList.add("open");
+}
+document.getElementById("authForm").onsubmit = async (e) => {
+  e.preventDefault();
+  const errEl = document.getElementById("authErr");
+  const okEl = document.getElementById("authOk");
+  errEl.classList.add("hidden"); okEl.classList.add("hidden");
+  if (!fb.ready) {
+    errEl.textContent = "当前环境无法连接 Firebase 云端（离线或网络受限），已自动使用本地存储模式。";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  const email = document.getElementById("authEmail").value.trim();
+  const pass = document.getElementById("authPass").value;
+  const btn = document.getElementById("btnLoginSubmit");
+  btn.disabled = true; btn.textContent = authMode === "login" ? "登录中..." : "注册中...";
+  try {
+    if (authMode === "login") {
+      await fb.fns.signInWithEmailAndPassword(fb.auth, email, pass);
+    } else {
+      await fb.fns.createUserWithEmailAndPassword(fb.auth, email, pass);
+    }
+    document.getElementById("authPass").value = "";
+    document.getElementById("authModal").classList.remove("open");
+  } catch (err) {
+    errEl.textContent = (authMode === "login" ? "登录失败：" : "注册失败：") + formatAuthErr(err);
+    errEl.classList.remove("hidden");
+  } finally {
+    btn.disabled = false; btn.textContent = authMode === "login" ? "登录同步" : "注册并登录";
+  }
+};
+document.getElementById("btnLogout").onclick = async () => {
+  if (fb.ready) await fb.fns.signOut(fb.auth);
+  document.getElementById("authModal").classList.remove("open");
+};
+
+// Desktop Shortcuts
+window.addEventListener("keydown", (e) => {
+  if (document.querySelector(".modal-bg.open")) return;
+  if (["INPUT","TEXTAREA","SELECT"].includes(e.target.tagName)) return;
+  if (studyMode === "terms" || studyMode === "essay") return;
+  const q = QUESTIONS.find(x => x.id === focusQId);
+  if (!q) return;
+  const r = getRound();
+  const k = e.key.toUpperCase();
+  if (["A","B","C","D","E"].includes(k) && q.options[k]) {
+    if (e.shiftKey) {
+      if (!r.results[q.id]) {
+        const s = new Set(r.elims[q.id] || []);
+        if (s.has(k)) s.delete(k); else s.add(k);
+        r.elims[q.id] = Array.from(s);
+        touchState(); renderAll();
+      }
+    } else if (!r.results[q.id] && studyMode !== "review") {
+      r.drafts[q.id] = r.drafts[q.id] || [];
+      if (q.type === "A") r.drafts[q.id] = [k];
+      else {
+        const s = new Set(r.drafts[q.id]);
+        if (s.has(k)) s.delete(k); else s.add(k);
+        r.drafts[q.id] = Array.from(s).sort();
+      }
+      touchState(); renderAll();
+    }
+  } else if (k === "F") {
+    const idx = state.stars.indexOf(q.id);
+    if (idx >= 0) state.stars.splice(idx, 1); else state.stars.push(q.id);
+    touchState(); renderAll();
+  } else if (e.key === "Enter") {
+    if (!r.results[q.id] && (r.drafts[q.id] || []).length) submitQuestion(q.id);
+    else if (viewMode === "single") document.getElementById("btnNext").click();
+  } else if (e.key === "ArrowLeft") {
+    const list = getVisibleQuestions();
+    const idx = list.findIndex(x => x.id === focusQId);
+    if (idx > 0) { focusQId = list[idx-1].id; renderAll(); }
+  } else if (e.key === "ArrowRight") {
+    const list = getVisibleQuestions();
+    const idx = list.findIndex(x => x.id === focusQId);
+    if (idx < list.length - 1) { focusQId = list[idx+1].id; renderAll(); }
+  }
+});
+
+// =========================================================================
+// 6. 首屏立即同步渲染 + 后台非阻塞启动云端同步
+// =========================================================================
+renderAll();
+setTimeout(initFirebaseBackground, 50);
+</script>
+</body>
+</html>
