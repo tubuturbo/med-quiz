@@ -1,0 +1,3900 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="免疫-10章-抗原提呈细胞">
+<title>免疫-10章-抗原提呈细胞</title>
+<style>
+:root {
+  --bg: #f3f5f9;
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+  --surface-3: #eef2f7;
+  --border: #dfe5ee;
+  --text: #16202e;
+  --muted: #64748b;
+  --primary: #2563eb;
+  --primary-h: #1d4ed8;
+  --primary-soft: #eff6ff;
+  --ok: #15803d;
+  --ok-bg: #dcfce7;
+  --ok-bd: #86efac;
+  --miss: #b45309;
+  --miss-bg: #fef3c7;
+  --miss-bd: #fcd34d;
+  --err: #b91c1c;
+  --err-bg: #fee2e2;
+  --err-bd: #fca5a5;
+  --star: #ca8a04;
+  --star-bg: #fef9c3;
+  --info: #1d4ed8;
+  --info-bg: #dbeafe;
+  --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+  --r: 12px;
+  --rs: 8px;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+}
+[data-theme="dark"] {
+  --bg: #0f141c;
+  --surface: #171f2b;
+  --surface-2: #1c2635;
+  --surface-3: #222e40;
+  --border: #2c3a4f;
+  --text: #e6ecf5;
+  --muted: #93a4bc;
+  --primary: #3b82f6;
+  --primary-h: #60a5fa;
+  --primary-soft: #172a4a;
+  --ok: #4ade80;
+  --ok-bg: #112e1d;
+  --ok-bd: #1f5c37;
+  --miss: #fbbf24;
+  --miss-bg: #31250c;
+  --miss-bd: #6b4e16;
+  --err: #f87171;
+  --err-bg: #36171a;
+  --err-bd: #70292f;
+  --star: #facc15;
+  --star-bg: #332a0c;
+  --info: #60a5fa;
+  --info-bg: #162b4d;
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  font-size: 14px;
+  padding-bottom: calc(36px + env(safe-area-inset-bottom));
+}
+.topbar {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding-top: env(safe-area-inset-top);
+}
+.topbar-in {
+  max-width: 1020px; margin: 0 auto;
+  padding: 8px 14px 6px;
+}
+.top-row1 {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+}
+.brand-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+.title { font-size: 15px; font-weight: 700; white-space: nowrap; }
+.sync-pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 11px; color: var(--muted);
+  background: var(--surface-3); border: 1px solid var(--border);
+  padding: 2px 9px; border-radius: 999px; cursor: pointer;
+  white-space: nowrap;
+}
+.sync-pill.ok { color: var(--ok); border-color: var(--ok-bd); background: var(--ok-bg); }
+.sync-pill.err { color: var(--err); border-color: var(--err-bd); background: var(--err-bg); }
+.sync-pill.syncing { color: var(--miss); border-color: var(--miss-bd); background: var(--miss-bg); }
+.top-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.prog-track {
+  height: 4px; background: var(--surface-3); border-radius: 99px;
+  overflow: hidden; margin: 7px 0 6px;
+}
+.prog-fill {
+  height: 100%; background: var(--primary); width: 0%; transition: width .2s;
+}
+.top-row2 {
+  display: flex; flex-direction: column; align-items: stretch; gap: 6px;
+}
+.top-subrow {
+  display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
+}
+.seg { display: contents; }
+.top-row2 .btn { padding: 4px 8px; font-size: 12px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  padding: 5px 10px; border-radius: var(--rs);
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--text); font-size: 12px; font-weight: 600;
+  cursor: pointer; font-family: inherit; white-space: nowrap;
+  transition: background .12s, border-color .12s;
+}
+.btn:hover:not(:disabled) { background: var(--surface-3); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn-p { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn-p:hover:not(:disabled) { background: var(--primary-h); }
+.btn-d { color: var(--err); border-color: var(--err-bd); background: var(--err-bg); }
+.btn-active { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn-icon { padding: 5px 7px; }
+.container { max-width: 1020px; margin: 0 auto; padding: 14px; display: flex; flex-direction: column; gap: 14px; }
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); box-shadow: var(--shadow); padding: 16px;
+}
+.q-card { padding: 16px; }
+.q-head {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 8px; margin-bottom: 8px; flex-wrap: wrap;
+}
+.badges { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.badge {
+  font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+  background: var(--surface-3); color: var(--muted); border: 1px solid var(--border);
+}
+.b-a { background: var(--info-bg); color: var(--info); border-color: transparent; }
+.b-b { background: #e0f2fe; color: #0369a1; border-color: transparent; }
+[data-theme="dark"] .b-b { background: #0c2d48; color: #38bdf8; }
+.blank-ans { color: var(--primary); font-weight: 700; padding: 0 3px; border-bottom: 1.5px solid var(--primary); }
+.blank-ans.masked { background: var(--primary-soft); color: transparent; border-radius: 4px; user-select: none; }
+.study-head-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.b-x { background: #ede9fe; color: #6d28d9; border-color: transparent; }
+[data-theme="dark"] .b-x { background: #2e1d52; color: #c4b5fd; }
+.b-ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+.b-miss { background: var(--miss-bg); color: var(--miss); border-color: var(--miss-bd); }
+.b-err { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); }
+.b-star { background: var(--star-bg); color: var(--star); border-color: var(--miss-bd); }
+.b-topic { font-weight: 500; cursor: pointer; }
+.b-topic:hover { border-color: var(--primary); color: var(--primary); }
+.q-stem { font-size: 16px; font-weight: 600; margin: 4px 0 12px; line-height: 1.5; }
+.opts { display: flex; flex-direction: column; gap: 8px; }
+.opt-row { display: flex; align-items: stretch; gap: 6px; }
+.opt-btn {
+  flex: 1; text-align: left; display: flex; align-items: flex-start; gap: 10px;
+  padding: 10px 12px; border-radius: var(--rs);
+  border: 1.5px solid var(--border); background: var(--surface);
+  color: var(--text); font-size: 14px; line-height: 1.45;
+  cursor: pointer; font-family: inherit;
+}
+.opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--surface-2); }
+.opt-btn.sel { border-color: var(--primary); background: var(--primary-soft); }
+.opt-btn.elim .opt-txt { text-decoration: line-through; opacity: .45; }
+.opt-btn.c-ok { border-color: var(--ok-bd); background: var(--ok-bg); }
+.opt-btn.c-err { border-color: var(--err-bd); background: var(--err-bg); }
+.opt-btn.c-miss { border-color: var(--miss-bd); background: var(--miss-bg); border-style: dashed; }
+.opt-k {
+  width: 24px; height: 24px; border-radius: 6px; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700;
+  background: var(--surface-3); border: 1px solid var(--border); color: var(--text);
+}
+.opt-btn.sel .opt-k { background: var(--primary); color: #fff; border-color: var(--primary); }
+.opt-btn.c-ok .opt-k { background: var(--ok); color: #fff; border-color: var(--ok); }
+.opt-btn.c-err .opt-k { background: var(--err); color: #fff; border-color: var(--err); }
+.opt-btn.c-miss .opt-k { background: var(--miss); color: #fff; border-color: var(--miss); }
+.elim-btn {
+  width: 34px; border-radius: var(--rs); border: 1px solid var(--border);
+  background: var(--surface-2); color: var(--muted); cursor: pointer;
+  font-size: 12px; font-weight: 700; flex-shrink: 0;
+}
+.elim-btn.on { background: var(--surface-3); color: var(--text); border-color: var(--muted); }
+.q-foot {
+  margin-top: 12px; display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; flex-wrap: wrap;
+}
+.exp-wrap {
+  margin-top: 14px; border-top: 1px dashed var(--border); padding-top: 12px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.exp-summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  padding: 8px 12px; border-radius: var(--rs); font-size: 13px; font-weight: 600;
+  background: var(--surface-2); border: 1px solid var(--border);
+}
+.exp-summary.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+.exp-summary.miss { background: var(--miss-bg); color: var(--miss); border-color: var(--miss-bd); }
+.exp-summary.err { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); }
+.note-box {
+  font-size: 12px; padding: 8px 10px; border-radius: var(--rs);
+  background: var(--miss-bg); color: var(--miss); border: 1px solid var(--miss-bd);
+}
+.tb-box {
+  font-size: 12px; padding: 8px 10px; border-radius: var(--rs);
+  background: var(--info-bg); color: var(--info); border: 1px solid var(--border);
+}
+.exp-list { display: flex; flex-direction: column; gap: 6px; }
+.exp-card {
+  padding: 9px 11px; border-radius: var(--rs);
+  border: 1px solid var(--border); background: var(--surface-2);
+  font-size: 13px; line-height: 1.5;
+}
+.exp-card.is-ok { border-left: 4px solid var(--ok); }
+.exp-card.is-err { border-left: 4px solid var(--err); }
+.exp-card.is-miss { border-left: 4px solid var(--miss); }
+.exp-card-head {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 3px; font-weight: 700;
+}
+.tag-mini {
+  font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 99px;
+}
+.meta-editor {
+  margin-top: 8px; padding: 10px; border-radius: var(--rs);
+  background: var(--surface-2); border: 1px solid var(--border);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.err-tags { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.err-tag {
+  font-size: 11px; padding: 3px 8px; border-radius: 99px;
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--muted); cursor: pointer;
+}
+.err-tag.on { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); font-weight: 700; }
+textarea, input[type="text"], input[type="email"], input[type="password"], select {
+  font-family: inherit; font-size: 13px; color: var(--text);
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--rs); padding: 7px 10px;
+}
+textarea { width: 100%; resize: vertical; min-height: 54px; }
+.grid-nav {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 6px;
+}
+.cell {
+  height: 36px; border-radius: 7px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); font-size: 11px; font-weight: 700;
+  cursor: pointer; position: relative; display: flex; align-items: center; justify-content: center;
+}
+.cell.cur { outline: 2px solid var(--primary); outline-offset: 1px; }
+.cell.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+.cell.miss { background: var(--miss-bg); color: var(--miss); border-color: var(--miss-bd); }
+.cell.err { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); }
+.cell.star::after {
+  content: "★"; position: absolute; top: -4px; right: 1px; font-size: 9px; color: var(--star);
+}
+.stats-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px;
+}
+.stat-box {
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: var(--rs); padding: 8px 10px; text-align: center;
+}
+.stat-v { font-size: 18px; font-weight: 700; }
+.stat-l { font-size: 11px; color: var(--muted); }
+.topic-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 6px 8px; border-radius: var(--rs); border: 1px solid var(--border);
+  background: var(--surface-2); font-size: 12px; cursor: pointer;
+}
+.topic-row:hover { border-color: var(--primary); }
+.round-chip {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px;
+  border-radius: var(--rs); border: 1px solid var(--border); background: var(--surface-2);
+  font-size: 12px; cursor: pointer;
+}
+.round-chip.active { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); font-weight: 700; }
+.single-nav {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 14px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r);
+}
+.study-item {
+  border: 1px solid var(--border); border-radius: var(--rs);
+  padding: 12px; background: var(--surface-2); margin-bottom: 8px;
+}
+.study-q { font-weight: 700; font-size: 14px; margin-bottom: 6px; }
+.study-a { font-size: 13px; white-space: pre-line; color: var(--text); }
+.modal-bg {
+  position: fixed; inset: 0; background: rgba(0, 0, 0, 0.5);
+  display: none; align-items: center; justify-content: center; padding: 14px; z-index: 100;
+}
+.modal-bg.open { display: flex; }
+.modal {
+  width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 18px; box-shadow: 0 20px 50px rgba(0,0,0,0.28);
+}
+.modal h3 { margin: 0 0 8px; font-size: 16px; }
+.modal-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+.hidden { display: none !important; }
+.muted { color: var(--muted); font-size: 12px; }
+.row-wrap { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+@media (max-width: 640px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .q-stem { font-size: 15px; }
+  .opt-btn { font-size: 13.5px; padding: 9px 10px; }
+  .card, .q-card { padding: 12px; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="top-row1">
+      <div class="brand-wrap">
+        <a class="btn" href="./index.html" style="text-decoration:none;padding:4px 9px;font-size:12px;" title="返回刷题总目录">← 目录</a>
+        <span class="title">免疫-10章-抗原提呈细胞</span>
+        <span class="sync-pill" id="syncPill" title="点击重试同步或查看状态">📱 已暂存本地</span>
+        <span class="badge" id="roundBadge">第 1 轮 · 0/79</span>
+      </div>
+      <div class="top-actions">
+        <button class="btn btn-icon" id="btnTheme" title="切换浅色/深色模式" aria-label="切换主题">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <button class="btn" id="btnAuth">云端登录</button>
+      </div>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+    <div class="top-row2">
+      <div class="top-subrow">
+        <button class="btn" id="btnPanelStats" style="border-color:var(--primary);color:var(--primary);">题卡</button>
+        <div class="seg" id="modeSeg">
+          <button class="btn btn-active" data-mode="quiz">刷题</button>
+          <button class="btn" data-mode="review">背题复盘</button>
+          <button class="btn" data-mode="focus">错题与重点</button>
+          <button class="btn" data-mode="terms">名解(9)</button>
+          <button class="btn" data-mode="essay">问答(5)</button>
+        </div>
+      </div>
+      <div class="top-subrow">
+        <button class="btn btn-p" id="btnNewRound">+ 新一轮</button>
+        <button class="btn" id="btnSubmitAll">整卷交卷</button>
+        <button class="btn" id="btnViewToggle">切换单题专注</button>
+        <button class="btn" id="btnPanelBackup">备份/数据</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- Collapsible Filter Banner -->
+  <div class="card hidden" id="filterBanner" style="padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+    <span id="filterBannerText" style="font-size:13px;font-weight:600;"></span>
+    <button class="btn" id="btnClearFilter">清除筛选</button>
+  </div>
+
+  <!-- Stats & Navigation Grid Panel -->
+  <section class="card" id="statsPanel">
+    <div class="row-wrap" style="justify-content:space-between;margin-bottom:10px;">
+      <strong>轮次对比与历史快照</strong>
+      <button class="btn" id="btnCloseStats">收起</button>
+    </div>
+    <div class="row-wrap" id="roundsBar" style="margin-bottom:12px;"></div>
+    <div class="stats-grid">
+      <div class="stat-box"><div class="stat-v" id="stDone">0/79</div><div class="stat-l">本轮已交</div></div>
+      <div class="stat-box"><div class="stat-v" id="stAcc">-</div><div class="stat-l">本轮全对率</div></div>
+      <div class="stat-box"><div class="stat-v" id="stMiss" style="color:var(--miss);">0</div><div class="stat-l">漏选(X型)</div></div>
+      <div class="stat-box"><div class="stat-v" id="stErr" style="color:var(--err);">0</div><div class="stat-l">错选/多选</div></div>
+    </div>
+    <div style="margin-bottom:10px;">
+      <div class="row-wrap" style="justify-content:space-between;margin-bottom:6px;">
+        <strong style="font-size:13px;">题卡导航宫格（点击跳题）</strong>
+        <div class="row-wrap" id="gridFilter">
+          <button class="btn btn-active" data-gf="all">全部</button>
+          <button class="btn" data-gf="A">A型</button>
+          <button class="btn" data-gf="X">X型</button>
+          <button class="btn" data-gf="unanswered">未做</button>
+          <button class="btn" data-gf="wrong">错/漏</button>
+          <button class="btn" data-gf="star">重点</button>
+        </div>
+      </div>
+      <div class="grid-nav" id="gridNav"></div>
+    </div>
+    <div>
+      <strong style="font-size:13px;display:block;margin-bottom:6px;">考点薄弱分析（点击筛选该考点题目）</strong>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px;" id="topicStats"></div>
+    </div>
+  </section>
+
+  <!-- Quiz / Review Container -->
+  <div id="quizArea" style="display:flex;flex-direction:column;gap:12px;"></div>
+
+  <!-- Single View Footer Nav -->
+  <div class="single-nav hidden" id="singleNav">
+    <button class="btn" id="btnPrev">← 上一题</button>
+    <span class="muted" id="singlePos" style="font-weight:700;">1 / 79</span>
+    <button class="btn btn-p" id="btnNext">下一题 →</button>
+  </div>
+
+  <!-- Study Area (名词解释 & 问答题) -->
+  <section class="card hidden" id="studyArea"></section>
+
+  <div class="muted" style="text-align:center;padding:6px 0;">
+    快捷键：<code>A–E</code> 选择 · <code>Shift+A–E</code> 排除 · <code>Enter</code> 提交/下一题 · <code>←/→</code> 切题 · <code>F</code> 标为重点
+  </div>
+</main>
+
+<!-- Modal: Start New Round -->
+<div class="modal-bg" id="newRoundModal">
+  <div class="modal">
+    <h3>开启新一轮复习（保留全部历史记录）</h3>
+    <p class="muted">之前各轮的作答、正确率快照、错因与笔记都会完整保留。请选择本轮刷题范围：</p>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;" id="scopeOpts">
+      <label class="round-chip"><input type="radio" name="rscope" value="all" checked> 全卷重刷（79 题）</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="wrong"> 仅刷错题（历史错过或上一轮未全对）</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="x_miss_err"> 仅刷 X 型漏选或错选题</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="star"> 仅刷重点收藏题</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="smart"> 智能复盘池（错题 + 重点 + 尚未连对2次）</label>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" data-close="newRoundModal">取消</button>
+      <button class="btn btn-p" id="btnConfirmNewRound">开始新轮次</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Backup / Data / Bulk Answer / Clear -->
+<div class="modal-bg" id="backupModal">
+  <div class="modal">
+    <h3>备份、标答校对与数据管理</h3>
+    <div style="display:flex;flex-direction:column;gap:12px;margin-top:10px;">
+      <div style="padding:10px;border:1px solid var(--border);border-radius:var(--rs);background:var(--surface-2);">
+        <strong style="font-size:13px;">进度备份（JSON）</strong>
+        <div class="row-wrap" style="margin-top:8px;">
+          <button class="btn" id="btnExportJson">导出 JSON 备份</button>
+          <label class="btn" style="margin:0;">导入 JSON 备份<input type="file" id="importJsonFile" accept=".json" class="hidden"></label>
+        </div>
+      </div>
+
+      <div style="padding:10px;border:1px solid var(--border);border-radius:var(--rs);background:var(--surface-2);">
+        <strong style="font-size:13px;">Markdown 复盘报告</strong>
+        <div class="row-wrap" style="margin-top:8px;">
+          <button class="btn btn-p" id="btnGenMd">一键复制复盘报告</button>
+        </div>
+        <textarea id="mdPreview" class="hidden" style="margin-top:8px;min-height:110px;" readonly></textarea>
+      </div>
+
+      <div style="padding:10px;border:1px solid var(--border);border-radius:var(--rs);background:var(--surface-2);">
+        <strong style="font-size:13px;">批量粘贴标答（校对书后答案）</strong>
+        <div class="muted" style="margin:4px 0;">格式示例：<code>A1:B A2:D X3:ABDE</code>（空格或换行分隔，留空不改）</div>
+        <textarea id="bulkAnsInput" placeholder="例如：&#10;A26:E&#10;X3:ABDE&#10;X18:ABCD"></textarea>
+        <div class="row-wrap" style="margin-top:6px;">
+          <button class="btn" id="btnApplyBulkAns">应用批量标答</button>
+          <button class="btn" id="btnResetAnsOverrides">恢复默认标答</button>
+          <span class="muted" id="bulkAnsMsg"></span>
+        </div>
+      </div>
+
+      <div style="padding:10px;border:1px solid var(--err-bd);border-radius:var(--rs);background:var(--err-bg);">
+        <strong style="font-size:13px;color:var(--err);">危险区域（彻底抹除，与「开启新一轮」不同）</strong>
+        <div class="muted" style="margin:4px 0 8px;">仅当你确定要删除全部轮次、错题、笔记与收藏时使用。</div>
+        <button class="btn btn-d" id="btnAskClear">清空作答记录</button>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" data-close="backupModal">关闭</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Double-Confirm Clear -->
+<div class="modal-bg" id="clearConfirmModal">
+  <div class="modal">
+    <h3 style="color:var(--err);">二次确认：清空全部作答记录</h3>
+    <p class="muted">此操作会永久清空本套题所有轮次的历史快照、作答、错因标签与个人笔记，无法撤销。如只是想重刷，请点取消并改用「+ 新一轮」。</p>
+    <div class="modal-foot">
+      <button class="btn" data-close="clearConfirmModal">取消</button>
+      <button class="btn btn-d" id="btnDoClear">确定彻底清空</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Manual Edit Answer for Single Question -->
+<div class="modal-bg" id="editAnsModal">
+  <div class="modal">
+    <h3 id="editAnsTitle">修改标答</h3>
+    <p class="muted">对照书后参考答案勾选本题正确选项，保存后将立即按新标答重新判分。</p>
+    <div class="row-wrap" id="editAnsChecks" style="margin:10px 0;"></div>
+    <div class="modal-foot">
+      <button class="btn" data-close="editAnsModal">取消</button>
+      <button class="btn btn-p" id="btnSaveSingleAns">保存标答</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Cloud Auth (Login / Register / Password Reset) -->
+<div class="modal-bg" id="authModal">
+  <div class="modal">
+    <h3 id="authTitle">云端同步账号</h3>
+    <p class="muted" id="authDesc">登录或免费注册邮箱账号，实现手机与电脑跨设备云端同步（每人进度完全独立、互不可见）。未登录也可离线完整使用。</p>
+    <div id="authErr" class="note-box hidden" style="margin-bottom:10px;background:var(--err-bg);color:var(--err);border-color:var(--err-bd);"></div>
+    <div id="authOk" class="note-box hidden" style="margin-bottom:10px;background:var(--ok-bg);color:var(--ok);border-color:var(--ok-bd);"></div>
+    <div id="authTabs" class="seg" style="margin-bottom:12px;">
+      <button type="button" class="btn btn-active" id="tabLogin">登录</button>
+      <button type="button" class="btn" id="tabSignup">注册新账号</button>
+    </div>
+    <form id="authForm">
+      <div style="margin-bottom:8px;">
+        <div class="muted" style="margin-bottom:3px;">邮箱</div>
+        <input type="email" id="authEmail" required style="width:100%;" placeholder="your@email.com" autocomplete="email">
+      </div>
+      <div style="margin-bottom:6px;">
+        <div class="muted" style="margin-bottom:3px;">密码</div>
+        <input type="password" id="authPass" required minlength="6" style="width:100%;" placeholder="至少 6 位" autocomplete="current-password">
+      </div>
+      <div id="authResetRow" style="text-align:right;margin-bottom:10px;">
+        <button type="button" id="btnResetPass" style="background:none;border:none;color:var(--pri);font-size:12px;cursor:pointer;padding:2px 0;">忘记密码？发送重置邮件</button>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" data-close="authModal">取消</button>
+        <button type="submit" class="btn btn-p" id="btnLoginSubmit">登录同步</button>
+      </div>
+    </form>
+    <div id="authSignedIn" class="hidden">
+      <div class="tb-box" style="margin-bottom:10px;">当前已登录：<strong id="authUserLabel"></strong></div>
+      <div class="modal-foot">
+        <button class="btn" data-close="authModal">关闭</button>
+        <button class="btn btn-d" id="btnLogout">退出登录</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// =========================================================================
+// 1. 独立题库区（QUESTIONS）— 方便后续核对、勘误或追加
+// =========================================================================
+const STORAGE_KEY = "quiz_immunology_ch10_ax_v1";
+const APP_ID = "med-quiz-ch10";
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyB-cPNJswjxIxMDrpO90zhWvgZi35LtHH0",
+  authDomain: "homework-1ed6a.firebaseapp.com",
+  projectId: "homework-1ed6a",
+  storageBucket: "homework-1ed6a.firebasestorage.app",
+  messagingSenderId: "30011273248",
+  appId: "1:30011273248:web:e80a38bb0e2bf5006fcc45",
+  measurementId: "G-1MVZ40WLJB"
+};
+
+const QUESTIONS = [
+  {
+    "id": "A1",
+    "num": 1,
+    "type": "A",
+    "stem": "下述细胞均是专职抗原提呈细胞，但除外",
+    "options": {
+      "A": "巨噬细胞",
+      "B": "树突状细胞",
+      "C": "并指状细胞",
+      "D": "B淋巴细胞",
+      "E": "T淋巴细胞"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "专职APC分类",
+      "APC概念"
+    ],
+    "explanations": {
+      "A": "巨噬细胞（Mφ）能组成性表达MHCⅡ类分子和B7等共刺激分子，属于三大专职APC之一。",
+      "B": "树突状细胞（DC）是功能最强的专职APC，能够激活初始T细胞。",
+      "C": "并指状细胞（IDC）是位于淋巴样组织T细胞区的树突状细胞，属于专职APC。",
+      "D": "B淋巴细胞组成性表达MHCⅡ类分子，活化后高表达B7，属于三大专职APC之一。",
+      "E": "正确。T淋巴细胞是识别抗原肽-MHC复合物的应答效应/辅助细胞，不属于专职抗原提呈细胞。"
+    }
+  },
+  {
+    "id": "A2",
+    "num": 2,
+    "type": "A",
+    "stem": "下列关于专职APC的叙述，错误的是",
+    "options": {
+      "A": "高表达MHCⅠ类分子",
+      "B": "高表达B7分子",
+      "C": "高表达MHCⅡ类分子",
+      "D": "可通过多种方式摄取抗原",
+      "E": "主要包括DC、巨噬细胞、B细胞三类"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "专职APC特征",
+      "MHC分子表达"
+    ],
+    "explanations": {
+      "A": "正确。专职APC的特征是组成性高表达MHCⅡ类分子和B7等共刺激分子（MHCⅠ类分子分布于所有有核细胞表面，并非专职APC的特有高表达标志）。",
+      "B": "专职APC能表达B7（CD80/CD86）等协同刺激分子，为T细胞活化提供第二信号，叙述正确。",
+      "C": "专职APC组成性表达MHCⅡ类分子，负责将外源性抗原提呈给CD4+T细胞，叙述正确。",
+      "D": "专职APC可通过吞噬、胞饮、巨吞饮、受体介导的内吞等多种方式摄取抗原，叙述正确。",
+      "E": "经典三大专职APC即树突状细胞（DC）、单核/巨噬细胞和B淋巴细胞，叙述正确。"
+    }
+  },
+  {
+    "id": "A3",
+    "num": 3,
+    "type": "A",
+    "stem": "专职APC与非专职APC之间的主要区别在于，前者组成性表达",
+    "options": {
+      "A": "MHCⅠ类分子",
+      "B": "MHCⅡ类分子",
+      "C": "MHCⅢ类分子",
+      "D": "黏附分子",
+      "E": "CD分子"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "专职APC与非专职APC区别",
+      "MHCⅡ类分子"
+    ],
+    "explanations": {
+      "A": "所有有核细胞（包括非专职APC）均组成性表达MHCⅠ类分子，不能作为二者的区分点。",
+      "B": "正确。专职APC能组成性表达MHCⅡ类分子和B7分子，而非专职APC（如内皮细胞、上皮细胞、成纤维细胞）仅在IFN-γ等刺激下诱导性表达MHCⅡ类分子。",
+      "C": "MHCⅢ类基因编码补体成分（C2、C4、B因子）和TNF等，并非提呈抗原的膜表面MHC分子。",
+      "D": "多种免疫细胞和非免疫细胞均表达黏附分子，不是专职与非专职APC的主要区别。",
+      "E": "CD分子种类繁多，泛指白细胞分化抗原，不具备特异性区分价值。"
+    }
+  },
+  {
+    "id": "A4",
+    "num": 4,
+    "type": "A",
+    "stem": "能提呈外源性抗原的APC能组成性表达",
+    "options": {
+      "A": "MHCⅠ类分子、CD28",
+      "B": "MHCⅡ类分子、CD3",
+      "C": "抗原特异性受体",
+      "D": "FcR、CR",
+      "E": "MHCⅡ类分子、B7"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "专职APC表面标志",
+      "T细胞活化双信号"
+    ],
+    "explanations": {
+      "A": "CD28表达于T细胞表面，是B7的受体，并非APC表面分子。",
+      "B": "CD3表达于T细胞表面，与TCR组成复合物传递第一信号，不表达于APC。",
+      "C": "仅B细胞表达抗原特异性受体（BCR），DC和巨噬细胞不表达抗原特异性受体。",
+      "D": "FcR和CR主要协助摄取调理化抗原，但B细胞和成熟DC并非以高表达这些受体作为提呈外源性抗原的核心组成标志。",
+      "E": "正确。提呈外源性抗原的专职APC组成性表达MHCⅡ类分子（提供第一信号）和B7等共刺激分子（提供第二信号）。"
+    }
+  },
+  {
+    "id": "A5",
+    "num": 5,
+    "type": "A",
+    "stem": "一般情况下，能提呈外源性抗原的细胞具有的关键性膜分子是",
+    "options": {
+      "A": "MHCⅠ类分子",
+      "B": "MHCⅡ类分子",
+      "C": "FcγR",
+      "D": "C3bR",
+      "E": "抗原特异性受体"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "外源性抗原提呈",
+      "MHCⅡ类分子"
+    ],
+    "explanations": {
+      "A": "MHCⅠ类分子主要负责提呈内源性抗原给CD8+T细胞。",
+      "B": "正确。外源性抗原经溶酶体途径降解为短肽后，必须与MHCⅡ类分子结合并表达于APC表面，才能提呈给CD4+T细胞识别。",
+      "C": "FcγR辅助结合免疫复合物以促进内吞，但不是决定能否提呈外源性抗原的关键分子。",
+      "D": "C3bR（CR1）辅助摄取补体调理的抗原，不是提呈阶段的关键分子。",
+      "E": "抗原特异性受体仅见于B细胞（BCR），并非所有外源性APC共有。"
+    }
+  },
+  {
+    "id": "A6",
+    "num": 6,
+    "type": "A",
+    "stem": "具有抗原提呈功能的细胞是",
+    "options": {
+      "A": "Th细胞",
+      "B": "CTL",
+      "C": "Treg",
+      "D": "B细胞",
+      "E": "NK细胞"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "专职APC分类",
+      "B细胞功能"
+    ],
+    "explanations": {
+      "A": "Th细胞（辅助性T细胞）是接受APC提呈抗原信号的CD4+T细胞，本身不是专职APC。",
+      "B": "CTL（CD8+细胞毒性T细胞）是杀伤靶细胞的效应细胞，不负责专职提呈外源性抗原。",
+      "C": "Treg（调节性T细胞）主要发挥免疫负向调节与抑制作用。",
+      "D": "正确。B细胞组成性表达MHCⅡ类分子，既能产生抗体，又是三大专职APC之一。",
+      "E": "NK细胞是固有免疫杀伤细胞，不承担抗原提呈功能。"
+    }
+  },
+  {
+    "id": "A7",
+    "num": 7,
+    "type": "A",
+    "stem": "不具有抗原提呈功能的细胞是",
+    "options": {
+      "A": "巨噬细胞",
+      "B": "并指状细胞",
+      "C": "朗格汉斯细胞",
+      "D": "B细胞",
+      "E": "辅助性T细胞"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "APC种类",
+      "细胞功能辨析"
+    ],
+    "explanations": {
+      "A": "巨噬细胞是专职APC，具有摄取、加工和提呈抗原的功能。",
+      "B": "并指状细胞是淋巴组织T细胞区的成熟DC，具有极强的抗原提呈功能。",
+      "C": "朗格汉斯细胞是皮肤表皮中的未成熟DC，摄取抗原后迁移成熟并提呈抗原。",
+      "D": "B细胞是专职APC，尤其擅长提呈低浓度可溶性抗原。",
+      "E": "正确。辅助性T细胞（Th）是识别APC所提呈的抗原肽-MHCⅡ复合物的细胞，本身不具有抗原提呈功能。"
+    }
+  },
+  {
+    "id": "A8",
+    "num": 8,
+    "type": "A",
+    "stem": "提呈抗原能力最强，能够激活初始T细胞的APC是",
+    "options": {
+      "A": "巨噬细胞",
+      "B": "B细胞",
+      "C": "T细胞",
+      "D": "DC",
+      "E": "成纤维细胞"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "树突状细胞",
+      "初始T细胞激活"
+    ],
+    "explanations": {
+      "A": "巨噬细胞吞噬能力最强，但提呈抗原能力弱于DC，主要激活已活化或记忆T细胞。",
+      "B": "B细胞擅长通过BCR浓集低浓度可溶性抗原，主要在再次应答中提呈给记忆/活化Th细胞。",
+      "C": "T细胞不是APC。",
+      "D": "正确。树突状细胞（DC）是体内抗原提呈功能最强的APC，是唯一能显著刺激初始T细胞（naive T cell）增殖的专职APC，为适应性免疫应答的始动者。",
+      "E": "成纤维细胞属于非专职APC，提呈能力弱。"
+    }
+  },
+  {
+    "id": "A9",
+    "num": 9,
+    "type": "A",
+    "stem": "初次免疫时，提呈抗原的APC是",
+    "options": {
+      "A": "DC",
+      "B": "巨噬细胞",
+      "C": "B细胞",
+      "D": "上皮细胞",
+      "E": "成纤维细胞"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "初次免疫应答",
+      "树突状细胞"
+    ],
+    "explanations": {
+      "A": "正确。初次免疫应答需要激活初始T细胞，而只有DC能高水平表达MHCⅡ、共刺激分子和黏附分子并有效激活初始T细胞，因此DC是初次免疫应答的始动者。",
+      "B": "巨噬细胞一般仅激活已活化的效应T细胞或记忆T细胞。",
+      "C": "B细胞在再次免疫应答及抗原浓度很低时起重要提呈作用，初次应答启动主要依赖DC。",
+      "D": "上皮细胞为非专职APC，不能启动初次应答。",
+      "E": "成纤维细胞为非专职APC，不能启动初次应答。"
+    }
+  },
+  {
+    "id": "A10",
+    "num": 10,
+    "type": "A",
+    "stem": "DC区别于其他APC的最大特点是",
+    "options": {
+      "A": "能提呈抗原",
+      "B": "成熟时有树突状或伪足样突起",
+      "C": "能刺激记忆T细胞活化",
+      "D": "能维持已活化的T细胞活化状态",
+      "E": "能刺激初始T细胞活化"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "树突状细胞功能特点"
+    ],
+    "explanations": {
+      "A": "巨噬细胞和B细胞也均能提呈抗原，并非DC独有。",
+      "B": "树突状形态是DC的形态学特征，但在功能上区别于其他APC的最大核心特点是激活初始T细胞。",
+      "C": "巨噬细胞和B细胞也能刺激记忆T细胞活化。",
+      "D": "巨噬细胞和B细胞也能维持已活化T细胞的活化状态。",
+      "E": "正确。能够显著刺激初始T细胞（naive T cell）活化增殖、启动适应性免疫应答，是DC区别于Mφ和B细胞的最大功能特点。"
+    }
+  },
+  {
+    "id": "A11",
+    "num": 11,
+    "type": "A",
+    "stem": "树突状细胞是目前所知功能最强的抗原提呈细胞，主要归因于此类细胞",
+    "options": {
+      "A": "具有强大的吞噬能力",
+      "B": "高表达MHCⅠ类分子",
+      "C": "数量巨大",
+      "D": "表达TCR直接识别抗原",
+      "E": "能显著刺激初始T细胞进行增殖"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "树突状细胞功能"
+    ],
+    "explanations": {
+      "A": "吞噬能力最强的是巨噬细胞，DC的吞噬作用较弱（以巨吞饮和受体介导内吞为主）。",
+      "B": "所有有核细胞均表达MHCⅠ类分子，并非DC提呈外源性抗原能力最强的原因。",
+      "C": "DC在外周血和组织中数量稀少（不足外周血单个核细胞的1%），并非靠数量取胜。",
+      "D": "TCR是T细胞表面的特异性抗原受体，DC不表达TCR。",
+      "E": "正确。DC之所以被称为功能最强的APC，核心在于其成熟后高表达MHCⅡ、B7等共刺激分子，能显著刺激初始T细胞增殖并启动适应性免疫应答。"
+    }
+  },
+  {
+    "id": "A12",
+    "num": 12,
+    "type": "A",
+    "stem": "关于树突状细胞的叙述，错误的是",
+    "options": {
+      "A": "是功能最强的抗原提呈细胞",
+      "B": "高表达MHCⅡ类分子",
+      "C": "能显著刺激初始淋巴细胞增殖",
+      "D": "有迁移的过程",
+      "E": "表达病原体高度特异性结合的受体"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "树突状细胞特征",
+      "模式识别受体"
+    ],
+    "explanations": {
+      "A": "DC是目前已知抗原提呈功能最强的专职APC，叙述正确。",
+      "B": "成熟DC高水平表达MHCⅡ类分子及共刺激分子，叙述正确。",
+      "C": "DC能显著刺激初始T细胞活化增殖，是适应性免疫应答的始动者，叙述正确。",
+      "D": "未成熟DC在非淋巴组织摄取抗原后，经输入淋巴管或血液迁移至外周淋巴器官并分化成熟，叙述正确。",
+      "E": "正确。DC表达的是模式识别受体（PRR，如TLR、甘露糖受体），识别病原体共有保守结构（PAMP），不具备T/B细胞那样的高度抗原特异性受体（TCR/BCR）。"
+    }
+  },
+  {
+    "id": "A13",
+    "num": 13,
+    "type": "A",
+    "stem": "树突状细胞的特点不包括",
+    "options": {
+      "A": "典型的树突状形态",
+      "B": "高表达MHCⅡ类分子",
+      "C": "具有活跃的吞饮功能",
+      "D": "高表达膜免疫球蛋白",
+      "E": "能刺激初始T细胞进行活化增殖"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "树突状细胞特征",
+      "mIg归属"
+    ],
+    "explanations": {
+      "A": "成熟DC胞膜伸出许多树突样或伪足样突起，是其命名由来，属于其特点。",
+      "B": "成熟DC高表达MHCⅡ类分子，属于其特点。",
+      "C": "未成熟DC具有极活跃的巨吞饮和胞饮功能，属于其特点。",
+      "D": "正确。膜免疫球蛋白（mIg即BCR）是B淋巴细胞特有的表面抗原受体，DC不表达mIg。",
+      "E": "激活初始T细胞增殖是DC最核心的功能特点。"
+    }
+  },
+  {
+    "id": "A14",
+    "num": 14,
+    "type": "A",
+    "stem": "根据来源可将DC分为以下两类",
+    "options": {
+      "A": "髓系来源的DC和淋巴系来源的DC",
+      "B": "淋巴样组织中的DC和非淋巴样组织中的DC",
+      "C": "淋巴样组织中的DC和血液中的DC",
+      "D": "骨髓来源的DC和胸腺来源的DC",
+      "E": "多能造血干细胞来源的DC和前体细胞来源的DC"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "DC分类",
+      "髓系DC与淋系DC"
+    ],
+    "explanations": {
+      "A": "正确。按造血分化来源不同，DC分为髓系DC（myeloid DC，经典DC/cDC）和淋巴系DC（lymphoid DC，浆细胞样DC/pDC等）。",
+      "B": "这是按分布部位分类，而非按来源分类。",
+      "C": "这是按分布部位分类，不准确。",
+      "D": "DC均起源于骨髓造血干细胞，并非按骨髓与胸腺划分来源两类。",
+      "E": "所有DC均由造血干细胞经前体细胞分化而来，该划分无意义。"
+    }
+  },
+  {
+    "id": "A15",
+    "num": 15,
+    "type": "A",
+    "stem": "根据分布部位的不同，可将DC大致分为",
+    "options": {
+      "A": "淋巴组织中的DC",
+      "B": "非淋巴组织中的DC",
+      "C": "体液中的DC",
+      "D": "上列A和B两项",
+      "E": "上列A、B和C三项"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "DC分布分类"
+    ],
+    "explanations": {
+      "A": "淋巴组织中的DC（如并指状DC、边缘区DC、滤泡树突状细胞等）仅是其中一类。",
+      "B": "非淋巴组织中的DC（如朗格汉斯细胞、间质性DC）仅是其中一类。",
+      "C": "体液中的DC（如血液DC、输入淋巴管中的隐蔽细胞/面纱细胞）也属于按分布部位划分的一类。",
+      "D": "漏掉了体液中迁移阶段的DC。",
+      "E": "正确。按分布部位不同，DC可分为淋巴组织中的DC、非淋巴组织中的DC和体液（血液、淋巴液）中的DC三大类。"
+    }
+  },
+  {
+    "id": "A16",
+    "num": 16,
+    "type": "A",
+    "stem": "淋巴样组织中的树突状细胞是",
+    "options": {
+      "A": "并指状DC",
+      "B": "朗格汉斯细胞",
+      "C": "间质性DC",
+      "D": "隐蔽细胞",
+      "E": "小胶质细胞"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "DC分布",
+      "并指状DC"
+    ],
+    "explanations": {
+      "A": "正确。并指状DC（IDC）定居于外周淋巴器官（淋巴结副皮质区、脾脏动脉周围淋巴鞘）的T细胞区，属于淋巴样组织中的DC。",
+      "B": "朗格汉斯细胞位于皮肤表皮及黏膜上皮，属于非淋巴样组织中的DC。",
+      "C": "间质性DC分布于心、肝、肾等实质器官间质，属于非淋巴样组织中的DC。",
+      "D": "隐蔽细胞（面纱细胞）位于输入淋巴管中，属于体液/迁移途中的DC。",
+      "E": "小胶质细胞是中枢神经系统的巨噬细胞，不属于DC。"
+    }
+  },
+  {
+    "id": "A17",
+    "num": 17,
+    "type": "A",
+    "stem": "位于表皮内的抗原提呈细胞是",
+    "options": {
+      "A": "滤泡树突状细胞",
+      "B": "巨噬细胞",
+      "C": "B细胞",
+      "D": "朗格汉斯细胞",
+      "E": "成纤维细胞"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "朗格汉斯细胞",
+      "非淋巴组织DC"
+    ],
+    "explanations": {
+      "A": "滤泡树突状细胞（FDC）位于外周淋巴器官的淋巴滤泡（B细胞区），不位于皮肤表皮。",
+      "B": "巨噬细胞主要分布于真皮结缔组织及实质器官，并非表皮特征性APC。",
+      "C": "B细胞主要分布于外周淋巴器官和血液，不驻留于皮肤表皮。",
+      "D": "正确。朗格汉斯细胞（Langerhans cell，LC）是位于皮肤表皮和胃肠道等黏膜上皮中的未成熟DC。",
+      "E": "成纤维细胞主要位于真皮等结缔组织，且仅为非专职APC。"
+    }
+  },
+  {
+    "id": "A18",
+    "num": 18,
+    "type": "A",
+    "stem": "Birbeck颗粒可见于",
+    "options": {
+      "A": "巨噬细胞",
+      "B": "单核细胞",
+      "C": "朗格汉斯细胞",
+      "D": "并指状DC",
+      "E": "成纤维细胞"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "朗格汉斯细胞",
+      "Birbeck颗粒"
+    ],
+    "explanations": {
+      "A": "巨噬细胞胞质内富含溶酶体和吞噬体，无Birbeck颗粒。",
+      "B": "单核细胞胞质内无Birbeck颗粒。",
+      "C": "正确。Birbeck颗粒（网球拍样胞质颗粒，富含Langerin/CD207）是表皮朗格汉斯细胞的特征性超微结构标志。",
+      "D": "朗格汉斯细胞迁移成熟为并指状DC后，Birbeck颗粒消失。",
+      "E": "成纤维细胞无Birbeck颗粒。"
+    }
+  },
+  {
+    "id": "A19",
+    "num": 19,
+    "type": "A",
+    "stem": "关于未成熟的树突状细胞特点，需除外",
+    "options": {
+      "A": "占体内DC的大多数",
+      "B": "具有较强的抗原内吞和处理能力",
+      "C": "高水平表达协同刺激分子和黏附分子",
+      "D": "刺激初始T细胞能力弱",
+      "E": "提呈抗原能力较弱"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "未成熟DC特点",
+      "DC成熟转化"
+    ],
+    "explanations": {
+      "A": "正常情况下体内绝大多数DC处于未成熟状态，分布于非淋巴组织，叙述正确。",
+      "B": "未成熟DC高表达PRR、FcR、C3bR，摄取和加工处理抗原能力很强，叙述正确。",
+      "C": "正确。未成熟DC低水平表达MHCⅡ类分子、协同刺激分子（B7等）和黏附分子；高水平表达这些分子是成熟DC的特点。",
+      "D": "因共刺激分子和MHCⅡ表达低，未成熟DC刺激初始T细胞能力弱，叙述正确。",
+      "E": "未成熟DC重在摄取加工抗原，提呈抗原能力较弱，叙述正确。"
+    }
+  },
+  {
+    "id": "A20",
+    "num": 20,
+    "type": "A",
+    "stem": "未成熟DC的特点是",
+    "options": {
+      "A": "高表达共刺激分子",
+      "B": "不表达甘露糖受体",
+      "C": "有很强的免疫激活能力",
+      "D": "摄取抗原能力较强",
+      "E": "不表达FcR"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "未成熟DC特点"
+    ],
+    "explanations": {
+      "A": "未成熟DC低表达B7等共刺激分子，成熟后才显著上调。",
+      "B": "未成熟DC高表达甘露糖受体等模式识别受体以高效摄取抗原。",
+      "C": "未成熟DC提呈抗原和激活免疫应答的能力较弱。",
+      "D": "正确。未成熟DC高表达PRR、FcR和C3bR，具有很强的摄取和加工抗原的能力。",
+      "E": "未成熟DC高表达FcR和C3bR等调理性受体，成熟后表达下调。"
+    }
+  },
+  {
+    "id": "A21",
+    "num": 21,
+    "type": "A",
+    "stem": "关于成熟的树突状细胞特点，需除外",
+    "options": {
+      "A": "高表达MHCⅡ分子",
+      "B": "内吞和处理抗原能力极强",
+      "C": "高表达协同刺激分子",
+      "D": "提呈抗原能力强",
+      "E": "主要分布于外周免疫器官中"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "成熟DC特点"
+    ],
+    "explanations": {
+      "A": "成熟DC显著上调MHCⅡ类分子表达，叙述正确。",
+      "B": "正确。成熟DC下调了与摄取抗原相关的PRR、FcR、C3bR等受体，内吞和处理抗原的能力很弱或几乎丧失；内吞能力极强是未成熟DC的特点。",
+      "C": "成熟DC高表达CD80/CD86等协同刺激分子，叙述正确。",
+      "D": "成熟DC提呈抗原、激发初始T细胞的能力极强，叙述正确。",
+      "E": "未成熟DC迁移至外周免疫器官（淋巴结、脾脏）并分化为成熟DC，叙述正确。"
+    }
+  },
+  {
+    "id": "A22",
+    "num": 22,
+    "type": "A",
+    "stem": "成熟的树突状细胞主要存在于",
+    "options": {
+      "A": "外周血",
+      "B": "淋巴结、脾脏",
+      "C": "非淋巴组织上皮",
+      "D": "骨髓",
+      "E": "输入淋巴管"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "成熟DC分布"
+    ],
+    "explanations": {
+      "A": "外周血中主要为DC前体细胞或迁移中的未成熟DC。",
+      "B": "正确。未成熟DC摄取抗原并受炎症信号刺激后，迁移至外周淋巴器官（淋巴结、脾脏）的T细胞区，分化为成熟DC并提呈抗原。",
+      "C": "非淋巴组织上皮（如表皮）中主要为未成熟DC（如朗格汉斯细胞）。",
+      "D": "骨髓中为造血干细胞及DC前体细胞。",
+      "E": "输入淋巴管中为处于迁移过渡期的隐蔽细胞（面纱细胞）。"
+    }
+  },
+  {
+    "id": "A23",
+    "num": 23,
+    "type": "A",
+    "stem": "摄取加工处理抗原能力最强的DC是",
+    "options": {
+      "A": "成熟的DC",
+      "B": "DC前体",
+      "C": "未成熟DC",
+      "D": "迁移期DC",
+      "E": "骨髓内的DC"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "未成熟DC功能"
+    ],
+    "explanations": {
+      "A": "成熟DC摄取加工抗原能力弱或几乎丧失，专司抗原提呈。",
+      "B": "DC前体细胞尚未分化获得完善的抗原摄取加工能力。",
+      "C": "正确。未成熟DC高表达PRR、FcR、C3bR，具备极强的巨吞饮、胞饮和受体介导内吞能力，摄取加工处理抗原能力最强。",
+      "D": "迁移期DC正处于由摄取型向提呈型转化的过渡阶段，摄取能力已开始下降。",
+      "E": "骨髓内的DC多为前体细胞阶段。"
+    }
+  },
+  {
+    "id": "A24",
+    "num": 24,
+    "type": "A",
+    "stem": "提呈抗原，刺激初始CD4+T细胞活化功能最强的DC是",
+    "options": {
+      "A": "成熟的DC",
+      "B": "DC前体",
+      "C": "未成熟DC",
+      "D": "迁移期DC",
+      "E": "骨髓内的DC"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "成熟DC功能"
+    ],
+    "explanations": {
+      "A": "正确。成熟DC高表达MHCⅡ类分子、协同刺激分子（B7）和黏附分子，定居于外周淋巴器官T细胞区，提呈抗原并刺激初始CD4+T细胞活化的功能最强。",
+      "B": "DC前体细胞尚不具备成熟的抗原提呈功能。",
+      "C": "未成熟DC低表达MHCⅡ和B7，提呈抗原激活初始T细胞能力弱。",
+      "D": "迁移期DC正在上调MHCⅡ和共刺激分子，尚未达到成熟DC的最强提呈状态。",
+      "E": "骨髓内DC多为未成熟前体，不承担外周激活初始T细胞的主要功能。"
+    }
+  },
+  {
+    "id": "A25",
+    "num": 25,
+    "type": "A",
+    "stem": "关于DC提呈抗原的叙述，错误的是",
+    "options": {
+      "A": "DC是重要的专职APC",
+      "B": "DC提呈抗原在一定条件下也可致T细胞凋亡",
+      "C": "DC不能提呈内源性抗原",
+      "D": "DC是激活初始T细胞最重要的APC",
+      "E": "DC能诱导免疫耐受"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "DC功能",
+      "交叉提呈",
+      "免疫耐受"
+    ],
+    "explanations": {
+      "A": "DC是体内功能最强的专职APC，叙述正确。",
+      "B": "未成熟DC低表达共刺激分子或高表达抑制分子时，提呈抗原可导致T细胞无能或凋亡，叙述正确。",
+      "C": "正确。DC作为有核细胞同样表达MHCⅠ类分子，不仅能经MHCⅠ类途径提呈内源性抗原，还能将外源性抗原交叉提呈给CD8+T细胞，故“不能提呈内源性抗原”错误。",
+      "D": "DC是激活初始T细胞、启动适应性免疫应答最重要的APC，叙述正确。",
+      "E": "未成熟DC在无炎症信号时提呈自身抗原可诱导中枢或外周免疫耐受，叙述正确。"
+    }
+  },
+  {
+    "id": "A26",
+    "num": 26,
+    "type": "A",
+    "stem": "关于外源性抗原提呈的描述，错误的是",
+    "options": {
+      "A": "有核细胞均可提呈",
+      "B": "参与的分子包括MHCⅡ和CD4",
+      "C": "提呈的对象是Th细胞",
+      "D": "外源性抗原是细胞外已合成的抗原",
+      "E": "由专职APC细胞提呈"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "外源性抗原提呈途径",
+      "MHCⅡ类途径"
+    ],
+    "explanations": {
+      "A": "正确。“所有有核细胞均可提呈”是内源性抗原（MHCⅠ类途径）的特点；外源性抗原（MHCⅡ类途径）主要由表达MHCⅡ类分子的专职APC提呈。",
+      "B": "外源性抗原经MHCⅡ类分子提呈给CD4+T细胞，CD4作为辅助受体结合MHCⅡ，叙述正确。",
+      "C": "外源性抗原提呈的对象主要是CD4+Th细胞，叙述正确。",
+      "D": "外源性抗原指来源于APC细胞外（如被吞噬的细菌、外来蛋白质等）的抗原，叙述正确。",
+      "E": "外源性抗原主要由专职APC（DC、Mφ、B细胞）加工提呈，叙述正确。"
+    }
+  },
+  {
+    "id": "A27",
+    "num": 27,
+    "type": "A",
+    "stem": "外源性抗原肽与MHC分子结合的部位是",
+    "options": {
+      "A": "溶酶体/内体",
+      "B": "内质网",
+      "C": "高尔基体",
+      "D": "胞浆",
+      "E": "蛋白酶体"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "外源性抗原加工提呈",
+      "结合部位"
+    ],
+    "explanations": {
+      "A": "正确。外源性抗原在溶酶体/内体（MIIC）中被降解并与MHCⅡ类分子结合，因此MHCⅡ类途径又称溶酶体途径。",
+      "B": "内质网（ER）是内源性抗原肽与MHCⅠ类分子结合的部位；在ER中MHCⅡ的抗原结合槽被Ii链（恒定链）占据。",
+      "C": "高尔基体负责将MHCⅡ/Ii复合物转运至内体或将pMHCⅠ转运至细胞膜，不是结合部位。",
+      "D": "胞浆是内源性抗原被蛋白酶体降解的场所。",
+      "E": "蛋白酶体是胞质内降解内源性抗原的酶复合物，不是抗原肽与MHC结合的部位。"
+    }
+  },
+  {
+    "id": "A28",
+    "num": 28,
+    "type": "A",
+    "stem": "外源性抗原",
+    "options": {
+      "A": "主要为病毒抗原",
+      "B": "经MHCⅠ类途径提呈",
+      "C": "主要提呈给CD4+T细胞",
+      "D": "主要提呈给CD8+T细胞",
+      "E": "主要提呈给γδT细胞"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "外源性抗原",
+      "MHCⅡ类途径"
+    ],
+    "explanations": {
+      "A": "细胞内合成的病毒抗原主要属于内源性抗原；外源性抗原多为胞外细菌、可溶性蛋白等。",
+      "B": "外源性抗原主要经MHCⅡ类分子途径提呈（特殊情况下可发生交叉提呈）。",
+      "C": "正确。外源性抗原加工后形成抗原肽-MHCⅡ类分子复合物，主要提呈给CD4+T细胞（Th）识别。",
+      "D": "CD8+T细胞主要识别MHCⅠ类分子提呈的内源性抗原。",
+      "E": "γδT细胞主要直接识别非肽类抗原或应激蛋白，不依赖经典MHCⅡ途径。"
+    }
+  },
+  {
+    "id": "A29",
+    "num": 29,
+    "type": "A",
+    "stem": "细胞摄取可溶性小分子物质，被称为",
+    "options": {
+      "A": "胞吞作用",
+      "B": "胞饮作用",
+      "C": "吞噬作用",
+      "D": "受体介导的内化",
+      "E": "表面捕获"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "抗原摄取方式",
+      "胞饮作用"
+    ],
+    "explanations": {
+      "A": "胞吞作用（内吞作用）是细胞将胞外物质摄入胞内的总称，涵盖吞噬、胞饮及受体介导内吞。",
+      "B": "正确。胞饮作用（pinocytosis，又称吞饮）特指细胞非特异性摄入液态物质或可溶性小分子/极小颗粒的过程。",
+      "C": "吞噬作用（phagocytosis）指吞噬细胞摄入较大固体颗粒（如细菌、细胞碎片）的过程。",
+      "D": "受体介导的内化是通过膜表面特定受体（如BCR、FcR、甘露糖受体）结合配体后内吞。",
+      "E": "表面捕获并非经典抗原摄取术语。"
+    }
+  },
+  {
+    "id": "A30",
+    "num": 30,
+    "type": "A",
+    "stem": "外源性抗原在巨噬细胞内消化降解的部位是",
+    "options": {
+      "A": "包被小体",
+      "B": "早期内体",
+      "C": "晚期内体",
+      "D": "内体溶酶体",
+      "E": "初级溶酶体"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "巨噬细胞抗原加工",
+      "内体溶酶体"
+    ],
+    "explanations": {
+      "A": "包被小体是细胞膜内陷刚形成囊泡的起始阶段，尚不负责充分消化降解。",
+      "B": "早期内体pH轻度酸性，主要负责分选与受体回收，降解作用较弱。",
+      "C": "晚期内体进一步酸化并向溶酶体转化，尚未达到最强酶解阶段。",
+      "D": "正确。外源性抗原进入巨噬细胞后依次经包被小体、早期内体、晚期内体，最终在内体溶酶体（吞噬溶酶体）的酸性环境中被多种蛋白水解酶降解为短肽。",
+      "E": "初级溶酶体尚未与含抗原的吞噬体/内体融合，不含被摄取的抗原。"
+    }
+  },
+  {
+    "id": "A31",
+    "num": 31,
+    "type": "A",
+    "stem": "参与外源性抗原加工提呈的分子是",
+    "options": {
+      "A": "TAP",
+      "B": "LMP",
+      "C": "恒定链（Ii）",
+      "D": "MHCⅠ类分子",
+      "E": "蛋白酶体"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "外源性抗原加工提呈",
+      "恒定链Ii"
+    ],
+    "explanations": {
+      "A": "TAP（抗原加工相关转运体）负责将胞质内源性抗原肽转运入内质网，属于MHCⅠ类途径。",
+      "B": "LMP（低分子量多肽）是免疫蛋白酶体的亚基，参与内源性抗原降解。",
+      "C": "正确。恒定链（Ii，CD74）在内质网中与MHCⅡ类分子结合，封闭其抗原结合槽以防结合内源性肽，并引导MHCⅡ类分子进入MIIC腔室参与外源性抗原提呈。",
+      "D": "MHCⅠ类分子参与内源性抗原提呈途径。",
+      "E": "蛋白酶体负责降解胞质中的内源性抗原。"
+    }
+  },
+  {
+    "id": "A32",
+    "num": 32,
+    "type": "A",
+    "stem": "提呈抗原的MHCⅡ类分子途径中，抗原肽和MHCⅡ类分子结合的部位是",
+    "options": {
+      "A": "MIIC",
+      "B": "核质",
+      "C": "高尔基体",
+      "D": "内质网",
+      "E": "线粒体"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "MHCⅡ类途径",
+      "MIIC"
+    ],
+    "explanations": {
+      "A": "正确。在MHCⅡ类分子腔室（MIIC，属特殊内体/溶酶体腔室）中，Ii链被降解留下CLIP，在HLA-DM协助下外源性抗原肽置换CLIP并与MHCⅡ类分子结合。",
+      "B": "核质不参与抗原肽与MHC分子的结合。",
+      "C": "高尔基体仅转运MHCⅡ/Ii九聚体形成MIIC，不是肽结合场所。",
+      "D": "内质网是内源性抗原肽与MHCⅠ类分子结合的场所。",
+      "E": "线粒体是能量代谢细胞器，不参与MHCⅡ肽装载。"
+    }
+  },
+  {
+    "id": "A33",
+    "num": 33,
+    "type": "A",
+    "stem": "HLA-DM分子的功能是",
+    "options": {
+      "A": "促进抗原进入内质网",
+      "B": "使CLIP与抗原肽结合槽解离",
+      "C": "直接提呈内源性抗原",
+      "D": "直接提呈外源性抗原",
+      "E": "将Ii链降解为CLIP"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "HLA-DM",
+      "CLIP置换",
+      "MHCⅡ类途径"
+    ],
+    "explanations": {
+      "A": "将抗原肽转运入内质网是TAP的功能。",
+      "B": "正确。HLA-DM位于MIIC中，可催化CLIP从MHCⅡ类分子的抗原结合槽中解离，促使高亲和力的外源性抗原肽结合到空出的结合槽中。",
+      "C": "HLA-DM属于非经典MHCⅡ类分子，不直接到细胞表面提呈内源性抗原。",
+      "D": "HLA-DM起分子伴侣/催化剂作用，不直接向T细胞提呈外源性抗原。",
+      "E": "将Ii链逐步降解为CLIP的是MIIC中的组织蛋白酶（cathepsin）等蛋白酶，而非HLA-DM。"
+    }
+  },
+  {
+    "id": "A34",
+    "num": 34,
+    "type": "A",
+    "stem": "通过MHCⅡ类分子途径提呈抗原的细胞是",
+    "options": {
+      "A": "只有专职性APC",
+      "B": "只有T、B细胞",
+      "C": "只有病毒感染细胞",
+      "D": "只有未成熟DC",
+      "E": "所有有核细胞"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "MHCⅡ类途径",
+      "专职APC"
+    ],
+    "explanations": {
+      "A": "正确。在常规比较表（教材表10-1）中，MHCⅡ类分子途径处理和提呈外源性抗原的细胞主要是专职性APC（DC、巨噬细胞、B细胞）。",
+      "B": "T细胞不是专职APC，而DC和巨噬细胞也被遗漏。",
+      "C": "病毒感染细胞通过MHCⅠ类途径提呈内源性病毒抗原。",
+      "D": "未成熟DC低表达MHCⅡ类分子，提呈能力弱；成熟DC、巨噬细胞和B细胞均可通过该途径提呈。",
+      "E": "所有有核细胞是MHCⅠ类分子途径的提呈细胞。"
+    }
+  },
+  {
+    "id": "A35",
+    "num": 35,
+    "type": "A",
+    "stem": "抗原提呈的MHCⅡ类分子途径中，抗原提呈的对象是",
+    "options": {
+      "A": "Th细胞",
+      "B": "CTL",
+      "C": "Treg",
+      "D": "DC",
+      "E": "NK细胞"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "MHCⅡ类途径",
+      "CD4+Th细胞"
+    ],
+    "explanations": {
+      "A": "正确。抗原肽-MHCⅡ类分子复合物提呈给表达CD4辅助受体的CD4+T细胞（主要为Th细胞）识别。",
+      "B": "CTL（CD8+T细胞）识别MHCⅠ类分子提呈的内源性抗原。",
+      "C": "虽然Treg多为CD4+，但MHCⅡ类途径最经典的提呈对象是Th细胞。",
+      "D": "DC是提呈抗原的APC，而非被提呈的对象。",
+      "E": "NK细胞不通过TCR识别MHCⅡ类分子提呈的抗原肽。"
+    }
+  },
+  {
+    "id": "A36",
+    "num": 36,
+    "type": "A",
+    "stem": "内源性抗原",
+    "options": {
+      "A": "主要为细菌抗原",
+      "B": "经MHCⅡ类途径提呈",
+      "C": "主要提呈给CD4+T细胞",
+      "D": "主要提呈给CD8+T细胞",
+      "E": "主要提呈给γδT细胞"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "内源性抗原",
+      "MHCⅠ类途径"
+    ],
+    "explanations": {
+      "A": "胞外细菌抗原多属于外源性抗原；内源性抗原主要为病毒蛋白、肿瘤抗原及胞内自身蛋白。",
+      "B": "内源性抗原主要经MHCⅠ类分子途径（胞质溶胶途径）加工提呈。",
+      "C": "CD4+T细胞主要识别MHCⅡ类分子提呈的外源性抗原。",
+      "D": "正确。内源性抗原经蛋白酶体降解、TAP转运至ER与MHCⅠ类分子结合后，主要提呈给CD8+T细胞（CTL）识别。",
+      "E": "γδT细胞不依赖经典MHCⅠ类途径识别内源性抗原肽。"
+    }
+  },
+  {
+    "id": "A37",
+    "num": 37,
+    "type": "A",
+    "stem": "内源性抗原肽需经哪种分子转运进入内质网",
+    "options": {
+      "A": "LMP",
+      "B": "TAP",
+      "C": "CLIP",
+      "D": "Ii链",
+      "E": "HSP"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "内源性抗原提呈",
+      "TAP"
+    ],
+    "explanations": {
+      "A": "LMP（低分子量多肽）是蛋白酶体亚基，负责在胞质中将内源性抗原降解为短肽。",
+      "B": "正确。TAP（抗原加工相关转运体）位于内质网膜上，由TAP1/TAP2构成异源二聚体，选择性地将8~12个氨基酸的内源性抗原肽转运进入内质网腔。",
+      "C": "CLIP是Ii链在MIIC中降解后残留于MHCⅡ抗原结合槽的短肽，属于外源性途径。",
+      "D": "Ii链（恒定链）与MHCⅡ类分子结合，参与外源性抗原提呈途径。",
+      "E": "HSP（热休克蛋白）是分子伴侣，不承担跨内质网膜转运抗原肽的核心转运体角色。"
+    }
+  },
+  {
+    "id": "A38",
+    "num": 38,
+    "type": "A",
+    "stem": "内源性抗原肽与MHC分子结合的部位是",
+    "options": {
+      "A": "溶酶体",
+      "B": "内质网",
+      "C": "内体",
+      "D": "胞浆",
+      "E": "蛋白酶体"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "内源性抗原提呈",
+      "结合部位"
+    ],
+    "explanations": {
+      "A": "溶酶体是外源性抗原降解并与MHCⅡ类分子结合的部位。",
+      "B": "正确。内源性抗原肽经TAP转运进入内质网（ER）后，在ER腔内与新合成并组装好的MHCⅠ类分子结合形成稳定的pMHCⅠ复合物。",
+      "C": "内体（MIIC）是外源性抗原肽与MHCⅡ类分子结合的场所。",
+      "D": "胞浆是内源性抗原被蛋白酶体降解的场所，并非与MHCⅠ结合的部位。",
+      "E": "蛋白酶体仅负责降解抗原蛋白，不发生与MHC分子的结合。"
+    }
+  },
+  {
+    "id": "A39",
+    "num": 39,
+    "type": "A",
+    "stem": "参与内源性抗原加工提呈的分子或结构是",
+    "options": {
+      "A": "CD4",
+      "B": "蛋白酶体",
+      "C": "溶酶体",
+      "D": "MHCⅡ类分子",
+      "E": "恒定链（Ii）"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "内源性抗原提呈",
+      "蛋白酶体"
+    ],
+    "explanations": {
+      "A": "CD4是识别MHCⅡ类分子（外源性抗原途径）的T细胞辅助受体。",
+      "B": "正确。蛋白酶体位于胞质溶胶中，负责将胞内合成的内源性抗原降解为小分子多肽，是MHCⅠ类途径的关键降解结构。",
+      "C": "溶酶体是外源性抗原（MHCⅡ类途径）的降解结构。",
+      "D": "MHCⅡ类分子提呈外源性抗原。",
+      "E": "恒定链（Ii）参与MHCⅡ类分子的组装与转运，属外源性途径。"
+    }
+  },
+  {
+    "id": "A40",
+    "num": 40,
+    "type": "A",
+    "stem": "已结合抗原肽的MHCⅠ类分子由下列哪种细胞器转运至细胞膜上",
+    "options": {
+      "A": "内体",
+      "B": "高尔基体",
+      "C": "内质网",
+      "D": "溶酶体",
+      "E": "核蛋白体"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "MHCⅠ类途径",
+      "高尔基体转运"
+    ],
+    "explanations": {
+      "A": "内体参与外源性抗原与MHCⅡ类分子的加工结合与转运。",
+      "B": "正确。抗原肽与MHCⅠ类分子在内质网内结合形成稳定复合物后，经高尔基体加工修饰并经分泌囊泡转运至细胞膜表面，供CD8+T细胞识别。",
+      "C": "内质网是MHCⅠ类分子合成及与抗原肽结合的场所，随后需交由高尔基体运出至细胞膜。",
+      "D": "溶酶体负责外源性抗原的降解。",
+      "E": "核蛋白体（核糖体）是蛋白质合成的场所，不负责膜蛋白囊泡转运。"
+    }
+  },
+  {
+    "id": "A41",
+    "num": 41,
+    "type": "A",
+    "stem": "通过MHCⅠ类分子途径提呈抗原的细胞是",
+    "options": {
+      "A": "只有专职性APC",
+      "B": "只有T、B细胞",
+      "C": "只有病毒感染细胞",
+      "D": "只有未成熟DC",
+      "E": "所有有核细胞"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "MHCⅠ类途径",
+      "有核细胞"
+    ],
+    "explanations": {
+      "A": "仅专职性APC对应的是MHCⅡ类分子途径。",
+      "B": "MHCⅠ类分子不仅表达于T、B细胞，而是广泛表达于所有有核细胞。",
+      "C": "正常有核细胞、肿瘤细胞及专职APC均可通过MHCⅠ类途径提呈内源性抗原，不限于病毒感染细胞。",
+      "D": "未成熟DC只是有核细胞中的极小部分。",
+      "E": "正确。机体内所有有核细胞（包括专职APC、病毒感染细胞、肿瘤细胞等）均表达MHCⅠ类分子，均可通过MHCⅠ类分子途径加工提呈内源性抗原。"
+    }
+  },
+  {
+    "id": "A42",
+    "num": 42,
+    "type": "A",
+    "stem": "以下抗原中，一般不经MHCⅠ类分子途径提呈的是",
+    "options": {
+      "A": "HBV核心抗原",
+      "B": "肿瘤细胞合成的蛋白",
+      "C": "链球菌抗原",
+      "D": "HIV gp120",
+      "E": "HSV衣壳蛋白"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "内源性抗原与外源性抗原鉴别"
+    ],
+    "explanations": {
+      "A": "HBV（乙肝病毒）核心抗原在肝细胞内合成，属于内源性抗原，经MHCⅠ类途径提呈。",
+      "B": "肿瘤细胞内合成的肿瘤蛋白属于典型内源性抗原，经MHCⅠ类途径提呈。",
+      "C": "正确。链球菌为典型的胞外寄生菌，被APC吞噬后作为外源性抗原经MHCⅡ类分子途径提呈，一般不经MHCⅠ类途径提呈。",
+      "D": "HIV（人类免疫缺陷病毒）gp120在感染细胞内合成，属内源性抗原，经MHCⅠ类途径提呈。",
+      "E": "HSV（单纯疱疹病毒）衣壳蛋白在宿主细胞内合成，属内源性抗原，经MHCⅠ类途径提呈。"
+    }
+  },
+  {
+    "id": "A43",
+    "num": 43,
+    "type": "A",
+    "stem": "抗原提呈的MHCⅠ类分子途径中，抗原提呈的对象是",
+    "options": {
+      "A": "Th细胞",
+      "B": "CTL",
+      "C": "Treg",
+      "D": "DC",
+      "E": "NK细胞"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "MHCⅠ类途径",
+      "CTL"
+    ],
+    "explanations": {
+      "A": "Th细胞（CD4+）识别MHCⅡ类分子提呈的外源性抗原。",
+      "B": "正确。MHCⅠ类分子将内源性抗原肽提呈给CD8+T细胞（CTL），以诱导CTL活化或直接被效应CTL识别杀伤。",
+      "C": "Treg多为CD4+T细胞，不是MHCⅠ类途径的经典提呈对象。",
+      "D": "DC是APC而非MHCⅠ提呈的效应对象。",
+      "E": "NK细胞识别MHCⅠ类分子主要是为了接受KIR抑制信号（避免杀伤正常自身细胞），而非通过TCR接受抗原提呈。"
+    }
+  },
+  {
+    "id": "A44",
+    "num": 44,
+    "type": "A",
+    "stem": "糖脂类抗原主要由下面哪种分子进行提呈",
+    "options": {
+      "A": "CD1",
+      "B": "CD4",
+      "C": "CD8",
+      "D": "MHCⅠ类分子",
+      "E": "MHCⅡ类分子"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "脂类抗原提呈",
+      "CD1分子"
+    ],
+    "explanations": {
+      "A": "正确。CD1分子结构类似MHCⅠ类分子，其疏水性抗原结合槽专门用于结合并提呈脂类/糖脂类抗原（如结核分枝杆菌脂阿拉伯甘露聚糖等）给NKT细胞或部分T细胞。",
+      "B": "CD4是T细胞辅助受体，结合MHCⅡ类分子，不提呈抗原。",
+      "C": "CD8是T细胞辅助受体，结合MHCⅠ类分子，不提呈抗原。",
+      "D": "经典MHCⅠ类分子主要提呈内源性多肽抗原。",
+      "E": "经典MHCⅡ类分子主要提呈外源性多肽抗原。"
+    }
+  },
+  {
+    "id": "A45",
+    "num": 45,
+    "type": "A",
+    "stem": "对细菌等颗粒性抗原吞噬能力最强的细胞是",
+    "options": {
+      "A": "树突状细胞",
+      "B": "巨噬细胞",
+      "C": "B细胞",
+      "D": "朗格汉斯细胞",
+      "E": "成纤维细胞"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "巨噬细胞功能",
+      "吞噬作用"
+    ],
+    "explanations": {
+      "A": "树突状细胞抗原提呈能力最强，但吞噬颗粒性抗原的能力弱于巨噬细胞。",
+      "B": "正确。巨噬细胞表达多种吞噬与调理受体（FcR、CR、清道夫受体、PRR），是专职APC中对细菌等颗粒性抗原吞噬和清除能力最强的细胞。",
+      "C": "B细胞无吞噬功能，主要通过BCR介导内吞和胞饮摄取可溶性抗原。",
+      "D": "朗格汉斯细胞属于未成熟DC，吞噬能力不及巨噬细胞。",
+      "E": "成纤维细胞为非专职APC，无强大吞噬细菌的能力。"
+    }
+  },
+  {
+    "id": "A46",
+    "num": 46,
+    "type": "A",
+    "stem": "巨噬细胞摄取抗原的方式不包括",
+    "options": {
+      "A": "吞噬颗粒性抗原",
+      "B": "胞饮可溶性抗原",
+      "C": "借助抗原识别受体摄取抗原",
+      "D": "Fc受体介导的胞吞作用",
+      "E": "补体受体介导的胞吞作用"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "巨噬细胞摄取抗原方式"
+    ],
+    "explanations": {
+      "A": "巨噬细胞具有极强的非特异性吞噬颗粒性抗原的能力，属于其摄取方式。",
+      "B": "巨噬细胞可通过胞饮作用摄取液态或可溶性抗原，属于其摄取方式。",
+      "C": "正确。抗原特异性识别受体（BCR）是B细胞特有的抗原摄取方式，巨噬细胞不表达抗原特异性识别受体（只表达非特异性的模式识别受体PRR）。",
+      "D": "巨噬细胞表面高表达FcγR，可通过FcR介导的调理吞噬/胞吞作用摄取抗原-抗体复合物。",
+      "E": "巨噬细胞表达补体受体（CR1/C3bR等），可通过CR介导的胞吞作用摄取补体调理的抗原。"
+    }
+  },
+  {
+    "id": "A47",
+    "num": 47,
+    "type": "A",
+    "stem": "树突状细胞和巨噬细胞摄取抗原最有效的方式是",
+    "options": {
+      "A": "吞噬",
+      "B": "胞饮",
+      "C": "受体介导的内吞",
+      "D": "巨吞饮",
+      "E": "直接摄取"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "DC与巨噬细胞",
+      "受体介导内吞"
+    ],
+    "explanations": {
+      "A": "非特异性吞噬效率低于调理/受体介导的内吞。",
+      "B": "非特异性胞饮无浓缩效应，效率较低。",
+      "C": "正确。DC和巨噬细胞均高表达FcR、C3bR、甘露糖受体等受体，通过受体介导的内吞作用（调理吞噬/特异性结合内化）能显著提高抗原摄取效率，是最有效的方式。",
+      "D": "巨吞饮主要见于未成熟DC，并非巨噬细胞最有效的方式。",
+      "E": "无“直接摄取”这一高效机制。"
+    }
+  },
+  {
+    "id": "A48",
+    "num": 48,
+    "type": "A",
+    "stem": "能分化为巨噬细胞的前体细胞是",
+    "options": {
+      "A": "单核细胞",
+      "B": "B细胞",
+      "C": "T细胞",
+      "D": "中性粒细胞",
+      "E": "红细胞"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "单核巨噬细胞系统"
+    ],
+    "explanations": {
+      "A": "正确。骨髓造血干细胞分化为单核细胞进入外周血，穿出血管进入组织后即分化发育为巨噬细胞。",
+      "B": "B细胞属于淋巴系细胞，活化后分化为浆细胞和记忆B细胞。",
+      "C": "T细胞属于淋巴系细胞，活化后分化为效应T细胞和记忆T细胞。",
+      "D": "中性粒细胞为终末分化的粒细胞，不能分化为巨噬细胞。",
+      "E": "成熟红细胞无核，不能分化为巨噬细胞。"
+    }
+  },
+  {
+    "id": "A49",
+    "num": 49,
+    "type": "A",
+    "stem": "关于巨噬细胞摄取抗原的方式的叙述，错误的是",
+    "options": {
+      "A": "非特异性吞噬颗粒性抗原",
+      "B": "非特异性吞噬可溶性抗原",
+      "C": "被动吸附抗原",
+      "D": "借助细胞表面IgG Fc受体结合抗原抗体复合物",
+      "E": "特异性浓集内化可溶性抗原"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "巨噬细胞与B细胞摄取抗原对比"
+    ],
+    "explanations": {
+      "A": "巨噬细胞可直接非特异性吞噬细菌等颗粒性抗原，叙述正确。",
+      "B": "巨噬细胞可通过胞饮/吞饮非特异性摄取可溶性抗原，叙述正确。",
+      "C": "巨噬细胞膜表面可被动吸附部分抗原物质进而摄入，叙述正确。",
+      "D": "巨噬细胞高表达FcγR，借此结合并内化抗原-IgG抗体复合物，叙述正确。",
+      "E": "正确。“通过高亲和力BCR特异性浓集并内化低浓度可溶性抗原”是B细胞的独特优势，巨噬细胞缺乏抗原特异性受体，不能特异性浓集可溶性抗原。"
+    }
+  },
+  {
+    "id": "A50",
+    "num": 50,
+    "type": "A",
+    "stem": "在抗原浓度较低时，能有效提呈抗原的细胞是",
+    "options": {
+      "A": "树突状细胞",
+      "B": "单核细胞",
+      "C": "巨噬细胞",
+      "D": "中性粒细胞",
+      "E": "B细胞"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "B细胞抗原提呈特点",
+      "低浓度抗原"
+    ],
+    "explanations": {
+      "A": "DC主要通过非特异性巨吞饮和PRR摄取抗原，在抗原浓度极低时不如B细胞通过高亲和力BCR浓集高效。",
+      "B": "单核细胞缺乏抗原特异性受体，低浓度时摄取效率低。",
+      "C": "巨噬细胞无特异性BCR，抗原浓度很低时提呈效率远低于B细胞。",
+      "D": "中性粒细胞不是专职APC。",
+      "E": "正确。B细胞表面表达高亲和力的BCR（mIg），可特异性识别、结合并浓集极低浓度的可溶性抗原，将其高效内化并提呈给Th细胞。"
+    }
+  },
+  {
+    "id": "A51",
+    "num": 51,
+    "type": "A",
+    "stem": "能浓集低浓度的可溶性抗原并使之内化的细胞是",
+    "options": {
+      "A": "树突状细胞",
+      "B": "巨噬细胞",
+      "C": "B细胞",
+      "D": "朗格汉斯细胞",
+      "E": "成纤维细胞"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "B细胞抗原提呈",
+      "BCR浓集作用"
+    ],
+    "explanations": {
+      "A": "树突状细胞不表达BCR，不能对抗原表位进行高亲和力特异性浓集。",
+      "B": "巨噬细胞主要非特异性吞噬颗粒抗原或经FcR/CR摄取调理抗原，不能靠自身受体特异性浓集极低浓度可溶性抗原。",
+      "C": "正确。B细胞借助表面的BCR与抗原分子表面特异性表位高亲和力结合，能将低浓度可溶性抗原浓集于膜表面并高效内化。",
+      "D": "朗格汉斯细胞属于未成熟DC，无BCR。",
+      "E": "成纤维细胞为非专职APC，无此功能。"
+    }
+  },
+  {
+    "id": "A52",
+    "num": 52,
+    "type": "A",
+    "stem": "B细胞区别于其他APC的显著特点是",
+    "options": {
+      "A": "通过吞噬作用摄取抗原",
+      "B": "通过胞饮作用摄取抗原",
+      "C": "通过甘露糖受体摄取甘露糖化抗原",
+      "D": "通过BCR直接摄取抗原",
+      "E": "通过FcR摄取抗原-抗体复合物"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "B细胞抗原提呈特点"
+    ],
+    "explanations": {
+      "A": "B细胞无吞噬作用，吞噬作用是巨噬细胞等的特点。",
+      "B": "DC、巨噬细胞和B细胞均可进行胞饮作用，非B细胞独有。",
+      "C": "甘露糖受体主要表达于未成熟DC和巨噬细胞表面。",
+      "D": "正确。通过抗原特异性受体BCR直接识别、浓集并内吞摄取抗原，是B细胞区别于DC和巨噬细胞的最显著特点。",
+      "E": "巨噬细胞和未成熟DC均可通过FcR摄取免疫复合物，且B细胞的FcγRⅡB主要传递抑制信号。"
+    }
+  },
+  {
+    "id": "A53",
+    "num": 53,
+    "type": "A",
+    "stem": "抗原浓度较低的情况下，B细胞摄取抗原主要是依靠",
+    "options": {
+      "A": "非特异性胞饮",
+      "B": "吞噬作用",
+      "C": "通过高亲和力的抗原受体浓集内化抗原",
+      "D": "通过FcγR介导的内吞作用",
+      "E": "吞饮作用"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "B细胞抗原摄取",
+      "BCR内化"
+    ],
+    "explanations": {
+      "A": "非特异性胞饮仅在抗原浓度较高时才具有一定意义，低浓度时效率极低。",
+      "B": "B细胞不具备吞噬作用。",
+      "C": "正确。在抗原浓度很低时（尤其是再次应答中），B细胞主要依靠表面高亲和力BCR特异性结合并浓集抗原，进而经受体介导的内吞高效摄取并提呈给Th细胞。",
+      "D": "B细胞表面的FcγRⅡB主要起负向调节B细胞活化的作用，并非低浓度抗原摄取的主要途径。",
+      "E": "吞饮作用等同于胞饮作用，低浓度下效率极低。"
+    }
+  },
+  {
+    "id": "X1",
+    "num": 1,
+    "type": "X",
+    "stem": "属于专职性APC的是",
+    "options": {
+      "A": "单核/巨噬细胞",
+      "B": "树突状细胞",
+      "C": "B淋巴细胞",
+      "D": "内皮细胞",
+      "E": "上皮细胞"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C"
+    ],
+    "topics": [
+      "专职APC分类"
+    ],
+    "explanations": {
+      "A": "正确。单核/巨噬细胞组成性表达MHCⅡ和B7，属于三大专职性APC之一。",
+      "B": "正确。树突状细胞（DC）是功能最强的专职性APC。",
+      "C": "正确。B淋巴细胞组成性表达MHCⅡ，活化后高表达B7，属于三大专职性APC之一。",
+      "D": "内皮细胞仅在炎症因子诱导下表达MHCⅡ，属于非专职性APC。",
+      "E": "上皮细胞属于非专职性APC。"
+    }
+  },
+  {
+    "id": "X2",
+    "num": 2,
+    "type": "X",
+    "stem": "非专职性APC包括",
+    "options": {
+      "A": "B淋巴细胞",
+      "B": "内皮细胞",
+      "C": "朗格汉斯细胞",
+      "D": "上皮细胞",
+      "E": "成纤维细胞"
+    },
+    "ans": [
+      "B",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "非专职APC分类"
+    ],
+    "explanations": {
+      "A": "B淋巴细胞属于专职性APC。",
+      "B": "正确。血管内皮细胞可在IFN-γ等刺激下诱导表达MHCⅡ类分子，属于非专职性APC。",
+      "C": "朗格汉斯细胞是皮肤表皮中的未成熟DC，属于专职性APC。",
+      "D": "正确。上皮细胞可在特定炎症条件下诱导表达MHCⅡ，属于非专职性APC。",
+      "E": "正确。成纤维细胞属于非专职性APC。"
+    }
+  },
+  {
+    "id": "X3",
+    "num": 3,
+    "type": "X",
+    "stem": "内源性抗原包括",
+    "options": {
+      "A": "病毒感染细胞表达的病毒蛋白",
+      "B": "肿瘤细胞表达的肿瘤抗原",
+      "C": "吞噬的细菌抗原",
+      "D": "吞噬的肿瘤细胞",
+      "E": "摄取的蛋白质抗原"
+    },
+    "ans": [
+      "A",
+      "B"
+    ],
+    "topics": [
+      "内源性抗原来源"
+    ],
+    "explanations": {
+      "A": "正确。病毒在宿主细胞内利用宿主核糖体合成的病毒蛋白属于典型内源性抗原。",
+      "B": "正确。肿瘤细胞自身胞内合成的异常蛋白/肿瘤抗原属于内源性抗原。",
+      "C": "被APC从细胞外吞噬进入的细菌抗原属于外源性抗原。",
+      "D": "被APC吞噬的肿瘤细胞（来源于APC之外）对APC而言属于外源性抗原。",
+      "E": "从细胞外摄取的蛋白质抗原属于外源性抗原。"
+    }
+  },
+  {
+    "id": "X4",
+    "num": 4,
+    "type": "X",
+    "stem": "外源性抗原包括",
+    "options": {
+      "A": "病毒感染细胞表达的病毒蛋白",
+      "B": "肿瘤细胞表达的肿瘤抗原",
+      "C": "吞噬的细菌抗原",
+      "D": "吞噬的肿瘤细胞",
+      "E": "摄取的蛋白质抗原"
+    },
+    "ans": [
+      "C",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "外源性抗原来源"
+    ],
+    "explanations": {
+      "A": "病毒感染细胞自身胞内合成的病毒蛋白属于内源性抗原。",
+      "B": "肿瘤细胞自身胞内合成的肿瘤抗原属于内源性抗原。",
+      "C": "正确。APC吞噬的胞外细菌抗原属于外源性抗原。",
+      "D": "正确。APC从外界吞噬的肿瘤细胞或细胞碎片属于外源性抗原。",
+      "E": "正确。APC通过胞饮或受体介导内吞摄取的胞外蛋白质抗原属于外源性抗原。"
+    }
+  },
+  {
+    "id": "X5",
+    "num": 5,
+    "type": "X",
+    "stem": "树突状细胞",
+    "options": {
+      "A": "包括髓系DC和淋系DC",
+      "B": "成熟时伸出许多树突样或伪足样突起",
+      "C": "是功能最强的APC",
+      "D": "能显著刺激初始T细胞活化",
+      "E": "不参与诱导免疫耐受"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "topics": [
+      "树突状细胞概述"
+    ],
+    "explanations": {
+      "A": "正确。按来源DC可分为髓系DC和淋巴系DC两大类。",
+      "B": "正确。成熟DC形态上伸出大量树突样或伪足样突起，增大与T细胞的接触面积。",
+      "C": "正确。DC是目前已知抗原提呈功能最强的专职APC。",
+      "D": "正确。DC能显著刺激初始T细胞活化增殖，是适应性免疫应答的始动者。",
+      "E": "错误。DC（尤其是未成熟DC及胸腺DC）在诱导和维持中枢及外周免疫耐受中起重要作用。"
+    }
+  },
+  {
+    "id": "X6",
+    "num": 6,
+    "type": "X",
+    "stem": "与淋系DC有共同前体细胞的是",
+    "options": {
+      "A": "单核细胞",
+      "B": "中性粒细胞",
+      "C": "T细胞",
+      "D": "NK细胞",
+      "E": "B细胞"
+    },
+    "ans": [
+      "C",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "DC造血来源",
+      "淋系前体细胞"
+    ],
+    "explanations": {
+      "A": "单核细胞来源于髓系共同前体细胞，与髓系DC同源。",
+      "B": "中性粒细胞来源于髓系共同前体细胞，与髓系DC同源。",
+      "C": "正确。淋系DC与T细胞均起源于共同淋巴样前体细胞（CLP）。",
+      "D": "正确。淋系DC与NK细胞同源于淋巴样前体细胞。",
+      "E": "正确。淋系DC与B细胞同源于淋巴样前体细胞。"
+    }
+  },
+  {
+    "id": "X7",
+    "num": 7,
+    "type": "X",
+    "stem": "与髓系DC有共同前体细胞的是",
+    "options": {
+      "A": "单核细胞",
+      "B": "中性粒细胞",
+      "C": "T细胞",
+      "D": "NK细胞",
+      "E": "B细胞"
+    },
+    "ans": [
+      "A",
+      "B"
+    ],
+    "topics": [
+      "DC造血来源",
+      "髓系前体细胞"
+    ],
+    "explanations": {
+      "A": "正确。髓系DC与单核/巨噬细胞同源于共同髓样前体细胞（CMP）。",
+      "B": "正确。髓系DC与中性粒细胞同源于髓样前体细胞。",
+      "C": "T细胞来源于淋巴样前体细胞。",
+      "D": "NK细胞来源于淋巴样前体细胞。",
+      "E": "B细胞来源于淋巴样前体细胞。"
+    }
+  },
+  {
+    "id": "X8",
+    "num": 8,
+    "type": "X",
+    "stem": "淋巴样组织中的DC主要包括",
+    "options": {
+      "A": "并指状DC（IDC）",
+      "B": "边缘区DC",
+      "C": "滤泡样DC（FDC）",
+      "D": "间质性DC",
+      "E": "朗格汉斯细胞"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C"
+    ],
+    "topics": [
+      "淋巴样组织DC分类"
+    ],
+    "explanations": {
+      "A": "正确。并指状DC位于淋巴结和脾脏的T细胞区，属淋巴样组织中的DC。",
+      "B": "正确。边缘区DC位于脾脏边缘区，属淋巴样组织中的DC。",
+      "C": "正确。滤泡树突状细胞（FDC）位于外周淋巴器官的淋巴滤泡（B细胞区），教材归入淋巴样组织中的DC（注意FDC不表达MHCⅡ，通过FcR/CR滞留免疫复合物供B细胞识别）。",
+      "D": "间质性DC位于实质器官间质，属非淋巴样组织中的DC。",
+      "E": "朗格汉斯细胞位于皮肤表皮和黏膜上皮，属非淋巴样组织中的DC。"
+    }
+  },
+  {
+    "id": "X9",
+    "num": 9,
+    "type": "X",
+    "stem": "非淋巴样组织中的DC主要包括",
+    "options": {
+      "A": "并指状DC（IDC）",
+      "B": "边缘区DC",
+      "C": "滤泡样DC（FDC）",
+      "D": "间质性DC",
+      "E": "朗格汉斯细胞"
+    },
+    "ans": [
+      "D",
+      "E"
+    ],
+    "topics": [
+      "非淋巴样组织DC分类"
+    ],
+    "explanations": {
+      "A": "并指状DC位于淋巴结和脾脏T细胞区，属淋巴样组织DC。",
+      "B": "边缘区DC位于脾脏边缘区，属淋巴样组织DC。",
+      "C": "滤泡样DC位于淋巴滤泡内，属淋巴样组织DC。",
+      "D": "正确。间质性DC广泛分布于心、肝、肾、肺等非淋巴实质器官间质中。",
+      "E": "正确。朗格汉斯细胞分布于皮肤表皮及黏膜上皮，是典型的非淋巴样组织DC。"
+    }
+  },
+  {
+    "id": "X10",
+    "num": 10,
+    "type": "X",
+    "stem": "有吞噬作用的APC包括",
+    "options": {
+      "A": "单核/巨噬细胞",
+      "B": "B细胞",
+      "C": "朗格汉斯细胞",
+      "D": "内皮细胞",
+      "E": "成纤维细胞"
+    },
+    "ans": [
+      "A",
+      "C"
+    ],
+    "topics": [
+      "APC吞噬功能对比"
+    ],
+    "explanations": {
+      "A": "正确。单核/巨噬细胞吞噬功能最强，可通过吞噬作用摄取颗粒性抗原。",
+      "B": "B细胞无吞噬功能，主要通过BCR介导内吞和胞饮摄取抗原。",
+      "C": "正确。朗格汉斯细胞属于未成熟DC，具有一定的吞噬作用（尽管弱于巨噬细胞）。",
+      "D": "内皮细胞为非专职APC，不具备典型吞噬细胞功能。",
+      "E": "成纤维细胞为非专职APC，无吞噬功能。"
+    }
+  },
+  {
+    "id": "X11",
+    "num": 11,
+    "type": "X",
+    "stem": "树突状细胞的作用包括",
+    "options": {
+      "A": "直接或间接激活T、B细胞",
+      "B": "提呈抗原",
+      "C": "表达协同刺激分子提供T细胞活化信号",
+      "D": "诱导免疫耐受",
+      "E": "分泌多种细胞因子和趋化因子，发挥免疫调节作用"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "DC生物学功能"
+    ],
+    "explanations": {
+      "A": "正确。DC可直接激活初始T细胞，并通过激活Th细胞或自身提呈作用直接/间接激活B细胞。",
+      "B": "正确。抗原加工和提呈是DC最基本和最核心的功能。",
+      "C": "正确。成熟DC高表达B7（CD80/CD86）等协同刺激分子，提供T细胞活化必需的第二信号。",
+      "D": "正确。未成熟DC及胸腺DC可参与免疫耐受的诱导与维持。",
+      "E": "正确。DC可分泌IL-12等细胞因子及多种趋化因子，调控Th1/Th2分化并募集免疫细胞。"
+    }
+  },
+  {
+    "id": "X12",
+    "num": 12,
+    "type": "X",
+    "stem": "正常情况下，绝大多数体内的树突状细胞",
+    "options": {
+      "A": "处于非成熟（immature）状态",
+      "B": "表达高水平的协同刺激分子",
+      "C": "有极强的Ag摄取和加工处理能力",
+      "D": "在迁移中逐渐发育成熟",
+      "E": "有极强的提呈抗原给初始T细胞识别的能力"
+    },
+    "ans": [
+      "A",
+      "C",
+      "D"
+    ],
+    "topics": [
+      "未成熟DC状态与迁移"
+    ],
+    "explanations": {
+      "A": "正确。生理状态下，体内绝大多数DC处于未成熟状态，分布于非淋巴组织。",
+      "B": "错误。未成熟DC仅低水平表达协同刺激分子和MHCⅡ类分子。",
+      "C": "正确。未成熟DC高表达PRR、FcR、C3bR，具有极强的抗原摄取和加工处理能力。",
+      "D": "正确。未成熟DC摄取抗原并受炎症信号刺激后，在向淋巴器官迁移过程中逐渐发育成熟。",
+      "E": "错误。未成熟DC提呈抗原和激活初始T细胞的能力较弱，成熟后才获得极强提呈能力。"
+    }
+  },
+  {
+    "id": "X13",
+    "num": 13,
+    "type": "X",
+    "stem": "树突状细胞作为抗原提呈细胞的特点有",
+    "options": {
+      "A": "通过吞噬、吞饮和受体介导的内吞作用摄取抗原，但吞噬作用较弱",
+      "B": "未成熟DC低水平表达MHCⅡ类分子和B7分子",
+      "C": "成熟DC提呈抗原能力强，摄取抗原能力弱",
+      "D": "未成熟DC抗原提呈能力弱，摄取抗原能力强",
+      "E": "未成熟DC摄取抗原或受到LPS等刺激后逐渐成熟"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "DC成熟过程与功能转化"
+    ],
+    "explanations": {
+      "A": "正确。DC可通过多种途径摄取抗原（尤以巨吞饮和受体介导内吞活跃），但吞噬大颗粒能力弱于巨噬细胞。",
+      "B": "正确。未成熟DC低表达MHCⅡ及B7等共刺激分子。",
+      "C": "正确。成熟DC下调摄取受体、上调MHCⅡ与B7，故提呈强而摄取弱。",
+      "D": "正确。未成熟DC高表达摄取受体、低表达MHCⅡ与B7，故摄取强而提呈弱。",
+      "E": "正确。未成熟DC在摄取抗原及LPS、IL-1β、TNF-α等炎症信号刺激下分化成熟并迁移。"
+    }
+  },
+  {
+    "id": "X14",
+    "num": 14,
+    "type": "X",
+    "stem": "可刺激未成熟DC分化成熟的是",
+    "options": {
+      "A": "病原体",
+      "B": "LPS",
+      "C": "IL-1β",
+      "D": "TNF-α",
+      "E": "Birbeck颗粒"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "topics": [
+      "DC成熟刺激信号"
+    ],
+    "explanations": {
+      "A": "正确。病原体成分（PAMP）结合DC表面PRR可强烈促进未成熟DC成熟。",
+      "B": "正确。LPS（细菌脂多糖）通过结合TLR4是诱导未成熟DC成熟的经典炎症信号。",
+      "C": "正确。IL-1β是促炎细胞因子，可促使未成熟DC分化成熟。",
+      "D": "正确。TNF-α是促炎细胞因子，可诱导未成熟DC成熟并向淋巴结迁移。",
+      "E": "错误。Birbeck颗粒是朗格汉斯细胞胞质内的特征性细胞器，而非刺激DC成熟的外部信号。"
+    }
+  },
+  {
+    "id": "X15",
+    "num": 15,
+    "type": "X",
+    "stem": "成熟树突状细胞的特点有",
+    "options": {
+      "A": "高表达MHCⅡ类分子",
+      "B": "提呈抗原能力强",
+      "C": "高表达协同刺激分子",
+      "D": "抗原内吞和处理能力极强",
+      "E": "能有效刺激初始T细胞活化增殖"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C",
+      "E"
+    ],
+    "topics": [
+      "成熟DC特点"
+    ],
+    "explanations": {
+      "A": "正确。成熟DC膜表面高水平表达抗原肽-MHCⅡ类分子复合物。",
+      "B": "正确。成熟DC是提呈抗原能力最强的细胞。",
+      "C": "正确。成熟DC高表达B7（CD80/CD86）等协同刺激分子。",
+      "D": "错误。抗原内吞和处理能力极强是未成熟DC的特点，成熟DC此能力弱或丧失。",
+      "E": "正确。成熟DC能够显著刺激初始T细胞活化增殖，启动适应性免疫应答。"
+    }
+  },
+  {
+    "id": "X16",
+    "num": 16,
+    "type": "X",
+    "stem": "未成熟树突状细胞特点有",
+    "options": {
+      "A": "低水平表达MHCⅡ分子",
+      "B": "提呈抗原能力弱",
+      "C": "低水平表达协同刺激分子",
+      "D": "抗原内吞和处理能力极强",
+      "E": "能有效刺激初始T细胞活化增殖"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "topics": [
+      "未成熟DC特点"
+    ],
+    "explanations": {
+      "A": "正确。未成熟DC膜表面MHCⅡ类分子表达水平较低。",
+      "B": "正确。未成熟DC提呈抗原能力较弱。",
+      "C": "正确。未成熟DC低水平表达B7等协同刺激分子。",
+      "D": "正确。未成熟DC高表达PRR、FcR、C3bR，抗原摄取和处理能力极强。",
+      "E": "错误。能有效刺激初始T细胞活化增殖的是成熟DC，未成熟DC反而易诱导T细胞无能或耐受。"
+    }
+  },
+  {
+    "id": "X17",
+    "num": 17,
+    "type": "X",
+    "stem": "未发生迁移的朗格汉斯细胞（LC）",
+    "options": {
+      "A": "是不成熟DC",
+      "B": "位于表皮和胃肠道上皮部位",
+      "C": "有较强的摄取和加工处理抗原的能力",
+      "D": "免疫激活能力较弱",
+      "E": "有很强的刺激初始T细胞活化的能力"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "topics": [
+      "朗格汉斯细胞特点"
+    ],
+    "textbookNote": "原书B选项印刷为“表位和胃肠道上皮部位”，应为“表皮”笔误，已修正呈现。",
+    "explanations": {
+      "A": "正确。未发生迁移的朗格汉斯细胞处于未成熟DC状态。",
+      "B": "正确。朗格汉斯细胞主要定居于皮肤表皮及胃肠道等黏膜上皮中。",
+      "C": "正确。作为未成熟DC，LC高表达摄取受体，摄取和加工处理抗原能力强。",
+      "D": "正确。因低表达MHCⅡ和B7，未迁移的LC提呈抗原和激活免疫应答的能力较弱。",
+      "E": "错误。LC迁移至淋巴结并分化为成熟并指状DC后，才具备很强的刺激初始T细胞活化的能力。"
+    }
+  },
+  {
+    "id": "X18",
+    "num": 18,
+    "type": "X",
+    "stem": "树突状细胞成熟过程中表达上调的膜分子是",
+    "options": {
+      "A": "MHC分子",
+      "B": "ICAM-1",
+      "C": "甘露糖受体",
+      "D": "FcγR",
+      "E": "CD80和CD86"
+    },
+    "ans": [
+      "A",
+      "B",
+      "E"
+    ],
+    "topics": [
+      "DC成熟表面分子变化"
+    ],
+    "explanations": {
+      "A": "正确。DC成熟过程中MHCⅠ和MHCⅡ类分子表面表达显著上调。",
+      "B": "正确。ICAM-1等黏附分子表达上调，有利于与T细胞稳定接触并形成免疫突触。",
+      "C": "错误。甘露糖受体（PRR）与抗原摄取相关，在DC成熟过程中表达下调。",
+      "D": "错误。FcγR与抗原摄取相关，在DC成熟过程中表达下调。",
+      "E": "正确。CD80（B7-1）和CD86（B7-2）是关键协同刺激分子，在DC成熟过程中显著上调。"
+    }
+  },
+  {
+    "id": "X19",
+    "num": 19,
+    "type": "X",
+    "stem": "未成熟DC摄取抗原的途径有",
+    "options": {
+      "A": "吞噬",
+      "B": "受体介导的内吞",
+      "C": "巨吞饮",
+      "D": "BCR介导的内吞",
+      "E": "胞吞"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C",
+      "E"
+    ],
+    "topics": [
+      "未成熟DC摄取抗原途径"
+    ],
+    "explanations": {
+      "A": "正确。未成熟DC可通过吞噬作用摄取部分颗粒性抗原。",
+      "B": "正确。未成熟DC高表达甘露糖受体、TLR、FcR、C3bR，可高效进行受体介导的内吞。",
+      "C": "正确。巨吞饮作用（每小时吞饮量可达细胞体积一半）是未成熟DC特有的高效抗原摄取方式。",
+      "D": "错误。BCR仅表达于B淋巴细胞表面，DC不表达BCR。",
+      "E": "正确。胞吞作用（含胞饮等）是未成熟DC摄取抗原的重要途径。"
+    }
+  },
+  {
+    "id": "X20",
+    "num": 20,
+    "type": "X",
+    "stem": "树突状细胞有别于其他APC的特点是",
+    "options": {
+      "A": "刺激已活化的T细胞增殖",
+      "B": "刺激记忆T细胞增殖",
+      "C": "刺激初始T细胞增殖",
+      "D": "是适应性免疫应答的始动者",
+      "E": "是功能最强的APC"
+    },
+    "ans": [
+      "C",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "DC独特功能"
+    ],
+    "explanations": {
+      "A": "错误。巨噬细胞和B细胞也均能刺激已活化的T细胞增殖，并非DC独有。",
+      "B": "错误。巨噬细胞和B细胞也均能刺激记忆T细胞增殖，并非DC独有。",
+      "C": "正确。能显著刺激初始T细胞增殖是DC区别于Mφ和B细胞的最大特点。",
+      "D": "正确。正因为能激活初始T细胞，DC是适应性免疫应答的始动者。",
+      "E": "正确。DC是目前已知抗原提呈功能最强的专职APC。"
+    }
+  },
+  {
+    "id": "X21",
+    "num": 21,
+    "type": "X",
+    "stem": "能刺激已活化或记忆T细胞的APC包括",
+    "options": {
+      "A": "巨噬细胞",
+      "B": "B细胞",
+      "C": "DC",
+      "D": "上皮细胞",
+      "E": "成纤维细胞"
+    },
+    "ans": [
+      "A",
+      "B"
+    ],
+    "topics": [
+      "三大专职APC比较"
+    ],
+    "textbookNote": "原书标答为AB，依据教材精要原文“DC能够显著刺激初始T细胞增殖，而Mφ、B细胞仅能刺激已活化的或记忆T细胞增殖”；从广义免疫学角度成熟DC亦可刺激已活化及记忆T细胞，做题时请注意贴合本套教材出题口径。",
+    "explanations": {
+      "A": "正确。巨噬细胞不能有效激活初始T细胞，但能刺激已活化的效应T细胞和记忆T细胞。",
+      "B": "正确。B细胞主要在再次应答中提呈抗原，刺激已活化或记忆Th细胞。",
+      "C": "按原书标答不选。教材强调DC的核心特征是刺激初始T细胞，而将“仅能刺激已活化或记忆T细胞”作为Mφ和B细胞的特点出题。",
+      "D": "错误。上皮细胞为非专职APC，提呈激活T细胞能力很弱。",
+      "E": "错误。成纤维细胞为非专职APC。"
+    }
+  },
+  {
+    "id": "X22",
+    "num": 22,
+    "type": "X",
+    "stem": "巨噬细胞表达的与其摄取抗原有关的受体包括",
+    "options": {
+      "A": "C3bR",
+      "B": "FcγR",
+      "C": "PRR",
+      "D": "KIR",
+      "E": "TNFR"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C"
+    ],
+    "topics": [
+      "巨噬细胞表面受体"
+    ],
+    "explanations": {
+      "A": "正确。C3bR（补体受体CR1）结合补体C3b调理的病原体，促进巨噬细胞吞噬摄取。",
+      "B": "正确。FcγR结合IgG包被的抗原或免疫复合物，介导调理吞噬和胞吞。",
+      "C": "正确。PRR（模式识别受体，如TLR、甘露糖受体、清道夫受体）识别PAMP，直接促进吞噬摄取。",
+      "D": "错误。KIR（杀伤细胞免疫球蛋白样受体）是NK细胞表面识别MHCⅠ类的受体。",
+      "E": "错误。TNFR是肿瘤坏死因子受体，介导炎症或凋亡信号，不直接负责摄取抗原。"
+    }
+  },
+  {
+    "id": "X23",
+    "num": 23,
+    "type": "X",
+    "stem": "在巨噬细胞内体溶酶体中降解的抗原是",
+    "options": {
+      "A": "吞噬的细胞",
+      "B": "FcγR介导内吞的蛋白",
+      "C": "病毒感染巨噬细胞产生的病毒蛋白",
+      "D": "吞噬的脱落的肿瘤抗原",
+      "E": "吞噬的颗粒性抗原"
+    },
+    "ans": [
+      "A",
+      "B",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "外源性抗原降解",
+      "内体溶酶体"
+    ],
+    "explanations": {
+      "A": "正确。巨噬细胞吞噬的细胞属于外源性抗原，在内体溶酶体中降解。",
+      "B": "正确。FcγR介导内吞的胞外蛋白属于外源性抗原，在内体溶酶体中降解。",
+      "C": "错误。病毒感染巨噬细胞后在胞内合成的病毒蛋白属于内源性抗原，在胞质溶胶中由蛋白酶体降解。",
+      "D": "正确。巨噬细胞从外界吞噬的脱落肿瘤抗原属于外源性抗原，在内体溶酶体中降解。",
+      "E": "正确。吞噬的颗粒性抗原（如细菌）属于外源性抗原，在吞噬溶酶体/内体溶酶体中降解。"
+    }
+  },
+  {
+    "id": "X24",
+    "num": 24,
+    "type": "X",
+    "stem": "单核/巨噬细胞系统的功能包括",
+    "options": {
+      "A": "吞噬并清除病原体",
+      "B": "清除衰老细胞，维持机体内环境稳定",
+      "C": "提呈抗原作用",
+      "D": "杀伤肿瘤细胞",
+      "E": "产生抗体"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "topics": [
+      "单核巨噬细胞功能"
+    ],
+    "explanations": {
+      "A": "正确。吞噬杀伤和清除病原微生物是巨噬细胞最核心的固有免疫防御功能。",
+      "B": "正确。巨噬细胞能清除衰老红细胞、凋亡细胞及组织碎片，维持内环境稳态。",
+      "C": "正确。巨噬细胞是三大专职APC之一，能加工提呈抗原给CD4+T细胞。",
+      "D": "正确。活化巨噬细胞可通过分泌TNF-α、NO、氧自由基及ADCC作用杀伤肿瘤细胞。",
+      "E": "错误。产生抗体是B细胞分化为浆细胞后的特有功能，巨噬细胞不能产生抗体。"
+    }
+  },
+  {
+    "id": "X25",
+    "num": 25,
+    "type": "X",
+    "stem": "B细胞提呈抗原的特点是",
+    "options": {
+      "A": "持续表达MHCⅡ类分子",
+      "B": "可通过BCR途径和非特异性胞饮摄取抗原",
+      "C": "通过BCR能浓集抗原",
+      "D": "B细胞可有效摄取并提呈低浓度可溶性抗原",
+      "E": "可提呈抗原给记忆Th"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "B细胞抗原提呈特点"
+    ],
+    "explanations": {
+      "A": "正确。B细胞组成性持续表达MHCⅡ类分子，受刺激后高表达B7。",
+      "B": "正确。B细胞既可通过特异性BCR介导内吞摄取抗原，也可通过非特异性胞饮摄取抗原。",
+      "C": "正确。BCR对特异性抗原表位具有高亲和力，能将抗原浓集于膜表面后内化。",
+      "D": "正确。得益于BCR的浓集作用，抗原浓度极低时B细胞仍能高效摄取并提呈可溶性抗原。",
+      "E": "正确。B细胞可将抗原肽-MHCⅡ复合物提呈给效应或记忆Th细胞（尤其在再次应答中）。"
+    }
+  },
+  {
+    "id": "X26",
+    "num": 26,
+    "type": "X",
+    "stem": "B细胞作为抗原提呈细胞的特点有",
+    "options": {
+      "A": "无吞噬功能",
+      "B": "有非特异性吞饮作用",
+      "C": "主要通过其表面的BCR特异性识别和结合抗原，再进行内吞",
+      "D": "在抗原浓度非常低的情况下，B细胞是最有效的抗原提呈细胞",
+      "E": "在再次免疫应答中，B细胞是重要的抗原提呈细胞"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "B细胞抗原提呈特点",
+      "再次免疫应答"
+    ],
+    "explanations": {
+      "A": "正确。B细胞不具备吞噬大颗粒异物的吞噬功能。",
+      "B": "正确。B细胞可通过非特异性吞饮（胞饮）摄取高浓度可溶性抗原。",
+      "C": "正确。BCR特异性识别结合抗原后经受体介导的内吞作用是B细胞最主要的摄取途径。",
+      "D": "正确。当抗原浓度很低时，只有B细胞能靠高亲和力BCR浓集抗原，是最有效的APC。",
+      "E": "正确。再次免疫应答时记忆B细胞数量多且BCR亲和力极高，是极其重要的APC。"
+    }
+  }
+];
+
+const BLANKS = [];
+
+const TERMS = [
+  {
+    "t": "抗原提呈细胞（antigen-presenting cell，APC）",
+    "a": "是指能够摄取、加工处理抗原，并以抗原肽-MHC分子复合物的形式将抗原肽提呈给抗原特异性T细胞的一类细胞，简称APC。通常所说的APC是能组成性表达MHCⅡ类分子和B7分子的树突状细胞、巨噬细胞和B细胞，即专职APC。而非组成性表达MHCⅡ类分子和B7分子的内皮细胞、成纤维细胞等，有时也能加工处理和提呈抗原，被称为非专职APC。"
+  },
+  {
+    "t": "抗原处理（antigen processing）",
+    "a": "又称为抗原加工，是APC将摄取入胞内的外源性抗原或胞内自身产生的内源性抗原降解并加工成一定大小的多肽片段，使抗原肽适合与MHC分子结合，并将抗原肽-MHC分子复合物转运到细胞表面的过程。"
+  },
+  {
+    "t": "抗原提呈（antigen presentation）",
+    "a": "在APC与T细胞接触过程中，表达于APC表面的抗原肽-MHC分子复合物被T细胞识别，从而将抗原肽提呈给T细胞，诱导T细胞活化的过程。"
+  },
+  {
+    "t": "树突状细胞（dendritic cell，DC）",
+    "a": "DC是机体内抗原提呈功能最强的APC，能够显著刺激初始T细胞增殖，是适应性免疫应答的始动者。根据来源，DC分为髓系DC和淋巴系DC；根据分化成熟状态，DC分为未成熟DC和成熟DC。机体绝大多数DC处于非成熟状态，未成熟DC摄取抗原或受到某些炎症信号刺激后，逐渐分化成熟，并迁移到外周免疫器官。其中，未成熟DC摄取加工抗原能力强，但提呈抗原和激发免疫应答的能力较弱；成熟DC摄取抗原能力弱，但提呈抗原和激发免疫应答的能力强。"
+  },
+  {
+    "t": "胞吞作用（endocytosis）",
+    "a": "是指细胞通过伸出伪足围合成小泡，或通过受体结合等方式，将胞外物质摄入胞内的过程，与“内吞作用”或“内化作用”等同。"
+  },
+  {
+    "t": "吞噬作用（phagocytosis）",
+    "a": "是指巨噬细胞、中性粒细胞等吞噬细胞摄入较大的固体（颗粒性异物）或分子复合物，如细菌、凋亡小体、细胞碎片等物质的过程。"
+  },
+  {
+    "t": "胞饮作用（pinocytosis）",
+    "a": "是指细胞摄入液态物质或极小颗粒的过程，与“吞饮”等同。"
+  },
+  {
+    "t": "受体介导的内吞作用（receptor-mediated endocytosis）",
+    "a": "是指细胞通过其表面的受体结合相应物质而将之摄入细胞的过程。"
+  },
+  {
+    "t": "巨吞饮作用（macropinocytosis）",
+    "a": "是未成熟DC摄取抗原的一种方式，即通过吞入非常大量的液体（每小时吞饮量可达其细胞体积的一半）而摄入抗原性异物的过程。"
+  }
+];
+
+const ESSAYS = [
+  {
+    "q": "1. 专职APC包括哪三类细胞？其摄取、加工和提呈抗原的主要特点是什么？",
+    "a": "专职APC包括树突状细胞、巨噬细胞和B细胞。\n①树突状细胞：是体内抗原提呈功能最强的APC，能够显著刺激初始T细胞增殖，是适应性免疫应答的始动者。抗原经吞饮、吞噬、受体介导的内吞作用被DC摄取后，在MIIC或早期内体内被降解为小分子多肽，进而与来自内质网的MHCⅡ类分子结合形成抗原肽-MHCⅡ类分子复合物。未成熟DC高表达与摄取抗原有关的PRR、FcR、C3bR等，但低表达MHCⅡ、B7分子等，其摄取、处理抗原能力强，而提呈抗原激活T细胞的能力较弱；成熟DC低表达与摄取抗原相关的PRR等受体，但是高水平表达MHCⅡ、B7分子等，其摄取、处理抗原能力较弱，但提呈抗原激活T细胞的能力较强。\n②巨噬细胞：是体内吞噬功能最强的细胞。能以吞噬、胞饮、受体介导的胞吞作用等方式摄取抗原。抗原进入细胞后，经历包被小体、早期内体、晚期内体、内体溶酶体等加工处理过程后，被降解为小分子抗原肽。静止状态的巨噬细胞低水平表达MHCⅡ类分子和B7分子，在病原体和IFN-γ等细胞因子作用下，活化巨噬细胞可高水平表达MHCⅡ类分子和B7分子，可将抗原肽-MHCⅡ类分子复合物提呈给效应CD4+T细胞或记忆CD4+T细胞，发挥专职APC的功能。\n③B细胞：可通过胞饮作用和抗原特异性识别受体（BCR）直接摄取抗原，后者是B细胞特有的抗原摄取方式，它能够使抗原浓集于B细胞膜表面，因此能够有效提呈较低浓度的可溶性抗原。活化B细胞可高水平表达MHCⅡ类分子和B7分子，也可将抗原肽-MHCⅡ类分子复合物提呈给效应CD4+T细胞或记忆CD4+T细胞，发挥专职APC的功能。"
+  },
+  {
+    "q": "2. 简述内源性抗原的加工、处理和提呈过程。",
+    "a": "细胞内合成的抗原称为内源性抗原，如被病毒感染的细胞合成的病毒蛋白和肿瘤细胞合成的肿瘤抗原等。内源性抗原主要通过MHCⅠ类分子途径被加工处理和提呈。由于所有有核细胞（也包括专职APC）均表达MHCⅠ类分子，因此所有有核细胞均具有通过MHCⅠ类分子途径加工处理和提呈抗原的能力。内源性抗原被蛋白酶体降解后，与TAP结合并由TAP选择性地将8~12个氨基酸的抗原肽转运至ER内，与ER内组装的MHCⅠ类分子的抗原结合槽结合形成抗原肽-MHCⅠ类分子复合物，再经高尔基体将此复合物转运至细胞膜上，提呈给CD8+T细胞识别。"
+  },
+  {
+    "q": "3. 简述外源性抗原的加工、处理和提呈过程。",
+    "a": "来自于细胞外的抗原称为外源性抗原。外源性抗原被APC识别与摄取后，在胞内形成内体（endosome）或吞噬体（phagosome），吞噬体与溶酶体融合为吞噬溶酶体，内体和吞噬溶酶体再与MIIC融合，MIIC和吞噬溶酶体中含有多种酶类且为酸性环境，可将抗原降解为适合与MHCⅡ类分子结合的10~30个氨基酸的短肽。在ER中合成和组装的MHCⅡ/Ii九聚体经高尔基体形成MIIC。Ii链在MIIC中被降解而将CLIP留于MHCⅡ类分子的抗原结合槽中。在HLA-DM的作用下，抗原结合槽的CLIP被抗原肽所置换，形成稳定的抗原肽-MHCⅡ类分子复合物，然后转运至APC膜表面，提呈给CD4+T细胞识别。"
+  },
+  {
+    "q": "4. 列表比较MHCⅠ类分子与MHCⅡ类分子抗原提呈途径的主要差异。",
+    "a": "（据教材表10-1整理）\n1）抗原的主要来源：MHCⅠ类分子途径为内源性抗原；MHCⅡ类分子途径为外源性抗原。\n2）降解抗原的酶结构：MHCⅠ类途径为蛋白酶体；MHCⅡ类途径为溶酶体。\n3）处理抗原的细胞：MHCⅠ类途径为所有有核细胞；MHCⅡ类途径为专职抗原提呈细胞。\n4）抗原肽与MHC分子结合部位：MHCⅠ类途径为内质网（ER）；MHCⅡ类途径为溶酶体及内体（MIIC）。\n5）参与的MHC分子：MHCⅠ类途径为MHCⅠ类分子；MHCⅡ类途径为MHCⅡ类分子。\n6）提呈对象：MHCⅠ类途径为CD8+T细胞（CTL）；MHCⅡ类途径为CD4+T细胞（Th）。"
+  },
+  {
+    "q": "5. 列表比较非成熟DC和成熟DC生物学特性。",
+    "a": "（据教材表10-2整理）\n1）主要存在部位：未成熟DC位于非淋巴组织；成熟DC位于外周淋巴器官。\n2）调理性受体（FcR、C3bR）：未成熟DC高表达；成熟DC低表达。\n3）模式识别受体（PRR）：未成熟DC高表达；成熟DC低表达。\n4）MHCⅡ类分子：未成熟DC低表达；成熟DC高表达。\n5）协同刺激分子（B7等）：未成熟DC低表达；成熟DC高表达。\n6）摄取、加工处理抗原能力：未成熟DC强；成熟DC弱/无。\n7）抗原提呈能力：未成熟DC弱/无；成熟DC强。"
+  }
+];
+
+const ERR_TAG_OPTIONS = ["概念混淆", "审题失误", "漏选", "记忆模糊", "口径差异"];
+
+// =========================================================================
+// 2. 容错本地持久化与多轮次状态
+// =========================================================================
+function makeRound(id, name, poolIds) {
+  return {
+    id, name,
+    createdAt: Date.now(),
+    updatedAt: Date.now(),
+    poolIds: poolIds || QUESTIONS.map(q => q.id),
+    drafts: {},     // { qId: ["A"] }
+    elims: {},      // { qId: ["C"] }
+    results: {}     // { qId: { sel, status: 'ok'|'miss'|'err', ts } }
+  };
+}
+
+function emptyState() {
+  const r1 = makeRound("r1", "第 1 轮");
+  return {
+    version: 1,
+    theme: "light",
+    updatedAt: 0,
+    activeRoundId: r1.id,
+    rounds: [r1],
+    stars: [],
+    notes: {},        // { qId: "note text" }
+    errTags: {},      // { qId: ["概念混淆"] }
+    ansOverrides: {}  // { qId: ["B"] }
+  };
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return emptyState();
+    const p = JSON.parse(raw);
+    if (!p || !Array.isArray(p.rounds) || p.rounds.length === 0) return emptyState();
+    p.stars = Array.isArray(p.stars) ? p.stars : [];
+    p.notes = p.notes || {};
+    p.errTags = p.errTags || {};
+    p.ansOverrides = p.ansOverrides || {};
+    p.theme = p.theme === "dark" ? "dark" : "light";
+    p.rounds.forEach(r => {
+      r.drafts = r.drafts || {};
+      r.elims = r.elims || {};
+      r.results = r.results || {};
+      if (!Array.isArray(r.poolIds) || r.poolIds.length === 0) r.poolIds = QUESTIONS.map(q => q.id);
+    });
+    return p;
+  } catch (e) {
+    return emptyState();
+  }
+}
+
+function saveLocal() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {}
+}
+
+let state = loadState();
+let studyMode = "quiz";   // 'quiz' | 'review' | 'focus' | 'terms' | 'essay'
+let viewMode = "list";    // 'list' | 'single'
+let gridFilter = "all";
+let topicFilter = null;
+let focusQId = QUESTIONS[0].id;
+let editTargetQId = null;
+
+document.documentElement.setAttribute("data-theme", state.theme);
+
+function getRound() {
+  let r = state.rounds.find(x => x.id === state.activeRoundId);
+  if (!r) { r = state.rounds[0]; state.activeRoundId = r.id; }
+  return r;
+}
+
+function getAns(q) {
+  return (state.ansOverrides && state.ansOverrides[q.id]) ? state.ansOverrides[q.id] : q.ans;
+}
+
+function gradeQuestion(q, selected) {
+  const ans = getAns(q);
+  const selSet = new Set(selected || []);
+  const ansSet = new Set(ans);
+  if (q.type === "A") {
+    return (selSet.size === 1 && ansSet.has([...selSet][0])) ? "ok" : "err";
+  }
+  // X type strict grading: ok / miss / err
+  if (selSet.size === 0) return "err";
+  let hasWrong = false;
+  for (const k of selSet) if (!ansSet.has(k)) hasWrong = true;
+  if (hasWrong) return "err";
+  if (selSet.size === ansSet.size) return "ok";
+  return "miss";
+}
+
+function regradeAll() {
+  state.rounds.forEach(r => {
+    for (const [qid, res] of Object.entries(r.results || {})) {
+      const q = QUESTIONS.find(x => x.id === qid);
+      if (q) res.status = gradeQuestion(q, res.sel);
+    }
+  });
+}
+
+function getHistoryStats(qid) {
+  const seq = [];
+  let wrongCnt = 0;
+  let consecOk = 0;
+  state.rounds.forEach((r, idx) => {
+    const res = r.results[qid];
+    if (res) {
+      const label = res.status === "ok" ? "全对" : (res.status === "miss" ? "漏选" : "错选");
+      seq.push(`R${idx+1}${label}`);
+      if (res.status !== "ok") { wrongCnt++; consecOk = 0; }
+      else consecOk++;
+    }
+  });
+  return { seq, wrongCnt, consecOk };
+}
+
+function getVisibleQuestions() {
+  const r = getRound();
+  let list = QUESTIONS.filter(q => r.poolIds.includes(q.id));
+  if (studyMode === "focus") {
+    list = QUESTIONS.filter(q => {
+      const h = getHistoryStats(q.id);
+      return state.stars.includes(q.id) || h.wrongCnt > 0;
+    });
+  } else if (studyMode === "review") {
+    list = QUESTIONS;
+  }
+  if (topicFilter) {
+    list = list.filter(q => q.topics.includes(topicFilter));
+  }
+  return list;
+}
+
+// =========================================================================
+// 3. 同步状态与后台非阻塞云端连接（4秒超时，失败静默降级纯本地）
+// =========================================================================
+let fb = { ready: false, user: null, auth: null, db: null, fns: null };
+let syncTimer = null;
+
+function setSyncPill(kind, txt) {
+  const el = document.getElementById("syncPill");
+  el.className = "sync-pill" + (kind ? " " + kind : "");
+  el.textContent = txt;
+}
+
+function touchState() {
+  state.updatedAt = Date.now();
+  saveLocal();
+  if (fb.user && fb.db) {
+    setSyncPill("syncing", "🔄 同步中...");
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(() => pushCloud(), 700);
+  } else {
+    setSyncPill("", "📱 已暂存本地");
+  }
+}
+
+function totalAnsweredCount(st) {
+  return (st.rounds || []).reduce((s, r) => s + Object.keys(r.results || {}).length, 0);
+}
+
+function mergeStates(local, remote) {
+  const lc = totalAnsweredCount(local), rc = totalAnsweredCount(remote);
+  if (rc === 0 && lc > 0) return { merged: local, needPush: true };
+  if (lc === 0 && rc > 0) return { merged: remote, needPush: false };
+  const rMap = new Map();
+  (remote.rounds || []).forEach(r => rMap.set(r.id, JSON.parse(JSON.stringify(r))));
+  let needPush = false;
+  (local.rounds || []).forEach(lr => {
+    if (!rMap.has(lr.id)) {
+      rMap.set(lr.id, JSON.parse(JSON.stringify(lr)));
+      needPush = true;
+    } else {
+      const mr = rMap.get(lr.id);
+      mr.results = mr.results || {};
+      mr.drafts = mr.drafts || {};
+      mr.elims = mr.elims || {};
+      for (const [k, v] of Object.entries(lr.results || {})) {
+        if (!mr.results[k] || (v.ts || 0) > (mr.results[k].ts || 0)) {
+          mr.results[k] = v; needPush = true;
+        }
+      }
+      for (const [k, v] of Object.entries(lr.elims || {})) {
+        if (!mr.elims[k]) { mr.elims[k] = v; needPush = true; }
+      }
+    }
+  });
+  const stars = Array.from(new Set([...(remote.stars || []), ...(local.stars || [])]));
+  if (stars.length !== (remote.stars || []).length) needPush = true;
+  const notes = Object.assign({}, remote.notes || {}, local.notes || {});
+  const errTags = Object.assign({}, remote.errTags || {}, local.errTags || {});
+  const ansOverrides = Object.assign({}, remote.ansOverrides || {}, local.ansOverrides || {});
+  const rounds = Array.from(rMap.values()).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+  const useLocal = (local.updatedAt || 0) >= (remote.updatedAt || 0);
+  return {
+    merged: {
+      version: 1,
+      theme: local.theme,
+      updatedAt: Math.max(local.updatedAt || 0, remote.updatedAt || 0),
+      activeRoundId: useLocal ? local.activeRoundId : (remote.activeRoundId || rounds[0].id),
+      rounds, stars, notes, errTags, ansOverrides
+    },
+    needPush
+  };
+}
+
+async function pullCloud() {
+  if (!fb.user || !fb.db) return;
+  setSyncPill("syncing", "🔄 同步中...");
+  try {
+    const ref = fb.fns.doc(fb.db, "artifacts", APP_ID, "users", fb.user.uid, "progress", "state");
+    const snap = await Promise.race([
+      fb.fns.getDoc(ref),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 4000))
+    ]);
+    if (snap && snap.exists()) {
+      const remote = snap.data().payload;
+      if (remote) {
+        const { merged, needPush } = mergeStates(state, remote);
+        state = merged;
+        saveLocal();
+        renderAll();
+        if (needPush) await pushCloud();
+        else setSyncPill("ok", "☁️ 云端已保存");
+      }
+    } else {
+      await pushCloud();
+    }
+  } catch (e) {
+    setSyncPill("err", "⚠️ 同步失败·重试");
+  }
+}
+
+async function pushCloud() {
+  if (!fb.user || !fb.db) return;
+  try {
+    const ref = fb.fns.doc(fb.db, "artifacts", APP_ID, "users", fb.user.uid, "progress", "state");
+    await Promise.race([
+      fb.fns.setDoc(ref, {
+        payload: state,
+        totalAnswered: totalAnsweredCount(state),
+        updatedAt: fb.fns.serverTimestamp()
+      }, { merge: true }),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 4000))
+    ]);
+    setSyncPill("ok", "☁️ 云端已保存");
+  } catch (e) {
+    setSyncPill("err", "⚠️ 同步失败·重试");
+  }
+}
+
+async function initFirebaseBackground() {
+  try {
+    const loadWithTimeout = (url) => Promise.race([
+      import(url),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("cdn timeout")), 4000))
+    ]);
+    const [appMod, authMod, fsMod] = await Promise.all([
+      loadWithTimeout("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"),
+      loadWithTimeout("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js"),
+      loadWithTimeout("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js")
+    ]);
+    const app = appMod.initializeApp(FIREBASE_CONFIG);
+    fb.auth = authMod.getAuth(app);
+    fb.db = fsMod.getFirestore(app);
+    fb.fns = {
+      signInWithEmailAndPassword: authMod.signInWithEmailAndPassword,
+      createUserWithEmailAndPassword: authMod.createUserWithEmailAndPassword,
+      sendPasswordResetEmail: authMod.sendPasswordResetEmail,
+      signOut: authMod.signOut,
+      onAuthStateChanged: authMod.onAuthStateChanged,
+      doc: fsMod.doc,
+      getDoc: fsMod.getDoc,
+      setDoc: fsMod.setDoc,
+      serverTimestamp: fsMod.serverTimestamp
+    };
+    fb.ready = true;
+    fb.fns.onAuthStateChanged(fb.auth, async (u) => {
+      fb.user = u;
+      document.getElementById("btnAuth").textContent = u ? "已登录云端" : "云端登录";
+      if (u) await pullCloud();
+      else setSyncPill("", "📱 已暂存本地");
+    });
+  } catch (e) {
+    // Offline or blocked CDN: silently remain in pure localStorage mode
+    fb.ready = false;
+    setSyncPill("", "📱 已暂存本地");
+  }
+}
+
+// =========================================================================
+// 4. 渲染逻辑（首屏同步快渲染，零阻塞）
+// =========================================================================
+function escapeHtml(s) {
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+
+function renderTopStats() {
+  const r = getRound();
+  const total = r.poolIds.length;
+  const doneIds = r.poolIds.filter(id => r.results[id]);
+  const okCnt = doneIds.filter(id => r.results[id].status === "ok").length;
+  const missCnt = doneIds.filter(id => r.results[id].status === "miss").length;
+  const errCnt = doneIds.filter(id => r.results[id].status === "err").length;
+  const pct = total ? Math.round((doneIds.length / total) * 100) : 0;
+
+  document.getElementById("roundBadge").textContent = `${r.name} · ${doneIds.length}/${total}`;
+  document.getElementById("progFill").style.width = pct + "%";
+  document.getElementById("stDone").textContent = `${doneIds.length}/${total}`;
+  document.getElementById("stAcc").textContent = doneIds.length ? Math.round((okCnt / doneIds.length) * 100) + "%" : "-";
+  document.getElementById("stMiss").textContent = String(missCnt);
+  document.getElementById("stErr").textContent = String(errCnt);
+
+  // Rounds bar
+  const rb = document.getElementById("roundsBar");
+  rb.innerHTML = "";
+  state.rounds.forEach(rd => {
+    const d = rd.poolIds.filter(id => rd.results[id]);
+    const ok = d.filter(id => rd.results[id].status === "ok").length;
+    const acc = d.length ? Math.round((ok / d.length) * 100) + "%" : "未做";
+    const chip = document.createElement("button");
+    chip.className = "round-chip" + (rd.id === r.id ? " active" : "");
+    chip.textContent = `${rd.name} (${d.length}/${rd.poolIds.length} · ${acc})`;
+    chip.onclick = () => {
+      state.activeRoundId = rd.id;
+      touchState(); renderAll();
+    };
+    rb.appendChild(chip);
+  });
+
+  // Nav grid
+  const gn = document.getElementById("gridNav");
+  gn.innerHTML = "";
+  const poolQs = QUESTIONS.filter(q => r.poolIds.includes(q.id));
+  const filtered = poolQs.filter(q => {
+    const res = r.results[q.id];
+    if (gridFilter === "A") return q.type === "A";
+    if (gridFilter === "X") return q.type === "X";
+    if (gridFilter === "unanswered") return !res;
+    if (gridFilter === "wrong") return res && res.status !== "ok";
+    if (gridFilter === "star") return state.stars.includes(q.id);
+    return true;
+  });
+  filtered.forEach(q => {
+    const cell = document.createElement("button");
+    cell.className = "cell";
+    const res = r.results[q.id];
+    if (res) cell.classList.add(res.status);
+    if (state.stars.includes(q.id)) cell.classList.add("star");
+    if (q.id === focusQId) cell.classList.add("cur");
+    cell.textContent = q.id;
+    cell.onclick = () => {
+      focusQId = q.id;
+      if (studyMode === "terms" || studyMode === "essay" || studyMode === "blanks") setMode("quiz");
+      renderAll();
+      setTimeout(() => {
+        const el = document.getElementById("qc_" + q.id);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 30);
+    };
+    gn.appendChild(cell);
+  });
+
+  // Topic stats
+  const tMap = {};
+  QUESTIONS.forEach(q => {
+    const h = getHistoryStats(q.id);
+    q.topics.forEach(t => {
+      if (!tMap[t]) tMap[t] = { total: 0, attempts: 0, errors: 0 };
+      tMap[t].total++;
+      state.rounds.forEach(rd => {
+        const rs = rd.results[q.id];
+        if (rs) {
+          tMap[t].attempts++;
+          if (rs.status !== "ok") tMap[t].errors++;
+        }
+      });
+    });
+  });
+  const ts = document.getElementById("topicStats");
+  ts.innerHTML = "";
+  Object.entries(tMap)
+    .sort((a, b) => b[1].errors - a[1].errors)
+    .forEach(([t, v]) => {
+      const row = document.createElement("div");
+      row.className = "topic-row";
+      const acc = v.attempts ? Math.round(((v.attempts - v.errors) / v.attempts) * 100) + "%" : "未测";
+      row.innerHTML = `<span><strong>${escapeHtml(t)}</strong> (${v.total}题)</span><span class="muted">错${v.errors} · ${acc}</span>`;
+      row.onclick = () => {
+        topicFilter = (topicFilter === t) ? null : t;
+        renderAll();
+      };
+      ts.appendChild(row);
+    });
+
+  // Filter banner
+  const fbEl = document.getElementById("filterBanner");
+  if (topicFilter) {
+    fbEl.classList.remove("hidden");
+    document.getElementById("filterBannerText").textContent = `当前筛选考点：${topicFilter}`;
+  } else {
+    fbEl.classList.add("hidden");
+  }
+}
+
+function buildQuestionCard(q) {
+  const r = getRound();
+  const res = r.results[q.id];
+  const ans = getAns(q);
+  const isReview = (studyMode === "review");
+  const showExp = !!res || isReview;
+  const sel = res ? res.sel : (r.drafts[q.id] || []);
+  const elims = r.elims[q.id] || [];
+  const isStar = state.stars.includes(q.id);
+  const hist = getHistoryStats(q.id);
+  const isOverride = !!state.ansOverrides[q.id];
+
+  const card = document.createElement("article");
+  card.className = "card q-card";
+  card.id = "qc_" + q.id;
+  if (q.id === focusQId) card.style.borderColor = "var(--primary)";
+
+  let statusBadge = "";
+  if (res) {
+    if (res.status === "ok") statusBadge = `<span class="badge b-ok">全对</span>`;
+    else if (res.status === "miss") statusBadge = `<span class="badge b-miss">漏选</span>`;
+    else if (res.giveup) statusBadge = `<span class="badge b-err">不会/未答</span>`;
+    else statusBadge = `<span class="badge b-err">错选</span>`;
+  }
+  let histBadge = "";
+  if (hist.consecOk >= 2) histBadge = `<span class="badge b-ok">连对${hist.consecOk}次已掌握</span>`;
+  else if (hist.seq.length) histBadge = `<span class="badge">${hist.seq.join(" → ")}</span>`;
+  if (hist.wrongCnt >= 2) histBadge += `<span class="badge b-err">累计错${hist.wrongCnt}次</span>`;
+
+  const topicHtml = q.topics.map(t => `<span class="badge b-topic" data-topic="${escapeHtml(t)}">#${escapeHtml(t)}</span>`).join("");
+
+  let optsHtml = "";
+  ["A","B","C","D","E"].forEach(k => {
+    if (!q.options[k]) return;
+    const isSel = sel.includes(k);
+    const isAns = ans.includes(k);
+    const isElim = elims.includes(k);
+    let cls = "opt-btn";
+    if (showExp) {
+      if (isAns && (isSel || isReview)) cls += " c-ok";
+      else if (isAns && !isSel) cls += " c-miss";
+      else if (!isAns && isSel) cls += " c-err";
+    } else {
+      if (isSel) cls += " sel";
+    }
+    if (isElim && !showExp) cls += " elim";
+    optsHtml += `
+      <div class="opt-row">
+        <button class="${cls}" data-opt="${k}" ${showExp && !isReview ? "disabled" : ""}>
+          <span class="opt-k">${k}</span>
+          <span class="opt-txt">${escapeHtml(q.options[k])}</span>
+        </button>
+        ${!showExp ? `<button class="elim-btn ${isElim ? "on" : ""}" data-elim="${k}" title="排除选项 (Shift+${k})">✕</button>` : ""}
+      </div>
+    `;
+  });
+
+  let expHtml = "";
+  if (showExp) {
+    const sumCls = res ? res.status : "";
+    const sumTxt = res
+      ? (res.status === "ok" ? "✓ 全对" : (res.status === "miss" ? "△ 漏选（未选全正确答案）" : (res.giveup ? "✗ 不会/直接看答案（已记入错题与重点）" : "✗ 错选（含多选或错项）")))
+      : "背题复盘模式";
+    const cards = ["A","B","C","D","E"].filter(k => q.options[k]).map(k => {
+      const isAns = ans.includes(k);
+      const isSel = sel.includes(k);
+      let badge = "";
+      let cardCls = "exp-card";
+      if (res) {
+        if (isAns && isSel) { badge = `<span class="tag-mini b-ok">已选且正确</span>`; cardCls += " is-ok"; }
+        else if (isAns && !isSel) { badge = `<span class="tag-mini b-miss">你漏选了</span>`; cardCls += " is-miss"; }
+        else if (!isAns && isSel) { badge = `<span class="tag-mini b-err">你误选了</span>`; cardCls += " is-err"; }
+        else { badge = `<span class="tag-mini badge">未选且非答案</span>`; }
+      } else {
+        if (isAns) { badge = `<span class="tag-mini b-ok">标准答案</span>`; cardCls += " is-ok"; }
+      }
+      return `
+        <div class="${cardCls}">
+          <div class="exp-card-head">
+            <span>${k}.</span>
+            ${badge}
+          </div>
+          <div>${escapeHtml(q.explanations[k] || "暂无解析")}</div>
+        </div>
+      `;
+    }).join("");
+
+    const vNote = q.verifyNote ? `<div class="note-box">${escapeHtml(q.verifyNote)}</div>` : "";
+    const tNote = q.textbookNote ? `<div class="tb-box">📘 教材口径提示：${escapeHtml(q.textbookNote)}</div>` : "";
+
+    const curTags = state.errTags[q.id] || [];
+    const tagsHtml = ERR_TAG_OPTIONS.map(tg => `<button class="err-tag ${curTags.includes(tg) ? "on" : ""}" data-etag="${tg}">${tg}</button>`).join("");
+    const noteVal = state.notes[q.id] || "";
+
+    expHtml = `
+      <div class="exp-wrap">
+        <div class="exp-summary ${sumCls}">
+          <span>${sumTxt}</span>
+          <span>标答：<strong>${ans.join("、")}</strong>${isOverride ? "（已手动修改）" : ""} ${res ? `｜ 你的选择：${sel.join("、") || "未选"}` : ""}</span>
+        </div>
+        ${vNote}${tNote}
+        <div class="exp-list">${cards}</div>
+        <div class="meta-editor">
+          <div class="err-tags"><span class="muted">错因标签：</span>${tagsHtml}</div>
+          <textarea data-note="${q.id}" placeholder="跨轮次个人笔记（自动保存）...">${escapeHtml(noteVal)}</textarea>
+        </div>
+      </div>
+    `;
+  }
+
+  card.innerHTML = `
+    <div class="q-head">
+      <div class="badges">
+        <span class="badge">${q.id}</span>
+        <span class="badge ${q.subType === "B" ? "b-b" : (q.type === "A" ? "b-a" : "b-x")}">${q.subType === "B" ? "B型单选" : (q.type === "A" ? "A型单选" : "X型多选")}</span>
+        ${statusBadge}
+        ${histBadge}
+        ${topicHtml}
+      </div>
+      <div class="row-wrap">
+        <button class="btn" data-edit-ans="${q.id}" title="手动修改本题标答">改标答</button>
+        <button class="btn ${isStar ? "b-star" : ""}" data-star="${q.id}" title="收藏为重点 (F)">${isStar ? "★ 重点" : "☆ 重点"}</button>
+      </div>
+    </div>
+    <div class="q-stem">${q.num}. ${escapeHtml(q.q)}</div>
+    <div class="opts">${optsHtml}</div>
+    ${!showExp ? `
+      <div class="q-foot">
+        <span class="muted">已选：<strong>${sel.length ? [...sel].sort().join("、") : "未选"}</strong></span>
+        <div class="row-wrap">
+          ${studyMode === "quiz" ? `<button class="btn" data-giveup="${q.id}" title="不会做，直接记为错题并查看答案与解析">不会/看答案</button>` : ""}
+          <button class="btn btn-p" data-submit="${q.id}" ${sel.length === 0 ? "disabled" : ""}>提交本题</button>
+        </div>
+      </div>
+    ` : (res ? `
+      <div class="q-foot" style="justify-content:flex-end;">
+        <button class="btn" data-redo="${q.id}">重做本题（本轮）</button>
+      </div>
+    ` : "")}
+    ${expHtml}
+  `;
+
+  // Bind events
+  card.addEventListener("click", () => { focusQId = q.id; });
+  card.querySelectorAll("[data-topic]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const t = b.dataset.topic;
+      topicFilter = (topicFilter === t) ? null : t;
+      renderAll();
+    };
+  });
+  card.querySelectorAll("[data-opt]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      if (res || isReview) return;
+      const k = b.dataset.opt;
+      r.drafts[q.id] = r.drafts[q.id] || [];
+      if (q.type === "A") {
+        r.drafts[q.id] = [k];
+      } else {
+        const s = new Set(r.drafts[q.id]);
+        if (s.has(k)) s.delete(k); else s.add(k);
+        r.drafts[q.id] = Array.from(s).sort();
+      }
+      touchState(); renderAll();
+    };
+  });
+  card.querySelectorAll("[data-elim]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const k = b.dataset.elim;
+      const s = new Set(r.elims[q.id] || []);
+      if (s.has(k)) s.delete(k); else s.add(k);
+      r.elims[q.id] = Array.from(s);
+      touchState(); renderAll();
+    };
+  });
+  const giveupBtn = card.querySelector("[data-giveup]");
+  if (giveupBtn) giveupBtn.onclick = (e) => {
+    e.stopPropagation();
+    giveUpQuestion(q.id);
+  };
+  const subBtn = card.querySelector("[data-submit]");
+  if (subBtn) subBtn.onclick = (e) => {
+    e.stopPropagation();
+    submitQuestion(q.id);
+  };
+  const redoBtn = card.querySelector("[data-redo]");
+  if (redoBtn) redoBtn.onclick = (e) => {
+    e.stopPropagation();
+    delete r.results[q.id];
+    touchState(); renderAll();
+  };
+  card.querySelector("[data-star]").onclick = (e) => {
+    e.stopPropagation();
+    const idx = state.stars.indexOf(q.id);
+    if (idx >= 0) state.stars.splice(idx, 1); else state.stars.push(q.id);
+    touchState(); renderAll();
+  };
+  card.querySelector("[data-edit-ans]").onclick = (e) => {
+    e.stopPropagation();
+    openEditAnsModal(q);
+  };
+  card.querySelectorAll("[data-etag]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const tg = b.dataset.etag;
+      const s = new Set(state.errTags[q.id] || []);
+      if (s.has(tg)) s.delete(tg); else s.add(tg);
+      state.errTags[q.id] = Array.from(s);
+      touchState(); renderAll();
+    };
+  });
+  const ta = card.querySelector("[data-note]");
+  if (ta) {
+    ta.oninput = () => {
+      state.notes[q.id] = ta.value;
+      touchState();
+    };
+  }
+  return card;
+}
+
+function giveUpQuestion(qid) {
+  const r = getRound();
+  const q = QUESTIONS.find(x => x.id === qid);
+  if (!q || r.results[qid]) return;
+  r.results[qid] = {
+    sel: [],
+    status: "err",
+    giveup: true,
+    ts: Date.now()
+  };
+  delete r.drafts[qid];
+  r.updatedAt = Date.now();
+  touchState();
+  renderAll();
+}
+
+function submitQuestion(qid) {
+  const r = getRound();
+  const q = QUESTIONS.find(x => x.id === qid);
+  if (!q) return;
+  const picked = r.drafts[qid] || [];
+  if (picked.length === 0) return;
+  r.results[qid] = {
+    sel: [...picked].sort(),
+    status: gradeQuestion(q, picked),
+    ts: Date.now()
+  };
+  delete r.drafts[qid];
+  r.updatedAt = Date.now();
+  touchState();
+  renderAll();
+}
+
+function renderMainArea() {
+  const qa = document.getElementById("quizArea");
+  const sa = document.getElementById("studyArea");
+  const sn = document.getElementById("singleNav");
+
+  if (studyMode === "blanks") {
+    qa.classList.add("hidden"); sn.classList.add("hidden");
+    sa.classList.remove("hidden");
+    const formatBlank = (str) => escapeHtml(str).replace(/\{\{([\s\S]*?)\}\}/g, (_, ans) => `<span class="blank-ans${window._maskBlanks ? " masked" : ""}">${ans}</span>`);
+    sa.innerHTML = `<div class="study-head-bar"><strong>填空题完整版（${BLANKS.length} 题 · 蓝色为填空答案）</strong><button class="btn" id="btnToggleBlanks">${window._maskBlanks ? "显示蓝色答案" : "隐藏答案自测"}</button></div>` +
+      BLANKS.map((line, idx) => `<div class="study-item"><div class="study-a" style="font-size:14.5px;line-height:1.75;"><strong>${idx + 1}. </strong>${formatBlank(line)}</div></div>`).join("");
+    const tb = document.getElementById("btnToggleBlanks");
+    if (tb) tb.onclick = () => { window._maskBlanks = !window._maskBlanks; renderMainArea(); };
+    return;
+  }
+
+  if (studyMode === "terms" || studyMode === "essay") {
+    qa.classList.add("hidden"); sn.classList.add("hidden");
+    sa.classList.remove("hidden");
+    const items = studyMode === "terms" ? TERMS : ESSAYS;
+    sa.innerHTML = `<strong style="display:block;margin-bottom:10px;">${studyMode === "terms" ? "一、名词解释（9 题）" : "三、问答题（5 题）"}</strong>` +
+      items.map((it, idx) => `<div class="study-item"><div class="study-q">${idx + 1}. ${escapeHtml(it.t || it.term || it.q || "")}</div><div class="study-a">${escapeHtml(it.a || it.answer || "")}</div></div>`).join("");
+    return;
+  }
+
+  sa.classList.add("hidden");
+  qa.classList.remove("hidden");
+  qa.innerHTML = "";
+  const list = getVisibleQuestions();
+
+  if (list.length === 0) {
+    qa.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);padding:32px;">当前筛选/模式下暂无题目</div>`;
+    sn.classList.add("hidden");
+    return;
+  }
+
+  if (viewMode === "single") {
+    sn.classList.remove("hidden");
+    let idx = list.findIndex(q => q.id === focusQId);
+    if (idx < 0) { idx = 0; focusQId = list[0].id; }
+    qa.appendChild(buildQuestionCard(list[idx]));
+    document.getElementById("singlePos").textContent = `${idx + 1} / ${list.length}`;
+    document.getElementById("btnPrev").disabled = idx === 0;
+    document.getElementById("btnNext").disabled = idx === list.length - 1;
+  } else {
+    sn.classList.add("hidden");
+    list.forEach(q => qa.appendChild(buildQuestionCard(q)));
+  }
+}
+
+function renderAll() {
+  document.querySelectorAll("#modeSeg [data-mode]").forEach(b => {
+    b.classList.toggle("btn-active", b.dataset.mode === studyMode);
+  });
+  document.getElementById("btnViewToggle").textContent = viewMode === "list" ? "切换单题专注" : "切换整卷列表";
+  renderTopStats();
+  renderMainArea();
+}
+
+function setMode(m) {
+  studyMode = m;
+  renderAll();
+}
+
+// =========================================================================
+// 5. 交互事件与弹窗逻辑
+// =========================================================================
+document.getElementById("btnTheme").onclick = () => {
+  state.theme = state.theme === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", state.theme);
+  touchState();
+};
+
+document.getElementById("modeSeg").onclick = (e) => {
+  const b = e.target.closest("[data-mode]");
+  if (b) setMode(b.dataset.mode);
+};
+
+document.getElementById("btnViewToggle").onclick = () => {
+  viewMode = viewMode === "list" ? "single" : "list";
+  renderAll();
+};
+
+document.getElementById("btnPanelStats").onclick = () => {
+  document.getElementById("statsPanel").classList.toggle("hidden");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
+document.getElementById("btnCloseStats").onclick = () => {
+  document.getElementById("statsPanel").classList.add("hidden");
+};
+document.getElementById("btnClearFilter").onclick = () => {
+  topicFilter = null; renderAll();
+};
+
+document.getElementById("gridFilter").onclick = (e) => {
+  const b = e.target.closest("[data-gf]");
+  if (!b) return;
+  gridFilter = b.dataset.gf;
+  document.querySelectorAll("#gridFilter [data-gf]").forEach(x => x.classList.toggle("btn-active", x === b));
+  renderTopStats();
+};
+
+document.getElementById("btnSubmitAll").onclick = () => {
+  const r = getRound();
+  let count = 0;
+  r.poolIds.forEach(id => {
+    if (!r.results[id] && r.drafts[id] && r.drafts[id].length > 0) {
+      const q = QUESTIONS.find(x => x.id === id);
+      r.results[id] = { sel: [...r.drafts[id]].sort(), status: gradeQuestion(q, r.drafts[id]), ts: Date.now() };
+      delete r.drafts[id];
+      count++;
+    }
+  });
+  if (count > 0) { touchState(); renderAll(); }
+  else alert("当前没有已勾选但未提交的题目。");
+};
+
+document.getElementById("btnPrev").onclick = () => {
+  const list = getVisibleQuestions();
+  const idx = list.findIndex(q => q.id === focusQId);
+  if (idx > 0) { focusQId = list[idx - 1].id; renderAll(); window.scrollTo(0, 0); }
+};
+document.getElementById("btnNext").onclick = () => {
+  const list = getVisibleQuestions();
+  const idx = list.findIndex(q => q.id === focusQId);
+  if (idx < list.length - 1) { focusQId = list[idx + 1].id; renderAll(); window.scrollTo(0, 0); }
+};
+
+// Modals open/close
+document.querySelectorAll("[data-close]").forEach(b => {
+  b.onclick = () => document.getElementById(b.dataset.close).classList.remove("open");
+});
+document.querySelectorAll(".modal-bg").forEach(bg => {
+  bg.addEventListener("click", (e) => { if (e.target === bg) bg.classList.remove("open"); });
+});
+
+// New Round
+document.getElementById("btnNewRound").onclick = () => {
+  document.getElementById("newRoundModal").classList.add("open");
+};
+document.getElementById("btnConfirmNewRound").onclick = () => {
+  const scope = document.querySelector('input[name="rscope"]:checked').value;
+  let ids = QUESTIONS.map(q => q.id);
+  if (scope === "wrong") {
+    ids = QUESTIONS.filter(q => getHistoryStats(q.id).wrongCnt > 0).map(q => q.id);
+  } else if (scope === "x_miss_err") {
+    ids = QUESTIONS.filter(q => q.type === "X" && getHistoryStats(q.id).wrongCnt > 0).map(q => q.id);
+  } else if (scope === "star") {
+    ids = QUESTIONS.filter(q => state.stars.includes(q.id)).map(q => q.id);
+  } else if (scope === "smart") {
+    ids = QUESTIONS.filter(q => {
+      const h = getHistoryStats(q.id);
+      return h.wrongCnt > 0 || state.stars.includes(q.id) || h.consecOk < 2;
+    }).map(q => q.id);
+  }
+  if (ids.length === 0) {
+    alert("该筛选范围内暂时没有符合条件的题目，请换个范围。");
+    return;
+  }
+  const n = state.rounds.length + 1;
+  const nr = makeRound("r" + Date.now(), `第 ${n} 轮`, ids);
+  state.rounds.push(nr);
+  state.activeRoundId = nr.id;
+  focusQId = ids[0];
+  studyMode = "quiz";
+  document.getElementById("newRoundModal").classList.remove("open");
+  touchState(); renderAll(); window.scrollTo(0, 0);
+};
+
+// Edit Single Answer
+function openEditAnsModal(q) {
+  editTargetQId = q.id;
+  document.getElementById("editAnsTitle").textContent = `修改 ${q.id} 标答（${q.type === "A" ? "单选" : "多选"}）`;
+  const cur = getAns(q);
+  const box = document.getElementById("editAnsChecks");
+  box.innerHTML = ["A","B","C","D","E"].filter(k => q.options[k]).map(k => `
+    <label class="round-chip"><input type="${q.type === "A" ? "radio" : "checkbox"}" name="edans" value="${k}" ${cur.includes(k) ? "checked" : ""}> ${k}</label>
+  `).join("");
+  document.getElementById("editAnsModal").classList.add("open");
+}
+document.getElementById("btnSaveSingleAns").onclick = () => {
+  const picked = Array.from(document.querySelectorAll('input[name="edans"]:checked')).map(x => x.value).sort();
+  if (!picked.length) return alert("请至少勾选 1 个正确选项。");
+  state.ansOverrides[editTargetQId] = picked;
+  regradeAll();
+  document.getElementById("editAnsModal").classList.remove("open");
+  touchState(); renderAll();
+};
+
+// Backup / Bulk Answers / Markdown / Clear
+document.getElementById("btnPanelBackup").onclick = () => {
+  document.getElementById("backupModal").classList.add("open");
+};
+document.getElementById("btnExportJson").onclick = () => {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `${STORAGE_KEY}_backup.json`;
+  a.click();
+};
+document.getElementById("importJsonFile").onchange = (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    try {
+      const p = JSON.parse(rd.result);
+      if (!p || !Array.isArray(p.rounds)) throw new Error("格式无效");
+      state = p;
+      regradeAll();
+      touchState(); renderAll();
+      alert("导入成功！");
+    } catch (err) {
+      alert("导入失败：" + err.message);
+    }
+  };
+  rd.readAsText(file);
+};
+document.getElementById("btnApplyBulkAns").onclick = () => {
+  const raw = document.getElementById("bulkAnsInput").value.trim();
+  const tokens = raw.split(/\s+/).filter(Boolean);
+  let ok = 0;
+  tokens.forEach(tok => {
+    const m = tok.match(/^([AX]\d+)[:=：]([A-E]+)$/i);
+    if (m) {
+      const id = m[1].toUpperCase();
+      const q = QUESTIONS.find(x => x.id === id);
+      if (q) {
+        state.ansOverrides[id] = Array.from(new Set(m[2].toUpperCase().split(""))).sort();
+        ok++;
+      }
+    }
+  });
+  regradeAll();
+  touchState(); renderAll();
+  document.getElementById("bulkAnsMsg").textContent = `已更新 ${ok} 题标答`;
+};
+document.getElementById("btnResetAnsOverrides").onclick = () => {
+  state.ansOverrides = {};
+  regradeAll();
+  touchState(); renderAll();
+  document.getElementById("bulkAnsMsg").textContent = "已恢复默认标答";
+};
+
+document.getElementById("btnGenMd").onclick = () => {
+  const lines = [`# 免疫-10章-抗原提呈细胞 · 复盘报告`, ""];
+  lines.push("## 各轮战绩");
+  state.rounds.forEach(r => {
+    const d = r.poolIds.filter(id => r.results[id]);
+    const ok = d.filter(id => r.results[id].status === "ok").length;
+    lines.push(`- ${r.name}：${d.length}/${r.poolIds.length} 题，全对 ${ok}（${d.length ? Math.round(ok/d.length*100) : 0}%）`);
+  });
+  lines.push("", "## 错题 / 漏选 / 重点题汇总");
+  QUESTIONS.forEach(q => {
+    const h = getHistoryStats(q.id);
+    const st = state.stars.includes(q.id);
+    const note = state.notes[q.id] || "";
+    const tags = (state.errTags[q.id] || []).join("、");
+    if (h.wrongCnt > 0 || st || note) {
+      lines.push(`- **${q.id}** ${q.q}｜标答：**${getAns(q).join("")}**｜${h.seq.join(" → ") || "未做"}${st ? " ★重点" : ""}${tags ? `｜错因：${tags}` : ""}${note ? `\n  笔记：${note}` : ""}`);
+    }
+  });
+  const md = lines.join("\n");
+  const ta = document.getElementById("mdPreview");
+  ta.value = md; ta.classList.remove("hidden");
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(md).then(() => alert("已复制 Markdown 复盘报告到剪贴板！")).catch(() => { ta.select(); });
+  } else {
+    ta.select();
+  }
+};
+
+document.getElementById("btnAskClear").onclick = () => {
+  document.getElementById("clearConfirmModal").classList.add("open");
+};
+document.getElementById("btnDoClear").onclick = () => {
+  state = emptyState();
+  touchState();
+  document.getElementById("clearConfirmModal").classList.remove("open");
+  document.getElementById("backupModal").classList.remove("open");
+  focusQId = QUESTIONS[0].id;
+  renderAll();
+};
+
+// Sync Pill & Auth Modal
+document.getElementById("syncPill").onclick = () => {
+  if (fb.user) pullCloud();
+  else openAuthModal();
+};
+document.getElementById("btnAuth").onclick = openAuthModal;
+let authMode = "login";
+function setAuthMode(mode) {
+  authMode = mode;
+  document.getElementById("authErr").classList.add("hidden");
+  document.getElementById("authOk").classList.add("hidden");
+  document.getElementById("tabLogin").classList.toggle("btn-active", mode === "login");
+  document.getElementById("tabSignup").classList.toggle("btn-active", mode === "signup");
+  document.getElementById("authResetRow").classList.toggle("hidden", mode !== "login");
+  document.getElementById("btnLoginSubmit").textContent = mode === "login" ? "登录同步" : "注册并登录";
+  document.getElementById("authPass").setAttribute("autocomplete", mode === "login" ? "current-password" : "new-password");
+}
+function formatAuthErr(err) {
+  const map = {
+    "auth/invalid-credential": "邮箱或密码不正确，请检查后再试。",
+    "auth/user-not-found": "该邮箱尚未注册，请切换到「注册新账号」。",
+    "auth/wrong-password": "密码不正确，如忘记可点下方重置密码。",
+    "auth/email-already-in-use": "该邮箱已经注册过，请直接切换到「登录」。",
+    "auth/weak-password": "密码至少需要 6 位。",
+    "auth/invalid-email": "邮箱格式不正确。",
+    "auth/too-many-requests": "操作太频繁，请稍后再试。"
+  };
+  return map[err && err.code] || (err && (err.message || err.code)) || "未知错误";
+}
+document.getElementById("tabLogin").onclick = () => setAuthMode("login");
+document.getElementById("tabSignup").onclick = () => setAuthMode("signup");
+document.getElementById("btnResetPass").onclick = async () => {
+  const errEl = document.getElementById("authErr");
+  const okEl = document.getElementById("authOk");
+  errEl.classList.add("hidden"); okEl.classList.add("hidden");
+  if (!fb.ready) {
+    errEl.textContent = "当前环境无法连接云端，请检查网络后再试。";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  const email = document.getElementById("authEmail").value.trim();
+  if (!email) {
+    errEl.textContent = "请先在上方填写你的邮箱地址。";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  try {
+    await fb.fns.sendPasswordResetEmail(fb.auth, email);
+    okEl.textContent = "重置密码邮件已发送至 " + email + "（请留意垃圾箱）。";
+    okEl.classList.remove("hidden");
+  } catch (err) {
+    errEl.textContent = "发送失败：" + formatAuthErr(err);
+    errEl.classList.remove("hidden");
+  }
+};
+function openAuthModal() {
+  document.getElementById("authErr").classList.add("hidden");
+  document.getElementById("authOk").classList.add("hidden");
+  if (fb.user) {
+    document.getElementById("authTabs").classList.add("hidden");
+    document.getElementById("authForm").classList.add("hidden");
+    document.getElementById("authSignedIn").classList.remove("hidden");
+    document.getElementById("authUserLabel").textContent = fb.user.email || fb.user.uid;
+  } else {
+    setAuthMode("login");
+    document.getElementById("authTabs").classList.remove("hidden");
+    document.getElementById("authForm").classList.remove("hidden");
+    document.getElementById("authSignedIn").classList.add("hidden");
+  }
+  document.getElementById("authModal").classList.add("open");
+}
+document.getElementById("authForm").onsubmit = async (e) => {
+  e.preventDefault();
+  const errEl = document.getElementById("authErr");
+  const okEl = document.getElementById("authOk");
+  errEl.classList.add("hidden"); okEl.classList.add("hidden");
+  if (!fb.ready) {
+    errEl.textContent = "当前环境无法连接 Firebase 云端（离线或网络受限），已自动使用本地存储模式。";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  const email = document.getElementById("authEmail").value.trim();
+  const pass = document.getElementById("authPass").value;
+  const btn = document.getElementById("btnLoginSubmit");
+  btn.disabled = true; btn.textContent = authMode === "login" ? "登录中..." : "注册中...";
+  try {
+    if (authMode === "login") {
+      await fb.fns.signInWithEmailAndPassword(fb.auth, email, pass);
+    } else {
+      await fb.fns.createUserWithEmailAndPassword(fb.auth, email, pass);
+    }
+    document.getElementById("authPass").value = "";
+    document.getElementById("authModal").classList.remove("open");
+  } catch (err) {
+    errEl.textContent = (authMode === "login" ? "登录失败：" : "注册失败：") + formatAuthErr(err);
+    errEl.classList.remove("hidden");
+  } finally {
+    btn.disabled = false; btn.textContent = authMode === "login" ? "登录同步" : "注册并登录";
+  }
+};
+document.getElementById("btnLogout").onclick = async () => {
+  if (fb.ready) await fb.fns.signOut(fb.auth);
+  document.getElementById("authModal").classList.remove("open");
+};
+
+// Desktop Shortcuts
+window.addEventListener("keydown", (e) => {
+  if (document.querySelector(".modal-bg.open")) return;
+  if (["INPUT","TEXTAREA","SELECT"].includes(e.target.tagName)) return;
+  if (studyMode === "terms" || studyMode === "essay") return;
+  const q = QUESTIONS.find(x => x.id === focusQId);
+  if (!q) return;
+  const r = getRound();
+  const k = e.key.toUpperCase();
+  if (["A","B","C","D","E"].includes(k) && q.options[k]) {
+    if (e.shiftKey) {
+      if (!r.results[q.id]) {
+        const s = new Set(r.elims[q.id] || []);
+        if (s.has(k)) s.delete(k); else s.add(k);
+        r.elims[q.id] = Array.from(s);
+        touchState(); renderAll();
+      }
+    } else if (!r.results[q.id] && studyMode !== "review") {
+      r.drafts[q.id] = r.drafts[q.id] || [];
+      if (q.type === "A") r.drafts[q.id] = [k];
+      else {
+        const s = new Set(r.drafts[q.id]);
+        if (s.has(k)) s.delete(k); else s.add(k);
+        r.drafts[q.id] = Array.from(s).sort();
+      }
+      touchState(); renderAll();
+    }
+  } else if (k === "F") {
+    const idx = state.stars.indexOf(q.id);
+    if (idx >= 0) state.stars.splice(idx, 1); else state.stars.push(q.id);
+    touchState(); renderAll();
+  } else if (e.key === "Enter") {
+    if (!r.results[q.id] && (r.drafts[q.id] || []).length) submitQuestion(q.id);
+    else if (viewMode === "single") document.getElementById("btnNext").click();
+  } else if (e.key === "ArrowLeft") {
+    const list = getVisibleQuestions();
+    const idx = list.findIndex(x => x.id === focusQId);
+    if (idx > 0) { focusQId = list[idx-1].id; renderAll(); }
+  } else if (e.key === "ArrowRight") {
+    const list = getVisibleQuestions();
+    const idx = list.findIndex(x => x.id === focusQId);
+    if (idx < list.length - 1) { focusQId = list[idx+1].id; renderAll(); }
+  }
+});
+
+// =========================================================================
+// 6. 首屏立即同步渲染 + 后台非阻塞启动云端同步
+// =========================================================================
+renderAll();
+setTimeout(initFirebaseBackground, 50);
+</script>
+</body>
+</html>
