@@ -1,0 +1,3613 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="免疫-5章-补体系统">
+<title>免疫-5章-补体系统</title>
+<style>
+:root {
+  --bg: #f3f5f9;
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+  --surface-3: #eef2f7;
+  --border: #dfe5ee;
+  --text: #16202e;
+  --muted: #64748b;
+  --primary: #2563eb;
+  --primary-h: #1d4ed8;
+  --primary-soft: #eff6ff;
+  --ok: #15803d;
+  --ok-bg: #dcfce7;
+  --ok-bd: #86efac;
+  --miss: #b45309;
+  --miss-bg: #fef3c7;
+  --miss-bd: #fcd34d;
+  --err: #b91c1c;
+  --err-bg: #fee2e2;
+  --err-bd: #fca5a5;
+  --star: #ca8a04;
+  --star-bg: #fef9c3;
+  --info: #1d4ed8;
+  --info-bg: #dbeafe;
+  --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+  --r: 12px;
+  --rs: 8px;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+}
+[data-theme="dark"] {
+  --bg: #0f141c;
+  --surface: #171f2b;
+  --surface-2: #1c2635;
+  --surface-3: #222e40;
+  --border: #2c3a4f;
+  --text: #e6ecf5;
+  --muted: #93a4bc;
+  --primary: #3b82f6;
+  --primary-h: #60a5fa;
+  --primary-soft: #172a4a;
+  --ok: #4ade80;
+  --ok-bg: #112e1d;
+  --ok-bd: #1f5c37;
+  --miss: #fbbf24;
+  --miss-bg: #31250c;
+  --miss-bd: #6b4e16;
+  --err: #f87171;
+  --err-bg: #36171a;
+  --err-bd: #70292f;
+  --star: #facc15;
+  --star-bg: #332a0c;
+  --info: #60a5fa;
+  --info-bg: #162b4d;
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  font-size: 14px;
+  padding-bottom: calc(36px + env(safe-area-inset-bottom));
+}
+.topbar {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding-top: env(safe-area-inset-top);
+}
+.topbar-in {
+  max-width: 1020px; margin: 0 auto;
+  padding: 8px 14px 6px;
+}
+.top-row1 {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+}
+.brand-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+.title { font-size: 15px; font-weight: 700; white-space: nowrap; }
+.sync-pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 11px; color: var(--muted);
+  background: var(--surface-3); border: 1px solid var(--border);
+  padding: 2px 9px; border-radius: 999px; cursor: pointer;
+  white-space: nowrap;
+}
+.sync-pill.ok { color: var(--ok); border-color: var(--ok-bd); background: var(--ok-bg); }
+.sync-pill.err { color: var(--err); border-color: var(--err-bd); background: var(--err-bg); }
+.sync-pill.syncing { color: var(--miss); border-color: var(--miss-bd); background: var(--miss-bg); }
+.top-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.prog-track {
+  height: 4px; background: var(--surface-3); border-radius: 99px;
+  overflow: hidden; margin: 7px 0 6px;
+}
+.prog-fill {
+  height: 100%; background: var(--primary); width: 0%; transition: width .2s;
+}
+.top-row2 {
+  display: flex; flex-direction: column; align-items: stretch; gap: 6px;
+}
+.top-subrow {
+  display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
+}
+.seg { display: contents; }
+.top-row2 .btn { padding: 4px 8px; font-size: 12px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  padding: 5px 10px; border-radius: var(--rs);
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--text); font-size: 12px; font-weight: 600;
+  cursor: pointer; font-family: inherit; white-space: nowrap;
+  transition: background .12s, border-color .12s;
+}
+.btn:hover:not(:disabled) { background: var(--surface-3); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn-p { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn-p:hover:not(:disabled) { background: var(--primary-h); }
+.btn-d { color: var(--err); border-color: var(--err-bd); background: var(--err-bg); }
+.btn-active { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn-icon { padding: 5px 7px; }
+.container { max-width: 1020px; margin: 0 auto; padding: 14px; display: flex; flex-direction: column; gap: 14px; }
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); box-shadow: var(--shadow); padding: 16px;
+}
+.q-card { padding: 16px; }
+.q-head {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 8px; margin-bottom: 8px; flex-wrap: wrap;
+}
+.badges { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.badge {
+  font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+  background: var(--surface-3); color: var(--muted); border: 1px solid var(--border);
+}
+.b-a { background: var(--info-bg); color: var(--info); border-color: transparent; }
+.b-x { background: #ede9fe; color: #6d28d9; border-color: transparent; }
+[data-theme="dark"] .b-x { background: #2e1d52; color: #c4b5fd; }
+.b-ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+.b-miss { background: var(--miss-bg); color: var(--miss); border-color: var(--miss-bd); }
+.b-err { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); }
+.b-star { background: var(--star-bg); color: var(--star); border-color: var(--miss-bd); }
+.b-topic { font-weight: 500; cursor: pointer; }
+.b-topic:hover { border-color: var(--primary); color: var(--primary); }
+.q-stem { font-size: 16px; font-weight: 600; margin: 4px 0 12px; line-height: 1.5; }
+.opts { display: flex; flex-direction: column; gap: 8px; }
+.opt-row { display: flex; align-items: stretch; gap: 6px; }
+.opt-btn {
+  flex: 1; text-align: left; display: flex; align-items: flex-start; gap: 10px;
+  padding: 10px 12px; border-radius: var(--rs);
+  border: 1.5px solid var(--border); background: var(--surface);
+  color: var(--text); font-size: 14px; line-height: 1.45;
+  cursor: pointer; font-family: inherit;
+}
+.opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--surface-2); }
+.opt-btn.sel { border-color: var(--primary); background: var(--primary-soft); }
+.opt-btn.elim .opt-txt { text-decoration: line-through; opacity: .45; }
+.opt-btn.c-ok { border-color: var(--ok-bd); background: var(--ok-bg); }
+.opt-btn.c-err { border-color: var(--err-bd); background: var(--err-bg); }
+.opt-btn.c-miss { border-color: var(--miss-bd); background: var(--miss-bg); border-style: dashed; }
+.opt-k {
+  width: 24px; height: 24px; border-radius: 6px; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700;
+  background: var(--surface-3); border: 1px solid var(--border); color: var(--text);
+}
+.opt-btn.sel .opt-k { background: var(--primary); color: #fff; border-color: var(--primary); }
+.opt-btn.c-ok .opt-k { background: var(--ok); color: #fff; border-color: var(--ok); }
+.opt-btn.c-err .opt-k { background: var(--err); color: #fff; border-color: var(--err); }
+.opt-btn.c-miss .opt-k { background: var(--miss); color: #fff; border-color: var(--miss); }
+.elim-btn {
+  width: 34px; border-radius: var(--rs); border: 1px solid var(--border);
+  background: var(--surface-2); color: var(--muted); cursor: pointer;
+  font-size: 12px; font-weight: 700; flex-shrink: 0;
+}
+.elim-btn.on { background: var(--surface-3); color: var(--text); border-color: var(--muted); }
+.q-foot {
+  margin-top: 12px; display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; flex-wrap: wrap;
+}
+.exp-wrap {
+  margin-top: 14px; border-top: 1px dashed var(--border); padding-top: 12px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.exp-summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  padding: 8px 12px; border-radius: var(--rs); font-size: 13px; font-weight: 600;
+  background: var(--surface-2); border: 1px solid var(--border);
+}
+.exp-summary.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+.exp-summary.miss { background: var(--miss-bg); color: var(--miss); border-color: var(--miss-bd); }
+.exp-summary.err { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); }
+.note-box {
+  font-size: 12px; padding: 8px 10px; border-radius: var(--rs);
+  background: var(--miss-bg); color: var(--miss); border: 1px solid var(--miss-bd);
+}
+.tb-box {
+  font-size: 12px; padding: 8px 10px; border-radius: var(--rs);
+  background: var(--info-bg); color: var(--info); border: 1px solid var(--border);
+}
+.exp-list { display: flex; flex-direction: column; gap: 6px; }
+.exp-card {
+  padding: 9px 11px; border-radius: var(--rs);
+  border: 1px solid var(--border); background: var(--surface-2);
+  font-size: 13px; line-height: 1.5;
+}
+.exp-card.is-ok { border-left: 4px solid var(--ok); }
+.exp-card.is-err { border-left: 4px solid var(--err); }
+.exp-card.is-miss { border-left: 4px solid var(--miss); }
+.exp-card-head {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 3px; font-weight: 700;
+}
+.tag-mini {
+  font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 99px;
+}
+.meta-editor {
+  margin-top: 8px; padding: 10px; border-radius: var(--rs);
+  background: var(--surface-2); border: 1px solid var(--border);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.err-tags { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.err-tag {
+  font-size: 11px; padding: 3px 8px; border-radius: 99px;
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--muted); cursor: pointer;
+}
+.err-tag.on { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); font-weight: 700; }
+textarea, input[type="text"], input[type="email"], input[type="password"], select {
+  font-family: inherit; font-size: 13px; color: var(--text);
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--rs); padding: 7px 10px;
+}
+textarea { width: 100%; resize: vertical; min-height: 54px; }
+.grid-nav {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 6px;
+}
+.cell {
+  height: 36px; border-radius: 7px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); font-size: 11px; font-weight: 700;
+  cursor: pointer; position: relative; display: flex; align-items: center; justify-content: center;
+}
+.cell.cur { outline: 2px solid var(--primary); outline-offset: 1px; }
+.cell.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+.cell.miss { background: var(--miss-bg); color: var(--miss); border-color: var(--miss-bd); }
+.cell.err { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); }
+.cell.star::after {
+  content: "★"; position: absolute; top: -4px; right: 1px; font-size: 9px; color: var(--star);
+}
+.stats-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px;
+}
+.stat-box {
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: var(--rs); padding: 8px 10px; text-align: center;
+}
+.stat-v { font-size: 18px; font-weight: 700; }
+.stat-l { font-size: 11px; color: var(--muted); }
+.topic-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 6px 8px; border-radius: var(--rs); border: 1px solid var(--border);
+  background: var(--surface-2); font-size: 12px; cursor: pointer;
+}
+.topic-row:hover { border-color: var(--primary); }
+.round-chip {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px;
+  border-radius: var(--rs); border: 1px solid var(--border); background: var(--surface-2);
+  font-size: 12px; cursor: pointer;
+}
+.round-chip.active { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); font-weight: 700; }
+.single-nav {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 14px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r);
+}
+.study-item {
+  border: 1px solid var(--border); border-radius: var(--rs);
+  padding: 12px; background: var(--surface-2); margin-bottom: 8px;
+}
+.study-q { font-weight: 700; font-size: 14px; margin-bottom: 6px; }
+.study-a { font-size: 13px; white-space: pre-line; color: var(--text); }
+.modal-bg {
+  position: fixed; inset: 0; background: rgba(0, 0, 0, 0.5);
+  display: none; align-items: center; justify-content: center; padding: 14px; z-index: 100;
+}
+.modal-bg.open { display: flex; }
+.modal {
+  width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 18px; box-shadow: 0 20px 50px rgba(0,0,0,0.28);
+}
+.modal h3 { margin: 0 0 8px; font-size: 16px; }
+.modal-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+.hidden { display: none !important; }
+.muted { color: var(--muted); font-size: 12px; }
+.row-wrap { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+@media (max-width: 640px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .q-stem { font-size: 15px; }
+  .opt-btn { font-size: 13.5px; padding: 9px 10px; }
+  .card, .q-card { padding: 12px; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="top-row1">
+      <div class="brand-wrap">
+        <a class="btn" href="./index.html" style="text-decoration:none;padding:4px 9px;font-size:12px;" title="返回刷题总目录">← 目录</a>
+        <span class="title">免疫-5章-补体系统</span>
+        <span class="sync-pill" id="syncPill" title="点击重试同步或查看状态">📱 已暂存本地</span>
+        <span class="badge" id="roundBadge">第 1 轮 · 0/71</span>
+      </div>
+      <div class="top-actions">
+        <button class="btn btn-icon" id="btnTheme" title="切换浅色/深色模式" aria-label="切换主题">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <button class="btn" id="btnAuth">云端登录</button>
+      </div>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+    <div class="top-row2">
+      <div class="top-subrow">
+        <button class="btn" id="btnPanelStats" style="border-color:var(--primary);color:var(--primary);">题卡</button>
+        <div class="seg" id="modeSeg">
+          <button class="btn btn-active" data-mode="quiz">刷题</button>
+          <button class="btn" data-mode="review">背题复盘</button>
+          <button class="btn" data-mode="focus">错题与重点</button>
+          <button class="btn" data-mode="terms">名解(8)</button>
+          <button class="btn" data-mode="essay">问答(5)</button>
+        </div>
+      </div>
+      <div class="top-subrow">
+        <button class="btn btn-p" id="btnNewRound">+ 新一轮</button>
+        <button class="btn" id="btnSubmitAll">整卷交卷</button>
+        <button class="btn" id="btnViewToggle">切换单题专注</button>
+        <button class="btn" id="btnPanelBackup">备份/数据</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- Collapsible Filter Banner -->
+  <div class="card hidden" id="filterBanner" style="padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+    <span id="filterBannerText" style="font-size:13px;font-weight:600;"></span>
+    <button class="btn" id="btnClearFilter">清除筛选</button>
+  </div>
+
+  <!-- Stats & Navigation Grid Panel -->
+  <section class="card" id="statsPanel">
+    <div class="row-wrap" style="justify-content:space-between;margin-bottom:10px;">
+      <strong>轮次对比与历史快照</strong>
+      <button class="btn" id="btnCloseStats">收起</button>
+    </div>
+    <div class="row-wrap" id="roundsBar" style="margin-bottom:12px;"></div>
+    <div class="stats-grid">
+      <div class="stat-box"><div class="stat-v" id="stDone">0/71</div><div class="stat-l">本轮已交</div></div>
+      <div class="stat-box"><div class="stat-v" id="stAcc">-</div><div class="stat-l">本轮全对率</div></div>
+      <div class="stat-box"><div class="stat-v" id="stMiss" style="color:var(--miss);">0</div><div class="stat-l">漏选(X型)</div></div>
+      <div class="stat-box"><div class="stat-v" id="stErr" style="color:var(--err);">0</div><div class="stat-l">错选/多选</div></div>
+    </div>
+    <div style="margin-bottom:10px;">
+      <div class="row-wrap" style="justify-content:space-between;margin-bottom:6px;">
+        <strong style="font-size:13px;">题卡导航宫格（点击跳题）</strong>
+        <div class="row-wrap" id="gridFilter">
+          <button class="btn btn-active" data-gf="all">全部</button>
+          <button class="btn" data-gf="A">A型</button>
+          <button class="btn" data-gf="X">X型</button>
+          <button class="btn" data-gf="unanswered">未做</button>
+          <button class="btn" data-gf="wrong">错/漏</button>
+          <button class="btn" data-gf="star">重点</button>
+        </div>
+      </div>
+      <div class="grid-nav" id="gridNav"></div>
+    </div>
+    <div>
+      <strong style="font-size:13px;display:block;margin-bottom:6px;">考点薄弱分析（点击筛选该考点题目）</strong>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px;" id="topicStats"></div>
+    </div>
+  </section>
+
+  <!-- Quiz / Review Container -->
+  <div id="quizArea" style="display:flex;flex-direction:column;gap:12px;"></div>
+
+  <!-- Single View Footer Nav -->
+  <div class="single-nav hidden" id="singleNav">
+    <button class="btn" id="btnPrev">← 上一题</button>
+    <span class="muted" id="singlePos" style="font-weight:700;">1 / 71</span>
+    <button class="btn btn-p" id="btnNext">下一题 →</button>
+  </div>
+
+  <!-- Study Area (名词解释 & 问答题) -->
+  <section class="card hidden" id="studyArea"></section>
+
+  <div class="muted" style="text-align:center;padding:6px 0;">
+    快捷键：<code>A–E</code> 选择 · <code>Shift+A–E</code> 排除 · <code>Enter</code> 提交/下一题 · <code>←/→</code> 切题 · <code>F</code> 标为重点
+  </div>
+</main>
+
+<!-- Modal: Start New Round -->
+<div class="modal-bg" id="newRoundModal">
+  <div class="modal">
+    <h3>开启新一轮复习（保留全部历史记录）</h3>
+    <p class="muted">之前各轮的作答、正确率快照、错因与笔记都会完整保留。请选择本轮刷题范围：</p>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;" id="scopeOpts">
+      <label class="round-chip"><input type="radio" name="rscope" value="all" checked> 全卷重刷（71 题）</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="wrong"> 仅刷错题（历史错过或上一轮未全对）</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="x_miss_err"> 仅刷 X 型漏选或错选题</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="star"> 仅刷重点收藏题</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="smart"> 智能复盘池（错题 + 重点 + 尚未连对2次）</label>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" data-close="newRoundModal">取消</button>
+      <button class="btn btn-p" id="btnConfirmNewRound">开始新轮次</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Backup / Data / Bulk Answer / Clear -->
+<div class="modal-bg" id="backupModal">
+  <div class="modal">
+    <h3>备份、标答校对与数据管理</h3>
+    <div style="display:flex;flex-direction:column;gap:12px;margin-top:10px;">
+      <div style="padding:10px;border:1px solid var(--border);border-radius:var(--rs);background:var(--surface-2);">
+        <strong style="font-size:13px;">进度备份（JSON）</strong>
+        <div class="row-wrap" style="margin-top:8px;">
+          <button class="btn" id="btnExportJson">导出 JSON 备份</button>
+          <label class="btn" style="margin:0;">导入 JSON 备份<input type="file" id="importJsonFile" accept=".json" class="hidden"></label>
+        </div>
+      </div>
+
+      <div style="padding:10px;border:1px solid var(--border);border-radius:var(--rs);background:var(--surface-2);">
+        <strong style="font-size:13px;">Markdown 复盘报告</strong>
+        <div class="row-wrap" style="margin-top:8px;">
+          <button class="btn btn-p" id="btnGenMd">一键复制复盘报告</button>
+        </div>
+        <textarea id="mdPreview" class="hidden" style="margin-top:8px;min-height:110px;" readonly></textarea>
+      </div>
+
+      <div style="padding:10px;border:1px solid var(--border);border-radius:var(--rs);background:var(--surface-2);">
+        <strong style="font-size:13px;">批量粘贴标答（校对书后答案）</strong>
+        <div class="muted" style="margin:4px 0;">格式示例：<code>A1:B A2:D X3:ABDE</code>（空格或换行分隔，留空不改）</div>
+        <textarea id="bulkAnsInput" placeholder="例如：&#10;A26:E&#10;X3:ABDE&#10;X18:ABCD"></textarea>
+        <div class="row-wrap" style="margin-top:6px;">
+          <button class="btn" id="btnApplyBulkAns">应用批量标答</button>
+          <button class="btn" id="btnResetAnsOverrides">恢复默认标答</button>
+          <span class="muted" id="bulkAnsMsg"></span>
+        </div>
+      </div>
+
+      <div style="padding:10px;border:1px solid var(--err-bd);border-radius:var(--rs);background:var(--err-bg);">
+        <strong style="font-size:13px;color:var(--err);">危险区域（彻底抹除，与「开启新一轮」不同）</strong>
+        <div class="muted" style="margin:4px 0 8px;">仅当你确定要删除全部轮次、错题、笔记与收藏时使用。</div>
+        <button class="btn btn-d" id="btnAskClear">清空作答记录</button>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" data-close="backupModal">关闭</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Double-Confirm Clear -->
+<div class="modal-bg" id="clearConfirmModal">
+  <div class="modal">
+    <h3 style="color:var(--err);">二次确认：清空全部作答记录</h3>
+    <p class="muted">此操作会永久清空本套题所有轮次的历史快照、作答、错因标签与个人笔记，无法撤销。如只是想重刷，请点取消并改用「+ 新一轮」。</p>
+    <div class="modal-foot">
+      <button class="btn" data-close="clearConfirmModal">取消</button>
+      <button class="btn btn-d" id="btnDoClear">确定彻底清空</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Manual Edit Answer for Single Question -->
+<div class="modal-bg" id="editAnsModal">
+  <div class="modal">
+    <h3 id="editAnsTitle">修改标答</h3>
+    <p class="muted">对照书后参考答案勾选本题正确选项，保存后将立即按新标答重新判分。</p>
+    <div class="row-wrap" id="editAnsChecks" style="margin:10px 0;"></div>
+    <div class="modal-foot">
+      <button class="btn" data-close="editAnsModal">取消</button>
+      <button class="btn btn-p" id="btnSaveSingleAns">保存标答</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Cloud Auth (Login / Register / Password Reset) -->
+<div class="modal-bg" id="authModal">
+  <div class="modal">
+    <h3 id="authTitle">云端同步账号</h3>
+    <p class="muted" id="authDesc">登录或免费注册邮箱账号，实现手机与电脑跨设备云端同步（每人进度完全独立、互不可见）。未登录也可离线完整使用。</p>
+    <div id="authErr" class="note-box hidden" style="margin-bottom:10px;background:var(--err-bg);color:var(--err);border-color:var(--err-bd);"></div>
+    <div id="authOk" class="note-box hidden" style="margin-bottom:10px;background:var(--ok-bg);color:var(--ok);border-color:var(--ok-bd);"></div>
+    <div id="authTabs" class="seg" style="margin-bottom:12px;">
+      <button type="button" class="btn btn-active" id="tabLogin">登录</button>
+      <button type="button" class="btn" id="tabSignup">注册新账号</button>
+    </div>
+    <form id="authForm">
+      <div style="margin-bottom:8px;">
+        <div class="muted" style="margin-bottom:3px;">邮箱</div>
+        <input type="email" id="authEmail" required style="width:100%;" placeholder="your@email.com" autocomplete="email">
+      </div>
+      <div style="margin-bottom:6px;">
+        <div class="muted" style="margin-bottom:3px;">密码</div>
+        <input type="password" id="authPass" required minlength="6" style="width:100%;" placeholder="至少 6 位" autocomplete="current-password">
+      </div>
+      <div id="authResetRow" style="text-align:right;margin-bottom:10px;">
+        <button type="button" id="btnResetPass" style="background:none;border:none;color:var(--pri);font-size:12px;cursor:pointer;padding:2px 0;">忘记密码？发送重置邮件</button>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" data-close="authModal">取消</button>
+        <button type="submit" class="btn btn-p" id="btnLoginSubmit">登录同步</button>
+      </div>
+    </form>
+    <div id="authSignedIn" class="hidden">
+      <div class="tb-box" style="margin-bottom:10px;">当前已登录：<strong id="authUserLabel"></strong></div>
+      <div class="modal-foot">
+        <button class="btn" data-close="authModal">关闭</button>
+        <button class="btn btn-d" id="btnLogout">退出登录</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// =========================================================================
+// 1. 独立题库区（QUESTIONS）— 方便后续核对、勘误或追加
+// =========================================================================
+const STORAGE_KEY = "quiz_immunology_ch05_ax_v1";
+const APP_ID = "med-quiz-ch05";
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyB-cPNJswjxIxMDrpO90zhWvgZi35LtHH0",
+  authDomain: "homework-1ed6a.firebaseapp.com",
+  projectId: "homework-1ed6a",
+  storageBucket: "homework-1ed6a.firebasestorage.app",
+  messagingSenderId: "30011273248",
+  appId: "1:30011273248:web:e80a38bb0e2bf5006fcc45",
+  measurementId: "G-1MVZ40WLJB"
+};
+
+const QUESTIONS = [
+  {
+    "id": "A1",
+    "num": 1,
+    "type": "A",
+    "q": "补体",
+    "options": {
+      "A": "以活性酶的形式存在于血清中",
+      "B": "受抗原刺激后大量产生",
+      "C": "属于免疫球蛋白",
+      "D": "主要由淋巴细胞产生",
+      "E": "不耐热"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "补体系统概述"
+    ],
+    "explanations": {
+      "A": "错误。补体成分大多数是以无活性的酶前体（酶原）形式存在于正常人及动物血清和组织液中，经激活后才具有酶活性。",
+      "B": "错误。补体含量在血清中相对稳定，不随抗原特异性免疫刺激而特异性大量升高（与抗体不同）。",
+      "C": "错误。补体是一组糖蛋白，化学本质和结构与免疫球蛋白不同。",
+      "D": "错误。补体主要由肝细胞和巨噬细胞产生，而非淋巴细胞。",
+      "E": "正确。补体性质极不稳定、对热敏感，常规56℃加热30分钟即可灭活。"
+    }
+  },
+  {
+    "id": "A2",
+    "num": 2,
+    "type": "A",
+    "q": "关于补体系统的叙述，错误的是",
+    "options": {
+      "A": "补体成分大多数是以非活性的酶前体存在于血清中",
+      "B": "补体系统的激活具有放大效应",
+      "C": "补体性质不稳定，经56℃ 30分钟处理即可灭活",
+      "D": "仅在固有免疫应答中发挥作用",
+      "E": "激活的补体具有生理作用和病理作用"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "补体系统概述"
+    ],
+    "explanations": {
+      "A": "错误（该表述正确）。正常血清中多数补体成分以无活性酶原形式存在。",
+      "B": "错误（该表述正确）。补体激活呈级联酶促反应，并有C3b正反馈放大环路，具有显著放大效应。",
+      "C": "错误（该表述正确）。补体对热敏感，56℃ 30分钟可使其灭活。",
+      "D": "正确（本题选错误项）。补体系统不仅通过旁路途径和MBL途径参与固有免疫应答，还可通过经典途径（抗体依赖）以及参与B细胞活化、清除IC等在适应性免疫应答中发挥重要作用。",
+      "E": "错误（该表述正确）。补体激活既发挥抗感染、清除IC等生理保护作用，过度激活也可参与Ⅱ、Ⅲ型超敏反应和自身免疫病等病理损伤。"
+    }
+  },
+  {
+    "id": "A3",
+    "num": 3,
+    "type": "A",
+    "q": "对补体激活途径的叙述，正确的是",
+    "options": {
+      "A": "三条激活途径均可参与适应性免疫应答",
+      "B": "MBL途径可分别通过旁路途径和经典途径激活补体",
+      "C": "三条激活途径最终形成的MAC结构各异",
+      "D": "所有Ig与抗原形成的IC均可激活经典途径",
+      "E": "对C5转化酶的调控是补体调节的核心"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "三条补体激活途径"
+    ],
+    "explanations": {
+      "A": "错误。旁路途径和MBL途径不依赖抗体，主要参与固有免疫应答；经典途径主要参与适应性免疫应答。",
+      "B": "正确。MBL结合病原体表面甘露糖后激活MASP，其中MASP-2裂解C4和C2形成与经典途径相同的C4b2a，而MASP-1可直接裂解C3产生C3b并进入旁路途径形成C3bBb，故MBL途径可分别借经典途径和旁路途径向下激活。",
+      "C": "错误。三条激活途径拥有共同末端通路，最终形成的膜攻击复合物（MAC，C5b6789n）结构完全相同。",
+      "D": "错误。只有IgM及IgG1、IgG2、IgG3与抗原形成的IC可激活经典途径，IgG4、IgA、IgD、IgE均不能。",
+      "E": "错误。补体级联调节的核心环节是对C3转化酶（而非C5转化酶）形成与活性的调控。"
+    }
+  },
+  {
+    "id": "A4",
+    "num": 4,
+    "type": "A",
+    "q": "能与抗体配合产生溶菌作用的物质是",
+    "options": {
+      "A": "细胞因子",
+      "B": "补体",
+      "C": "溶菌酶",
+      "D": "干扰素",
+      "E": "MBL"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "补体生物学功能"
+    ],
+    "explanations": {
+      "A": "错误。细胞因子主要介导细胞间信号调节，不直接与抗体配合形成溶菌孔道。",
+      "B": "正确。抗体（IgG、IgM）与细菌表面抗原结合后，经经典途径激活补体系统，最终在细菌膜上形成MAC导致溶菌，补体即因“补充抗体溶菌/溶细胞作用”而得名。",
+      "C": "错误。溶菌酶通过水解细菌细胞壁肽聚糖发挥独立杀菌作用，不依赖抗体配合启动经典溶菌级联。",
+      "D": "错误。干扰素主要发挥抗病毒和免疫调节作用。",
+      "E": "错误。MBL是凝集素途径的识别分子，不依赖抗体配合。"
+    }
+  },
+  {
+    "id": "A5",
+    "num": 5,
+    "type": "A",
+    "q": "具有调理作用的是",
+    "options": {
+      "A": "抗原",
+      "B": "抗原和补体",
+      "C": "抗体和补体",
+      "D": "补体",
+      "E": "抗体"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "调理作用"
+    ],
+    "explanations": {
+      "A": "错误。抗原是被识别或清除的对象，本身不具调理作用。",
+      "B": "错误。抗原无调理作用。",
+      "C": "正确。体内发挥调理促吞噬作用的主要免疫分子包括抗体（IgG的Fc调理）和补体活性片段（C3b、C4b、iC3b的调理作用），二者均可作为桥梁促进吞噬细胞吞噬。",
+      "D": "错误。不够全面，抗体（IgG）同样具有重要作用。",
+      "E": "错误。不够全面，补体（C3b、C4b、iC3b）同样具有调理作用。"
+    }
+  },
+  {
+    "id": "A6",
+    "num": 6,
+    "type": "A",
+    "q": "一般血清中补体成分灭活的温度及时间是",
+    "options": {
+      "A": "56℃，30分钟",
+      "B": "4℃，2小时",
+      "C": "-20℃，24小时",
+      "D": "37℃，30分钟",
+      "E": "室温，30分钟"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "补体系统概述"
+    ],
+    "explanations": {
+      "A": "正确。补体对热敏感，实验室中常将血清置于56℃水浴加热30分钟以灭活补体（而抗体仍保持稳定）。",
+      "B": "错误。4℃低温下补体活性可维持数天，不会在2小时内灭活。",
+      "C": "错误。-20℃冷冻保存可保持补体活性。",
+      "D": "错误。37℃为生理体温，补体保持活性，不会灭活。",
+      "E": "错误。室温放置30分钟不足以完全灭活补体。"
+    }
+  },
+  {
+    "id": "A7",
+    "num": 7,
+    "type": "A",
+    "q": "在补体的经典激活途径中，其识别单位是",
+    "options": {
+      "A": "C1q",
+      "B": "C反应蛋白",
+      "C": "C1r",
+      "D": "C1s",
+      "E": "C1INH"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "经典激活途径"
+    ],
+    "explanations": {
+      "A": "正确。C1复合物由1个C1q、2个C1r和2个C1s组成，其中C1q负责识别并结合免疫复合物中IgG/IgM的Fc段补体结合位点，是经典途径的识别单位。",
+      "B": "错误。C反应蛋白（CRP）虽可在某些情况下结合C1q，但它不是补体C1识别单位本身。",
+      "C": "错误。C1r是丝氨酸蛋白酶原，受C1q构象变化激活后活化C1s，属于活化单位而非识别单位。",
+      "D": "错误。C1s经C1r激活后成为C1酯酶，裂解C4和C2，属于催化活化单位。",
+      "E": "错误。C1INH是C1抑制物，抑制活化C1r和C1s的酶活性。"
+    }
+  },
+  {
+    "id": "A8",
+    "num": 8,
+    "type": "A",
+    "q": "在补体的经典激活途径中，不需要激活就具有活性的成分是",
+    "options": {
+      "A": "C1q",
+      "B": "C2",
+      "C": "C1r",
+      "D": "C1s",
+      "E": "C4"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "经典激活途径"
+    ],
+    "explanations": {
+      "A": "正确。C1q是识别分子而非酶原，不需要蛋白酶裂解激活即可直接识别并结合抗原-抗体复合物中的Ig Fc段，启动经典途径。",
+      "B": "错误。C2需被活化的C1s裂解为C2a和C2b才参与形成C3转化酶。",
+      "C": "错误。C1r以酶原形式存在，需借助C1q桥联变构才能自身激活。",
+      "D": "错误。C1s需被活化的C1r裂解后才具有酯酶活性。",
+      "E": "错误。C4需被活化的C1s裂解为C4a和C4b才具有活性。"
+    }
+  },
+  {
+    "id": "A9",
+    "num": 9,
+    "type": "A",
+    "q": "C1s作用的对象分子是",
+    "options": {
+      "A": "C2和C3",
+      "B": "C3和C5",
+      "C": "C2和C4",
+      "D": "C2和C5",
+      "E": "C3和C4"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "经典激活途径"
+    ],
+    "explanations": {
+      "A": "错误。C1s不直接裂解C3（裂解C3的是C3转化酶C4b2a）。",
+      "B": "错误。C3和C5分别由C3转化酶和C5转化酶裂解。",
+      "C": "正确。活化的C1s（C1酯酶）在Mg2+存在下依次裂解C4（产生C4a、C4b）和C2（产生C2a、C2b），由C4b和C2a结合形成C3转化酶C4b2a。",
+      "D": "错误。C1s不作用C5。",
+      "E": "错误。C1s不作用C3。"
+    }
+  },
+  {
+    "id": "A10",
+    "num": 10,
+    "type": "A",
+    "q": "在人血清中，哪种补体成分含量最高",
+    "options": {
+      "A": "C2",
+      "B": "C3",
+      "C": "C4",
+      "D": "C5",
+      "E": "C8"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "补体系统概述"
+    ],
+    "explanations": {
+      "A": "错误。C2在血清中含量最低（约20~30 μg/mL）。",
+      "B": "正确。C3是三条补体激活途径的共同枢纽成分，在人血清中含量最高（约1.0~1.5 mg/mL）。",
+      "C": "错误。C4含量次于C3（约0.3~0.6 mg/mL）。",
+      "D": "错误。C5血清含量远低于C3。",
+      "E": "错误。C8血清含量远低于C3。"
+    }
+  },
+  {
+    "id": "A11",
+    "num": 11,
+    "type": "A",
+    "q": "补体激活的替代途径的“激活物”是",
+    "options": {
+      "A": "免疫复合物",
+      "B": "细菌脂多糖",
+      "C": "甘露糖",
+      "D": "MBL",
+      "E": "IgM抗体"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "旁路激活途径"
+    ],
+    "explanations": {
+      "A": "错误。抗原-抗体免疫复合物（IgG/IgM-Ag）是经典途径的激活物。",
+      "B": "正确。革兰阴性菌细胞壁脂多糖（LPS/内毒素）、酵母多糖、葡聚糖等可为自发产生的C3b提供接触界面和保护性微环境，是替代（旁路）途径的典型激活物。",
+      "C": "错误。病原体表面的甘露糖残基是MBL（凝集素）途径的识别激活物。",
+      "D": "错误。MBL是凝集素途径的血清识别蛋白，不是替代途径激活物。",
+      "E": "错误。IgM抗体参与经典途径激活。"
+    }
+  },
+  {
+    "id": "A12",
+    "num": 12,
+    "type": "A",
+    "q": "三条补体激活途径的共同点是",
+    "options": {
+      "A": "激活物质相同",
+      "B": "参与的补体成分相同",
+      "C": "C3转化酶相同",
+      "D": "C5转化酶相同",
+      "E": "膜攻击复合物的形成及其溶解细胞的效应相同"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "三条补体激活途径"
+    ],
+    "explanations": {
+      "A": "错误。经典途径由IC启动，旁路途径由LPS/酵母多糖等启动，MBL途径由病原体表面甘露糖等启动，激活物不同。",
+      "B": "错误。经典途径需C1、C4、C2，MBL途径需MBL、MASP、C4、C2，旁路途径需B、D、P因子，早期参与成分不同。",
+      "C": "错误。经典途径与MBL途径C3转化酶主要为C4b2a，旁路途径为C3bBb。",
+      "D": "错误。经典与MBL途径C5转化酶主要为C4b2a3b，旁路途径为C3bBb3b。",
+      "E": "正确。三条激活途径自C5裂解产生C5b后进入完全相同的共同末端通路，均组装形成膜攻击复合物MAC（C5b6789n）并产生相同的溶细胞效应。"
+    }
+  },
+  {
+    "id": "A13",
+    "num": 13,
+    "type": "A",
+    "q": "三条补体激活途径均必须有哪种成分参加？",
+    "options": {
+      "A": "C1q",
+      "B": "C2和C4",
+      "C": "C3",
+      "D": "B因子",
+      "E": "D因子"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "三条补体激活途径"
+    ],
+    "explanations": {
+      "A": "错误。C1q仅参与经典途径。",
+      "B": "错误。C2和C4参与经典途径和MBL途径，旁路途径越过C1、C4、C2。",
+      "C": "正确。C3是三条补体激活途径的必经交汇点与核心枢纽成分，缺乏C3将导致三条途径均无法完成级联效应。",
+      "D": "错误。B因子主要参与旁路途径。",
+      "E": "错误。D因子主要参与旁路途径。"
+    }
+  },
+  {
+    "id": "A14",
+    "num": 14,
+    "type": "A",
+    "q": "在补体的经典激活途径中",
+    "options": {
+      "A": "C3转化酶的活化依赖备解素",
+      "B": "C3与抗原抗体复合物的相互作用启动补体的级联反应",
+      "C": "C3的裂解产生了具有趋化作用的片段",
+      "D": "IgG活化补体的效力最强",
+      "E": "活化的C3转化酶被备解素所灭活"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "经典激活途径"
+    ],
+    "explanations": {
+      "A": "错误。备解素（P因子）稳定的是旁路途径的C3转化酶（C3bBb），与经典途径C3转化酶（C4b2a）无关。",
+      "B": "错误。启动经典途径级联反应的是C1q与抗原-抗体复合物结合，而非C3。",
+      "C": "正确。经典途径中C4b2a裂解C3产生C3a和C3b，其中C3a具有过敏毒素和趋化作用。",
+      "D": "错误。活化补体经典途径效力最强的是五聚体IgM，其次才是IgG（IgG3>IgG1>IgG2）。",
+      "E": "错误。备解素（P因子）是正性调节因子（稳定C3bBb），不会灭活C3转化酶。"
+    }
+  },
+  {
+    "id": "A15",
+    "num": 15,
+    "type": "A",
+    "q": "下列哪种补体成分与C3转化酶形成无关",
+    "options": {
+      "A": "C2",
+      "B": "C3",
+      "C": "C4",
+      "D": "C5",
+      "E": "B因子"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "C3转化酶"
+    ],
+    "explanations": {
+      "A": "错误。C2裂解产物C2a参与组成经典/MBL途径C3转化酶（C4b2a）。",
+      "B": "错误。C3裂解产物C3b参与组成旁路途径C3转化酶（C3bBb）。",
+      "C": "错误。C4裂解产物C4b参与组成经典/MBL途径C3转化酶（C4b2a）。",
+      "D": "正确。C5处于C3转化酶之后，是C5转化酶的底物及MAC起始成分，与C3转化酶（C4b2a、C3bBb）的形成无关。",
+      "E": "错误。B因子裂解产物Bb参与组成旁路途径C3转化酶（C3bBb）。"
+    }
+  },
+  {
+    "id": "A16",
+    "num": 16,
+    "type": "A",
+    "q": "经典途径C3转化酶是",
+    "options": {
+      "A": "C2a",
+      "B": "C4b",
+      "C": "C4b2a",
+      "D": "C3b",
+      "E": "C3bBb"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "C3转化酶与C5转化酶"
+    ],
+    "explanations": {
+      "A": "错误。单独C2a仅为催化亚基片段，需与C4b结合才构成完整C3转化酶。",
+      "B": "错误。单独C4b不能裂解C3。",
+      "C": "正确。经典途径（及MBL途径）的C3转化酶是由C4b和C2a结合形成的复合物C4b2a。",
+      "D": "错误。C3b是C3的裂解产物。",
+      "E": "错误。C3bBb是旁路途径的C3转化酶。"
+    }
+  },
+  {
+    "id": "A17",
+    "num": 17,
+    "type": "A",
+    "q": "经典途径C5转化酶是",
+    "options": {
+      "A": "C2a",
+      "B": "C4b",
+      "C": "C4b2a3b",
+      "D": "C3b",
+      "E": "C3bBb3b"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "C3转化酶与C5转化酶"
+    ],
+    "explanations": {
+      "A": "错误。C2a不是C5转化酶。",
+      "B": "错误。C4b不是C5转化酶。",
+      "C": "正确。经典途径中C4b2a裂解C3产生的C3b进一步结合于C4b2a上，形成经典途径C5转化酶C4b2a3b。",
+      "D": "错误。单独C3b不具C5转化酶活性。",
+      "E": "错误。C3bBb3b是旁路途径的C5转化酶。"
+    }
+  },
+  {
+    "id": "A18",
+    "num": 18,
+    "type": "A",
+    "q": "旁路途径C3转化酶是",
+    "options": {
+      "A": "C2a",
+      "B": "C4b",
+      "C": "C4b2a",
+      "D": "C3b",
+      "E": "C3bBb"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "C3转化酶与C5转化酶"
+    ],
+    "explanations": {
+      "A": "错误。C2不参与旁路途径。",
+      "B": "错误。C4不参与旁路途径。",
+      "C": "错误。C4b2a是经典途径和MBL途径的C3转化酶。",
+      "D": "错误。单独C3b无酶活性，需结合B因子并经D因子裂解形成C3bBb。",
+      "E": "正确。旁路途径中C3b与B因子结合，经D因子裂解去除Ba后形成C3转化酶C3bBb（经P因子稳定为C3bBbP）。"
+    }
+  },
+  {
+    "id": "A19",
+    "num": 19,
+    "type": "A",
+    "q": "旁路途径C5转化酶是",
+    "options": {
+      "A": "C2a",
+      "B": "C4b",
+      "C": "C4b2a3b",
+      "D": "C3b",
+      "E": "C3bBb3b"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "C3转化酶与C5转化酶"
+    ],
+    "explanations": {
+      "A": "错误。C2a不参与旁路途径。",
+      "B": "错误。C4b不参与旁路途径。",
+      "C": "错误。C4b2a3b是经典途径的C5转化酶。",
+      "D": "错误。单独C3b不能裂解C5。",
+      "E": "正确。旁路途径中C3bBb裂解更多C3产生的C3b与之结合，构成旁路途径C5转化酶C3bBb3b（或C3bnBb）。"
+    }
+  },
+  {
+    "id": "A20",
+    "num": 20,
+    "type": "A",
+    "q": "补体激活的旁路途径与下列哪种作用无关",
+    "options": {
+      "A": "过敏毒素的产生",
+      "B": "MAC的形成",
+      "C": "C3裂解为C3a和C3b",
+      "D": "C4裂解为C4a和C4b",
+      "E": "C5裂解为C5a和C5b"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "旁路激活途径"
+    ],
+    "explanations": {
+      "A": "错误（有关）。旁路途径裂解C3和C5产生过敏毒素C3a和C5a。",
+      "B": "错误（有关）。旁路途径最终经共同末端通路形成MAC。",
+      "C": "错误（有关）。旁路途径直接由C3启动并借C3bBb大量裂解C3为C3a和C3b。",
+      "D": "正确（无关）。旁路途径越过C1、C4、C2直接激活C3，因此不涉及C4裂解为C4a和C4b。",
+      "E": "错误（有关）。旁路途径C5转化酶C3bBb3b裂解C5为C5a和C5b。"
+    }
+  },
+  {
+    "id": "A21",
+    "num": 21,
+    "type": "A",
+    "q": "具有正反馈放大机制的补体成分是",
+    "options": {
+      "A": "C2a",
+      "B": "C4b",
+      "C": "C4b2a",
+      "D": "C3b",
+      "E": "C3bBb"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "旁路激活途径与正反馈"
+    ],
+    "explanations": {
+      "A": "错误。C2a无自身正反馈放大环路。",
+      "B": "错误。C4b不构成正反馈放大环路。",
+      "C": "错误。C4b2a为经典途径C3转化酶，放大环路的核心产物是C3b。",
+      "D": "正确。无论哪条途径产生的C3b，在激活物表面均能与B因子结合并经D因子作用形成C3bBb，后者又裂解大量C3产生更多C3b，形成经典的C3b正反馈放大环路。",
+      "E": "错误。C3bBb是正反馈环路中生成的C3转化酶，教材明确指出具有正反馈放大机制的核心补体成分是C3b。"
+    }
+  },
+  {
+    "id": "A22",
+    "num": 22,
+    "type": "A",
+    "q": "补体替代途径（或旁路途径）的活化有赖于",
+    "options": {
+      "A": "C1s的直接活化",
+      "B": "B细胞上的补体受体的活化",
+      "C": "C3b不被降解",
+      "D": "抗原-抗体复合物的存在",
+      "E": "H因子的合成大大增加"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "旁路激活途径"
+    ],
+    "explanations": {
+      "A": "错误。旁路途径越过C1，不依赖C1s。",
+      "B": "错误。与B细胞表面补体受体无关。",
+      "C": "正确。正常血清中C3会自发缓慢水解产生少量C3b，通常迅速被H因子和I因子降解灭活；只有当病原体等激活物表面为C3b提供保护性微环境使其不被降解时，C3b才能与B因子结合启动旁路途径。",
+      "D": "错误。旁路途径不依赖抗体和抗原-抗体复合物。",
+      "E": "错误。H因子协助I因子灭活C3b，H因子增加会抑制而非促进旁路途径活化。"
+    }
+  },
+  {
+    "id": "A23",
+    "num": 23,
+    "type": "A",
+    "q": "补体的激活和活化调控中，不被裂解的组分是",
+    "options": {
+      "A": "C1q",
+      "B": "C3",
+      "C": "C4",
+      "D": "C5",
+      "E": "B因子"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "经典激活途径"
+    ],
+    "explanations": {
+      "A": "正确。C1q结合免疫复合物后仅发生空间构象改变以激活C1r，其本身并不被蛋白酶裂解。",
+      "B": "错误。C3被C3转化酶裂解为C3a和C3b，C3b还可被I因子进一步裂解为iC3b等。",
+      "C": "错误。C4被C1s或MASP-2裂解为C4a和C4b。",
+      "D": "错误。C5被C5转化酶裂解为C5a和C5b。",
+      "E": "错误。B因子与C3b结合后被D因子裂解为Ba和Bb。"
+    }
+  },
+  {
+    "id": "A24",
+    "num": 24,
+    "type": "A",
+    "q": "关于MAC的叙述，错误的是",
+    "options": {
+      "A": "称为膜攻击复合物",
+      "B": "由C5b~C9构成",
+      "C": "是补体各激活途径的共同末端产物",
+      "D": "是一种巨噬细胞活化因子",
+      "E": "作用方式与穿孔素相似"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "膜攻击复合物(MAC)"
+    ],
+    "explanations": {
+      "A": "错误（该表述正确）。MAC即膜攻击复合物（攻膜复合物）。",
+      "B": "错误（该表述正确）。MAC由C5b678和多个C9分子（C5b~C9）组装构成。",
+      "C": "错误（该表述正确）。三条补体激活途径最终均汇聚形成相同的MAC。",
+      "D": "正确（本题选错误项）。MAC的作用是在靶细胞膜上形成穿膜亲水性孔道导致靶细胞渗透溶解，并非巨噬细胞活化因子（巨噬细胞活化因子主要为IFN-γ等细胞因子）。",
+      "E": "错误（该表述正确）。C9聚合形成穿膜亲水性孔道的作用机制与CTL/NK细胞分泌的穿孔素非常相似。"
+    }
+  },
+  {
+    "id": "A25",
+    "num": 25,
+    "type": "A",
+    "q": "在抗感染过程中，补体发挥作用先后依次出现的激活途径是",
+    "options": {
+      "A": "经典途径/MBL途径/替代途径",
+      "B": "MBL途径/替代途径/经典途径",
+      "C": "替代途径/经典途径/MBL途径",
+      "D": "替代途径/MBL途径/经典途径",
+      "E": "MBL途径/经典途径/替代途径"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "三条补体激活途径时序"
+    ],
+    "explanations": {
+      "A": "错误。经典途径需等待特异性抗体产生后才启动，出现最晚。",
+      "B": "错误。替代途径在感染最初即可被病原体表面直接启动，早于需急性期蛋白MBL升高的MBL途径。",
+      "C": "错误。MBL途径参与早期固有免疫抗感染，早于经典途径。",
+      "D": "正确。感染发生后，替代（旁路）途径最先激活，其次是随急性期反应蛋白MBL升高而启动的MBL途径，最后在特异性抗体产生后启动经典途径。",
+      "E": "错误。次序颠倒。"
+    }
+  },
+  {
+    "id": "A26",
+    "num": 26,
+    "type": "A",
+    "q": "全身性细菌感染时，补体活性片段主要通过何种途径发挥免疫效应？",
+    "options": {
+      "A": "清除免疫复合物",
+      "B": "ADCC",
+      "C": "调理作用",
+      "D": "溶解细菌作用",
+      "E": "引起炎症反应"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "补体生物学功能"
+    ],
+    "explanations": {
+      "A": "错误。清除免疫复合物主要防止循环IC沉积致病，非抵御全身性细菌感染的最核心方式。",
+      "B": "错误。ADCC由抗体和NK细胞等介导，不需要补体参与。",
+      "C": "正确。教材明确指出：补体活性片段C3b、C4b、iC3b介导的调理促吞噬作用，是机体抵御全身性细菌或真菌感染的主要机制之一（因革兰阳性菌细胞壁厚常不易被MAC直接溶解，主要靠调理吞噬清除）。",
+      "D": "错误。MAC直接溶菌主要对革兰阴性菌有效，对厚肽聚糖层的革兰阳性菌效果有限，全身性细菌感染时以调理作用为主。",
+      "E": "错误。炎症介质作用起辅助募集吞噬细胞作用，最终高效清除病原体主要靠调理吞噬。"
+    }
+  },
+  {
+    "id": "A27",
+    "num": 27,
+    "type": "A",
+    "q": "能抑制C1r和C1s酶活性的调节因子是",
+    "options": {
+      "A": "MCP",
+      "B": "C1INH",
+      "C": "CR1",
+      "D": "DAF",
+      "E": "HRF"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "补体活化的调控"
+    ],
+    "explanations": {
+      "A": "错误。MCP（膜辅蛋白，CD46）辅助I因子裂解C3b和C4b。",
+      "B": "正确。C1抑制物（C1INH）可与活化的C1r和C1s结合并使其从C1q解离、失去酶活性，从而阻止经典途径启动（缺乏C1INH可致遗传性血管神经性水肿）。",
+      "C": "错误。CR1（CD35）结合C3b/C4b并促进其降解及介导免疫黏附。",
+      "D": "错误。DAF（衰变加速因子，CD55）加速C3转化酶的解离衰变。",
+      "E": "错误。HRF（同源限制因子/C8结合蛋白）抑制末端MAC的组装。"
+    }
+  },
+  {
+    "id": "A28",
+    "num": 28,
+    "type": "A",
+    "q": "可裂解C3b的补体调节因子是",
+    "options": {
+      "A": "H因子",
+      "B": "I因子",
+      "C": "C4bp",
+      "D": "DAF",
+      "E": "HRF"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "补体活化的调控"
+    ],
+    "explanations": {
+      "A": "错误。H因子是I因子的辅助因子（辅助I因子裂解C3b），本身无蛋白酶裂解活性。",
+      "B": "正确。I因子是一种丝氨酸蛋白酶，在H因子、MCP或CR1等辅助因子协助下，可直接酶解灭活C3b（生成iC3b）和C4b。",
+      "C": "错误。C4结合蛋白（C4bp）主要结合C4b并辅助I因子裂解C4b，自身不能裂解C3b。",
+      "D": "错误。DAF加速C3转化酶解离，不能蛋白水解C3b。",
+      "E": "错误。HRF作用于C8，抑制MAC形成。"
+    }
+  },
+  {
+    "id": "A29",
+    "num": 29,
+    "type": "A",
+    "q": "可以促进I因子裂解C3b作用的分子是",
+    "options": {
+      "A": "C4bp",
+      "B": "DAF",
+      "C": "MCP",
+      "D": "P因子",
+      "E": "HRF"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "补体活化的调控"
+    ],
+    "explanations": {
+      "A": "错误。C4bp主要辅助I因子裂解C4b。",
+      "B": "错误。DAF（CD55）加速C3转化酶解离，不作为I因子的裂解辅助因子。",
+      "C": "正确。膜辅蛋白（MCP，CD46）表达于多种自身细胞膜表面，与C3b/C4b结合后可促进I因子对C3b和C4b的酶解灭活（同类的还有H因子、CR1）。",
+      "D": "错误。P因子（备解素）稳定C3bBb，起正调节作用。",
+      "E": "错误。HRF抑制MAC组装。"
+    }
+  },
+  {
+    "id": "A30",
+    "num": 30,
+    "type": "A",
+    "q": "可加速C3转化酶降解的是",
+    "options": {
+      "A": "C1INH",
+      "B": "C4结合蛋白",
+      "C": "MCP",
+      "D": "I因子",
+      "E": "DAF"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "补体活化的调控"
+    ],
+    "explanations": {
+      "A": "错误。C1INH抑制C1r和C1s。",
+      "B": "错误。C4结合蛋白主要抑制经典途径C4b2a组装并辅助I因子裂解C4b，本题最佳对应“加速C3转化酶降解（衰变）”的是DAF。",
+      "C": "错误。MCP作为辅助因子协助I因子裂解C3b/C4b，不直接加速C3转化酶解离。",
+      "D": "错误。I因子蛋白水解C3b和C4b，非衰变加速因子。",
+      "E": "正确。DAF即衰变加速因子（CD55），表达于自身细胞膜上，既能抑制经典和旁路途径C3转化酶的组装，又能显著加速已形成的C3转化酶（C4b2a和C3bBb）的解离降解。"
+    }
+  },
+  {
+    "id": "A31",
+    "num": 31,
+    "type": "A",
+    "q": "下列哪种因子可以促进补体的活化",
+    "options": {
+      "A": "S蛋白",
+      "B": "D因子",
+      "C": "P因子",
+      "D": "DAF",
+      "E": "HRF"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "补体活化的调控"
+    ],
+    "explanations": {
+      "A": "错误。S蛋白（玻连蛋白）结合C5b67，阻止其插入细胞膜，属负调节因子。",
+      "B": "错误。D因子是旁路途径固有参与酶（裂解B因子），而非补体调节因子中的正调节蛋白（教材以P因子作为唯一经典正性调节因子）。",
+      "C": "正确。P因子（备解素）能与旁路途径C3转化酶C3bBb结合形成C3bBbP，显著延长其半衰期、稳定其活性，是促进补体活化的重要正调节因子。",
+      "D": "错误。DAF加速C3转化酶解离，属负调节因子。",
+      "E": "错误。HRF抑制MAC形成，属负调节因子。"
+    }
+  },
+  {
+    "id": "A32",
+    "num": 32,
+    "type": "A",
+    "q": "在补体激活途径中，参与早期抗感染的是",
+    "options": {
+      "A": "经典途径",
+      "B": "MBL途径",
+      "C": "替代途径",
+      "D": "MBL途径+替代途径",
+      "E": "以上均可"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "三条补体激活途径时序"
+    ],
+    "explanations": {
+      "A": "错误。经典途径需等特异性抗体产生后才发挥作用，参与感染中后期（适应性免疫）。",
+      "B": "错误。不全面，除MBL途径外，替代途径也参与早期抗感染。",
+      "C": "错误。不全面，除替代途径外，MBL途径也参与早期抗感染。",
+      "D": "正确。在特异性抗体出现前的感染早期，替代（旁路）途径和MBL途径均不依赖抗体，共同参与固有免疫早期抗感染防御。",
+      "E": "错误。经典途径不参与无抗体时的感染最早期防御。"
+    }
+  },
+  {
+    "id": "A33",
+    "num": 33,
+    "type": "A",
+    "q": "可以激活补体旁路途径的成分",
+    "options": {
+      "A": "内毒素",
+      "B": "抗原抗体复合物",
+      "C": "IgM",
+      "D": "MBL",
+      "E": "单体IgG"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "旁路激活途径"
+    ],
+    "explanations": {
+      "A": "正确。革兰阴性菌内毒素（脂多糖，LPS）是旁路途径最重要的激活物之一。",
+      "B": "错误。抗原抗体复合物激活经典途径。",
+      "C": "错误。IgM与抗原结合后激活经典途径。",
+      "D": "错误。MBL启动凝集素途径。",
+      "E": "错误。游离单体IgG既不能激活经典途径，也不能激活旁路途径。"
+    }
+  },
+  {
+    "id": "A34",
+    "num": 34,
+    "type": "A",
+    "q": "具有调理作用的补体成分是",
+    "options": {
+      "A": "C2a",
+      "B": "C3a",
+      "C": "C3b",
+      "D": "C4a",
+      "E": "C5a"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "补体活性片段功能"
+    ],
+    "explanations": {
+      "A": "错误。C2a参与构成C3转化酶，无调理作用。",
+      "B": "错误。C3a是过敏毒素和趋化因子，无调理作用。",
+      "C": "正确。C3b（及C4b、iC3b）结合在细菌表面后，通过与吞噬细胞表面的补体受体（如CR1）结合，发挥强大的调理促吞噬作用。",
+      "D": "错误。C4a是过敏毒素，无调理作用。",
+      "E": "错误。C5a是最强的过敏毒素和中性粒细胞趋化因子，无调理作用。"
+    }
+  },
+  {
+    "id": "A35",
+    "num": 35,
+    "type": "A",
+    "q": "既有免疫黏附作用又有调理作用的补体裂解片段是",
+    "options": {
+      "A": "C2b",
+      "B": "C3a",
+      "C": "C3b",
+      "D": "C4b",
+      "E": "C5a"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "补体活性片段功能"
+    ],
+    "explanations": {
+      "A": "错误。C2b具有激肽样作用（增加血管通透性）。",
+      "B": "错误。C3a为过敏毒素和趋化因子。",
+      "C": "正确。C3b一方面结合病原体并与吞噬细胞CR1结合发挥调理作用，另一方面结合可溶性免疫复合物并与红细胞/血小板表面CR1结合发挥免疫黏附作用，促进IC运送至肝脾清除。",
+      "D": "错误。C4b虽也有一定调理和免疫黏附活性，但教材以C3b作为免疫黏附与调理作用的最典型核心片段。",
+      "E": "错误。C5a为过敏毒素和趋化因子。"
+    }
+  },
+  {
+    "id": "A36",
+    "num": 36,
+    "type": "A",
+    "q": "对中性粒细胞具有强趋化作用的补体裂解片段是",
+    "options": {
+      "A": "C2a",
+      "B": "C4a",
+      "C": "C4b",
+      "D": "C5a",
+      "E": "C5b"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "补体活性片段功能"
+    ],
+    "explanations": {
+      "A": "错误。C2a构成C3转化酶，无趋化作用。",
+      "B": "错误。C4a过敏毒素活性最弱，无强趋化作用。",
+      "C": "错误。C4b参与组成C3转化酶及调理作用，无趋化作用。",
+      "D": "正确。C5a不仅是最强的过敏毒素，也是对中性粒细胞和单核细胞具有极强趋化作用的补体片段。",
+      "E": "错误。C5b启动膜攻击复合物MAC的组装，本身无趋化作用（C5b67具一定趋化性）。"
+    }
+  },
+  {
+    "id": "A37",
+    "num": 37,
+    "type": "A",
+    "q": "具有过敏毒素作用的补体组分是",
+    "options": {
+      "A": "C3a，C5a",
+      "B": "C3a，C4a",
+      "C": "C3a，C4a，C5a",
+      "D": "C3a，C5b67",
+      "E": "C3b，C4b"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "补体活性片段功能"
+    ],
+    "explanations": {
+      "A": "错误。漏选了C4a。",
+      "B": "错误。漏选了最强的过敏毒素C5a。",
+      "C": "正确。C3a、C4a和C5a均称为过敏毒素（活性强弱顺序：C5a > C3a > C4a），可结合肥大细胞和嗜碱性粒细胞表面受体促其脱颗粒释放组胺等介质。",
+      "D": "错误。C5b67具有趋化作用，但不是过敏毒素。",
+      "E": "错误。C3b、C4b具有调理和免疫黏附作用，不是过敏毒素。"
+    }
+  },
+  {
+    "id": "A38",
+    "num": 38,
+    "type": "A",
+    "q": "补体的膜攻击复合物是",
+    "options": {
+      "A": "C3b",
+      "B": "C1r",
+      "C": "C5b6789",
+      "D": "C56789",
+      "E": "C4b2a3b"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "膜攻击复合物(MAC)"
+    ],
+    "explanations": {
+      "A": "错误。C3b为调理及免疫黏附片段。",
+      "B": "错误。C1r为经典途径早期活化成分。",
+      "C": "正确。膜攻击复合物（MAC）由C5裂解产物C5b依次与C6、C7、C8及多个C9组装形成，即C5b6789（C5b6789n）。",
+      "D": "错误。必须是裂解后的C5b而非未裂解的C5参与组装。",
+      "E": "错误。C4b2a3b是经典途径C5转化酶。"
+    }
+  },
+  {
+    "id": "A39",
+    "num": 39,
+    "type": "A",
+    "q": "补体活性片段所不具备的生物学作用是",
+    "options": {
+      "A": "调理作用",
+      "B": "炎症介质作用",
+      "C": "中和作用",
+      "D": "免疫黏附作用",
+      "E": "清除免疫复合物作用"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "补体生物学功能"
+    ],
+    "explanations": {
+      "A": "错误（具备）。C3b、C4b、iC3b具有调理促吞噬作用。",
+      "B": "错误（具备）。C3a、C4a、C5a、C5b67、C2b等发挥炎症介质作用。",
+      "C": "正确（不具备）。中和外毒素和中和病毒是抗体（IgG、IgM、SIgA）V区的特异性功能，补体活性片段不具备中和作用。",
+      "D": "错误（具备）。C3b介导免疫黏附作用。",
+      "E": "错误（具备）。C3b通过免疫黏附作用将循环IC运送至肝脾吞噬清除。"
+    }
+  },
+  {
+    "id": "A40",
+    "num": 40,
+    "type": "A",
+    "q": "可以激活补体的是",
+    "options": {
+      "A": "KIR",
+      "B": "KAR",
+      "C": "TCR",
+      "D": "MBL",
+      "E": "CEA"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "MBL激活途径"
+    ],
+    "explanations": {
+      "A": "错误。KIR是NK细胞杀伤细胞抑制性受体，与补体激活无关。",
+      "B": "错误。KAR是NK细胞杀伤细胞活化性受体，不激活补体。",
+      "C": "错误。TCR是T细胞抗原受体，不激活补体。",
+      "D": "正确。甘露聚糖结合凝集素（MBL）与病原体表面甘露糖残基结合后，激活MASP，启动补体激活的MBL（凝集素）途径。",
+      "E": "错误。CEA为癌胚抗原，是一种肿瘤相关抗原，不激活补体。"
+    }
+  },
+  {
+    "id": "A41",
+    "num": 41,
+    "type": "A",
+    "q": "MBL属于",
+    "options": {
+      "A": "细菌脂多糖",
+      "B": "C反应蛋白",
+      "C": "细菌甘露糖",
+      "D": "丝氨酸蛋白酶",
+      "E": "急性期蛋白"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "MBL激活途径"
+    ],
+    "explanations": {
+      "A": "错误。细菌脂多糖（LPS）是细菌成分，激活旁路途径。",
+      "B": "错误。C反应蛋白（CRP）是另一种急性期蛋白，与MBL不同。",
+      "C": "错误。细菌表面的甘露糖是MBL识别结合的配体，不是MBL本身。",
+      "D": "错误。具有丝氨酸蛋白酶活性的是与MBL结合的MASP，而非MBL本身。",
+      "E": "正确。MBL是由肝细胞分泌的急性期反应蛋白，感染或炎症急性期血清水平显著升高。"
+    }
+  },
+  {
+    "id": "A42",
+    "num": 42,
+    "type": "A",
+    "q": "MBL相关的丝氨酸蛋白酶是",
+    "options": {
+      "A": "MCP",
+      "B": "DAF",
+      "C": "MASP",
+      "D": "HRF",
+      "E": "P因子"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "MBL激活途径"
+    ],
+    "explanations": {
+      "A": "错误。MCP是膜辅蛋白（CD46），补体负调节因子。",
+      "B": "错误。DAF是衰变加速因子（CD55），补体负调节因子。",
+      "C": "正确。MASP即MBL相关的丝氨酸蛋白酶（MBL-associated serine protease），包括MASP-1、MASP-2等，与MBL结合后被激活，进而裂解C4、C2或C3。",
+      "D": "错误。HRF是同源限制因子，抑制MAC形成。",
+      "E": "错误。P因子是旁路途径的正调节因子。"
+    }
+  },
+  {
+    "id": "A43",
+    "num": 43,
+    "type": "A",
+    "q": "MBL途径中具有与活化C1s类似的生物学活性的成分是",
+    "options": {
+      "A": "MCP",
+      "B": "DAF",
+      "C": "MASP",
+      "D": "HRF",
+      "E": "P因子"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "MBL激活途径"
+    ],
+    "explanations": {
+      "A": "错误。MCP为膜辅蛋白，无酯酶裂解C4/C2活性。",
+      "B": "错误。DAF为衰变加速因子。",
+      "C": "正确。MBL结构类似C1q，而与之相连的MASP（特别是MASP-2）在结构与功能上类似于活化的C1s，能直接裂解C4和C2形成C4b2a。",
+      "D": "错误。HRF抑制MAC形成。",
+      "E": "错误。P因子稳定旁路途径C3bBb。"
+    }
+  },
+  {
+    "id": "A44",
+    "num": 44,
+    "type": "A",
+    "q": "关于补体活化的MBL途径的叙述，错误的是",
+    "options": {
+      "A": "激活起始于MBL与病原体的甘露糖结合",
+      "B": "MBL具有丝氨酸蛋白酶活性",
+      "C": "其C3转化酶为C4b2a",
+      "D": "参与固有免疫，在感染早期发挥作用",
+      "E": "MASP1可以直接裂解C3产生C3b"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "MBL激活途径"
+    ],
+    "explanations": {
+      "A": "错误（该表述正确）。MBL途径由MBL识别并结合病原体表面的甘露糖等糖基结构启动。",
+      "B": "正确（本题选错误项）。MBL本身是识别分子，不具有丝氨酸蛋白酶活性；真正具有丝氨酸蛋白酶活性的是与MBL结合的MASP。",
+      "C": "错误（该表述正确）。MASP-2裂解C4、C2形成C3转化酶C4b2a。",
+      "D": "错误（该表述正确）。MBL途径不依赖抗体，参与早期固有免疫抗感染。",
+      "E": "错误（该表述正确）。MASP-1可直接切割C3产生C3b。"
+    }
+  },
+  {
+    "id": "A45",
+    "num": 45,
+    "type": "A",
+    "q": "补体系统激活后可以",
+    "options": {
+      "A": "诱导免疫耐受",
+      "B": "抑制超敏反应",
+      "C": "裂解细菌",
+      "D": "启动抗体的类别转换",
+      "E": "结合细胞毒性T细胞"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "补体生物学功能"
+    ],
+    "explanations": {
+      "A": "错误。补体激活通常增强免疫清除和炎症反应，而非诱导免疫耐受。",
+      "B": "错误。补体过度激活可参与并加重Ⅱ、Ⅲ型超敏反应组织损伤，而非抑制超敏反应。",
+      "C": "正确。补体激活最终形成MAC，在细菌膜上穿孔造成渗透性溶解，直接裂解细菌。",
+      "D": "错误。抗体类别转换主要由Th细胞提供的CD40L及细胞因子（如IL-4、IFN-γ、TGF-β）调控，不是补体启动的。",
+      "E": "错误。补体激活后的主要效应不涉及直接结合CTL发挥作用。"
+    }
+  },
+  {
+    "id": "A46",
+    "num": 46,
+    "type": "A",
+    "q": "关于补体的生物学作用的叙述，错误的是",
+    "options": {
+      "A": "溶菌、杀菌与细胞毒作用",
+      "B": "促炎症作用",
+      "C": "调理作用",
+      "D": "中和毒素作用",
+      "E": "免疫黏附作用"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "补体生物学功能"
+    ],
+    "explanations": {
+      "A": "错误（属于补体作用）。由MAC介导溶菌、杀菌和细胞毒作用。",
+      "B": "错误（属于补体作用）。由C3a、C4a、C5a、C5b67、C2b介导炎症反应。",
+      "C": "错误（属于补体作用）。由C3b、C4b、iC3b介低调理促吞噬作用。",
+      "D": "正确（本题选错误项）。中和外毒素是抗毒素抗体（IgG等）V区的功能，补体没有中和毒素的作用。",
+      "E": "错误（属于补体作用）。由C3b介导免疫黏附以清除循环免疫复合物。"
+    }
+  },
+  {
+    "id": "A47",
+    "num": 47,
+    "type": "A",
+    "q": "下列作用无须补体组分参与的是",
+    "options": {
+      "A": "溶菌、溶细胞作用",
+      "B": "免疫黏附",
+      "C": "过敏毒素作用",
+      "D": "ADCC",
+      "E": "免疫调理作用"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "补体生物学功能"
+    ],
+    "explanations": {
+      "A": "错误。补体介导的溶菌/溶细胞需要C5b~C9（MAC）参与。",
+      "B": "错误。免疫黏附需要补体C3b参与。",
+      "C": "错误。过敏毒素作用由补体C3a、C4a、C5a介导。",
+      "D": "正确。ADCC（抗体依赖的细胞介导的细胞毒作用）仅需特异性抗体（IgG）和表达FcγR的效应细胞（NK细胞等），完全无需补体组分参与。",
+      "E": "错误。免疫调理作用可由补体C3b/C4b/iC3b参与（C3b调理）。"
+    }
+  },
+  {
+    "id": "A48",
+    "num": 48,
+    "type": "A",
+    "q": "某患者反复发生细菌感染，检查发现缺乏C3成分，该患者哪些由补体介导的功能将不会受到影响",
+    "options": {
+      "A": "裂解细菌",
+      "B": "对细菌的调理",
+      "C": "产生过敏毒素",
+      "D": "产生趋化因子",
+      "E": "以上均不对"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "C3核心地位"
+    ],
+    "explanations": {
+      "A": "错误。缺乏C3则无法形成C5转化酶及MAC，补体裂解细菌功能必然严重受损。",
+      "B": "错误。C3b/iC3b是补体最主要的调理片段，缺乏C3调理功能明显受损。",
+      "C": "错误。缺乏C3则无法产生C3a和C5a（最强的两种过敏毒素），过敏毒素作用显著受损。",
+      "D": "错误。缺乏C3则无法产生C3a、C5a和C5b67等趋化片段，趋化功能受损。",
+      "E": "正确。C3是三条补体激活途径的共同核心枢纽，C3缺陷会导致A~D四项由补体介导的功能全部受到严重影响，故“均不会受影响”的说法全错，选E。"
+    }
+  },
+  {
+    "id": "X1",
+    "num": 1,
+    "type": "X",
+    "q": "关于补体系统的叙述，下列哪些是正确的？",
+    "options": {
+      "A": "补体成分大多数是以非活性的酶前体形式存在于血清中",
+      "B": "补体系统激活的三条途径均是酶的级联反应",
+      "C": "补体性质不稳定，经56℃ 30分钟处理即可灭活",
+      "D": "在非特异性和特异性免疫中发挥作用",
+      "E": "激活的补体具有生理作用和病理作用"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "补体系统概述"
+    ],
+    "explanations": {
+      "A": "正确。正常血清中绝大多数补体成分以无活性酶原形式存在。",
+      "B": "正确。经典、旁路、MBL三条激活途径均以蛋白酶逐级裂解激活的级联反应方式进行。",
+      "C": "正确。补体不耐热，56℃ 30分钟即可灭活。",
+      "D": "正确。旁路和MBL途径参与非特异性（固有）免疫，经典途径参与特异性（适应性）免疫。",
+      "E": "正确。适度激活发挥抗感染和清除IC等生理作用，过度或异常激活导致超敏反应等病理损伤。"
+    }
+  },
+  {
+    "id": "X2",
+    "num": 2,
+    "type": "X",
+    "q": "补体系统的组成包括",
+    "options": {
+      "A": "补体的固有成分C1~C9",
+      "B": "参与旁路激活途径的B因子、D因子、P因子",
+      "C": "补体受体",
+      "D": "可溶性补体调节因子",
+      "E": "膜结合形式存在的补体活化调节因子"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "补体系统组成"
+    ],
+    "explanations": {
+      "A": "正确。C1~C9是补体固有成分的核心组成部分。",
+      "B": "正确。B因子、D因子及P因子（及MBL、MASP）均属于补体系统组成成分。",
+      "C": "正确。补体受体（CR1~CR5、C3aR、C5aR等）是补体系统的重要组成部分。",
+      "D": "正确。如C1INH、C4bp、H因子、I因子、S蛋白等可溶性补体调节蛋白属于补体系统。",
+      "E": "正确。如DAF（CD55）、MCP（CD46）、CD59、HRF等膜结合补体调节蛋白亦属于补体系统。"
+    }
+  },
+  {
+    "id": "X3",
+    "num": 3,
+    "type": "X",
+    "q": "补体的主要产生细胞包括",
+    "options": {
+      "A": "成纤维细胞",
+      "B": "浆细胞",
+      "C": "肝细胞",
+      "D": "NK细胞",
+      "E": "巨噬细胞"
+    },
+    "ans": [
+      "C",
+      "E"
+    ],
+    "topics": [
+      "补体系统概述"
+    ],
+    "explanations": {
+      "A": "错误。成纤维细胞虽可少量合成某些补体，但非主要产生细胞。",
+      "B": "错误。浆细胞主要合成并分泌抗体，不作为补体主要产生细胞。",
+      "C": "正确。肝细胞是合成血清中绝大多数补体成分（约90%）的最主要细胞。",
+      "D": "错误。NK细胞不是补体的主要产生细胞。",
+      "E": "正确。巨噬细胞（及单核细胞）是除肝细胞外另一类重要的补体产生细胞。"
+    }
+  },
+  {
+    "id": "X4",
+    "num": 4,
+    "type": "X",
+    "q": "关于补体的叙述，正确的是",
+    "options": {
+      "A": "补体是存在于正常血清中的一组蛋白质",
+      "B": "补体含量随抗原刺激而升高",
+      "C": "补体对热敏感",
+      "D": "多种细胞可以产生补体分子",
+      "E": "补体的三条激活途径有共同的末端效应"
+    },
+    "ans": [
+      "A",
+      "C",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "补体系统概述"
+    ],
+    "explanations": {
+      "A": "正确。补体是正常血清和组织液中一组经激活后具酶活性的糖蛋白。",
+      "B": "错误。补体含量相对稳定，不随特异性抗原刺激而升高（此点与抗体明显不同）。",
+      "C": "正确。补体性质不稳定，对热敏感，56℃ 30分钟即灭活。",
+      "D": "正确。肝细胞、巨噬细胞、肠上皮细胞等多种细胞均可产生补体分子。",
+      "E": "正确。三条激活途径最终均通过共同末端通路形成MAC发挥溶细胞效应。"
+    }
+  },
+  {
+    "id": "X5",
+    "num": 5,
+    "type": "X",
+    "q": "补体的生物学作用包括",
+    "options": {
+      "A": "细胞毒及溶菌、杀菌作用",
+      "B": "调理作用",
+      "C": "免疫黏附作用",
+      "D": "参与适应性免疫",
+      "E": "炎症介质作用"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "补体生物学功能"
+    ],
+    "explanations": {
+      "A": "正确。MAC插入靶细胞或细菌膜造成渗透性溶解。",
+      "B": "正确。C3b、C4b、iC3b促进吞噬细胞对病原体的吞噬。",
+      "C": "正确。C3b结合循环IC并黏附于红细胞/血小板CR1，促进清除IC。",
+      "D": "正确。补体既作为抗体效应延伸（经典途径），其C3d片段还可结合B细胞辅助受体CR2（CD21）显著降低B细胞活化阈值，参与适应性免疫。",
+      "E": "正确。C3a、C4a、C5a、C5b67、C2b等作为炎症介质引起局部炎症反应。"
+    }
+  },
+  {
+    "id": "X6",
+    "num": 6,
+    "type": "X",
+    "q": "补体的生物学作用不包括",
+    "options": {
+      "A": "溶菌及溶细胞作用",
+      "B": "调理作用",
+      "C": "ADCC作用",
+      "D": "中和毒素作用",
+      "E": "过敏毒素作用"
+    },
+    "ans": [
+      "C",
+      "D"
+    ],
+    "topics": [
+      "补体生物学功能"
+    ],
+    "explanations": {
+      "A": "错误（属于补体作用）。MAC介导溶菌与溶细胞。",
+      "B": "错误（属于补体作用）。C3b/C4b/iC3b介低调理作用。",
+      "C": "正确（不包括）。ADCC由抗体（IgG）和效应细胞（NK细胞等）介导，无需补体参与。",
+      "D": "正确（不包括）。中和外毒素是抗毒素抗体的功能，补体无中和毒素作用。",
+      "E": "错误（属于补体作用）。C3a、C4a、C5a具有过敏毒素作用。"
+    }
+  },
+  {
+    "id": "X7",
+    "num": 7,
+    "type": "X",
+    "q": "下列哪种免疫作用在无抗体存在时仍可发生",
+    "options": {
+      "A": "ADCC效应",
+      "B": "补体经典途径激活",
+      "C": "免疫调理作用",
+      "D": "免疫黏附作用",
+      "E": "中和毒素作用"
+    },
+    "ans": [
+      "C",
+      "D"
+    ],
+    "topics": [
+      "补体固有免疫效应"
+    ],
+    "explanations": {
+      "A": "错误。ADCC必须依赖特异性抗体（IgG）作为桥梁。",
+      "B": "错误。经典途径通常需要IgG/IgM与抗原形成的免疫复合物启动。",
+      "C": "正确。无抗体时，病原体可通过旁路途径或MBL途径激活补体产生C3b，直接发挥C3b调理作用。",
+      "D": "正确。通过旁路或MBL途径产生的C3b也可与红细胞/血小板CR1结合发生免疫黏附（教材与习题按C3b可不依赖抗体产生选CD）。",
+      "E": "错误。中和毒素必须由特异性抗毒素抗体完成。"
+    }
+  },
+  {
+    "id": "X8",
+    "num": 8,
+    "type": "X",
+    "q": "关于补体经典途径的叙述，正确的是",
+    "options": {
+      "A": "C1q分子有6个结合部位，必须2个以上的部位与Ig桥联后才能激活C1r",
+      "B": "C1r变构后，可以使C1s活化成为C1酯酶",
+      "C": "C4和C2是C1s的底物",
+      "D": "C4b2a可以水解C5产生C5a和C5b",
+      "E": "C5b678作为C9的受体，能促进多个C9聚合形成MAC"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "经典激活途径"
+    ],
+    "textbookNote": "原书参考答案为 ABCDE；但按教材严格口径，C4b2a 是经典途径 C3 转化酶（水解 C3），水解 C5 产生 C5a 和 C5b 的应是 C5 转化酶 C4b2a3b，D 项疑为原书印刷漏印“3b”。本题保留原书标答，如需按严格口径判分可点右上角「改标答」。",
+    "explanations": {
+      "A": "正确。C1q呈“花束状”具6个球形头部，需至少2个头部与抗原结合后的Ig Fc段桥联，方能引起构象变化激活C1r。",
+      "B": "正确。C1r自身活化后催化C1s裂解活化，形成具有丝氨酸蛋白酶活性的C1酯酶（C1s）。",
+      "C": "正确。活化的C1s依次裂解C4和C2，生成C4b2a。",
+      "D": "原书标答计为正确，但需特别注意教材口径：经典途径水解C5的酶应为C5转化酶（C4b2a3b），C4b2a是C3转化酶（原书此处极可能漏印“3b”）。",
+      "E": "正确。C5b678插入靶细胞膜后作为C9受体，诱导多个（10~16个）C9分子聚合形成亲水性跨膜孔道MAC。"
+    }
+  },
+  {
+    "id": "X9",
+    "num": 9,
+    "type": "X",
+    "q": "补体旁路途径的激活物包括",
+    "options": {
+      "A": "细菌脂多糖",
+      "B": "酵母多糖",
+      "C": "葡聚糖",
+      "D": "细菌表面的甘露糖",
+      "E": "抗原抗体形成的复合物"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C"
+    ],
+    "topics": [
+      "旁路激活途径"
+    ],
+    "explanations": {
+      "A": "正确。革兰阴性菌细胞壁脂多糖（LPS）可激活旁路途径。",
+      "B": "正确。酵母多糖是典型的旁路途径激活物。",
+      "C": "正确。葡聚糖可为C3b提供保护性微环境，激活旁路途径。",
+      "D": "错误。细菌表面的甘露糖是MBL（凝集素）途径的激活物。",
+      "E": "错误。抗原抗体复合物（IgG/IgM-Ag）主要激活经典途径。"
+    }
+  },
+  {
+    "id": "X10",
+    "num": 10,
+    "type": "X",
+    "q": "关于旁路激活途径的叙述，正确的是",
+    "options": {
+      "A": "激活物质是细菌的内毒素",
+      "B": "激活物质为自发产生的C3b提供接触界面和保护性微环境",
+      "C": "旁路途径在固有免疫中发挥作用",
+      "D": "存在正反馈放大环路",
+      "E": "旁路途径发挥效应比经典途径晚"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "topics": [
+      "旁路激活途径"
+    ],
+    "explanations": {
+      "A": "正确。细菌内毒素（LPS）是旁路途径的重要激活物。",
+      "B": "正确。旁路途径激活物并非直接酶解C3，而是为自发水解产生的C3b提供保护性表面，使其免被H/I因子灭活。",
+      "C": "正确。旁路途径不依赖抗体，在固有免疫早期抗感染中发挥重要作用。",
+      "D": "正确。C3b结合B因子经D因子形成C3bBb，后者裂解更多C3产生更多C3b，构成正反馈放大环路。",
+      "E": "错误。旁路途径是感染早期最先被激活的补体途径，早于经典途径。"
+    }
+  },
+  {
+    "id": "X11",
+    "num": 11,
+    "type": "X",
+    "q": "关于旁路激活途径的叙述，正确的是",
+    "options": {
+      "A": "激活物质是细菌表面的甘露糖、甘露糖胺",
+      "B": "越过C1、C4和C2，直接激活C3",
+      "C": "B因子、D因子和P因子参与作用",
+      "D": "可通过C3b的正反馈途径产生更多的C3b",
+      "E": "C3转化酶是C3bBb"
+    },
+    "ans": [
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "旁路激活途径"
+    ],
+    "explanations": {
+      "A": "错误。细菌表面的甘露糖、甘露糖胺是MBL途径的激活物，非旁路途径。",
+      "B": "正确。旁路途径不经C1、C4、C2，直接从C3开始激活。",
+      "C": "正确。B因子与C3b结合、D因子裂解B因子、P因子稳定C3bBb，三者均参与旁路途径。",
+      "D": "正确。存在C3b正反馈放大机制，可迅速生成大量C3b。",
+      "E": "正确。旁路途径的C3转化酶为C3bBb（稳定型为C3bBbP）。"
+    }
+  },
+  {
+    "id": "X12",
+    "num": 12,
+    "type": "X",
+    "q": "关于MBL的叙述，正确的是",
+    "options": {
+      "A": "肝细胞分泌的急性期蛋白",
+      "B": "可与病原体表面的甘露糖结合",
+      "C": "与MASP形成有关",
+      "D": "正常血清中MBL水平极低，但在急性期反应时，水平明显升高",
+      "E": "参与MAC的形成"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "topics": [
+      "MBL激活途径"
+    ],
+    "explanations": {
+      "A": "正确。MBL由肝细胞合成并分泌，属于急性期反应蛋白。",
+      "B": "正确。MBL能特异性识别并结合多种病原体表面的甘露糖、甘露糖胺等糖基结构。",
+      "C": "正确。MBL在血中与MASP结合形成复合物，结合病原体后激活MASP启动级联反应。",
+      "D": "正确。正常血清MBL含量较低，感染引发急性期反应时其浓度明显上升。",
+      "E": "错误。MBL仅作为早期识别分子启动MBL途径，不直接构成末端膜攻击复合物MAC（C5b6789n）。"
+    }
+  },
+  {
+    "id": "X13",
+    "num": 13,
+    "type": "X",
+    "q": "能裂解C3的复合物包括",
+    "options": {
+      "A": "C4b2a",
+      "B": "C4b2a3b",
+      "C": "C3bBb3b",
+      "D": "C3bBb",
+      "E": "MAC"
+    },
+    "ans": [
+      "A",
+      "D"
+    ],
+    "topics": [
+      "C3转化酶与C5转化酶"
+    ],
+    "explanations": {
+      "A": "正确。C4b2a是经典途径和MBL途径的C3转化酶，能裂解C3。",
+      "B": "错误。C4b2a3b是经典/MBL途径的C5转化酶，底物为C5。",
+      "C": "错误。C3bBb3b是旁路途径的C5转化酶，底物为C5。",
+      "D": "正确。C3bBb是旁路途径的C3转化酶，能裂解C3。",
+      "E": "错误。MAC是膜攻击复合物，无裂解C3的酶活性。"
+    }
+  },
+  {
+    "id": "X14",
+    "num": 14,
+    "type": "X",
+    "q": "能裂解C5的复合物包括",
+    "options": {
+      "A": "C4b2a",
+      "B": "C4b2a3b",
+      "C": "C3bBb3b",
+      "D": "C3bBb",
+      "E": "MAC"
+    },
+    "ans": [
+      "B",
+      "C"
+    ],
+    "topics": [
+      "C3转化酶与C5转化酶"
+    ],
+    "explanations": {
+      "A": "错误。C4b2a是C3转化酶，底物为C3。",
+      "B": "正确。C4b2a3b是经典途径和MBL途径的C5转化酶，能裂解C5产生C5a和C5b。",
+      "C": "正确。C3bBb3b是旁路途径的C5转化酶，能裂解C5产生C5a和C5b。",
+      "D": "错误。C3bBb是旁路途径C3转化酶，底物为C3。",
+      "E": "错误。MAC无裂解C5的酶活性。"
+    }
+  },
+  {
+    "id": "X15",
+    "num": 15,
+    "type": "X",
+    "q": "下列哪些补体片段具有调理作用",
+    "options": {
+      "A": "C3a",
+      "B": "C3b",
+      "C": "C4a",
+      "D": "C4b",
+      "E": "iC3b"
+    },
+    "ans": [
+      "B",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "补体活性片段功能"
+    ],
+    "explanations": {
+      "A": "错误。C3a是过敏毒素和趋化因子。",
+      "B": "正确。C3b是最主要的补体調理片段。",
+      "C": "错误。C4a是过敏毒素。",
+      "D": "正确。C4b结合于病原体表面后可与吞噬细胞CR1结合发挥调理作用。",
+      "E": "正确。iC3b可与吞噬细胞表面CR3、CR4结合，具有显著调理促吞噬作用。"
+    }
+  },
+  {
+    "id": "X16",
+    "num": 16,
+    "type": "X",
+    "q": "具有调理促吞噬作用的免疫分子是",
+    "options": {
+      "A": "IL-2",
+      "B": "IgG",
+      "C": "IgM",
+      "D": "C3b",
+      "E": "C4b"
+    },
+    "ans": [
+      "B",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "调理作用"
+    ],
+    "explanations": {
+      "A": "错误。IL-2是促进T细胞增殖的细胞因子，无直接调理作用。",
+      "B": "正确。IgG（尤其是IgG1、IgG3）通过Fc段结合吞噬细胞FcγR，发挥Fc调理作用。",
+      "C": "错误。吞噬细胞表面缺乏IgM Fc受体，IgM本身无直接Fc调理作用（需通过激活补体产生C3b间接促进吞噬）。",
+      "D": "正确。C3b结合病原体并与吞噬细胞CR1结合发挥调理作用。",
+      "E": "正确。C4b亦可通过CR1发挥调理促吞噬作用。"
+    }
+  },
+  {
+    "id": "X17",
+    "num": 17,
+    "type": "X",
+    "q": "关于C3b的叙述，正确的是",
+    "options": {
+      "A": "具有调理作用",
+      "B": "又称为过敏毒素",
+      "C": "具有趋化作用",
+      "D": "具有免疫黏附作用",
+      "E": "具有ADCC作用"
+    },
+    "ans": [
+      "A",
+      "D"
+    ],
+    "topics": [
+      "补体活性片段功能"
+    ],
+    "explanations": {
+      "A": "正确。C3b是补体系统最主要的调理素。",
+      "B": "错误。过敏毒素是小片段C3a、C4a、C5a，不是C3b。",
+      "C": "错误。具有趋化作用的是C3a、C5a和C5b67，不是C3b。",
+      "D": "正确。C3b介导循环免疫复合物与红细胞/血小板CR1结合的免疫黏附作用。",
+      "E": "错误。ADCC由IgG和NK细胞等介导，与C3b无关。"
+    }
+  },
+  {
+    "id": "X18",
+    "num": 18,
+    "type": "X",
+    "q": "具有过敏毒素的补体片段是",
+    "options": {
+      "A": "C2a",
+      "B": "C3a",
+      "C": "C4a",
+      "D": "C5a",
+      "E": "C4b2a"
+    },
+    "ans": [
+      "B",
+      "C",
+      "D"
+    ],
+    "topics": [
+      "补体活性片段功能"
+    ],
+    "explanations": {
+      "A": "错误。C2a无过敏毒素作用。",
+      "B": "正确。C3a是重要的过敏毒素。",
+      "C": "正确。C4a具有较弱的过敏毒素活性。",
+      "D": "正确。C5a是活性最强的过敏毒素。",
+      "E": "错误。C4b2a是经典途径C3转化酶。"
+    }
+  },
+  {
+    "id": "X19",
+    "num": 19,
+    "type": "X",
+    "q": "具有趋化效应的补体片段是",
+    "options": {
+      "A": "C2a",
+      "B": "C3a",
+      "C": "C4a",
+      "D": "C5a",
+      "E": "C5b67"
+    },
+    "ans": [
+      "B",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "补体活性片段功能"
+    ],
+    "explanations": {
+      "A": "错误。C2a无趋化效应。",
+      "B": "正确。C3a具有趋化作用。",
+      "C": "错误。C4a仅具弱过敏毒素活性，一般不列为趋化片段。",
+      "D": "正确。C5a是对中性粒细胞和单核细胞作用最强的趋化片段。",
+      "E": "正确。C5b67复合物同样具有趋化因子活性，可吸引中性粒细胞向炎症部位聚集。"
+    }
+  },
+  {
+    "id": "X20",
+    "num": 20,
+    "type": "X",
+    "q": "MAC的生物学活性包括",
+    "options": {
+      "A": "细胞毒作用",
+      "B": "调理作用",
+      "C": "免疫黏附作用",
+      "D": "溶菌作用",
+      "E": "CDC作用"
+    },
+    "ans": [
+      "A",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "膜攻击复合物(MAC)"
+    ],
+    "explanations": {
+      "A": "正确。MAC在靶细胞膜上穿孔，引起渗透性溶解即细胞毒作用。",
+      "B": "错误。调理作用由C3b、C4b、iC3b介导，不是MAC。",
+      "C": "错误。免疫黏附由C3b介导，不是MAC。",
+      "D": "正确。MAC可插入细菌外膜发挥溶菌作用。",
+      "E": "正确。CDC（补体依赖的细胞毒作用）的最终执行效应物正是MAC。"
+    }
+  },
+  {
+    "id": "X21",
+    "num": 21,
+    "type": "X",
+    "q": "关于MAC的叙述，正确的是",
+    "options": {
+      "A": "是三条补体激活途径共同的末端效应",
+      "B": "MCP可以辅助MAC的形成",
+      "C": "MAC的作用机制是使细胞膜形成亲水性孔道",
+      "D": "HRF、CD59能抑制MAC的形成",
+      "E": "MAC由C5b6789n组成"
+    },
+    "ans": [
+      "A",
+      "C",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "膜攻击复合物(MAC)"
+    ],
+    "explanations": {
+      "A": "正确。三条激活途径均以形成MAC作为共同末端效应。",
+      "B": "错误。MCP（CD46）是促进I因子裂解C3b/C4b的负调节蛋白，不会辅助MAC形成。",
+      "C": "正确。MAC通过多聚C9插入靶细胞膜形成穿膜亲水性孔道，破坏渗透压平衡致细胞溶解。",
+      "D": "正确。HRF（C8结合蛋白）和CD59（MIRL）分别阻止C8、C9组装，从而抑制自身细胞膜上MAC的形成。",
+      "E": "正确。MAC的完整分子组成为C5b6789n。"
+    }
+  },
+  {
+    "id": "X22",
+    "num": 22,
+    "type": "X",
+    "q": "补体系统的调节因子包括",
+    "options": {
+      "A": "I因子",
+      "B": "H因子",
+      "C": "D因子",
+      "D": "B因子",
+      "E": "衰变加速因子（DAF）"
+    },
+    "ans": [
+      "A",
+      "B",
+      "E"
+    ],
+    "topics": [
+      "补体活化的调控"
+    ],
+    "explanations": {
+      "A": "正确。I因子是裂解灭活C3b和C4b的血浆补体调节因子。",
+      "B": "正确。H因子竞争性抑制B因子结合C3b并辅助I因子裂解C3b，是旁路途径重要调节因子。",
+      "C": "错误。D因子是旁路途径的固有酶成分，负责裂解B因子，不属于调节因子。",
+      "D": "错误。B因子是旁路途径的固有成分，不属于调节因子。",
+      "E": "正确。DAF（CD55）是膜结合型补体调节因子，加速C3转化酶衰变解离。"
+    }
+  },
+  {
+    "id": "X23",
+    "num": 23,
+    "type": "X",
+    "q": "抑制MAC形成的补体调节因子包括",
+    "options": {
+      "A": "I因子",
+      "B": "CD59",
+      "C": "C8结合蛋白",
+      "D": "H因子",
+      "E": "S蛋白"
+    },
+    "ans": [
+      "B",
+      "C",
+      "E"
+    ],
+    "topics": [
+      "补体活化的调控"
+    ],
+    "explanations": {
+      "A": "错误。I因子作用于早期C3b和C4b，不直接作用于MAC组装阶段。",
+      "B": "正确。CD59（膜反应性溶解抑制物，MIRL）结合C8/C9，阻止C9聚合形成MAC。",
+      "C": "正确。C8结合蛋白（HRF/同源限制因子）与C8结合，抑制C9聚合及MAC形成。",
+      "D": "错误。H因子调节旁路途径C3转化酶（C3bBb），不直接抑制MAC组装。",
+      "E": "正确。S蛋白（玻连蛋白）与液相C5b67结合形成无活性复合物，阻止其插入细胞膜形成MAC。"
+    }
+  }
+];
+
+const TERMS = [
+  {
+    "t": "补体（complement）",
+    "a": "补体是存在于血清和组织液中一组经激活后具有酶活性的蛋白质，参与抗微生物防御反应、免疫调节及免疫病理的损伤反应等。因其具有增强、补充抗体的免疫效应作用（溶菌、溶细胞），因此命名为补体。"
+  },
+  {
+    "t": "补体激活的经典途径（classical pathway）",
+    "a": "由IgM或IgG与抗原形成的免疫复合物结合C1q后所启动的激活途径，依次活化C1r、C1s、C4、C2、C3，形成C3转化酶（C4b2a）和C5转化酶（C4b2a3b），这一途径最早被人们所认识，故称为经典途径，又称为第一途径。"
+  },
+  {
+    "t": "补体激活的旁路途径（alternative pathway）",
+    "a": "是指不依赖于抗体，而由病原体或外来异物直接激活C3，在B因子、D因子和P因子参与下，形成C3转化酶（C3bBb）和C5转化酶（C3bBb3b），启动级联酶促反应过程，称为补体激活的旁路途径，又称为替代途径。（注：原书参考答案中第3、4题释义印刷对调，此处已按名词对应校正）"
+  },
+  {
+    "t": "补体激活的MBL途径（mannan-binding lectin pathway）",
+    "a": "MBL直接识别和结合病原体表面的糖基结构，激活与之相连的MBL相关的丝氨酸蛋白酶（MASP）。其中的MASP2可直接水解C4和C2分子，MASP1则可直接切割C3，继而形成C3转化酶，其后的反应过程与经典途径相同，这种补体激活途径称为MBL途径，或甘露聚糖结合凝集素激活途径。（注：原书参考答案中第3、4题释义印刷对调，此处已按名词对应校正）"
+  },
+  {
+    "t": "膜攻击复合物（membrane attack complex，MAC）",
+    "a": "又称为攻膜复合物，是由补体激活的后续成分C5b6789组成，是补体激活的最终效应物，可插入靶细胞膜而形成“渗漏斑”或形成穿膜的亲水性孔道，造成靶细胞膜的损伤和靶细胞溶解。"
+  },
+  {
+    "t": "免疫黏附（immune adherence）",
+    "a": "指可溶性免疫复合物借助补体C3b片段与表达C3b受体的红细胞、血小板结合，将相应免疫复合物运送至肝脏和脾脏，从而有利于吞噬细胞对其进行清除。"
+  },
+  {
+    "t": "C3b调理（C3b opsonization）",
+    "a": "补体裂解产物C3b、C4b、iC3b等可直接结合于细菌或其他颗粒性物质表面，通过与吞噬细胞表面相应的补体受体结合而促进吞噬细胞对其吞噬。"
+  },
+  {
+    "t": "过敏毒素（anaphylatoxin）",
+    "a": "C3a、C4a和C5a被称为过敏毒素，这些补体激活过程中产生的片段作为配体，均可与肥大细胞、嗜碱性粒细胞表面的相应受体结合后，触发细胞脱颗粒，释放组胺等血管活性介质，引起血管扩张、毛细血管通透性增高、平滑肌收缩等，从而介导局部炎症反应。"
+  }
+];
+
+const ESSAYS = [
+  {
+    "q": "列表比较三条补体激活途径的主要差异。",
+    "a": "三条补体激活途径的主要差异如下：\n1. 经典途径：\n- 激活物：抗原抗体复合物（IgG1~3、IgM与抗原结合）；\n- 参与成分：C1~C9；\n- C3转化酶：C4b2a；\n- C5转化酶：C4b2a3b；\n- 作用：特异性免疫（适应性免疫）。\n\n2. 旁路途径（替代途径）：\n- 激活物：细菌脂多糖、酵母多糖、葡聚糖、病毒感染细胞等；\n- 参与成分：C3、C5~C9、B因子、D因子、P因子；\n- C3转化酶：C3bBb；\n- C5转化酶：C3bBb3b；\n- 作用：非特异性免疫、早期抗感染。\n\n3. 凝集素途径（MBL途径）：\n- 激活物：细菌表面甘露糖、甘露糖胺等糖基结构；\n- 参与成分：C2~C9、MBL、MASP；\n- C3转化酶：C4b2a、C3bBb；\n- C5转化酶：C4b2a3b、C3bBb3b；\n- 作用：非特异性免疫、早期抗感染。"
+  },
+  {
+    "q": "简述补体经典途径的激活过程。",
+    "a": "补体经典途径是由抗原-抗体复合物结合C1q所启动的，其激活物主要是IgM、IgG（IgG1、IgG2、IgG3）类抗体与相应抗原所形成的免疫复合物。C1q（需Ca2+）可识别免疫复合物中抗体的补体结合位点，导致C1q变构，激活C1r，C1r再催化C1s活化成为具有丝氨酸蛋白酶活性的C1s（C1酯酶）。在Mg2+参与下，C1酯酶分别裂解C4和C2，裂解产生的C4b和C2a形成C4b2a（即C3转化酶）。C4b2a再裂解C3产生C3b，C3b与C4b2a相结合进一步形成C4b2a3b（即C5转化酶）。C5转化酶裂解C5，产生的C5b可插入到靶细胞表面，C5b与C6、C7结合成C5b67，随后C8再结合其上，形成C5b678，该分子再与多个C9分子结合形成C5b6789n（即攻膜复合物或MAC），在靶细胞膜上形成贯穿细胞膜的亲水性孔道，引起细胞内外水和离子的交换，最终导致靶细胞溶解破裂。"
+  },
+  {
+    "q": "简述补体系统的生物学作用。",
+    "a": "补体系统的生物学作用包括：\n①细胞毒作用：补体系统激活后，最终在靶细胞膜表面形成MAC，从而使细胞内外渗透压失衡，导致细胞或病原体溶解破坏，从而参与宿主抗感染及抗肿瘤等；\n②调理作用：补体裂解产物C3b、C4b、iC3b等可直接结合于细菌或其他颗粒性物质表面，通过与吞噬细胞表面相应的补体受体结合而促进吞噬细胞对其吞噬，是机体抵御全身性细菌或真菌感染的主要机制之一；\n③炎症介质作用：补体活化过程中产生的C3a、C4a、C5a具有过敏毒素作用，C3a、C5a、C5b67具有趋化作用，C2b具有激肽样作用，从而引起局部炎症反应；\n④清除免疫复合物作用：又称为免疫黏附作用，即可溶性免疫复合物借助补体C3b片段与表达C3b受体的红细胞、血小板结合，将相应免疫复合物运送至肝脏和脾脏，从而有利于吞噬细胞对其进行清除。"
+  },
+  {
+    "q": "试述补体系统在抗感染防御中的作用。",
+    "a": "在抗感染防御机制中，补体是固有免疫和适应性免疫间的桥梁。在感染发生后，补体激活的三个途径中，旁路途径最先可能被激活，其次是MBL途径，最后是经典途径。旁路途径和MBL途径参与非特异性免疫，经典途径是适应性免疫的延伸。病原入侵机体后，在特异性抗体出现前数天，机体有赖于固有免疫机制发挥抗感染效应，病原表面的脂多糖等可直接通过替代途径激活补体而裂解某些病原体。随着感染过程中MBL等急性期反应蛋白的产生，机体可通过MBL途径激活补体。因此，补体激活的替代途径和MBL途径参与宿主早期抗感染（固有免疫）。当针对病原体的特异性抗体产生后，机体可通过经典途径触发C3活化，与旁路途径中C3正反馈环路相协同，形成更有效的抗感染防御机制。\n具体抗感染作用方式如下：\n①MAC的溶菌或溶细胞效应：补体激活后形成的MAC插入到病原体或靶细胞膜上，从而导致病原或靶细胞溶解；\n②调理促吞噬作用：补体C3b、C4b和iC3b片段与病原体结合，其另一端与吞噬细胞上的相应补体受体结合，促进吞噬细胞吞噬病原体或病原与抗体结合所形成的免疫复合物；\n③引起炎症反应：补体活化过程中产生的C3a、C4a、C5a等片段具有炎症介质活性，通过过敏毒素作用和趋化作用引起局部炎症反应，引起中性粒细胞等在感染部位富集，从而吞噬清除感染原；\n④免疫黏附作用清除免疫复合物：病原抗原与抗体的免疫复合物（IC）可以通过C3b介导的免疫黏附作用，通过红细胞上的CR1受体，经血流运送至肝脏、脾脏后，被吞噬细胞吞噬清除。"
+  },
+  {
+    "q": "简述补体活化的调控机制。",
+    "a": "补体活化的调控机制包括：\n（1）补体的自身调控：补体激活过程中产生的某些中间产物极不稳定，是级联反应的重要自限因素。例如，不同途径的C3转化酶极易衰变，从而限制C3裂解及其后续的酶促反应；但是如果有病原体为自发产生的C3b提供接触界面和保护性微环境，又存在“正反馈环路促进补体活化”方面的正调控。\n（2）补体调节因子的调控：\n①经典途径的调节：C1INH与活化的C1r和C1s结合，使其失去酶活性；C4结合蛋白、I因子、MCP及DAF等多种调节蛋白参与抑制经典途径C3转化酶的形成。\n②旁路途径的调节：多种调节蛋白参与旁路途径C3转化酶的形成、组装及解离，如I因子、H因子及DAF等可以抑制C3bBb的形成及活性，而P因子可以稳定C3bBb，对旁路途径起正调节作用。\n③膜攻击复合物形成的调节：在补体活化的共同末端通路中，多种补体调节蛋白可以抑制MAC形成和活性，从而保证自身正常细胞免受补体攻击。例如，MIRL（CD59）、HRF（C8结合蛋白）、S蛋白及群集素等。"
+  }
+];
+
+const ERR_TAG_OPTIONS = ["概念混淆", "审题失误", "漏选", "记忆模糊", "口径差异"];
+
+// =========================================================================
+// 2. 容错本地持久化与多轮次状态
+// =========================================================================
+function makeRound(id, name, poolIds) {
+  return {
+    id, name,
+    createdAt: Date.now(),
+    updatedAt: Date.now(),
+    poolIds: poolIds || QUESTIONS.map(q => q.id),
+    drafts: {},     // { qId: ["A"] }
+    elims: {},      // { qId: ["C"] }
+    results: {}     // { qId: { sel, status: 'ok'|'miss'|'err', ts } }
+  };
+}
+
+function emptyState() {
+  const r1 = makeRound("r1", "第 1 轮");
+  return {
+    version: 1,
+    theme: "light",
+    updatedAt: 0,
+    activeRoundId: r1.id,
+    rounds: [r1],
+    stars: [],
+    notes: {},        // { qId: "note text" }
+    errTags: {},      // { qId: ["概念混淆"] }
+    ansOverrides: {}  // { qId: ["B"] }
+  };
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return emptyState();
+    const p = JSON.parse(raw);
+    if (!p || !Array.isArray(p.rounds) || p.rounds.length === 0) return emptyState();
+    p.stars = Array.isArray(p.stars) ? p.stars : [];
+    p.notes = p.notes || {};
+    p.errTags = p.errTags || {};
+    p.ansOverrides = p.ansOverrides || {};
+    p.theme = p.theme === "dark" ? "dark" : "light";
+    p.rounds.forEach(r => {
+      r.drafts = r.drafts || {};
+      r.elims = r.elims || {};
+      r.results = r.results || {};
+      if (!Array.isArray(r.poolIds) || r.poolIds.length === 0) r.poolIds = QUESTIONS.map(q => q.id);
+    });
+    return p;
+  } catch (e) {
+    return emptyState();
+  }
+}
+
+function saveLocal() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {}
+}
+
+let state = loadState();
+let studyMode = "quiz";   // 'quiz' | 'review' | 'focus' | 'terms' | 'essay'
+let viewMode = "list";    // 'list' | 'single'
+let gridFilter = "all";
+let topicFilter = null;
+let focusQId = QUESTIONS[0].id;
+let editTargetQId = null;
+
+document.documentElement.setAttribute("data-theme", state.theme);
+
+function getRound() {
+  let r = state.rounds.find(x => x.id === state.activeRoundId);
+  if (!r) { r = state.rounds[0]; state.activeRoundId = r.id; }
+  return r;
+}
+
+function getAns(q) {
+  return (state.ansOverrides && state.ansOverrides[q.id]) ? state.ansOverrides[q.id] : q.ans;
+}
+
+function gradeQuestion(q, selected) {
+  const ans = getAns(q);
+  const selSet = new Set(selected || []);
+  const ansSet = new Set(ans);
+  if (q.type === "A") {
+    return (selSet.size === 1 && ansSet.has([...selSet][0])) ? "ok" : "err";
+  }
+  // X type strict grading: ok / miss / err
+  if (selSet.size === 0) return "err";
+  let hasWrong = false;
+  for (const k of selSet) if (!ansSet.has(k)) hasWrong = true;
+  if (hasWrong) return "err";
+  if (selSet.size === ansSet.size) return "ok";
+  return "miss";
+}
+
+function regradeAll() {
+  state.rounds.forEach(r => {
+    for (const [qid, res] of Object.entries(r.results || {})) {
+      const q = QUESTIONS.find(x => x.id === qid);
+      if (q) res.status = gradeQuestion(q, res.sel);
+    }
+  });
+}
+
+function getHistoryStats(qid) {
+  const seq = [];
+  let wrongCnt = 0;
+  let consecOk = 0;
+  state.rounds.forEach((r, idx) => {
+    const res = r.results[qid];
+    if (res) {
+      const label = res.status === "ok" ? "全对" : (res.status === "miss" ? "漏选" : "错选");
+      seq.push(`R${idx+1}${label}`);
+      if (res.status !== "ok") { wrongCnt++; consecOk = 0; }
+      else consecOk++;
+    }
+  });
+  return { seq, wrongCnt, consecOk };
+}
+
+function getVisibleQuestions() {
+  const r = getRound();
+  let list = QUESTIONS.filter(q => r.poolIds.includes(q.id));
+  if (studyMode === "focus") {
+    list = QUESTIONS.filter(q => {
+      const h = getHistoryStats(q.id);
+      return state.stars.includes(q.id) || h.wrongCnt > 0;
+    });
+  } else if (studyMode === "review") {
+    list = QUESTIONS;
+  }
+  if (topicFilter) {
+    list = list.filter(q => q.topics.includes(topicFilter));
+  }
+  return list;
+}
+
+// =========================================================================
+// 3. 同步状态与后台非阻塞云端连接（4秒超时，失败静默降级纯本地）
+// =========================================================================
+let fb = { ready: false, user: null, auth: null, db: null, fns: null };
+let syncTimer = null;
+
+function setSyncPill(kind, txt) {
+  const el = document.getElementById("syncPill");
+  el.className = "sync-pill" + (kind ? " " + kind : "");
+  el.textContent = txt;
+}
+
+function touchState() {
+  state.updatedAt = Date.now();
+  saveLocal();
+  if (fb.user && fb.db) {
+    setSyncPill("syncing", "🔄 同步中...");
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(() => pushCloud(), 700);
+  } else {
+    setSyncPill("", "📱 已暂存本地");
+  }
+}
+
+function totalAnsweredCount(st) {
+  return (st.rounds || []).reduce((s, r) => s + Object.keys(r.results || {}).length, 0);
+}
+
+function mergeStates(local, remote) {
+  const lc = totalAnsweredCount(local), rc = totalAnsweredCount(remote);
+  if (rc === 0 && lc > 0) return { merged: local, needPush: true };
+  if (lc === 0 && rc > 0) return { merged: remote, needPush: false };
+  const rMap = new Map();
+  (remote.rounds || []).forEach(r => rMap.set(r.id, JSON.parse(JSON.stringify(r))));
+  let needPush = false;
+  (local.rounds || []).forEach(lr => {
+    if (!rMap.has(lr.id)) {
+      rMap.set(lr.id, JSON.parse(JSON.stringify(lr)));
+      needPush = true;
+    } else {
+      const mr = rMap.get(lr.id);
+      mr.results = mr.results || {};
+      mr.drafts = mr.drafts || {};
+      mr.elims = mr.elims || {};
+      for (const [k, v] of Object.entries(lr.results || {})) {
+        if (!mr.results[k] || (v.ts || 0) > (mr.results[k].ts || 0)) {
+          mr.results[k] = v; needPush = true;
+        }
+      }
+      for (const [k, v] of Object.entries(lr.elims || {})) {
+        if (!mr.elims[k]) { mr.elims[k] = v; needPush = true; }
+      }
+    }
+  });
+  const stars = Array.from(new Set([...(remote.stars || []), ...(local.stars || [])]));
+  if (stars.length !== (remote.stars || []).length) needPush = true;
+  const notes = Object.assign({}, remote.notes || {}, local.notes || {});
+  const errTags = Object.assign({}, remote.errTags || {}, local.errTags || {});
+  const ansOverrides = Object.assign({}, remote.ansOverrides || {}, local.ansOverrides || {});
+  const rounds = Array.from(rMap.values()).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+  const useLocal = (local.updatedAt || 0) >= (remote.updatedAt || 0);
+  return {
+    merged: {
+      version: 1,
+      theme: local.theme,
+      updatedAt: Math.max(local.updatedAt || 0, remote.updatedAt || 0),
+      activeRoundId: useLocal ? local.activeRoundId : (remote.activeRoundId || rounds[0].id),
+      rounds, stars, notes, errTags, ansOverrides
+    },
+    needPush
+  };
+}
+
+async function pullCloud() {
+  if (!fb.user || !fb.db) return;
+  setSyncPill("syncing", "🔄 同步中...");
+  try {
+    const ref = fb.fns.doc(fb.db, "artifacts", APP_ID, "users", fb.user.uid, "progress", "state");
+    const snap = await Promise.race([
+      fb.fns.getDoc(ref),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 4000))
+    ]);
+    if (snap && snap.exists()) {
+      const remote = snap.data().payload;
+      if (remote) {
+        const { merged, needPush } = mergeStates(state, remote);
+        state = merged;
+        saveLocal();
+        renderAll();
+        if (needPush) await pushCloud();
+        else setSyncPill("ok", "☁️ 云端已保存");
+      }
+    } else {
+      await pushCloud();
+    }
+  } catch (e) {
+    setSyncPill("err", "⚠️ 同步失败·重试");
+  }
+}
+
+async function pushCloud() {
+  if (!fb.user || !fb.db) return;
+  try {
+    const ref = fb.fns.doc(fb.db, "artifacts", APP_ID, "users", fb.user.uid, "progress", "state");
+    await Promise.race([
+      fb.fns.setDoc(ref, {
+        payload: state,
+        totalAnswered: totalAnsweredCount(state),
+        updatedAt: fb.fns.serverTimestamp()
+      }, { merge: true }),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 4000))
+    ]);
+    setSyncPill("ok", "☁️ 云端已保存");
+  } catch (e) {
+    setSyncPill("err", "⚠️ 同步失败·重试");
+  }
+}
+
+async function initFirebaseBackground() {
+  try {
+    const loadWithTimeout = (url) => Promise.race([
+      import(url),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("cdn timeout")), 4000))
+    ]);
+    const [appMod, authMod, fsMod] = await Promise.all([
+      loadWithTimeout("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"),
+      loadWithTimeout("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js"),
+      loadWithTimeout("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js")
+    ]);
+    const app = appMod.initializeApp(FIREBASE_CONFIG);
+    fb.auth = authMod.getAuth(app);
+    fb.db = fsMod.getFirestore(app);
+    fb.fns = {
+      signInWithEmailAndPassword: authMod.signInWithEmailAndPassword,
+      createUserWithEmailAndPassword: authMod.createUserWithEmailAndPassword,
+      sendPasswordResetEmail: authMod.sendPasswordResetEmail,
+      signOut: authMod.signOut,
+      onAuthStateChanged: authMod.onAuthStateChanged,
+      doc: fsMod.doc,
+      getDoc: fsMod.getDoc,
+      setDoc: fsMod.setDoc,
+      serverTimestamp: fsMod.serverTimestamp
+    };
+    fb.ready = true;
+    fb.fns.onAuthStateChanged(fb.auth, async (u) => {
+      fb.user = u;
+      document.getElementById("btnAuth").textContent = u ? "已登录云端" : "云端登录";
+      if (u) await pullCloud();
+      else setSyncPill("", "📱 已暂存本地");
+    });
+  } catch (e) {
+    // Offline or blocked CDN: silently remain in pure localStorage mode
+    fb.ready = false;
+    setSyncPill("", "📱 已暂存本地");
+  }
+}
+
+// =========================================================================
+// 4. 渲染逻辑（首屏同步快渲染，零阻塞）
+// =========================================================================
+function escapeHtml(s) {
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+
+function renderTopStats() {
+  const r = getRound();
+  const total = r.poolIds.length;
+  const doneIds = r.poolIds.filter(id => r.results[id]);
+  const okCnt = doneIds.filter(id => r.results[id].status === "ok").length;
+  const missCnt = doneIds.filter(id => r.results[id].status === "miss").length;
+  const errCnt = doneIds.filter(id => r.results[id].status === "err").length;
+  const pct = total ? Math.round((doneIds.length / total) * 100) : 0;
+
+  document.getElementById("roundBadge").textContent = `${r.name} · ${doneIds.length}/${total}`;
+  document.getElementById("progFill").style.width = pct + "%";
+  document.getElementById("stDone").textContent = `${doneIds.length}/${total}`;
+  document.getElementById("stAcc").textContent = doneIds.length ? Math.round((okCnt / doneIds.length) * 100) + "%" : "-";
+  document.getElementById("stMiss").textContent = String(missCnt);
+  document.getElementById("stErr").textContent = String(errCnt);
+
+  // Rounds bar
+  const rb = document.getElementById("roundsBar");
+  rb.innerHTML = "";
+  state.rounds.forEach(rd => {
+    const d = rd.poolIds.filter(id => rd.results[id]);
+    const ok = d.filter(id => rd.results[id].status === "ok").length;
+    const acc = d.length ? Math.round((ok / d.length) * 100) + "%" : "未做";
+    const chip = document.createElement("button");
+    chip.className = "round-chip" + (rd.id === r.id ? " active" : "");
+    chip.textContent = `${rd.name} (${d.length}/${rd.poolIds.length} · ${acc})`;
+    chip.onclick = () => {
+      state.activeRoundId = rd.id;
+      touchState(); renderAll();
+    };
+    rb.appendChild(chip);
+  });
+
+  // Nav grid
+  const gn = document.getElementById("gridNav");
+  gn.innerHTML = "";
+  const poolQs = QUESTIONS.filter(q => r.poolIds.includes(q.id));
+  const filtered = poolQs.filter(q => {
+    const res = r.results[q.id];
+    if (gridFilter === "A") return q.type === "A";
+    if (gridFilter === "X") return q.type === "X";
+    if (gridFilter === "unanswered") return !res;
+    if (gridFilter === "wrong") return res && res.status !== "ok";
+    if (gridFilter === "star") return state.stars.includes(q.id);
+    return true;
+  });
+  filtered.forEach(q => {
+    const cell = document.createElement("button");
+    cell.className = "cell";
+    const res = r.results[q.id];
+    if (res) cell.classList.add(res.status);
+    if (state.stars.includes(q.id)) cell.classList.add("star");
+    if (q.id === focusQId) cell.classList.add("cur");
+    cell.textContent = q.id;
+    cell.onclick = () => {
+      focusQId = q.id;
+      if (studyMode === "terms" || studyMode === "essay") setMode("quiz");
+      renderAll();
+      setTimeout(() => {
+        const el = document.getElementById("qc_" + q.id);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 30);
+    };
+    gn.appendChild(cell);
+  });
+
+  // Topic stats
+  const tMap = {};
+  QUESTIONS.forEach(q => {
+    const h = getHistoryStats(q.id);
+    q.topics.forEach(t => {
+      if (!tMap[t]) tMap[t] = { total: 0, attempts: 0, errors: 0 };
+      tMap[t].total++;
+      state.rounds.forEach(rd => {
+        const rs = rd.results[q.id];
+        if (rs) {
+          tMap[t].attempts++;
+          if (rs.status !== "ok") tMap[t].errors++;
+        }
+      });
+    });
+  });
+  const ts = document.getElementById("topicStats");
+  ts.innerHTML = "";
+  Object.entries(tMap)
+    .sort((a, b) => b[1].errors - a[1].errors)
+    .forEach(([t, v]) => {
+      const row = document.createElement("div");
+      row.className = "topic-row";
+      const acc = v.attempts ? Math.round(((v.attempts - v.errors) / v.attempts) * 100) + "%" : "未测";
+      row.innerHTML = `<span><strong>${escapeHtml(t)}</strong> (${v.total}题)</span><span class="muted">错${v.errors} · ${acc}</span>`;
+      row.onclick = () => {
+        topicFilter = (topicFilter === t) ? null : t;
+        renderAll();
+      };
+      ts.appendChild(row);
+    });
+
+  // Filter banner
+  const fbEl = document.getElementById("filterBanner");
+  if (topicFilter) {
+    fbEl.classList.remove("hidden");
+    document.getElementById("filterBannerText").textContent = `当前筛选考点：${topicFilter}`;
+  } else {
+    fbEl.classList.add("hidden");
+  }
+}
+
+function buildQuestionCard(q) {
+  const r = getRound();
+  const res = r.results[q.id];
+  const ans = getAns(q);
+  const isReview = (studyMode === "review");
+  const showExp = !!res || isReview;
+  const sel = res ? res.sel : (r.drafts[q.id] || []);
+  const elims = r.elims[q.id] || [];
+  const isStar = state.stars.includes(q.id);
+  const hist = getHistoryStats(q.id);
+  const isOverride = !!state.ansOverrides[q.id];
+
+  const card = document.createElement("article");
+  card.className = "card q-card";
+  card.id = "qc_" + q.id;
+  if (q.id === focusQId) card.style.borderColor = "var(--primary)";
+
+  let statusBadge = "";
+  if (res) {
+    if (res.status === "ok") statusBadge = `<span class="badge b-ok">全对</span>`;
+    else if (res.status === "miss") statusBadge = `<span class="badge b-miss">漏选</span>`;
+    else if (res.giveup) statusBadge = `<span class="badge b-err">不会/未答</span>`;
+    else statusBadge = `<span class="badge b-err">错选</span>`;
+  }
+  let histBadge = "";
+  if (hist.consecOk >= 2) histBadge = `<span class="badge b-ok">连对${hist.consecOk}次已掌握</span>`;
+  else if (hist.seq.length) histBadge = `<span class="badge">${hist.seq.join(" → ")}</span>`;
+  if (hist.wrongCnt >= 2) histBadge += `<span class="badge b-err">累计错${hist.wrongCnt}次</span>`;
+
+  const topicHtml = q.topics.map(t => `<span class="badge b-topic" data-topic="${escapeHtml(t)}">#${escapeHtml(t)}</span>`).join("");
+
+  let optsHtml = "";
+  ["A","B","C","D","E"].forEach(k => {
+    if (!q.options[k]) return;
+    const isSel = sel.includes(k);
+    const isAns = ans.includes(k);
+    const isElim = elims.includes(k);
+    let cls = "opt-btn";
+    if (showExp) {
+      if (isAns && (isSel || isReview)) cls += " c-ok";
+      else if (isAns && !isSel) cls += " c-miss";
+      else if (!isAns && isSel) cls += " c-err";
+    } else {
+      if (isSel) cls += " sel";
+    }
+    if (isElim && !showExp) cls += " elim";
+    optsHtml += `
+      <div class="opt-row">
+        <button class="${cls}" data-opt="${k}" ${showExp && !isReview ? "disabled" : ""}>
+          <span class="opt-k">${k}</span>
+          <span class="opt-txt">${escapeHtml(q.options[k])}</span>
+        </button>
+        ${!showExp ? `<button class="elim-btn ${isElim ? "on" : ""}" data-elim="${k}" title="排除选项 (Shift+${k})">✕</button>` : ""}
+      </div>
+    `;
+  });
+
+  let expHtml = "";
+  if (showExp) {
+    const sumCls = res ? res.status : "";
+    const sumTxt = res
+      ? (res.status === "ok" ? "✓ 全对" : (res.status === "miss" ? "△ 漏选（未选全正确答案）" : (res.giveup ? "✗ 不会/直接看答案（已记入错题与重点）" : "✗ 错选（含多选或错项）")))
+      : "背题复盘模式";
+    const cards = ["A","B","C","D","E"].filter(k => q.options[k]).map(k => {
+      const isAns = ans.includes(k);
+      const isSel = sel.includes(k);
+      let badge = "";
+      let cardCls = "exp-card";
+      if (res) {
+        if (isAns && isSel) { badge = `<span class="tag-mini b-ok">已选且正确</span>`; cardCls += " is-ok"; }
+        else if (isAns && !isSel) { badge = `<span class="tag-mini b-miss">你漏选了</span>`; cardCls += " is-miss"; }
+        else if (!isAns && isSel) { badge = `<span class="tag-mini b-err">你误选了</span>`; cardCls += " is-err"; }
+        else { badge = `<span class="tag-mini badge">未选且非答案</span>`; }
+      } else {
+        if (isAns) { badge = `<span class="tag-mini b-ok">标准答案</span>`; cardCls += " is-ok"; }
+      }
+      return `
+        <div class="${cardCls}">
+          <div class="exp-card-head">
+            <span>${k}.</span>
+            ${badge}
+          </div>
+          <div>${escapeHtml(q.explanations[k] || "暂无解析")}</div>
+        </div>
+      `;
+    }).join("");
+
+    const vNote = q.verifyNote ? `<div class="note-box">${escapeHtml(q.verifyNote)}</div>` : "";
+    const tNote = q.textbookNote ? `<div class="tb-box">📘 教材口径提示：${escapeHtml(q.textbookNote)}</div>` : "";
+
+    const curTags = state.errTags[q.id] || [];
+    const tagsHtml = ERR_TAG_OPTIONS.map(tg => `<button class="err-tag ${curTags.includes(tg) ? "on" : ""}" data-etag="${tg}">${tg}</button>`).join("");
+    const noteVal = state.notes[q.id] || "";
+
+    expHtml = `
+      <div class="exp-wrap">
+        <div class="exp-summary ${sumCls}">
+          <span>${sumTxt}</span>
+          <span>标答：<strong>${ans.join("、")}</strong>${isOverride ? "（已手动修改）" : ""} ${res ? `｜ 你的选择：${sel.join("、") || "未选"}` : ""}</span>
+        </div>
+        ${vNote}${tNote}
+        <div class="exp-list">${cards}</div>
+        <div class="meta-editor">
+          <div class="err-tags"><span class="muted">错因标签：</span>${tagsHtml}</div>
+          <textarea data-note="${q.id}" placeholder="跨轮次个人笔记（自动保存）...">${escapeHtml(noteVal)}</textarea>
+        </div>
+      </div>
+    `;
+  }
+
+  card.innerHTML = `
+    <div class="q-head">
+      <div class="badges">
+        <span class="badge">${q.id}</span>
+        <span class="badge ${q.type === "A" ? "b-a" : "b-x"}">${q.type === "A" ? "A型单选" : "X型多选"}</span>
+        ${statusBadge}
+        ${histBadge}
+        ${topicHtml}
+      </div>
+      <div class="row-wrap">
+        <button class="btn" data-edit-ans="${q.id}" title="手动修改本题标答">改标答</button>
+        <button class="btn ${isStar ? "b-star" : ""}" data-star="${q.id}" title="收藏为重点 (F)">${isStar ? "★ 重点" : "☆ 重点"}</button>
+      </div>
+    </div>
+    <div class="q-stem">${q.num}. ${escapeHtml(q.q)}</div>
+    <div class="opts">${optsHtml}</div>
+    ${!showExp ? `
+      <div class="q-foot">
+        <span class="muted">已选：<strong>${sel.length ? [...sel].sort().join("、") : "未选"}</strong></span>
+        <div class="row-wrap">
+          ${studyMode === "quiz" ? `<button class="btn" data-giveup="${q.id}" title="不会做，直接记为错题并查看答案与解析">不会/看答案</button>` : ""}
+          <button class="btn btn-p" data-submit="${q.id}" ${sel.length === 0 ? "disabled" : ""}>提交本题</button>
+        </div>
+      </div>
+    ` : (res ? `
+      <div class="q-foot" style="justify-content:flex-end;">
+        <button class="btn" data-redo="${q.id}">重做本题（本轮）</button>
+      </div>
+    ` : "")}
+    ${expHtml}
+  `;
+
+  // Bind events
+  card.addEventListener("click", () => { focusQId = q.id; });
+  card.querySelectorAll("[data-topic]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const t = b.dataset.topic;
+      topicFilter = (topicFilter === t) ? null : t;
+      renderAll();
+    };
+  });
+  card.querySelectorAll("[data-opt]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      if (res || isReview) return;
+      const k = b.dataset.opt;
+      r.drafts[q.id] = r.drafts[q.id] || [];
+      if (q.type === "A") {
+        r.drafts[q.id] = [k];
+      } else {
+        const s = new Set(r.drafts[q.id]);
+        if (s.has(k)) s.delete(k); else s.add(k);
+        r.drafts[q.id] = Array.from(s).sort();
+      }
+      touchState(); renderAll();
+    };
+  });
+  card.querySelectorAll("[data-elim]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const k = b.dataset.elim;
+      const s = new Set(r.elims[q.id] || []);
+      if (s.has(k)) s.delete(k); else s.add(k);
+      r.elims[q.id] = Array.from(s);
+      touchState(); renderAll();
+    };
+  });
+  const giveupBtn = card.querySelector("[data-giveup]");
+  if (giveupBtn) giveupBtn.onclick = (e) => {
+    e.stopPropagation();
+    giveUpQuestion(q.id);
+  };
+  const subBtn = card.querySelector("[data-submit]");
+  if (subBtn) subBtn.onclick = (e) => {
+    e.stopPropagation();
+    submitQuestion(q.id);
+  };
+  const redoBtn = card.querySelector("[data-redo]");
+  if (redoBtn) redoBtn.onclick = (e) => {
+    e.stopPropagation();
+    delete r.results[q.id];
+    touchState(); renderAll();
+  };
+  card.querySelector("[data-star]").onclick = (e) => {
+    e.stopPropagation();
+    const idx = state.stars.indexOf(q.id);
+    if (idx >= 0) state.stars.splice(idx, 1); else state.stars.push(q.id);
+    touchState(); renderAll();
+  };
+  card.querySelector("[data-edit-ans]").onclick = (e) => {
+    e.stopPropagation();
+    openEditAnsModal(q);
+  };
+  card.querySelectorAll("[data-etag]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const tg = b.dataset.etag;
+      const s = new Set(state.errTags[q.id] || []);
+      if (s.has(tg)) s.delete(tg); else s.add(tg);
+      state.errTags[q.id] = Array.from(s);
+      touchState(); renderAll();
+    };
+  });
+  const ta = card.querySelector("[data-note]");
+  if (ta) {
+    ta.oninput = () => {
+      state.notes[q.id] = ta.value;
+      touchState();
+    };
+  }
+  return card;
+}
+
+function giveUpQuestion(qid) {
+  const r = getRound();
+  const q = QUESTIONS.find(x => x.id === qid);
+  if (!q || r.results[qid]) return;
+  r.results[qid] = {
+    sel: [],
+    status: "err",
+    giveup: true,
+    ts: Date.now()
+  };
+  delete r.drafts[qid];
+  r.updatedAt = Date.now();
+  touchState();
+  renderAll();
+}
+
+function submitQuestion(qid) {
+  const r = getRound();
+  const q = QUESTIONS.find(x => x.id === qid);
+  if (!q) return;
+  const picked = r.drafts[qid] || [];
+  if (picked.length === 0) return;
+  r.results[qid] = {
+    sel: [...picked].sort(),
+    status: gradeQuestion(q, picked),
+    ts: Date.now()
+  };
+  delete r.drafts[qid];
+  r.updatedAt = Date.now();
+  touchState();
+  renderAll();
+}
+
+function renderMainArea() {
+  const qa = document.getElementById("quizArea");
+  const sa = document.getElementById("studyArea");
+  const sn = document.getElementById("singleNav");
+
+  if (studyMode === "terms" || studyMode === "essay") {
+    qa.classList.add("hidden"); sn.classList.add("hidden");
+    sa.classList.remove("hidden");
+    const items = studyMode === "terms" ? TERMS : ESSAYS;
+    sa.innerHTML = `<strong style="display:block;margin-bottom:10px;">${studyMode === "terms" ? "一、名词解释（8 题）" : "三、问答题（5 题）"}</strong>` +
+      items.map((it, idx) => `<div class="study-item"><div class="study-q">${idx + 1}. ${escapeHtml(it.t || it.term || it.q || "")}</div><div class="study-a">${escapeHtml(it.a || it.answer || "")}</div></div>`).join("");
+    return;
+  }
+
+  sa.classList.add("hidden");
+  qa.classList.remove("hidden");
+  qa.innerHTML = "";
+  const list = getVisibleQuestions();
+
+  if (list.length === 0) {
+    qa.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);padding:32px;">当前筛选/模式下暂无题目</div>`;
+    sn.classList.add("hidden");
+    return;
+  }
+
+  if (viewMode === "single") {
+    sn.classList.remove("hidden");
+    let idx = list.findIndex(q => q.id === focusQId);
+    if (idx < 0) { idx = 0; focusQId = list[0].id; }
+    qa.appendChild(buildQuestionCard(list[idx]));
+    document.getElementById("singlePos").textContent = `${idx + 1} / ${list.length}`;
+    document.getElementById("btnPrev").disabled = idx === 0;
+    document.getElementById("btnNext").disabled = idx === list.length - 1;
+  } else {
+    sn.classList.add("hidden");
+    list.forEach(q => qa.appendChild(buildQuestionCard(q)));
+  }
+}
+
+function renderAll() {
+  document.querySelectorAll("#modeSeg [data-mode]").forEach(b => {
+    b.classList.toggle("btn-active", b.dataset.mode === studyMode);
+  });
+  document.getElementById("btnViewToggle").textContent = viewMode === "list" ? "切换单题专注" : "切换整卷列表";
+  renderTopStats();
+  renderMainArea();
+}
+
+function setMode(m) {
+  studyMode = m;
+  renderAll();
+}
+
+// =========================================================================
+// 5. 交互事件与弹窗逻辑
+// =========================================================================
+document.getElementById("btnTheme").onclick = () => {
+  state.theme = state.theme === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", state.theme);
+  touchState();
+};
+
+document.getElementById("modeSeg").onclick = (e) => {
+  const b = e.target.closest("[data-mode]");
+  if (b) setMode(b.dataset.mode);
+};
+
+document.getElementById("btnViewToggle").onclick = () => {
+  viewMode = viewMode === "list" ? "single" : "list";
+  renderAll();
+};
+
+document.getElementById("btnPanelStats").onclick = () => {
+  document.getElementById("statsPanel").classList.toggle("hidden");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
+document.getElementById("btnCloseStats").onclick = () => {
+  document.getElementById("statsPanel").classList.add("hidden");
+};
+document.getElementById("btnClearFilter").onclick = () => {
+  topicFilter = null; renderAll();
+};
+
+document.getElementById("gridFilter").onclick = (e) => {
+  const b = e.target.closest("[data-gf]");
+  if (!b) return;
+  gridFilter = b.dataset.gf;
+  document.querySelectorAll("#gridFilter [data-gf]").forEach(x => x.classList.toggle("btn-active", x === b));
+  renderTopStats();
+};
+
+document.getElementById("btnSubmitAll").onclick = () => {
+  const r = getRound();
+  let count = 0;
+  r.poolIds.forEach(id => {
+    if (!r.results[id] && r.drafts[id] && r.drafts[id].length > 0) {
+      const q = QUESTIONS.find(x => x.id === id);
+      r.results[id] = { sel: [...r.drafts[id]].sort(), status: gradeQuestion(q, r.drafts[id]), ts: Date.now() };
+      delete r.drafts[id];
+      count++;
+    }
+  });
+  if (count > 0) { touchState(); renderAll(); }
+  else alert("当前没有已勾选但未提交的题目。");
+};
+
+document.getElementById("btnPrev").onclick = () => {
+  const list = getVisibleQuestions();
+  const idx = list.findIndex(q => q.id === focusQId);
+  if (idx > 0) { focusQId = list[idx - 1].id; renderAll(); window.scrollTo(0, 0); }
+};
+document.getElementById("btnNext").onclick = () => {
+  const list = getVisibleQuestions();
+  const idx = list.findIndex(q => q.id === focusQId);
+  if (idx < list.length - 1) { focusQId = list[idx + 1].id; renderAll(); window.scrollTo(0, 0); }
+};
+
+// Modals open/close
+document.querySelectorAll("[data-close]").forEach(b => {
+  b.onclick = () => document.getElementById(b.dataset.close).classList.remove("open");
+});
+document.querySelectorAll(".modal-bg").forEach(bg => {
+  bg.addEventListener("click", (e) => { if (e.target === bg) bg.classList.remove("open"); });
+});
+
+// New Round
+document.getElementById("btnNewRound").onclick = () => {
+  document.getElementById("newRoundModal").classList.add("open");
+};
+document.getElementById("btnConfirmNewRound").onclick = () => {
+  const scope = document.querySelector('input[name="rscope"]:checked').value;
+  let ids = QUESTIONS.map(q => q.id);
+  if (scope === "wrong") {
+    ids = QUESTIONS.filter(q => getHistoryStats(q.id).wrongCnt > 0).map(q => q.id);
+  } else if (scope === "x_miss_err") {
+    ids = QUESTIONS.filter(q => q.type === "X" && getHistoryStats(q.id).wrongCnt > 0).map(q => q.id);
+  } else if (scope === "star") {
+    ids = QUESTIONS.filter(q => state.stars.includes(q.id)).map(q => q.id);
+  } else if (scope === "smart") {
+    ids = QUESTIONS.filter(q => {
+      const h = getHistoryStats(q.id);
+      return h.wrongCnt > 0 || state.stars.includes(q.id) || h.consecOk < 2;
+    }).map(q => q.id);
+  }
+  if (ids.length === 0) {
+    alert("该筛选范围内暂时没有符合条件的题目，请换个范围。");
+    return;
+  }
+  const n = state.rounds.length + 1;
+  const nr = makeRound("r" + Date.now(), `第 ${n} 轮`, ids);
+  state.rounds.push(nr);
+  state.activeRoundId = nr.id;
+  focusQId = ids[0];
+  studyMode = "quiz";
+  document.getElementById("newRoundModal").classList.remove("open");
+  touchState(); renderAll(); window.scrollTo(0, 0);
+};
+
+// Edit Single Answer
+function openEditAnsModal(q) {
+  editTargetQId = q.id;
+  document.getElementById("editAnsTitle").textContent = `修改 ${q.id} 标答（${q.type === "A" ? "单选" : "多选"}）`;
+  const cur = getAns(q);
+  const box = document.getElementById("editAnsChecks");
+  box.innerHTML = ["A","B","C","D","E"].filter(k => q.options[k]).map(k => `
+    <label class="round-chip"><input type="${q.type === "A" ? "radio" : "checkbox"}" name="edans" value="${k}" ${cur.includes(k) ? "checked" : ""}> ${k}</label>
+  `).join("");
+  document.getElementById("editAnsModal").classList.add("open");
+}
+document.getElementById("btnSaveSingleAns").onclick = () => {
+  const picked = Array.from(document.querySelectorAll('input[name="edans"]:checked')).map(x => x.value).sort();
+  if (!picked.length) return alert("请至少勾选 1 个正确选项。");
+  state.ansOverrides[editTargetQId] = picked;
+  regradeAll();
+  document.getElementById("editAnsModal").classList.remove("open");
+  touchState(); renderAll();
+};
+
+// Backup / Bulk Answers / Markdown / Clear
+document.getElementById("btnPanelBackup").onclick = () => {
+  document.getElementById("backupModal").classList.add("open");
+};
+document.getElementById("btnExportJson").onclick = () => {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `${STORAGE_KEY}_backup.json`;
+  a.click();
+};
+document.getElementById("importJsonFile").onchange = (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    try {
+      const p = JSON.parse(rd.result);
+      if (!p || !Array.isArray(p.rounds)) throw new Error("格式无效");
+      state = p;
+      regradeAll();
+      touchState(); renderAll();
+      alert("导入成功！");
+    } catch (err) {
+      alert("导入失败：" + err.message);
+    }
+  };
+  rd.readAsText(file);
+};
+document.getElementById("btnApplyBulkAns").onclick = () => {
+  const raw = document.getElementById("bulkAnsInput").value.trim();
+  const tokens = raw.split(/\s+/).filter(Boolean);
+  let ok = 0;
+  tokens.forEach(tok => {
+    const m = tok.match(/^([AX]\d+)[:=：]([A-E]+)$/i);
+    if (m) {
+      const id = m[1].toUpperCase();
+      const q = QUESTIONS.find(x => x.id === id);
+      if (q) {
+        state.ansOverrides[id] = Array.from(new Set(m[2].toUpperCase().split(""))).sort();
+        ok++;
+      }
+    }
+  });
+  regradeAll();
+  touchState(); renderAll();
+  document.getElementById("bulkAnsMsg").textContent = `已更新 ${ok} 题标答`;
+};
+document.getElementById("btnResetAnsOverrides").onclick = () => {
+  state.ansOverrides = {};
+  regradeAll();
+  touchState(); renderAll();
+  document.getElementById("bulkAnsMsg").textContent = "已恢复默认标答";
+};
+
+document.getElementById("btnGenMd").onclick = () => {
+  const lines = [`# 免疫-5章-补体系统 · 复盘报告`, ""];
+  lines.push("## 各轮战绩");
+  state.rounds.forEach(r => {
+    const d = r.poolIds.filter(id => r.results[id]);
+    const ok = d.filter(id => r.results[id].status === "ok").length;
+    lines.push(`- ${r.name}：${d.length}/${r.poolIds.length} 题，全对 ${ok}（${d.length ? Math.round(ok/d.length*100) : 0}%）`);
+  });
+  lines.push("", "## 错题 / 漏选 / 重点题汇总");
+  QUESTIONS.forEach(q => {
+    const h = getHistoryStats(q.id);
+    const st = state.stars.includes(q.id);
+    const note = state.notes[q.id] || "";
+    const tags = (state.errTags[q.id] || []).join("、");
+    if (h.wrongCnt > 0 || st || note) {
+      lines.push(`- **${q.id}** ${q.q}｜标答：**${getAns(q).join("")}**｜${h.seq.join(" → ") || "未做"}${st ? " ★重点" : ""}${tags ? `｜错因：${tags}` : ""}${note ? `\n  笔记：${note}` : ""}`);
+    }
+  });
+  const md = lines.join("\n");
+  const ta = document.getElementById("mdPreview");
+  ta.value = md; ta.classList.remove("hidden");
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(md).then(() => alert("已复制 Markdown 复盘报告到剪贴板！")).catch(() => { ta.select(); });
+  } else {
+    ta.select();
+  }
+};
+
+document.getElementById("btnAskClear").onclick = () => {
+  document.getElementById("clearConfirmModal").classList.add("open");
+};
+document.getElementById("btnDoClear").onclick = () => {
+  state = emptyState();
+  touchState();
+  document.getElementById("clearConfirmModal").classList.remove("open");
+  document.getElementById("backupModal").classList.remove("open");
+  focusQId = QUESTIONS[0].id;
+  renderAll();
+};
+
+// Sync Pill & Auth Modal
+document.getElementById("syncPill").onclick = () => {
+  if (fb.user) pullCloud();
+  else openAuthModal();
+};
+document.getElementById("btnAuth").onclick = openAuthModal;
+let authMode = "login";
+function setAuthMode(mode) {
+  authMode = mode;
+  document.getElementById("authErr").classList.add("hidden");
+  document.getElementById("authOk").classList.add("hidden");
+  document.getElementById("tabLogin").classList.toggle("btn-active", mode === "login");
+  document.getElementById("tabSignup").classList.toggle("btn-active", mode === "signup");
+  document.getElementById("authResetRow").classList.toggle("hidden", mode !== "login");
+  document.getElementById("btnLoginSubmit").textContent = mode === "login" ? "登录同步" : "注册并登录";
+  document.getElementById("authPass").setAttribute("autocomplete", mode === "login" ? "current-password" : "new-password");
+}
+function formatAuthErr(err) {
+  const map = {
+    "auth/invalid-credential": "邮箱或密码不正确，请检查后再试。",
+    "auth/user-not-found": "该邮箱尚未注册，请切换到「注册新账号」。",
+    "auth/wrong-password": "密码不正确，如忘记可点下方重置密码。",
+    "auth/email-already-in-use": "该邮箱已经注册过，请直接切换到「登录」。",
+    "auth/weak-password": "密码至少需要 6 位。",
+    "auth/invalid-email": "邮箱格式不正确。",
+    "auth/too-many-requests": "操作太频繁，请稍后再试。"
+  };
+  return map[err && err.code] || (err && (err.message || err.code)) || "未知错误";
+}
+document.getElementById("tabLogin").onclick = () => setAuthMode("login");
+document.getElementById("tabSignup").onclick = () => setAuthMode("signup");
+document.getElementById("btnResetPass").onclick = async () => {
+  const errEl = document.getElementById("authErr");
+  const okEl = document.getElementById("authOk");
+  errEl.classList.add("hidden"); okEl.classList.add("hidden");
+  if (!fb.ready) {
+    errEl.textContent = "当前环境无法连接云端，请检查网络后再试。";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  const email = document.getElementById("authEmail").value.trim();
+  if (!email) {
+    errEl.textContent = "请先在上方填写你的邮箱地址。";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  try {
+    await fb.fns.sendPasswordResetEmail(fb.auth, email);
+    okEl.textContent = "重置密码邮件已发送至 " + email + "（请留意垃圾箱）。";
+    okEl.classList.remove("hidden");
+  } catch (err) {
+    errEl.textContent = "发送失败：" + formatAuthErr(err);
+    errEl.classList.remove("hidden");
+  }
+};
+function openAuthModal() {
+  document.getElementById("authErr").classList.add("hidden");
+  document.getElementById("authOk").classList.add("hidden");
+  if (fb.user) {
+    document.getElementById("authTabs").classList.add("hidden");
+    document.getElementById("authForm").classList.add("hidden");
+    document.getElementById("authSignedIn").classList.remove("hidden");
+    document.getElementById("authUserLabel").textContent = fb.user.email || fb.user.uid;
+  } else {
+    setAuthMode("login");
+    document.getElementById("authTabs").classList.remove("hidden");
+    document.getElementById("authForm").classList.remove("hidden");
+    document.getElementById("authSignedIn").classList.add("hidden");
+  }
+  document.getElementById("authModal").classList.add("open");
+}
+document.getElementById("authForm").onsubmit = async (e) => {
+  e.preventDefault();
+  const errEl = document.getElementById("authErr");
+  const okEl = document.getElementById("authOk");
+  errEl.classList.add("hidden"); okEl.classList.add("hidden");
+  if (!fb.ready) {
+    errEl.textContent = "当前环境无法连接 Firebase 云端（离线或网络受限），已自动使用本地存储模式。";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  const email = document.getElementById("authEmail").value.trim();
+  const pass = document.getElementById("authPass").value;
+  const btn = document.getElementById("btnLoginSubmit");
+  btn.disabled = true; btn.textContent = authMode === "login" ? "登录中..." : "注册中...";
+  try {
+    if (authMode === "login") {
+      await fb.fns.signInWithEmailAndPassword(fb.auth, email, pass);
+    } else {
+      await fb.fns.createUserWithEmailAndPassword(fb.auth, email, pass);
+    }
+    document.getElementById("authPass").value = "";
+    document.getElementById("authModal").classList.remove("open");
+  } catch (err) {
+    errEl.textContent = (authMode === "login" ? "登录失败：" : "注册失败：") + formatAuthErr(err);
+    errEl.classList.remove("hidden");
+  } finally {
+    btn.disabled = false; btn.textContent = authMode === "login" ? "登录同步" : "注册并登录";
+  }
+};
+document.getElementById("btnLogout").onclick = async () => {
+  if (fb.ready) await fb.fns.signOut(fb.auth);
+  document.getElementById("authModal").classList.remove("open");
+};
+
+// Desktop Shortcuts
+window.addEventListener("keydown", (e) => {
+  if (document.querySelector(".modal-bg.open")) return;
+  if (["INPUT","TEXTAREA","SELECT"].includes(e.target.tagName)) return;
+  if (studyMode === "terms" || studyMode === "essay") return;
+  const q = QUESTIONS.find(x => x.id === focusQId);
+  if (!q) return;
+  const r = getRound();
+  const k = e.key.toUpperCase();
+  if (["A","B","C","D","E"].includes(k) && q.options[k]) {
+    if (e.shiftKey) {
+      if (!r.results[q.id]) {
+        const s = new Set(r.elims[q.id] || []);
+        if (s.has(k)) s.delete(k); else s.add(k);
+        r.elims[q.id] = Array.from(s);
+        touchState(); renderAll();
+      }
+    } else if (!r.results[q.id] && studyMode !== "review") {
+      r.drafts[q.id] = r.drafts[q.id] || [];
+      if (q.type === "A") r.drafts[q.id] = [k];
+      else {
+        const s = new Set(r.drafts[q.id]);
+        if (s.has(k)) s.delete(k); else s.add(k);
+        r.drafts[q.id] = Array.from(s).sort();
+      }
+      touchState(); renderAll();
+    }
+  } else if (k === "F") {
+    const idx = state.stars.indexOf(q.id);
+    if (idx >= 0) state.stars.splice(idx, 1); else state.stars.push(q.id);
+    touchState(); renderAll();
+  } else if (e.key === "Enter") {
+    if (!r.results[q.id] && (r.drafts[q.id] || []).length) submitQuestion(q.id);
+    else if (viewMode === "single") document.getElementById("btnNext").click();
+  } else if (e.key === "ArrowLeft") {
+    const list = getVisibleQuestions();
+    const idx = list.findIndex(x => x.id === focusQId);
+    if (idx > 0) { focusQId = list[idx-1].id; renderAll(); }
+  } else if (e.key === "ArrowRight") {
+    const list = getVisibleQuestions();
+    const idx = list.findIndex(x => x.id === focusQId);
+    if (idx < list.length - 1) { focusQId = list[idx+1].id; renderAll(); }
+  }
+});
+
+// =========================================================================
+// 6. 首屏立即同步渲染 + 后台非阻塞启动云端同步
+// =========================================================================
+renderAll();
+setTimeout(initFirebaseBackground, 50);
+</script>
+</body>
+</html>
