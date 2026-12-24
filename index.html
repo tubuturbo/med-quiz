@@ -298,7 +298,7 @@ details[open] .guide-chevron { transform: rotate(90deg); }
 const SUBJECTS = [
   { id: "biochem", name: "生物化学", abbr: "生化", desc: "待录入章节" },
   { id: "imm",     name: "医学免疫学", abbr: "免疫", desc: "按课本章节顺序" },
-  { id: "micro",   name: "微生物学", abbr: "微生", desc: "待录入章节" },
+  { id: "micro",   name: "微生物学", abbr: "微生", desc: "按课本章节顺序" },
   { id: "para",    name: "寄生虫学", abbr: "寄生", desc: "按课本章节顺序" }
 ];
 
@@ -544,6 +544,36 @@ const CHAPTERS = [
     storageKey: "quiz_parasitology_ch06_ax_v1",
     totalMcq: 18,
     tags: ["A型10", "B型5", "X型3", "填空4", "名解4", "问答2"]
+  },
+  {
+    subjectId: "micro",
+    chapterNo: 1,
+    title: "绪论和细菌形态与结构",
+    slug: "micro-01-morphology",
+    file: "./micro-ch01.html",
+    storageKey: "quiz_microbiology_ch01_ax_v1",
+    totalMcq: 25,
+    tags: ["A型17", "B型6", "X型2", "填空4", "名解4", "问答2"]
+  },
+  {
+    subjectId: "micro",
+    chapterNo: 2,
+    title: "细菌的生理",
+    slug: "micro-02-physiology",
+    file: "./micro-ch02.html",
+    storageKey: "quiz_microbiology_ch02_ax_v1",
+    totalMcq: 18,
+    tags: ["A型10", "B型6", "X型2", "填空4", "名解3", "问答2"]
+  },
+  {
+    subjectId: "micro",
+    chapterNo: 3,
+    title: "细菌的遗传和变异",
+    slug: "micro-03-genetics",
+    file: "./micro-ch03.html",
+    storageKey: "quiz_microbiology_ch03_ax_v1",
+    totalMcq: 19,
+    tags: ["A型10", "B型6", "X型3", "填空4", "名解4", "问答2"]
   }
 ];
 
