@@ -299,7 +299,7 @@ const SUBJECTS = [
   { id: "biochem", name: "生物化学", abbr: "生化", desc: "待录入章节" },
   { id: "imm",     name: "医学免疫学", abbr: "免疫", desc: "按课本章节顺序" },
   { id: "micro",   name: "微生物学", abbr: "微生", desc: "待录入章节" },
-  { id: "para",    name: "寄生虫学", abbr: "寄生", desc: "待录入章节" }
+  { id: "para",    name: "寄生虫学", abbr: "寄生", desc: "按课本章节顺序" }
 ];
 
 // 2. 章节列表（点进学科后，严格按 chapterNo 课本顺序升序排列）
@@ -424,6 +424,16 @@ const CHAPTERS = [
     storageKey: "quiz_immunology_ch21_ax_v1",
     totalMcq: 43,
     tags: ["A型25", "X型18", "名解9", "问答8"]
+  },
+  {
+    subjectId: "para",
+    chapterNo: 1,
+    title: "总论",
+    slug: "para-01-introduction",
+    file: "./para-ch01.html",
+    storageKey: "quiz_parasitology_ch01_ax_v1",
+    totalMcq: 22,
+    tags: ["A型15", "B型4", "X型3", "填空8", "名解8", "问答3"]
   }
 ];
 
