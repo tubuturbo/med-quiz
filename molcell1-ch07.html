@@ -1,0 +1,5159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="分细一-7章-氨基酸代谢">
+<title>分细一-7章-氨基酸代谢</title>
+<style>
+:root {
+  --bg: #f3f5f9;
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+  --surface-3: #eef2f7;
+  --border: #dfe5ee;
+  --text: #16202e;
+  --muted: #64748b;
+  --primary: #2563eb;
+  --primary-h: #1d4ed8;
+  --primary-soft: #eff6ff;
+  --ok: #15803d;
+  --ok-bg: #dcfce7;
+  --ok-bd: #86efac;
+  --miss: #b45309;
+  --miss-bg: #fef3c7;
+  --miss-bd: #fcd34d;
+  --err: #b91c1c;
+  --err-bg: #fee2e2;
+  --err-bd: #fca5a5;
+  --star: #ca8a04;
+  --star-bg: #fef9c3;
+  --info: #1d4ed8;
+  --info-bg: #dbeafe;
+  --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+  --r: 12px;
+  --rs: 8px;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+}
+[data-theme="dark"] {
+  --bg: #0f141c;
+  --surface: #171f2b;
+  --surface-2: #1c2635;
+  --surface-3: #222e40;
+  --border: #2c3a4f;
+  --text: #e6ecf5;
+  --muted: #93a4bc;
+  --primary: #3b82f6;
+  --primary-h: #60a5fa;
+  --primary-soft: #172a4a;
+  --ok: #4ade80;
+  --ok-bg: #112e1d;
+  --ok-bd: #1f5c37;
+  --miss: #fbbf24;
+  --miss-bg: #31250c;
+  --miss-bd: #6b4e16;
+  --err: #f87171;
+  --err-bg: #36171a;
+  --err-bd: #70292f;
+  --star: #facc15;
+  --star-bg: #332a0c;
+  --info: #60a5fa;
+  --info-bg: #162b4d;
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  font-size: 14px;
+  padding-bottom: calc(36px + env(safe-area-inset-bottom));
+}
+.topbar {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding-top: env(safe-area-inset-top);
+}
+.topbar-in {
+  max-width: 1020px; margin: 0 auto;
+  padding: 8px 14px 6px;
+}
+.top-row1 {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+}
+.brand-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+.title { font-size: 15px; font-weight: 700; white-space: nowrap; }
+.sync-pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 11px; color: var(--muted);
+  background: var(--surface-3); border: 1px solid var(--border);
+  padding: 2px 9px; border-radius: 999px; cursor: pointer;
+  white-space: nowrap;
+}
+.sync-pill.ok { color: var(--ok); border-color: var(--ok-bd); background: var(--ok-bg); }
+.sync-pill.err { color: var(--err); border-color: var(--err-bd); background: var(--err-bg); }
+.sync-pill.syncing { color: var(--miss); border-color: var(--miss-bd); background: var(--miss-bg); }
+.top-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.prog-track {
+  height: 4px; background: var(--surface-3); border-radius: 99px;
+  overflow: hidden; margin: 7px 0 6px;
+}
+.prog-fill {
+  height: 100%; background: var(--primary); width: 0%; transition: width .2s;
+}
+.top-row2 {
+  display: flex; flex-direction: column; align-items: stretch; gap: 6px;
+}
+.top-subrow {
+  display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
+}
+.seg { display: contents; }
+.top-row2 .btn { padding: 4px 8px; font-size: 12px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  padding: 5px 10px; border-radius: var(--rs);
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--text); font-size: 12px; font-weight: 600;
+  cursor: pointer; font-family: inherit; white-space: nowrap;
+  transition: background .12s, border-color .12s;
+}
+.btn:hover:not(:disabled) { background: var(--surface-3); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn-p { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn-p:hover:not(:disabled) { background: var(--primary-h); }
+.btn-d { color: var(--err); border-color: var(--err-bd); background: var(--err-bg); }
+.btn-active { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn-icon { padding: 5px 7px; }
+.container { max-width: 1020px; margin: 0 auto; padding: 14px; display: flex; flex-direction: column; gap: 14px; }
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); box-shadow: var(--shadow); padding: 16px;
+}
+.q-card { padding: 16px; }
+.q-head {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 8px; margin-bottom: 8px; flex-wrap: wrap;
+}
+.badges { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.badge {
+  font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+  background: var(--surface-3); color: var(--muted); border: 1px solid var(--border);
+}
+.b-a { background: var(--info-bg); color: var(--info); border-color: transparent; }
+.b-b { background: #e0f2fe; color: #0369a1; border-color: transparent; }
+[data-theme="dark"] .b-b { background: #0c2d48; color: #38bdf8; }
+.b-tf { background: #fef3c7; color: #b45309; border-color: transparent; }
+[data-theme="dark"] .b-tf { background: #451a03; color: #fbbf24; }
+.blank-ans { color: var(--primary); font-weight: 700; padding: 0 3px; border-bottom: 1.5px solid var(--primary); }
+.blank-ans.masked { background: var(--primary-soft); color: transparent; border-radius: 4px; user-select: none; }
+.study-head-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.b-x { background: #ede9fe; color: #6d28d9; border-color: transparent; }
+[data-theme="dark"] .b-x { background: #2e1d52; color: #c4b5fd; }
+.b-ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+.b-miss { background: var(--miss-bg); color: var(--miss); border-color: var(--miss-bd); }
+.b-err { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); }
+.b-star { background: var(--star-bg); color: var(--star); border-color: var(--miss-bd); }
+.b-topic { font-weight: 500; cursor: pointer; }
+.b-topic:hover { border-color: var(--primary); color: var(--primary); }
+.q-stem { font-size: 16px; font-weight: 600; margin: 4px 0 12px; line-height: 1.5; }
+.opts { display: flex; flex-direction: column; gap: 8px; }
+.opt-row { display: flex; align-items: stretch; gap: 6px; }
+.opt-btn {
+  flex: 1; text-align: left; display: flex; align-items: flex-start; gap: 10px;
+  padding: 10px 12px; border-radius: var(--rs);
+  border: 1.5px solid var(--border); background: var(--surface);
+  color: var(--text); font-size: 14px; line-height: 1.45;
+  cursor: pointer; font-family: inherit;
+}
+.opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--surface-2); }
+.opt-btn.sel { border-color: var(--primary); background: var(--primary-soft); }
+.opt-btn.elim .opt-txt { text-decoration: line-through; opacity: .45; }
+.opt-btn.c-ok { border-color: var(--ok-bd); background: var(--ok-bg); }
+.opt-btn.c-err { border-color: var(--err-bd); background: var(--err-bg); }
+.opt-btn.c-miss { border-color: var(--miss-bd); background: var(--miss-bg); border-style: dashed; }
+.opt-k {
+  width: 24px; height: 24px; border-radius: 6px; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700;
+  background: var(--surface-3); border: 1px solid var(--border); color: var(--text);
+}
+.opt-btn.sel .opt-k { background: var(--primary); color: #fff; border-color: var(--primary); }
+.opt-btn.c-ok .opt-k { background: var(--ok); color: #fff; border-color: var(--ok); }
+.opt-btn.c-err .opt-k { background: var(--err); color: #fff; border-color: var(--err); }
+.opt-btn.c-miss .opt-k { background: var(--miss); color: #fff; border-color: var(--miss); }
+.elim-btn {
+  width: 34px; border-radius: var(--rs); border: 1px solid var(--border);
+  background: var(--surface-2); color: var(--muted); cursor: pointer;
+  font-size: 12px; font-weight: 700; flex-shrink: 0;
+}
+.elim-btn.on { background: var(--surface-3); color: var(--text); border-color: var(--muted); }
+.q-foot {
+  margin-top: 12px; display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; flex-wrap: wrap;
+}
+.exp-wrap {
+  margin-top: 14px; border-top: 1px dashed var(--border); padding-top: 12px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.exp-summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  padding: 8px 12px; border-radius: var(--rs); font-size: 13px; font-weight: 600;
+  background: var(--surface-2); border: 1px solid var(--border);
+}
+.exp-summary.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+.exp-summary.miss { background: var(--miss-bg); color: var(--miss); border-color: var(--miss-bd); }
+.exp-summary.err { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); }
+.note-box {
+  font-size: 12px; padding: 8px 10px; border-radius: var(--rs);
+  background: var(--miss-bg); color: var(--miss); border: 1px solid var(--miss-bd);
+}
+.tb-box {
+  font-size: 12px; padding: 8px 10px; border-radius: var(--rs);
+  background: var(--info-bg); color: var(--info); border: 1px solid var(--border);
+}
+.exp-list { display: flex; flex-direction: column; gap: 6px; }
+.exp-card {
+  padding: 9px 11px; border-radius: var(--rs);
+  border: 1px solid var(--border); background: var(--surface-2);
+  font-size: 13px; line-height: 1.5;
+}
+.exp-card.is-ok { border-left: 4px solid var(--ok); }
+.exp-card.is-err { border-left: 4px solid var(--err); }
+.exp-card.is-miss { border-left: 4px solid var(--miss); }
+.exp-card-head {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 3px; font-weight: 700;
+}
+.tag-mini {
+  font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 99px;
+}
+.meta-editor {
+  margin-top: 8px; padding: 10px; border-radius: var(--rs);
+  background: var(--surface-2); border: 1px solid var(--border);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.err-tags { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.err-tag {
+  font-size: 11px; padding: 3px 8px; border-radius: 99px;
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--muted); cursor: pointer;
+}
+.err-tag.on { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); font-weight: 700; }
+textarea, input[type="text"], input[type="email"], input[type="password"], select {
+  font-family: inherit; font-size: 13px; color: var(--text);
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--rs); padding: 7px 10px;
+}
+textarea { width: 100%; resize: vertical; min-height: 54px; }
+.grid-nav {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 6px;
+}
+.cell {
+  height: 36px; border-radius: 7px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); font-size: 11px; font-weight: 700;
+  cursor: pointer; position: relative; display: flex; align-items: center; justify-content: center;
+}
+.cell.cur { outline: 2px solid var(--primary); outline-offset: 1px; }
+.cell.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+.cell.miss { background: var(--miss-bg); color: var(--miss); border-color: var(--miss-bd); }
+.cell.err { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); }
+.cell.star::after {
+  content: "★"; position: absolute; top: -4px; right: 1px; font-size: 9px; color: var(--star);
+}
+.stats-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px;
+}
+.stat-box {
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: var(--rs); padding: 8px 10px; text-align: center;
+}
+.stat-v { font-size: 18px; font-weight: 700; }
+.stat-l { font-size: 11px; color: var(--muted); }
+.topic-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 6px 8px; border-radius: var(--rs); border: 1px solid var(--border);
+  background: var(--surface-2); font-size: 12px; cursor: pointer;
+}
+.topic-row:hover { border-color: var(--primary); }
+.round-chip {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px;
+  border-radius: var(--rs); border: 1px solid var(--border); background: var(--surface-2);
+  font-size: 12px; cursor: pointer;
+}
+.round-chip.active { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); font-weight: 700; }
+.single-nav {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 14px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r);
+}
+.study-item {
+  border: 1px solid var(--border); border-radius: var(--rs);
+  padding: 12px; background: var(--surface-2); margin-bottom: 8px;
+}
+.study-q { font-weight: 700; font-size: 14px; margin-bottom: 6px; }
+.study-a { font-size: 13px; white-space: pre-line; color: var(--text); }
+.modal-bg {
+  position: fixed; inset: 0; background: rgba(0, 0, 0, 0.5);
+  display: none; align-items: center; justify-content: center; padding: 14px; z-index: 100;
+}
+.modal-bg.open { display: flex; }
+.modal {
+  width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 18px; box-shadow: 0 20px 50px rgba(0,0,0,0.28);
+}
+.modal h3 { margin: 0 0 8px; font-size: 16px; }
+.modal-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+.hidden { display: none !important; }
+.muted { color: var(--muted); font-size: 12px; }
+.row-wrap { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+@media (max-width: 640px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .q-stem { font-size: 15px; }
+  .opt-btn { font-size: 13.5px; padding: 9px 10px; }
+  .card, .q-card { padding: 12px; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="top-row1">
+      <div class="brand-wrap">
+        <a class="btn" href="./index.html" style="text-decoration:none;padding:4px 9px;font-size:12px;" title="返回刷题总目录">← 目录</a>
+        <span class="title">分细一-7章-氨基酸代谢</span>
+        <span class="sync-pill" id="syncPill" title="点击重试同步或查看状态">📱 已暂存本地</span>
+        <span class="badge" id="roundBadge">第 1 轮 · 0/124</span>
+      </div>
+      <div class="top-actions">
+        <button class="btn btn-icon" id="btnTheme" title="切换浅色/深色模式" aria-label="切换主题">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <button class="btn" id="btnAuth">云端登录</button>
+      </div>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+    <div class="top-row2">
+      <div class="top-subrow">
+        <button class="btn" id="btnPanelStats" style="border-color:var(--primary);color:var(--primary);">题卡</button>
+        <div class="seg" id="modeSeg">
+          <button class="btn btn-active" data-mode="quiz">刷题</button>
+          <button class="btn" data-mode="review">背题复盘</button>
+          <button class="btn" data-mode="focus">错题与重点</button>
+          <button class="btn" data-mode="terms">名解(11)</button>
+          <button class="btn" data-mode="essay">问答(12)</button>
+        </div>
+      </div>
+      <div class="top-subrow">
+        <button class="btn btn-p" id="btnNewRound">+ 新一轮</button>
+        <button class="btn" id="btnSubmitAll">整卷交卷</button>
+        <button class="btn" id="btnViewToggle">切换单题专注</button>
+        <button class="btn" id="btnPanelBackup">备份/数据</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- Collapsible Filter Banner -->
+  <div class="card hidden" id="filterBanner" style="padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+    <span id="filterBannerText" style="font-size:13px;font-weight:600;"></span>
+    <button class="btn" id="btnClearFilter">清除筛选</button>
+  </div>
+
+  <!-- Stats & Navigation Grid Panel -->
+  <section class="card" id="statsPanel">
+    <div class="row-wrap" style="justify-content:space-between;margin-bottom:10px;">
+      <strong>轮次对比与历史快照</strong>
+      <button class="btn" id="btnCloseStats">收起</button>
+    </div>
+    <div class="row-wrap" id="roundsBar" style="margin-bottom:12px;"></div>
+    <div class="stats-grid">
+      <div class="stat-box"><div class="stat-v" id="stDone">0/124</div><div class="stat-l">本轮已交</div></div>
+      <div class="stat-box"><div class="stat-v" id="stAcc">-</div><div class="stat-l">本轮全对率</div></div>
+      <div class="stat-box"><div class="stat-v" id="stMiss" style="color:var(--miss);">0</div><div class="stat-l">漏选(X型)</div></div>
+      <div class="stat-box"><div class="stat-v" id="stErr" style="color:var(--err);">0</div><div class="stat-l">错选/多选</div></div>
+    </div>
+    <div style="margin-bottom:10px;">
+      <div class="row-wrap" style="justify-content:space-between;margin-bottom:6px;">
+        <strong style="font-size:13px;">题卡导航宫格（点击跳题）</strong>
+        <div class="row-wrap" id="gridFilter">
+          <button class="btn btn-active" data-gf="all">全部</button>
+          <button class="btn" data-gf="A">A型</button>
+          <button class="btn" data-gf="X">X型</button>
+          <button class="btn" data-gf="unanswered">未做</button>
+          <button class="btn" data-gf="wrong">错/漏</button>
+          <button class="btn" data-gf="star">重点</button>
+        </div>
+      </div>
+      <div class="grid-nav" id="gridNav"></div>
+    </div>
+    <div>
+      <strong style="font-size:13px;display:block;margin-bottom:6px;">考点薄弱分析（点击筛选该考点题目）</strong>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px;" id="topicStats"></div>
+    </div>
+  </section>
+
+  <!-- Quiz / Review Container -->
+  <div id="quizArea" style="display:flex;flex-direction:column;gap:12px;"></div>
+
+  <!-- Single View Footer Nav -->
+  <div class="single-nav hidden" id="singleNav">
+    <button class="btn" id="btnPrev">← 上一题</button>
+    <span class="muted" id="singlePos" style="font-weight:700;">1 / 124</span>
+    <button class="btn btn-p" id="btnNext">下一题 →</button>
+  </div>
+
+  <!-- Study Area (名词解释 & 问答题) -->
+  <section class="card hidden" id="studyArea"></section>
+
+  <div class="muted" style="text-align:center;padding:6px 0;">
+    快捷键：<code>A–E</code> 选择 · <code>Shift+A–E</code> 排除 · <code>Enter</code> 提交/下一题 · <code>←/→</code> 切题 · <code>F</code> 标为重点
+  </div>
+</main>
+
+<!-- Modal: Start New Round -->
+<div class="modal-bg" id="newRoundModal">
+  <div class="modal">
+    <h3>开启新一轮复习（保留全部历史记录）</h3>
+    <p class="muted">之前各轮的作答、正确率快照、错因与笔记都会完整保留。请选择本轮刷题范围：</p>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;" id="scopeOpts">
+      <label class="round-chip"><input type="radio" name="rscope" value="all" checked> 全卷重刷（124 题）</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="wrong"> 仅刷错题（历史错过或上一轮未全对）</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="x_miss_err"> 仅刷 X 型漏选或错选题</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="star"> 仅刷重点收藏题</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="smart"> 智能复盘池（错题 + 重点 + 尚未连对2次）</label>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" data-close="newRoundModal">取消</button>
+      <button class="btn btn-p" id="btnConfirmNewRound">开始新轮次</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Backup / Data / Bulk Answer / Clear -->
+<div class="modal-bg" id="backupModal">
+  <div class="modal">
+    <h3>备份、标答校对与数据管理</h3>
+    <div style="display:flex;flex-direction:column;gap:12px;margin-top:10px;">
+      <div style="padding:10px;border:1px solid var(--border);border-radius:var(--rs);background:var(--surface-2);">
+        <strong style="font-size:13px;">进度备份（JSON）</strong>
+        <div class="row-wrap" style="margin-top:8px;">
+          <button class="btn" id="btnExportJson">导出 JSON 备份</button>
+          <label class="btn" style="margin:0;">导入 JSON 备份<input type="file" id="importJsonFile" accept=".json" class="hidden"></label>
+        </div>
+      </div>
+
+      <div style="padding:10px;border:1px solid var(--border);border-radius:var(--rs);background:var(--surface-2);">
+        <strong style="font-size:13px;">Markdown 复盘报告</strong>
+        <div class="row-wrap" style="margin-top:8px;">
+          <button class="btn btn-p" id="btnGenMd">一键复制复盘报告</button>
+        </div>
+        <textarea id="mdPreview" class="hidden" style="margin-top:8px;min-height:110px;" readonly></textarea>
+      </div>
+
+      <div style="padding:10px;border:1px solid var(--border);border-radius:var(--rs);background:var(--surface-2);">
+        <strong style="font-size:13px;">批量粘贴标答（校对书后答案）</strong>
+        <div class="muted" style="margin:4px 0;">格式示例：<code>A1:B A2:D X3:ABDE</code>（空格或换行分隔，留空不改）</div>
+        <textarea id="bulkAnsInput" placeholder="例如：&#10;A26:E&#10;X3:ABDE&#10;X18:ABCD"></textarea>
+        <div class="row-wrap" style="margin-top:6px;">
+          <button class="btn" id="btnApplyBulkAns">应用批量标答</button>
+          <button class="btn" id="btnResetAnsOverrides">恢复默认标答</button>
+          <span class="muted" id="bulkAnsMsg"></span>
+        </div>
+      </div>
+
+      <div style="padding:10px;border:1px solid var(--err-bd);border-radius:var(--rs);background:var(--err-bg);">
+        <strong style="font-size:13px;color:var(--err);">危险区域（彻底抹除，与「开启新一轮」不同）</strong>
+        <div class="muted" style="margin:4px 0 8px;">仅当你确定要删除全部轮次、错题、笔记与收藏时使用。</div>
+        <button class="btn btn-d" id="btnAskClear">清空作答记录</button>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" data-close="backupModal">关闭</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Double-Confirm Clear -->
+<div class="modal-bg" id="clearConfirmModal">
+  <div class="modal">
+    <h3 style="color:var(--err);">二次确认：清空全部作答记录</h3>
+    <p class="muted">此操作会永久清空本套题所有轮次的历史快照、作答、错因标签与个人笔记，无法撤销。如只是想重刷，请点取消并改用「+ 新一轮」。</p>
+    <div class="modal-foot">
+      <button class="btn" data-close="clearConfirmModal">取消</button>
+      <button class="btn btn-d" id="btnDoClear">确定彻底清空</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Manual Edit Answer for Single Question -->
+<div class="modal-bg" id="editAnsModal">
+  <div class="modal">
+    <h3 id="editAnsTitle">修改标答</h3>
+    <p class="muted">对照书后参考答案勾选本题正确选项，保存后将立即按新标答重新判分。</p>
+    <div class="row-wrap" id="editAnsChecks" style="margin:10px 0;"></div>
+    <div class="modal-foot">
+      <button class="btn" data-close="editAnsModal">取消</button>
+      <button class="btn btn-p" id="btnSaveSingleAns">保存标答</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Cloud Auth (Login / Register / Password Reset) -->
+<div class="modal-bg" id="authModal">
+  <div class="modal">
+    <h3 id="authTitle">云端同步账号</h3>
+    <p class="muted" id="authDesc">登录或免费注册邮箱账号，实现手机与电脑跨设备云端同步（每人进度完全独立、互不可见）。未登录也可离线完整使用。</p>
+    <div id="authErr" class="note-box hidden" style="margin-bottom:10px;background:var(--err-bg);color:var(--err);border-color:var(--err-bd);"></div>
+    <div id="authOk" class="note-box hidden" style="margin-bottom:10px;background:var(--ok-bg);color:var(--ok);border-color:var(--ok-bd);"></div>
+    <div id="authTabs" class="seg" style="margin-bottom:12px;">
+      <button type="button" class="btn btn-active" id="tabLogin">登录</button>
+      <button type="button" class="btn" id="tabSignup">注册新账号</button>
+    </div>
+    <form id="authForm">
+      <div style="margin-bottom:8px;">
+        <div class="muted" style="margin-bottom:3px;">邮箱</div>
+        <input type="email" id="authEmail" required style="width:100%;" placeholder="your@email.com" autocomplete="email">
+      </div>
+      <div style="margin-bottom:6px;">
+        <div class="muted" style="margin-bottom:3px;">密码</div>
+        <input type="password" id="authPass" required minlength="6" style="width:100%;" placeholder="至少 6 位" autocomplete="current-password">
+      </div>
+      <div id="authResetRow" style="text-align:right;margin-bottom:10px;">
+        <button type="button" id="btnResetPass" style="background:none;border:none;color:var(--pri);font-size:12px;cursor:pointer;padding:2px 0;">忘记密码？发送重置邮件</button>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" data-close="authModal">取消</button>
+        <button type="submit" class="btn btn-p" id="btnLoginSubmit">登录同步</button>
+      </div>
+    </form>
+    <div id="authSignedIn" class="hidden">
+      <div class="tb-box" style="margin-bottom:10px;">当前已登录：<strong id="authUserLabel"></strong></div>
+      <div class="modal-foot">
+        <button class="btn" data-close="authModal">关闭</button>
+        <button class="btn btn-d" id="btnLogout">退出登录</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// =========================================================================
+// 1. 独立题库区（QUESTIONS）— 方便后续核对、勘误或追加
+// =========================================================================
+const STORAGE_KEY = "quiz_molcell1_ch07_ax_v1";
+const APP_ID = "med-quiz-molcell1-ch07";
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyB-cPNJswjxIxMDrpO90zhWvgZi35LtHH0",
+  authDomain: "homework-1ed6a.firebaseapp.com",
+  projectId: "homework-1ed6a",
+  storageBucket: "homework-1ed6a.firebasestorage.app",
+  messagingSenderId: "30011273248",
+  appId: "1:30011273248:web:e80a38bb0e2bf5006fcc45",
+  measurementId: "G-1MVZ40WLJB"
+};
+
+const QUESTIONS = [
+  {
+    "id": "A1",
+    "type": "A",
+    "num": "1",
+    "q": "苯丙氨酸和酪氨酸代谢出现缺陷时有可能会导致下列哪种疾病的发生",
+    "options": {
+      "A": "氨中毒",
+      "B": "尿黑酸尿症",
+      "C": "镰状细胞贫血",
+      "D": "蚕豆病",
+      "E": "肿瘤"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "苯丙氨酸与酪氨酸代谢",
+      "遗传代谢病"
+    ],
+    "explanations": {
+      "A": "错误。氨中毒主要是肝功能严重受损、尿素合成障碍导致血氨过高引起的，与苯丙氨酸/酪氨酸代谢缺陷无关。",
+      "B": "正确。苯丙氨酸在体内先转化为酪氨酸，酪氨酸分解过程中会产生中间产物尿黑酸；若代谢尿黑酸的酶先天缺乏，尿黑酸大量堆积并随尿排出，遇空气氧化变黑，称为尿黑酸尿症。",
+      "C": "错误。镰状细胞贫血是血红蛋白β链第6位谷氨酸突变为缬氨酸导致的遗传性血液病，不是苯丙氨酸/酪氨酸代谢障碍。",
+      "D": "错误。蚕豆病是红细胞缺乏葡萄糖-6-磷酸脱氢酶（G6PD）、磷酸戊糖途径障碍引起的溶血性疾病。",
+      "E": "错误。肿瘤是细胞增殖调控失常的结果，并非苯丙氨酸和酪氨酸代谢缺陷的特征性疾病。"
+    }
+  },
+  {
+    "id": "A2",
+    "type": "A",
+    "num": "2",
+    "q": "在体内合成 PAPS 需要下列哪种物质的参加",
+    "options": {
+      "A": "酪氨酸",
+      "B": "半胱氨酸",
+      "C": "GTP",
+      "D": "CTP",
+      "E": "苯丙氨酸"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "含硫氨基酸代谢",
+      "活性硫酸根PAPS"
+    ],
+    "explanations": {
+      "A": "错误。酪氨酸不含硫元素，无法提供合成活性硫酸根（PAPS，3'-磷酸腺苷-5'-磷酸硫酸）所需的硫酸根。",
+      "B": "正确。半胱氨酸是含硫氨基酸，在体内氧化分解可产生硫酸根（SO₄²⁻），后者与 ATP 结合活化生成活性硫酸根 PAPS，参与生物转化和硫酸化反应。",
+      "C": "错误。活化硫酸根生成 PAPS 消耗的是 ATP（提供腺苷和磷酸基团），而不是 GTP。",
+      "D": "错误。CTP 主要参与磷脂合成等反应，不参与 PAPS 的合成。",
+      "E": "错误。苯丙氨酸属于芳香族氨基酸，不含硫原子，不能提供硫酸根。"
+    }
+  },
+  {
+    "id": "A3",
+    "type": "A",
+    "num": "3",
+    "q": "SAM 提供甲基可生成的物质是",
+    "options": {
+      "A": "脂肪",
+      "B": "苯丙氨酸",
+      "C": "胸腺嘧啶",
+      "D": "肌酸",
+      "E": "嘌呤"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "甲硫氨酸循环",
+      "SAM甲基供体",
+      "肌酸合成"
+    ],
+    "explanations": {
+      "A": "错误。脂肪（甘油三酯）由甘油和脂肪酸合成，不需要 SAM（S-腺苷甲硫氨酸）提供甲基。",
+      "B": "错误。苯丙氨酸是人体必需氨基酸，不能由体内通过甲基化自行合成。",
+      "C": "错误。胸腺嘧啶（dTMP）合成时的甲基来自 N⁵,N¹⁰-亚甲基四氢叶酸（一碳单位），而不是直接由 SAM 提供。",
+      "D": "正确。肌酸的合成需要甘氨酸、精氨酸提供骨架，最后一步由 SAM（体内最主要的直接甲基供体）提供甲基，使胍乙酸甲基化生成肌酸。",
+      "E": "错误。嘌呤环的碳原子来自 CO₂、甘氨酸以及四氢叶酸携带的一碳单位，并非由 SAM 提供甲基。"
+    }
+  },
+  {
+    "id": "A4",
+    "type": "A",
+    "num": "4",
+    "q": "氨生成尿素通过",
+    "options": {
+      "A": "柠檬酸循环",
+      "B": "嘌呤循环",
+      "C": "鸟氨酸循环",
+      "D": "丙酮酸循环",
+      "E": "核苷酸循环"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "尿素循环",
+      "氨的代谢去路"
+    ],
+    "explanations": {
+      "A": "错误。柠檬酸循环（三羧酸循环）是糖、脂肪、蛋白质彻底氧化供能的共同途径，不直接合成尿素。",
+      "B": "错误。体内没有单纯以“嘌呤循环”命名用于合成尿素的途径。",
+      "C": "正确。鸟氨酸循环又称尿素循环，在肝细胞中将有毒的氨转化为无毒、水溶性的尿素，随后经肾排出体外。",
+      "D": "错误。丙酮酸相关循环（如葡萄糖-丙氨酸循环）用于运输氨或糖异生，不是合成尿素的途径。",
+      "E": "错误。嘌呤核苷酸循环是骨骼肌、心肌中氨基酸脱氨基的一种方式，并非合成尿素的循环。"
+    }
+  },
+  {
+    "id": "A5",
+    "type": "A",
+    "num": "5",
+    "q": "哪一种物质是体内氨的储存及运输形式",
+    "options": {
+      "A": "谷氨酸",
+      "B": "酪氨酸",
+      "C": "谷氨酰胺",
+      "D": "谷胱甘肽",
+      "E": "天冬酰胺"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "氨的转运",
+      "谷氨酰胺"
+    ],
+    "explanations": {
+      "A": "错误。谷氨酸是合成谷氨酰胺的原料，它在细胞内参与转氨基，但不是血液中氨的主要储存与运输形式。",
+      "B": "错误。酪氨酸是芳香族氨基酸，主要转化生成儿茶酚胺、黑色素等，不承担氨的运输功能。",
+      "C": "正确。脑、肌肉等组织中的有毒游离氨在谷氨酰胺合成酶催化下与谷氨酸结合，生成中性无毒的谷氨酰胺，经血液运送到肝或肾，是体内氨的主要储存和运输形式。",
+      "D": "错误。谷胱甘肽是由谷氨酸、半胱氨酸、甘氨酸组成的三肽，主要功能是抗氧化和保护细胞膜，不是氨的运输形式。",
+      "E": "错误。天冬酰胺虽含酰胺基，但不是人体血液中储存和运输氨的主要形式。"
+    }
+  },
+  {
+    "id": "A6",
+    "type": "A",
+    "num": "6",
+    "q": "在尿素循环中，合成尿素的第二分子氨是由下列哪个物质提供",
+    "options": {
+      "A": "游离氨",
+      "B": "谷氨酰胺",
+      "C": "天冬酰胺",
+      "D": "氨基甲酰磷酸",
+      "E": "天冬氨酸"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "尿素循环",
+      "尿素氮原子来源"
+    ],
+    "explanations": {
+      "A": "错误。游离氨在线粒体内先合成氨基甲酰磷酸，提供的是尿素分子中的第一分子氮（氨）。",
+      "B": "错误。谷氨酰胺运到肝后先水解出游离氨，再参与合成氨基甲酰磷酸，不是直接提供第二分子氨的底物。",
+      "C": "错误。天冬酰胺不直接进入尿素循环。",
+      "D": "错误。氨基甲酰磷酸提供的是尿素中的第一分子氨，与鸟氨酸结合生成瓜氨酸。",
+      "E": "正确。在细胞质中，瓜氨酸与天冬氨酸缩合生成精氨酸代琥珀酸，天冬氨酸上的氨基提供了尿素分子中的第二分子氨。"
+    }
+  },
+  {
+    "id": "A7",
+    "type": "A",
+    "num": "7",
+    "q": "属于生酮兼生糖氨基酸的是",
+    "options": {
+      "A": "亮氨酸",
+      "B": "苯丙氨酸",
+      "C": "赖氨酸",
+      "D": "精氨酸",
+      "E": "甲硫氨酸"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "氨基酸分类",
+      "生糖兼生酮氨基酸"
+    ],
+    "explanations": {
+      "A": "错误。亮氨酸是纯生酮氨基酸（纯生酮氨基酸只有亮氨酸和赖氨酸两种），分解后只能生成酮体前体，不能变成葡萄糖。",
+      "B": "正确。生糖兼生酮氨基酸共有5种（异亮氨酸、苯丙氨酸、酪氨酸、色氨酸、苏氨酸，口诀“一本落色书”），苯丙氨酸分解既可产生延胡索酸（生糖），又可产生乙酰乙酸（生酮）。",
+      "C": "错误。赖氨酸是纯生酮氨基酸，不能转化为葡萄糖。",
+      "D": "错误。精氨酸分解后生成α-酮戊二酸，属于纯生糖氨基酸。",
+      "E": "错误。甲硫氨酸分解后生成琥珀酰 CoA，属于纯生糖氨基酸。"
+    }
+  },
+  {
+    "id": "A8",
+    "type": "A",
+    "num": "8",
+    "q": "人体内合成尿素的主要部位是",
+    "options": {
+      "A": "脑",
+      "B": "肌组织",
+      "C": "肾",
+      "D": "肝",
+      "E": "心"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "尿素循环",
+      "器官代谢分工"
+    ],
+    "explanations": {
+      "A": "错误。脑组织没有完整的尿素循环酶系，脑中的氨主要合成谷氨酰胺运出。",
+      "B": "错误。肌肉组织主要通过葡萄糖-丙氨酸循环将氨运往肝，自身不能合成尿素。",
+      "C": "错误。肾是排泄尿素的主要器官，也能少量产生氨并形成铵盐排出，但不是合成尿素的主要部位。",
+      "D": "正确。肝细胞内含有完整的鸟氨酸循环（尿素循环）酶系，是人体内将有毒氨转化为尿素的主要场所。",
+      "E": "错误。心肌不具备完整的尿素合成途径。"
+    }
+  },
+  {
+    "id": "A9",
+    "type": "A",
+    "num": "9",
+    "q": "生物体内转运一碳单位的载体是",
+    "options": {
+      "A": "叶酸",
+      "B": "四氢叶酸",
+      "C": "硫胺素",
+      "D": "生物素",
+      "E": "维生素 B₁₂"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "一碳单位代谢",
+      "四氢叶酸"
+    ],
+    "explanations": {
+      "A": "错误。叶酸是维生素原形，必须在体内经还原转化为四氢叶酸（FH₄）后才具有携带一碳单位的活性。",
+      "B": "正确。一碳单位不能游离存在，必须结合在载体四氢叶酸（FH₄，特别是其 N⁵、N¹⁰ 位置）上才能被转运并参与嘌呤、嘧啶等合成。",
+      "C": "错误。硫胺素即维生素 B₁，其活性形式 TPP 主要参与α-酮酸氧化脱羧，不转运一碳单位。",
+      "D": "错误。生物素是羧化酶的辅酶，负责转运 CO₂（CO₂ 不属于传统意义的一碳单位）。",
+      "E": "错误。维生素 B₁₂ 参与甲硫氨酸合成酶催化的甲基转移反应，辅助四氢叶酸再生，但本身不是一碳单位的通用载体。"
+    }
+  },
+  {
+    "id": "A10",
+    "type": "A",
+    "num": "10",
+    "q": "下列氨基酸中属于人体必需氨基酸的是",
+    "options": {
+      "A": "甘氨酸",
+      "B": "丙氨酸",
+      "C": "苏氨酸",
+      "D": "天冬氨酸",
+      "E": "丝氨酸"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "营养必需氨基酸"
+    ],
+    "explanations": {
+      "A": "错误。甘氨酸人体可以自行合成，属于非必需氨基酸。",
+      "B": "错误。丙氨酸可由丙酮酸经转氨基作用生成，属于非必需氨基酸。",
+      "C": "正确。人体必需氨基酸（必须从食物获取、自身不能合成）有8种：缬氨酸、异亮氨酸、亮氨酸、苯丙氨酸、甲硫氨酸、色氨酸、苏氨酸、赖氨酸（口诀“借一两本淡色书来”），苏氨酸在列。",
+      "D": "错误。天冬氨酸可由草酰乙酸转氨基生成，属于非必需氨基酸。",
+      "E": "错误。丝氨酸可由糖酵解中间产物 3-磷酸甘油酸转变而来，属于非必需氨基酸。"
+    }
+  },
+  {
+    "id": "A11",
+    "type": "A",
+    "num": "11",
+    "q": "鸟氨酸循环启动后的限速酶是",
+    "options": {
+      "A": "精氨酸代琥珀酸合成酶",
+      "B": "鸟氨酸氨基甲酰转移酶",
+      "C": "氨基甲酰磷酸合成酶Ⅰ",
+      "D": "精氨酸代琥珀酸裂解酶",
+      "E": "精氨酸酶"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "尿素循环",
+      "关键酶与限速酶"
+    ],
+    "explanations": {
+      "A": "正确。注意区分“启动阶段”与“启动后”：尿素循环启动阶段的关键酶是线粒体中的氨基甲酰磷酸合成酶Ⅰ（CPS-Ⅰ）；而循环启动进入细胞质后，精氨酸代琥珀酸合成酶（催化瓜氨酸与天冬氨酸缩合）活性最低，是启动后的限速酶。",
+      "B": "错误。鸟氨酸氨基甲酰转移酶催化氨基甲酰磷酸与鸟氨酸生成瓜氨酸，不是启动后的限速酶。",
+      "C": "错误。氨基甲酰磷酸合成酶Ⅰ是鸟氨酸循环启动阶段（合成氨基甲酰磷酸）的关键酶，而非启动后的限速酶。",
+      "D": "错误。精氨酸代琥珀酸裂解酶催化精氨酸代琥珀酸裂解为精氨酸和延胡索酸，不是限速酶。",
+      "E": "错误。精氨酸酶催化精氨酸水解生成尿素和鸟氨酸，不是限速酶。"
+    }
+  },
+  {
+    "id": "A12",
+    "type": "A",
+    "num": "12",
+    "q": "在尿素生物合成过程中，下列哪步反应需要由 ATP 提供能量",
+    "options": {
+      "A": "鸟氨酸 + 氨基甲酰磷酸 → 瓜氨酸 + 磷酸",
+      "B": "草酰乙酸 + 谷氨酸 → 天冬氨酸 + α-酮戊二酸",
+      "C": "精氨酸代琥珀酸 → 精氨酸 + 延胡索酸",
+      "D": "精氨酸 → 鸟氨酸 + 尿素",
+      "E": "瓜氨酸 + 天冬氨酸 → 精氨酸代琥珀酸"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "尿素循环",
+      "能量消耗"
+    ],
+    "explanations": {
+      "A": "错误。该步由鸟氨酸氨基甲酰转移酶催化，利用的是氨基甲酰磷酸自身的高能磷酸键，不再额外消耗 ATP。",
+      "B": "错误。这是天冬氨酸转氨酶催化的可逆转氨基反应，不需要消耗 ATP。",
+      "C": "错误。精氨酸代琥珀酸的裂解反应由裂解酶催化，不消耗 ATP。",
+      "D": "错误。精氨酸在精氨酸酶催化下加水分解生成尿素和鸟氨酸，属于水解反应，不消耗 ATP。",
+      "E": "正确。合成 1 分子尿素共消耗 3 分子 ATP（相当于 4 个高能磷酸键）：2 分子用于合成氨基甲酰磷酸，另 1 分子 ATP（水解为 AMP + PPi，耗 2 个高能磷酸键）就用于瓜氨酸与天冬氨酸缩合生成精氨酸代琥珀酸。"
+    }
+  },
+  {
+    "id": "A13",
+    "type": "A",
+    "num": "13",
+    "q": "氨基酸在体内的主要吸收方式是",
+    "options": {
+      "A": "不耗能的 γ-谷氨酰基循环",
+      "B": "不耗能的被动吸收",
+      "C": "耗能的主动吸收",
+      "D": "不需要 Na⁺ 的被动吸收",
+      "E": "需要 Na⁺，但是不需要消耗能量"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "蛋白质的消化与吸收",
+      "氨基酸吸收"
+    ],
+    "explanations": {
+      "A": "错误。γ-谷氨酰基循环是耗能的主动转运过程（每转运 1 分子氨基酸需消耗 3 分子 ATP），并非不耗能。",
+      "B": "错误。肠道对氨基酸的吸收不是被动扩散，而是需要载体和能量的主动过程。",
+      "C": "正确。小肠黏膜细胞吸收氨基酸主要依靠耗能的主动吸收（包括依赖 Na⁺ 泵建立电化学梯度的 Na⁺ 协同转运，以及 γ-谷氨酰基循环）。",
+      "D": "错误。氨基酸吸收多依赖 Na⁺ 梯度，且属于主动转运而非被动吸收。",
+      "E": "错误。Na⁺ 协同转运虽然在载体处不直接水解 ATP，但维持细胞内外 Na⁺ 浓度梯度依赖 Na⁺-K⁺-ATP 酶耗能，本质上仍是耗能的继发性主动吸收。"
+    }
+  },
+  {
+    "id": "A14",
+    "type": "A",
+    "num": "14",
+    "q": "在体内丙氨酸转氨酶活性最高的组织是",
+    "options": {
+      "A": "心肌",
+      "B": "肝",
+      "C": "骨骼肌",
+      "D": "脑组织",
+      "E": "肾"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "转氨基作用",
+      "转氨酶组织分布与临床意义"
+    ],
+    "explanations": {
+      "A": "错误。心肌中活性最高的是天冬氨酸转氨酶（AST/GOT），而不是丙氨酸转氨酶（ALT/GPT）。",
+      "B": "正确。丙氨酸转氨酶（ALT，又称谷丙转氨酶 GPT）在肝细胞中活性最高；因此肝细胞受损（如肝炎）时，ALT 大量释放入血，是反映肝损伤的灵敏指标。",
+      "C": "错误。骨骼肌中含有一定量的转氨酶，但 ALT 活性远不如肝组织高。",
+      "D": "错误。脑组织中 ALT 活性相对较低。",
+      "E": "错误。肾组织中 ALT 活性低于肝组织。"
+    }
+  },
+  {
+    "id": "A15",
+    "type": "A",
+    "num": "15",
+    "q": "转氨酶的辅酶组分含有的维生素是",
+    "options": {
+      "A": "泛酸",
+      "B": "维生素 B₂",
+      "C": "维生素 PP",
+      "D": "维生素 B₆",
+      "E": "维生素 B₁"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "转氨基作用",
+      "磷酸吡哆醛",
+      "维生素与辅酶"
+    ],
+    "explanations": {
+      "A": "错误。泛酸用于组成辅酶 A（CoA），参与酰基转移，不是转氨酶的辅酶成分。",
+      "B": "错误。维生素 B₂（核黄素）组成 FMN 和 FAD，主要参与氧化还原反应。",
+      "C": "错误。维生素 PP（烟酸/烟酰胺）组成 NAD⁺ 和 NADP⁺，是脱氢酶的辅酶。",
+      "D": "正确。所有转氨酶的辅酶都是磷酸吡哆醛（PLP）或磷酸吡哆胺（PMP），它们是维生素 B₆ 在体内的活性形式，起到传递氨基的作用。",
+      "E": "错误。维生素 B₁ 组成焦磷酸硫胺素（TPP），是 α-酮酸脱氢酶的辅酶。"
+    }
+  },
+  {
+    "id": "A16",
+    "type": "A",
+    "num": "16",
+    "q": "在生物体内氨的最主要代谢去路是",
+    "options": {
+      "A": "合成非必需氨基酸",
+      "B": "合成尿素",
+      "C": "合成 NH₄⁺ 随尿排出",
+      "D": "合成必需氨基酸",
+      "E": "合成嘌呤、嘧啶等"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "氨的代谢去路",
+      "尿素合成"
+    ],
+    "explanations": {
+      "A": "错误。氨确实可以与 α-酮酸结合合成非必需氨基酸，但这只是次要去路，量远少于合成尿素。",
+      "B": "正确。氨对人体（尤其是中枢神经系统）有很强毒性，体内大部分氨会被运到肝中，通过尿素循环合成无毒的尿素并经肾排出，这是氨最主要的去路。",
+      "C": "错误。肾小管上皮细胞可将少量氨以铵盐（NH₄⁺）形式随尿排出，用于调节酸碱平衡，但不是最主要去路。",
+      "D": "错误。人体自身无法合成必需氨基酸。",
+      "E": "错误。氨（经谷氨酰胺等）可参与合成嘌呤、嘧啶等含氮化合物，但占总氨量的比例很小。"
+    }
+  },
+  {
+    "id": "A17",
+    "type": "A",
+    "num": "17",
+    "q": "生物体内氨基酸代谢脱氨基的主要方式",
+    "options": {
+      "A": "氧化脱氨基",
+      "B": "还原脱氨基",
+      "C": "水解脱氨基",
+      "D": "转氨基作用",
+      "E": "联合脱氨基"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "氨基酸脱氨基作用",
+      "联合脱氨基"
+    ],
+    "explanations": {
+      "A": "错误。单纯的氧化脱氨基（如 L-谷氨酸脱氢酶）只对谷氨酸等极少数氨基酸活性高，不能直接脱掉大多数氨基酸的氨基。",
+      "B": "错误。还原脱氨基主要见于某些微生物，不是人体氨基酸脱氨基的主要方式。",
+      "C": "错误。水解脱氨基不是人体一般氨基酸脱氨基的主要途径。",
+      "D": "错误。转氨基作用只是把氨基从一个分子搬到另一个分子上，并没有真正脱下游离氨。",
+      "E": "正确。联合脱氨基作用（最常见的是转氨基作用与 L-谷氨酸氧化脱氨基作用偶联，肌肉中还有嘌呤核苷酸循环）既能处理绝大多数氨基酸，又能真正脱下游离氨，是体内最主要的脱氨基方式。"
+    }
+  },
+  {
+    "id": "A18",
+    "type": "A",
+    "num": "18",
+    "q": "下列氨基酸中能转化生成儿茶酚胺的是",
+    "options": {
+      "A": "天冬氨酸",
+      "B": "色氨酸",
+      "C": "酪氨酸",
+      "D": "脯氨酸",
+      "E": "甲硫氨酸"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "芳香族氨基酸代谢",
+      "儿茶酚胺"
+    ],
+    "explanations": {
+      "A": "错误。天冬氨酸主要参与尿素循环和嘌呤、嘧啶合成，不能生成儿茶酚胺。",
+      "B": "错误。色氨酸可转化为 5-羟色胺、烟酸和一碳单位，不是儿茶酚胺的前体。",
+      "C": "正确。儿茶酚胺包括多巴胺、去甲肾上腺素和肾上腺素（重要的神经递质和激素），它们都是由酪氨酸先羟化生成多巴，再经脱羧、羟化、甲基化逐步转化而来的。",
+      "D": "错误。脯氨酸不参与儿茶酚胺的合成。",
+      "E": "错误。甲硫氨酸活化成 SAM 后在去甲肾上腺素变成肾上腺素时提供甲基，但儿茶酚胺的碳骨架母体是酪氨酸。"
+    }
+  },
+  {
+    "id": "A19",
+    "type": "A",
+    "num": "19",
+    "q": "关于 L-谷氨酸脱氢酶的描述，下列哪一项是错误的",
+    "options": {
+      "A": "催化氨基酸的氧化脱氨反应",
+      "B": "在生物体内活力不高",
+      "C": "联合转氨酶共同催化氨基酸脱氨基作用",
+      "D": "辅酶是 NAD⁺ 或 NADP⁺",
+      "E": "是一种别构酶"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "L-谷氨酸脱氢酶",
+      "联合脱氨基"
+    ],
+    "explanations": {
+      "A": "正确（不符合题意）。L-谷氨酸脱氢酶催化 L-谷氨酸氧化脱氨生成 α-酮戊二酸和游离氨。",
+      "B": "错误（符合题意，为本题答案）。L-谷氨酸脱氢酶在肝、肾、脑等组织中分布广泛且活力很高，因此才能与转氨酶配合完成全身大部分氨基酸的联合脱氨基；活力不高的是其他一般氨基酸氧化酶。",
+      "C": "正确（不符合题意）。转氨酶先把其他氨基酸的氨基转给 α-酮戊二酸生成谷氨酸，再由 L-谷氨酸脱氢酶脱去游离氨，两者共同完成联合脱氨基。",
+      "D": "正确（不符合题意）。它是体内少数既能以 NAD⁺ 又能以 NADP⁺ 作为辅酶的脱氢酶。",
+      "E": "正确（不符合题意）。它受细胞能量状态别构调节：ATP、GTP 抑制其活性，ADP、GDP 激活其活性。"
+    }
+  },
+  {
+    "id": "A20",
+    "type": "A",
+    "num": "20",
+    "q": "肌酸的合成需要",
+    "options": {
+      "A": "甲硫氨酸、甘氨酸和丝氨酸",
+      "B": "甲硫氨酸、精氨酸和甘氨酸",
+      "C": "酪氨酸、精氨酸和甘氨酸",
+      "D": "甲硫氨酸、色氨酸和甘氨酸",
+      "E": "精氨酸、甘氨酸和丝氨酸"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "氨基酸衍生物",
+      "肌酸合成"
+    ],
+    "explanations": {
+      "A": "错误。缺少提供脒基的精氨酸，丝氨酸不参与肌酸合成。",
+      "B": "正确。肌酸是肌肉中储存高能磷酸键（磷酸肌酸）的物质，合成原料共 3 种氨基酸：甘氨酸提供基本骨架，精氨酸提供脒基生成胍乙酸，最后甲硫氨酸（以 SAM 形式）提供甲基生成肌酸。",
+      "C": "错误。酪氨酸不提供甲基，不能替代甲硫氨酸。",
+      "D": "错误。色氨酸不参与肌酸合成，缺少精氨酸。",
+      "E": "错误。缺少提供甲基的甲硫氨酸（SAM），丝氨酸不参与肌酸合成。"
+    }
+  },
+  {
+    "id": "A21",
+    "type": "A",
+    "num": "21",
+    "q": "α-酮戊二酸可以通过下列哪一种氨基酸经过转氨基作用生成？",
+    "options": {
+      "A": "天冬氨酸",
+      "B": "丙氨酸",
+      "C": "谷氨酸",
+      "D": "丝氨酸",
+      "E": "甘氨酸"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "转氨基作用",
+      "氨基酸与α-酮酸对应关系"
+    ],
+    "explanations": {
+      "A": "错误。天冬氨酸经转氨基作用脱去氨基后生成草酰乙酸。",
+      "B": "错误。丙氨酸经转氨基作用脱去氨基后生成丙酮酸。",
+      "C": "正确。谷氨酸与 α-酮戊二酸互为一对对应的氨基酸和 α-酮酸，谷氨酸失去氨基即变成 α-酮戊二酸。",
+      "D": "错误。丝氨酸脱氨基主要生成丙酮酸（经脱水酶催化），不直接生成 α-酮戊二酸。",
+      "E": "错误。甘氨酸碳链仅 2 个碳，脱氨后生成乙醛酸，不能生成 5 碳的 α-酮戊二酸。"
+    }
+  },
+  {
+    "id": "A22",
+    "type": "A",
+    "num": "22",
+    "q": "在体内能转化成黑色素的氨基酸是",
+    "options": {
+      "A": "甲硫氨酸",
+      "B": "脯氨酸",
+      "C": "色氨酸",
+      "D": "酪氨酸",
+      "E": "谷氨酸"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "酪氨酸代谢",
+      "黑色素与白化病"
+    ],
+    "explanations": {
+      "A": "错误。甲硫氨酸是含硫氨基酸，主要提供甲基，不生成黑色素。",
+      "B": "错误。脯氨酸不参与黑色素合成。",
+      "C": "错误。色氨酸可转化为 5-羟色胺、烟酸等，不生成黑色素。",
+      "D": "正确。在皮肤和毛发等的黑色素细胞中，酪氨酸在酪氨酸酶催化下生成多巴、多巴醌，最终聚合形成黑色素；先天缺乏酪氨酸酶会导致白化病。",
+      "E": "错误。谷氨酸主要参与转氨基和合成神经递质 GABA，不生成黑色素。"
+    }
+  },
+  {
+    "id": "A23",
+    "type": "A",
+    "num": "23",
+    "q": "下列哪种氨基酸与尿素循环无关",
+    "options": {
+      "A": "瓜氨酸",
+      "B": "精氨酸",
+      "C": "天冬氨酸",
+      "D": "鸟氨酸",
+      "E": "赖氨酸"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "尿素循环",
+      "中间产物"
+    ],
+    "explanations": {
+      "A": "错误。瓜氨酸是尿素循环中的核心中间产物，在线粒体内生成后穿出进入细胞质。",
+      "B": "错误。精氨酸是尿素循环中的关键中间产物，水解后直接产生尿素和鸟氨酸。",
+      "C": "错误。天冬氨酸在细胞质中与瓜氨酸缩合，提供合成尿素的第二分子氨。",
+      "D": "错误。鸟氨酸是尿素循环的起点和终点，与氨基甲酰磷酸结合生成瓜氨酸。",
+      "E": "正确。赖氨酸是人体必需氨基酸，也是纯生酮氨基酸，它不参与尿素循环的任何一步反应。"
+    }
+  },
+  {
+    "id": "A24",
+    "type": "A",
+    "num": "24",
+    "q": "属于酪氨酸衍生物的物质是",
+    "options": {
+      "A": "组胺",
+      "B": "精胺",
+      "C": "腐胺",
+      "D": "5-羟色胺",
+      "E": "多巴胺"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "氨基酸衍生物",
+      "酪氨酸代谢"
+    ],
+    "explanations": {
+      "A": "错误。组胺是由组氨酸经脱羧作用生成的血管舒张剂。",
+      "B": "错误。精胺属于多胺，是由鸟氨酸（脱羧成腐胺）与脱羧 SAM 进一步转化生成的。",
+      "C": "错误。腐胺是由鸟氨酸脱羧生成的，不属于酪氨酸衍生物。",
+      "D": "错误。5-羟色胺（血清素）是由色氨酸羟化后再脱羧生成的。",
+      "E": "正确。酪氨酸先羟化为多巴，多巴脱羧即生成多巴胺（属于儿茶酚胺类神经递质），随后还可进一步生成去甲肾上腺素和肾上腺素。"
+    }
+  },
+  {
+    "id": "A25",
+    "type": "A",
+    "num": "25",
+    "q": "去甲肾上腺素可来自",
+    "options": {
+      "A": "色氨酸",
+      "B": "酪氨酸",
+      "C": "赖氨酸",
+      "D": "脯氨酸",
+      "E": "苏氨酸"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "酪氨酸代谢",
+      "儿茶酚胺"
+    ],
+    "explanations": {
+      "A": "错误。色氨酸生成 5-羟色胺和烟酸，不生成去甲肾上腺素。",
+      "B": "正确。酪氨酸 → 多巴 → 多巴胺 → 去甲肾上腺素 → 肾上腺素，是体内合成儿茶酚胺的经典通路。",
+      "C": "错误。赖氨酸不能转化为去甲肾上腺素。",
+      "D": "错误。脯氨酸不能转化为去甲肾上腺素。",
+      "E": "错误。苏氨酸不能转化为去甲肾上腺素。"
+    }
+  },
+  {
+    "id": "A26",
+    "type": "A",
+    "num": "26",
+    "q": "在尿素循环中，尿素由下列哪种物质最后直接产生",
+    "options": {
+      "A": "鸟氨酸",
+      "B": "精氨酸代琥珀酸",
+      "C": "瓜氨酸",
+      "D": "半胱氨酸",
+      "E": "精氨酸"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "尿素循环",
+      "精氨酸酶"
+    ],
+    "explanations": {
+      "A": "错误。鸟氨酸是精氨酸水解后与尿素一同再生出来的产物，用于开启下一轮循环。",
+      "B": "错误。精氨酸代琥珀酸裂解产生精氨酸和延胡索酸，还不直接产生尿素。",
+      "C": "错误。瓜氨酸需先与天冬氨酸缩合，再经裂解生成精氨酸，并非直接产生尿素。",
+      "D": "错误。半胱氨酸不参与尿素循环。",
+      "E": "正确。尿素循环的最后一步是精氨酸在精氨酸酶催化下加水分解，直接生成尿素和鸟氨酸。"
+    }
+  },
+  {
+    "id": "A27",
+    "type": "A",
+    "num": "27",
+    "q": "在磷脂的生物合成中，甲基的直接供体是",
+    "options": {
+      "A": "半胱氨酸",
+      "B": "SAM",
+      "C": "甲硫氨酸",
+      "D": "胆碱",
+      "E": "四氢叶酸"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "SAM甲基供体",
+      "甲硫氨酸循环"
+    ],
+    "explanations": {
+      "A": "错误。半胱氨酸不含可转移的活性甲基，不能作为甲基供体。",
+      "B": "正确。脑磷脂（磷脂酰乙醇胺）接受 3 个甲基可转变为卵磷脂（磷脂酰胆碱），体内各种甲基化反应中甲基的直接供体都是活性甲硫氨酸——S-腺苷甲硫氨酸（SAM）。",
+      "C": "错误。甲硫氨酸必须先与 ATP 反应活化生成 SAM，才能直接提供甲基。",
+      "D": "错误。胆碱是卵磷脂的组成部分，本身可由乙醇胺经 SAM 甲基化生成，不是甲基供体。",
+      "E": "错误。四氢叶酸（N⁵-CH₃-FH₄）主要把甲基转给同型半胱氨酸以再生甲硫氨酸，不是磷脂合成的直接甲基供体。"
+    }
+  },
+  {
+    "id": "A28",
+    "type": "A",
+    "num": "28",
+    "q": "下列哪种维生素参与了 L-谷氨酸脱氢酶的辅酶的形成",
+    "options": {
+      "A": "维生素 B₁",
+      "B": "维生素 B₂",
+      "C": "泛酸",
+      "D": "维生素 PP",
+      "E": "叶酸"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "L-谷氨酸脱氢酶",
+      "维生素与辅酶"
+    ],
+    "explanations": {
+      "A": "错误。维生素 B₁ 组成辅酶 TPP，不参与构成 NAD⁺/NADP⁺。",
+      "B": "错误。维生素 B₂ 组成 FMN/FAD，是氨基酸氧化酶等的辅基，不是 L-谷氨酸脱氢酶的辅酶成分。",
+      "C": "错误。泛酸组成辅酶 A，不参与构成 L-谷氨酸脱氢酶的辅酶。",
+      "D": "正确。L-谷氨酸脱氢酶的辅酶是 NAD⁺（辅酶Ⅰ）或 NADP⁺（辅酶Ⅱ），两者分子中的烟酰胺基团均来源于维生素 PP（尼克酸/烟酰胺）。",
+      "E": "错误。叶酸转化为四氢叶酸，负责转运一碳单位。"
+    }
+  },
+  {
+    "id": "A29",
+    "type": "A",
+    "num": "29",
+    "q": "参与联合脱氨基作用的酶是",
+    "options": {
+      "A": "NADH-泛醌还原酶",
+      "B": "HMG-CoA 还原酶",
+      "C": "葡糖-6-磷酸酶",
+      "D": "谷氨酸脱氢酶",
+      "E": "乙酰 CoA 羧化酶"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "联合脱氨基作用",
+      "L-谷氨酸脱氢酶"
+    ],
+    "explanations": {
+      "A": "错误。NADH-泛醌还原酶是线粒体呼吸链复合体Ⅰ，参与氧化磷酸化产能，与脱氨基无关。",
+      "B": "错误。HMG-CoA 还原酶是胆固醇合成的限速酶。",
+      "C": "错误。葡糖-6-磷酸酶是肝糖原分解和糖异生最后一步的关键酶。",
+      "D": "正确。最主要的联合脱氨基方式是“转氨基 + L-谷氨酸氧化脱氨基”，由转氨酶与 L-谷氨酸脱氢酶共同催化完成。",
+      "E": "错误。乙酰 CoA 羧化酶是脂肪酸合成的限速酶。"
+    }
+  },
+  {
+    "id": "A30",
+    "type": "A",
+    "num": "30",
+    "q": "磷酸吡哆醛作为辅酶可参与的反应是",
+    "options": {
+      "A": "过氧化反应",
+      "B": "转甲基反应",
+      "C": "酰基化反应",
+      "D": "磷酸化反应",
+      "E": "转氨基反应"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "转氨基作用",
+      "磷酸吡哆醛"
+    ],
+    "explanations": {
+      "A": "错误。过氧化反应一般由过氧化物酶或过氧化氢酶（常含血红素）催化，不需要磷酸吡哆醛。",
+      "B": "错误。转甲基反应需要 SAM 或甲基四氢叶酸等，不需要磷酸吡哆醛。",
+      "C": "错误。酰基化反应常以辅酶 A 为载体。",
+      "D": "错误。磷酸化反应由激酶利用 ATP 完成，不需要磷酸吡哆醛。",
+      "E": "正确。磷酸吡哆醛（维生素 B₆ 的活性形式）是转氨酶和氨基酸脱羧酶的辅酶，在转氨基反应中通过“磷酸吡哆醛 ⇌ 磷酸吡哆胺”的可逆转变充当氨基的临时搬运工。"
+    }
+  },
+  {
+    "id": "A31",
+    "type": "A",
+    "num": "31",
+    "q": "下列哪种氨基酸是尿素循环的中间产物",
+    "options": {
+      "A": "组氨酸",
+      "B": "色氨酸",
+      "C": "甲硫氨酸",
+      "D": "赖氨酸",
+      "E": "鸟氨酸"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "尿素循环",
+      "非蛋白质氨基酸"
+    ],
+    "explanations": {
+      "A": "错误。组氨酸不参与尿素循环。",
+      "B": "错误。色氨酸不参与尿素循环。",
+      "C": "错误。甲硫氨酸参与甲硫氨酸循环，不参与尿素循环。",
+      "D": "错误。赖氨酸不参与尿素循环。",
+      "E": "正确。尿素循环（鸟氨酸循环）的中间氨基酸包括鸟氨酸、瓜氨酸、精氨酸（其中鸟氨酸和瓜氨酸不参与蛋白质合成，但它们是尿素循环的关键中间产物）。"
+    }
+  },
+  {
+    "id": "A32",
+    "type": "A",
+    "num": "32",
+    "q": "氨在血中主要以下列哪种形式运输的",
+    "options": {
+      "A": "谷氨酸",
+      "B": "天冬氨酸",
+      "C": "谷氨酰胺",
+      "D": "天冬酰胺",
+      "E": "谷胱甘肽"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "氨的转运",
+      "谷氨酰胺"
+    ],
+    "explanations": {
+      "A": "错误。谷氨酸是合成谷氨酰胺的原料，并非血液中氨的主要运输形式。",
+      "B": "错误。天冬氨酸在肝细胞内参与尿素循环，但不是血液运输氨的主要形式。",
+      "C": "正确。游离氨有毒，各组织（特别是脑和肌肉）产生的氨主要先合成无毒、中性的谷氨酰胺（另有肌肉通过丙氨酸），再经血液运送到肝和肾处理。",
+      "D": "错误。天冬酰胺不是人体血液运输氨的主要形式。",
+      "E": "错误。谷胱甘肽主要起抗氧化保护作用，不负责运输氨。"
+    }
+  },
+  {
+    "id": "A33",
+    "type": "A",
+    "num": "33",
+    "q": "在体内氨基转移不是氨基酸脱氨基的主要方式，主要是因为",
+    "options": {
+      "A": "转氨酶在体内分布有组织特异性",
+      "B": "转氨酶催化的反应只是转氨基，没有根本上把氨脱掉",
+      "C": "转氨酶作用的特异性太差",
+      "D": "转氨酶的辅酶缺乏",
+      "E": "一些氨基酸没有相应的转氨酶"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "转氨基作用",
+      "氨基酸脱氨基"
+    ],
+    "explanations": {
+      "A": "错误。虽然转氨酶在各组织中活性有差异，但这不是它不能单独完成脱氨基的根本原因。",
+      "B": "正确。转氨基作用只是把一种氨基酸的氨基转移到另一种 α-酮酸上，生成了新的氨基酸和新的 α-酮酸，氨基并没有以游离氨的形式真正脱除，必须与氧化脱氨基偶联（联合脱氨基）才能把氨脱掉。",
+      "C": "错误。转氨酶普遍能以 α-酮戊二酸为受体，便于把各种氨基酸的氨基集中到谷氨酸上，这不是缺点反而是优势。",
+      "D": "错误。正常人体并不缺乏转氨酶的辅酶磷酸吡哆醛。",
+      "E": "错误。虽然赖氨酸、脯氨酸、羟脯氨酸等不参与转氨基，但这不是“转氨基本身不是主要脱氨方式”的根本原因。"
+    }
+  },
+  {
+    "id": "A34",
+    "type": "A",
+    "num": "34",
+    "q": "下列关于一碳单位的描述，不正确的是",
+    "options": {
+      "A": "不能自由独立存在",
+      "B": "含有一个碳原子的化合物",
+      "C": "往往需要载体携带参与反应",
+      "D": "参与核苷酸的合成",
+      "E": "是某些氨基酸分解的代谢产物"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "一碳单位代谢"
+    ],
+    "explanations": {
+      "A": "正确（不符合题意）。一碳单位是不稳定的基团，不能在体内自由独立存在。",
+      "B": "错误（符合题意，为本题答案）。一碳单位是某些氨基酸分解代谢产生的“含有一个碳原子的有机基团”（如甲基、亚甲基、次甲基、甲酰基、亚氨甲基），不是独立存在的“化合物”，而且 CO₂ 虽含一个碳原子却不属于一碳单位。",
+      "C": "正确（不符合题意）。一碳单位必须结合在载体四氢叶酸（FH₄）上才能被转运和利用。",
+      "D": "正确（不符合题意）。一碳单位最重要的生理功能就是作为原料参与嘌呤和胸腺嘧啶（dTMP）等核苷酸的合成。",
+      "E": "正确（不符合题意）。一碳单位主要来自丝氨酸、甘氨酸、组氨酸、色氨酸等氨基酸的分解代谢。"
+    }
+  },
+  {
+    "id": "A35",
+    "type": "A",
+    "num": "35",
+    "q": "经代谢转变生成牛磺酸的氨基酸是",
+    "options": {
+      "A": "半胱氨酸",
+      "B": "甲硫氨酸",
+      "C": "苏氨酸",
+      "D": "赖氨酸",
+      "E": "缬氨酸"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "含硫氨基酸代谢",
+      "牛磺酸"
+    ],
+    "explanations": {
+      "A": "正确。半胱氨酸经氧化、脱羧可生成牛磺酸，牛磺酸与胆汁酸结合形成牛磺胆酸（结合胆汁酸），有助于脂肪的消化吸收。",
+      "B": "错误。甲硫氨酸虽可经同型半胱氨酸间接转变成半胱氨酸，但直接代谢生成牛磺酸的氨基酸是半胱氨酸。",
+      "C": "错误。苏氨酸不含硫，不能生成含磺酸基的牛磺酸。",
+      "D": "错误。赖氨酸不含硫，不能生成牛磺酸。",
+      "E": "错误。缬氨酸是支链氨基酸且不含硫，不能生成牛磺酸。"
+    }
+  },
+  {
+    "id": "A36",
+    "type": "A",
+    "num": "36",
+    "q": "在肝细胞中，瓜氨酸生成的具体位置是",
+    "options": {
+      "A": "高尔基复合体",
+      "B": "溶酶体",
+      "C": "内质网",
+      "D": "线粒体",
+      "E": "细胞核"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "尿素循环",
+      "亚细胞定位"
+    ],
+    "explanations": {
+      "A": "错误。高尔基复合体主要负责蛋白质的加工修饰与分选，不参与尿素循环。",
+      "B": "错误。溶酶体主要负责降解外来及衰老细胞器蛋白，不参与尿素合成。",
+      "C": "错误。内质网不含有鸟氨酸氨基甲酰转移酶。",
+      "D": "正确。尿素循环横跨线粒体和细胞质两个区室：前两步（合成氨基甲酰磷酸、鸟氨酸与氨基甲酰磷酸缩合生成瓜氨酸）都在线粒体内进行，然后瓜氨酸被转运出线粒体进入细胞质继续后续反应。",
+      "E": "错误。细胞核负责遗传信息存储与转录，不进行尿素循环。"
+    }
+  },
+  {
+    "id": "A37",
+    "type": "A",
+    "num": "37",
+    "q": "鸟氨酸氨基甲酰转移酶催化的反应是",
+    "options": {
+      "A": "精氨酸的水解",
+      "B": "鸟氨酸生成瓜氨酸",
+      "C": "鸟氨酸的合成",
+      "D": "精氨酸代琥珀酸的裂解",
+      "E": "氨甲酰磷酸的合成"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "尿素循环",
+      "关键酶"
+    ],
+    "explanations": {
+      "A": "错误。精氨酸水解生成尿素和鸟氨酸是由精氨酸酶催化的。",
+      "B": "正确。鸟氨酸氨基甲酰转移酶（位于线粒体基质）把氨基甲酰磷酸上的氨基甲酰基转移到鸟氨酸上，生成瓜氨酸。",
+      "C": "错误。鸟氨酸在循环中由精氨酸水解再生，不是该酶催化的产物。",
+      "D": "错误。精氨酸代琥珀酸裂解为精氨酸和延胡索酸由精氨酸代琥珀酸裂解酶催化。",
+      "E": "错误。氨基甲酰磷酸的合成由氨基甲酰磷酸合成酶Ⅰ（CPS-Ⅰ）催化。"
+    }
+  },
+  {
+    "id": "A38",
+    "type": "A",
+    "num": "38",
+    "q": "脱羧后能生成 5-羟色胺的氨基酸是",
+    "options": {
+      "A": "色氨酸",
+      "B": "组氨酸",
+      "C": "酪氨酸",
+      "D": "谷氨酸",
+      "E": "甘氨酸"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "色氨酸代谢",
+      "5-羟色胺"
+    ],
+    "explanations": {
+      "A": "正确。色氨酸先经羟化生成 5-羟色氨酸，再经脱羧作用生成 5-羟色胺（神经递质，又称血清素，也具有收缩血管作用）。",
+      "B": "错误。组氨酸脱羧生成组胺。",
+      "C": "错误。酪氨酸先羟化为多巴，再脱羧生成多巴胺。",
+      "D": "错误。谷氨酸脱羧生成 γ-氨基丁酸（GABA，抑制性神经递质）。",
+      "E": "错误。甘氨酸不能脱羧生成 5-羟色胺。"
+    }
+  },
+  {
+    "id": "A39",
+    "type": "A",
+    "num": "39",
+    "q": "将肌肉中的氨以无毒形式运送至肝的是",
+    "options": {
+      "A": "葡萄糖-丙氨酸循环",
+      "B": "柠檬酸-丙酮酸循环",
+      "C": "三羧酸循环",
+      "D": "鸟氨酸循环",
+      "E": "乳酸循环"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "氨的转运",
+      "葡萄糖-丙氨酸循环"
+    ],
+    "explanations": {
+      "A": "正确。肌肉中氨基酸的氨基先转给糖酵解产生的丙酮酸生成丙氨酸，丙氨酸无毒且水溶性好，经血液运至肝；在肝中脱去氨用于合成尿素，留下的丙酮酸糖异生为葡萄糖再运回肌肉利用，这一过程即葡萄糖-丙氨酸循环。",
+      "B": "错误。柠檬酸-丙酮酸循环用于将线粒体内的乙酰 CoA 转运到细胞质以合成脂肪酸。",
+      "C": "错误。三羧酸循环是线粒体内的供能中心途径，不负责跨器官运氨。",
+      "D": "错误。鸟氨酸循环发生在肝细胞内，负责把氨变成尿素，不是把氨从肌肉运到肝。",
+      "E": "错误。乳酸循环（Cori 循环）将肌肉剧烈运动产生的乳酸运回肝糖异生为葡萄糖，不运送氨。"
+    }
+  },
+  {
+    "id": "A40",
+    "type": "A",
+    "num": "40",
+    "q": "体内蛋白质彻底氧化分解，其代谢的最终产物是",
+    "options": {
+      "A": "氨基酸",
+      "B": "CO₂、水、尿素",
+      "C": "肌酸、肌酐",
+      "D": "胺类、尿酸",
+      "E": "酮酸"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "蛋白质与氨基酸分解代谢"
+    ],
+    "explanations": {
+      "A": "错误。氨基酸是蛋白质水解的产物，还可以继续分解代谢，不是最终产物。",
+      "B": "正确。蛋白质分解为氨基酸后，脱下的氨基经尿素循环生成尿素排出，留下的 α-酮酸碳骨架进入三羧酸循环彻底氧化生成 CO₂ 和水。",
+      "C": "错误。肌酸和肌酐是部分氨基酸（甘、精、甲硫氨酸）衍生的特殊代谢物，不是全身蛋白质彻底氧化的普遍终产物。",
+      "D": "错误。尿酸是嘌呤核苷酸分解的终产物，不是蛋白质氧化的终产物。",
+      "E": "错误。α-酮酸只是氨基酸脱氨后的中间产物，还会继续氧化分解。"
+    }
+  },
+  {
+    "id": "A41",
+    "type": "A",
+    "num": "41",
+    "q": "蛋白质营养价值的高低取决于",
+    "options": {
+      "A": "氨基酸的种类",
+      "B": "必需氨基酸的种类、数量及比例",
+      "C": "非必需氨基酸的数量",
+      "D": "必需氨基酸的数量",
+      "E": "非必需氨基酸的种类多少"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "蛋白质营养价值",
+      "必需氨基酸"
+    ],
+    "explanations": {
+      "A": "错误。只看全部氨基酸的种类不准确，因为非必需氨基酸人体自己就能造，关键在必需氨基酸。",
+      "B": "正确。蛋白质营养价值取决于所含必需氨基酸的种类是否齐全、数量是否充足，以及各种必需氨基酸之间的比例是否接近人体蛋白质的组成需求。",
+      "C": "错误。非必需氨基酸人体可以自行合成，不是决定蛋白质营养价值的关键。",
+      "D": "错误。仅有数量不够，如果缺少某一种必需氨基酸或比例严重失衡（木桶效应），整体利用率依然很低。",
+      "E": "错误。非必需氨基酸的种类多少不决定食物蛋白质的营养价值高低。"
+    }
+  },
+  {
+    "id": "A42",
+    "type": "A",
+    "num": "42",
+    "q": "肾中产生的氨主要来自",
+    "options": {
+      "A": "氨基酸的联合脱氨基作用",
+      "B": "尿素的水解",
+      "C": "氨基酸的氧化脱氨基作用",
+      "D": "氨基酸的非氧化脱氨基作用",
+      "E": "谷氨酰胺的水解"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "氨的来源",
+      "谷氨酰胺酶"
+    ],
+    "explanations": {
+      "A": "错误。联合脱氨基是全身各组织（尤其是肝）氨基酸脱氨的主要方式，不是肾小管泌氨的主要来源。",
+      "B": "错误。尿素水解产生氨主要发生在肠道（由肠道细菌的脲酶催化），人体肾细胞没有脲酶。",
+      "C": "错误。氧化脱氨基不是肾小管产生氨的最主要来源。",
+      "D": "错误。非氧化脱氨基（如脱水脱氨）仅针对丝氨酸等少数氨基酸，量很少。",
+      "E": "正确。血液中的谷氨酰胺运到肾小管上皮细胞后，在谷氨酰胺酶催化下水解生成谷氨酸和氨（NH₃），氨分泌到肾小管腔中与 H⁺ 结合成 NH₄⁺ 随尿排出，既排氨又排酸。"
+    }
+  },
+  {
+    "id": "A43",
+    "type": "A",
+    "num": "43",
+    "q": "下列哪种情况出现氮的总平衡",
+    "options": {
+      "A": "恶性肿瘤晚期患者",
+      "B": "长期饥饿的人",
+      "C": "营养充足的恢复期患者",
+      "D": "孕妇",
+      "E": "健康成人"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "氮平衡"
+    ],
+    "explanations": {
+      "A": "错误。恶性肿瘤晚期患者组织消耗大于合成，排出氮 > 摄入氮，表现为氮的负平衡。",
+      "B": "错误。长期饥饿时摄入蛋白质严重不足而自身蛋白不断分解，排出氮 > 摄入氮，表现为氮的负平衡。",
+      "C": "错误。营养充足的恢复期患者正大量合成新蛋白质修复组织，摄入氮 > 排出氮，表现为氮的正平衡。",
+      "D": "错误。孕妇因胎儿生长发育需要大量合成蛋白质，摄入氮 > 排出氮，表现为氮的正平衡。",
+      "E": "正确。氮的总平衡是指摄入氮量等于排出氮量，反映体内蛋白质合成与分解处于动态平衡，见于正常健康成年人。"
+    }
+  },
+  {
+    "id": "A44",
+    "type": "A",
+    "num": "44",
+    "q": "对氨基酸代谢中转氨基作用错误的描述是",
+    "options": {
+      "A": "转氨酶的辅酶是磷酸吡哆醛",
+      "B": "是合成非必需氨基酸的途径之一",
+      "C": "是氨基酸与 α-酮酸之间的酶促互变",
+      "D": "是体内氨基酸脱氨基的主要方式",
+      "E": "反应可逆"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "转氨基作用"
+    ],
+    "explanations": {
+      "A": "正确（不符合题意）。转氨酶的辅酶为维生素 B₆ 的衍生物——磷酸吡哆醛。",
+      "B": "正确（不符合题意）。由于转氨基反应可逆，体内可利用糖代谢等产生的 α-酮酸接受氨基来合成多种非必需氨基酸。",
+      "C": "正确（不符合题意）。转氨基作用的本质是一种氨基酸的氨基转移到另一种 α-酮酸上，实现两者的互变。",
+      "D": "错误（符合题意，为本题答案）。转氨基作用并没有把氨基脱掉变成游离氨，体内氨基酸脱氨基的主要方式是“联合脱氨基作用”。",
+      "E": "正确（不符合题意）。转氨基作用是可逆反应，平衡常数接近 1。"
+    }
+  },
+  {
+    "id": "A45",
+    "type": "A",
+    "num": "45",
+    "q": "属于人体非必需氨基酸的是",
+    "options": {
+      "A": "苏氨酸",
+      "B": "甲硫氨酸",
+      "C": "谷氨酸",
+      "D": "苯丙氨酸",
+      "E": "色氨酸"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "必需氨基酸与非必需氨基酸"
+    ],
+    "explanations": {
+      "A": "错误。苏氨酸是人体必需氨基酸，必须由食物提供。",
+      "B": "错误。甲硫氨酸（蛋氨酸）是人体必需氨基酸。",
+      "C": "正确。谷氨酸可由三羧酸循环中间产物 α-酮戊二酸经转氨基或氨基化轻松合成，属于典型的非必需氨基酸。",
+      "D": "错误。苯丙氨酸是人体必需氨基酸。",
+      "E": "错误。色氨酸是人体必需氨基酸。"
+    }
+  },
+  {
+    "id": "A46",
+    "type": "A",
+    "num": "46",
+    "q": "鸟氨酸循环启动阶段的关键酶是",
+    "options": {
+      "A": "精氨酸代琥珀酸裂解酶",
+      "B": "精氨酸酶",
+      "C": "精氨酸代琥珀酸合成酶",
+      "D": "氨基甲酰磷酸合成酶Ⅰ",
+      "E": "鸟氨酸氨基甲酰转移酶"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "尿素循环",
+      "关键酶"
+    ],
+    "explanations": {
+      "A": "错误。精氨酸代琥珀酸裂解酶催化循环后段的裂解步骤，不是启动阶段的关键酶。",
+      "B": "错误。精氨酸酶催化最后一步水解产生尿素，不是启动阶段的关键酶。",
+      "C": "错误。精氨酸代琥珀酸合成酶是鸟氨酸循环“启动后”的限速酶（见第 11 题），而非“启动阶段”的关键酶。",
+      "D": "正确。鸟氨酸循环启动的第一步是在肝细胞线粒体内由氨基甲酰磷酸合成酶Ⅰ（CPS-Ⅰ）催化 NH₃、CO₂ 与 2ATP 合成氨基甲酰磷酸，它是启动阶段的关键酶，受 N-乙酰谷氨酸（AGA）别构激活。",
+      "E": "错误。鸟氨酸氨基甲酰转移酶催化瓜氨酸生成，不是启动阶段的关键酶。"
+    }
+  },
+  {
+    "id": "A47",
+    "type": "A",
+    "num": "47",
+    "q": "氨基酸分解后，碳骨架的代谢去路错误的是",
+    "options": {
+      "A": "氨基化生成氨基酸",
+      "B": "氧化成 CO₂ 和水",
+      "C": "生糖、生脂",
+      "D": "合成必需氨基酸",
+      "E": "转化为丙酮酸、α-酮戊二酸、延胡索酸、草酰乙酸等"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "α-酮酸的代谢去路"
+    ],
+    "explanations": {
+      "A": "正确（不符合题意）。α-酮酸可以重新接受氨基（氨基化或转氨基）合成相应的非必需氨基酸。",
+      "B": "正确（不符合题意）。α-酮酸可进入三羧酸循环彻底氧化为 CO₂ 和水，并释放能量生成 ATP。",
+      "C": "正确（不符合题意）。生糖氨基酸的碳骨架可转变为葡萄糖，生酮氨基酸或生糖氨基酸的碳骨架可转变为酮体或脂肪酸/脂肪。",
+      "D": "错误（符合题意，为本题答案）。人体缺乏合成必需氨基酸碳骨架的酶系，因此 α-酮酸只能氨基化生成“非必需氨基酸”，不能合成必需氨基酸。",
+      "E": "正确（不符合题意）。20 种氨基酸的碳骨架分解后都会汇集为丙酮酸、乙酰 CoA 及三羧酸循环中间产物（α-酮戊二酸、琥珀酰 CoA、延胡索酸、草酰乙酸等）。"
+    }
+  },
+  {
+    "id": "A48",
+    "type": "A",
+    "num": "48",
+    "q": "下列哪种氨基酸转氨基作用后生成草酰乙酸",
+    "options": {
+      "A": "天冬氨酸",
+      "B": "谷氨酸",
+      "C": "苏氨酸",
+      "D": "脯氨酸",
+      "E": "丙氨酸"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "转氨基作用",
+      "氨基酸与α-酮酸对应关系"
+    ],
+    "explanations": {
+      "A": "正确。天冬氨酸与草酰乙酸是一对对应的氨基酸与 α-酮酸，在天冬氨酸转氨酶（AST）催化下，天冬氨酸脱去氨基即生成草酰乙酸。",
+      "B": "错误。谷氨酸转氨基后生成 α-酮戊二酸。",
+      "C": "错误。苏氨酸不通过转氨基生成草酰乙酸。",
+      "D": "错误。脯氨酸不参与典型的转氨基作用。",
+      "E": "错误。丙氨酸转氨基后生成丙酮酸。"
+    }
+  },
+  {
+    "id": "A49",
+    "type": "A",
+    "num": "49",
+    "q": "食物蛋白质的互补作用是",
+    "options": {
+      "A": "蛋白质的营养价值与脂肪酸的作用互补",
+      "B": "营养必需氨基酸与营养必需微量元素的互补",
+      "C": "营养必需氨基酸之间的互相补充",
+      "D": "营养必需氨基酸和非必需氨基酸互补",
+      "E": "营养物质与非营养物质的互补"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "蛋白质互补作用"
+    ],
+    "explanations": {
+      "A": "错误。蛋白质互补作用指的是不同食物蛋白质之间的搭配，而不是蛋白质与脂肪酸之间。",
+      "B": "错误。与微量元素无关，强调的是氨基酸组成的互补。",
+      "C": "正确。将几种营养价值较低的食物蛋白质（例如缺少赖氨酸的谷类与缺少甲硫氨酸的豆类）混合食用，使各自缺少的必需氨基酸互相补充，从而提高整体蛋白质的营养价值，称为蛋白质的互补作用。",
+      "D": "错误。非必需氨基酸人体可自己合成，互补作用的关键在于必需氨基酸之间取长补短。",
+      "E": "错误。并非营养物质与非营养物质之间的互补。"
+    }
+  },
+  {
+    "id": "A50",
+    "type": "A",
+    "num": "50",
+    "q": "在生物体内合成 1 分子尿素需要",
+    "options": {
+      "A": "1 分子 NH₃ 和 1 分子 CO₂",
+      "B": "3 分子 NH₃ 和 1 分子 CO₂",
+      "C": "2 分子 CO₂ 和 1 分子 NH₃",
+      "D": "2 分子 CO₂ 和 2 分子 NH₃",
+      "E": "2 分子 NH₃ 和 1 分子 CO₂"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "尿素循环",
+      "尿素分子组成"
+    ],
+    "explanations": {
+      "A": "错误。尿素化学式为 CO(NH₂)₂，含有 2 个氮原子，只用 1 分子 NH₃ 不够。",
+      "B": "错误。尿素只含 2 个氮原子，不需要 3 分子 NH₃。",
+      "C": "错误。碳和氮的分子数正好写反了。",
+      "D": "错误。尿素只含 1 个碳原子，不需要 2 分子 CO₂。",
+      "E": "正确。尿素分子 CO(NH₂)₂ 含 1 个碳原子和 2 个氮原子，分别来自 1 分子 CO₂ 和 2 分子氨（1 分子来自游离 NH₃，1 分子来自天冬氨酸的氨基）。"
+    }
+  },
+  {
+    "id": "A51",
+    "type": "A",
+    "num": "51",
+    "q": "SAM 的主要生物学作用是",
+    "options": {
+      "A": "生成腺嘌呤核苷",
+      "B": "合成四氢叶酸",
+      "C": "合成同型半胱氨酸",
+      "D": "提供甲基",
+      "E": "补充甲硫氨酸"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "SAM甲基供体",
+      "甲硫氨酸循环"
+    ],
+    "explanations": {
+      "A": "错误。SAM 脱去甲基后变为 S-腺苷同型半胱氨酸，再水解才释出腺苷，但这只是代谢副产物而非其主要生物学功能。",
+      "B": "错误。四氢叶酸是由食物中的叶酸经还原生成的，不是 SAM 合成的。",
+      "C": "错误。同型半胱氨酸是 SAM 交出甲基后进一步水解产生的代谢中间物，不是 SAM 存在的主要目的。",
+      "D": "正确。S-腺苷甲硫氨酸（SAM）分子中的甲基是一个高能“活性甲基”，它是体内最重要的直接甲基供体，广泛用于合成肾上腺素、肌酸、胆碱、磷脂以及 DNA/RNA 甲基化修饰。",
+      "E": "错误。SAM 本身是由甲硫氨酸消耗 ATP 活化而来的，不是用来补充甲硫氨酸的。"
+    }
+  },
+  {
+    "id": "A52",
+    "type": "A",
+    "num": "52",
+    "q": "下列哪种物质是氨基甲酰磷酸合成酶Ⅰ的激活剂",
+    "options": {
+      "A": "乙酰 CoA",
+      "B": "GTP",
+      "C": "N-乙酰谷氨酸",
+      "D": "谷氨酰胺",
+      "E": "NAD⁺"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "尿素循环",
+      "酶的别构调节"
+    ],
+    "explanations": {
+      "A": "错误。乙酰 CoA 与谷氨酸缩合生成 N-乙酰谷氨酸，但乙酰 CoA 本身不是 CPS-Ⅰ 的直接激活剂。",
+      "B": "错误。GTP 是 L-谷氨酸脱氢酶的别构抑制剂，不激活 CPS-Ⅰ。",
+      "C": "正确。氨基甲酰磷酸合成酶Ⅰ（CPS-Ⅰ）几乎完全依赖 N-乙酰谷氨酸（AGA）作为必需的别构激活剂，没有 AGA 时该酶几乎无活性。",
+      "D": "错误。谷氨酰胺是细胞质中氨基甲酰磷酸合成酶Ⅱ（CPS-Ⅱ，参与嘧啶合成）的氮供体，不是 CPS-Ⅰ 的激活剂。",
+      "E": "错误。NAD⁺ 是脱氢酶的辅酶，不是 CPS-Ⅰ 的激活剂。"
+    }
+  },
+  {
+    "id": "A53",
+    "type": "A",
+    "num": "53",
+    "q": "下列氨基酸中哪一种不能提供一碳单位",
+    "options": {
+      "A": "甘氨酸",
+      "B": "丝氨酸",
+      "C": "组氨酸",
+      "D": "色氨酸",
+      "E": "酪氨酸"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "一碳单位来源"
+    ],
+    "explanations": {
+      "A": "错误。甘氨酸分解可产生 N⁵,N¹⁰-亚甲基四氢叶酸，能提供一碳单位。",
+      "B": "错误。丝氨酸是体内一碳单位最主要的来源，可生成 N⁵,N¹⁰-亚甲基四氢叶酸。",
+      "C": "错误。组氨酸分解可产生 N⁵-亚氨甲基四氢叶酸，能提供一碳单位。",
+      "D": "错误。色氨酸分解产生甲酸，可进一步生成 N¹⁰-甲酰四氢叶酸，能提供一碳单位。",
+      "E": "正确。能提供一碳单位的 4 种主要氨基酸是丝氨酸、甘氨酸、组氨酸、色氨酸（口诀“施舍竹竿”），酪氨酸分解代谢不能产生一碳单位。"
+    }
+  },
+  {
+    "id": "A54",
+    "type": "A",
+    "num": "54",
+    "q": "酪氨酸在体内不能转变生成的是",
+    "options": {
+      "A": "肾上腺素",
+      "B": "黑色素",
+      "C": "延胡索酸",
+      "D": "苯丙氨酸",
+      "E": "乙酰乙酸"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "苯丙氨酸与酪氨酸代谢"
+    ],
+    "explanations": {
+      "A": "错误。酪氨酸经多巴、多巴胺、去甲肾上腺素可以转变生成肾上腺素。",
+      "B": "错误。酪氨酸在酪氨酸酶催化下可转变生成黑色素。",
+      "C": "错误。酪氨酸属于生糖兼生酮氨基酸，彻底分解时产生延胡索酸（生糖部分）和乙酰乙酸（生酮部分）。",
+      "D": "正确。苯丙氨酸在苯丙氨酸羟化酶催化下转变为酪氨酸是不可逆反应，因此体内只能由苯丙氨酸生成酪氨酸，而不能由酪氨酸反向生成苯丙氨酸（这也解释了为什么苯丙氨酸是必需氨基酸）。",
+      "E": "错误。酪氨酸分解可生成乙酰乙酸（酮体前体），属于生糖兼生酮氨基酸。"
+    }
+  },
+  {
+    "id": "A55",
+    "type": "A",
+    "num": "55",
+    "q": "下列氨基酸相应的 α-酮酸，何者是三羧酸循环的中间产物",
+    "options": {
+      "A": "丙氨酸",
+      "B": "鸟氨酸",
+      "C": "缬氨酸",
+      "D": "赖氨酸",
+      "E": "谷氨酸"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "转氨基作用",
+      "三羧酸循环中间产物"
+    ],
+    "explanations": {
+      "A": "错误。丙氨酸对应的 α-酮酸是丙酮酸，丙酮酸需氧化脱羧变成乙酰 CoA 后才进入三羧酸循环，本身不是三羧酸循环的中间产物。",
+      "B": "错误。鸟氨酸是尿素循环中间产物，其相应 α-酮酸不是三羧酸循环中间产物。",
+      "C": "错误。缬氨酸脱氨后生成 α-酮异戊酸，不是三羧酸循环中间产物。",
+      "D": "错误。赖氨酸不直接转氨生成三羧酸循环中间产物。",
+      "E": "正确。谷氨酸脱氨基生成 α-酮戊二酸（天冬氨酸脱氨基生成草酰乙酸），α-酮戊二酸正是三羧酸循环的重要中间产物。"
+    }
+  },
+  {
+    "id": "A56",
+    "type": "A",
+    "num": "56",
+    "q": "体内支链氨基酸分解代谢的主要场所是",
+    "options": {
+      "A": "肝",
+      "B": "肾",
+      "C": "肌肉组织",
+      "D": "胃肠道",
+      "E": "脑"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "支链氨基酸代谢",
+      "器官代谢分工"
+    ],
+    "explanations": {
+      "A": "错误。大多数氨基酸都在肝中分解，但肝中支链氨基酸转氨酶活性很低，因此支链氨基酸（亮氨酸、异亮氨酸、缬氨酸）主要不在肝分解。",
+      "B": "错误。肾不是支链氨基酸分解代谢的主要场所。",
+      "C": "正确。肌肉组织（骨骼肌、心肌）富含支链氨基酸转氨酶，是支链氨基酸（亮氨酸、异亮氨酸、缬氨酸）分解氧化供能的主要场所。",
+      "D": "错误。胃肠道主要负责蛋白质的消化和氨基酸的吸收，不是支链氨基酸分解的主要场所。",
+      "E": "错误。脑组织不是支链氨基酸分解代谢的主要场所。"
+    }
+  },
+  {
+    "id": "A57",
+    "type": "A",
+    "num": "57",
+    "q": "苯丙酮尿症是因为细胞缺乏",
+    "options": {
+      "A": "苯丙氨酸羟化酶",
+      "B": "苯丙氨酸转氨酶",
+      "C": "酪氨酸羟化酶",
+      "D": "酪氨酸酶",
+      "E": "酪氨酸转氨酶"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "苯丙氨酸代谢",
+      "苯丙酮尿症"
+    ],
+    "explanations": {
+      "A": "正确。正常情况下苯丙氨酸经苯丙氨酸羟化酶转化为酪氨酸；先天缺乏该酶时，苯丙氨酸堆积并被迫走旁路转氨生成大量苯丙酮酸，损害大脑发育并从尿中排出，称为苯丙酮尿症（PKU）。",
+      "B": "错误。苯丙酮尿症时恰恰是因为苯丙氨酸经转氨酶生成了过多苯丙酮酸，不是缺乏转氨酶。",
+      "C": "错误。酪氨酸羟化酶负责把酪氨酸变成多巴（合成儿茶酚胺），缺乏不会引起苯丙酮尿症。",
+      "D": "错误。皮肤黑色素细胞缺乏酪氨酸酶引起的是白化病，不是苯丙酮尿症。",
+      "E": "错误。酪氨酸转氨酶缺乏引起的是酪氨酸血症，不是苯丙酮尿症。"
+    }
+  },
+  {
+    "id": "A58",
+    "type": "A",
+    "num": "58",
+    "q": "与三羧酸循环中的草酰乙酸相似，在尿素循环中既是起点又是终点的物质是",
+    "options": {
+      "A": "氨基甲酰磷酸",
+      "B": "鸟氨酸",
+      "C": "精氨酸",
+      "D": "瓜氨酸",
+      "E": "精氨酸代琥珀酸"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "尿素循环"
+    ],
+    "explanations": {
+      "A": "错误。氨基甲酰磷酸是进入循环的原料（供氮和碳），每轮都被消耗，不是循环再生载体。",
+      "B": "正确。鸟氨酸先在线粒体中接受氨基甲酰基变成瓜氨酸，经细胞质中一系列反应变成精氨酸后，精氨酸水解放出尿素的同时又重新生成鸟氨酸返回线粒体，就像草酰乙酸在三羧酸循环中周而复始一样。",
+      "C": "错误。精氨酸是循环最后一步的底物，不是起点。",
+      "D": "错误。瓜氨酸是鸟氨酸接受氨基甲酰基后的中间产物。",
+      "E": "错误。精氨酸代琥珀酸是瓜氨酸与天冬氨酸缩合的中间产物。"
+    }
+  },
+  {
+    "id": "A59",
+    "type": "A",
+    "num": "59",
+    "q": "在体内氨中毒发生的根本原因是",
+    "options": {
+      "A": "肠道吸收氨过多",
+      "B": "氨基酸在体内分解代谢加强",
+      "C": "肝功能损伤、合成尿素障碍",
+      "D": "肾功能衰竭排出障碍",
+      "E": "合成谷氨酰胺减少"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "高血氨症与氨中毒"
+    ],
+    "explanations": {
+      "A": "错误。肠道吸收氨增多（如上消化道出血、高蛋白饮食）是常见诱因，但只要肝功能正常就能将其转化为尿素解毒。",
+      "B": "错误。氨基酸分解加强会使产氨增加，但在肝功能正常时一般不会引起氨中毒。",
+      "C": "正确。肝是合成尿素、清除血氨的主要器官，严重肝功能损伤（如肝硬化、重症肝炎）导致尿素合成障碍，才是高血氨和氨中毒发生的根本原因。",
+      "D": "错误。肾衰竭主要导致尿素氮（BUN）在血中潴留（尿毒症），而非单纯氨中毒的根本原因。",
+      "E": "错误。高血氨时脑内反而会消耗大量 α-酮戊二酸和谷氨酸来代偿性合成谷氨酰胺，导致脑能量代谢障碍。"
+    }
+  },
+  {
+    "id": "A60",
+    "type": "A",
+    "num": "60",
+    "q": "在尿素合成中，能穿出线粒体进入细胞质继续进行反应的物质是",
+    "options": {
+      "A": "鸟氨酸",
+      "B": "瓜氨酸",
+      "C": "精氨酸",
+      "D": "氨基甲酰磷酸",
+      "E": "精氨酸代琥珀酸"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "尿素循环",
+      "亚细胞定位"
+    ],
+    "explanations": {
+      "A": "错误。鸟氨酸是从细胞质进入线粒体（穿入），与瓜氨酸的跨膜方向相反。",
+      "B": "正确。在线粒体基质中，鸟氨酸与氨基甲酰磷酸结合生成瓜氨酸后，瓜氨酸通过线粒体内膜转运体穿出线粒体进入细胞质，再与天冬氨酸缩合。",
+      "C": "错误。精氨酸一直在细胞质中生成并水解，不从线粒体穿出。",
+      "D": "错误。氨基甲酰磷酸在线粒体内合成后就地与鸟氨酸反应，不穿出线粒体。",
+      "E": "错误。精氨酸代琥珀酸在细胞质中生成并裂解，不进入线粒体。"
+    }
+  },
+  {
+    "id": "A61",
+    "type": "A",
+    "num": "61",
+    "q": "鸟氨酸循环的作用是",
+    "options": {
+      "A": "合成 ATP",
+      "B": "脱去氨基",
+      "C": "合成非必需氨基酸",
+      "D": "协助氨基酸的吸收",
+      "E": "合成尿素"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "尿素循环",
+      "生理意义"
+    ],
+    "explanations": {
+      "A": "错误。鸟氨酸循环不仅不合成 ATP，每合成 1 分子尿素反而要消耗 3 分子 ATP（4 个高能磷酸键）。",
+      "B": "错误。氨基酸脱去氨基主要通过联合脱氨基作用完成，鸟氨酸循环处理的是已经脱下来的氨。",
+      "C": "错误。合成非必需氨基酸主要依靠转氨基作用等途径。",
+      "D": "错误。协助氨基酸吸收的是 Na⁺ 协同转运和 γ-谷氨酰基循环。",
+      "E": "正确。鸟氨酸循环又称尿素循环，其核心生理作用是将有毒的氨转化为无毒、易溶于水的尿素，经肾排出体外，防止氨中毒。"
+    }
+  },
+  {
+    "id": "A62",
+    "type": "A",
+    "num": "62",
+    "q": "L-谷氨酸脱氢酶的别构激活剂是",
+    "options": {
+      "A": "ATP",
+      "B": "UTP",
+      "C": "ADP",
+      "D": "NADH",
+      "E": "NADPH"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "L-谷氨酸脱氢酶",
+      "酶的别构调节"
+    ],
+    "explanations": {
+      "A": "错误。ATP 代表细胞能量充足，是 L-谷氨酸脱氢酶的别构抑制剂（不需要再分解氨基酸供能）。",
+      "B": "错误。UTP 不是该酶的别构激活剂。",
+      "C": "正确。ADP（和 GDP）增多代表细胞能量不足，会别构激活 L-谷氨酸脱氢酶，促进谷氨酸氧化脱氨产生 α-酮戊二酸进入三羧酸循环产能。",
+      "D": "错误。NADH 是该反应的还原型产物，高浓度时会抑制反应，不是激活剂。",
+      "E": "错误。NADPH 同样是产物，高浓度时抑制氧化脱氨方向。"
+    }
+  },
+  {
+    "id": "A63",
+    "type": "A",
+    "num": "63",
+    "q": "下列疾病中，能导致血天冬氨酸转氨酶活性明显上升的是",
+    "options": {
+      "A": "心肌梗死",
+      "B": "急性胰腺炎",
+      "C": "肾炎",
+      "D": "肠黏膜细胞坏死",
+      "E": "脑动脉血栓"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "转氨酶临床意义",
+      "AST"
+    ],
+    "explanations": {
+      "A": "正确。天冬氨酸转氨酶（AST，又称谷草转氨酶 GOT）在心肌细胞中活性最高；发生心肌梗死时，心肌细胞坏死破裂，大量 AST 释放入血导致血清 AST 明显升高。",
+      "B": "错误。急性胰腺炎最具特征性升高的血清酶是淀粉酶和脂肪酶，而非 AST。",
+      "C": "错误。肾炎一般不引起血清 AST 显著升高。",
+      "D": "错误。肠黏膜中 AST 含量远低于心肌和肝。",
+      "E": "错误。脑组织中 AST 活性较低，且有血脑屏障，脑动脉血栓不是血清 AST 明显上升的典型原因。"
+    }
+  },
+  {
+    "id": "A64",
+    "type": "A",
+    "num": "64",
+    "q": "除了三羧酸循环外，Krebs 还提出了",
+    "options": {
+      "A": "柠檬酸-丙酮酸循环",
+      "B": "葡萄糖-丙氨酸循环",
+      "C": "尿素循环",
+      "D": "甲硫氨酸循环",
+      "E": "γ-谷氨酰基循环"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "尿素循环",
+      "生化学史"
+    ],
+    "explanations": {
+      "A": "错误。柠檬酸-丙酮酸循环不是 Krebs 命名的经典循环。",
+      "B": "错误。葡萄糖-丙氨酸循环由 Felig 等人提出，不是 Krebs 提出的。",
+      "C": "正确。1932 年 Hans Krebs 与 Kurt Henseleit 共同发现了尿素循环（又称鸟氨酸循环、Krebs-Henseleit 循环），这是人类历史上发现的第一个代谢循环，比三羧酸循环（1937 年）还早 5 年。",
+      "D": "错误。甲硫氨酸循环不是 Krebs 提出的。",
+      "E": "错误。γ-谷氨酰基循环由 Meister 提出。"
+    }
+  },
+  {
+    "id": "A65",
+    "type": "A",
+    "num": "65",
+    "q": "真核细胞降解外来蛋白质的主要场所是",
+    "options": {
+      "A": "内质网",
+      "B": "高尔基体",
+      "C": "线粒体",
+      "D": "溶酶体",
+      "E": "细胞核"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "细胞内蛋白质降解",
+      "溶酶体途径"
+    ],
+    "explanations": {
+      "A": "错误。内质网主要负责分泌蛋白和膜蛋白的合成、折叠与质量控制，不直接作为外来蛋白的主要降解场所。",
+      "B": "错误。高尔基体负责蛋白质的修饰和分选包装。",
+      "C": "错误。线粒体是细胞产能中心，不负责降解细胞吞入的外来蛋白。",
+      "D": "正确。真核细胞降解蛋白质有两条主要途径：溶酶体途径（不依赖 ATP，主要降解外来蛋白、膜蛋白和长寿命蛋白）和泛素-蛋白酶体途径（依赖 ATP，主要降解短寿命蛋白和异常蛋白）。",
+      "E": "错误。细胞核不是降解外来蛋白质的主要场所。"
+    }
+  },
+  {
+    "id": "A66",
+    "type": "A",
+    "num": "66",
+    "q": "下列关于转氨基的叙述，错误的是",
+    "options": {
+      "A": "有新氨基酸的生成",
+      "B": "需要磷酸吡哆醛",
+      "C": "转出的氨是血氨的主要来源",
+      "D": "反应可逆",
+      "E": "氨基酸脱去氨基生成了相应的 α-酮酸"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "转氨基作用"
+    ],
+    "explanations": {
+      "A": "正确（不符合题意）。接受氨基的 α-酮酸会变成一种新的氨基酸。",
+      "B": "正确（不符合题意）。所有转氨酶都需要磷酸吡哆醛作为辅酶传递氨基。",
+      "C": "错误（符合题意，为本题答案）。转氨基作用并没有释放出游离氨，氨基只是从一种氨基酸转移到了另一种 α-酮酸上，因此它不会直接产生血氨。",
+      "D": "正确（不符合题意）。转氨基反应是可逆的，既参与分解代谢也参与非必需氨基酸的合成。",
+      "E": "正确（不符合题意）。给出氨基的氨基酸会变成对应的 α-酮酸。"
+    }
+  },
+  {
+    "id": "A67",
+    "type": "A",
+    "num": "67",
+    "q": "下列氨基酸的代谢产物可参与胆汁酸形成的是",
+    "options": {
+      "A": "酪氨酸",
+      "B": "半胱氨酸",
+      "C": "赖氨酸",
+      "D": "天冬氨酸",
+      "E": "甲硫氨酸"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "半胱氨酸代谢",
+      "牛磺酸与结合胆汁酸"
+    ],
+    "explanations": {
+      "A": "错误。酪氨酸的代谢产物主要是儿茶酚胺、黑色素、甲状腺激素等，不参与结合胆汁酸形成。",
+      "B": "正确。半胱氨酸经氧化、脱羧生成牛磺酸，牛磺酸在肝内与游离胆汁酸结合生成牛磺胆酸（结合胆汁酸），促进脂类消化吸收。（甘氨酸也可直接与胆汁酸结合，但本题选项中只有半胱氨酸。）",
+      "C": "错误。赖氨酸的代谢产物不参与胆汁酸结合。",
+      "D": "错误。天冬氨酸不参与结合胆汁酸的形成。",
+      "E": "错误。甲硫氨酸不直接生成结合胆汁酸所需的牛磺酸（需先转化为半胱氨酸）。"
+    }
+  },
+  {
+    "id": "A68",
+    "type": "A",
+    "num": "68",
+    "q": "可作为氨基酸氧化酶辅酶的是",
+    "options": {
+      "A": "四氢叶酸",
+      "B": "FMN",
+      "C": "NAD⁺",
+      "D": "NADP⁺",
+      "E": "CoQ"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "氧化脱氨基",
+      "氨基酸氧化酶"
+    ],
+    "explanations": {
+      "A": "错误。四氢叶酸是一碳单位的载体，不是氧化酶的辅酶。",
+      "B": "正确。L-氨基酸氧化酶的辅基（辅酶）是 FMN（黄素单核苷酸），D-氨基酸氧化酶的辅基是 FAD，两者都属于维生素 B₂ 衍生的黄素辅酶。",
+      "C": "错误。NAD⁺ 是 L-谷氨酸脱氢酶的辅酶，而不是氨基酸氧化酶的辅酶。",
+      "D": "错误。NADP⁺ 是 L-谷氨酸脱氢酶的辅酶，不是氨基酸氧化酶的辅酶。",
+      "E": "错误。辅酶 Q（CoQ，泛醌）是线粒体呼吸链中的脂溶性递氢体，不是氨基酸氧化酶的辅酶。"
+    }
+  },
+  {
+    "id": "A69",
+    "type": "A",
+    "num": "69",
+    "q": "不能脱下游离氨的脱氨基方式是",
+    "options": {
+      "A": "氧化脱氨基作用",
+      "B": "转氨基作用",
+      "C": "联合脱氨基作用",
+      "D": "嘌呤核苷酸循环",
+      "E": "以上都不是"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "氨基酸脱氨基作用",
+      "转氨基作用"
+    ],
+    "explanations": {
+      "A": "错误。氧化脱氨基作用（如 L-谷氨酸脱氢酶催化）可以直接脱下游离氨（NH₃）。",
+      "B": "正确。转氨基作用只是把氨基从一个氨基酸转移到另一个 α-酮酸上，生成新氨基酸，整个过程没有游离氨释放出来。",
+      "C": "错误。联合脱氨基作用通过转氨基与谷氨酸氧化脱氨基偶联，最终会脱下游离氨。",
+      "D": "错误。嘌呤核苷酸循环是肌肉中的联合脱氨基方式，在腺苷酸脱氨酶催化下会释放游离氨。",
+      "E": "错误。选项 B 明确符合题意。"
+    }
+  },
+  {
+    "id": "A70",
+    "type": "A",
+    "num": "70",
+    "q": "临床上对高血氨患者禁用碱性液灌肠的原因是",
+    "options": {
+      "A": "碱性条件下易形成铵盐排出",
+      "B": "碱性条件下机体代谢会加强",
+      "C": "碱性条件下对肠道损伤过大",
+      "D": "碱性条件下易造成 NH₃ 被肠黏膜细胞吸收",
+      "E": "碱性条件下使转氨酶活性增强"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "高血氨症",
+      "肠道氨吸收与pH关系"
+    ],
+    "explanations": {
+      "A": "错误。恰好相反，酸性条件下氨才容易结合 H⁺ 变成带电的铵盐（NH₄⁺）随粪便排出。",
+      "B": "错误。碱性灌肠液主要影响肠腔内氨的解离形态，而非直接加强全身代谢。",
+      "C": "错误。禁用碱性液（如肥皂水）的核心生化原因不是单纯的物理损伤，而是加重氨吸收。",
+      "D": "正确。肠道中存在 NH₄⁺ ⇌ NH₃ + H⁺ 的平衡：碱性环境下平衡右移，大量生成不带电、脂溶性的游离氨（NH₃），极易透过肠黏膜细胞膜吸收入血，加重高血氨和肝性脑病；因此临床应用弱酸性溶液（如食醋、乳果糖）灌肠。",
+      "E": "错误。灌肠液的酸碱度不直接激活细胞内的转氨酶。"
+    }
+  },
+  {
+    "id": "A71",
+    "type": "A",
+    "num": "71",
+    "q": "泛素的特点错误的是",
+    "options": {
+      "A": "有高度保守的一级结构",
+      "B": "依赖于 ATP 的协助",
+      "C": "与被降解的靶蛋白形成共价连接而使其激活",
+      "D": "广泛存在于原核和真核细胞内",
+      "E": "可降解异常蛋白质"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "细胞内蛋白质降解",
+      "泛素-蛋白酶体途径"
+    ],
+    "explanations": {
+      "A": "正确（不符合题意）。泛素是由 76 个氨基酸组成的小分子蛋白质，在进化上高度保守。",
+      "B": "正确（不符合题意）。泛素化标记靶蛋白以及蛋白酶体降解靶蛋白的过程都依赖 ATP 供能。",
+      "C": "正确（不符合题意）。泛素经 E1、E2、E3 酶促级联与靶蛋白赖氨酸残基形成共价键（多聚泛素化），标记并启动靶蛋白进入蛋白酶体降解。",
+      "D": "错误（符合题意，为本题答案）。泛素广泛存在于“真核细胞”内，而原核细胞（如细菌）中不存在泛素系统。",
+      "E": "正确（不符合题意）。泛素-蛋白酶体途径专门负责选择性降解短寿命蛋白以及折叠错误、受损的异常蛋白质。"
+    }
+  },
+  {
+    "id": "A72",
+    "type": "A",
+    "num": "72",
+    "q": "对高血氨患者的错误处理是",
+    "options": {
+      "A": "低蛋白饮食",
+      "B": "使用碱性利尿剂",
+      "C": "静脉补充葡萄糖",
+      "D": "口服抗生素，抑制肠道细菌",
+      "E": "使用排氨药物"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "高血氨症临床处理"
+    ],
+    "explanations": {
+      "A": "正确（不符合题意）。低蛋白饮食可减少蛋白质在体内及肠道分解产氨，是高血氨患者的基础饮食原则。",
+      "B": "错误（符合题意，为本题答案）。使用碱性利尿剂或导致碱中毒的利尿剂会使血液和尿液偏碱，不利于肾以 NH₄⁺ 形式排氨，且碱中毒促使血中 NH₄⁺ 转化为易透过血脑屏障的 NH₃，加重氨中毒和肝性脑病。",
+      "C": "正确（不符合题意）。静脉补充葡萄糖可提供能量，减少自身组织蛋白质分解产氨，并保护脑能量代谢。",
+      "D": "正确（不符合题意）。口服肠道不吸收的抗生素可抑制肠道产氨细菌生长，减少肠道腐败产氨。",
+      "E": "正确（不符合题意）。使用排氨药物（如谷氨酸盐、精氨酸、门冬氨酸鸟氨酸等）可促进氨的结合或尿素合成，降低血氨。"
+    }
+  },
+  {
+    "id": "A73",
+    "type": "A",
+    "num": "73",
+    "q": "生物合成下列化合物所需要的甲基，哪种不是由 SAM 提供的？",
+    "options": {
+      "A": "肾上腺素",
+      "B": "胆碱",
+      "C": "肉碱",
+      "D": "肌酸",
+      "E": "胸腺嘧啶"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "SAM甲基供体",
+      "一碳单位代谢"
+    ],
+    "explanations": {
+      "A": "错误。去甲肾上腺素接受 SAM 提供的甲基转变为肾上腺素。",
+      "B": "错误。乙醇胺（磷脂酰乙醇胺）接受 SAM 提供的 3 个甲基生成胆碱（磷脂酰胆碱）。",
+      "C": "错误。肉碱（脂肪酸进入线粒体的载体）合成过程中所需的甲基由 SAM 提供。",
+      "D": "错误。胍乙酸接受 SAM 提供的甲基生成肌酸。",
+      "E": "正确。胸腺嘧啶脱氧核苷酸（dTMP）是由 dUMP 甲基化生成的，该甲基由一碳单位载体 N⁵,N¹⁰-亚甲基四氢叶酸直接提供，而不是由 SAM 提供。"
+    }
+  },
+  {
+    "id": "A74",
+    "type": "A",
+    "num": "74",
+    "q": "下列哪一组氨基酸全部是人体必需氨基酸",
+    "options": {
+      "A": "甲硫氨酸、苯丙氨酸、亮氨酸、异亮氨酸",
+      "B": "苯丙氨酸、赖氨酸、甘氨酸、色氨酸",
+      "C": "谷氨酸、丝氨酸、甲硫氨酸、脯氨酸",
+      "D": "亮氨酸、甲硫氨酸、脯氨酸、半胱氨酸",
+      "E": "缬氨酸、酪氨酸、甲硫氨酸、脯氨酸"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "营养必需氨基酸"
+    ],
+    "explanations": {
+      "A": "正确。人体 8 种必需氨基酸为缬氨酸、异亮氨酸、亮氨酸、苯丙氨酸、甲硫氨酸、色氨酸、苏氨酸、赖氨酸，A 组中的 4 种全部在列。",
+      "B": "错误。甘氨酸是非必需氨基酸。",
+      "C": "错误。谷氨酸、丝氨酸、脯氨酸都是非必需氨基酸。",
+      "D": "错误。脯氨酸和半胱氨酸都是非必需氨基酸。",
+      "E": "错误。酪氨酸和脯氨酸都是非必需氨基酸。"
+    }
+  },
+  {
+    "id": "A75",
+    "type": "A",
+    "num": "75",
+    "q": "下列哪种氨基酸可以产生一碳单位",
+    "options": {
+      "A": "脯氨酸",
+      "B": "丝氨酸",
+      "C": "谷氨酸",
+      "D": "苏氨酸",
+      "E": "酪氨酸"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "一碳单位来源"
+    ],
+    "explanations": {
+      "A": "错误。脯氨酸分解代谢不能产生一碳单位。",
+      "B": "正确。丝氨酸在丝氨酸羟甲基转移酶催化下将 β-碳转给四氢叶酸，生成甘氨酸和 N⁵,N¹⁰-亚甲基四氢叶酸，是体内一碳单位最主要的来源。",
+      "C": "错误。谷氨酸分解代谢不能产生一碳单位。",
+      "D": "错误。苏氨酸不能产生一碳单位。",
+      "E": "错误。酪氨酸不能产生一碳单位。"
+    }
+  },
+  {
+    "id": "A2_1",
+    "type": "A",
+    "num": "A2-1",
+    "q": "厌食症患者肌蛋白降解，为肝合成葡萄糖提供糖异生的原料，但下列哪种氨基酸仍留在肌细胞为肌细胞提供能量",
+    "options": {
+      "A": "丙氨酸",
+      "B": "天冬氨酸",
+      "C": "谷氨酸",
+      "D": "亮氨酸",
+      "E": "苏氨酸"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "生糖与生酮氨基酸",
+      "支链氨基酸代谢"
+    ],
+    "explanations": {
+      "A": "丙氨酸是典型的生糖氨基酸，也是肌肉向肝脏运送氨和碳骨架（葡萄糖-丙氨酸循环）的主要形式，会被送往肝脏进行糖异生，而非主要留在肌肉内氧化供能。",
+      "B": "天冬氨酸属于生糖氨基酸，其碳骨架可转变为草酰乙酸，进而参与糖异生生成葡萄糖。",
+      "C": "谷氨酸属于生糖氨基酸，脱氨后生成α-酮戊二酸，可进入三羧酸循环并进一步作为糖异生原料。",
+      "D": "正确。亮氨酸属于纯生酮氨基酸（也是支链氨基酸），不能在肝脏中转变为葡萄糖（不能做糖异生原料），且支链氨基酸主要在骨骼肌等肝外组织中被氧化分解，直接为肌细胞提供能量。",
+      "E": "苏氨酸属于生糖兼生酮氨基酸，其分解产物可进入糖异生途径生成葡萄糖。"
+    }
+  },
+  {
+    "id": "A2_2",
+    "type": "A",
+    "num": "A2-2",
+    "q": "36岁女性素食者被怀疑为维生素B₁₂缺乏，正等待进一步血液检查结果，下列哪一项可能与假设诊断不符",
+    "options": {
+      "A": "同型半胱氨酸水平升高",
+      "B": "成熟红细胞减少",
+      "C": "巨幼红细胞增多",
+      "D": "叶酸水平正常",
+      "E": "苯丙酮酸水平升高"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "甲硫氨酸循环",
+      "一碳单位与维生素B12"
+    ],
+    "explanations": {
+      "A": "与诊断相符。维生素B₁₂是同型半胱氨酸重新甲基化生成甲硫氨酸（甲硫氨酸合酶）的辅酶；缺乏B₁₂时该反应受阻，同型半胱氨酸在血中蓄积升高。",
+      "B": "与诊断相符。维生素B₁₂缺乏会造成四氢叶酸再生障碍（“叶酸陷阱”），导致DNA合成受阻、红细胞分裂成熟障碍，外周血成熟红细胞减少。",
+      "C": "与诊断相符。DNA合成受阻但细胞质仍在发育，导致骨髓中出现大量体积大而未成熟的巨幼红细胞（巨幼红细胞性贫血）。",
+      "D": "与诊断相符。该患者是单纯维生素B₁₂缺乏（素食者极易缺乏动物性食物中的B₁₂），而植物性食物富含叶酸，因此血清叶酸水平可以正常（只是无法再生为有活性的四氢叶酸）。",
+      "E": "正确（与假设诊断不符）。苯丙酮酸水平升高是苯丙酮尿症的特征，由苯丙氨酸羟化酶缺乏引起，与维生素B₁₂缺乏无关。"
+    }
+  },
+  {
+    "id": "A2_3",
+    "type": "A",
+    "num": "A2-3",
+    "q": "新生儿被诊断出苯丙氨酸羟化酶基因缺陷，这类患儿需要在饮食上严格控制，下列哪种营养非必需氨基酸需要在食物中补充",
+    "options": {
+      "A": "丙氨酸",
+      "B": "天冬氨酸",
+      "C": "谷氨酸",
+      "D": "酪氨酸",
+      "E": "甘氨酸"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "苯丙氨酸与酪氨酸代谢",
+      "苯丙酮尿症"
+    ],
+    "explanations": {
+      "A": "丙氨酸可由糖酵解产物丙酮酸经转氨基作用自行合成，不受苯丙氨酸羟化酶缺陷影响。",
+      "B": "天冬氨酸可由三羧酸循环中间产物草酰乙酸经转氨基作用自行合成，无需额外特殊补充。",
+      "C": "谷氨酸可由α-酮戊二酸经转氨基作用自行合成，不受该酶缺陷影响。",
+      "D": "正确。正常人体内酪氨酸是由必需氨基酸苯丙氨酸在苯丙氨酸羟化酶催化下羟化生成的，因此正常人是“非必需氨基酸”；但苯丙酮尿症患儿缺乏此酶，无法自身合成酪氨酸，酪氨酸就变成了必须从食物补充的“条件必需氨基酸”。",
+      "E": "甘氨酸可由丝氨酸等转变生成，与苯丙氨酸羟化酶无关。"
+    }
+  },
+  {
+    "id": "A2_4",
+    "type": "A",
+    "num": "A2-4",
+    "q": "48岁男性患者，既往慢性乙型肝炎8年，肝硬化3年。突然神志不清，伴抽搐2min而入院。入院后检查血氨为112μg/dl。入院诊断：肝性脑病、肝硬化失代偿期、慢性乙型肝炎。给予六合氨基酸静脉注射及补钾等处理。其中六合氨基酸不应包含下列哪种氨基酸",
+    "options": {
+      "A": "L-亮氨酸",
+      "B": "L-酪氨酸",
+      "C": "L-精氨酸",
+      "D": "L-缬氨酸",
+      "E": "L-谷氨酸"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "肝性脑病",
+      "芳香族与支链氨基酸"
+    ],
+    "explanations": {
+      "A": "L-亮氨酸是支链氨基酸。肝性脑病时血中支链氨基酸下降，补充支链氨基酸可与芳香族氨基酸竞争血脑屏障载体，减少假性神经递质生成，因此六合氨基酸中应包含。",
+      "B": "正确（不应包含）。L-酪氨酸是芳香族氨基酸。肝衰竭时芳香族氨基酸在血中大量蓄积并进入大脑，会转变为苯乙醇胺、羟苯乙醇胺等“假性神经递质”，加重肝性脑病，因此绝对不能补充。",
+      "C": "L-精氨酸是鸟氨酸循环的中间产物，补充精氨酸能促进肝脏尿素合成、加速清除血氨，常用于肝性脑病治疗。",
+      "D": "L-缬氨酸属于支链氨基酸，与亮氨酸、异亮氨酸一起有助于纠正肝性脑病时的氨基酸失衡。",
+      "E": "L-谷氨酸可与血中游离氨结合生成无毒的谷氨酰胺，有助于降低血氨（临床常用谷氨酸钠/钾）。"
+    }
+  },
+  {
+    "id": "A2_5",
+    "type": "A",
+    "num": "A2-5",
+    "q": "1947年杰维斯（Jervis）对受试者进行了苯丙氨酸负荷实验，发现正常人肝组织上清液能将苯丙氨酸转变为酪氨酸。但苯丙酮尿症患者的肝组织缺乏这种能力，从而揭示了苯丙酮尿症发病的生化机制是肝苯丙氨酸的代谢障碍。苯丙酮尿症患者缺乏的这种能力主要涉及下列哪种酶",
+    "options": {
+      "A": "苯丙氨酸转氨酶",
+      "B": "苯丙氨酸脱羧酶",
+      "C": "苯丙氨酸羟化酶",
+      "D": "酪氨酸转氨酶",
+      "E": "酪氨酸羟化酶"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "苯丙酮尿症",
+      "芳香族氨基酸代谢"
+    ],
+    "explanations": {
+      "A": "苯丙氨酸转氨酶催化苯丙氨酸转氨基生成苯丙酮酸；苯丙酮尿症患者恰恰是因为主通路受阻，才被迫大量走这条旁路生成苯丙酮酸。",
+      "B": "苯丙氨酸脱羧酶不是催化苯丙氨酸转变为酪氨酸的酶。",
+      "C": "正确。肝脏中的苯丙氨酸羟化酶在四氢生物蝶呤（BH₄）辅助下，给苯丙氨酸的苯环加上一个羟基，使其转变为酪氨酸；该酶先天缺乏即导致苯丙酮尿症（PKU）。",
+      "D": "酪氨酸转氨酶参与酪氨酸进一步分解代谢，不催化苯丙氨酸转变为酪氨酸。",
+      "E": "酪氨酸羟化酶催化酪氨酸转变为多巴（合成多巴胺和肾上腺素的限速酶），而非苯丙氨酸转变为酪氨酸。"
+    }
+  },
+  {
+    "id": "A2_6",
+    "type": "A",
+    "num": "A2-6",
+    "q": "患儿，男性，1岁，发育明显低于同龄人，生长迟缓，毛发浅淡色，汗液和尿液均散发出难闻的鼠尿味。患儿最可能的诊断是",
+    "options": {
+      "A": "侏儒症",
+      "B": "白癜风",
+      "C": "苯丙酮尿症",
+      "D": "尿黑酸尿症",
+      "E": "白化病"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "苯丙酮尿症",
+      "临床生化诊断"
+    ],
+    "explanations": {
+      "A": "侏儒症主要是生长激素缺乏导致的身材矮小，智力通常正常，且不会出现鼠尿味尿液和毛发浅淡。",
+      "B": "白癜风是后天局部皮肤黑素细胞破坏引起的白斑，无智力/生长迟缓及鼠尿味。",
+      "C": "正确。苯丙酮尿症（PKU）因苯丙氨酸羟化酶缺乏，苯丙氨酸大量蓄积并经旁路生成苯丙酮酸、苯乙酸等，使尿液和汗液散发特殊的“鼠尿味”；同时高浓度苯丙氨酸损害大脑发育（智力/生长迟缓）并抑制黑色素合成（毛发皮肤色浅）。",
+      "D": "尿黑酸尿症因尿黑酸氧化酶缺乏引起，特征是尿液放置氧化后变黑，无鼠尿味和智力障碍。",
+      "E": "白化病是酪氨酸酶缺乏导致黑色素无法合成，仅表现为皮肤毛发白化、畏光，智力发育正常，无鼠尿味。"
+    }
+  },
+  {
+    "id": "A2_7",
+    "type": "A",
+    "num": "A2-7",
+    "q": "一名2个月女婴血清中苯丙氨酸、苯丙酮酸水平升高、皮肤颜色苍白，诊断为苯丙酮尿症。下列哪项检测与该病一致",
+    "options": {
+      "A": "血清尿黑酸水平升高",
+      "B": "血清磷酸吡哆醛水平升高",
+      "C": "维生素B₁₂缺乏",
+      "D": "患儿尿布散发新鲜枫糖浆气味",
+      "E": "苯丙氨酸羟化酶活性仅为正常人的2%"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "苯丙酮尿症",
+      "遗传代谢病鉴别"
+    ],
+    "explanations": {
+      "A": "血清和尿液中尿黑酸升高是尿黑酸尿症（缺乏尿黑酸氧化酶）的表现，不是苯丙酮尿症。",
+      "B": "磷酸吡哆醛（维生素B₆活性形式）是转氨酶和脱羧酶的辅酶，苯丙酮尿症不会导致血清磷酸吡哆醛升高。",
+      "C": "维生素B₁₂缺乏导致巨幼红细胞性贫血和高同型半胱氨酸血症，与苯丙酮尿症无关。",
+      "D": "尿液散发枫糖浆气味是“枫糖尿病”（支链α-酮酸脱氢酶缺乏）的特征，而苯丙酮尿症的尿液气味是鼠尿味（霉臭味）。",
+      "E": "正确。经典型苯丙酮尿症的根本病因是肝脏苯丙氨酸羟化酶基因突变，导致该酶活性极度降低（常不足正常人的2%～5%）。"
+    }
+  },
+  {
+    "id": "A2_8",
+    "type": "A",
+    "num": "A2-8",
+    "q": "机体需要而又不能自身合成的氨基酸必须由食物提供，而对于大部分非必需氨基酸来说，其合成的碳骨架的最终来源是",
+    "options": {
+      "A": "葡萄糖",
+      "B": "脂肪酸",
+      "C": "核苷酸",
+      "D": "甘油",
+      "E": "胆固醇"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "非必需氨基酸的合成",
+      "糖代谢与氨基酸代谢联系"
+    ],
+    "explanations": {
+      "A": "正确。人体内大部分非必需氨基酸的碳骨架（对应的α-酮酸，如丙酮酸→丙氨酸、草酰乙酸→天冬氨酸、α-酮戊二酸→谷氨酸、3-磷酸甘油酸→丝氨酸）均直接来自葡萄糖的糖酵解或三羧酸循环中间产物。",
+      "B": "脂肪酸分解产生乙酰CoA，在人体内不能净转化为草酰乙酸等三羧酸循环中间产物，因此不能作为大多数非必需氨基酸碳骨架的净来源。",
+      "C": "核苷酸的合成反而需要氨基酸（如甘氨酸、谷氨酰胺、天冬氨酸）提供原料，而非核苷酸提供氨基酸碳骨架。",
+      "D": "甘油在体内含量远不如葡萄糖，仅是脂解的少量副产物，不是非必需氨基酸碳骨架的主要最终来源。",
+      "E": "胆固醇在人体内不能被彻底分解为小分子碳骨架用于合成氨基酸。"
+    }
+  },
+  {
+    "id": "A2_9",
+    "type": "A",
+    "num": "A2-9",
+    "q": "多巴胺是一种重要的神经递质，帕金森病患者多巴胺生成减少。治疗帕金森病时，患者可服用有利于多巴代谢的化合物，这种化合物是",
+    "options": {
+      "A": "磷酸吡哆醛",
+      "B": "生物素",
+      "C": "维生素B₁",
+      "D": "维生素B₂",
+      "E": "维生素PP"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "氨基酸脱羧基作用",
+      "多巴胺合成",
+      "辅酶"
+    ],
+    "explanations": {
+      "A": "正确。多巴转变为多巴胺的反应由多巴脱羧酶催化，而几乎所有氨基酸脱羧酶的辅酶都是磷酸吡哆醛（维生素B₆的活性形式），因此它有利于多巴脱羧生成多巴胺。",
+      "B": "生物素是羧化酶（加CO₂）的辅酶，不参与多巴的脱羧反应。",
+      "C": "维生素B₁（TPP）是α-酮酸氧化脱羧酶（如丙酮酸脱氢酶）和转酮醇酶的辅酶，不参与氨基酸直接脱羧。",
+      "D": "维生素B₂组成FAD/FMN，主要参与氧化还原递氢反应，不是脱羧酶的辅酶。",
+      "E": "维生素PP（烟酸/烟酰胺）组成NAD⁺/NADP⁺，主要参与脱氢反应，不直接催化多巴脱羧。"
+    }
+  },
+  {
+    "id": "A2_10",
+    "type": "A",
+    "num": "A2-10",
+    "q": "γ-氨基丁酸是中枢神经系统抑制性神经递质，对中枢神经有抑制作用。在生物体内γ-氨基丁酸由下列哪种氨基酸脱羧生成",
+    "options": {
+      "A": "酪氨酸",
+      "B": "组氨酸",
+      "C": "谷氨酸",
+      "D": "苯丙氨酸",
+      "E": "色氨酸"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "氨基酸脱羧基作用",
+      "γ-氨基丁酸"
+    ],
+    "explanations": {
+      "A": "酪氨酸经羟化生成多巴，再脱羧生成多巴胺，进而生成去甲肾上腺素和肾上腺素，不生成γ-氨基丁酸。",
+      "B": "组氨酸脱羧生成组胺（与过敏、胃酸分泌有关），不是γ-氨基丁酸。",
+      "C": "正确。脑组织中谷氨酸在谷氨酸脱羧酶（辅酶为磷酸吡哆醛）催化下脱去α-羧基，生成γ-氨基丁酸（GABA），这是大脑最重要的抑制性神经递质。",
+      "D": "苯丙氨酸主要羟化生成酪氨酸，不直接脱羧生成GABA。",
+      "E": "色氨酸经羟化和脱羧生成5-羟色胺（血清素），不是GABA。"
+    }
+  },
+  {
+    "id": "A2_11",
+    "type": "A",
+    "num": "A2-11",
+    "q": "组胺在体内分布广泛，具有重要生理功能。组氨酸在体内通过下列哪种作用生成组胺",
+    "options": {
+      "A": "还原作用",
+      "B": "羟化作用",
+      "C": "转氨基作用",
+      "D": "脱羧基作用",
+      "E": "水化作用"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "氨基酸脱羧基作用",
+      "组胺"
+    ],
+    "explanations": {
+      "A": "还原作用是加氢或得电子，不能将氨基酸变成胺类物质。",
+      "B": "羟化作用是引入羟基（-OH），组氨酸变组胺不需要引入羟基。",
+      "C": "转氨基作用是把氨基转移给α-酮酸，会去掉氨基变成酮酸，而不是生成保留氨基的胺类。",
+      "D": "正确。组氨酸在组氨酸脱羧酶（辅酶为磷酸吡哆醛）的催化下，脱去一个羧基（释放CO₂），直接生成具有强烈舒张血管和促胃酸分泌作用的组胺。",
+      "E": "水化作用是加成一分子水，不生成组胺。"
+    }
+  },
+  {
+    "id": "A2_12",
+    "type": "A",
+    "num": "A2-12",
+    "q": "白化症的患者黑色素合成障碍，皮肤、毛发等发白。白化症的发生是因为缺乏下列哪种酶",
+    "options": {
+      "A": "酪氨酸转氨酶",
+      "B": "酪氨酸酶",
+      "C": "苯丙氨酸羟化酶",
+      "D": "尿黑酸氧化酶",
+      "E": "苯丙氨酸转氨酶"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "酪氨酸代谢",
+      "白化病"
+    ],
+    "explanations": {
+      "A": "酪氨酸转氨酶催化酪氨酸分解代谢的第一步，缺乏它会导致酪氨酸血症，而非白化病。",
+      "B": "正确。皮肤和毛囊的黑素细胞中，酪氨酸在酪氨酸酶（含铜的酶）催化下经多巴、多巴醌等步骤合成黑色素；先天性缺乏酪氨酸酶即引起白化病（白化症）。",
+      "C": "苯丙氨酸羟化酶缺乏导致的是苯丙酮尿症（PKU），虽然患儿毛发也偏浅，但不是典型的白化症病因。",
+      "D": "尿黑酸氧化酶缺乏导致的是尿黑酸尿症（尿液变黑），不是白化症。",
+      "E": "苯丙氨酸转氨酶与黑色素合成无关。"
+    }
+  },
+  {
+    "id": "A2_13",
+    "type": "A",
+    "num": "A2-13",
+    "q": "现已证实，一氧化碳作为一种重要的信号转导分子，参与体内多种病理生理过程，如神经传导、血压调控、平滑肌舒张等。人体内能在一氧化氮合酶催化下产生一氧化碳的氨基酸是",
+    "options": {
+      "A": "谷氨酸",
+      "B": "鸟氨酸",
+      "C": "瓜氨酸",
+      "D": "精氨酸",
+      "E": "氨基甲酰磷酸"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "精氨酸代谢",
+      "一氧化氮的生成"
+    ],
+    "explanations": {
+      "A": "谷氨酸可脱羧生成GABA或参与转氨、合成谷氨酰胺，不能作为一氧化氮合酶（NOS）的底物。",
+      "B": "鸟氨酸是尿素循环的中间产物，也是多胺的前体，不是一氧化氮合酶的直接底物。",
+      "C": "瓜氨酸是精氨酸在一氧化氮合酶催化下产生一氧化氮（NO）后的产物，而不是底物。",
+      "D": "正确（注：原题干中“一氧化碳”为原书印刷笔误，实际指一氧化氮 NO）。人体内L-精氨酸在一氧化氮合酶（NOS）催化下，消耗O₂和NADPH，生成瓜氨酸和一氧化氮（NO），NO能舒张血管平滑肌、调控血压和参与神经传导。",
+      "E": "氨基甲酰磷酸是尿素循环和嘧啶合成的原料，不是一氧化氮合酶的底物。"
+    }
+  },
+  {
+    "id": "A2_14",
+    "type": "A",
+    "num": "A2-14",
+    "q": "将几种营养价值较低的蛋白质混合食用，彼此间营养必需氨基酸可以得到互相补充，从而提高蛋白质的营养价值。豆类和谷类食物的互补氨基酸是",
+    "options": {
+      "A": "赖氨酸和酪氨酸",
+      "B": "赖氨酸和丙氨酸",
+      "C": "赖氨酸和甘氨酸",
+      "D": "赖氨酸和谷氨酸",
+      "E": "赖氨酸和色氨酸"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "蛋白质营养价值",
+      "蛋白质的互补作用"
+    ],
+    "explanations": {
+      "A": "酪氨酸属于营养非必需氨基酸，蛋白质互补作用强调的是“必需氨基酸”的互相补充。",
+      "B": "丙氨酸属于营养非必需氨基酸，人体可自行合成，不属于互补的核心氨基酸。",
+      "C": "甘氨酸属于营养非必需氨基酸，人体可自行合成。",
+      "D": "谷氨酸属于营养非必需氨基酸，在动植物蛋白中普遍丰富。",
+      "E": "正确。赖氨酸和色氨酸都是人体营养必需氨基酸。谷类蛋白质通常缺乏赖氨酸但富含色氨酸（及甲硫氨酸），而豆类蛋白质富含赖氨酸但色氨酸（及甲硫氨酸）相对较少，二者混合食用正好实现必需氨基酸互补。"
+    }
+  },
+  {
+    "id": "A2_15",
+    "type": "A",
+    "num": "A2-15",
+    "q": "凡生长旺盛的组织如癌瘤组织等，多胺的含量都有所增加。目前临床上把测定患者血或尿中多胺的水平作为肿瘤辅助诊断及观察病情变化的生化指标之一。下列哪种氨基酸在体内经脱羧基作用可以产生多胺",
+    "options": {
+      "A": "半胱氨酸",
+      "B": "组氨酸",
+      "C": "色氨酸",
+      "D": "鸟氨酸",
+      "E": "谷氨酸"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "氨基酸脱羧基作用",
+      "多胺的合成"
+    ],
+    "explanations": {
+      "A": "半胱氨酸氧化脱羧生成的是牛磺酸（参与结合胆汁酸的生成），不是多胺。",
+      "B": "组氨酸脱羧生成组胺，不是多胺。",
+      "C": "色氨酸经羟化和脱羧生成5-羟色胺，不是多胺。",
+      "D": "正确。鸟氨酸在鸟氨酸脱羧酶（ODC）催化下脱羧生成腐胺，腐胺再与脱羧的S-腺苷甲硫氨酸（SAM）结合依次生成精脒和精胺，三者统称为多胺，能促进DNA复制与细胞增殖。",
+      "E": "谷氨酸脱羧生成抑制性神经递质γ-氨基丁酸（GABA），不是多胺。"
+    }
+  },
+  {
+    "id": "A2_16",
+    "type": "A",
+    "num": "A2-16",
+    "q": "在体内，α-酮酸可以转变成糖或脂质。营养学研究发现，用不同的氨基酸饲养人工造成糖尿病的犬时，某些氨基酸可使葡萄糖及酮体的排出同时增加。下列哪一种氨基酸既能转变成糖又能转变成酮体",
+    "options": {
+      "A": "丙氨酸",
+      "B": "羟脯氨酸",
+      "C": "丝氨酸",
+      "D": "苯丙氨酸",
+      "E": "亮氨酸"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "生糖兼生酮氨基酸",
+      "α-酮酸代谢"
+    ],
+    "explanations": {
+      "A": "丙氨酸脱氨生成丙酮酸，只能转变成葡萄糖，属于纯生糖氨基酸。",
+      "B": "羟脯氨酸（及脯氨酸）分解后进入生糖途径，属于生糖氨基酸。",
+      "C": "丝氨酸可转变为丙酮酸，属于纯生糖氨基酸。",
+      "D": "正确。人体内生糖兼生酮氨基酸有5种（口诀“一本落色酥”：异亮氨酸、苯丙氨酸、酪氨酸、色氨酸、苏氨酸）。苯丙氨酸分解时同时产生延胡索酸（可生糖）和乙酰乙酸（酮体），因此既能生糖又能生酮。",
+      "E": "亮氨酸（与赖氨酸）是仅有的两种纯生酮氨基酸，只能转变成酮体，不能转变成葡萄糖。"
+    }
+  },
+  {
+    "id": "A2_17",
+    "type": "A",
+    "num": "A2-17",
+    "q": "5-羟色胺在体内分布广泛，神经组织、胃肠、血小板、乳腺细胞等都可以生成5-羟色胺。下列哪一种物质是5-羟色胺的前体物质",
+    "options": {
+      "A": "丝氨酸",
+      "B": "胆碱",
+      "C": "色氨酸",
+      "D": "胆固醇",
+      "E": "组氨酸"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "色氨酸代谢",
+      "5-羟色胺"
+    ],
+    "explanations": {
+      "A": "丝氨酸主要参与磷脂（磷脂酰丝氨酸）、胆碱及一碳单位的生成，不是5-羟色胺的前体。",
+      "B": "胆碱是乙酰胆碱和卵磷脂（磷脂酰胆碱）的前体，与5-羟色胺无关。",
+      "C": "正确。色氨酸先在色氨酸羟化酶催化下生成5-羟色氨酸，再经脱羧酶催化脱羧生成5-羟色胺（5-HT，又称血清素），具有调节情绪、睡眠及收缩血管等作用。",
+      "D": "胆固醇是类固醇激素、胆汁酸和维生素D的前体，不是5-羟色胺的前体。",
+      "E": "组氨酸脱羧生成的是组胺，而不是5-羟色胺。"
+    }
+  },
+  {
+    "id": "A2_18",
+    "type": "A",
+    "num": "A2-18",
+    "q": "饥饿时机体糖异生作用增强。下列哪种物质在饥饿时不被用做糖异生原料",
+    "options": {
+      "A": "乳酸",
+      "B": "甘油",
+      "C": "丙氨酸",
+      "D": "亮氨酸",
+      "E": "苏氨酸"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "糖异生原料",
+      "纯生酮氨基酸"
+    ],
+    "explanations": {
+      "A": "乳酸经乳酸脱氢酶氧化为丙酮酸，是饥饿和运动时最主要的糖异生原料之一（乳酸循环）。",
+      "B": "甘油来自脂肪分解，可磷酸化并氧化为磷酸二羟丙酮，直接进入糖异生途径生成葡萄糖。",
+      "C": "丙氨酸是重要的生糖氨基酸，经转氨生成丙酮酸后参与糖异生（葡萄糖-丙氨酸循环）。",
+      "D": "正确。亮氨酸是纯生酮氨基酸，其分解最终生成乙酰CoA和乙酰乙酸，在人体内无法净转化为葡萄糖，因此不能作为糖异生原料。",
+      "E": "苏氨酸是生糖兼生酮氨基酸，其分解产物中有一部分可用于糖异生。"
+    }
+  },
+  {
+    "id": "A2_19",
+    "type": "A",
+    "num": "A2-19",
+    "q": "1932年，德国科学家Hans Krebs和Kurt Henseleit提出了鸟氨酸循环学说。这是第一条被发现的循环代谢途径。关于鸟氨酸循环的描述，错误的是",
+    "options": {
+      "A": "氨基甲酰磷酸合成所需的酶存在于肝线粒体",
+      "B": "尿素由精氨酸水解而得",
+      "C": "循环只在肝线粒体中进行",
+      "D": "每合成1分子尿素需消耗4个高能磷酸键",
+      "E": "循环中生成的瓜氨酸不参与天然蛋白质的合成"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "鸟氨酸循环",
+      "尿素合成"
+    ],
+    "explanations": {
+      "A": "描述正确。催化尿素合成第一步的氨基甲酰磷酸合成酶Ⅰ（CPS-Ⅰ）位于肝细胞线粒体基质中。",
+      "B": "描述正确。鸟氨酸循环的最后一步是精氨酸在精氨酸酶催化下水解，生成1分子尿素和1分子鸟氨酸。",
+      "C": "正确（该项描述错误）。鸟氨酸循环跨越两个细胞区室：前两步（合成氨基甲酰磷酸和瓜氨酸）在肝细胞线粒体中进行，后三步（合成精氨酸代琥珀酸、裂解生成精氨酸、精氨酸水解生成尿素）在胞质中进行，并非“只在线粒体中进行”。",
+      "D": "描述正确。合成1分子尿素消耗3分子ATP：CPS-Ⅰ消耗2分子ATP（2个高能磷酸键），精氨酸代琥珀酸合成酶消耗1分子ATP生成AMP+PPi（相当于2个高能磷酸键），共消耗4个高能磷酸键。",
+      "E": "描述正确。瓜氨酸和鸟氨酸虽然都是氨基酸，但它们没有对应的遗传密码子，属于非编码氨基酸，不参与天然蛋白质的合成。"
+    }
+  },
+  {
+    "id": "A2_20",
+    "type": "A",
+    "num": "A2-20",
+    "q": "用亮氨酸喂养实验性糖尿病犬时，哪种物质从尿中排出增多？",
+    "options": {
+      "A": "乳酸",
+      "B": "葡萄糖",
+      "C": "酮体",
+      "D": "脂肪",
+      "E": "非必需氨基酸"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "生酮氨基酸",
+      "亮氨酸代谢"
+    ],
+    "explanations": {
+      "A": "亮氨酸分解不产生丙酮酸，因此不会使尿中乳酸排出明显增多。",
+      "B": "亮氨酸是纯生酮氨基酸，不能转变为葡萄糖，因此不会使糖尿病犬的尿糖增加。",
+      "C": "正确。历史上正是通过给实验性糖尿病犬喂食不同氨基酸来区分生糖与生酮氨基酸的：亮氨酸是纯生酮氨基酸，分解产生乙酰CoA和乙酰乙酸（酮体），导致尿中酮体排出显著增多。",
+      "D": "脂肪不溶于水，正常或糖尿病动物尿中不会因喂食亮氨酸而排出大量脂肪。",
+      "E": "亮氨酸的碳骨架主要分解为酮体，不会使尿中非必需氨基酸排出增多。"
+    }
+  },
+  {
+    "id": "B1",
+    "type": "A",
+    "subType": "B",
+    "num": "B1",
+    "groupLabel": "B型题（1～4题共用备选答案：氨的代谢）",
+    "q": "体内氨的主要来源是",
+    "options": {
+      "A": "谷氨酰胺",
+      "B": "氨基酸",
+      "C": "尿素",
+      "D": "组胺",
+      "E": "一碳单位"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "氨的来源"
+    ],
+    "explanations": {
+      "A": "谷氨酰胺水解是肾小管上皮细胞分泌氨的主要来源，但不是全身氨的最主要来源。",
+      "B": "正确。各组织中氨基酸经脱氨基作用（特别是联合脱氨基）产生的氨，是人体内氨的最主要来源。",
+      "C": "尿素是氨在肝脏解毒后的主要排出形式；虽然少量尿素弥散入肠道可被细菌尿素酶分解产氨，但不是体内氨的主要来源。",
+      "D": "组胺是组氨酸脱羧的产物，分解时虽可产生极少量氨，但远非主要来源。",
+      "E": "一碳单位是不含游离氨的含碳有机基团，不是氨的来源。"
+    }
+  },
+  {
+    "id": "B2",
+    "type": "A",
+    "subType": "B",
+    "num": "B2",
+    "groupLabel": "B型题（1～4题共用备选答案：氨的代谢）",
+    "q": "肾分泌的氨主要是来自",
+    "options": {
+      "A": "谷氨酰胺",
+      "B": "氨基酸",
+      "C": "尿素",
+      "D": "组胺",
+      "E": "一碳单位"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "肾脏泌氨",
+      "谷氨酰胺"
+    ],
+    "explanations": {
+      "A": "正确。血液中的谷氨酰胺运抵肾脏后，在肾小管上皮细胞的谷氨酰胺酶催化下水解生成谷氨酸和氨，所产的氨分泌到肾小管腔中与H⁺结合成NH₄⁺随尿排出（助于排酸保碱）。",
+      "B": "一般氨基酸脱氨是全身组织氨的主要来源，但肾小管分泌的氨特指主要来自谷氨酰胺的水解。",
+      "C": "肾脏负责直接排泄尿素，不会把尿素分解成氨。",
+      "D": "组胺不是肾脏分泌氨的主要来源。",
+      "E": "一碳单位与肾脏分泌氨无关。"
+    }
+  },
+  {
+    "id": "B3",
+    "type": "A",
+    "subType": "B",
+    "num": "B3",
+    "groupLabel": "B型题（1～4题共用备选答案：氨的代谢）",
+    "q": "氨在血液中的运输形式有",
+    "options": {
+      "A": "谷氨酰胺",
+      "B": "氨基酸",
+      "C": "尿素",
+      "D": "组胺",
+      "E": "一碳单位"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "氨的转运",
+      "谷氨酰胺"
+    ],
+    "explanations": {
+      "A": "正确。游离氨有毒，不能直接大量在血液中运输；脑、肌肉等组织把氨与谷氨酸合成无毒的谷氨酰胺（以及肌肉的丙氨酸），经血液运往肝或肾处理。",
+      "B": "并非所有氨基酸都承担运氨任务，主要运输形式特指谷氨酰胺和丙氨酸，本题备选项中最准确的是谷氨酰胺。",
+      "C": "尿素是肝脏解毒氨后的终产物，经血液运往肾脏排泄，不属于“氨的运输形式”。",
+      "D": "组胺是血管活性胺，不承担氨的运输。",
+      "E": "一碳单位用于核酸合成，与氨的运输无关。"
+    }
+  },
+  {
+    "id": "B4",
+    "type": "A",
+    "subType": "B",
+    "num": "B4",
+    "groupLabel": "B型题（1～4题共用备选答案：氨的代谢）",
+    "q": "氨的主要排出形式是",
+    "options": {
+      "A": "谷氨酰胺",
+      "B": "氨基酸",
+      "C": "尿素",
+      "D": "组胺",
+      "E": "一碳单位"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "氨的去路",
+      "尿素"
+    ],
+    "explanations": {
+      "A": "谷氨酰胺是氨的储存和运输形式，不是主要排出体外的形式。",
+      "B": "氨基酸是体内宝贵的营养物质，正常人尿中几乎不排泄游离氨基酸。",
+      "C": "正确。人体内绝大部分氨在肝脏通过鸟氨酸循环合成为中性、无毒、水溶性的尿素，经肾脏随尿排出体外。",
+      "D": "组胺是生物活性物质，不是氨的排出形式。",
+      "E": "一碳单位是体内合成原料，不是氨的排出形式。"
+    }
+  },
+  {
+    "id": "B5",
+    "type": "A",
+    "subType": "B",
+    "num": "B5",
+    "groupLabel": "B型题（5～7题共用备选答案：氨基酸脱羧产物）",
+    "q": "谷氨酸脱羧生成",
+    "options": {
+      "A": "5-羟色胺",
+      "B": "多胺",
+      "C": "γ-氨基丁酸",
+      "D": "组胺",
+      "E": "牛磺酸"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "氨基酸脱羧基作用",
+      "γ-氨基丁酸"
+    ],
+    "explanations": {
+      "A": "5-羟色胺由色氨酸经羟化和脱羧生成。",
+      "B": "多胺（腐胺、精脒、精胺）由鸟氨酸脱羧起始生成。",
+      "C": "正确。谷氨酸在谷氨酸脱羧酶催化下脱去α-羧基，生成中枢神经系统抑制性神经递质γ-氨基丁酸（GABA）。",
+      "D": "组胺由组氨酸脱羧生成。",
+      "E": "牛磺酸由半胱氨酸先氧化再脱羧生成。"
+    }
+  },
+  {
+    "id": "B6",
+    "type": "A",
+    "subType": "B",
+    "num": "B6",
+    "groupLabel": "B型题（5～7题共用备选答案：氨基酸脱羧产物）",
+    "q": "组氨酸脱羧生成",
+    "options": {
+      "A": "5-羟色胺",
+      "B": "多胺",
+      "C": "γ-氨基丁酸",
+      "D": "组胺",
+      "E": "牛磺酸"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "氨基酸脱羧基作用",
+      "组胺"
+    ],
+    "explanations": {
+      "A": "5-羟色胺由色氨酸羟化脱羧生成。",
+      "B": "多胺由鸟氨酸脱羧起始生成。",
+      "C": "γ-氨基丁酸由谷氨酸脱羧生成。",
+      "D": "正确。组氨酸在组氨酸脱羧酶催化下脱羧生成组胺，组胺能扩张毛细血管、增加通透性并刺激胃酸分泌。",
+      "E": "牛磺酸由半胱氨酸氧化脱羧生成。"
+    }
+  },
+  {
+    "id": "B7",
+    "type": "A",
+    "subType": "B",
+    "num": "B7",
+    "groupLabel": "B型题（5～7题共用备选答案：氨基酸脱羧产物）",
+    "q": "色氨酸羟化脱羧生成",
+    "options": {
+      "A": "5-羟色胺",
+      "B": "多胺",
+      "C": "γ-氨基丁酸",
+      "D": "组胺",
+      "E": "牛磺酸"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "氨基酸脱羧基作用",
+      "5-羟色胺"
+    ],
+    "explanations": {
+      "A": "正确。色氨酸先羟化为5-羟色氨酸，再脱羧生成5-羟色胺（5-HT），在神经系统和血管中发挥重要调节作用。",
+      "B": "多胺由鸟氨酸脱羧起始生成。",
+      "C": "γ-氨基丁酸由谷氨酸脱羧生成。",
+      "D": "组胺由组氨酸直接脱羧生成。",
+      "E": "牛磺酸由半胱氨酸氧化脱羧生成。"
+    }
+  },
+  {
+    "id": "B8",
+    "type": "A",
+    "subType": "B",
+    "num": "B8",
+    "groupLabel": "B型题（8～11题共用备选答案：氨基酸相关代谢循环）",
+    "q": "参与氨的转运的是",
+    "options": {
+      "A": "葡萄糖-丙氨酸循环",
+      "B": "甲硫氨酸循环",
+      "C": "三羧酸循环",
+      "D": "鸟氨酸循环",
+      "E": "γ-谷氨酰基循环"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "葡萄糖-丙氨酸循环",
+      "氨的转运"
+    ],
+    "explanations": {
+      "A": "正确。肌肉中氨基酸脱下的氨交给丙酮酸生成丙氨酸，经血液运至肝脏脱氨合成尿素，同时丙酮酸异生为葡萄糖运回肌肉，实现了氨从肌肉到肝的安全转运。",
+      "B": "甲硫氨酸循环负责提供活性甲基（SAM）和再生甲硫氨酸，不负责运氨。",
+      "C": "三羧酸循环是三大营养物质彻底氧化产能的共同通路，不负责组织间氨的转运。",
+      "D": "鸟氨酸循环在肝脏中将氨合成为尿素，是氨的解毒途径而非血液转运途径。",
+      "E": "γ-谷氨酰基循环参与氨基酸的跨膜转运（吸收），而非氨的转运。"
+    }
+  },
+  {
+    "id": "B9",
+    "type": "A",
+    "subType": "B",
+    "num": "B9",
+    "groupLabel": "B型题（8～11题共用备选答案：氨基酸相关代谢循环）",
+    "q": "参与氨基酸转运的是",
+    "options": {
+      "A": "葡萄糖-丙氨酸循环",
+      "B": "甲硫氨酸循环",
+      "C": "三羧酸循环",
+      "D": "鸟氨酸循环",
+      "E": "γ-谷氨酰基循环"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "γ-谷氨酰基循环",
+      "氨基酸吸收"
+    ],
+    "explanations": {
+      "A": "葡萄糖-丙氨酸循环负责将肌肉中的氨转运到肝脏，并为肌肉提供葡萄糖。",
+      "B": "甲硫氨酸循环参与甲基转移与一碳单位代谢。",
+      "C": "三羧酸循环是细胞内氧化产能的核心循环。",
+      "D": "鸟氨酸循环负责在肝脏合成尿素以解除氨毒。",
+      "E": "正确。γ-谷氨酰基循环利用谷胱甘肽（GSH）和膜上的γ-谷氨酰基转移酶，将细胞外的氨基酸转运进入细胞内（在小肠黏膜和肾小管细胞中尤为活跃）。"
+    }
+  },
+  {
+    "id": "B10",
+    "type": "A",
+    "subType": "B",
+    "num": "B10",
+    "groupLabel": "B型题（8～11题共用备选答案：氨基酸相关代谢循环）",
+    "q": "参与尿素合成的是",
+    "options": {
+      "A": "葡萄糖-丙氨酸循环",
+      "B": "甲硫氨酸循环",
+      "C": "三羧酸循环",
+      "D": "鸟氨酸循环",
+      "E": "γ-谷氨酰基循环"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "鸟氨酸循环",
+      "尿素合成"
+    ],
+    "explanations": {
+      "A": "葡萄糖-丙氨酸循环只是把氨运到肝脏，本身不是合成尿素的循环。",
+      "B": "甲硫氨酸循环负责甲基供给。",
+      "C": "三羧酸循环通过延胡索酸和天冬氨酸与尿素循环相偶联，但不直接合成尿素。",
+      "D": "正确。鸟氨酸循环又称尿素循环，是在肝脏中把有毒的氨转变为无毒尿素的循环代谢途径。",
+      "E": "γ-谷氨酰基循环负责氨基酸跨膜转运。"
+    }
+  },
+  {
+    "id": "B11",
+    "type": "A",
+    "subType": "B",
+    "num": "B11",
+    "groupLabel": "B型题（8～11题共用备选答案：氨基酸相关代谢循环）",
+    "q": "参与生成SAM提供甲基的是",
+    "options": {
+      "A": "葡萄糖-丙氨酸循环",
+      "B": "甲硫氨酸循环",
+      "C": "三羧酸循环",
+      "D": "鸟氨酸循环",
+      "E": "γ-谷氨酰基循环"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "甲硫氨酸循环",
+      "SAM"
+    ],
+    "explanations": {
+      "A": "葡萄糖-丙氨酸循环用于肌肉与肝脏之间运氨和供糖。",
+      "B": "正确。在甲硫氨酸循环中，甲硫氨酸与ATP反应活化生成S-腺苷甲硫氨酸（SAM），SAM是体内最主要的直接甲基供体，供出甲基后经同型半胱氨酸再甲基化再生甲硫氨酸。",
+      "C": "三羧酸循环用于氧化供能，不生成SAM。",
+      "D": "鸟氨酸循环用于合成尿素，不生成SAM。",
+      "E": "γ-谷氨酰基循环用于氨基酸跨膜转运。"
+    }
+  },
+  {
+    "id": "B12",
+    "type": "A",
+    "subType": "B",
+    "num": "B12",
+    "groupLabel": "B型题（12～16题共用备选答案：个别氨基酸代谢）",
+    "q": "参与肌酸合成的是",
+    "options": {
+      "A": "丝氨酸",
+      "B": "谷氨酸",
+      "C": "酪氨酸",
+      "D": "瓜氨酸",
+      "E": "甘氨酸"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "肌酸合成",
+      "甘氨酸代谢"
+    ],
+    "explanations": {
+      "A": "丝氨酸可转变为胆碱、半胱氨酸或提供一碳单位，不直接作为肌酸的碳氮骨架原料。",
+      "B": "谷氨酸参与谷胱甘肽、谷氨酰胺、GABA合成，不直接参与肌酸合成。",
+      "C": "酪氨酸用于合成儿茶酚胺、甲状腺激素和黑色素。",
+      "D": "瓜氨酸是尿素循环的中间产物，不参与肌酸合成。",
+      "E": "正确。肌酸的合成需要三种氨基酸：甘氨酸（提供骨架）、精氨酸（提供脒基）和甲硫氨酸/SAM（提供甲基），在肾和肝中完成合成。"
+    }
+  },
+  {
+    "id": "B13",
+    "type": "A",
+    "subType": "B",
+    "num": "B13",
+    "groupLabel": "B型题（12～16题共用备选答案：个别氨基酸代谢）",
+    "q": "分解代谢生成α-酮戊二酸的是",
+    "options": {
+      "A": "丝氨酸",
+      "B": "谷氨酸",
+      "C": "酪氨酸",
+      "D": "瓜氨酸",
+      "E": "甘氨酸"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "谷氨酸代谢",
+      "α-酮酸"
+    ],
+    "explanations": {
+      "A": "丝氨酸经脱水脱氨生成的是丙酮酸，不是α-酮戊二酸。",
+      "B": "正确。谷氨酸经L-谷氨酸脱氢酶氧化脱氨基（或转氨基）后，直接生成对应的α-酮酸——α-酮戊二酸（5碳酮酸）。",
+      "C": "酪氨酸分解代谢最终生成延胡索酸和乙酰乙酸。",
+      "D": "瓜氨酸是尿素循环中间产物，不直接分解生成α-酮戊二酸。",
+      "E": "甘氨酸（2碳）分子太小，不能直接分解生成5碳的α-酮戊二酸。"
+    }
+  },
+  {
+    "id": "B14",
+    "type": "A",
+    "subType": "B",
+    "num": "B14",
+    "groupLabel": "B型题（12～16题共用备选答案：个别氨基酸代谢）",
+    "q": "可在体内转变成胆碱的是",
+    "options": {
+      "A": "丝氨酸",
+      "B": "谷氨酸",
+      "C": "酪氨酸",
+      "D": "瓜氨酸",
+      "E": "甘氨酸"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "丝氨酸代谢",
+      "胆碱合成"
+    ],
+    "explanations": {
+      "A": "正确。丝氨酸经脱羧生成乙醇胺，乙醇胺再接受SAM提供的3个甲基甲基化后，即可转变成胆碱（用于合成卵磷脂和乙酰胆碱）。",
+      "B": "谷氨酸不能在体内转变成胆碱。",
+      "C": "酪氨酸用于合成黑色素和儿茶酚胺类激素，不转变成胆碱。",
+      "D": "瓜氨酸是尿素循环中间产物，不转变成胆碱。",
+      "E": "甘氨酸虽可与丝氨酸互变，但直接脱羧并甲基化生成胆碱的前体是丝氨酸。"
+    }
+  },
+  {
+    "id": "B15",
+    "type": "A",
+    "subType": "B",
+    "num": "B15",
+    "groupLabel": "B型题（12～16题共用备选答案：个别氨基酸代谢）",
+    "q": "可在体内合成黑色素的是",
+    "options": {
+      "A": "丝氨酸",
+      "B": "谷氨酸",
+      "C": "酪氨酸",
+      "D": "瓜氨酸",
+      "E": "甘氨酸"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "酪氨酸代谢",
+      "黑色素"
+    ],
+    "explanations": {
+      "A": "丝氨酸与黑色素合成无关。",
+      "B": "谷氨酸与黑色素合成无关。",
+      "C": "正确。黑素细胞中的酪氨酸在酪氨酸酶催化下羟化为多巴，再氧化为多巴醌，经一系列聚合反应最终生成黑色素。",
+      "D": "瓜氨酸不参与黑色素合成。",
+      "E": "甘氨酸不参与黑色素合成。"
+    }
+  },
+  {
+    "id": "B16",
+    "type": "A",
+    "subType": "B",
+    "num": "B16",
+    "groupLabel": "B型题（12～16题共用备选答案：个别氨基酸代谢）",
+    "q": "可在尿素合成过程中生成的是",
+    "options": {
+      "A": "丝氨酸",
+      "B": "谷氨酸",
+      "C": "酪氨酸",
+      "D": "瓜氨酸",
+      "E": "甘氨酸"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "尿素循环",
+      "瓜氨酸"
+    ],
+    "explanations": {
+      "A": "丝氨酸不是尿素循环的中间产物。",
+      "B": "谷氨酸可为尿素循环提供氨或合成N-乙酰谷氨酸（激活剂），但不是循环本身生成的中间产物。",
+      "C": "酪氨酸不参与尿素循环。",
+      "D": "正确。在肝线粒体中，鸟氨酸与氨基甲酰磷酸在鸟氨酸氨基甲酰转移酶催化下缩合生成瓜氨酸，是尿素循环的关键中间产物。",
+      "E": "甘氨酸不是尿素循环的中间产物。"
+    }
+  },
+  {
+    "id": "B17",
+    "type": "A",
+    "subType": "B",
+    "num": "B17",
+    "groupLabel": "B型题（17～21题共用备选答案：氨基酸代谢反应类型）",
+    "q": "发生还原作用的是",
+    "options": {
+      "A": "二氢叶酸→四氢叶酸",
+      "B": "多巴→多巴胺",
+      "C": "去甲肾上腺素→肾上腺素",
+      "D": "苯丙氨酸→苯丙酮酸",
+      "E": "苯丙氨酸→酪氨酸"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "四氢叶酸的生成",
+      "反应类型"
+    ],
+    "explanations": {
+      "A": "正确。二氢叶酸在二氢叶酸还原酶催化下，由NADPH供氢被还原（加氢）生成有活性的四氢叶酸（FH₄）。",
+      "B": "多巴转变为多巴胺是脱去一个羧基（CO₂），属于脱羧基作用。",
+      "C": "去甲肾上腺素接受SAM的甲基变为肾上腺素，属于甲基化作用。",
+      "D": "苯丙氨酸脱去氨基变成苯丙酮酸，属于转氨基作用。",
+      "E": "苯丙氨酸的苯环上加一个羟基变成酪氨酸，属于羟化作用。"
+    }
+  },
+  {
+    "id": "B18",
+    "type": "A",
+    "subType": "B",
+    "num": "B18",
+    "groupLabel": "B型题（17～21题共用备选答案：氨基酸代谢反应类型）",
+    "q": "发生转氨基作用的是",
+    "options": {
+      "A": "二氢叶酸→四氢叶酸",
+      "B": "多巴→多巴胺",
+      "C": "去甲肾上腺素→肾上腺素",
+      "D": "苯丙氨酸→苯丙酮酸",
+      "E": "苯丙氨酸→酪氨酸"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "转氨基作用",
+      "苯丙氨酸代谢"
+    ],
+    "explanations": {
+      "A": "二氢叶酸→四氢叶酸是加氢的还原反应。",
+      "B": "多巴→多巴胺是脱羧基反应。",
+      "C": "去甲肾上腺素→肾上腺素是甲基化反应。",
+      "D": "正确。氨基酸的氨基转移给α-酮酸后变成相应的α-酮酸，苯丙氨酸经转氨基作用即生成苯丙酮酸（苯丙酮尿症时此旁路显著增强）。",
+      "E": "苯丙氨酸→酪氨酸是羟化反应。"
+    }
+  },
+  {
+    "id": "B19",
+    "type": "A",
+    "subType": "B",
+    "num": "B19",
+    "groupLabel": "B型题（17～21题共用备选答案：氨基酸代谢反应类型）",
+    "q": "发生脱羧基作用的是",
+    "options": {
+      "A": "二氢叶酸→四氢叶酸",
+      "B": "多巴→多巴胺",
+      "C": "去甲肾上腺素→肾上腺素",
+      "D": "苯丙氨酸→苯丙酮酸",
+      "E": "苯丙氨酸→酪氨酸"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "脱羧基作用",
+      "多巴胺"
+    ],
+    "explanations": {
+      "A": "二氢叶酸→四氢叶酸是还原反应。",
+      "B": "正确。多巴在多巴脱羧酶（辅酶为磷酸吡哆醛）催化下脱去羧基（释放CO₂），生成神经递质多巴胺。",
+      "C": "去甲肾上腺素→肾上腺素是甲基化反应。",
+      "D": "苯丙氨酸→苯丙酮酸是转氨基反应。",
+      "E": "苯丙氨酸→酪氨酸是羟化反应。"
+    }
+  },
+  {
+    "id": "B20",
+    "type": "A",
+    "subType": "B",
+    "num": "B20",
+    "groupLabel": "B型题（17～21题共用备选答案：氨基酸代谢反应类型）",
+    "q": "发生羟化作用的是",
+    "options": {
+      "A": "二氢叶酸→四氢叶酸",
+      "B": "多巴→多巴胺",
+      "C": "去甲肾上腺素→肾上腺素",
+      "D": "苯丙氨酸→苯丙酮酸",
+      "E": "苯丙氨酸→酪氨酸"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "羟化作用",
+      "苯丙氨酸羟化酶"
+    ],
+    "explanations": {
+      "A": "二氢叶酸→四氢叶酸是还原反应。",
+      "B": "多巴→多巴胺是脱羧基反应。",
+      "C": "去甲肾上腺素→肾上腺素是甲基化反应。",
+      "D": "苯丙氨酸→苯丙酮酸是转氨基反应。",
+      "E": "正确。苯丙氨酸在苯丙氨酸羟化酶催化下，苯环对位引入一个羟基（-OH）转变为酪氨酸，属于典型的羟化作用。"
+    }
+  },
+  {
+    "id": "B21",
+    "type": "A",
+    "subType": "B",
+    "num": "B21",
+    "groupLabel": "B型题（17～21题共用备选答案：氨基酸代谢反应类型）",
+    "q": "发生甲基化作用的是",
+    "options": {
+      "A": "二氢叶酸→四氢叶酸",
+      "B": "多巴→多巴胺",
+      "C": "去甲肾上腺素→肾上腺素",
+      "D": "苯丙氨酸→苯丙酮酸",
+      "E": "苯丙氨酸→酪氨酸"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "甲基化作用",
+      "儿茶酚胺合成"
+    ],
+    "explanations": {
+      "A": "二氢叶酸→四氢叶酸是还原反应。",
+      "B": "多巴→多巴胺是脱羧基反应。",
+      "C": "正确。肾上腺髓质中，去甲肾上腺素在苯乙醇胺-N-甲基转移酶催化下，接受SAM提供的甲基（-CH₃），发生甲基化生成肾上腺素。",
+      "D": "苯丙氨酸→苯丙酮酸是转氨基反应。",
+      "E": "苯丙氨酸→酪氨酸是羟化反应。"
+    }
+  },
+  {
+    "id": "X1",
+    "type": "X",
+    "num": "X1",
+    "q": "一碳单位的主要存在形式有",
+    "options": {
+      "A": "—CH=",
+      "B": "—CHO",
+      "C": "CO₂",
+      "D": "—CH=NH",
+      "E": "—CH₃"
+    },
+    "ans": [
+      "A",
+      "B",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "一碳单位"
+    ],
+    "explanations": {
+      "A": "正确。—CH=（甲炔基/次甲基）是一碳单位的主要存在形式之一。",
+      "B": "正确。—CHO（甲酰基）是一碳单位的主要存在形式之一，参与嘌呤合成。",
+      "C": "错误。CO₂虽然只含一个碳原子，但它属于无机物（氧化终产物），不能由四氢叶酸携带，因此不属于一碳单位。",
+      "D": "正确。—CH=NH（亚氨甲基）由组氨酸分解产生，是一碳单位的主要存在形式之一。",
+      "E": "正确。—CH₃（甲基）是一碳单位的主要存在形式之一（此外还有—CH₂—甲烯基）。"
+    }
+  },
+  {
+    "id": "X2",
+    "type": "X",
+    "num": "X2",
+    "q": "下列氨基酸中，不属于必需氨基酸的有",
+    "options": {
+      "A": "甘氨酸",
+      "B": "脯氨酸",
+      "C": "苏氨酸",
+      "D": "亮氨酸",
+      "E": "色氨酸"
+    },
+    "ans": [
+      "A",
+      "B"
+    ],
+    "topics": [
+      "营养必需氨基酸"
+    ],
+    "explanations": {
+      "A": "正确（非必需氨基酸）。甘氨酸可在体内由丝氨酸等自行合成，不必依赖食物提供。",
+      "B": "正确（非必需氨基酸）。脯氨酸可在体内由谷氨酸转变合成，属于非必需氨基酸。",
+      "C": "错误。苏氨酸是人体8种营养必需氨基酸之一（口诀：甲携来一本亮色书——甲硫、缬、赖、异亮、苯丙、亮、色、苏）。",
+      "D": "错误。亮氨酸是人体8种营养必需氨基酸之一。",
+      "E": "错误。色氨酸是人体8种营养必需氨基酸之一。"
+    }
+  },
+  {
+    "id": "X3",
+    "type": "X",
+    "num": "X3",
+    "q": "甘氨酸可作为下列哪些物质合成的原料",
+    "options": {
+      "A": "多胺",
+      "B": "肌酸",
+      "C": "嘌呤碱基",
+      "D": "嘧啶碱基",
+      "E": "一碳单位"
+    },
+    "ans": [
+      "B",
+      "C",
+      "E"
+    ],
+    "topics": [
+      "甘氨酸代谢"
+    ],
+    "explanations": {
+      "A": "错误。多胺（腐胺、精脒、精胺）的合成原料是鸟氨酸和SAM（甲硫氨酸），不需要甘氨酸。",
+      "B": "正确。肌酸由甘氨酸、精氨酸和SAM（提供甲基）共同合成，甘氨酸提供其核心碳氮骨架。",
+      "C": "正确。嘌呤环从头合成时，甘氨酸完整地提供了嘌呤环上的C4、C5和N7原子。",
+      "D": "错误。嘧啶环从头合成的原料是天冬氨酸、谷氨酰胺和CO₂，不需要甘氨酸。",
+      "E": "正确。甘氨酸在甘氨酸裂解系统催化下可产生N⁵,N¹⁰-甲烯四氢叶酸，是一碳单位的重要来源之一（此外甘氨酸还参与血红素、谷胱甘肽、结合胆汁酸的合成）。"
+    }
+  },
+  {
+    "id": "X4",
+    "type": "X",
+    "num": "X4",
+    "q": "四氢叶酸中与一碳单位运载有关的氮原子是",
+    "options": {
+      "A": "N²",
+      "B": "N⁵",
+      "C": "N⁸",
+      "D": "N¹⁰",
+      "E": "N¹²"
+    },
+    "ans": [
+      "B",
+      "D"
+    ],
+    "topics": [
+      "一碳单位",
+      "四氢叶酸"
+    ],
+    "explanations": {
+      "A": "错误。N²原子不参与一碳单位的结合与运载。",
+      "B": "正确。四氢叶酸（FH₄）分子中的N⁵原子可结合甲基、甲酰基、亚氨甲基，或与N¹⁰共同桥接甲烯基/甲炔基。",
+      "C": "错误。N⁸原子不参与一碳单位的结合。",
+      "D": "正确。四氢叶酸分子中的N¹⁰原子可结合甲酰基，或与N⁵共同携带甲烯基（N⁵,N¹⁰-CH₂-FH₄）和甲炔基（N⁵,N¹⁰=CH-FH₄）。",
+      "E": "错误。四氢叶酸中不存在参与运载一碳单位的N¹²位点。"
+    }
+  },
+  {
+    "id": "X5",
+    "type": "X",
+    "num": "X5",
+    "q": "在鸟氨酸循环中，需要消耗ATP的反应有",
+    "options": {
+      "A": "瓜氨酸的合成",
+      "B": "氨基甲酰磷酸的合成",
+      "C": "精氨酸代琥珀酸裂解",
+      "D": "精氨酸水解",
+      "E": "精氨酸代琥珀酸的生成"
+    },
+    "ans": [
+      "B",
+      "E"
+    ],
+    "topics": [
+      "鸟氨酸循环",
+      "尿素合成耗能"
+    ],
+    "explanations": {
+      "A": "错误。鸟氨酸与氨基甲酰磷酸缩合生成瓜氨酸时，利用氨基甲酰磷酸本身的高能键，不额外消耗ATP。",
+      "B": "正确。NH₃、CO₂和H₂O在氨基甲酰磷酸合成酶Ⅰ催化下合成氨基甲酰磷酸，消耗2分子ATP（2个高能磷酸键）。",
+      "C": "错误。精氨酸代琥珀酸裂解为精氨酸和延胡索酸，属于非耗能的裂解反应。",
+      "D": "错误。精氨酸水解为尿素和鸟氨酸只需加水，不消耗ATP。",
+      "E": "正确。瓜氨酸与天冬氨酸在精氨酸代琥珀酸合成酶催化下生成精氨酸代琥珀酸，消耗1分子ATP（水解为AMP和PPi，相当于2个高能磷酸键）。"
+    }
+  },
+  {
+    "id": "X6",
+    "type": "X",
+    "num": "X6",
+    "q": "酪氨酸在体内能转变生成",
+    "options": {
+      "A": "苯丙氨酸",
+      "B": "黑色素",
+      "C": "延胡索酸",
+      "D": "乙酰乙酸",
+      "E": "多巴胺"
+    },
+    "ans": [
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "酪氨酸代谢"
+    ],
+    "explanations": {
+      "A": "错误。苯丙氨酸羟化生成酪氨酸是不可逆反应，因此酪氨酸绝不能逆转生成苯丙氨酸（这也是苯丙氨酸是必需氨基酸的原因）。",
+      "B": "正确。酪氨酸在黑素细胞中经酪氨酸酶催化可合成黑色素。",
+      "C": "正确。酪氨酸分解代谢最终生成延胡索酸和乙酰乙酸，延胡索酸可进入三羧酸循环或糖异生（故酪氨酸能生糖）。",
+      "D": "正确。酪氨酸分解的另一终产物是乙酰乙酸（酮体），因此酪氨酸属于生糖兼生酮氨基酸。",
+      "E": "正确。酪氨酸经酪氨酸羟化酶生成多巴，再脱羧生成多巴胺（进而生成去甲肾上腺素和肾上腺素）。"
+    }
+  },
+  {
+    "id": "X7",
+    "type": "X",
+    "num": "X7",
+    "q": "尿素循环中间产物有",
+    "options": {
+      "A": "瓜氨酸",
+      "B": "精氨酸",
+      "C": "鸟氨酸",
+      "D": "组氨酸",
+      "E": "琥珀酸"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C"
+    ],
+    "topics": [
+      "鸟氨酸循环",
+      "尿素循环中间产物"
+    ],
+    "explanations": {
+      "A": "正确。瓜氨酸是鸟氨酸与氨基甲酰磷酸缩合生成的循环中间产物。",
+      "B": "正确。精氨酸由精氨酸代琥珀酸裂解产生，水解后释放尿素并再生鸟氨酸。",
+      "C": "正确。鸟氨酸是尿素循环的起点也是终点，是核心载体中间产物。",
+      "D": "错误。组氨酸不参与尿素循环。",
+      "E": "错误。尿素循环中的中间产物是“精氨酸代琥珀酸”，裂解后释放的是“延胡索酸”，而非琥珀酸。"
+    }
+  },
+  {
+    "id": "X8",
+    "type": "X",
+    "num": "X8",
+    "q": "氨在血液中主要是以哪些形式转运的",
+    "options": {
+      "A": "丙氨酸",
+      "B": "丙酮酸",
+      "C": "乳酸",
+      "D": "谷氨酰胺",
+      "E": "酮体"
+    },
+    "ans": [
+      "A",
+      "D"
+    ],
+    "topics": [
+      "氨的转运",
+      "丙氨酸与谷氨酰胺"
+    ],
+    "explanations": {
+      "A": "正确。肌肉中产生的氨通过葡萄糖-丙氨酸循环，以无毒的丙氨酸形式经血液运往肝脏处理。",
+      "B": "错误。丙酮酸不含氮原子，无法携带氨。",
+      "C": "错误。乳酸不含氮原子，是肌肉糖酵解产物，不运载氨。",
+      "D": "正确。脑、肌肉等外周组织中产生的氨可与谷氨酸合成无毒的谷氨酰胺，经血液运往肝脏（合成尿素）或肾脏（泌氨排酸）。",
+      "E": "错误。酮体是脂肪酸氧化的中间产物，不含氮原子，不转运氨。"
+    }
+  }
+];
+
+const BLANKS = [];
+
+const TERMS = [
+  {
+    "t": "营养必需氨基酸",
+    "a": "指机体需要而又不能自身合成，必须由食物提供的氨基酸。人体营养必需氨基酸有8种：缬氨酸、异亮氨酸、亮氨酸、苯丙氨酸、甲硫氨酸、色氨酸、苏氨酸、赖氨酸。"
+  },
+  {
+    "t": "氮平衡",
+    "a": "指摄入食物的含氮量与排泄物（尿与粪）中含氮量之间的关系，可以反映体内蛋白质代谢的概况。人体氮平衡有3种情况，即氮的总平衡、氮的正平衡及氮的负平衡。"
+  },
+  {
+    "t": "转氨基作用",
+    "a": "在转氨酶的催化下，一种氨基酸上的氨基转移到α-酮酸上，结果是原来的氨基酸脱去氨基生成了相应的α-酮酸，而原来的α-酮酸则转变成相应的氨基酸。"
+  },
+  {
+    "t": "尿素循环",
+    "a": "也称鸟氨酸循环，是将含氮化合物分解产生的氨经过一系列反应转变成尿素的过程，有解除氨毒的作用。"
+  },
+  {
+    "t": "一碳单位",
+    "a": "指某些氨基酸在分解代谢过程中产生的含有一个碳原子的有机基团。主要包括甲基、甲烯基、甲炔基、甲酰基、亚氨甲基等。"
+  },
+  {
+    "t": "蛋白质的腐败作用",
+    "a": "指肠道细菌对肠道中未被消化的蛋白质及未被吸收的氨基酸的分解作用。腐败作用的产物大多数对机体有害，也有小部分产物对人体具有一定的营养作用。"
+  },
+  {
+    "t": "泛素",
+    "a": "是由76个氨基酸残基组成的高度保守的小分子蛋白质，广泛存在于真核细胞。通过共价键与被选择降解的靶蛋白连接，使靶蛋白带上泛素标记，引发降解过程。"
+  },
+  {
+    "t": "联合脱氨基作用",
+    "a": "α-氨基酸先与α-酮戊二酸进行转氨基作用，生成相应的α-酮酸及L-谷氨酸，然后L-谷氨酸在L-谷氨酸脱氢酶作用下，经氧化脱氨基作用生成α-酮戊二酸并释放出游离的氨，即转氨基作用与L-谷氨酸氧化脱氨基作用偶联实现氨基酸的脱氨基作用，称为转氨脱氨作用，又称联合脱氨基作用。"
+  },
+  {
+    "t": "葡萄糖-丙氨酸循环",
+    "a": "肌肉中的氨基酸经转氨基作用将氨基转给丙酮酸，生成丙氨酸，丙氨酸经血液运送到肝。在肝中，丙氨酸通过脱氨基作用生成丙酮酸和氨。氨用于合成尿素，丙酮酸则沿糖异生途径生成葡萄糖。葡萄糖由血液运送到肌肉组织，通过糖酵解途径转变成丙酮酸，后者再接受氨基而生成丙氨酸。如此，丙氨酸和葡萄糖在肌肉和肝之间反复进行氨的转运，称为葡萄糖-丙氨酸循环。"
+  },
+  {
+    "t": "高血氨症",
+    "a": "肝功能受损害或尿素合成相关酶存在遗传性缺陷时，尿素合成发生障碍，使血氨浓度升高，称为高血氨症。"
+  },
+  {
+    "t": "甲硫氨酸循环",
+    "a": "指甲硫氨酸活化生成SAM，给机体提供甲基后转变为S-腺苷同型半胱氨酸，后者脱去腺苷生成同型半胱氨酸，再接受N⁵—CH₃—FH₄上的甲基重新生成甲硫氨酸的循环过程，称为甲硫氨酸循环。"
+  }
+];
+
+const ESSAYS = [
+  {
+    "q": "简述体内氨的来源与去路。",
+    "a": "体内氨的来源：①氨基酸脱氨及胺类物质分解产生的氨。氨基酸脱氨基作用产生的氨是体内氨的主要来源。②肠道吸收的氨，包括肠道细菌腐败作用及尿素分解产生的氨。③肾小管上皮细胞分泌的氨。肾小管上皮细胞分泌的氨主要来自谷氨酰胺的水解。\n体内氨的去路：①合成尿素。肝能把有毒的氨转变成无毒的尿素，然后经肾排出体外，这是体内氨的主要代谢去路。②合成谷氨酰胺。③合成非必需氨基酸及其他含氮化合物。④形成铵盐从肾排出体外。"
+  },
+  {
+    "q": "什么是鸟氨酸循环？有何生物学意义？",
+    "a": "鸟氨酸循环即尿素循环，是将含氮化合物分解产生的氨经过一系列反应转变成尿素的过程。\n生物学意义：把有毒的氨转变为中性、无毒、易溶于水的尿素，经肾排出体外（即解除氨毒）。尿素合成障碍可引起高血氨症与氨中毒。"
+  },
+  {
+    "q": "为什么说转氨基反应在氨基酸合成和降解过程中都起重要作用？",
+    "a": "①在氨基酸合成过程中，转氨基反应是营养非必需氨基酸合成的重要途径，可以通过转氨酶的催化作用，α-酮酸接受来自谷氨酸的氨基而形成相应的氨基酸。\n②在氨基酸的分解过程中，氨基酸可以先经转氨基作用把氨基酸上的氨基转移到α-酮戊二酸上形成谷氨酸，谷氨酸在谷氨酸脱氢酶的作用下脱去氨基。"
+  },
+  {
+    "q": "简述一碳单位的概念、载体形式和主要功能。",
+    "a": "概念：某些氨基酸在分解代谢过程中产生的含有一个碳原子的有机基团，称为一碳单位，又称一碳基团。主要包括甲基（—CH₃）、甲烯基（亚甲基，—CH₂—）、甲炔基（次甲基，—CH=）、甲酰基（—CHO）、亚氨甲基（—CH=NH）等。\n载体形式：四氢叶酸是一碳单位的载体形式。\n主要功能：一碳单位在核酸的生物合成中具有重要作用，可作为嘌呤和嘧啶的合成原料。一碳单位代谢是氨基酸代谢与核苷酸代谢相互联系的重要途径。"
+  },
+  {
+    "q": "氨基酸脱氨基后生成的α-酮酸的代谢途径有哪些？",
+    "a": "氨基酸脱氨基后生成的α-酮酸的代谢途径：①可被彻底氧化分解并提供能量；②经氨基化生成营养非必需氨基酸；③可转变成糖或脂质。在体内可以转变成糖的氨基酸称为生糖氨基酸；能转变成酮体的氨基酸称为生酮氨基酸；既能转变成糖又能转变成酮体的氨基酸称为生糖兼生酮氨基酸。"
+  },
+  {
+    "q": "何谓葡萄糖-丙氨酸循环？有何生理意义？",
+    "a": "①肌肉中的氨基酸经转氨基作用将氨基转给丙酮酸，生成丙氨酸，丙氨酸经血液运送到肝。在肝中，丙氨酸通过脱氨基作用生成丙酮酸和氨。氨用于合成尿素，丙酮酸则沿糖异生途径生成葡萄糖。葡萄糖由血液运送到肌肉组织，通过糖酵解途径转变成丙酮酸，后者再接受氨基而生成丙氨酸。如此，丙氨酸和葡萄糖在肌肉和肝之间反复进行氨的转运，称为葡萄糖-丙氨酸循环。\n②生理意义：通过这个循环，使肌肉中的氨以无毒的丙氨酸形式运往肝，同时，肝又为肌肉提供了葡萄糖。"
+  },
+  {
+    "q": "如果你的饮食中富含丙氨酸但缺乏天冬氨酸，那么能否看到缺乏天冬氨酸的症状呢？请解释。",
+    "a": "看不到缺乏天冬氨酸的症状。因为富含丙氨酸，丙氨酸经转氨可生成丙酮酸，丙酮酸经羧化又可生成草酰乙酸，后者经转氨就可生成天冬氨酸。"
+  },
+  {
+    "q": "试述谷氨酸代谢可生成哪些物质？",
+    "a": "谷氨酸代谢可生成：①谷氨酸是编码氨基酸，参与蛋白质合成；②经谷氨酸脱氢酶催化生成α-酮戊二酸和游离氨；③经谷氨酰胺合成酶催化生成谷氨酰胺；④经脱羧酶催化生成γ-氨基丁酸和CO₂；⑤其他，如经糖异生合成葡萄糖、经转氨酶催化合成非必需氨基酸、可提供氨参与尿素合成等。"
+  },
+  {
+    "q": "简述谷氨酰胺的运氨作用及其生理意义。",
+    "a": "①谷氨酰胺的运氨作用：谷氨酰胺将氨从脑和肌肉等组织运往肝或肾。脑和肌肉等组织中，氨与谷氨酸在谷氨酰胺合成酶的催化下生成谷氨酰胺，并由血液运送到肝或肾。而肝、肾组织中存在的谷氨酰胺酶可将谷氨酰胺水解成谷氨酸和氨。\n②生理意义：谷氨酰胺既是氨的解毒产物，也是氨的储存及运输形式。"
+  },
+  {
+    "q": "【分析论述题】试述丙氨酸在体内彻底分解生成CO₂、H₂O和ATP的主要代谢途径。",
+    "a": "丙氨酸在体内分解代谢的主要代谢途径包括：①经脱氨基作用生成丙酮酸；②丙酮酸转变为乙酰CoA；③乙酰CoA经三羧酸循环生成CO₂及NADH和FADH₂；④NADH和FADH₂经氧化磷酸化作用将其中的氢氧化为H₂O的同时产生ATP。"
+  },
+  {
+    "q": "【分析论述题】说明叶酸、维生素B₁₂缺乏导致巨幼红细胞性贫血的生化机制。",
+    "a": "①四氢叶酸是一碳单位的载体。一碳单位在核酸的生物合成中具有重要作用，可作为嘌呤、嘧啶的合成原料。叶酸缺乏，会使四氢叶酸合成受阻，导致嘌呤、嘧啶的合成减少，进而影响核酸与蛋白质的合成及细胞的增殖，影响红细胞的发育和成熟，造成巨幼红细胞性贫血。\n②维生素B₁₂是N⁵—CH₃—FH₄转甲基酶的辅酶。维生素B₁₂缺乏时，N⁵—CH₃—FH₄上的甲基不能转移，会影响四氢叶酸的再生，使一碳单位代谢障碍，同样引起巨幼红细胞性贫血。"
+  },
+  {
+    "q": "【分析论述题】病例：患者于某年6月12日凌晨5:00出现意识丧失。体检：中度昏迷，稍偏瘦，皮肤偏黑，肝未触及，无瘫痪征，心电检测无异常，头颅CT检查无异常。立即使用甘露醇250ml静脉滴注及输液，3h后清醒。醒后检查其记忆力、判断力、计算力等均正常。追问病史，反复发作性昏迷已有半年，来自血吸虫病疫区。每次发病前均有进食高蛋白食物史但未引起重视，本次发病前在亲戚家进食鸡蛋2个、烤鹅约300g及少量猪肉等。肝功能检查结果：血氨150μmol/L（血清正常值小于45μmol/L），丙氨酸转氨酶135U/L（正常值小于40U/L），天冬氨酸转氨酶45U/L（正常值小于40U/L）。B超检查示血吸虫性肝纤维化。诊断：血吸虫性肝硬化并发肝性脑病（肝昏迷）。\n（1）患者进食高蛋白食物与肝性脑病发病的关系如何？\n（2）检测丙氨酸转氨酶、天冬氨酸转氨酶的意义如何？\n（3）分析高血氨症引起肝性脑病的生化机制。",
+    "a": "（1）肝性脑病发病机制虽然复杂，但根据本病例特点来看，支持氨中毒学说。患者每次发病都有较明确诱因，即有进食高蛋白食物史，超过肝对氨的解毒功能，使氨进入脑组织，导致大脑功能受损，临床上称肝性脑病，也称肝昏迷。患者进食高蛋白食物是导致肝性脑病发生的直接原因。限制蛋白质摄入量是控制该病发生的一个重要方面。\n（2）正常时转氨酶主要存在于细胞内，而血清中的活性很低。丙氨酸转氨酶在肝细胞中活性最高，天冬氨酸转氨酶在心肌细胞中活性最高。当某种原因使细胞膜通透性增高或细胞破裂时，大量转氨酶从细胞内释放入血，造成血中转氨酶活性明显升高。因此测定血清转氨酶活性可作为肝、心组织损伤的参考指标。例如，此病例中患者血清转氨酶活性明显上升，提示患者肝细胞有损害。\n（3）肝性脑病的生化机制较为复杂，血氨浓度升高导致氨中毒是其重要发病机制之一。血氨增高时引起脑氨增多，氨可与脑中的α-酮戊二酸结合生成谷氨酸，氨也可与谷氨酸进一步结合生成谷氨酰胺。高血氨症时脑中氨的增多可使脑中的α-酮戊二酸减少，导致三羧酸循环受抑制，脑中ATP生成降低，导致大脑功能障碍，严重时可发生昏迷。另一种可能机制是谷氨酸和谷氨酰胺增多，渗透压增大引起脑水肿。临床上常采取服用酸性利尿剂、酸性液灌肠、静脉输入谷氨酸和精氨酸等措施，其目的就是降低患者血氨浓度。"
+  }
+];
+
+const ERR_TAG_OPTIONS = ["概念混淆", "审题失误", "漏选", "记忆模糊", "口径差异"];
+
+// =========================================================================
+// 2. 容错本地持久化与多轮次状态
+// =========================================================================
+function makeRound(id, name, poolIds) {
+  return {
+    id, name,
+    createdAt: Date.now(),
+    updatedAt: Date.now(),
+    poolIds: poolIds || QUESTIONS.map(q => q.id),
+    drafts: {},     // { qId: ["A"] }
+    elims: {},      // { qId: ["C"] }
+    results: {}     // { qId: { sel, status: 'ok'|'miss'|'err', ts } }
+  };
+}
+
+function emptyState() {
+  const r1 = makeRound("r1", "第 1 轮");
+  return {
+    version: 1,
+    theme: "light",
+    updatedAt: 0,
+    activeRoundId: r1.id,
+    rounds: [r1],
+    stars: [],
+    notes: {},        // { qId: "note text" }
+    errTags: {},      // { qId: ["概念混淆"] }
+    ansOverrides: {}  // { qId: ["B"] }
+  };
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return emptyState();
+    const p = JSON.parse(raw);
+    if (!p || !Array.isArray(p.rounds) || p.rounds.length === 0) return emptyState();
+    p.stars = Array.isArray(p.stars) ? p.stars : [];
+    p.notes = p.notes || {};
+    p.errTags = p.errTags || {};
+    p.ansOverrides = p.ansOverrides || {};
+    p.theme = p.theme === "dark" ? "dark" : "light";
+    p.rounds.forEach(r => {
+      r.drafts = r.drafts || {};
+      r.elims = r.elims || {};
+      r.results = r.results || {};
+      if (!Array.isArray(r.poolIds) || r.poolIds.length === 0) r.poolIds = QUESTIONS.map(q => q.id);
+    });
+    return p;
+  } catch (e) {
+    return emptyState();
+  }
+}
+
+function saveLocal() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {}
+}
+
+let state = loadState();
+let studyMode = "quiz";   // 'quiz' | 'review' | 'focus' | 'terms' | 'essay'
+let viewMode = "list";    // 'list' | 'single'
+let gridFilter = "all";
+let topicFilter = null;
+let focusQId = QUESTIONS[0].id;
+let editTargetQId = null;
+
+document.documentElement.setAttribute("data-theme", state.theme);
+
+function getRound() {
+  let r = state.rounds.find(x => x.id === state.activeRoundId);
+  if (!r) { r = state.rounds[0]; state.activeRoundId = r.id; }
+  return r;
+}
+
+function getAns(q) {
+  return (state.ansOverrides && state.ansOverrides[q.id]) ? state.ansOverrides[q.id] : q.ans;
+}
+
+function gradeQuestion(q, selected) {
+  const ans = getAns(q);
+  const selSet = new Set(selected || []);
+  const ansSet = new Set(ans);
+  if (q.type === "A") {
+    return (selSet.size === 1 && ansSet.has([...selSet][0])) ? "ok" : "err";
+  }
+  // X type strict grading: ok / miss / err
+  if (selSet.size === 0) return "err";
+  let hasWrong = false;
+  for (const k of selSet) if (!ansSet.has(k)) hasWrong = true;
+  if (hasWrong) return "err";
+  if (selSet.size === ansSet.size) return "ok";
+  return "miss";
+}
+
+function regradeAll() {
+  state.rounds.forEach(r => {
+    for (const [qid, res] of Object.entries(r.results || {})) {
+      const q = QUESTIONS.find(x => x.id === qid);
+      if (q) res.status = gradeQuestion(q, res.sel);
+    }
+  });
+}
+
+function getHistoryStats(qid) {
+  const seq = [];
+  let wrongCnt = 0;
+  let consecOk = 0;
+  state.rounds.forEach((r, idx) => {
+    const res = r.results[qid];
+    if (res) {
+      const label = res.status === "ok" ? "全对" : (res.status === "miss" ? "漏选" : "错选");
+      seq.push(`R${idx+1}${label}`);
+      if (res.status !== "ok") { wrongCnt++; consecOk = 0; }
+      else consecOk++;
+    }
+  });
+  return { seq, wrongCnt, consecOk };
+}
+
+function getVisibleQuestions() {
+  const r = getRound();
+  let list = QUESTIONS.filter(q => r.poolIds.includes(q.id));
+  if (studyMode === "focus") {
+    list = QUESTIONS.filter(q => {
+      const h = getHistoryStats(q.id);
+      return state.stars.includes(q.id) || h.wrongCnt > 0;
+    });
+  } else if (studyMode === "review") {
+    list = QUESTIONS;
+  }
+  if (topicFilter) {
+    list = list.filter(q => q.topics.includes(topicFilter));
+  }
+  return list;
+}
+
+// =========================================================================
+// 3. 同步状态与后台非阻塞云端连接（4秒超时，失败静默降级纯本地）
+// =========================================================================
+let fb = { ready: false, user: null, auth: null, db: null, fns: null };
+let syncTimer = null;
+
+function setSyncPill(kind, txt) {
+  const el = document.getElementById("syncPill");
+  el.className = "sync-pill" + (kind ? " " + kind : "");
+  el.textContent = txt;
+}
+
+function touchState() {
+  state.updatedAt = Date.now();
+  saveLocal();
+  if (fb.user && fb.db) {
+    setSyncPill("syncing", "🔄 同步中...");
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(() => pushCloud(), 700);
+  } else {
+    setSyncPill("", "📱 已暂存本地");
+  }
+}
+
+function totalAnsweredCount(st) {
+  return (st.rounds || []).reduce((s, r) => s + Object.keys(r.results || {}).length, 0);
+}
+
+function mergeStates(local, remote) {
+  const lc = totalAnsweredCount(local), rc = totalAnsweredCount(remote);
+  if (rc === 0 && lc > 0) return { merged: local, needPush: true };
+  if (lc === 0 && rc > 0) return { merged: remote, needPush: false };
+  const rMap = new Map();
+  (remote.rounds || []).forEach(r => rMap.set(r.id, JSON.parse(JSON.stringify(r))));
+  let needPush = false;
+  (local.rounds || []).forEach(lr => {
+    if (!rMap.has(lr.id)) {
+      rMap.set(lr.id, JSON.parse(JSON.stringify(lr)));
+      needPush = true;
+    } else {
+      const mr = rMap.get(lr.id);
+      mr.results = mr.results || {};
+      mr.drafts = mr.drafts || {};
+      mr.elims = mr.elims || {};
+      for (const [k, v] of Object.entries(lr.results || {})) {
+        if (!mr.results[k] || (v.ts || 0) > (mr.results[k].ts || 0)) {
+          mr.results[k] = v; needPush = true;
+        }
+      }
+      for (const [k, v] of Object.entries(lr.elims || {})) {
+        if (!mr.elims[k]) { mr.elims[k] = v; needPush = true; }
+      }
+    }
+  });
+  const stars = Array.from(new Set([...(remote.stars || []), ...(local.stars || [])]));
+  if (stars.length !== (remote.stars || []).length) needPush = true;
+  const notes = Object.assign({}, remote.notes || {}, local.notes || {});
+  const errTags = Object.assign({}, remote.errTags || {}, local.errTags || {});
+  const ansOverrides = Object.assign({}, remote.ansOverrides || {}, local.ansOverrides || {});
+  const rounds = Array.from(rMap.values()).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+  const useLocal = (local.updatedAt || 0) >= (remote.updatedAt || 0);
+  return {
+    merged: {
+      version: 1,
+      theme: local.theme,
+      updatedAt: Math.max(local.updatedAt || 0, remote.updatedAt || 0),
+      activeRoundId: useLocal ? local.activeRoundId : (remote.activeRoundId || rounds[0].id),
+      rounds, stars, notes, errTags, ansOverrides
+    },
+    needPush
+  };
+}
+
+async function pullCloud() {
+  if (!fb.user || !fb.db) return;
+  setSyncPill("syncing", "🔄 同步中...");
+  try {
+    const ref = fb.fns.doc(fb.db, "artifacts", APP_ID, "users", fb.user.uid, "progress", "state");
+    const snap = await Promise.race([
+      fb.fns.getDoc(ref),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 4000))
+    ]);
+    if (snap && snap.exists()) {
+      const remote = snap.data().payload;
+      if (remote) {
+        const { merged, needPush } = mergeStates(state, remote);
+        state = merged;
+        saveLocal();
+        renderAll();
+        if (needPush) await pushCloud();
+        else setSyncPill("ok", "☁️ 云端已保存");
+      }
+    } else {
+      await pushCloud();
+    }
+  } catch (e) {
+    setSyncPill("err", "⚠️ 同步失败·重试");
+  }
+}
+
+async function pushCloud() {
+  if (!fb.user || !fb.db) return;
+  try {
+    const ref = fb.fns.doc(fb.db, "artifacts", APP_ID, "users", fb.user.uid, "progress", "state");
+    await Promise.race([
+      fb.fns.setDoc(ref, {
+        payload: state,
+        totalAnswered: totalAnsweredCount(state),
+        updatedAt: fb.fns.serverTimestamp()
+      }, { merge: true }),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 4000))
+    ]);
+    setSyncPill("ok", "☁️ 云端已保存");
+  } catch (e) {
+    setSyncPill("err", "⚠️ 同步失败·重试");
+  }
+}
+
+async function initFirebaseBackground() {
+  try {
+    const loadWithTimeout = (url) => Promise.race([
+      import(url),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("cdn timeout")), 4000))
+    ]);
+    const [appMod, authMod, fsMod] = await Promise.all([
+      loadWithTimeout("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"),
+      loadWithTimeout("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js"),
+      loadWithTimeout("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js")
+    ]);
+    const app = appMod.initializeApp(FIREBASE_CONFIG);
+    fb.auth = authMod.getAuth(app);
+    fb.db = fsMod.getFirestore(app);
+    fb.fns = {
+      signInWithEmailAndPassword: authMod.signInWithEmailAndPassword,
+      createUserWithEmailAndPassword: authMod.createUserWithEmailAndPassword,
+      sendPasswordResetEmail: authMod.sendPasswordResetEmail,
+      signOut: authMod.signOut,
+      onAuthStateChanged: authMod.onAuthStateChanged,
+      doc: fsMod.doc,
+      getDoc: fsMod.getDoc,
+      setDoc: fsMod.setDoc,
+      serverTimestamp: fsMod.serverTimestamp
+    };
+    fb.ready = true;
+    fb.fns.onAuthStateChanged(fb.auth, async (u) => {
+      fb.user = u;
+      document.getElementById("btnAuth").textContent = u ? "已登录云端" : "云端登录";
+      if (u) await pullCloud();
+      else setSyncPill("", "📱 已暂存本地");
+    });
+  } catch (e) {
+    // Offline or blocked CDN: silently remain in pure localStorage mode
+    fb.ready = false;
+    setSyncPill("", "📱 已暂存本地");
+  }
+}
+
+// =========================================================================
+// 4. 渲染逻辑（首屏同步快渲染，零阻塞）
+// =========================================================================
+function escapeHtml(s) {
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+
+function renderTopStats() {
+  const r = getRound();
+  const total = r.poolIds.length;
+  const doneIds = r.poolIds.filter(id => r.results[id]);
+  const okCnt = doneIds.filter(id => r.results[id].status === "ok").length;
+  const missCnt = doneIds.filter(id => r.results[id].status === "miss").length;
+  const errCnt = doneIds.filter(id => r.results[id].status === "err").length;
+  const pct = total ? Math.round((doneIds.length / total) * 100) : 0;
+
+  document.getElementById("roundBadge").textContent = `${r.name} · ${doneIds.length}/${total}`;
+  document.getElementById("progFill").style.width = pct + "%";
+  document.getElementById("stDone").textContent = `${doneIds.length}/${total}`;
+  document.getElementById("stAcc").textContent = doneIds.length ? Math.round((okCnt / doneIds.length) * 100) + "%" : "-";
+  document.getElementById("stMiss").textContent = String(missCnt);
+  document.getElementById("stErr").textContent = String(errCnt);
+
+  // Rounds bar
+  const rb = document.getElementById("roundsBar");
+  rb.innerHTML = "";
+  state.rounds.forEach(rd => {
+    const d = rd.poolIds.filter(id => rd.results[id]);
+    const ok = d.filter(id => rd.results[id].status === "ok").length;
+    const acc = d.length ? Math.round((ok / d.length) * 100) + "%" : "未做";
+    const chip = document.createElement("button");
+    chip.className = "round-chip" + (rd.id === r.id ? " active" : "");
+    chip.textContent = `${rd.name} (${d.length}/${rd.poolIds.length} · ${acc})`;
+    chip.onclick = () => {
+      state.activeRoundId = rd.id;
+      touchState(); renderAll();
+    };
+    rb.appendChild(chip);
+  });
+
+  // Nav grid
+  const gn = document.getElementById("gridNav");
+  gn.innerHTML = "";
+  const poolQs = QUESTIONS.filter(q => r.poolIds.includes(q.id));
+  const filtered = poolQs.filter(q => {
+    const res = r.results[q.id];
+    if (gridFilter === "A") return q.type === "A";
+    if (gridFilter === "X") return q.type === "X";
+    if (gridFilter === "unanswered") return !res;
+    if (gridFilter === "wrong") return res && res.status !== "ok";
+    if (gridFilter === "star") return state.stars.includes(q.id);
+    return true;
+  });
+  filtered.forEach(q => {
+    const cell = document.createElement("button");
+    cell.className = "cell";
+    const res = r.results[q.id];
+    if (res) cell.classList.add(res.status);
+    if (state.stars.includes(q.id)) cell.classList.add("star");
+    if (q.id === focusQId) cell.classList.add("cur");
+    cell.textContent = q.id;
+    cell.onclick = () => {
+      focusQId = q.id;
+      if (studyMode === "terms" || studyMode === "essay" || studyMode === "blanks") setMode("quiz");
+      renderAll();
+      setTimeout(() => {
+        const el = document.getElementById("qc_" + q.id);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 30);
+    };
+    gn.appendChild(cell);
+  });
+
+  // Topic stats
+  const tMap = {};
+  QUESTIONS.forEach(q => {
+    const h = getHistoryStats(q.id);
+    q.topics.forEach(t => {
+      if (!tMap[t]) tMap[t] = { total: 0, attempts: 0, errors: 0 };
+      tMap[t].total++;
+      state.rounds.forEach(rd => {
+        const rs = rd.results[q.id];
+        if (rs) {
+          tMap[t].attempts++;
+          if (rs.status !== "ok") tMap[t].errors++;
+        }
+      });
+    });
+  });
+  const ts = document.getElementById("topicStats");
+  ts.innerHTML = "";
+  Object.entries(tMap)
+    .sort((a, b) => b[1].errors - a[1].errors)
+    .forEach(([t, v]) => {
+      const row = document.createElement("div");
+      row.className = "topic-row";
+      const acc = v.attempts ? Math.round(((v.attempts - v.errors) / v.attempts) * 100) + "%" : "未测";
+      row.innerHTML = `<span><strong>${escapeHtml(t)}</strong> (${v.total}题)</span><span class="muted">错${v.errors} · ${acc}</span>`;
+      row.onclick = () => {
+        topicFilter = (topicFilter === t) ? null : t;
+        renderAll();
+      };
+      ts.appendChild(row);
+    });
+
+  // Filter banner
+  const fbEl = document.getElementById("filterBanner");
+  if (topicFilter) {
+    fbEl.classList.remove("hidden");
+    document.getElementById("filterBannerText").textContent = `当前筛选考点：${topicFilter}`;
+  } else {
+    fbEl.classList.add("hidden");
+  }
+}
+
+function buildQuestionCard(q) {
+  const r = getRound();
+  const res = r.results[q.id];
+  const ans = getAns(q);
+  const isReview = (studyMode === "review");
+  const showExp = !!res || isReview;
+  const sel = res ? res.sel : (r.drafts[q.id] || []);
+  const elims = r.elims[q.id] || [];
+  const isStar = state.stars.includes(q.id);
+  const hist = getHistoryStats(q.id);
+  const isOverride = !!state.ansOverrides[q.id];
+
+  const card = document.createElement("article");
+  card.className = "card q-card";
+  card.id = "qc_" + q.id;
+  if (q.id === focusQId) card.style.borderColor = "var(--primary)";
+
+  let statusBadge = "";
+  if (res) {
+    if (res.status === "ok") statusBadge = `<span class="badge b-ok">全对</span>`;
+    else if (res.status === "miss") statusBadge = `<span class="badge b-miss">漏选</span>`;
+    else if (res.giveup) statusBadge = `<span class="badge b-err">不会/未答</span>`;
+    else statusBadge = `<span class="badge b-err">错选</span>`;
+  }
+  let histBadge = "";
+  if (hist.consecOk >= 2) histBadge = `<span class="badge b-ok">连对${hist.consecOk}次已掌握</span>`;
+  else if (hist.seq.length) histBadge = `<span class="badge">${hist.seq.join(" → ")}</span>`;
+  if (hist.wrongCnt >= 2) histBadge += `<span class="badge b-err">累计错${hist.wrongCnt}次</span>`;
+
+  const topicHtml = q.topics.map(t => `<span class="badge b-topic" data-topic="${escapeHtml(t)}">#${escapeHtml(t)}</span>`).join("");
+
+  let optsHtml = "";
+  ["A","B","C","D","E"].forEach(k => {
+    if (!q.options[k]) return;
+    const isSel = sel.includes(k);
+    const isAns = ans.includes(k);
+    const isElim = elims.includes(k);
+    let cls = "opt-btn";
+    if (showExp) {
+      if (isAns && (isSel || isReview)) cls += " c-ok";
+      else if (isAns && !isSel) cls += " c-miss";
+      else if (!isAns && isSel) cls += " c-err";
+    } else {
+      if (isSel) cls += " sel";
+    }
+    if (isElim && !showExp) cls += " elim";
+    optsHtml += `
+      <div class="opt-row">
+        <button class="${cls}" data-opt="${k}" ${showExp && !isReview ? "disabled" : ""}>
+          <span class="opt-k">${k}</span>
+          <span class="opt-txt">${escapeHtml(q.options[k])}</span>
+        </button>
+        ${!showExp ? `<button class="elim-btn ${isElim ? "on" : ""}" data-elim="${k}" title="排除选项 (Shift+${k})">✕</button>` : ""}
+      </div>
+    `;
+  });
+
+  let expHtml = "";
+  if (showExp) {
+    const sumCls = res ? res.status : "";
+    const sumTxt = res
+      ? (res.status === "ok" ? "✓ 全对" : (res.status === "miss" ? "△ 漏选（未选全正确答案）" : (res.giveup ? "✗ 不会/直接看答案（已记入错题与重点）" : "✗ 错选（含多选或错项）")))
+      : "背题复盘模式";
+    const cards = ["A","B","C","D","E"].filter(k => q.options[k]).map(k => {
+      const isAns = ans.includes(k);
+      const isSel = sel.includes(k);
+      let badge = "";
+      let cardCls = "exp-card";
+      if (res) {
+        if (isAns && isSel) { badge = `<span class="tag-mini b-ok">已选且正确</span>`; cardCls += " is-ok"; }
+        else if (isAns && !isSel) { badge = `<span class="tag-mini b-miss">你漏选了</span>`; cardCls += " is-miss"; }
+        else if (!isAns && isSel) { badge = `<span class="tag-mini b-err">你误选了</span>`; cardCls += " is-err"; }
+        else { badge = `<span class="tag-mini badge">未选且非答案</span>`; }
+      } else {
+        if (isAns) { badge = `<span class="tag-mini b-ok">标准答案</span>`; cardCls += " is-ok"; }
+      }
+      return `
+        <div class="${cardCls}">
+          <div class="exp-card-head">
+            <span>${k}.</span>
+            ${badge}
+          </div>
+          <div>${escapeHtml(q.explanations[k] || "暂无解析")}</div>
+        </div>
+      `;
+    }).join("");
+
+    const vNote = q.verifyNote ? `<div class="note-box">${escapeHtml(q.verifyNote)}</div>` : "";
+    const tNote = q.textbookNote ? `<div class="tb-box">📘 教材口径提示：${escapeHtml(q.textbookNote)}</div>` : "";
+
+    const curTags = state.errTags[q.id] || [];
+    const tagsHtml = ERR_TAG_OPTIONS.map(tg => `<button class="err-tag ${curTags.includes(tg) ? "on" : ""}" data-etag="${tg}">${tg}</button>`).join("");
+    const noteVal = state.notes[q.id] || "";
+
+    expHtml = `
+      <div class="exp-wrap">
+        <div class="exp-summary ${sumCls}">
+          <span>${sumTxt}</span>
+          <span>标答：<strong>${ans.join("、")}</strong>${isOverride ? "（已手动修改）" : ""} ${res ? `｜ 你的选择：${sel.join("、") || "未选"}` : ""}</span>
+        </div>
+        ${vNote}${tNote}
+        <div class="exp-list">${cards}</div>
+        <div class="meta-editor">
+          <div class="err-tags"><span class="muted">错因标签：</span>${tagsHtml}</div>
+          <textarea data-note="${q.id}" placeholder="跨轮次个人笔记（自动保存）...">${escapeHtml(noteVal)}</textarea>
+        </div>
+      </div>
+    `;
+  }
+
+  card.innerHTML = `
+    <div class="q-head">
+      <div class="badges">
+        <span class="badge">${q.id}</span>
+        <span class="badge ${q.subType === "B" ? "b-b" : (q.subType === "TF" ? "b-tf" : (q.type === "A" ? "b-a" : "b-x"))}">${q.subType === "B" ? "B型单选" : (q.subType === "TF" ? "判断题" : (q.type === "A" ? "A型单选" : "X型多选"))}</span>
+        ${statusBadge}
+        ${histBadge}
+        ${topicHtml}
+      </div>
+      <div class="row-wrap">
+        <button class="btn" data-edit-ans="${q.id}" title="手动修改本题标答">改标答</button>
+        <button class="btn ${isStar ? "b-star" : ""}" data-star="${q.id}" title="收藏为重点 (F)">${isStar ? "★ 重点" : "☆ 重点"}</button>
+      </div>
+    </div>
+    <div class="q-stem">${q.num}. ${escapeHtml(q.q)}</div>
+    <div class="opts">${optsHtml}</div>
+    ${!showExp ? `
+      <div class="q-foot">
+        <span class="muted">已选：<strong>${sel.length ? [...sel].sort().join("、") : "未选"}</strong></span>
+        <div class="row-wrap">
+          ${studyMode === "quiz" ? `<button class="btn" data-giveup="${q.id}" title="不会做，直接记为错题并查看答案与解析">不会/看答案</button>` : ""}
+          <button class="btn btn-p" data-submit="${q.id}" ${sel.length === 0 ? "disabled" : ""}>提交本题</button>
+        </div>
+      </div>
+    ` : (res ? `
+      <div class="q-foot" style="justify-content:flex-end;">
+        <button class="btn" data-redo="${q.id}">重做本题（本轮）</button>
+      </div>
+    ` : "")}
+    ${expHtml}
+  `;
+
+  // Bind events
+  card.addEventListener("click", () => { focusQId = q.id; });
+  card.querySelectorAll("[data-topic]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const t = b.dataset.topic;
+      topicFilter = (topicFilter === t) ? null : t;
+      renderAll();
+    };
+  });
+  card.querySelectorAll("[data-opt]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      if (res || isReview) return;
+      const k = b.dataset.opt;
+      r.drafts[q.id] = r.drafts[q.id] || [];
+      if (q.type === "A") {
+        r.drafts[q.id] = [k];
+      } else {
+        const s = new Set(r.drafts[q.id]);
+        if (s.has(k)) s.delete(k); else s.add(k);
+        r.drafts[q.id] = Array.from(s).sort();
+      }
+      touchState(); renderAll();
+    };
+  });
+  card.querySelectorAll("[data-elim]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const k = b.dataset.elim;
+      const s = new Set(r.elims[q.id] || []);
+      if (s.has(k)) s.delete(k); else s.add(k);
+      r.elims[q.id] = Array.from(s);
+      touchState(); renderAll();
+    };
+  });
+  const giveupBtn = card.querySelector("[data-giveup]");
+  if (giveupBtn) giveupBtn.onclick = (e) => {
+    e.stopPropagation();
+    giveUpQuestion(q.id);
+  };
+  const subBtn = card.querySelector("[data-submit]");
+  if (subBtn) subBtn.onclick = (e) => {
+    e.stopPropagation();
+    submitQuestion(q.id);
+  };
+  const redoBtn = card.querySelector("[data-redo]");
+  if (redoBtn) redoBtn.onclick = (e) => {
+    e.stopPropagation();
+    delete r.results[q.id];
+    touchState(); renderAll();
+  };
+  card.querySelector("[data-star]").onclick = (e) => {
+    e.stopPropagation();
+    const idx = state.stars.indexOf(q.id);
+    if (idx >= 0) state.stars.splice(idx, 1); else state.stars.push(q.id);
+    touchState(); renderAll();
+  };
+  card.querySelector("[data-edit-ans]").onclick = (e) => {
+    e.stopPropagation();
+    openEditAnsModal(q);
+  };
+  card.querySelectorAll("[data-etag]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const tg = b.dataset.etag;
+      const s = new Set(state.errTags[q.id] || []);
+      if (s.has(tg)) s.delete(tg); else s.add(tg);
+      state.errTags[q.id] = Array.from(s);
+      touchState(); renderAll();
+    };
+  });
+  const ta = card.querySelector("[data-note]");
+  if (ta) {
+    ta.oninput = () => {
+      state.notes[q.id] = ta.value;
+      touchState();
+    };
+  }
+  return card;
+}
+
+function giveUpQuestion(qid) {
+  const r = getRound();
+  const q = QUESTIONS.find(x => x.id === qid);
+  if (!q || r.results[qid]) return;
+  r.results[qid] = {
+    sel: [],
+    status: "err",
+    giveup: true,
+    ts: Date.now()
+  };
+  delete r.drafts[qid];
+  r.updatedAt = Date.now();
+  touchState();
+  renderAll();
+}
+
+function submitQuestion(qid) {
+  const r = getRound();
+  const q = QUESTIONS.find(x => x.id === qid);
+  if (!q) return;
+  const picked = r.drafts[qid] || [];
+  if (picked.length === 0) return;
+  r.results[qid] = {
+    sel: [...picked].sort(),
+    status: gradeQuestion(q, picked),
+    ts: Date.now()
+  };
+  delete r.drafts[qid];
+  r.updatedAt = Date.now();
+  touchState();
+  renderAll();
+}
+
+function renderMainArea() {
+  const qa = document.getElementById("quizArea");
+  const sa = document.getElementById("studyArea");
+  const sn = document.getElementById("singleNav");
+
+  if (studyMode === "blanks") {
+    qa.classList.add("hidden"); sn.classList.add("hidden");
+    sa.classList.remove("hidden");
+    const formatBlank = (str) => escapeHtml(str).replace(/\{\{([\s\S]*?)\}\}/g, (_, ans) => `<span class="blank-ans${window._maskBlanks ? " masked" : ""}">${ans}</span>`);
+    sa.innerHTML = `<div class="study-head-bar"><strong>填空题完整版（${BLANKS.length} 题 · 蓝色为填空答案）</strong><button class="btn" id="btnToggleBlanks">${window._maskBlanks ? "显示蓝色答案" : "隐藏答案自测"}</button></div>` +
+      BLANKS.map((line, idx) => `<div class="study-item"><div class="study-a" style="font-size:14.5px;line-height:1.75;"><strong>${idx + 1}. </strong>${formatBlank(line)}</div></div>`).join("");
+    const tb = document.getElementById("btnToggleBlanks");
+    if (tb) tb.onclick = () => { window._maskBlanks = !window._maskBlanks; renderMainArea(); };
+    return;
+  }
+
+  if (studyMode === "terms" || studyMode === "essay") {
+    qa.classList.add("hidden"); sn.classList.add("hidden");
+    sa.classList.remove("hidden");
+    const items = studyMode === "terms" ? TERMS : ESSAYS;
+    sa.innerHTML = `<strong style="display:block;margin-bottom:10px;">${studyMode === "terms" ? "一、名词解释（11 题）" : "三、问答题（12 题）"}</strong>` +
+      items.map((it, idx) => `<div class="study-item"><div class="study-q">${idx + 1}. ${escapeHtml(it.t || it.term || it.q || "")}</div><div class="study-a">${escapeHtml(it.a || it.answer || "")}</div></div>`).join("");
+    return;
+  }
+
+  sa.classList.add("hidden");
+  qa.classList.remove("hidden");
+  qa.innerHTML = "";
+  const list = getVisibleQuestions();
+
+  if (list.length === 0) {
+    qa.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);padding:32px;">当前筛选/模式下暂无题目</div>`;
+    sn.classList.add("hidden");
+    return;
+  }
+
+  if (viewMode === "single") {
+    sn.classList.remove("hidden");
+    let idx = list.findIndex(q => q.id === focusQId);
+    if (idx < 0) { idx = 0; focusQId = list[0].id; }
+    qa.appendChild(buildQuestionCard(list[idx]));
+    document.getElementById("singlePos").textContent = `${idx + 1} / ${list.length}`;
+    document.getElementById("btnPrev").disabled = idx === 0;
+    document.getElementById("btnNext").disabled = idx === list.length - 1;
+  } else {
+    sn.classList.add("hidden");
+    list.forEach(q => qa.appendChild(buildQuestionCard(q)));
+  }
+}
+
+function renderAll() {
+  document.querySelectorAll("#modeSeg [data-mode]").forEach(b => {
+    b.classList.toggle("btn-active", b.dataset.mode === studyMode);
+  });
+  document.getElementById("btnViewToggle").textContent = viewMode === "list" ? "切换单题专注" : "切换整卷列表";
+  renderTopStats();
+  renderMainArea();
+}
+
+function setMode(m) {
+  studyMode = m;
+  renderAll();
+}
+
+// =========================================================================
+// 5. 交互事件与弹窗逻辑
+// =========================================================================
+document.getElementById("btnTheme").onclick = () => {
+  state.theme = state.theme === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", state.theme);
+  touchState();
+};
+
+document.getElementById("modeSeg").onclick = (e) => {
+  const b = e.target.closest("[data-mode]");
+  if (b) setMode(b.dataset.mode);
+};
+
+document.getElementById("btnViewToggle").onclick = () => {
+  viewMode = viewMode === "list" ? "single" : "list";
+  renderAll();
+};
+
+document.getElementById("btnPanelStats").onclick = () => {
+  document.getElementById("statsPanel").classList.toggle("hidden");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
+document.getElementById("btnCloseStats").onclick = () => {
+  document.getElementById("statsPanel").classList.add("hidden");
+};
+document.getElementById("btnClearFilter").onclick = () => {
+  topicFilter = null; renderAll();
+};
+
+document.getElementById("gridFilter").onclick = (e) => {
+  const b = e.target.closest("[data-gf]");
+  if (!b) return;
+  gridFilter = b.dataset.gf;
+  document.querySelectorAll("#gridFilter [data-gf]").forEach(x => x.classList.toggle("btn-active", x === b));
+  renderTopStats();
+};
+
+document.getElementById("btnSubmitAll").onclick = () => {
+  const r = getRound();
+  let count = 0;
+  r.poolIds.forEach(id => {
+    if (!r.results[id] && r.drafts[id] && r.drafts[id].length > 0) {
+      const q = QUESTIONS.find(x => x.id === id);
+      r.results[id] = { sel: [...r.drafts[id]].sort(), status: gradeQuestion(q, r.drafts[id]), ts: Date.now() };
+      delete r.drafts[id];
+      count++;
+    }
+  });
+  if (count > 0) { touchState(); renderAll(); }
+  else alert("当前没有已勾选但未提交的题目。");
+};
+
+document.getElementById("btnPrev").onclick = () => {
+  const list = getVisibleQuestions();
+  const idx = list.findIndex(q => q.id === focusQId);
+  if (idx > 0) { focusQId = list[idx - 1].id; renderAll(); window.scrollTo(0, 0); }
+};
+document.getElementById("btnNext").onclick = () => {
+  const list = getVisibleQuestions();
+  const idx = list.findIndex(q => q.id === focusQId);
+  if (idx < list.length - 1) { focusQId = list[idx + 1].id; renderAll(); window.scrollTo(0, 0); }
+};
+
+// Modals open/close
+document.querySelectorAll("[data-close]").forEach(b => {
+  b.onclick = () => document.getElementById(b.dataset.close).classList.remove("open");
+});
+document.querySelectorAll(".modal-bg").forEach(bg => {
+  bg.addEventListener("click", (e) => { if (e.target === bg) bg.classList.remove("open"); });
+});
+
+// New Round
+document.getElementById("btnNewRound").onclick = () => {
+  document.getElementById("newRoundModal").classList.add("open");
+};
+document.getElementById("btnConfirmNewRound").onclick = () => {
+  const scope = document.querySelector('input[name="rscope"]:checked').value;
+  let ids = QUESTIONS.map(q => q.id);
+  if (scope === "wrong") {
+    ids = QUESTIONS.filter(q => getHistoryStats(q.id).wrongCnt > 0).map(q => q.id);
+  } else if (scope === "x_miss_err") {
+    ids = QUESTIONS.filter(q => q.type === "X" && getHistoryStats(q.id).wrongCnt > 0).map(q => q.id);
+  } else if (scope === "star") {
+    ids = QUESTIONS.filter(q => state.stars.includes(q.id)).map(q => q.id);
+  } else if (scope === "smart") {
+    ids = QUESTIONS.filter(q => {
+      const h = getHistoryStats(q.id);
+      return h.wrongCnt > 0 || state.stars.includes(q.id) || h.consecOk < 2;
+    }).map(q => q.id);
+  }
+  if (ids.length === 0) {
+    alert("该筛选范围内暂时没有符合条件的题目，请换个范围。");
+    return;
+  }
+  const n = state.rounds.length + 1;
+  const nr = makeRound("r" + Date.now(), `第 ${n} 轮`, ids);
+  state.rounds.push(nr);
+  state.activeRoundId = nr.id;
+  focusQId = ids[0];
+  studyMode = "quiz";
+  document.getElementById("newRoundModal").classList.remove("open");
+  touchState(); renderAll(); window.scrollTo(0, 0);
+};
+
+// Edit Single Answer
+function openEditAnsModal(q) {
+  editTargetQId = q.id;
+  document.getElementById("editAnsTitle").textContent = `修改 ${q.id} 标答（${q.type === "A" ? "单选" : "多选"}）`;
+  const cur = getAns(q);
+  const box = document.getElementById("editAnsChecks");
+  box.innerHTML = ["A","B","C","D","E"].filter(k => q.options[k]).map(k => `
+    <label class="round-chip"><input type="${q.type === "A" ? "radio" : "checkbox"}" name="edans" value="${k}" ${cur.includes(k) ? "checked" : ""}> ${k}</label>
+  `).join("");
+  document.getElementById("editAnsModal").classList.add("open");
+}
+document.getElementById("btnSaveSingleAns").onclick = () => {
+  const picked = Array.from(document.querySelectorAll('input[name="edans"]:checked')).map(x => x.value).sort();
+  if (!picked.length) return alert("请至少勾选 1 个正确选项。");
+  state.ansOverrides[editTargetQId] = picked;
+  regradeAll();
+  document.getElementById("editAnsModal").classList.remove("open");
+  touchState(); renderAll();
+};
+
+// Backup / Bulk Answers / Markdown / Clear
+document.getElementById("btnPanelBackup").onclick = () => {
+  document.getElementById("backupModal").classList.add("open");
+};
+document.getElementById("btnExportJson").onclick = () => {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `${STORAGE_KEY}_backup.json`;
+  a.click();
+};
+document.getElementById("importJsonFile").onchange = (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    try {
+      const p = JSON.parse(rd.result);
+      if (!p || !Array.isArray(p.rounds)) throw new Error("格式无效");
+      state = p;
+      regradeAll();
+      touchState(); renderAll();
+      alert("导入成功！");
+    } catch (err) {
+      alert("导入失败：" + err.message);
+    }
+  };
+  rd.readAsText(file);
+};
+document.getElementById("btnApplyBulkAns").onclick = () => {
+  const raw = document.getElementById("bulkAnsInput").value.trim();
+  const tokens = raw.split(/\s+/).filter(Boolean);
+  let ok = 0;
+  tokens.forEach(tok => {
+    const m = tok.match(/^([AX]\d+)[:=：]([A-E]+)$/i);
+    if (m) {
+      const id = m[1].toUpperCase();
+      const q = QUESTIONS.find(x => x.id === id);
+      if (q) {
+        state.ansOverrides[id] = Array.from(new Set(m[2].toUpperCase().split(""))).sort();
+        ok++;
+      }
+    }
+  });
+  regradeAll();
+  touchState(); renderAll();
+  document.getElementById("bulkAnsMsg").textContent = `已更新 ${ok} 题标答`;
+};
+document.getElementById("btnResetAnsOverrides").onclick = () => {
+  state.ansOverrides = {};
+  regradeAll();
+  touchState(); renderAll();
+  document.getElementById("bulkAnsMsg").textContent = "已恢复默认标答";
+};
+
+document.getElementById("btnGenMd").onclick = () => {
+  const lines = [`# 分细一-7章-氨基酸代谢 · 复盘报告`, ""];
+  lines.push("## 各轮战绩");
+  state.rounds.forEach(r => {
+    const d = r.poolIds.filter(id => r.results[id]);
+    const ok = d.filter(id => r.results[id].status === "ok").length;
+    lines.push(`- ${r.name}：${d.length}/${r.poolIds.length} 题，全对 ${ok}（${d.length ? Math.round(ok/d.length*100) : 0}%）`);
+  });
+  lines.push("", "## 错题 / 漏选 / 重点题汇总");
+  QUESTIONS.forEach(q => {
+    const h = getHistoryStats(q.id);
+    const st = state.stars.includes(q.id);
+    const note = state.notes[q.id] || "";
+    const tags = (state.errTags[q.id] || []).join("、");
+    if (h.wrongCnt > 0 || st || note) {
+      lines.push(`- **${q.id}** ${q.q}｜标答：**${getAns(q).join("")}**｜${h.seq.join(" → ") || "未做"}${st ? " ★重点" : ""}${tags ? `｜错因：${tags}` : ""}${note ? `\n  笔记：${note}` : ""}`);
+    }
+  });
+  const md = lines.join("\n");
+  const ta = document.getElementById("mdPreview");
+  ta.value = md; ta.classList.remove("hidden");
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(md).then(() => alert("已复制 Markdown 复盘报告到剪贴板！")).catch(() => { ta.select(); });
+  } else {
+    ta.select();
+  }
+};
+
+document.getElementById("btnAskClear").onclick = () => {
+  document.getElementById("clearConfirmModal").classList.add("open");
+};
+document.getElementById("btnDoClear").onclick = () => {
+  state = emptyState();
+  touchState();
+  document.getElementById("clearConfirmModal").classList.remove("open");
+  document.getElementById("backupModal").classList.remove("open");
+  focusQId = QUESTIONS[0].id;
+  renderAll();
+};
+
+// Sync Pill & Auth Modal
+document.getElementById("syncPill").onclick = () => {
+  if (fb.user) pullCloud();
+  else openAuthModal();
+};
+document.getElementById("btnAuth").onclick = openAuthModal;
+let authMode = "login";
+function setAuthMode(mode) {
+  authMode = mode;
+  document.getElementById("authErr").classList.add("hidden");
+  document.getElementById("authOk").classList.add("hidden");
+  document.getElementById("tabLogin").classList.toggle("btn-active", mode === "login");
+  document.getElementById("tabSignup").classList.toggle("btn-active", mode === "signup");
+  document.getElementById("authResetRow").classList.toggle("hidden", mode !== "login");
+  document.getElementById("btnLoginSubmit").textContent = mode === "login" ? "登录同步" : "注册并登录";
+  document.getElementById("authPass").setAttribute("autocomplete", mode === "login" ? "current-password" : "new-password");
+}
+function formatAuthErr(err) {
+  const map = {
+    "auth/invalid-credential": "邮箱或密码不正确，请检查后再试。",
+    "auth/user-not-found": "该邮箱尚未注册，请切换到「注册新账号」。",
+    "auth/wrong-password": "密码不正确，如忘记可点下方重置密码。",
+    "auth/email-already-in-use": "该邮箱已经注册过，请直接切换到「登录」。",
+    "auth/weak-password": "密码至少需要 6 位。",
+    "auth/invalid-email": "邮箱格式不正确。",
+    "auth/too-many-requests": "操作太频繁，请稍后再试。"
+  };
+  return map[err && err.code] || (err && (err.message || err.code)) || "未知错误";
+}
+document.getElementById("tabLogin").onclick = () => setAuthMode("login");
+document.getElementById("tabSignup").onclick = () => setAuthMode("signup");
+document.getElementById("btnResetPass").onclick = async () => {
+  const errEl = document.getElementById("authErr");
+  const okEl = document.getElementById("authOk");
+  errEl.classList.add("hidden"); okEl.classList.add("hidden");
+  if (!fb.ready) {
+    errEl.textContent = "当前环境无法连接云端，请检查网络后再试。";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  const email = document.getElementById("authEmail").value.trim();
+  if (!email) {
+    errEl.textContent = "请先在上方填写你的邮箱地址。";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  try {
+    await fb.fns.sendPasswordResetEmail(fb.auth, email);
+    okEl.textContent = "重置密码邮件已发送至 " + email + "（请留意垃圾箱）。";
+    okEl.classList.remove("hidden");
+  } catch (err) {
+    errEl.textContent = "发送失败：" + formatAuthErr(err);
+    errEl.classList.remove("hidden");
+  }
+};
+function openAuthModal() {
+  document.getElementById("authErr").classList.add("hidden");
+  document.getElementById("authOk").classList.add("hidden");
+  if (fb.user) {
+    document.getElementById("authTabs").classList.add("hidden");
+    document.getElementById("authForm").classList.add("hidden");
+    document.getElementById("authSignedIn").classList.remove("hidden");
+    document.getElementById("authUserLabel").textContent = fb.user.email || fb.user.uid;
+  } else {
+    setAuthMode("login");
+    document.getElementById("authTabs").classList.remove("hidden");
+    document.getElementById("authForm").classList.remove("hidden");
+    document.getElementById("authSignedIn").classList.add("hidden");
+  }
+  document.getElementById("authModal").classList.add("open");
+}
+document.getElementById("authForm").onsubmit = async (e) => {
+  e.preventDefault();
+  const errEl = document.getElementById("authErr");
+  const okEl = document.getElementById("authOk");
+  errEl.classList.add("hidden"); okEl.classList.add("hidden");
+  if (!fb.ready) {
+    errEl.textContent = "当前环境无法连接 Firebase 云端（离线或网络受限），已自动使用本地存储模式。";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  const email = document.getElementById("authEmail").value.trim();
+  const pass = document.getElementById("authPass").value;
+  const btn = document.getElementById("btnLoginSubmit");
+  btn.disabled = true; btn.textContent = authMode === "login" ? "登录中..." : "注册中...";
+  try {
+    if (authMode === "login") {
+      await fb.fns.signInWithEmailAndPassword(fb.auth, email, pass);
+    } else {
+      await fb.fns.createUserWithEmailAndPassword(fb.auth, email, pass);
+    }
+    document.getElementById("authPass").value = "";
+    document.getElementById("authModal").classList.remove("open");
+  } catch (err) {
+    errEl.textContent = (authMode === "login" ? "登录失败：" : "注册失败：") + formatAuthErr(err);
+    errEl.classList.remove("hidden");
+  } finally {
+    btn.disabled = false; btn.textContent = authMode === "login" ? "登录同步" : "注册并登录";
+  }
+};
+document.getElementById("btnLogout").onclick = async () => {
+  if (fb.ready) await fb.fns.signOut(fb.auth);
+  document.getElementById("authModal").classList.remove("open");
+};
+
+// Desktop Shortcuts
+window.addEventListener("keydown", (e) => {
+  if (document.querySelector(".modal-bg.open")) return;
+  if (["INPUT","TEXTAREA","SELECT"].includes(e.target.tagName)) return;
+  if (studyMode === "terms" || studyMode === "essay") return;
+  const q = QUESTIONS.find(x => x.id === focusQId);
+  if (!q) return;
+  const r = getRound();
+  const k = e.key.toUpperCase();
+  if (["A","B","C","D","E"].includes(k) && q.options[k]) {
+    if (e.shiftKey) {
+      if (!r.results[q.id]) {
+        const s = new Set(r.elims[q.id] || []);
+        if (s.has(k)) s.delete(k); else s.add(k);
+        r.elims[q.id] = Array.from(s);
+        touchState(); renderAll();
+      }
+    } else if (!r.results[q.id] && studyMode !== "review") {
+      r.drafts[q.id] = r.drafts[q.id] || [];
+      if (q.type === "A") r.drafts[q.id] = [k];
+      else {
+        const s = new Set(r.drafts[q.id]);
+        if (s.has(k)) s.delete(k); else s.add(k);
+        r.drafts[q.id] = Array.from(s).sort();
+      }
+      touchState(); renderAll();
+    }
+  } else if (k === "F") {
+    const idx = state.stars.indexOf(q.id);
+    if (idx >= 0) state.stars.splice(idx, 1); else state.stars.push(q.id);
+    touchState(); renderAll();
+  } else if (e.key === "Enter") {
+    if (!r.results[q.id] && (r.drafts[q.id] || []).length) submitQuestion(q.id);
+    else if (viewMode === "single") document.getElementById("btnNext").click();
+  } else if (e.key === "ArrowLeft") {
+    const list = getVisibleQuestions();
+    const idx = list.findIndex(x => x.id === focusQId);
+    if (idx > 0) { focusQId = list[idx-1].id; renderAll(); }
+  } else if (e.key === "ArrowRight") {
+    const list = getVisibleQuestions();
+    const idx = list.findIndex(x => x.id === focusQId);
+    if (idx < list.length - 1) { focusQId = list[idx+1].id; renderAll(); }
+  }
+});
+
+// =========================================================================
+// 6. 首屏立即同步渲染 + 后台非阻塞启动云端同步
+// =========================================================================
+renderAll();
+setTimeout(initFirebaseBackground, 50);
+</script>
+</body>
+</html>

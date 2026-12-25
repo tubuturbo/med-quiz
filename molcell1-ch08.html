@@ -1,0 +1,4291 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="分细一-8章-核苷酸代谢">
+<title>分细一-8章-核苷酸代谢</title>
+<style>
+:root {
+  --bg: #f3f5f9;
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+  --surface-3: #eef2f7;
+  --border: #dfe5ee;
+  --text: #16202e;
+  --muted: #64748b;
+  --primary: #2563eb;
+  --primary-h: #1d4ed8;
+  --primary-soft: #eff6ff;
+  --ok: #15803d;
+  --ok-bg: #dcfce7;
+  --ok-bd: #86efac;
+  --miss: #b45309;
+  --miss-bg: #fef3c7;
+  --miss-bd: #fcd34d;
+  --err: #b91c1c;
+  --err-bg: #fee2e2;
+  --err-bd: #fca5a5;
+  --star: #ca8a04;
+  --star-bg: #fef9c3;
+  --info: #1d4ed8;
+  --info-bg: #dbeafe;
+  --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+  --r: 12px;
+  --rs: 8px;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+}
+[data-theme="dark"] {
+  --bg: #0f141c;
+  --surface: #171f2b;
+  --surface-2: #1c2635;
+  --surface-3: #222e40;
+  --border: #2c3a4f;
+  --text: #e6ecf5;
+  --muted: #93a4bc;
+  --primary: #3b82f6;
+  --primary-h: #60a5fa;
+  --primary-soft: #172a4a;
+  --ok: #4ade80;
+  --ok-bg: #112e1d;
+  --ok-bd: #1f5c37;
+  --miss: #fbbf24;
+  --miss-bg: #31250c;
+  --miss-bd: #6b4e16;
+  --err: #f87171;
+  --err-bg: #36171a;
+  --err-bd: #70292f;
+  --star: #facc15;
+  --star-bg: #332a0c;
+  --info: #60a5fa;
+  --info-bg: #162b4d;
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  font-size: 14px;
+  padding-bottom: calc(36px + env(safe-area-inset-bottom));
+}
+.topbar {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding-top: env(safe-area-inset-top);
+}
+.topbar-in {
+  max-width: 1020px; margin: 0 auto;
+  padding: 8px 14px 6px;
+}
+.top-row1 {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+}
+.brand-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+.title { font-size: 15px; font-weight: 700; white-space: nowrap; }
+.sync-pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 11px; color: var(--muted);
+  background: var(--surface-3); border: 1px solid var(--border);
+  padding: 2px 9px; border-radius: 999px; cursor: pointer;
+  white-space: nowrap;
+}
+.sync-pill.ok { color: var(--ok); border-color: var(--ok-bd); background: var(--ok-bg); }
+.sync-pill.err { color: var(--err); border-color: var(--err-bd); background: var(--err-bg); }
+.sync-pill.syncing { color: var(--miss); border-color: var(--miss-bd); background: var(--miss-bg); }
+.top-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.prog-track {
+  height: 4px; background: var(--surface-3); border-radius: 99px;
+  overflow: hidden; margin: 7px 0 6px;
+}
+.prog-fill {
+  height: 100%; background: var(--primary); width: 0%; transition: width .2s;
+}
+.top-row2 {
+  display: flex; flex-direction: column; align-items: stretch; gap: 6px;
+}
+.top-subrow {
+  display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
+}
+.seg { display: contents; }
+.top-row2 .btn { padding: 4px 8px; font-size: 12px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  padding: 5px 10px; border-radius: var(--rs);
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--text); font-size: 12px; font-weight: 600;
+  cursor: pointer; font-family: inherit; white-space: nowrap;
+  transition: background .12s, border-color .12s;
+}
+.btn:hover:not(:disabled) { background: var(--surface-3); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn-p { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn-p:hover:not(:disabled) { background: var(--primary-h); }
+.btn-d { color: var(--err); border-color: var(--err-bd); background: var(--err-bg); }
+.btn-active { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn-icon { padding: 5px 7px; }
+.container { max-width: 1020px; margin: 0 auto; padding: 14px; display: flex; flex-direction: column; gap: 14px; }
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); box-shadow: var(--shadow); padding: 16px;
+}
+.q-card { padding: 16px; }
+.q-head {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 8px; margin-bottom: 8px; flex-wrap: wrap;
+}
+.badges { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.badge {
+  font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+  background: var(--surface-3); color: var(--muted); border: 1px solid var(--border);
+}
+.b-a { background: var(--info-bg); color: var(--info); border-color: transparent; }
+.b-b { background: #e0f2fe; color: #0369a1; border-color: transparent; }
+[data-theme="dark"] .b-b { background: #0c2d48; color: #38bdf8; }
+.b-tf { background: #fef3c7; color: #b45309; border-color: transparent; }
+[data-theme="dark"] .b-tf { background: #451a03; color: #fbbf24; }
+.blank-ans { color: var(--primary); font-weight: 700; padding: 0 3px; border-bottom: 1.5px solid var(--primary); }
+.blank-ans.masked { background: var(--primary-soft); color: transparent; border-radius: 4px; user-select: none; }
+.study-head-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.b-x { background: #ede9fe; color: #6d28d9; border-color: transparent; }
+[data-theme="dark"] .b-x { background: #2e1d52; color: #c4b5fd; }
+.b-ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+.b-miss { background: var(--miss-bg); color: var(--miss); border-color: var(--miss-bd); }
+.b-err { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); }
+.b-star { background: var(--star-bg); color: var(--star); border-color: var(--miss-bd); }
+.b-topic { font-weight: 500; cursor: pointer; }
+.b-topic:hover { border-color: var(--primary); color: var(--primary); }
+.q-stem { font-size: 16px; font-weight: 600; margin: 4px 0 12px; line-height: 1.5; }
+.opts { display: flex; flex-direction: column; gap: 8px; }
+.opt-row { display: flex; align-items: stretch; gap: 6px; }
+.opt-btn {
+  flex: 1; text-align: left; display: flex; align-items: flex-start; gap: 10px;
+  padding: 10px 12px; border-radius: var(--rs);
+  border: 1.5px solid var(--border); background: var(--surface);
+  color: var(--text); font-size: 14px; line-height: 1.45;
+  cursor: pointer; font-family: inherit;
+}
+.opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--surface-2); }
+.opt-btn.sel { border-color: var(--primary); background: var(--primary-soft); }
+.opt-btn.elim .opt-txt { text-decoration: line-through; opacity: .45; }
+.opt-btn.c-ok { border-color: var(--ok-bd); background: var(--ok-bg); }
+.opt-btn.c-err { border-color: var(--err-bd); background: var(--err-bg); }
+.opt-btn.c-miss { border-color: var(--miss-bd); background: var(--miss-bg); border-style: dashed; }
+.opt-k {
+  width: 24px; height: 24px; border-radius: 6px; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700;
+  background: var(--surface-3); border: 1px solid var(--border); color: var(--text);
+}
+.opt-btn.sel .opt-k { background: var(--primary); color: #fff; border-color: var(--primary); }
+.opt-btn.c-ok .opt-k { background: var(--ok); color: #fff; border-color: var(--ok); }
+.opt-btn.c-err .opt-k { background: var(--err); color: #fff; border-color: var(--err); }
+.opt-btn.c-miss .opt-k { background: var(--miss); color: #fff; border-color: var(--miss); }
+.elim-btn {
+  width: 34px; border-radius: var(--rs); border: 1px solid var(--border);
+  background: var(--surface-2); color: var(--muted); cursor: pointer;
+  font-size: 12px; font-weight: 700; flex-shrink: 0;
+}
+.elim-btn.on { background: var(--surface-3); color: var(--text); border-color: var(--muted); }
+.q-foot {
+  margin-top: 12px; display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; flex-wrap: wrap;
+}
+.exp-wrap {
+  margin-top: 14px; border-top: 1px dashed var(--border); padding-top: 12px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.exp-summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  padding: 8px 12px; border-radius: var(--rs); font-size: 13px; font-weight: 600;
+  background: var(--surface-2); border: 1px solid var(--border);
+}
+.exp-summary.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+.exp-summary.miss { background: var(--miss-bg); color: var(--miss); border-color: var(--miss-bd); }
+.exp-summary.err { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); }
+.note-box {
+  font-size: 12px; padding: 8px 10px; border-radius: var(--rs);
+  background: var(--miss-bg); color: var(--miss); border: 1px solid var(--miss-bd);
+}
+.tb-box {
+  font-size: 12px; padding: 8px 10px; border-radius: var(--rs);
+  background: var(--info-bg); color: var(--info); border: 1px solid var(--border);
+}
+.exp-list { display: flex; flex-direction: column; gap: 6px; }
+.exp-card {
+  padding: 9px 11px; border-radius: var(--rs);
+  border: 1px solid var(--border); background: var(--surface-2);
+  font-size: 13px; line-height: 1.5;
+}
+.exp-card.is-ok { border-left: 4px solid var(--ok); }
+.exp-card.is-err { border-left: 4px solid var(--err); }
+.exp-card.is-miss { border-left: 4px solid var(--miss); }
+.exp-card-head {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 3px; font-weight: 700;
+}
+.tag-mini {
+  font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 99px;
+}
+.meta-editor {
+  margin-top: 8px; padding: 10px; border-radius: var(--rs);
+  background: var(--surface-2); border: 1px solid var(--border);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.err-tags { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.err-tag {
+  font-size: 11px; padding: 3px 8px; border-radius: 99px;
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--muted); cursor: pointer;
+}
+.err-tag.on { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); font-weight: 700; }
+textarea, input[type="text"], input[type="email"], input[type="password"], select {
+  font-family: inherit; font-size: 13px; color: var(--text);
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--rs); padding: 7px 10px;
+}
+textarea { width: 100%; resize: vertical; min-height: 54px; }
+.grid-nav {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 6px;
+}
+.cell {
+  height: 36px; border-radius: 7px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); font-size: 11px; font-weight: 700;
+  cursor: pointer; position: relative; display: flex; align-items: center; justify-content: center;
+}
+.cell.cur { outline: 2px solid var(--primary); outline-offset: 1px; }
+.cell.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+.cell.miss { background: var(--miss-bg); color: var(--miss); border-color: var(--miss-bd); }
+.cell.err { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); }
+.cell.star::after {
+  content: "★"; position: absolute; top: -4px; right: 1px; font-size: 9px; color: var(--star);
+}
+.stats-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px;
+}
+.stat-box {
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: var(--rs); padding: 8px 10px; text-align: center;
+}
+.stat-v { font-size: 18px; font-weight: 700; }
+.stat-l { font-size: 11px; color: var(--muted); }
+.topic-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 6px 8px; border-radius: var(--rs); border: 1px solid var(--border);
+  background: var(--surface-2); font-size: 12px; cursor: pointer;
+}
+.topic-row:hover { border-color: var(--primary); }
+.round-chip {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px;
+  border-radius: var(--rs); border: 1px solid var(--border); background: var(--surface-2);
+  font-size: 12px; cursor: pointer;
+}
+.round-chip.active { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); font-weight: 700; }
+.single-nav {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 14px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r);
+}
+.study-item {
+  border: 1px solid var(--border); border-radius: var(--rs);
+  padding: 12px; background: var(--surface-2); margin-bottom: 8px;
+}
+.study-q { font-weight: 700; font-size: 14px; margin-bottom: 6px; }
+.study-a { font-size: 13px; white-space: pre-line; color: var(--text); }
+.modal-bg {
+  position: fixed; inset: 0; background: rgba(0, 0, 0, 0.5);
+  display: none; align-items: center; justify-content: center; padding: 14px; z-index: 100;
+}
+.modal-bg.open { display: flex; }
+.modal {
+  width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 18px; box-shadow: 0 20px 50px rgba(0,0,0,0.28);
+}
+.modal h3 { margin: 0 0 8px; font-size: 16px; }
+.modal-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+.hidden { display: none !important; }
+.muted { color: var(--muted); font-size: 12px; }
+.row-wrap { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+@media (max-width: 640px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .q-stem { font-size: 15px; }
+  .opt-btn { font-size: 13.5px; padding: 9px 10px; }
+  .card, .q-card { padding: 12px; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="top-row1">
+      <div class="brand-wrap">
+        <a class="btn" href="./index.html" style="text-decoration:none;padding:4px 9px;font-size:12px;" title="返回刷题总目录">← 目录</a>
+        <span class="title">分细一-8章-核苷酸代谢</span>
+        <span class="sync-pill" id="syncPill" title="点击重试同步或查看状态">📱 已暂存本地</span>
+        <span class="badge" id="roundBadge">第 1 轮 · 0/95</span>
+      </div>
+      <div class="top-actions">
+        <button class="btn btn-icon" id="btnTheme" title="切换浅色/深色模式" aria-label="切换主题">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <button class="btn" id="btnAuth">云端登录</button>
+      </div>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+    <div class="top-row2">
+      <div class="top-subrow">
+        <button class="btn" id="btnPanelStats" style="border-color:var(--primary);color:var(--primary);">题卡</button>
+        <div class="seg" id="modeSeg">
+          <button class="btn btn-active" data-mode="quiz">刷题</button>
+          <button class="btn" data-mode="review">背题复盘</button>
+          <button class="btn" data-mode="focus">错题与重点</button>
+          <button class="btn" data-mode="terms">名解(4)</button>
+          <button class="btn" data-mode="essay">问答(6)</button>
+        </div>
+      </div>
+      <div class="top-subrow">
+        <button class="btn btn-p" id="btnNewRound">+ 新一轮</button>
+        <button class="btn" id="btnSubmitAll">整卷交卷</button>
+        <button class="btn" id="btnViewToggle">切换单题专注</button>
+        <button class="btn" id="btnPanelBackup">备份/数据</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- Collapsible Filter Banner -->
+  <div class="card hidden" id="filterBanner" style="padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+    <span id="filterBannerText" style="font-size:13px;font-weight:600;"></span>
+    <button class="btn" id="btnClearFilter">清除筛选</button>
+  </div>
+
+  <!-- Stats & Navigation Grid Panel -->
+  <section class="card" id="statsPanel">
+    <div class="row-wrap" style="justify-content:space-between;margin-bottom:10px;">
+      <strong>轮次对比与历史快照</strong>
+      <button class="btn" id="btnCloseStats">收起</button>
+    </div>
+    <div class="row-wrap" id="roundsBar" style="margin-bottom:12px;"></div>
+    <div class="stats-grid">
+      <div class="stat-box"><div class="stat-v" id="stDone">0/95</div><div class="stat-l">本轮已交</div></div>
+      <div class="stat-box"><div class="stat-v" id="stAcc">-</div><div class="stat-l">本轮全对率</div></div>
+      <div class="stat-box"><div class="stat-v" id="stMiss" style="color:var(--miss);">0</div><div class="stat-l">漏选(X型)</div></div>
+      <div class="stat-box"><div class="stat-v" id="stErr" style="color:var(--err);">0</div><div class="stat-l">错选/多选</div></div>
+    </div>
+    <div style="margin-bottom:10px;">
+      <div class="row-wrap" style="justify-content:space-between;margin-bottom:6px;">
+        <strong style="font-size:13px;">题卡导航宫格（点击跳题）</strong>
+        <div class="row-wrap" id="gridFilter">
+          <button class="btn btn-active" data-gf="all">全部</button>
+          <button class="btn" data-gf="A">A型</button>
+          <button class="btn" data-gf="X">X型</button>
+          <button class="btn" data-gf="unanswered">未做</button>
+          <button class="btn" data-gf="wrong">错/漏</button>
+          <button class="btn" data-gf="star">重点</button>
+        </div>
+      </div>
+      <div class="grid-nav" id="gridNav"></div>
+    </div>
+    <div>
+      <strong style="font-size:13px;display:block;margin-bottom:6px;">考点薄弱分析（点击筛选该考点题目）</strong>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px;" id="topicStats"></div>
+    </div>
+  </section>
+
+  <!-- Quiz / Review Container -->
+  <div id="quizArea" style="display:flex;flex-direction:column;gap:12px;"></div>
+
+  <!-- Single View Footer Nav -->
+  <div class="single-nav hidden" id="singleNav">
+    <button class="btn" id="btnPrev">← 上一题</button>
+    <span class="muted" id="singlePos" style="font-weight:700;">1 / 95</span>
+    <button class="btn btn-p" id="btnNext">下一题 →</button>
+  </div>
+
+  <!-- Study Area (名词解释 & 问答题) -->
+  <section class="card hidden" id="studyArea"></section>
+
+  <div class="muted" style="text-align:center;padding:6px 0;">
+    快捷键：<code>A–E</code> 选择 · <code>Shift+A–E</code> 排除 · <code>Enter</code> 提交/下一题 · <code>←/→</code> 切题 · <code>F</code> 标为重点
+  </div>
+</main>
+
+<!-- Modal: Start New Round -->
+<div class="modal-bg" id="newRoundModal">
+  <div class="modal">
+    <h3>开启新一轮复习（保留全部历史记录）</h3>
+    <p class="muted">之前各轮的作答、正确率快照、错因与笔记都会完整保留。请选择本轮刷题范围：</p>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;" id="scopeOpts">
+      <label class="round-chip"><input type="radio" name="rscope" value="all" checked> 全卷重刷（95 题）</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="wrong"> 仅刷错题（历史错过或上一轮未全对）</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="x_miss_err"> 仅刷 X 型漏选或错选题</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="star"> 仅刷重点收藏题</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="smart"> 智能复盘池（错题 + 重点 + 尚未连对2次）</label>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" data-close="newRoundModal">取消</button>
+      <button class="btn btn-p" id="btnConfirmNewRound">开始新轮次</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Backup / Data / Bulk Answer / Clear -->
+<div class="modal-bg" id="backupModal">
+  <div class="modal">
+    <h3>备份、标答校对与数据管理</h3>
+    <div style="display:flex;flex-direction:column;gap:12px;margin-top:10px;">
+      <div style="padding:10px;border:1px solid var(--border);border-radius:var(--rs);background:var(--surface-2);">
+        <strong style="font-size:13px;">进度备份（JSON）</strong>
+        <div class="row-wrap" style="margin-top:8px;">
+          <button class="btn" id="btnExportJson">导出 JSON 备份</button>
+          <label class="btn" style="margin:0;">导入 JSON 备份<input type="file" id="importJsonFile" accept=".json" class="hidden"></label>
+        </div>
+      </div>
+
+      <div style="padding:10px;border:1px solid var(--border);border-radius:var(--rs);background:var(--surface-2);">
+        <strong style="font-size:13px;">Markdown 复盘报告</strong>
+        <div class="row-wrap" style="margin-top:8px;">
+          <button class="btn btn-p" id="btnGenMd">一键复制复盘报告</button>
+        </div>
+        <textarea id="mdPreview" class="hidden" style="margin-top:8px;min-height:110px;" readonly></textarea>
+      </div>
+
+      <div style="padding:10px;border:1px solid var(--border);border-radius:var(--rs);background:var(--surface-2);">
+        <strong style="font-size:13px;">批量粘贴标答（校对书后答案）</strong>
+        <div class="muted" style="margin:4px 0;">格式示例：<code>A1:B A2:D X3:ABDE</code>（空格或换行分隔，留空不改）</div>
+        <textarea id="bulkAnsInput" placeholder="例如：&#10;A26:E&#10;X3:ABDE&#10;X18:ABCD"></textarea>
+        <div class="row-wrap" style="margin-top:6px;">
+          <button class="btn" id="btnApplyBulkAns">应用批量标答</button>
+          <button class="btn" id="btnResetAnsOverrides">恢复默认标答</button>
+          <span class="muted" id="bulkAnsMsg"></span>
+        </div>
+      </div>
+
+      <div style="padding:10px;border:1px solid var(--err-bd);border-radius:var(--rs);background:var(--err-bg);">
+        <strong style="font-size:13px;color:var(--err);">危险区域（彻底抹除，与「开启新一轮」不同）</strong>
+        <div class="muted" style="margin:4px 0 8px;">仅当你确定要删除全部轮次、错题、笔记与收藏时使用。</div>
+        <button class="btn btn-d" id="btnAskClear">清空作答记录</button>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" data-close="backupModal">关闭</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Double-Confirm Clear -->
+<div class="modal-bg" id="clearConfirmModal">
+  <div class="modal">
+    <h3 style="color:var(--err);">二次确认：清空全部作答记录</h3>
+    <p class="muted">此操作会永久清空本套题所有轮次的历史快照、作答、错因标签与个人笔记，无法撤销。如只是想重刷，请点取消并改用「+ 新一轮」。</p>
+    <div class="modal-foot">
+      <button class="btn" data-close="clearConfirmModal">取消</button>
+      <button class="btn btn-d" id="btnDoClear">确定彻底清空</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Manual Edit Answer for Single Question -->
+<div class="modal-bg" id="editAnsModal">
+  <div class="modal">
+    <h3 id="editAnsTitle">修改标答</h3>
+    <p class="muted">对照书后参考答案勾选本题正确选项，保存后将立即按新标答重新判分。</p>
+    <div class="row-wrap" id="editAnsChecks" style="margin:10px 0;"></div>
+    <div class="modal-foot">
+      <button class="btn" data-close="editAnsModal">取消</button>
+      <button class="btn btn-p" id="btnSaveSingleAns">保存标答</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Cloud Auth (Login / Register / Password Reset) -->
+<div class="modal-bg" id="authModal">
+  <div class="modal">
+    <h3 id="authTitle">云端同步账号</h3>
+    <p class="muted" id="authDesc">登录或免费注册邮箱账号，实现手机与电脑跨设备云端同步（每人进度完全独立、互不可见）。未登录也可离线完整使用。</p>
+    <div id="authErr" class="note-box hidden" style="margin-bottom:10px;background:var(--err-bg);color:var(--err);border-color:var(--err-bd);"></div>
+    <div id="authOk" class="note-box hidden" style="margin-bottom:10px;background:var(--ok-bg);color:var(--ok);border-color:var(--ok-bd);"></div>
+    <div id="authTabs" class="seg" style="margin-bottom:12px;">
+      <button type="button" class="btn btn-active" id="tabLogin">登录</button>
+      <button type="button" class="btn" id="tabSignup">注册新账号</button>
+    </div>
+    <form id="authForm">
+      <div style="margin-bottom:8px;">
+        <div class="muted" style="margin-bottom:3px;">邮箱</div>
+        <input type="email" id="authEmail" required style="width:100%;" placeholder="your@email.com" autocomplete="email">
+      </div>
+      <div style="margin-bottom:6px;">
+        <div class="muted" style="margin-bottom:3px;">密码</div>
+        <input type="password" id="authPass" required minlength="6" style="width:100%;" placeholder="至少 6 位" autocomplete="current-password">
+      </div>
+      <div id="authResetRow" style="text-align:right;margin-bottom:10px;">
+        <button type="button" id="btnResetPass" style="background:none;border:none;color:var(--pri);font-size:12px;cursor:pointer;padding:2px 0;">忘记密码？发送重置邮件</button>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" data-close="authModal">取消</button>
+        <button type="submit" class="btn btn-p" id="btnLoginSubmit">登录同步</button>
+      </div>
+    </form>
+    <div id="authSignedIn" class="hidden">
+      <div class="tb-box" style="margin-bottom:10px;">当前已登录：<strong id="authUserLabel"></strong></div>
+      <div class="modal-foot">
+        <button class="btn" data-close="authModal">关闭</button>
+        <button class="btn btn-d" id="btnLogout">退出登录</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// =========================================================================
+// 1. 独立题库区（QUESTIONS）— 方便后续核对、勘误或追加
+// =========================================================================
+const STORAGE_KEY = "quiz_molcell1_ch08_ax_v1";
+const APP_ID = "med-quiz-molcell1-ch08";
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyB-cPNJswjxIxMDrpO90zhWvgZi35LtHH0",
+  authDomain: "homework-1ed6a.firebaseapp.com",
+  projectId: "homework-1ed6a",
+  storageBucket: "homework-1ed6a.firebasestorage.app",
+  messagingSenderId: "30011273248",
+  appId: "1:30011273248:web:e80a38bb0e2bf5006fcc45",
+  measurementId: "G-1MVZ40WLJB"
+};
+
+const QUESTIONS = [
+  {
+    "id": "A1",
+    "type": "A",
+    "num": "1",
+    "q": "嘌呤核苷酸从头合成时，首先合成的核苷酸为",
+    "options": {
+      "A": "UMP",
+      "B": "AMP",
+      "C": "IMP",
+      "D": "XMP",
+      "E": "GMP"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "嘌呤核苷酸从头合成",
+      "IMP"
+    ],
+    "explanations": {
+      "A": "UMP（尿嘧啶核苷酸）是嘧啶核苷酸从头合成时最先合成的核苷酸，不是嘌呤核苷酸。",
+      "B": "AMP（腺嘌呤核苷酸）是由IMP进一步转变生成的，并非最先合成的产物。",
+      "C": "正确。嘌呤核苷酸从头合成（从零开始用小分子拼装）时，先在磷酸核糖骨架上合成次黄嘌呤核苷酸（IMP），再由IMP分别转变为AMP和GMP。",
+      "D": "XMP（黄嘌呤核苷酸）是IMP氧化后的中间产物，用于继续合成GMP，不是最先生成的。",
+      "E": "GMP（鸟嘌呤核苷酸）是IMP先变成XMP、再接上氨基后生成的，不是最初产物。"
+    }
+  },
+  {
+    "id": "A2",
+    "type": "A",
+    "num": "2",
+    "q": "下列哪种物质不是营养必需物质",
+    "options": {
+      "A": "糖",
+      "B": "维生素",
+      "C": "水",
+      "D": "核酸",
+      "E": "蛋白质"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "核苷酸代谢概述",
+      "营养必需物质"
+    ],
+    "explanations": {
+      "A": "糖类是人体最主要的供能物质，属于日常必需的宏量营养素。",
+      "B": "维生素大多不能由人体自行合成（或合成量不足），必须从食物摄取，属于营养必需物质。",
+      "C": "水是生命活动和一切生化反应的溶剂，人体每天必须补充，属于营养必需物质。",
+      "D": "正确。人体细胞可以利用氨基酸、CO₂等小分子自行从头合成所需的全部核苷酸和核酸，且食物中核酸的碱基大多不易被直接吸收利用，因此核酸不是营养必需物质。",
+      "E": "蛋白质提供人体不能自行合成的必需氨基酸，是营养必需物质。"
+    }
+  },
+  {
+    "id": "A3",
+    "type": "A",
+    "num": "3",
+    "q": "核苷酸从头合成时，磷酸戊糖直接供体是",
+    "options": {
+      "A": "UDPG",
+      "B": "UDPGA",
+      "C": "葡萄糖",
+      "D": "核糖",
+      "E": "PRPP"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "核苷酸从头合成",
+      "PRPP"
+    ],
+    "explanations": {
+      "A": "UDPG（尿苷二磷酸葡萄糖）是糖原合成中葡萄糖的活性供体，不提供磷酸核糖。",
+      "B": "UDPGA（尿苷二磷酸葡萄糖醛酸）参与肝脏生物转化中的结合反应，不用于核苷酸合成。",
+      "C": "葡萄糖需先经磷酸戊糖途径变成5-磷酸核糖，再活化为PRPP才能参与合成，不是直接供体。",
+      "D": "游离核糖不能直接拼装成核苷酸，必须先磷酸化并活化为PRPP。",
+      "E": "正确。PRPP（5-磷酸核糖-1-焦磷酸）是5-磷酸核糖的活化形式，是嘌呤和嘧啶核苷酸从头合成及补救合成中磷酸核糖（磷酸戊糖）的直接供体。"
+    }
+  },
+  {
+    "id": "A4",
+    "type": "A",
+    "num": "4",
+    "q": "嘧啶核苷酸合成时，氨基甲酰磷酸中的氨基来自于",
+    "options": {
+      "A": "NH₃",
+      "B": "天冬酰胺",
+      "C": "谷氨酸",
+      "D": "天冬氨酸",
+      "E": "谷氨酰胺"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "嘧啶核苷酸从头合成",
+      "氨基甲酰磷酸合成酶Ⅱ"
+    ],
+    "explanations": {
+      "A": "游离NH₃是肝线粒体中尿素循环（CPS-Ⅰ）合成氨基甲酰磷酸的氮源，而非细胞液中嘧啶合成的氮源。",
+      "B": "天冬酰胺不参与氨基甲酰磷酸的合成。",
+      "C": "谷氨酸是谷氨酰胺脱去酰胺基后的产物，不是直接提供氨基的原料。",
+      "D": "天冬氨酸直接提供嘧啶环上的另一个氮原子和三个碳原子，但不提供氨基甲酰磷酸中的氨基。",
+      "E": "正确。细胞液中的氨基甲酰磷酸合成酶Ⅱ（CPS-Ⅱ）催化CO₂、ATP与谷氨酰胺反应，由谷氨酰胺提供酰胺氮生成氨基甲酰磷酸。"
+    }
+  },
+  {
+    "id": "A5",
+    "type": "A",
+    "num": "5",
+    "q": "脱氧胸苷酸合成的直接前体是",
+    "options": {
+      "A": "dUDP",
+      "B": "TMP",
+      "C": "dUMP",
+      "D": "UDP",
+      "E": "dCMP"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "脱氧胸苷酸合成",
+      "dUMP"
+    ],
+    "explanations": {
+      "A": "dUDP（脱氧尿苷二磷酸）需先脱去一个磷酸变成dUMP后，才能进一步甲基化生成dTMP。",
+      "B": "TMP（通常指dTMP，即脱氧胸苷酸）本身就是产物，不是前体。",
+      "C": "正确。DNA特有的脱氧胸苷酸（dTMP）是在一磷酸水平上，由dUMP（脱氧尿苷一磷酸）经胸苷酸合酶催化加上一个甲基直接生成的。",
+      "D": "UDP（尿苷二磷酸）需先被还原成dUDP，再水解成dUMP，才轮到合成dTMP。",
+      "E": "dCMP（脱氧胞苷一磷酸）虽可经脱氨变成dUMP，但并非生成dTMP的直接前体。"
+    }
+  },
+  {
+    "id": "A6",
+    "type": "A",
+    "num": "6",
+    "q": "别嘌呤醇治疗痛风的机制是",
+    "options": {
+      "A": "增加尿酸的溶解度",
+      "B": "抑制黄嘌呤氧化酶",
+      "C": "干扰嘌呤核苷酸的合成代谢",
+      "D": "减少嘌呤核苷酸的吸收",
+      "E": "抑制核糖核苷酸还原酶"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "嘌呤分解代谢",
+      "痛风",
+      "别嘌呤醇"
+    ],
+    "explanations": {
+      "A": "别嘌呤醇并不能直接改变尿酸在水中的溶解度，碱化尿液（如碳酸氢钠）才有助于提高尿酸溶解度。",
+      "B": "正确。别嘌呤醇的结构与次黄嘌呤非常相似，能竞争性抑制黄嘌呤氧化酶（把次黄嘌呤、黄嘌呤氧化成尿酸的关键酶），从而显著减少尿酸生成。",
+      "C": "虽然别嘌呤醇在体内消耗PRPP也能轻度反馈抑制嘌呤从头合成，但其治疗痛风最核心、经典的机制是抑制黄嘌呤氧化酶。",
+      "D": "别嘌呤醇作用于体内嘌呤分解酶，并不通过阻断肠道吸收发挥作用。",
+      "E": "核糖核苷酸还原酶负责生成脱氧核苷酸，与尿酸生成和痛风治疗无关。"
+    }
+  },
+  {
+    "id": "A7",
+    "type": "A",
+    "num": "7",
+    "q": "下列关于嘧啶核苷酸合成的叙述，错误的是",
+    "options": {
+      "A": "先合成嘧啶环——乳清酸",
+      "B": "最先合成的是尿苷酸",
+      "C": "嘧啶环的2个氮原子来自于氨基甲酰磷酸和谷氨酰胺",
+      "D": "合成原料中有CO₂",
+      "E": "dTMP的合成是在一磷酸水平完成的"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "嘧啶核苷酸从头合成",
+      "dTMP合成"
+    ],
+    "explanations": {
+      "A": "正确叙述。与嘌呤不同，嘧啶是先拼好完整的六元环（乳清酸），再整体接到PRPP上。",
+      "B": "正确叙述。乳清酸与PRPP结合生成乳清酸核苷酸（OMP），再脱羧就得到最先合成的嘧啶核苷酸——尿苷酸（UMP）。",
+      "C": "错误叙述，符合题意。嘧啶环的2个氮原子分别来自氨基甲酰磷酸（其氮源就是谷氨酰胺）和天冬氨酸，把氨基甲酰磷酸和谷氨酰胺并列等于重复算了同一个氮原子，漏掉了天冬氨酸。",
+      "D": "正确叙述。CO₂与谷氨酰胺在CPS-Ⅱ催化下生成氨基甲酰磷酸，为嘧啶环提供C-2碳原子。",
+      "E": "正确叙述。脱氧核苷酸还原在二磷酸（NDP）水平进行，但dUMP甲基化生成dTMP是在一磷酸（NMP）水平完成的。"
+    }
+  },
+  {
+    "id": "A8",
+    "type": "A",
+    "num": "8",
+    "q": "核苷酸的生理功能不包括",
+    "options": {
+      "A": "参与复制",
+      "B": "翻译的原料",
+      "C": "转录的原料",
+      "D": "第二信使",
+      "E": "辅酶的组成成分"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "核苷酸生理功能"
+    ],
+    "explanations": {
+      "A": "脱氧核苷三磷酸（dNTP）是DNA复制的直接原料，属于核苷酸的重要功能。",
+      "B": "正确（不属于）。翻译是指以mRNA为模板合成蛋白质的过程，其原料是氨基酸而不是核苷酸（虽然需要GTP供能，但核苷酸不是组成蛋白质的原料）。",
+      "C": "核苷三磷酸（NTP）是DNA转录合成RNA的直接原料。",
+      "D": "cAMP（环磷酸腺苷）和cGMP（环磷酸鸟苷）都是重要的细胞内信号传递分子（第二信使）。",
+      "E": "许多重要辅酶（如NAD⁺、NADP⁺、FAD、辅酶A）的分子结构中都含有腺苷酸（AMP）成分。"
+    }
+  },
+  {
+    "id": "A9",
+    "type": "A",
+    "num": "9",
+    "q": "不能进行嘌呤核苷酸从头合成的组织是",
+    "options": {
+      "A": "肝",
+      "B": "肾",
+      "C": "小肠黏膜",
+      "D": "脑组织",
+      "E": "胸腺"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "嘌呤核苷酸从头合成",
+      "补救合成"
+    ],
+    "explanations": {
+      "A": "肝脏是人体进行嘌呤核苷酸从头合成最主要的器官。",
+      "B": "肾脏具有一定的嘌呤核苷酸从头合成能力。",
+      "C": "小肠黏膜细胞更新极快，从头合成嘌呤核苷酸的能力很强。",
+      "D": "正确。脑组织和骨髓缺乏嘌呤核苷酸从头合成所需的酶系，只能依赖“补救合成途径”（回收现成的碱基）来合成嘌呤核苷酸。",
+      "E": "胸腺是淋巴细胞增殖活跃的场所，具有较强的嘌呤核苷酸从头合成能力。"
+    }
+  },
+  {
+    "id": "A10",
+    "type": "A",
+    "num": "10",
+    "q": "人体嘌呤核苷酸分解代谢的主要终产物是",
+    "options": {
+      "A": "尿素",
+      "B": "黄嘌呤",
+      "C": "尿酸",
+      "D": "次黄嘌呤",
+      "E": "β-丙氨酸"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "嘌呤分解代谢",
+      "尿酸"
+    ],
+    "explanations": {
+      "A": "尿素是氨基酸（蛋白质）中氨的分解代谢终产物，不是嘌呤的终产物。",
+      "B": "黄嘌呤是嘌呤分解过程中的中间产物，还会被黄嘌呤氧化酶进一步氧化。",
+      "C": "正确。人体缺乏尿酸氧化酶，嘌呤碱基（腺嘌呤、鸟嘌呤）分解到尿酸就无法继续降解，因此尿酸是最终产物，经肾随尿排出。",
+      "D": "次黄嘌呤是腺嘌呤脱氨后的中间产物，随后会被氧化成黄嘌呤和尿酸。",
+      "E": "β-丙氨酸是胞嘧啶和尿嘧啶（属于嘧啶碱基）分解代谢的产物。"
+    }
+  },
+  {
+    "id": "A11",
+    "type": "A",
+    "num": "11",
+    "q": "有关嘌呤核苷酸合成的叙述，错误的是",
+    "options": {
+      "A": "IMP是AMP、GMP的前体",
+      "B": "谷氨酰胺提供氨基使XMP生成GMP",
+      "C": "天冬酰胺提供氨基使IMP生成GMP",
+      "D": "天冬氨酸提供氨基使IMP生成AMP",
+      "E": "XMP是GMP的直接前体"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "嘌呤核苷酸从头合成",
+      "IMP转变为AMP和GMP"
+    ],
+    "explanations": {
+      "A": "正确叙述。从头合成先生成IMP，再分两条支路分别生成AMP和GMP。",
+      "B": "正确叙述。XMP在GMP合酶催化下，由谷氨酰胺提供氨基（消耗ATP）生成GMP。",
+      "C": "错误叙述，符合题意。IMP生成GMP需先氧化为XMP，再由谷氨酰胺提供氨基；天冬酰胺并不参与嘌呤核苷酸合成。",
+      "D": "正确叙述。IMP与天冬氨酸缩合生成腺苷酸代琥珀酸（消耗GTP），再脱去延胡索酸即得AMP。",
+      "E": "正确叙述。IMP经脱氢氧化变成XMP，XMP再氨基化直接变成GMP。"
+    }
+  },
+  {
+    "id": "A12",
+    "type": "A",
+    "num": "12",
+    "q": "动物体内嘧啶碱基代谢的终产物不包括",
+    "options": {
+      "A": "NH₃",
+      "B": "CO₂",
+      "C": "β-丙氨酸",
+      "D": "β-氨基异丁酸",
+      "E": "尿酸"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "嘧啶分解代谢"
+    ],
+    "explanations": {
+      "A": "嘧啶环分解时会释放出氨（NH₃），属于其水溶性分解产物。",
+      "B": "嘧啶环上的C-2碳原子最终以CO₂形式释放。",
+      "C": "胞嘧啶和尿嘧啶分解代谢的特征性产物是β-丙氨酸。",
+      "D": "胸腺嘧啶分解代谢的特征性产物是β-氨基异丁酸。",
+      "E": "正确（不包括）。尿酸是嘌呤碱基分解代谢的终产物，嘧啶碱基分解不会产生尿酸，因此嘧啶分解过多不会引起痛风。"
+    }
+  },
+  {
+    "id": "A13",
+    "type": "A",
+    "num": "13",
+    "q": "关于嘧啶分解代谢的叙述，正确的是",
+    "options": {
+      "A": "可引起痛风",
+      "B": "生成尿酸",
+      "C": "需要黄嘌呤氧化酶",
+      "D": "产生尿囊酸",
+      "E": "可能进入三羧酸循环"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "嘧啶分解代谢"
+    ],
+    "explanations": {
+      "A": "痛风是由嘌呤分解产物尿酸堆积引起的，嘧啶分解产物水溶性很好，不会引起痛风。",
+      "B": "尿酸是嘌呤分解的终产物，不是嘧啶分解产物。",
+      "C": "黄嘌呤氧化酶催化嘌呤分解（次黄嘌呤→黄嘌呤→尿酸），不参与嘧啶分解。",
+      "D": "尿囊酸是部分低等动物（如鱼类）进一步降解尿酸的产物，属于嘌呤代谢范畴。",
+      "E": "正确。嘧啶分解生成的β-丙氨酸可转化为乙酰CoA，β-氨基异丁酸可转化为丙酰CoA进而变成琥珀酰CoA，两者均可进入三羧酸循环彻底氧化。"
+    }
+  },
+  {
+    "id": "A14",
+    "type": "A",
+    "num": "14",
+    "q": "氟尿嘧啶抑制",
+    "options": {
+      "A": "UTP生成CTP",
+      "B": "dUMP生成dTMP",
+      "C": "CDP生成dCTP",
+      "D": "UDP生成dUDP",
+      "E": "CDP生成dCDP"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "核苷酸抗代谢物",
+      "氟尿嘧啶"
+    ],
+    "explanations": {
+      "A": "UTP生成CTP由CTP合酶催化，需谷氨酰胺提供氨基，可被谷氨酰胺类似物（如氮杂丝氨酸）抑制，而非5-FU。",
+      "B": "正确。氟尿嘧啶（5-FU）结构类似胸腺嘧啶/尿嘧啶，在体内转化为FdUMP后强烈抑制胸苷酸合酶，从而阻断dUMP甲基化生成dTMP，抑制癌细胞DNA合成。",
+      "C": "CDP不能直接生成dCTP，需先还原为dCDP再磷酸化为dCTP。",
+      "D": "UDP还原为dUDP由核糖核苷酸还原酶催化，不是5-FU的主要靶点。",
+      "E": "CDP还原为dCDP由核糖核苷酸还原酶催化，主要受阿糖胞苷等核苷类似物干扰。"
+    }
+  },
+  {
+    "id": "A15",
+    "type": "A",
+    "num": "15",
+    "q": "人体内，嘧啶核苷酸合成调节的主要酶是",
+    "options": {
+      "A": "氨基甲酰磷酸合成酶Ⅰ",
+      "B": "氨基甲酰磷酸合成酶Ⅱ",
+      "C": "天冬氨酸氨基甲酰转移酶",
+      "D": "磷酸核糖转移酶",
+      "E": "二氢乳清酸酶"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "嘧啶核苷酸从头合成",
+      "关键酶调节"
+    ],
+    "explanations": {
+      "A": "氨基甲酰磷酸合成酶Ⅰ（CPS-Ⅰ）位于肝细胞线粒体，是尿素循环的关键酶，不参与嘧啶合成。",
+      "B": "正确。在人体等哺乳动物中，细胞液内的氨基甲酰磷酸合成酶Ⅱ（CPS-Ⅱ）是嘧啶核苷酸从头合成最主要的限速酶和调节酶（受PRPP激活，受UTP反馈抑制）。",
+      "C": "天冬氨酸氨基甲酰转移酶（ATCase）是原核生物（如大肠杆菌）嘧啶合成的主要调节酶，而不是人体内的主要调节酶。",
+      "D": "乳清酸磷酸核糖转移酶催化乳清酸与PRPP结合，不是最主要的调节酶。",
+      "E": "二氢乳清酸酶催化环化反应，在哺乳动物中与CPS-Ⅱ、ATCase组成多功能酶CAD，但调节核心在CPS-Ⅱ。"
+    }
+  },
+  {
+    "id": "A16",
+    "type": "A",
+    "num": "16",
+    "q": "下列关于嘧啶核苷酸抗代谢物的叙述，错误的是",
+    "options": {
+      "A": "6-巯基嘌呤能抑制IMP转变为AMP",
+      "B": "6-巯基嘌呤能阻止补救合成途径",
+      "C": "6-巯基嘌呤能阻止从头合成途径",
+      "D": "6-巯基嘌呤的结构与黄嘌呤相似",
+      "E": "6-巯基嘌呤能抑制IMP转变为GMP"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "核苷酸抗代谢物",
+      "6-巯基嘌呤"
+    ],
+    "explanations": {
+      "A": "正确叙述（注：原书题干中“嘧啶”系印刷笔误，实为“嘌呤”核苷酸抗代谢物）。6-巯基嘌呤（6-MP）在体内变成6-巯基嘌呤核苷酸后，可抑制IMP转变为AMP。",
+      "B": "正确叙述。6-MP可竞争性抑制HGPRT，从而阻断次黄嘌呤、鸟嘌呤的补救合成途径。",
+      "C": "正确叙述。6-MP转变成的核苷酸能负反馈抑制PRPP酰胺转移酶，从而阻止嘌呤从头合成。",
+      "D": "错误叙述，符合题意。6-巯基嘌呤（6-MP）的结构与次黄嘌呤相似（只是将次黄嘌呤6位上的氧换成了硫），而不是与黄嘌呤相似。",
+      "E": "正确叙述。6-MP转变成的核苷酸同样能抑制IMP氧化为XMP进而生成GMP的过程。"
+    }
+  },
+  {
+    "id": "A17",
+    "type": "A",
+    "num": "17",
+    "q": "关于脱氧核苷酸的生成，正确的是",
+    "options": {
+      "A": "在NMP水平进行",
+      "B": "在NDP水平进行",
+      "C": "在NTP水平进行",
+      "D": "dTMP由UTP直接转变",
+      "E": "dTMP由UDP直接转变"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "脱氧核苷酸生成",
+      "核糖核苷酸还原酶"
+    ],
+    "explanations": {
+      "A": "一磷酸核苷（NMP）不能直接被还原成脱氧核苷酸（唯独dTMP的甲基化是在NMP即dUMP水平进行的）。",
+      "B": "正确。细胞内脱氧核糖核苷酸的生成，是在二磷酸核苷（NDP：ADP、GDP、CDP、UDP）水平上，由核糖核苷酸还原酶催化核糖2'位羟基脱氧还原成dNDP的。",
+      "C": "三磷酸核苷（NTP）不是核糖核苷酸还原酶的底物。",
+      "D": "dTMP不是由UTP直接转变的，而是先经UDP→dUDP→dUMP再甲基化生成。",
+      "E": "UDP需要先还原为dUDP，再水解为dUMP，最后甲基化才能生成dTMP，并非直接转变。"
+    }
+  },
+  {
+    "id": "A18",
+    "type": "A",
+    "num": "18",
+    "q": "IMP转变为GMP时，发生了",
+    "options": {
+      "A": "转甲基反应",
+      "B": "脱水反应",
+      "C": "氧化反应",
+      "D": "生物转化反应",
+      "E": "还原反应"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "嘌呤核苷酸从头合成",
+      "IMP转变为GMP"
+    ],
+    "explanations": {
+      "A": "IMP变GMP不涉及加甲基（转甲基发生在dUMP变dTMP等过程）。",
+      "B": "该途径第一步不是简单的脱水反应，而是脱氢加氧的氧化反应。",
+      "C": "正确。IMP首先在IMP脱氢酶催化下，以NAD⁺为辅酶发生脱氢氧化反应生成黄嘌呤核苷酸（XMP），随后再由谷氨酰胺提供氨基生成GMP。",
+      "D": "生物转化是指肝脏对药物、毒物等非营养物质的代谢改造，与核苷酸合成无关。",
+      "E": "IMP转变为XMP是脱氢氧化（NAD⁺变为NADH+H⁺），不是还原反应。"
+    }
+  },
+  {
+    "id": "A19",
+    "type": "A",
+    "num": "19",
+    "q": "引起痛风的直接物质是",
+    "options": {
+      "A": "尿素",
+      "B": "尿酸",
+      "C": "胆固醇",
+      "D": "黄嘌呤",
+      "E": "PRPP"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "嘌呤分解代谢",
+      "痛风"
+    ],
+    "explanations": {
+      "A": "尿素极易溶于水，可顺利随尿排出，不会在关节沉积引起痛风。",
+      "B": "正确。尿酸水溶性较差，当血尿酸浓度过高（>470 μmol/L）时，尿酸盐结晶会沉积在关节、软组织及肾脏，引起剧烈红肿热痛，即痛风。",
+      "C": "胆固醇沉积在血管壁可引起动脉粥样硬化，或在胆囊形成胆结石，与痛风无关。",
+      "D": "黄嘌呤是尿酸的前体，通常很快被氧化为尿酸，一般不是引起痛风的直接物质。",
+      "E": "PRPP是核苷酸合成的活化核糖原料，过多虽可能间接增加嘌呤合成，但不是直接沉积致痛的物质。"
+    }
+  },
+  {
+    "id": "A20",
+    "type": "A",
+    "num": "20",
+    "q": "合成嘌呤环和嘧啶环都必需的物质为",
+    "options": {
+      "A": "谷氨酰胺和天冬氨酸",
+      "B": "谷氨酸和天冬氨酸",
+      "C": "谷氨酰胺和甘氨酸",
+      "D": "甘氨酸和天冬氨酸",
+      "E": "谷氨酰胺和天冬酰胺"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "嘌呤与嘧啶从头合成原料比较"
+    ],
+    "explanations": {
+      "A": "正确。嘌呤环原料为天冬氨酸、谷氨酰胺、甘氨酸、CO₂和一碳单位；嘧啶环原料为天冬氨酸、谷氨酰胺和CO₂。两者共同必需的氨基酸是谷氨酰胺和天冬氨酸。",
+      "B": "谷氨酸不直接作为原料参与嘌呤环或嘧啶环的合成。",
+      "C": "甘氨酸只参与嘌呤环合成（提供C-4、C-5、N-7），不参与嘧啶环合成。",
+      "D": "同理，甘氨酸不是嘧啶环的合成原料。",
+      "E": "天冬酰胺既不参与嘌呤环合成，也不参与嘧啶环合成。"
+    }
+  },
+  {
+    "id": "A21",
+    "type": "A",
+    "num": "21",
+    "q": "嘧啶核苷酸从头合成时最先合成的核苷酸是",
+    "options": {
+      "A": "IMP",
+      "B": "XMP",
+      "C": "UMP",
+      "D": "CMP",
+      "E": "TMP"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "嘧啶核苷酸从头合成",
+      "UMP"
+    ],
+    "explanations": {
+      "A": "IMP是嘌呤核苷酸从头合成时最先合成的核苷酸。",
+      "B": "XMP是IMP转变为GMP过程中的中间产物，属于嘌呤核苷酸。",
+      "C": "正确。嘧啶从头合成先生成乳清酸，与PRPP结合形成乳清酸核苷酸（OMP），再脱羧生成尿嘧啶核苷酸（UMP），它是其他嘧啶核苷酸（CTP、dTMP等）的共同前体。",
+      "D": "胞嘧啶核苷酸是在三磷酸水平由UTP氨基化生成CTP得到的，不是最先合成的。",
+      "E": "胸苷酸（dTMP）是由UMP经过UDP→dUDP→dUMP再甲基化生成的，处于下游。"
+    }
+  },
+  {
+    "id": "A22",
+    "type": "A",
+    "num": "22",
+    "q": "嘧啶核苷酸补救合成的主要酶是",
+    "options": {
+      "A": "脱羧酶",
+      "B": "脱氢酶",
+      "C": "胞苷激酶",
+      "D": "嘧啶磷酸核糖转移酶",
+      "E": "氨基甲酰磷酸合成酶Ⅱ"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "嘧啶核苷酸补救合成"
+    ],
+    "explanations": {
+      "A": "脱羧酶（如OMP脱羧酶）参与的是嘧啶从头合成途径。",
+      "B": "脱氢酶（如二氢乳清酸脱氢酶）参与的是嘧啶从头合成途径。",
+      "C": "尿苷-胞苷激酶虽可磷酸化核苷，但嘧啶碱基补救合成最主要的酶是嘧啶磷酸核糖转移酶。",
+      "D": "正确。嘧啶磷酸核糖转移酶能利用现成的游离嘧啶碱基和PRPP直接合成相应的嘧啶核苷酸，是嘧啶补救合成的主要酶。",
+      "E": "氨基甲酰磷酸合成酶Ⅱ（CPS-Ⅱ）是嘧啶从头合成途径的关键限速酶，不参与补救合成。"
+    }
+  },
+  {
+    "id": "A23",
+    "type": "A",
+    "num": "23",
+    "q": "嘧啶核苷酸从头合成时，氨基甲酰磷酸合成的部位是",
+    "options": {
+      "A": "细胞核",
+      "B": "线粒体",
+      "C": "溶酶体",
+      "D": "细胞液",
+      "E": "内质网"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "嘧啶核苷酸从头合成",
+      "细胞定位"
+    ],
+    "explanations": {
+      "A": "细胞核是DNA复制和转录的场所，不合成氨基甲酰磷酸。",
+      "B": "线粒体中也有氨基甲酰磷酸合成（由CPS-Ⅰ催化），但那是用于肝脏尿素循环，不是用于嘧啶合成。",
+      "C": "溶酶体是细胞内的“消化车间”，负责降解大分子，不负责合成反应。",
+      "D": "正确。嘧啶核苷酸从头合成中的氨基甲酰磷酸由CPS-Ⅱ催化，位于细胞液（胞质）中。",
+      "E": "内质网主要负责蛋白质加工和脂质合成，不是氨基甲酰磷酸的合成部位。"
+    }
+  },
+  {
+    "id": "A24",
+    "type": "A",
+    "num": "24",
+    "q": "不需要PRPP做底物的反应是",
+    "options": {
+      "A": "5-磷酸核糖胺的生成",
+      "B": "次黄嘌呤转变为IMP",
+      "C": "腺嘌呤转变为AMP",
+      "D": "鸟嘌呤转变为GMP",
+      "E": "腺苷转变为AMP"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "PRPP的作用",
+      "嘌呤核苷酸补救合成"
+    ],
+    "explanations": {
+      "A": "嘌呤从头合成第一步就是PRPP与谷氨酰胺反应生成5-磷酸核糖胺，需要PRPP。",
+      "B": "次黄嘌呤（游离碱基）经HGPRT催化变成IMP，需要PRPP提供磷酸核糖。",
+      "C": "腺嘌呤（游离碱基）经APRT催化变成AMP，需要PRPP提供磷酸核糖。",
+      "D": "鸟嘌呤（游离碱基）经HGPRT催化变成GMP，需要PRPP提供磷酸核糖。",
+      "E": "正确。腺苷本身已经带有核糖（碱基+核糖=核苷），只需在腺苷激酶催化下由ATP提供一个磷酸基团即可变成AMP，不需要PRPP。"
+    }
+  },
+  {
+    "id": "A25",
+    "type": "A",
+    "num": "25",
+    "q": "分解产物是β-氨基异丁酸的核苷酸是",
+    "options": {
+      "A": "dAMP",
+      "B": "dTMP",
+      "C": "dGMP",
+      "D": "dUMP",
+      "E": "dCMP"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "嘧啶分解代谢",
+      "β-氨基异丁酸"
+    ],
+    "explanations": {
+      "A": "dAMP含腺嘌呤（嘌呤类），分解终产物是尿酸。",
+      "B": "正确。dTMP（脱氧胸苷酸）含有胸腺嘧啶，胸腺嘧啶环上多一个甲基，分解代谢后生成特征性产物β-氨基异丁酸。",
+      "C": "dGMP含鸟嘌呤（嘌呤类），分解终产物是尿酸。",
+      "D": "dUMP含尿嘧啶，其分解产物是β-丙氨酸，不是β-氨基异丁酸。",
+      "E": "dCMP含胞嘧啶，脱氨变成尿嘧啶后分解生成β-丙氨酸。"
+    }
+  },
+  {
+    "id": "A26",
+    "type": "A",
+    "num": "26",
+    "q": "氮杂丝氨酸干扰核苷酸合成的作用点是",
+    "options": {
+      "A": "作为甘氨酸的类似物",
+      "B": "作为丝氨酸的类似物",
+      "C": "作为谷氨酸的类似物",
+      "D": "作为谷氨酰胺的类似物",
+      "E": "作为天冬氨酸的类似物"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "核苷酸抗代谢物",
+      "氮杂丝氨酸"
+    ],
+    "explanations": {
+      "A": "氮杂丝氨酸的化学结构与甘氨酸差异较大，不是甘氨酸类似物。",
+      "B": "虽然名字里带有“丝氨酸”，但它在空间结构上其实模拟的是谷氨酰胺，这是一个高频易错陷阱。",
+      "C": "谷氨酸不直接参与核苷酸环的合成，氮杂丝氨酸也不是其类似物。",
+      "D": "正确。氮杂丝氨酸是谷氨酰胺的结构类似物，能竞争性抑制需要谷氨酰胺提供氨基的多个反应（如嘌呤从头合成、GMP和CTP合成）。",
+      "E": "天冬氨酸与氮杂丝氨酸结构不同，不是其模拟对象。"
+    }
+  },
+  {
+    "id": "A27",
+    "type": "A",
+    "num": "27",
+    "q": "HGPRT参与的反应是",
+    "options": {
+      "A": "鸟嘌呤生成GMP",
+      "B": "腺嘌呤生成AMP",
+      "C": "胞嘧啶生成CMP",
+      "D": "尿嘧啶生成UMP",
+      "E": "腺苷生成AMP"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "嘌呤核苷酸补救合成",
+      "HGPRT"
+    ],
+    "explanations": {
+      "A": "正确。HGPRT全称是次黄嘌呤-鸟嘌呤磷酸核糖转移酶（H=次黄嘌呤，G=鸟嘌呤），专门催化次黄嘌呤→IMP和鸟嘌呤→GMP的补救合成。",
+      "B": "腺嘌呤生成AMP是由APRT（腺嘌呤磷酸核糖转移酶）催化的，不是HGPRT。",
+      "C": "胞嘧啶属于嘧啶碱基，不归嘌呤补救酶HGPRT管。",
+      "D": "尿嘧啶属于嘧啶碱基，由嘧啶磷酸核糖转移酶催化补救合成。",
+      "E": "腺苷生成AMP是由腺苷激酶催化的，不需要HGPRT也不需要PRPP。"
+    }
+  },
+  {
+    "id": "A28",
+    "type": "A",
+    "num": "28",
+    "q": "由IMP转变为AMP时，提供氨基的是",
+    "options": {
+      "A": "NH₃",
+      "B": "谷氨酸",
+      "C": "天冬氨酸",
+      "D": "谷氨酰胺",
+      "E": "天冬酰胺"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "嘌呤核苷酸从头合成",
+      "IMP转变为AMP"
+    ],
+    "explanations": {
+      "A": "游离NH₃不能直接加到IMP上生成AMP。",
+      "B": "谷氨酸不直接参与IMP转变为AMP的反应。",
+      "C": "正确。IMP在腺苷酸代琥珀酸合成酶催化下，与天冬氨酸缩合（消耗GTP）形成中间产物，随后裂解脱去延胡索酸，把天冬氨酸的氨基留下来生成AMP。",
+      "D": "谷氨酰胺是在XMP转变为GMP时提供氨基的，注意与AMP区分。",
+      "E": "天冬酰胺不参与嘌呤核苷酸的合成。"
+    }
+  },
+  {
+    "id": "A29",
+    "type": "A",
+    "num": "29",
+    "q": "嘌呤核苷酸从头合成过程中，受AMP和GMP共同抑制的酶是",
+    "options": {
+      "A": "氨基甲酰磷酸合成酶Ⅰ",
+      "B": "PRPP酰胺转移酶",
+      "C": "腺苷酸代琥珀酸合成酶",
+      "D": "氨基甲酰磷酸合成酶Ⅱ",
+      "E": "腺苷激酶"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "嘌呤核苷酸从头合成",
+      "反馈调节"
+    ],
+    "explanations": {
+      "A": "CPS-Ⅰ是尿素循环的关键酶，与嘌呤合成无关。",
+      "B": "正确。PRPP酰胺转移酶是嘌呤从头合成的限速酶，当产物AMP和GMP积累过多时，会协同反馈抑制该酶（以及PRPP合成酶），防止过度合成。",
+      "C": "腺苷酸代琥珀酸合成酶位于IMP→AMP的支路上，只受AMP的反馈抑制，不受GMP抑制。",
+      "D": "CPS-Ⅱ是嘧啶从头合成的关键酶，受UTP反馈抑制。",
+      "E": "腺苷激酶属于补救合成途径的酶，不负责从头合成的共同调节。"
+    }
+  },
+  {
+    "id": "A30",
+    "type": "A",
+    "num": "30",
+    "q": "下列关于嘧啶核苷酸从头合成的叙述，正确的是",
+    "options": {
+      "A": "谷氨酸是氮原子供体",
+      "B": "碱基是在磷酸核糖基础上逐步形成的",
+      "C": "氨基甲酰磷酸在线粒体合成",
+      "D": "一碳单位直接为嘧啶环提供碳原子",
+      "E": "天冬氨酸直接提供了氮原子"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "嘧啶核苷酸从头合成"
+    ],
+    "explanations": {
+      "A": "提供氮原子的是谷氨酰胺和天冬氨酸，不是谷氨酸。",
+      "B": "在磷酸核糖（PRPP）基础上逐步拼装碱基环的是嘌呤合成；嘧啶是先合成完整的环（乳清酸），再接到PRPP上。",
+      "C": "嘧啶合成所用的氨基甲酰磷酸是在细胞液中由CPS-Ⅱ合成的，线粒体中合成的用于尿素循环。",
+      "D": "嘧啶环合成不需要一碳单位提供碳原子（只有后续dUMP变成dTMP加甲基时才需要一碳单位）；一碳单位直接提供环上碳原子的是嘌呤合成。",
+      "E": "正确。天冬氨酸整个分子并入嘧啶环，直接提供了N-1氮原子以及C-4、C-5、C-6三个碳原子。"
+    }
+  },
+  {
+    "id": "A31",
+    "type": "A",
+    "num": "31",
+    "q": "下列关于氨基甲酰磷酸的叙述哪项是正确的",
+    "options": {
+      "A": "它主要用来合成谷氨酰胺",
+      "B": "用于尿酸的合成",
+      "C": "合成胆固醇",
+      "D": "为嘧啶核苷酸合成的中间产物",
+      "E": "为嘌呤核苷酸合成的中间产物"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "氨基甲酰磷酸",
+      "嘧啶核苷酸从头合成"
+    ],
+    "explanations": {
+      "A": "谷氨酰胺是由谷氨酸和氨合成的，反而是谷氨酰胺为氨基甲酰磷酸提供氮源。",
+      "B": "线粒体中的氨基甲酰磷酸用于合成尿素，而不是尿酸（一字之差，尿素与尿酸完全不同）。",
+      "C": "胆固醇由乙酰CoA合成，与氨基甲酰磷酸无关。",
+      "D": "正确。在细胞液中由CPS-Ⅱ生成的氨基甲酰磷酸，是嘧啶核苷酸从头合成的第一个关键中间产物。",
+      "E": "嘌呤核苷酸的从头合成不经过氨基甲酰磷酸。"
+    }
+  },
+  {
+    "id": "A32",
+    "type": "A",
+    "num": "32",
+    "q": "下列哪种物质不是合成嘌呤核苷酸的原料",
+    "options": {
+      "A": "甘氨酸",
+      "B": "天冬氨酸",
+      "C": "CO₂",
+      "D": "谷氨酸",
+      "E": "一碳单位"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "嘌呤核苷酸从头合成原料"
+    ],
+    "explanations": {
+      "A": "甘氨酸是嘌呤环的核心原料，直接提供C-4、C-5和N-7。",
+      "B": "天冬氨酸为嘌呤环提供N-1氮原子。",
+      "C": "CO₂为嘌呤环提供C-6碳原子。",
+      "D": "正确（不是原料）。参与嘌呤合成的是谷氨酰胺（提供N-3、N-9），而不是谷氨酸，考试中常把两者混淆设陷阱。",
+      "E": "一碳单位（甲酰基）为嘌呤环提供C-2和C-8两个碳原子。"
+    }
+  },
+  {
+    "id": "A33",
+    "type": "A",
+    "num": "33",
+    "q": "阿糖胞苷作为抗肿瘤药物的机制是干扰核苷酸合成的哪种酶",
+    "options": {
+      "A": "二氢叶酸还原酶",
+      "B": "核糖核苷酸还原酶",
+      "C": "二氢乳清酸脱氢酶",
+      "D": "胸苷酸合成酶",
+      "E": "氨基甲酰磷酸合成酶"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "核苷酸抗代谢物",
+      "阿糖胞苷"
+    ],
+    "explanations": {
+      "A": "二氢叶酸还原酶是氨甲蝶呤（MTX）的作用靶点。",
+      "B": "正确。阿糖胞苷是胞苷的类似物，能抑制核糖核苷酸还原酶，阻止CDP还原为dCDP，从而抑制癌细胞DNA合成。",
+      "C": "二氢乳清酸脱氢酶催化嘧啶环脱氢，不是阿糖胞苷的作用靶点。",
+      "D": "胸苷酸合酶是氟尿嘧啶（5-FU）的作用靶点。",
+      "E": "氨基甲酰磷酸合成酶不是阿糖胞苷抑制的酶。"
+    }
+  },
+  {
+    "id": "A34",
+    "type": "A",
+    "num": "34",
+    "q": "次黄嘌呤核苷酸合成腺苷酸的过程中，天冬氨酸提供氮后，碳构架转变成",
+    "options": {
+      "A": "延胡索酸",
+      "B": "琥珀酸",
+      "C": "草酰乙酸",
+      "D": "苹果酸",
+      "E": "β-羟丁酸"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "嘌呤核苷酸从头合成",
+      "IMP转变为AMP"
+    ],
+    "explanations": {
+      "A": "正确。IMP与天冬氨酸缩合成腺苷酸代琥珀酸后，在裂解酶作用下把氨基留在AMP上，天冬氨酸剩下的4碳骨架以延胡索酸的形式释放（与尿素循环中精氨酸代琥珀酸裂解的化学逻辑完全一致）。",
+      "B": "释放的是含双键的延胡索酸，不是饱和的琥珀酸。",
+      "C": "草酰乙酸是天冬氨酸直接转氨基后的产物，这里发生的是消除裂解反应，产物为延胡索酸。",
+      "D": "延胡索酸加水后才会变成苹果酸，不是该步直接产物。",
+      "E": "β-羟丁酸属于酮体（脂肪代谢产物），与核苷酸合成无关。"
+    }
+  },
+  {
+    "id": "A35",
+    "type": "A",
+    "num": "35",
+    "q": "磷酸戊糖途径为合成核苷酸提供",
+    "options": {
+      "A": "NADPH+H⁺",
+      "B": "4-磷酸赤藓糖",
+      "C": "5-磷酸核酮糖",
+      "D": "5-磷酸木酮糖",
+      "E": "5-磷酸核糖"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "磷酸戊糖途径",
+      "核苷酸合成原料"
+    ],
+    "explanations": {
+      "A": "NADPH+H⁺虽也是磷酸戊糖途径的产物（可用于核糖核苷酸还原等还原反应），但直接构成核苷酸五碳糖骨架的是5-磷酸核糖。",
+      "B": "4-磷酸赤藓糖是磷酸戊糖途径非氧化阶段的中间产物，不直接构成核苷酸。",
+      "C": "5-磷酸核酮糖需要异构化为5-磷酸核糖后，才能用于生成PRPP。",
+      "D": "5-磷酸木酮糖是糖代谢基团转移的中间体，不用于合成核苷酸。",
+      "E": "正确。磷酸戊糖途径生成的5-磷酸核糖，经PRPP合成酶活化为PRPP后，直接为嘌呤和嘧啶核苷酸提供核糖骨架。"
+    }
+  },
+  {
+    "id": "A36",
+    "type": "A",
+    "num": "36",
+    "q": "细胞增殖的指标之一是",
+    "options": {
+      "A": "精氨酸酶",
+      "B": "精氨酸代琥珀酸裂解酶",
+      "C": "氨基甲酰磷酸合成酶-Ⅱ",
+      "D": "氨基甲酰磷酸合成酶-Ⅰ",
+      "E": "鸟氨酸氨基甲酰转移酶"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "嘧啶核苷酸从头合成",
+      "氨基甲酰磷酸合成酶Ⅱ"
+    ],
+    "explanations": {
+      "A": "精氨酸酶是尿素循环的酶，反映肝脏解氨能力，与细胞增殖无直接关联。",
+      "B": "精氨酸代琥珀酸裂解酶也是尿素循环中的酶。",
+      "C": "正确。细胞快速增殖（如肿瘤生长、组织再生）时需要大量合成DNA和RNA，嘧啶合成限速酶——氨基甲酰磷酸合成酶Ⅱ（CPS-Ⅱ）的活性会显著升高，因此常作为细胞增殖的指标之一。",
+      "D": "CPS-Ⅰ位于肝线粒体，参与尿素合成，不反映细胞增殖。",
+      "E": "鸟氨酸氨基甲酰转移酶也是尿素循环中的线粒体酶。"
+    }
+  },
+  {
+    "id": "A37",
+    "type": "A",
+    "num": "37",
+    "q": "嘌呤核苷酸的从头合成是",
+    "options": {
+      "A": "先合成嘌呤环",
+      "B": "嘌呤环的碳原子均来自氨基酸",
+      "C": "嘌呤环的碳原子均由一碳单位直接掺入",
+      "D": "在PRPP的基础上合成嘌呤环",
+      "E": "以上都不对"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "嘌呤核苷酸从头合成特点"
+    ],
+    "explanations": {
+      "A": "先合成碱基环再连糖的是嘧啶核苷酸，嘌呤不是先合成游离嘌呤环。",
+      "B": "嘌呤环的5个碳原子中，C-4和C-5来自甘氨酸，C-6来自CO₂，C-2和C-8来自一碳单位，并非全来自氨基酸。",
+      "C": "只有C-2和C-8来自一碳单位，其余碳原子来自甘氨酸和CO₂。",
+      "D": "正确。嘌呤从头合成的典型特点是先准备好PRPP（5-磷酸核糖-1-焦磷酸）作“底座”，然后在其C-1上一步步搭建出整个嘌呤环，直接得到IMP。",
+      "E": "D项完全正确，故E项不对。"
+    }
+  },
+  {
+    "id": "A38",
+    "type": "A",
+    "num": "38",
+    "q": "使用谷氨酰胺的类似物作抗代谢物，不能阻断核酸代谢的哪个环节",
+    "options": {
+      "A": "IMP的生成",
+      "B": "XMP→GMP",
+      "C": "UMP→CMP",
+      "D": "UMP→dTMP",
+      "E": "UTP→CTP"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "核苷酸抗代谢物",
+      "谷氨酰胺类似物"
+    ],
+    "explanations": {
+      "A": "IMP合成过程中，N-3和N-9都由谷氨酰胺提供，因此会被谷氨酰胺类似物阻断。",
+      "B": "XMP转变为GMP需要谷氨酰胺提供氨基，会被阻断。",
+      "C": "尿苷酸转变为胞苷酸（实际在三磷酸水平UTP→CTP）需要谷氨酰胺提供氨基，会被阻断。",
+      "D": "正确（不能阻断）。UMP经UDP→dUDP→dUMP再到dTMP的过程中，还原需要NADPH，甲基化需要N⁵,N¹⁰-甲烯四氢叶酸，整个转化不涉及谷氨酰胺提供氨基。",
+      "E": "UTP在CTP合酶催化下转变为CTP，明确需要谷氨酰胺提供氨基，因此会被阻断。"
+    }
+  },
+  {
+    "id": "A39",
+    "type": "A",
+    "num": "39",
+    "q": "哺乳类动物体内直接催化尿酸生成的酶是",
+    "options": {
+      "A": "尿酸氧化酶",
+      "B": "黄嘌呤氧化酶",
+      "C": "核苷酸酶",
+      "D": "鸟嘌呤脱氨酶",
+      "E": "腺苷脱氨酶"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "嘌呤分解代谢",
+      "黄嘌呤氧化酶"
+    ],
+    "explanations": {
+      "A": "尿酸氧化酶是把尿酸进一步降解为尿囊素的酶（人类和灵长类缺乏此酶），不是生成尿酸的酶。",
+      "B": "正确。黄嘌呤氧化酶催化次黄嘌呤氧化为黄嘌呤，并直接催化黄嘌呤氧化生成尿酸。",
+      "C": "核苷酸酶催化核苷酸脱去磷酸变成核苷，处于分解的最早期。",
+      "D": "鸟嘌呤脱氨酶催化鸟嘌呤脱去氨基变成黄嘌呤，尚未生成尿酸。",
+      "E": "腺苷脱氨酶催化腺苷脱氨基变成次黄嘌呤核苷（肌苷），离生成尿酸还有几步。"
+    }
+  },
+  {
+    "id": "A40",
+    "type": "A",
+    "num": "40",
+    "q": "尿中β-氨基异丁酸排出量增多可能是",
+    "options": {
+      "A": "体内蛋白质分解增加",
+      "B": "体内酮体含量增高",
+      "C": "体内DNA分解增加",
+      "D": "体内糖酵解增强",
+      "E": "体内氨基酸合成增加"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "嘧啶分解代谢",
+      "β-氨基异丁酸"
+    ],
+    "explanations": {
+      "A": "蛋白质分解增加主要引起尿素等含氮废物排出增多，不会特异升高β-氨基异丁酸。",
+      "B": "酮体增高时尿中出现丙酮、乙酰乙酸、β-羟丁酸（尿酮体阳性），不是β-氨基异丁酸。",
+      "C": "正确。胸腺嘧啶（T）几乎只存在于DNA中（RNA中是尿嘧啶U），其分解代谢的特征产物是β-氨基异丁酸，因此尿中该物质增多直接提示体内DNA分解加速。",
+      "D": "糖酵解增强主要使乳酸生成增多，与嘧啶分解产物无关。",
+      "E": "氨基酸合成增加不会导致胸腺嘧啶分解产物升高。"
+    }
+  },
+  {
+    "id": "A41",
+    "type": "A",
+    "num": "41",
+    "q": "肿瘤患者长期化疗后，检查尿液成分明显增多的是",
+    "options": {
+      "A": "苯丙酮酸",
+      "B": "肌酸、尿酸",
+      "C": "尿酸、β-氨基异丁酸",
+      "D": "乳酸、丙酮酸",
+      "E": "草酰乙酸、草酸"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "嘌呤与嘧啶分解代谢",
+      "临床联系"
+    ],
+    "explanations": {
+      "A": "苯丙酮酸增多见于苯丙酮尿症（苯丙氨酸代谢障碍），与化疗杀伤肿瘤细胞无关。",
+      "B": "肌酸主要与肌肉能量代谢相关，化疗导致细胞崩解时特征性升高的是核酸分解产物。",
+      "C": "正确。化疗杀伤大量肿瘤细胞，释放出大量DNA并被分解：其中的嘌呤分解为尿酸，DNA特有的胸腺嘧啶分解为β-氨基异丁酸，因此尿中两者均明显增多。",
+      "D": "乳酸和丙酮酸属于糖酵解产物，不是细胞核DNA崩解的特征指标。",
+      "E": "草酰乙酸是三羧酸循环中间物，草酸与结石相关，均非化疗后核酸大量分解的特征产物。"
+    }
+  },
+  {
+    "id": "A42",
+    "type": "A",
+    "num": "42",
+    "q": "关于氨基甲酰磷酸的叙述错误的是",
+    "options": {
+      "A": "可在胞液中生成",
+      "B": "可由氨提供氮",
+      "C": "仅由谷氨酰胺提供氮源",
+      "D": "可在肝线粒体中生成",
+      "E": "氨基甲酰磷酸是高能化合物"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "氨基甲酰磷酸",
+      "CPS-Ⅰ与CPS-Ⅱ比较"
+    ],
+    "explanations": {
+      "A": "正确叙述。细胞液中的CPS-Ⅱ催化生成氨基甲酰磷酸，用于嘧啶合成。",
+      "B": "正确叙述。肝细胞线粒体中的CPS-Ⅰ以游离氨（NH₃）为氮源合成氨基甲酰磷酸，用于尿素循环。",
+      "C": "错误叙述，符合题意。氨基甲酰磷酸并非“仅由”谷氨酰胺提供氮源——胞液中CPS-Ⅱ用谷氨酰胺，而肝线粒体中CPS-Ⅰ用的是游离氨（NH₃）。",
+      "D": "正确叙述。肝线粒体是尿素循环中氨基甲酰磷酸的生成部位。",
+      "E": "正确叙述。氨基甲酰磷酸分子中含有高能磷酸酐键，属于高能化合物。"
+    }
+  },
+  {
+    "id": "A43",
+    "type": "A",
+    "num": "43",
+    "q": "氨甲蝶呤可用于治疗白血病的原因是",
+    "options": {
+      "A": "抑制二氢叶酸还原酶",
+      "B": "抑制DNA合成酶系",
+      "C": "抑制蛋白质的分解代谢",
+      "D": "阻断蛋白质的合成代谢",
+      "E": "破坏DNA的分子结构"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "核苷酸抗代谢物",
+      "氨甲蝶呤"
+    ],
+    "explanations": {
+      "A": "正确。氨甲蝶呤（MTX）是叶酸的结构类似物，能强力竞争性抑制二氢叶酸还原酶，使四氢叶酸无法再生，从而切断一碳单位供应，阻断dTMP和嘌呤核苷酸合成，抑制白血病细胞增殖。",
+      "B": "氨甲蝶呤是通过切断核苷酸原料合成间接阻止DNA复制，而不是直接抑制DNA聚合酶系。",
+      "C": "氨甲蝶呤不以抑制蛋白质分解作为抗肿瘤机制。",
+      "D": "氨甲蝶呤主要靶向叶酸代谢和核酸合成，而非直接阻断核糖体上的蛋白质合成。",
+      "E": "直接破坏DNA结构的通常是烷化剂（如环磷酰胺）或放射线，不是氨甲蝶呤。"
+    }
+  },
+  {
+    "id": "A44",
+    "type": "A",
+    "num": "44",
+    "q": "胸腺嘧啶在体内合成的甲基来自",
+    "options": {
+      "A": "N¹⁰-甲酰四氢叶酸",
+      "B": "胆碱",
+      "C": "N⁵,N¹⁰-甲烯四氢叶酸",
+      "D": "SAM",
+      "E": "肉碱"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "脱氧胸苷酸合成",
+      "一碳单位"
+    ],
+    "explanations": {
+      "A": "N¹⁰-甲酰四氢叶酸主要为嘌呤环合成提供C-2（以及经转化提供C-8）碳原子。",
+      "B": "胆碱是磷脂和乙酰胆碱的组成成分，不直接给dUMP提供甲基。",
+      "C": "正确。在胸苷酸合酶催化下，N⁵,N¹⁰-甲烯四氢叶酸把亚甲基转移给dUMP并同时提供氢将其还原为甲基，生成dTMP，自身则氧化为二氢叶酸。",
+      "D": "SAM（S-腺苷甲硫氨酸）虽然是体内最通用的甲基供体，但dUMP生成dTMP的甲基例外，不是来自SAM，而是来自N⁵,N¹⁰-甲烯四氢叶酸。",
+      "E": "肉碱的作用是转运长链脂肪酸进入线粒体氧化，与甲基转移无关。"
+    }
+  },
+  {
+    "id": "A45",
+    "type": "A",
+    "num": "45",
+    "q": "▲嘌呤从头合成的氨基酸有",
+    "options": {
+      "A": "鸟氨酸",
+      "B": "谷氨酸",
+      "C": "天冬酰胺",
+      "D": "天冬氨酸",
+      "E": "丙氨酸"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "嘌呤核苷酸从头合成原料"
+    ],
+    "explanations": {
+      "A": "鸟氨酸是尿素循环的中间氨基酸，不参与嘌呤合成。",
+      "B": "参与嘌呤合成的是谷氨酰胺，不是谷氨酸。",
+      "C": "天冬酰胺不参与嘌呤或嘧啶的从头合成。",
+      "D": "正确。嘌呤从头合成所需的三种氨基酸原料是甘氨酸、谷氨酰胺和天冬氨酸（其中天冬氨酸提供N-1）。",
+      "E": "丙氨酸主要参与糖异生和氨的转运，不参与嘌呤从头合成。"
+    }
+  },
+  {
+    "id": "A46",
+    "type": "A",
+    "num": "46",
+    "q": "▲合成嘌呤、嘧啶的共同原料是",
+    "options": {
+      "A": "甘氨酸",
+      "B": "天冬酰胺",
+      "C": "谷氨酸",
+      "D": "天冬氨酸",
+      "E": "氨基甲酰磷酸"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "嘌呤与嘧啶从头合成原料比较"
+    ],
+    "explanations": {
+      "A": "甘氨酸只用于合成嘌呤环，不用于合成嘧啶环。",
+      "B": "天冬酰胺既不参与嘌呤合成，也不参与嘧啶合成。",
+      "C": "谷氨酸不直接参与嘌呤或嘧啶环的合成（参与的是谷氨酰胺）。",
+      "D": "正确。天冬氨酸（连同谷氨酰胺、CO₂和PRPP）是嘌呤和嘧啶从头合成共同必需的原料。",
+      "E": "氨基甲酰磷酸只参与嘧啶从头合成（以及尿素合成），不参与嘌呤合成。"
+    }
+  },
+  {
+    "id": "A47",
+    "type": "A",
+    "num": "47",
+    "q": "▲与体内尿酸堆积相关的酶是",
+    "options": {
+      "A": "酰胺转移酶",
+      "B": "四氢叶酸还原酶",
+      "C": "转甲酰基酶",
+      "D": "黄嘌呤氧化酶",
+      "E": "磷酸核糖焦磷酸合成酶"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "嘌呤分解代谢",
+      "黄嘌呤氧化酶",
+      "痛风"
+    ],
+    "explanations": {
+      "A": "PRPP酰胺转移酶催化嘌呤从头合成第一步，不直接催化尿酸生成。",
+      "B": "应为二氢叶酸还原酶，参与叶酸循环，与尿酸分解生成无直接关系。",
+      "C": "转甲酰基酶参与嘌呤环上C-2和C-8的引入，不直接生成尿酸。",
+      "D": "正确。黄嘌呤氧化酶是催化次黄嘌呤→黄嘌呤→尿酸的直接关键酶，其活性过高或底物过多会直接导致体内尿酸生成与堆积，临床用别嘌呤醇抑制该酶来降尿酸。",
+      "E": "PRPP合成酶虽可影响嘌呤合成速率，但直接负责生成尿酸并与痛风用药靶点对应的是黄嘌呤氧化酶。"
+    }
+  },
+  {
+    "id": "A48",
+    "type": "A",
+    "num": "48",
+    "q": "▲患者，男，51岁，近3年来出现关节炎症状和尿路结石，进食肉类食物时病情加重。该患者发生的疾病涉及的代谢途径是",
+    "options": {
+      "A": "糖代谢",
+      "B": "脂代谢",
+      "C": "嘌呤核苷酸代谢",
+      "D": "嘧啶核苷酸代谢",
+      "E": "氨基酸代谢"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "嘌呤分解代谢",
+      "痛风"
+    ],
+    "explanations": {
+      "A": "糖代谢异常典型表现为糖尿病、低血糖等，不会在进食肉类后诱发关节炎和尿酸结石。",
+      "B": "脂代谢异常主要引起高脂血症、动脉粥样硬化等，与本例症状不符。",
+      "C": "正确。中年男性、反复关节炎、尿路结石，且进食富含嘌呤的肉类后加重，是典型的痛风表现，源于嘌呤核苷酸分解代谢产物尿酸过多。",
+      "D": "嘧啶核苷酸分解产物水溶性好，不会形成结晶导致关节炎或结石。",
+      "E": "氨基酸代谢终产物是尿素，水溶性高，不会沉积引起痛风性关节炎。"
+    }
+  },
+  {
+    "id": "A49",
+    "type": "A",
+    "num": "49",
+    "q": "▲下列物质含量异常可作为痛风诊断指征的是",
+    "options": {
+      "A": "嘧啶",
+      "B": "嘌呤",
+      "C": "β-氨基异丁酸",
+      "D": "尿酸",
+      "E": "β-丙氨酸"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "痛风",
+      "尿酸"
+    ],
+    "explanations": {
+      "A": "嘧啶代谢与痛风无关。",
+      "B": "临床诊断痛风检测的是血液中嘌呤的终产物尿酸，而不是直接测游离嘌呤。",
+      "C": "β-氨基异丁酸是胸腺嘧啶分解产物，反映DNA分解情况，不用于诊断痛风。",
+      "D": "正确。血尿酸浓度显著升高（高尿酸血症）是诊断痛风最重要的生化指征。",
+      "E": "β-丙氨酸是胞嘧啶和尿嘧啶的分解产物，与痛风无关。"
+    }
+  },
+  {
+    "id": "A50",
+    "type": "A",
+    "num": "50",
+    "q": "▲在体内能分解生成β-氨基异丁酸的是",
+    "options": {
+      "A": "AMP",
+      "B": "GMP",
+      "C": "CMP",
+      "D": "UMP",
+      "E": "TMP"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "嘧啶分解代谢",
+      "β-氨基异丁酸"
+    ],
+    "explanations": {
+      "A": "AMP是腺嘌呤核苷酸，分解终产物为尿酸。",
+      "B": "GMP是鸟嘌呤核苷酸，分解终产物为尿酸。",
+      "C": "CMP是胞嘧啶核苷酸，分解产物为β-丙氨酸。",
+      "D": "UMP是尿嘧啶核苷酸，分解产物为β-丙氨酸。",
+      "E": "正确。TMP（胸苷酸，即dTMP）含胸腺嘧啶，分解代谢的特有产物是β-氨基异丁酸。"
+    }
+  },
+  {
+    "id": "A51",
+    "type": "A",
+    "num": "51",
+    "q": "▲氮杂丝氨酸干扰核苷酸合成是因为它的结构相似于",
+    "options": {
+      "A": "丝氨酸",
+      "B": "甘氨酸",
+      "C": "天冬氨酸",
+      "D": "天冬酰胺",
+      "E": "谷氨酰胺"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "核苷酸抗代谢物",
+      "氮杂丝氨酸"
+    ],
+    "explanations": {
+      "A": "不要被名称误导，氮杂丝氨酸在结构上模拟的是谷氨酰胺，而非丝氨酸。",
+      "B": "甘氨酸结构简单，与氮杂丝氨酸不同。",
+      "C": "天冬氨酸与氮杂丝氨酸结构不相似。",
+      "D": "天冬酰胺不参与核苷酸合成，也不是氮杂丝氨酸的模拟对象。",
+      "E": "正确。氮杂丝氨酸是谷氨酰胺的结构类似物，可竞争性抑制所有需要谷氨酰胺提供酰胺氮的核苷酸合成步骤。"
+    }
+  },
+  {
+    "id": "A52",
+    "type": "A",
+    "num": "52",
+    "q": "★合成嘌呤、嘧啶的共同原料是",
+    "options": {
+      "A": "甘氨酸",
+      "B": "一碳单位",
+      "C": "谷氨酸",
+      "D": "天冬氨酸",
+      "E": "氨基甲酰磷酸"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "嘌呤与嘧啶从头合成原料比较"
+    ],
+    "explanations": {
+      "A": "甘氨酸仅参与嘌呤环合成，不参与嘧啶环合成。",
+      "B": "一碳单位参与嘌呤环合成（以及dUMP→dTMP甲基化），不参与嘧啶环本身的合成。",
+      "C": "谷氨酸不直接参与两者合成，参与的是谷氨酰胺。",
+      "D": "正确。天冬氨酸是嘌呤环和嘧啶环从头合成的共同原料（在嘌呤提供N-1，在嘧啶提供N-1及C-4、C-5、C-6）。",
+      "E": "氨基甲酰磷酸仅参与嘧啶合成（和尿素循环），不参与嘌呤合成。"
+    }
+  },
+  {
+    "id": "A53",
+    "type": "A",
+    "num": "53",
+    "q": "★直接参与嘌呤、嘧啶和尿素合成的氨基酸是",
+    "options": {
+      "A": "谷氨酰胺",
+      "B": "天冬氨酸",
+      "C": "丙氨酸",
+      "D": "亮氨酸"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "天冬氨酸的代谢功能",
+      "嘌呤、嘧啶与尿素合成"
+    ],
+    "explanations": {
+      "A": "谷氨酰胺参与嘌呤和嘧啶合成，但不直接参与尿素循环。",
+      "B": "正确。天冬氨酸身兼三职：为嘌呤环提供N-1，为嘧啶环提供N-1与C-4~C-6，在尿素循环中提供尿素分子的第二个氮原子。",
+      "C": "丙氨酸不直接参与嘌呤、嘧啶或尿素的合成。",
+      "D": "亮氨酸是纯生酮的必需氨基酸，不参与上述三条途径。"
+    }
+  },
+  {
+    "id": "A54",
+    "type": "A",
+    "num": "54",
+    "q": "★从头合成嘌呤的直接原料是",
+    "options": {
+      "A": "谷氨酸",
+      "B": "甘氨酸",
+      "C": "天冬酰胺",
+      "D": "氨基甲酰磷酸"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "嘌呤核苷酸从头合成原料"
+    ],
+    "explanations": {
+      "A": "谷氨酸不是嘌呤从头合成的直接原料（需要的是谷氨酰胺）。",
+      "B": "正确。甘氨酸整个分子直接掺入嘌呤环，提供C-4、C-5和N-7。",
+      "C": "天冬酰胺不参与嘌呤从头合成（需要的是天冬氨酸）。",
+      "D": "氨基甲酰磷酸是嘧啶从头合成和尿素循环的原料，不参与嘌呤合成。"
+    }
+  },
+  {
+    "id": "A55",
+    "type": "A",
+    "num": "55",
+    "q": "★最直接联系核苷酸合成与糖代谢的物质是",
+    "options": {
+      "A": "葡萄糖",
+      "B": "6-磷酸葡萄糖",
+      "C": "1-磷酸葡萄糖",
+      "D": "1,6-双磷酸葡萄糖",
+      "E": "5-磷酸核糖"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "磷酸戊糖途径",
+      "糖代谢与核苷酸合成联系"
+    ],
+    "explanations": {
+      "A": "葡萄糖距离核苷酸合成还隔着磷酸戊糖途径的多步反应，不够直接。",
+      "B": "6-磷酸葡萄糖是进入磷酸戊糖途径的起点，但不是最直接交给核苷酸合成的物质。",
+      "C": "1-磷酸葡萄糖是糖原分解的产物，与核苷酸合成无直接衔接。",
+      "D": "1,6-双磷酸葡萄糖是磷酸葡萄糖变位酶的辅因子，不直接进入核苷酸合成。",
+      "E": "正确。糖代谢（磷酸戊糖途径）产生的5-磷酸核糖，一步活化为PRPP后即可直接用于核苷酸合成，是两者最直接的桥梁。"
+    }
+  },
+  {
+    "id": "A56",
+    "type": "A",
+    "num": "56",
+    "q": "★嘌呤核苷酸从头合成时首先生成的核苷酸中间产物是",
+    "options": {
+      "A": "UMP",
+      "B": "GMP",
+      "C": "AMP",
+      "D": "IMP"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "嘌呤核苷酸从头合成",
+      "IMP"
+    ],
+    "explanations": {
+      "A": "UMP是嘧啶从头合成最先生成的核苷酸。",
+      "B": "GMP是由IMP先氧化为XMP再氨基化生成的下游产物。",
+      "C": "AMP是由IMP经天冬氨酸提供氨基生成的下游产物。",
+      "D": "正确。嘌呤从头合成在PRPP骨架上逐步拼装，首先得到的完整核苷酸是次黄嘌呤核苷酸（IMP）。"
+    }
+  },
+  {
+    "id": "A57",
+    "type": "A",
+    "num": "57",
+    "q": "★嘌呤核苷酸补救合成的底物是",
+    "options": {
+      "A": "甘氨酸",
+      "B": "天冬氨酸",
+      "C": "谷氨酰胺",
+      "D": "腺嘌呤"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "嘌呤核苷酸补救合成"
+    ],
+    "explanations": {
+      "A": "甘氨酸是从头合成的原料，不是补救合成的底物。",
+      "B": "天冬氨酸是从头合成的原料，不是补救合成的底物。",
+      "C": "谷氨酰胺是从头合成的原料，不是补救合成的底物。",
+      "D": "正确。补救合成是指直接回收利用现成的游离碱基（如腺嘌呤、鸟嘌呤、次黄嘌呤）或核苷，与PRPP缩合快速生成核苷酸，腺嘌呤经APRT催化可直接生成AMP。"
+    }
+  },
+  {
+    "id": "A58",
+    "type": "A",
+    "num": "58",
+    "q": "★下列核苷酸经核糖核苷酸还原酶催化时，能转变生成脱氧核苷酸的是",
+    "options": {
+      "A": "NMP",
+      "B": "NDP",
+      "C": "NTP",
+      "D": "dNTP"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "脱氧核苷酸生成",
+      "核糖核苷酸还原酶"
+    ],
+    "explanations": {
+      "A": "一磷酸核苷（NMP）不能作为核糖核苷酸还原酶的底物。",
+      "B": "正确。核糖核苷酸还原酶只在二磷酸核苷（NDP：ADP、GDP、CDP、UDP）水平上发挥作用，将其还原为相应的脱氧二磷酸核苷（dNDP）。",
+      "C": "三磷酸核苷（NTP）不是人体核糖核苷酸还原酶的底物。",
+      "D": "dNTP本身已经是脱氧核糖核苷三磷酸，不需要再被还原脱氧。"
+    }
+  },
+  {
+    "id": "A59",
+    "type": "A",
+    "num": "59",
+    "q": "★人体内嘌呤分解代谢的最终产物是",
+    "options": {
+      "A": "尿素",
+      "B": "胺",
+      "C": "肌酸",
+      "D": "β-丙氨酸",
+      "E": "尿酸"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "嘌呤分解代谢",
+      "尿酸"
+    ],
+    "explanations": {
+      "A": "尿素是氨基酸代谢中氨的最终解毒产物。",
+      "B": "胺类是部分氨基酸脱羧的产物，不是嘌呤分解终产物。",
+      "C": "肌酸是肌肉储能物质磷酸肌酸的前体，代谢终产物是肌酐。",
+      "D": "β-丙氨酸是胞嘧啶和尿嘧啶（嘧啶类）的分解产物。",
+      "E": "正确。由于人体缺乏尿酸氧化酶，嘌呤分解到尿酸即终止，尿酸随尿液排出体外。"
+    }
+  },
+  {
+    "id": "A60",
+    "type": "A",
+    "num": "60",
+    "q": "★下列哪种代谢异常，可引起血中尿酸含量增高",
+    "options": {
+      "A": "蛋白质分解代谢增加",
+      "B": "胆红素代谢增加",
+      "C": "胆汁酸代谢增加",
+      "D": "嘌呤核苷酸代谢增加",
+      "E": "嘧啶核苷酸代谢增加"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "嘌呤分解代谢",
+      "高尿酸血症"
+    ],
+    "explanations": {
+      "A": "蛋白质分解增加主要导致血尿素氮升高，不是尿酸。",
+      "B": "胆红素代谢异常导致黄疸（皮肤巩膜发黄），与尿酸无关。",
+      "C": "胆汁酸属于胆固醇代谢产物，与尿酸无关。",
+      "D": "正确。尿酸是嘌呤核苷酸分解的终产物，当体内嘌呤核苷酸合成或分解代谢亢进（或排泄障碍）时，血尿酸含量会明显增高。",
+      "E": "嘧啶核苷酸分解生成β-丙氨酸、β-氨基异丁酸等，不生成尿酸。"
+    }
+  },
+  {
+    "id": "A61",
+    "type": "A",
+    "num": "61",
+    "q": "★别嘌呤醇治疗痛风的机制可能是",
+    "options": {
+      "A": "抑制黄嘌呤氧化酶",
+      "B": "促进dUMP的甲基化",
+      "C": "促进尿酸生成的逆反应",
+      "D": "抑制脱氧核糖核苷酸的生成"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "痛风",
+      "别嘌呤醇",
+      "黄嘌呤氧化酶"
+    ],
+    "explanations": {
+      "A": "正确。别嘌呤醇与次黄嘌呤结构相似，可竞争性抑制黄嘌呤氧化酶，阻断次黄嘌呤和黄嘌呤氧化生成尿酸，使较易溶于水的次黄嘌呤和黄嘌呤随尿排出。",
+      "B": "dUMP甲基化是合成DNA原料dTMP的过程，与尿酸和痛风无关。",
+      "C": "黄嘌呤氧化酶催化的反应不可逆，别嘌呤醇不能把尿酸逆转回黄嘌呤。",
+      "D": "别嘌呤醇不抑制核糖核苷酸还原酶，不影响脱氧核糖核苷酸生成。"
+    }
+  },
+  {
+    "id": "A62",
+    "type": "A",
+    "num": "62",
+    "q": "★在嘧啶合成途径中，合成CTP的直接前体是",
+    "options": {
+      "A": "GMP",
+      "B": "UTP",
+      "C": "UMP",
+      "D": "ATP"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "嘧啶核苷酸合成",
+      "CTP合成"
+    ],
+    "explanations": {
+      "A": "GMP是嘌呤核苷酸，不能转变为嘧啶核苷酸CTP。",
+      "B": "正确。UMP先经激酶两次磷酸化变成UTP，再在CTP合酶催化下由谷氨酰胺提供氨基（消耗ATP），直接由UTP转变为CTP。",
+      "C": "UMP必须先磷酸化为UTP，不能在一磷酸水平直接转变为CMP/CTP。",
+      "D": "ATP在CTP合成中仅提供能量（高能磷酸键），不是CTP的核苷酸前体。"
+    }
+  },
+  {
+    "id": "A63",
+    "type": "A",
+    "num": "63",
+    "q": "★合成dTMP的直接前体是",
+    "options": {
+      "A": "dUMP",
+      "B": "dUDP",
+      "C": "dCMP",
+      "D": "dCDP"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "脱氧胸苷酸合成",
+      "dUMP"
+    ],
+    "explanations": {
+      "A": "正确。dUMP在胸苷酸合酶催化下，接受N⁵,N¹⁰-甲烯四氢叶酸提供的甲基，直接生成dTMP。",
+      "B": "dUDP需先水解脱去一个磷酸变成dUMP，才作为前体合成dTMP。",
+      "C": "dCMP需先脱氨基变成dUMP，属于间接前体。",
+      "D": "dCDP是CDP还原后的产物，离生成dTMP还有多步转化。"
+    }
+  },
+  {
+    "id": "A64",
+    "type": "A",
+    "num": "64",
+    "q": "★在体内能分解生成β-氨基异丁酸的是",
+    "options": {
+      "A": "AMP",
+      "B": "GMP",
+      "C": "CMP",
+      "D": "UMP",
+      "E": "TMP"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "嘧啶分解代谢",
+      "β-氨基异丁酸"
+    ],
+    "explanations": {
+      "A": "AMP属于嘌呤核苷酸，分解终产物是尿酸。",
+      "B": "GMP属于嘌呤核苷酸，分解终产物是尿酸。",
+      "C": "CMP含胞嘧啶，分解产物是β-丙氨酸。",
+      "D": "UMP含尿嘧啶，分解产物是β-丙氨酸。",
+      "E": "正确。TMP（胸苷酸，即dTMP）中的胸腺嘧啶经分解代谢生成β-氨基异丁酸。"
+    }
+  },
+  {
+    "id": "A65",
+    "type": "A",
+    "num": "65",
+    "q": "★胸腺嘧啶分解代谢的产物是",
+    "options": {
+      "A": "β-羟基丁酸",
+      "B": "β-氨基异丁酸",
+      "C": "β-丙氨酸",
+      "D": "尿酸"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "嘧啶分解代谢",
+      "胸腺嘧啶"
+    ],
+    "explanations": {
+      "A": "β-羟基丁酸属于酮体（脂肪酸氧化不完全的产物），注意与β-氨基异丁酸区分。",
+      "B": "正确。胸腺嘧啶在体内还原开环后分解生成β-氨基异丁酸（此外还有NH₃和CO₂）。",
+      "C": "β-丙氨酸是尿嘧啶和胞嘧啶的分解产物，不是胸腺嘧啶的产物。",
+      "D": "尿酸是嘌呤碱基的分解终产物。"
+    }
+  },
+  {
+    "id": "A66",
+    "type": "A",
+    "num": "66",
+    "q": "★氮杂丝氨酸干扰核苷酸合成是因为它的结构相似于",
+    "options": {
+      "A": "丝氨酸",
+      "B": "甘氨酸",
+      "C": "天冬氨酸",
+      "D": "天冬酰胺",
+      "E": "谷氨酰胺"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "核苷酸抗代谢物",
+      "氮杂丝氨酸"
+    ],
+    "explanations": {
+      "A": "虽然名字里含“丝氨酸”，但它并非作为丝氨酸类似物起作用。",
+      "B": "甘氨酸与氮杂丝氨酸结构差异明显。",
+      "C": "天冬氨酸与氮杂丝氨酸结构不同。",
+      "D": "天冬酰胺不参与核苷酸合成。",
+      "E": "正确。氮杂丝氨酸是谷氨酰胺的结构类似物，能竞争性拮抗谷氨酰胺在嘌呤从头合成、GMP合成及CTP合成中的作用。"
+    }
+  },
+  {
+    "id": "A67",
+    "type": "A",
+    "num": "67",
+    "q": "★谷氨酰胺类似物所拮抗的反应是",
+    "options": {
+      "A": "脱氧核糖核苷酸的生成",
+      "B": "dUMP的甲基化",
+      "C": "嘌呤核苷酸的从头合成",
+      "D": "黄嘌呤氧化酶催化的作用"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "核苷酸抗代谢物",
+      "谷氨酰胺类似物"
+    ],
+    "explanations": {
+      "A": "脱氧核糖核苷酸生成由核糖核苷酸还原酶催化（消耗NADPH），不需要谷氨酰胺。",
+      "B": "dUMP甲基化生成dTMP需要N⁵,N¹⁰-甲烯四氢叶酸，不需要谷氨酰胺。",
+      "C": "正确。嘌呤核苷酸从头合成有多步需要谷氨酰胺提供氮原子（包括形成5-磷酸核糖胺、形成嘌呤环N-3和N-9以及XMP→GMP），因此会被谷氨酰胺类似物（如氮杂丝氨酸）拮抗。",
+      "D": "黄嘌呤氧化酶催化嘌呤分解为尿酸，被次黄嘌呤类似物（别嘌呤醇）抑制，与谷氨酰胺无关。"
+    }
+  },
+  {
+    "id": "A2_1",
+    "type": "A",
+    "num": "A2-1",
+    "q": "患者，男，51岁，近3年来出现关节炎症状和尿路结石，进食肉类食物时病情加重。该患者发生的疾病涉及的代谢途径是",
+    "options": {
+      "A": "糖代谢",
+      "B": "脂代谢",
+      "C": "嘌呤核苷酸代谢",
+      "D": "嘧啶核苷酸代谢",
+      "E": "氨基酸代谢"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "嘌呤核苷酸分解代谢",
+      "痛风"
+    ],
+    "explanations": {
+      "A": "糖代谢异常主要引起血糖异常（如糖尿病、低血糖），一般不会因吃肉诱发痛风性关节炎和尿酸结石。",
+      "B": "脂代谢异常主要引起血脂升高、动脉粥样硬化等，与吃肉后关节炎加重和尿酸盐结石的典型痛风表现不符。",
+      "C": "正确。肉类富含嘌呤，人体内嘌呤核苷酸分解代谢的终产物是尿酸；尿酸水溶性差，生成过多或排泄减少时会结晶沉积在关节引起关节炎（痛风），沉积在泌尿道则形成尿路结石。",
+      "D": "嘧啶核苷酸分解代谢的终产物是水溶性很好的小分子（β-丙氨酸、β-氨基异丁酸、NH₃和CO₂），极易排出，不会形成痛风或结石。",
+      "E": "氨基酸分解代谢主要产生尿素经肾排出，尿素极易溶于水，不会在关节或尿路沉积致病。"
+    }
+  },
+  {
+    "id": "A2_2",
+    "type": "A",
+    "num": "A2-2",
+    "q": "患者，男，40岁，2年来因全身关节疼痛伴反复低热就诊。均被诊断为“风湿性关节炎”。经抗风湿和激素治疗后，疼痛稍有好转。2个月前，因疼痛加重，经抗风湿治疗不明显前来就诊。查体：体温37.5℃，双足第一趾关节红肿，压痛。双踝关节肿胀，左侧较明显，局部皮肤有脱屑和瘙痒现象，双侧耳郭触及绿豆大小的结节数个，白细胞9.5×10⁹/L，红细胞沉降率67mm/h。初步诊断为",
+    "options": {
+      "A": "关节炎",
+      "B": "风湿病",
+      "C": "痛风",
+      "D": "骨质增生",
+      "E": "外周神经炎"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "痛风",
+      "嘌呤核苷酸分解代谢"
+    ],
+    "explanations": {
+      "A": "“关节炎”只是泛指关节发炎的症状，不是针对耳郭结节（痛风石）和第一趾关节红肿这一特征表现的特异性诊断。",
+      "B": "题干明确提示抗风湿治疗效果不明显，且双足第一跖趾关节红肿与耳郭痛风石是痛风而非风湿病的特征。",
+      "C": "正确。中年男性、第一足趾关节红肿压痛、耳郭触及结节（典型的痛风石，即尿酸盐结晶沉积）以及抗风湿治疗无效，均高度提示痛风。",
+      "D": "骨质增生属于退行性骨关节病变，主要表现为关节酸痛、活动受限，不会出现耳郭结节或急性红肿发热。",
+      "E": "外周神经炎主要表现为肢体末端麻木、刺痛或感觉减退，不会导致关节红肿肿胀和耳郭结节。"
+    }
+  },
+  {
+    "id": "A2_3",
+    "type": "A",
+    "num": "A2-3",
+    "q": "患者，男，38岁。因脚趾关节红肿，疼痛到医院就诊，患者于发病前夜曾约朋友畅饮啤酒。该患者可能是因为血中某种物质在关节，软组织处沉积而致病，该物质成分为",
+    "options": {
+      "A": "尿酸",
+      "B": "尿素",
+      "C": "胆固醇",
+      "D": "黄嘌呤",
+      "E": "次黄嘌呤"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "尿酸",
+      "痛风"
+    ],
+    "explanations": {
+      "A": "正确。啤酒富含嘌呤且酒精会抑制肾脏排泄尿酸，导致血中尿酸急剧升高；尿酸水溶性差，易以尿酸盐结晶形式沉积在脚趾关节和软组织处诱发急性痛风。",
+      "B": "尿素是氨基酸代谢脱氨后的终产物，水溶性极好，随尿液顺利排出，不会在关节处沉积。",
+      "C": "胆固醇是脂类物质，主要沉积在血管壁引起动脉粥样硬化，而非诱发饮酒后的急性脚趾关节痛风。",
+      "D": "黄嘌呤是嘌呤分解的中间产物，在黄嘌呤氧化酶作用下迅速氧化为尿酸，正常情况下不会作为痛风结晶的主成分沉积。",
+      "E": "次黄嘌呤也是嘌呤分解的中间产物，会继续被氧化为黄嘌呤和尿酸，并非痛风关节沉积的终产物。"
+    }
+  },
+  {
+    "id": "A2_4",
+    "type": "A",
+    "num": "A2-4",
+    "q": "患者，男，21岁。就诊时幼稚面容，体型消瘦，双耳耳郭可见多发痛风结石，趾、膝关节多处肿胀畸形伴破溃、可见豆渣样溢出物，四肢肌张力增高，巴宾斯基征阳性。患者智力和体格发育迟缓，5岁时会简单词语，构音障碍，行走步态不稳，有舞蹈样动作，有吮吸手指的习惯。检测血尿酸水平明显升高，为948μmol/L，血气分析、风湿免疫指标均正常。初步诊断为Lesch-Nyhan综合征，该病症与下列哪种酶在体内的表达缺陷有关",
+    "options": {
+      "A": "次黄嘌呤-鸟嘌呤磷酸核糖转移酶",
+      "B": "天冬氨酸转氨甲酰酶",
+      "C": "鸟嘌呤脱氢酶",
+      "D": "氨基甲酰磷酸合成酶Ⅰ",
+      "E": "二氢乳清酸脱氢酶"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "Lesch-Nyhan综合征",
+      "补救合成",
+      "HGPRT"
+    ],
+    "explanations": {
+      "A": "正确。Lesch-Nyhan综合征（自毁容貌综合征）由次黄嘌呤-鸟嘌呤磷酸核糖转移酶（HGPRT）基因缺陷引起。该酶负责嘌呤的补救合成，缺陷后PRPP堆积、嘌呤从头合成失控且游离嘌呤无法回收，导致尿酸暴增并伴神经系统发育障碍和自残倾向。",
+      "B": "天冬氨酸转氨甲酰酶（ATCase）参与嘧啶核苷酸的从头合成，与高尿酸血症及Lesch-Nyhan综合征无关。",
+      "C": "人体嘌呤分解代谢中鸟嘌呤是通过鸟嘌呤脱氨酶（而非脱氢酶）生成黄嘌呤的，也不是该病的致病酶。",
+      "D": "氨基甲酰磷酸合成酶Ⅰ（CPS-Ⅰ）位于肝细胞线粒体，参与尿素循环，其缺陷引起高血氨而非高尿酸。",
+      "E": "二氢乳清酸脱氢酶参与嘧啶核苷酸从头合成，与嘌呤补救合成缺陷所致的Lesch-Nyhan综合征无关。"
+    }
+  },
+  {
+    "id": "A2_5",
+    "type": "A",
+    "num": "A2-5",
+    "q": "乳清酸尿症（orotic aciduria）是一种遗传性疾病，主要临床表现尿中排出大量乳清酸，生长迟缓和重度贫血。该疾病是因为什么酶缺陷",
+    "options": {
+      "A": "氨基甲酰磷酸合成酶Ⅱ",
+      "B": "天冬氨酸氨基甲酰基转移酶",
+      "C": "二氢乳清酸酶",
+      "D": "二氢乳清酸脱氢酶",
+      "E": "乳清酸磷酸核糖转移酶和乳清酸核苷酸脱羧酶"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "乳清酸尿症",
+      "嘧啶核苷酸从头合成"
+    ],
+    "explanations": {
+      "A": "氨基甲酰磷酸合成酶Ⅱ（CPS-Ⅱ）催化嘧啶合成第1步，若缺陷则上游根本生成不了乳清酸，不会导致乳清酸大量排出。",
+      "B": "天冬氨酸氨基甲酰基转移酶位于乳清酸生成步骤之前，其缺陷不会造成乳清酸堆积。",
+      "C": "二氢乳清酸酶也位于乳清酸生成之前，缺陷会导致更上游中间产物减少或受阻，而非乳清酸大量蓄积。",
+      "D": "二氢乳清酸脱氢酶负责把二氢乳清酸氧化成乳清酸，若它缺陷则乳清酸生成减少，不会出现乳清酸尿症。",
+      "E": "正确。乳清酸需依次经乳清酸磷酸核糖转移酶和乳清酸核苷酸脱羧酶（在人体合二为一为UMP合酶）转化为UMP；这两个酶活性缺陷会使乳清酸无法继续转化而大量堆积并从尿中排出，同时因嘧啶缺乏导致DNA合成障碍、贫血和生长迟缓。"
+    }
+  },
+  {
+    "id": "B1",
+    "type": "A",
+    "subType": "B",
+    "num": "B1",
+    "groupLabel": "B型题（1～3题共用备选答案）",
+    "q": "黄嘌呤氧化酶",
+    "options": {
+      "A": "参与嘌呤核苷酸从头合成",
+      "B": "参与嘌呤核苷酸补救合成",
+      "C": "参与嘌呤核苷酸分解代谢",
+      "D": "参与嘧啶核苷酸从头合成",
+      "E": "参与嘧啶核苷酸分解代谢"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "黄嘌呤氧化酶",
+      "嘌呤核苷酸分解代谢"
+    ],
+    "explanations": {
+      "A": "嘌呤从头合成的关键酶是PRPP酰胺转移酶等，黄嘌呤氧化酶不参与合成过程。",
+      "B": "嘌呤补救合成主要依靠APRT、HGPRT和腺苷激酶，不涉及黄嘌呤氧化酶。",
+      "C": "正确。黄嘌呤氧化酶是嘌呤分解代谢最后两步的关键酶，依次把次黄嘌呤氧化为黄嘌呤、再把黄嘌呤氧化为终产物尿酸。",
+      "D": "黄嘌呤是嘌呤代谢中间体，该酶不参与嘧啶核苷酸的从头合成。",
+      "E": "嘧啶分解代谢生成β-丙氨酸或β-氨基异丁酸，不需要黄嘌呤氧化酶。"
+    }
+  },
+  {
+    "id": "B2",
+    "type": "A",
+    "subType": "B",
+    "num": "B2",
+    "groupLabel": "B型题（1～3题共用备选答案）",
+    "q": "氨基甲酰磷酸合成酶Ⅱ",
+    "options": {
+      "A": "参与嘌呤核苷酸从头合成",
+      "B": "参与嘌呤核苷酸补救合成",
+      "C": "参与嘌呤核苷酸分解代谢",
+      "D": "参与嘧啶核苷酸从头合成",
+      "E": "参与嘧啶核苷酸分解代谢"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "氨基甲酰磷酸合成酶Ⅱ",
+      "嘧啶核苷酸从头合成"
+    ],
+    "explanations": {
+      "A": "嘌呤核苷酸从头合成不需要氨基甲酰磷酸作为原料。",
+      "B": "嘌呤补救合成直接利用游离嘌呤碱基或嘌呤核苷，不需要CPS-Ⅱ。",
+      "C": "CPS-Ⅱ是合成酶，不参与嘌呤分解代谢。",
+      "D": "正确。氨基甲酰磷酸合成酶Ⅱ（CPS-Ⅱ）位于细胞质，以谷氨酰胺、CO₂和ATP为底物合成氨基甲酰磷酸，是人体嘧啶核苷酸从头合成的第一步限速酶。",
+      "E": "CPS-Ⅱ催化的是合成反应而非嘧啶分解反应。"
+    }
+  },
+  {
+    "id": "B3",
+    "type": "A",
+    "subType": "B",
+    "num": "B3",
+    "groupLabel": "B型题（1～3题共用备选答案）",
+    "q": "腺苷激酶",
+    "options": {
+      "A": "参与嘌呤核苷酸从头合成",
+      "B": "参与嘌呤核苷酸补救合成",
+      "C": "参与嘌呤核苷酸分解代谢",
+      "D": "参与嘧啶核苷酸从头合成",
+      "E": "参与嘧啶核苷酸分解代谢"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "腺苷激酶",
+      "嘌呤核苷酸补救合成"
+    ],
+    "explanations": {
+      "A": "嘌呤从头合成是用氨基酸、CO₂等小分子从零拼装，而腺苷激酶直接磷酸化现成的腺苷。",
+      "B": "正确。腺苷激酶能消耗ATP，直接把体内游离的腺苷（一种嘌呤核苷）磷酸化生成AMP，属于典型的嘌呤核苷酸补救合成途径。",
+      "C": "腺苷激酶将核苷重新合成核苷酸，属于合成回收而非分解。",
+      "D": "腺苷属于嘌呤核苷，与嘧啶核苷酸从头合成无关。",
+      "E": "腺苷激酶不参与嘧啶分解代谢。"
+    }
+  },
+  {
+    "id": "B4",
+    "type": "A",
+    "subType": "B",
+    "num": "B4",
+    "groupLabel": "B型题（4～6题共用备选答案）",
+    "q": "氨甲蝶呤",
+    "options": {
+      "A": "氨基酸类似物",
+      "B": "次黄嘌呤类似物",
+      "C": "嘧啶类似物",
+      "D": "叶酸类似物",
+      "E": "AMP类似物"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "抗代谢物",
+      "氨甲蝶呤"
+    ],
+    "explanations": {
+      "A": "氨基酸类似物的代表是氮杂丝氨酸（模拟谷氨酰胺），不是氨甲蝶呤。",
+      "B": "次黄嘌呤类似物的代表是6-巯基嘌呤（6-MP）和别嘌呤醇，不是氨甲蝶呤。",
+      "C": "嘧啶类似物的代表是5-氟尿嘧啶（5-FU），不是氨甲蝶呤。",
+      "D": "正确。氨甲蝶呤（MTX）化学结构与叶酸高度相似，能竞争性抑制二氢叶酸还原酶，阻断四氢叶酸生成，从而抑制一碳单位参与的嘌呤和dTMP合成。",
+      "E": "氨甲蝶呤模拟的是维生素叶酸，而不是腺苷酸（AMP）。"
+    }
+  },
+  {
+    "id": "B5",
+    "type": "A",
+    "subType": "B",
+    "num": "B5",
+    "groupLabel": "B型题（4～6题共用备选答案）",
+    "q": "别嘌呤醇",
+    "options": {
+      "A": "氨基酸类似物",
+      "B": "次黄嘌呤类似物",
+      "C": "嘧啶类似物",
+      "D": "叶酸类似物",
+      "E": "AMP类似物"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "别嘌呤醇",
+      "痛风"
+    ],
+    "explanations": {
+      "A": "别嘌呤醇具有嘌呤环样的双环结构，与氨基酸结构不同。",
+      "B": "正确。别嘌呤醇的结构与次黄嘌呤极其相似（仅环上两个原子位置互换），因此能竞争性抑制黄嘌呤氧化酶，减少尿酸生成，临床用于治疗痛风。",
+      "C": "嘧啶是六元单环结构，别嘌呤醇属于嘌呤类的次黄嘌呤类似物。",
+      "D": "叶酸类似物是氨甲蝶呤、氨基蝶呤等，不是别嘌呤醇。",
+      "E": "别嘌呤醇仅类似游离碱基次黄嘌呤，不含核糖和磷酸基团，不是AMP类似物。"
+    }
+  },
+  {
+    "id": "B6",
+    "type": "A",
+    "subType": "B",
+    "num": "B6",
+    "groupLabel": "B型题（4～6题共用备选答案）",
+    "q": "氟尿嘧啶",
+    "options": {
+      "A": "氨基酸类似物",
+      "B": "次黄嘌呤类似物",
+      "C": "嘧啶类似物",
+      "D": "叶酸类似物",
+      "E": "AMP类似物"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "抗代谢物",
+      "氟尿嘧啶"
+    ],
+    "explanations": {
+      "A": "氨基酸类似物是氮杂丝氨酸等，不是氟尿嘧啶。",
+      "B": "次黄嘌呤类似物是别嘌呤醇、6-巯基嘌呤等，不是氟尿嘧啶。",
+      "C": "正确。氟尿嘧啶（5-FU）是尿嘧啶（一种嘧啶碱基）的5位氢被氟取代形成的嘧啶类似物，在体内转变为FdUMP后抑制胸苷酸合成酶，阻断dTMP和DNA合成。",
+      "D": "叶酸类似物是氨甲蝶呤等，与氟尿嘧啶结构不同。",
+      "E": "氟尿嘧啶是游离的嘧啶碱基类似物，并非嘌呤核苷酸AMP的类似物。"
+    }
+  },
+  {
+    "id": "B7",
+    "type": "A",
+    "subType": "B",
+    "num": "B7",
+    "groupLabel": "B型题（7～9题共用备选答案）",
+    "q": "参与尿素合成",
+    "options": {
+      "A": "氨基甲酰磷酸合成酶Ⅰ",
+      "B": "氨基甲酰磷酸合成酶Ⅱ",
+      "C": "PRPP合成酶",
+      "D": "腺苷酸代琥珀酸合成酶",
+      "E": "二氢乳清酸酶"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "氨基甲酰磷酸合成酶Ⅰ",
+      "尿素循环"
+    ],
+    "explanations": {
+      "A": "正确。氨基甲酰磷酸合成酶Ⅰ（CPS-Ⅰ）位于肝细胞线粒体中，以游离NH₃和CO₂为原料合成氨基甲酰磷酸，启动鸟氨酸循环（尿素合成）。",
+      "B": "氨基甲酰磷酸合成酶Ⅱ（CPS-Ⅱ）位于细胞质，以谷氨酰胺为氮源，专门参与嘧啶核苷酸从头合成，不参与尿素合成。",
+      "C": "PRPP合成酶生成磷酸核糖焦磷酸（PRPP），用于核苷酸合成，不参与尿素合成。",
+      "D": "腺苷酸代琥珀酸合成酶催化IMP转变为AMP的第一步，与尿素合成无关。",
+      "E": "二氢乳清酸酶参与嘧啶核苷酸的从头合成，不参与尿素合成。"
+    }
+  },
+  {
+    "id": "B8",
+    "type": "A",
+    "subType": "B",
+    "num": "B8",
+    "groupLabel": "B型题（7～9题共用备选答案）",
+    "q": "参与嘌呤核苷酸合成",
+    "options": {
+      "A": "氨基甲酰磷酸合成酶Ⅰ",
+      "B": "氨基甲酰磷酸合成酶Ⅱ",
+      "C": "PRPP合成酶",
+      "D": "腺苷酸代琥珀酸合成酶",
+      "E": "二氢乳清酸酶"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "嘌呤核苷酸从头合成",
+      "IMP转变为AMP"
+    ],
+    "explanations": {
+      "A": "CPS-Ⅰ专门参与肝脏尿素合成，不参与嘌呤核苷酸合成。",
+      "B": "CPS-Ⅱ专门参与嘧啶核苷酸从头合成，不参与嘌呤核苷酸合成。",
+      "C": "PRPP合成酶既参与嘌呤合成也参与嘧啶合成，对应的是第9题“参与嘌呤和嘧啶核苷酸合成”。",
+      "D": "正确。腺苷酸代琥珀酸合成酶催化IMP与天冬氨酸缩合生成腺苷酸代琥珀酸，是嘌呤核苷酸从头合成中由IMP生成AMP的专属酶。",
+      "E": "二氢乳清酸酶专门催化嘧啶环闭环反应，只参与嘧啶核苷酸合成。"
+    }
+  },
+  {
+    "id": "B9",
+    "type": "A",
+    "subType": "B",
+    "num": "B9",
+    "groupLabel": "B型题（7～9题共用备选答案）",
+    "q": "参与嘌呤和嘧啶核苷酸合成",
+    "options": {
+      "A": "氨基甲酰磷酸合成酶Ⅰ",
+      "B": "氨基甲酰磷酸合成酶Ⅱ",
+      "C": "PRPP合成酶",
+      "D": "腺苷酸代琥珀酸合成酶",
+      "E": "二氢乳清酸酶"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "PRPP合成酶",
+      "核苷酸合成"
+    ],
+    "explanations": {
+      "A": "CPS-Ⅰ只参与尿素合成，既不参与嘌呤合成也不参与嘧啶合成。",
+      "B": "CPS-Ⅱ只参与嘧啶核苷酸从头合成，不参与嘌呤合成。",
+      "C": "正确。PRPP合成酶催化5-磷酸核糖与ATP生成PRPP；无论嘌呤还是嘧啶核苷酸的从头合成与补救合成，都需要PRPP提供活化的磷酸核糖骨架。",
+      "D": "腺苷酸代琥珀酸合成酶只参与嘌呤核苷酸（IMP→AMP）的合成，不参与嘧啶合成。",
+      "E": "二氢乳清酸酶只参与嘧啶核苷酸的从头合成，不参与嘌呤合成。"
+    }
+  },
+  {
+    "id": "B10",
+    "type": "A",
+    "subType": "B",
+    "num": "B10",
+    "groupLabel": "B型题（10～11题共用备选答案）",
+    "q": "▲干扰dUMP转变生成dTMP的是",
+    "options": {
+      "A": "6-巯基嘌呤",
+      "B": "氨甲蝶呤",
+      "C": "链霉素",
+      "D": "别嘌呤醇",
+      "E": "阿糖胞苷"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "dTMP合成",
+      "氨甲蝶呤",
+      "抗代谢物"
+    ],
+    "explanations": {
+      "A": "6-巯基嘌呤是嘌呤类似物，主要抑制嘌呤核苷酸的从头合成（如PRPP酰胺转移酶及IMP向AMP/GMP转化），不直接干扰dUMP甲基化。",
+      "B": "正确。dUMP转变为dTMP需要N⁵,N¹⁰-亚甲基四氢叶酸提供一碳单位（甲基），反应中四氢叶酸被氧化为二氢叶酸；氨甲蝶呤抑制二氢叶酸还原酶，切断四氢叶酸再生，从而干扰dTMP生成。",
+      "C": "链霉素是抑制细菌蛋白质合成的抗生素，与人体dUMP向dTMP转化无关。",
+      "D": "别嘌呤醇抑制黄嘌呤氧化酶以减少尿酸生成，不干扰dTMP合成。",
+      "E": "阿糖胞苷主要通过抑制DNA聚合酶和核糖核苷酸还原酶来阻断DNA复制，不是干扰dUMP甲基化生成dTMP的代表药。"
+    }
+  },
+  {
+    "id": "B11",
+    "type": "A",
+    "subType": "B",
+    "num": "B11",
+    "groupLabel": "B型题（10～11题共用备选答案）",
+    "q": "▲抑制黄嘌呤氧化酶的是",
+    "options": {
+      "A": "6-巯基嘌呤",
+      "B": "氨甲蝶呤",
+      "C": "链霉素",
+      "D": "别嘌呤醇",
+      "E": "阿糖胞苷"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "黄嘌呤氧化酶",
+      "别嘌呤醇"
+    ],
+    "explanations": {
+      "A": "6-巯基嘌呤主要作为抗肿瘤药抑制嘌呤核苷酸合成，临床不用于抑制黄嘌呤氧化酶降尿酸。",
+      "B": "氨甲蝶呤的靶酶是二氢叶酸还原酶，而不是黄嘌呤氧化酶。",
+      "C": "链霉素作用于细菌核糖体，与黄嘌呤氧化酶无关。",
+      "D": "正确。别嘌呤醇是次黄嘌呤的结构类似物，能竞争性抑制黄嘌呤氧化酶，阻断次黄嘌呤→黄嘌呤→尿酸的氧化过程。",
+      "E": "阿糖胞苷主要抑制DNA合成相关酶，不抑制黄嘌呤氧化酶。"
+    }
+  },
+  {
+    "id": "B12",
+    "type": "A",
+    "subType": "B",
+    "num": "B12",
+    "groupLabel": "B型题（12～13题共用备选答案）",
+    "q": "★属于生酮氨基酸的是",
+    "options": {
+      "A": "亮氨酸",
+      "B": "甘氨酸",
+      "C": "两者都是",
+      "D": "两者都不是"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "生酮氨基酸",
+      "氨基酸代谢"
+    ],
+    "explanations": {
+      "A": "正确。人体内纯生酮氨基酸只有两种：亮氨酸和赖氨酸，它们分解后只生成酮体（乙酰CoA/乙酰乙酸）而不能转变为葡萄糖。",
+      "B": "甘氨酸分解后可转变为丙酮酸进而异生为葡萄糖，属于生糖氨基酸，不是生酮氨基酸。",
+      "C": "甘氨酸不是生酮氨基酸，因此“两者都是”错误。",
+      "D": "亮氨酸属于典型的纯生酮氨基酸，因此“两者都不是”错误。"
+    }
+  },
+  {
+    "id": "B13",
+    "type": "A",
+    "subType": "B",
+    "num": "B13",
+    "groupLabel": "B型题（12～13题共用备选答案）",
+    "q": "★可作为合成嘧啶原料的是",
+    "options": {
+      "A": "亮氨酸",
+      "B": "甘氨酸",
+      "C": "两者都是",
+      "D": "两者都不是"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "嘧啶核苷酸从头合成原料"
+    ],
+    "explanations": {
+      "A": "亮氨酸是支链生酮氨基酸，不参与嘧啶环的从头合成。",
+      "B": "甘氨酸是嘌呤环从头合成的直接原料（提供C4、C5、N7），但不参与嘧啶环的合成。",
+      "C": "亮氨酸和甘氨酸均不能作为合成嘧啶环的原料。",
+      "D": "正确。嘧啶环从头合成的原料只有谷氨酰胺、CO₂和天冬氨酸，既不包括亮氨酸，也不包括甘氨酸。"
+    }
+  },
+  {
+    "id": "B14",
+    "type": "A",
+    "subType": "B",
+    "num": "B14",
+    "groupLabel": "B型题（14～15题共用备选答案）",
+    "q": "★能直接转变生成dUDP的是",
+    "options": {
+      "A": "UTP",
+      "B": "UDP",
+      "C": "UMP",
+      "D": "IMP",
+      "E": "IMP（原书误印，实应为dUMP）"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "脱氧核糖核苷酸合成",
+      "核糖核苷酸还原酶"
+    ],
+    "explanations": {
+      "A": "核糖核苷酸还原酶只作用于二磷酸核苷（NDP）水平，不能直接还原三磷酸核苷UTP。",
+      "B": "正确。无论嘌呤还是嘧啶，核糖核苷酸还原为脱氧核糖核苷酸都在二磷酸核苷（NDP）水平进行，因此UDP在核糖核苷酸还原酶催化下直接还原生成dUDP。",
+      "C": "UMP是一磷酸核苷，必须先磷酸化变成UDP后才能被还原为脱氧核苷酸。",
+      "D": "IMP是次黄嘌呤核苷酸（嘌呤类一磷酸核苷），不能直接转变为嘧啶类的dUDP。",
+      "E": "原书E项误印为IMP（对应第15题实际应为dUMP），dUMP位于dUDP之后，不能直接生成dUDP。"
+    }
+  },
+  {
+    "id": "B15",
+    "type": "A",
+    "subType": "B",
+    "num": "B15",
+    "groupLabel": "B型题（14～15题共用备选答案）",
+    "q": "★能直接转变生成dTMP的是",
+    "options": {
+      "A": "UTP",
+      "B": "UDP",
+      "C": "UMP",
+      "D": "IMP",
+      "E": "IMP（原书误印，实应为dUMP）"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "dTMP合成",
+      "胸苷酸合成酶"
+    ],
+    "explanations": {
+      "A": "UTP是核糖三磷酸核苷，不能直接转变为脱氧胸苷酸dTMP。",
+      "B": "UDP需先还原为dUDP，再经磷酸化/去磷酸化生成dUMP，之后才能甲基化变成dTMP，不能一步直接生成。",
+      "C": "UMP含有核糖而非脱氧核糖，不能直接甲基化生成dTMP。",
+      "D": "IMP是嘌呤核苷酸合成的中间产物，与嘧啶类的dTMP直接转化无关。",
+      "E": "正确。原书此处E选项印刷误植为IMP，实际应为dUMP；体内dTMP是由dUMP在胸苷酸合成酶催化下，接受N⁵,N¹⁰-亚甲基四氢叶酸提供的甲基直接转变生成的。"
+    }
+  },
+  {
+    "id": "B16",
+    "type": "A",
+    "subType": "B",
+    "num": "B16",
+    "groupLabel": "B型题（16～17题共用备选答案）",
+    "q": "★干扰dUMP转变生成dTMP的是",
+    "options": {
+      "A": "6-巯基嘌呤",
+      "B": "氨甲蝶呤",
+      "C": "氮杂丝氨酸",
+      "D": "别嘌呤醇",
+      "E": "阿糖胞苷"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "dTMP合成",
+      "氨甲蝶呤"
+    ],
+    "explanations": {
+      "A": "6-巯基嘌呤是次黄嘌呤类似物，主要抑制嘌呤核苷酸从头合成，不直接阻断dUMP甲基化。",
+      "B": "正确。氨甲蝶呤作为叶酸类似物竞争性抑制二氢叶酸还原酶，导致四氢叶酸缺乏，一碳单位无法传递给dUMP，从而干扰dTMP生成。",
+      "C": "氮杂丝氨酸是谷氨酰胺类似物，主要拮抗需要谷氨酰胺供氨基的反应（如嘌呤从头合成、UTP→CTP等），不直接干扰dUMP→dTMP。",
+      "D": "别嘌呤醇抑制黄嘌呤氧化酶以减少尿酸生成，不干扰dUMP向dTMP的转变。",
+      "E": "阿糖胞苷主要抑制核糖核苷酸还原酶和DNA聚合酶，不直接干扰dUMP甲基化。"
+    }
+  },
+  {
+    "id": "B17",
+    "type": "A",
+    "subType": "B",
+    "num": "B17",
+    "groupLabel": "B型题（16～17题共用备选答案）",
+    "q": "★抑制黄嘌呤氧化酶的是",
+    "options": {
+      "A": "6-巯基嘌呤",
+      "B": "氨甲蝶呤",
+      "C": "氮杂丝氨酸",
+      "D": "别嘌呤醇",
+      "E": "阿糖胞苷"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "黄嘌呤氧化酶",
+      "别嘌呤醇"
+    ],
+    "explanations": {
+      "A": "6-巯基嘌呤主要用于抗肿瘤、抑制嘌呤合成，不是临床用于抑制黄嘌呤氧化酶的药物。",
+      "B": "氨甲蝶呤抑制二氢叶酸还原酶，不抑制黄嘌呤氧化酶。",
+      "C": "氮杂丝氨酸抑制谷氨酰胺参与的转氨基反应，与黄嘌呤氧化酶无关。",
+      "D": "正确。别嘌呤醇与次黄嘌呤结构相似，可竞争性抑制黄嘌呤氧化酶，减少尿酸生成。",
+      "E": "阿糖胞苷主要干扰DNA复制，不抑制黄嘌呤氧化酶。"
+    }
+  },
+  {
+    "id": "B18",
+    "type": "A",
+    "subType": "B",
+    "num": "B18",
+    "groupLabel": "B型题（18～19题共用备选答案）",
+    "q": "★抑制IMP→AMP的嘌呤，嘧啶核苷酸抗代谢物的是",
+    "options": {
+      "A": "氟尿嘧啶",
+      "B": "氮杂丝氨酸",
+      "C": "两者均是",
+      "D": "两者均非"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "抗代谢物",
+      "IMP转变为AMP"
+    ],
+    "explanations": {
+      "A": "氟尿嘧啶是嘧啶类似物，主要抑制胸苷酸合成酶（阻断dUMP→dTMP），不抑制嘌呤核苷酸的IMP→AMP反应。",
+      "B": "氮杂丝氨酸是谷氨酰胺类似物，而IMP→AMP的氨基供体是天冬氨酸（不是谷氨酰胺），因此氮杂丝氨酸不抑制IMP→AMP（它抑制需要谷氨酰胺的IMP→GMP）。",
+      "C": "氟尿嘧啶和氮杂丝氨酸均不抑制IMP→AMP（抑制该步的是6-巯基嘌呤等嘌呤类似物）。",
+      "D": "正确。IMP→AMP由天冬氨酸提供氨基，不受谷氨酰胺类似物（氮杂丝氨酸）和嘧啶类似物（氟尿嘧啶）的抑制，故两者均非。"
+    }
+  },
+  {
+    "id": "B19",
+    "type": "A",
+    "subType": "B",
+    "num": "B19",
+    "groupLabel": "B型题（18～19题共用备选答案）",
+    "q": "★抑制UTP→CTP的嘌呤，嘧啶核苷酸抗代谢物的是",
+    "options": {
+      "A": "氟尿嘧啶",
+      "B": "氮杂丝氨酸",
+      "C": "两者均是",
+      "D": "两者均非"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "抗代谢物",
+      "氮杂丝氨酸",
+      "CTP合成"
+    ],
+    "explanations": {
+      "A": "氟尿嘧啶主要在体内转化为FdUMP抑制胸苷酸合成酶，阻断dUMP→dTMP，并不抑制UTP→CTP。",
+      "B": "正确。在动物体内，UTP在CTP合成酶催化下转变为CTP时，必须由谷氨酰胺提供氨基；氮杂丝氨酸是谷氨酰胺的结构类似物，能竞争性抑制该反应。",
+      "C": "氟尿嘧啶不抑制UTP→CTP，故“两者均是”错误。",
+      "D": "氮杂丝氨酸确实能抑制UTP→CTP，故“两者均非”错误。"
+    }
+  },
+  {
+    "id": "X1",
+    "type": "X",
+    "num": "X1",
+    "q": "下列反应需要一碳单位参加的是",
+    "options": {
+      "A": "IMP的合成",
+      "B": "IMP-GMP",
+      "C": "UMP的合成",
+      "D": "dTMP的生成",
+      "E": "PRPP的合成"
+    },
+    "ans": [
+      "A",
+      "D"
+    ],
+    "topics": [
+      "一碳单位",
+      "嘌呤合成",
+      "dTMP合成"
+    ],
+    "explanations": {
+      "A": "正确。嘌呤核苷酸从头合成先生成IMP，嘌呤环上的C2和C8均由四氢叶酸携带的一碳单位（甲酰基）提供。",
+      "B": "IMP转变为GMP只需先脱氢氧化为XMP，再由谷氨酰胺提供氨基，不需要一碳单位参加。",
+      "C": "UMP的嘧啶环由谷氨酰胺、CO₂和天冬氨酸合成，整个过程不需要一碳单位。",
+      "D": "正确。dUMP转变为dTMP时，需要N⁵,N¹⁰-亚甲基四氢叶酸提供一碳单位（甲基）。",
+      "E": "PRPP由5-磷酸核糖和ATP在PRPP合成酶催化下直接生成，不涉及一碳单位。"
+    }
+  },
+  {
+    "id": "X2",
+    "type": "X",
+    "num": "X2",
+    "q": "下列关于核糖核苷酸还原成脱氧核糖核苷酸的叙述正确的是",
+    "options": {
+      "A": "4种核苷酸都涉及相同的还原酶体",
+      "B": "都发生在二磷酸核苷水平上",
+      "C": "还原酶系包括硫氧还原蛋白氧化型和硫氧还原蛋白还原型",
+      "D": "与NADPH+H⁺有关",
+      "E": "dTMP由TMP直接还原生成的"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "topics": [
+      "脱氧核糖核苷酸合成",
+      "核糖核苷酸还原酶"
+    ],
+    "explanations": {
+      "A": "正确。ADP、GDP、CDP、UDP这4种核糖核苷酸的还原，都由同一个核糖核苷酸还原酶复合体（酶系）催化完成。",
+      "B": "正确。脱氧核糖核苷酸的生成全部在二磷酸核苷（NDP→dNDP）水平上进行，而不是一磷酸或三磷酸水平。",
+      "C": "正确。该还原酶系需要硫氧还蛋白（在氧化型与还原型之间循环转换）来传递氢原子，把核糖2'位羟基还原掉。",
+      "D": "正确。NADPH+H⁺是最终的供氢体，在硫氧还蛋白还原酶催化下把氧化型硫氧还蛋白重新还原为还原型。",
+      "E": "错误。体内根本没有核糖型的TMP直接还原这一途径；dTMP是由dUDP转变为dUMP后，再经甲基化生成的。"
+    }
+  },
+  {
+    "id": "X3",
+    "type": "X",
+    "num": "X3",
+    "q": "★嘌呤碱的合成原料有",
+    "options": {
+      "A": "甘氨酸",
+      "B": "天冬酰胺",
+      "C": "谷氨酸",
+      "D": "CO₂"
+    },
+    "ans": [
+      "A",
+      "D"
+    ],
+    "topics": [
+      "嘌呤核苷酸从头合成原料"
+    ],
+    "explanations": {
+      "A": "正确。甘氨酸整体进入嘌呤环，提供嘌呤环的C4、C5和N7。",
+      "B": "错误。参与嘌呤环合成提供N1的是天冬氨酸，而不是天冬酰胺（注意一字之差）。",
+      "C": "错误。参与嘌呤环合成提供N3和N9的是谷氨酰胺，而不是谷氨酸（注意区分）。",
+      "D": "正确。CO₂直接参与嘌呤环从头合成，提供嘌呤环上的C6。"
+    }
+  },
+  {
+    "id": "X4",
+    "type": "X",
+    "num": "X4",
+    "q": "★尿酸是下列哪些化合物分解代谢的终产物？",
+    "options": {
+      "A": "AMP",
+      "B": "CMP",
+      "C": "GMP",
+      "D": "IMP"
+    },
+    "ans": [
+      "A",
+      "C",
+      "D"
+    ],
+    "topics": [
+      "嘌呤核苷酸分解代谢",
+      "尿酸"
+    ],
+    "explanations": {
+      "A": "正确。AMP（腺嘌呤核苷酸）属于嘌呤核苷酸，在人体内分解代谢的终产物是尿酸。",
+      "B": "错误。CMP（胞嘧啶核苷酸）属于嘧啶核苷酸，其分解代谢终产物是β-丙氨酸、NH₃和CO₂，不是尿酸。",
+      "C": "正确。GMP（鸟嘌呤核苷酸）属于嘌呤核苷酸，分解经鸟嘌呤、黄嘌呤最终生成尿酸。",
+      "D": "正确。IMP（次黄嘌呤核苷酸）也属于嘌呤核苷酸，脱磷酸和核糖后成为次黄嘌呤，经黄嘌呤氧化酶氧化最终生成尿酸。"
+    }
+  }
+];
+
+const BLANKS = [];
+
+const TERMS = [
+  {
+    "t": "核苷酸的从头合成途径",
+    "a": "指利用氨基酸、CO₂、一碳单位等小分子物质为原料，经过多步酶促反应，合成核苷酸的过程。"
+  },
+  {
+    "t": "核苷酸的抗代谢物",
+    "a": "是一些嘌呤、氨基酸或叶酸等的类似物。它们主要以竞争性抑制或“以假乱真”等方式干扰或阻断嘌呤核苷酸的合成代谢，进而阻止核酸及蛋白质的生物合成，达到抗肿瘤的作用。"
+  },
+  {
+    "t": "核苷酸的补救合成途径",
+    "a": "指利用体内游离的碱基或核苷，经过简单的反应，合成核苷酸的过程，称为补救合成（或重新利用）途径。"
+  },
+  {
+    "t": "痛风",
+    "a": "尿酸水溶性差，当血尿酸浓度高于470μmol/L，尿酸盐沉积于关节、软组织等部位，引起的疼痛称痛风。"
+  }
+];
+
+const ESSAYS = [
+  {
+    "q": "1. 为什么核酸（或核苷酸）不是营养必需物质？",
+    "a": "首先，人体能利用氨基酸、一碳单位等小分子物质，通过从头合成途径，生成自身所需要的所有核苷酸；其次，食物核酸的消化产物中的碱基部分，仅很少部分能被机体吸收利用。因此，核酸不是人体必需营养素。"
+  },
+  {
+    "q": "2. 核苷酸的生物学功能主要有哪些？",
+    "a": "核苷酸的生物学功能：①作为核酸合成的原料，这是核苷酸最主要的功能。②体内能量的利用形式（ATP是能量代谢的中心）。③参与代谢与生理调节（cAMP/cGMP是第二信使）。④组成辅酶（腺苷酸是三大辅酶NAD⁺、FAD、辅酶A的组成成分）。⑤活化的中间代谢物（如UDPG是活性葡萄糖的载体）。"
+  },
+  {
+    "q": "3. 试述别嘌呤醇治疗痛风的机制。",
+    "a": "别嘌呤醇结构与次黄嘌呤类似，可竞争性抑制黄嘌呤氧化酶，减少尿酸的生成；此外，别嘌呤醇与PRPP反应生成别嘌呤核苷酸，减少了PRPP；同时，别嘌呤核苷酸还能反馈抑制嘌呤核苷酸的合成，从而使体内合成的嘌呤核苷酸减少。因此临床常用于治疗痛风。"
+  },
+  {
+    "q": "4. 简述PRPP在核苷酸代谢中的重要性。",
+    "a": "PRPP在嘌呤核苷酸、嘧啶核苷酸的从头和补救合成途径中都是不可缺少的原料。首先，核苷酸从头合成过程中，PRPP为2种核苷酸提供了磷酸核糖；其次，在核苷酸的补救合成途径中，PRPP与游离碱基直接反应生成核苷酸。"
+  },
+  {
+    "q": "【分析论述题 1】患者，女，32岁，被诊断为卵巢绒毛膜癌（choriocarcinoma）。5周前该患者进行常规手术切除卵巢。2周前患者开始服用氨甲蝶呤进行化疗，治疗期间被建议避免摄入含叶酸的维生素，近几日出现口腔黏膜溃疡。临床检查患者无发热，口腔出现数处黏膜溃疡，上腹部压痛。血检报告显示血小板60 000/mm³（正常范围150 000～450 000/mm³）。\n（1）简述氨甲蝶呤抗肿瘤效应的生化机制。\n（2）分析患者出现口腔黏膜溃疡和血小板降低的可能生化机制。",
+    "a": "（1）食物中的叶酸进入人体细胞后，经二氢叶酸还原酶催化生成二氢叶酸，再经二氢叶酸还原酶催化生成四氢叶酸。四氢叶酸是体内一碳单位转移酶的辅酶，一碳单位的载体。一碳单位来源于丝氨酸和甘氨酸等氨基酸，参与嘌呤环和dTMP合成，进而合成相应核苷酸，为核酸生物合成提供原料。肿瘤发生的关键主要是由于控制细胞生长增殖、分化和凋亡的原癌基因异常激活、抑癌基因异常失活，导致细胞生长增殖的失控而形成肿瘤。肿瘤细胞的生长分裂速度比正常细胞更快，需要更多的核苷酸作为原料用于DNA复制合成。氨甲蝶呤属于抗代谢物，与叶酸化学结构相似，竞争性抑制二氢叶酸还原酶，抑制四氢叶酸的生成，进而抑制嘌呤核苷酸和dTMP的合成，DNA合成的原料如dATP、dGTP和dTTP合成受阻，导致DNA合成障碍，最终抑制肿瘤细胞的快速生长分裂。氨甲蝶呤在临床上作为化疗药用于卵巢绒毛膜癌等恶性肿瘤的治疗。\n（2）正常细胞如口腔黏膜细胞、胃肠黏膜细胞和骨髓细胞等生长分裂速度也很快，同样需要合成大量的核苷酸用于DNA复制合成。因此，氨甲蝶呤作为叶酸类似物同样能通过上述机制抑制这些正常细胞的DNA合成，抑制其生长分裂，使患者出现口腔黏膜溃疡和血小板降低等副作用。"
+  },
+  {
+    "q": "【分析论述题 2】线粒体氨基甲酰磷酸合成酶的缺乏导致血氨水平升高。\n（1）该酶缺乏将导致线粒体内的氨基甲酰磷酸的堆积吗？将促进细胞质中的嘧啶核苷酸的合成吗？\n（2）细胞质中氨基甲酰磷酸合成酶缺乏将导致什么后果？为什么不会导致血氨升高？细胞质中氨基甲酰磷酸合成酶缺乏的患者应该补充什么物质？为什么？",
+    "a": "（1）不会，因为线粒体内氨基甲酰磷酸合成酶以NH₃和CO₂合成氨基甲酰磷酸，氨基甲酰磷酸合成酶缺乏，NH₃和CO₂就不能生成氨基甲酰磷酸，氨基甲酰磷酸就不可能有堆积。线粒体内的氨基甲酰磷酸合成酶（CPS-Ⅰ）的缺乏不会促进细胞质内的嘧啶核苷酸的合成。这是两种不同性质的酶，线粒体内的氨基甲酰磷酸合成酶（CPS-Ⅰ）负责尿素的合成，与肝细胞的分化功能相关；而细胞质内的氨基甲酰磷酸合成酶（CPS-Ⅱ）负责嘧啶核苷酸的合成，与细胞的增殖有关。\n（2）细胞质中的氨基甲酰磷酸合成酶（CPS-Ⅱ）缺乏，将产生后果是UMP生成被阻断，相应的CTP和dTMP生成被抑制，细胞的DNA和RNA合成受阻。细胞质内的氨基甲酰磷酸合成酶（CPS-Ⅱ）催化嘧啶核苷酸合成途径中的第一步反应，它的底物是谷氨酰胺，而不是NH₃，故它的缺乏不会导致血氨升高。细胞质中的氨基甲酰磷酸合成酶的缺乏必然影响嘧啶核苷酸的合成，故患者应补充嘧啶类化合物，如尿嘧啶、尿嘧啶核苷和尿嘧啶核苷酸。它们在体内可转变为UMP、CTP和dTMP。"
+  }
+];
+
+const ERR_TAG_OPTIONS = ["概念混淆", "审题失误", "漏选", "记忆模糊", "口径差异"];
+
+// =========================================================================
+// 2. 容错本地持久化与多轮次状态
+// =========================================================================
+function makeRound(id, name, poolIds) {
+  return {
+    id, name,
+    createdAt: Date.now(),
+    updatedAt: Date.now(),
+    poolIds: poolIds || QUESTIONS.map(q => q.id),
+    drafts: {},     // { qId: ["A"] }
+    elims: {},      // { qId: ["C"] }
+    results: {}     // { qId: { sel, status: 'ok'|'miss'|'err', ts } }
+  };
+}
+
+function emptyState() {
+  const r1 = makeRound("r1", "第 1 轮");
+  return {
+    version: 1,
+    theme: "light",
+    updatedAt: 0,
+    activeRoundId: r1.id,
+    rounds: [r1],
+    stars: [],
+    notes: {},        // { qId: "note text" }
+    errTags: {},      // { qId: ["概念混淆"] }
+    ansOverrides: {}  // { qId: ["B"] }
+  };
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return emptyState();
+    const p = JSON.parse(raw);
+    if (!p || !Array.isArray(p.rounds) || p.rounds.length === 0) return emptyState();
+    p.stars = Array.isArray(p.stars) ? p.stars : [];
+    p.notes = p.notes || {};
+    p.errTags = p.errTags || {};
+    p.ansOverrides = p.ansOverrides || {};
+    p.theme = p.theme === "dark" ? "dark" : "light";
+    p.rounds.forEach(r => {
+      r.drafts = r.drafts || {};
+      r.elims = r.elims || {};
+      r.results = r.results || {};
+      if (!Array.isArray(r.poolIds) || r.poolIds.length === 0) r.poolIds = QUESTIONS.map(q => q.id);
+    });
+    return p;
+  } catch (e) {
+    return emptyState();
+  }
+}
+
+function saveLocal() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {}
+}
+
+let state = loadState();
+let studyMode = "quiz";   // 'quiz' | 'review' | 'focus' | 'terms' | 'essay'
+let viewMode = "list";    // 'list' | 'single'
+let gridFilter = "all";
+let topicFilter = null;
+let focusQId = QUESTIONS[0].id;
+let editTargetQId = null;
+
+document.documentElement.setAttribute("data-theme", state.theme);
+
+function getRound() {
+  let r = state.rounds.find(x => x.id === state.activeRoundId);
+  if (!r) { r = state.rounds[0]; state.activeRoundId = r.id; }
+  return r;
+}
+
+function getAns(q) {
+  return (state.ansOverrides && state.ansOverrides[q.id]) ? state.ansOverrides[q.id] : q.ans;
+}
+
+function gradeQuestion(q, selected) {
+  const ans = getAns(q);
+  const selSet = new Set(selected || []);
+  const ansSet = new Set(ans);
+  if (q.type === "A") {
+    return (selSet.size === 1 && ansSet.has([...selSet][0])) ? "ok" : "err";
+  }
+  // X type strict grading: ok / miss / err
+  if (selSet.size === 0) return "err";
+  let hasWrong = false;
+  for (const k of selSet) if (!ansSet.has(k)) hasWrong = true;
+  if (hasWrong) return "err";
+  if (selSet.size === ansSet.size) return "ok";
+  return "miss";
+}
+
+function regradeAll() {
+  state.rounds.forEach(r => {
+    for (const [qid, res] of Object.entries(r.results || {})) {
+      const q = QUESTIONS.find(x => x.id === qid);
+      if (q) res.status = gradeQuestion(q, res.sel);
+    }
+  });
+}
+
+function getHistoryStats(qid) {
+  const seq = [];
+  let wrongCnt = 0;
+  let consecOk = 0;
+  state.rounds.forEach((r, idx) => {
+    const res = r.results[qid];
+    if (res) {
+      const label = res.status === "ok" ? "全对" : (res.status === "miss" ? "漏选" : "错选");
+      seq.push(`R${idx+1}${label}`);
+      if (res.status !== "ok") { wrongCnt++; consecOk = 0; }
+      else consecOk++;
+    }
+  });
+  return { seq, wrongCnt, consecOk };
+}
+
+function getVisibleQuestions() {
+  const r = getRound();
+  let list = QUESTIONS.filter(q => r.poolIds.includes(q.id));
+  if (studyMode === "focus") {
+    list = QUESTIONS.filter(q => {
+      const h = getHistoryStats(q.id);
+      return state.stars.includes(q.id) || h.wrongCnt > 0;
+    });
+  } else if (studyMode === "review") {
+    list = QUESTIONS;
+  }
+  if (topicFilter) {
+    list = list.filter(q => q.topics.includes(topicFilter));
+  }
+  return list;
+}
+
+// =========================================================================
+// 3. 同步状态与后台非阻塞云端连接（4秒超时，失败静默降级纯本地）
+// =========================================================================
+let fb = { ready: false, user: null, auth: null, db: null, fns: null };
+let syncTimer = null;
+
+function setSyncPill(kind, txt) {
+  const el = document.getElementById("syncPill");
+  el.className = "sync-pill" + (kind ? " " + kind : "");
+  el.textContent = txt;
+}
+
+function touchState() {
+  state.updatedAt = Date.now();
+  saveLocal();
+  if (fb.user && fb.db) {
+    setSyncPill("syncing", "🔄 同步中...");
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(() => pushCloud(), 700);
+  } else {
+    setSyncPill("", "📱 已暂存本地");
+  }
+}
+
+function totalAnsweredCount(st) {
+  return (st.rounds || []).reduce((s, r) => s + Object.keys(r.results || {}).length, 0);
+}
+
+function mergeStates(local, remote) {
+  const lc = totalAnsweredCount(local), rc = totalAnsweredCount(remote);
+  if (rc === 0 && lc > 0) return { merged: local, needPush: true };
+  if (lc === 0 && rc > 0) return { merged: remote, needPush: false };
+  const rMap = new Map();
+  (remote.rounds || []).forEach(r => rMap.set(r.id, JSON.parse(JSON.stringify(r))));
+  let needPush = false;
+  (local.rounds || []).forEach(lr => {
+    if (!rMap.has(lr.id)) {
+      rMap.set(lr.id, JSON.parse(JSON.stringify(lr)));
+      needPush = true;
+    } else {
+      const mr = rMap.get(lr.id);
+      mr.results = mr.results || {};
+      mr.drafts = mr.drafts || {};
+      mr.elims = mr.elims || {};
+      for (const [k, v] of Object.entries(lr.results || {})) {
+        if (!mr.results[k] || (v.ts || 0) > (mr.results[k].ts || 0)) {
+          mr.results[k] = v; needPush = true;
+        }
+      }
+      for (const [k, v] of Object.entries(lr.elims || {})) {
+        if (!mr.elims[k]) { mr.elims[k] = v; needPush = true; }
+      }
+    }
+  });
+  const stars = Array.from(new Set([...(remote.stars || []), ...(local.stars || [])]));
+  if (stars.length !== (remote.stars || []).length) needPush = true;
+  const notes = Object.assign({}, remote.notes || {}, local.notes || {});
+  const errTags = Object.assign({}, remote.errTags || {}, local.errTags || {});
+  const ansOverrides = Object.assign({}, remote.ansOverrides || {}, local.ansOverrides || {});
+  const rounds = Array.from(rMap.values()).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+  const useLocal = (local.updatedAt || 0) >= (remote.updatedAt || 0);
+  return {
+    merged: {
+      version: 1,
+      theme: local.theme,
+      updatedAt: Math.max(local.updatedAt || 0, remote.updatedAt || 0),
+      activeRoundId: useLocal ? local.activeRoundId : (remote.activeRoundId || rounds[0].id),
+      rounds, stars, notes, errTags, ansOverrides
+    },
+    needPush
+  };
+}
+
+async function pullCloud() {
+  if (!fb.user || !fb.db) return;
+  setSyncPill("syncing", "🔄 同步中...");
+  try {
+    const ref = fb.fns.doc(fb.db, "artifacts", APP_ID, "users", fb.user.uid, "progress", "state");
+    const snap = await Promise.race([
+      fb.fns.getDoc(ref),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 4000))
+    ]);
+    if (snap && snap.exists()) {
+      const remote = snap.data().payload;
+      if (remote) {
+        const { merged, needPush } = mergeStates(state, remote);
+        state = merged;
+        saveLocal();
+        renderAll();
+        if (needPush) await pushCloud();
+        else setSyncPill("ok", "☁️ 云端已保存");
+      }
+    } else {
+      await pushCloud();
+    }
+  } catch (e) {
+    setSyncPill("err", "⚠️ 同步失败·重试");
+  }
+}
+
+async function pushCloud() {
+  if (!fb.user || !fb.db) return;
+  try {
+    const ref = fb.fns.doc(fb.db, "artifacts", APP_ID, "users", fb.user.uid, "progress", "state");
+    await Promise.race([
+      fb.fns.setDoc(ref, {
+        payload: state,
+        totalAnswered: totalAnsweredCount(state),
+        updatedAt: fb.fns.serverTimestamp()
+      }, { merge: true }),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 4000))
+    ]);
+    setSyncPill("ok", "☁️ 云端已保存");
+  } catch (e) {
+    setSyncPill("err", "⚠️ 同步失败·重试");
+  }
+}
+
+async function initFirebaseBackground() {
+  try {
+    const loadWithTimeout = (url) => Promise.race([
+      import(url),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("cdn timeout")), 4000))
+    ]);
+    const [appMod, authMod, fsMod] = await Promise.all([
+      loadWithTimeout("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"),
+      loadWithTimeout("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js"),
+      loadWithTimeout("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js")
+    ]);
+    const app = appMod.initializeApp(FIREBASE_CONFIG);
+    fb.auth = authMod.getAuth(app);
+    fb.db = fsMod.getFirestore(app);
+    fb.fns = {
+      signInWithEmailAndPassword: authMod.signInWithEmailAndPassword,
+      createUserWithEmailAndPassword: authMod.createUserWithEmailAndPassword,
+      sendPasswordResetEmail: authMod.sendPasswordResetEmail,
+      signOut: authMod.signOut,
+      onAuthStateChanged: authMod.onAuthStateChanged,
+      doc: fsMod.doc,
+      getDoc: fsMod.getDoc,
+      setDoc: fsMod.setDoc,
+      serverTimestamp: fsMod.serverTimestamp
+    };
+    fb.ready = true;
+    fb.fns.onAuthStateChanged(fb.auth, async (u) => {
+      fb.user = u;
+      document.getElementById("btnAuth").textContent = u ? "已登录云端" : "云端登录";
+      if (u) await pullCloud();
+      else setSyncPill("", "📱 已暂存本地");
+    });
+  } catch (e) {
+    // Offline or blocked CDN: silently remain in pure localStorage mode
+    fb.ready = false;
+    setSyncPill("", "📱 已暂存本地");
+  }
+}
+
+// =========================================================================
+// 4. 渲染逻辑（首屏同步快渲染，零阻塞）
+// =========================================================================
+function escapeHtml(s) {
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+
+function renderTopStats() {
+  const r = getRound();
+  const total = r.poolIds.length;
+  const doneIds = r.poolIds.filter(id => r.results[id]);
+  const okCnt = doneIds.filter(id => r.results[id].status === "ok").length;
+  const missCnt = doneIds.filter(id => r.results[id].status === "miss").length;
+  const errCnt = doneIds.filter(id => r.results[id].status === "err").length;
+  const pct = total ? Math.round((doneIds.length / total) * 100) : 0;
+
+  document.getElementById("roundBadge").textContent = `${r.name} · ${doneIds.length}/${total}`;
+  document.getElementById("progFill").style.width = pct + "%";
+  document.getElementById("stDone").textContent = `${doneIds.length}/${total}`;
+  document.getElementById("stAcc").textContent = doneIds.length ? Math.round((okCnt / doneIds.length) * 100) + "%" : "-";
+  document.getElementById("stMiss").textContent = String(missCnt);
+  document.getElementById("stErr").textContent = String(errCnt);
+
+  // Rounds bar
+  const rb = document.getElementById("roundsBar");
+  rb.innerHTML = "";
+  state.rounds.forEach(rd => {
+    const d = rd.poolIds.filter(id => rd.results[id]);
+    const ok = d.filter(id => rd.results[id].status === "ok").length;
+    const acc = d.length ? Math.round((ok / d.length) * 100) + "%" : "未做";
+    const chip = document.createElement("button");
+    chip.className = "round-chip" + (rd.id === r.id ? " active" : "");
+    chip.textContent = `${rd.name} (${d.length}/${rd.poolIds.length} · ${acc})`;
+    chip.onclick = () => {
+      state.activeRoundId = rd.id;
+      touchState(); renderAll();
+    };
+    rb.appendChild(chip);
+  });
+
+  // Nav grid
+  const gn = document.getElementById("gridNav");
+  gn.innerHTML = "";
+  const poolQs = QUESTIONS.filter(q => r.poolIds.includes(q.id));
+  const filtered = poolQs.filter(q => {
+    const res = r.results[q.id];
+    if (gridFilter === "A") return q.type === "A";
+    if (gridFilter === "X") return q.type === "X";
+    if (gridFilter === "unanswered") return !res;
+    if (gridFilter === "wrong") return res && res.status !== "ok";
+    if (gridFilter === "star") return state.stars.includes(q.id);
+    return true;
+  });
+  filtered.forEach(q => {
+    const cell = document.createElement("button");
+    cell.className = "cell";
+    const res = r.results[q.id];
+    if (res) cell.classList.add(res.status);
+    if (state.stars.includes(q.id)) cell.classList.add("star");
+    if (q.id === focusQId) cell.classList.add("cur");
+    cell.textContent = q.id;
+    cell.onclick = () => {
+      focusQId = q.id;
+      if (studyMode === "terms" || studyMode === "essay" || studyMode === "blanks") setMode("quiz");
+      renderAll();
+      setTimeout(() => {
+        const el = document.getElementById("qc_" + q.id);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 30);
+    };
+    gn.appendChild(cell);
+  });
+
+  // Topic stats
+  const tMap = {};
+  QUESTIONS.forEach(q => {
+    const h = getHistoryStats(q.id);
+    q.topics.forEach(t => {
+      if (!tMap[t]) tMap[t] = { total: 0, attempts: 0, errors: 0 };
+      tMap[t].total++;
+      state.rounds.forEach(rd => {
+        const rs = rd.results[q.id];
+        if (rs) {
+          tMap[t].attempts++;
+          if (rs.status !== "ok") tMap[t].errors++;
+        }
+      });
+    });
+  });
+  const ts = document.getElementById("topicStats");
+  ts.innerHTML = "";
+  Object.entries(tMap)
+    .sort((a, b) => b[1].errors - a[1].errors)
+    .forEach(([t, v]) => {
+      const row = document.createElement("div");
+      row.className = "topic-row";
+      const acc = v.attempts ? Math.round(((v.attempts - v.errors) / v.attempts) * 100) + "%" : "未测";
+      row.innerHTML = `<span><strong>${escapeHtml(t)}</strong> (${v.total}题)</span><span class="muted">错${v.errors} · ${acc}</span>`;
+      row.onclick = () => {
+        topicFilter = (topicFilter === t) ? null : t;
+        renderAll();
+      };
+      ts.appendChild(row);
+    });
+
+  // Filter banner
+  const fbEl = document.getElementById("filterBanner");
+  if (topicFilter) {
+    fbEl.classList.remove("hidden");
+    document.getElementById("filterBannerText").textContent = `当前筛选考点：${topicFilter}`;
+  } else {
+    fbEl.classList.add("hidden");
+  }
+}
+
+function buildQuestionCard(q) {
+  const r = getRound();
+  const res = r.results[q.id];
+  const ans = getAns(q);
+  const isReview = (studyMode === "review");
+  const showExp = !!res || isReview;
+  const sel = res ? res.sel : (r.drafts[q.id] || []);
+  const elims = r.elims[q.id] || [];
+  const isStar = state.stars.includes(q.id);
+  const hist = getHistoryStats(q.id);
+  const isOverride = !!state.ansOverrides[q.id];
+
+  const card = document.createElement("article");
+  card.className = "card q-card";
+  card.id = "qc_" + q.id;
+  if (q.id === focusQId) card.style.borderColor = "var(--primary)";
+
+  let statusBadge = "";
+  if (res) {
+    if (res.status === "ok") statusBadge = `<span class="badge b-ok">全对</span>`;
+    else if (res.status === "miss") statusBadge = `<span class="badge b-miss">漏选</span>`;
+    else if (res.giveup) statusBadge = `<span class="badge b-err">不会/未答</span>`;
+    else statusBadge = `<span class="badge b-err">错选</span>`;
+  }
+  let histBadge = "";
+  if (hist.consecOk >= 2) histBadge = `<span class="badge b-ok">连对${hist.consecOk}次已掌握</span>`;
+  else if (hist.seq.length) histBadge = `<span class="badge">${hist.seq.join(" → ")}</span>`;
+  if (hist.wrongCnt >= 2) histBadge += `<span class="badge b-err">累计错${hist.wrongCnt}次</span>`;
+
+  const topicHtml = q.topics.map(t => `<span class="badge b-topic" data-topic="${escapeHtml(t)}">#${escapeHtml(t)}</span>`).join("");
+
+  let optsHtml = "";
+  ["A","B","C","D","E"].forEach(k => {
+    if (!q.options[k]) return;
+    const isSel = sel.includes(k);
+    const isAns = ans.includes(k);
+    const isElim = elims.includes(k);
+    let cls = "opt-btn";
+    if (showExp) {
+      if (isAns && (isSel || isReview)) cls += " c-ok";
+      else if (isAns && !isSel) cls += " c-miss";
+      else if (!isAns && isSel) cls += " c-err";
+    } else {
+      if (isSel) cls += " sel";
+    }
+    if (isElim && !showExp) cls += " elim";
+    optsHtml += `
+      <div class="opt-row">
+        <button class="${cls}" data-opt="${k}" ${showExp && !isReview ? "disabled" : ""}>
+          <span class="opt-k">${k}</span>
+          <span class="opt-txt">${escapeHtml(q.options[k])}</span>
+        </button>
+        ${!showExp ? `<button class="elim-btn ${isElim ? "on" : ""}" data-elim="${k}" title="排除选项 (Shift+${k})">✕</button>` : ""}
+      </div>
+    `;
+  });
+
+  let expHtml = "";
+  if (showExp) {
+    const sumCls = res ? res.status : "";
+    const sumTxt = res
+      ? (res.status === "ok" ? "✓ 全对" : (res.status === "miss" ? "△ 漏选（未选全正确答案）" : (res.giveup ? "✗ 不会/直接看答案（已记入错题与重点）" : "✗ 错选（含多选或错项）")))
+      : "背题复盘模式";
+    const cards = ["A","B","C","D","E"].filter(k => q.options[k]).map(k => {
+      const isAns = ans.includes(k);
+      const isSel = sel.includes(k);
+      let badge = "";
+      let cardCls = "exp-card";
+      if (res) {
+        if (isAns && isSel) { badge = `<span class="tag-mini b-ok">已选且正确</span>`; cardCls += " is-ok"; }
+        else if (isAns && !isSel) { badge = `<span class="tag-mini b-miss">你漏选了</span>`; cardCls += " is-miss"; }
+        else if (!isAns && isSel) { badge = `<span class="tag-mini b-err">你误选了</span>`; cardCls += " is-err"; }
+        else { badge = `<span class="tag-mini badge">未选且非答案</span>`; }
+      } else {
+        if (isAns) { badge = `<span class="tag-mini b-ok">标准答案</span>`; cardCls += " is-ok"; }
+      }
+      return `
+        <div class="${cardCls}">
+          <div class="exp-card-head">
+            <span>${k}.</span>
+            ${badge}
+          </div>
+          <div>${escapeHtml(q.explanations[k] || "暂无解析")}</div>
+        </div>
+      `;
+    }).join("");
+
+    const vNote = q.verifyNote ? `<div class="note-box">${escapeHtml(q.verifyNote)}</div>` : "";
+    const tNote = q.textbookNote ? `<div class="tb-box">📘 教材口径提示：${escapeHtml(q.textbookNote)}</div>` : "";
+
+    const curTags = state.errTags[q.id] || [];
+    const tagsHtml = ERR_TAG_OPTIONS.map(tg => `<button class="err-tag ${curTags.includes(tg) ? "on" : ""}" data-etag="${tg}">${tg}</button>`).join("");
+    const noteVal = state.notes[q.id] || "";
+
+    expHtml = `
+      <div class="exp-wrap">
+        <div class="exp-summary ${sumCls}">
+          <span>${sumTxt}</span>
+          <span>标答：<strong>${ans.join("、")}</strong>${isOverride ? "（已手动修改）" : ""} ${res ? `｜ 你的选择：${sel.join("、") || "未选"}` : ""}</span>
+        </div>
+        ${vNote}${tNote}
+        <div class="exp-list">${cards}</div>
+        <div class="meta-editor">
+          <div class="err-tags"><span class="muted">错因标签：</span>${tagsHtml}</div>
+          <textarea data-note="${q.id}" placeholder="跨轮次个人笔记（自动保存）...">${escapeHtml(noteVal)}</textarea>
+        </div>
+      </div>
+    `;
+  }
+
+  card.innerHTML = `
+    <div class="q-head">
+      <div class="badges">
+        <span class="badge">${q.id}</span>
+        <span class="badge ${q.subType === "B" ? "b-b" : (q.subType === "TF" ? "b-tf" : (q.type === "A" ? "b-a" : "b-x"))}">${q.subType === "B" ? "B型单选" : (q.subType === "TF" ? "判断题" : (q.type === "A" ? "A型单选" : "X型多选"))}</span>
+        ${statusBadge}
+        ${histBadge}
+        ${topicHtml}
+      </div>
+      <div class="row-wrap">
+        <button class="btn" data-edit-ans="${q.id}" title="手动修改本题标答">改标答</button>
+        <button class="btn ${isStar ? "b-star" : ""}" data-star="${q.id}" title="收藏为重点 (F)">${isStar ? "★ 重点" : "☆ 重点"}</button>
+      </div>
+    </div>
+    <div class="q-stem">${q.num}. ${escapeHtml(q.q)}</div>
+    <div class="opts">${optsHtml}</div>
+    ${!showExp ? `
+      <div class="q-foot">
+        <span class="muted">已选：<strong>${sel.length ? [...sel].sort().join("、") : "未选"}</strong></span>
+        <div class="row-wrap">
+          ${studyMode === "quiz" ? `<button class="btn" data-giveup="${q.id}" title="不会做，直接记为错题并查看答案与解析">不会/看答案</button>` : ""}
+          <button class="btn btn-p" data-submit="${q.id}" ${sel.length === 0 ? "disabled" : ""}>提交本题</button>
+        </div>
+      </div>
+    ` : (res ? `
+      <div class="q-foot" style="justify-content:flex-end;">
+        <button class="btn" data-redo="${q.id}">重做本题（本轮）</button>
+      </div>
+    ` : "")}
+    ${expHtml}
+  `;
+
+  // Bind events
+  card.addEventListener("click", () => { focusQId = q.id; });
+  card.querySelectorAll("[data-topic]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const t = b.dataset.topic;
+      topicFilter = (topicFilter === t) ? null : t;
+      renderAll();
+    };
+  });
+  card.querySelectorAll("[data-opt]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      if (res || isReview) return;
+      const k = b.dataset.opt;
+      r.drafts[q.id] = r.drafts[q.id] || [];
+      if (q.type === "A") {
+        r.drafts[q.id] = [k];
+      } else {
+        const s = new Set(r.drafts[q.id]);
+        if (s.has(k)) s.delete(k); else s.add(k);
+        r.drafts[q.id] = Array.from(s).sort();
+      }
+      touchState(); renderAll();
+    };
+  });
+  card.querySelectorAll("[data-elim]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const k = b.dataset.elim;
+      const s = new Set(r.elims[q.id] || []);
+      if (s.has(k)) s.delete(k); else s.add(k);
+      r.elims[q.id] = Array.from(s);
+      touchState(); renderAll();
+    };
+  });
+  const giveupBtn = card.querySelector("[data-giveup]");
+  if (giveupBtn) giveupBtn.onclick = (e) => {
+    e.stopPropagation();
+    giveUpQuestion(q.id);
+  };
+  const subBtn = card.querySelector("[data-submit]");
+  if (subBtn) subBtn.onclick = (e) => {
+    e.stopPropagation();
+    submitQuestion(q.id);
+  };
+  const redoBtn = card.querySelector("[data-redo]");
+  if (redoBtn) redoBtn.onclick = (e) => {
+    e.stopPropagation();
+    delete r.results[q.id];
+    touchState(); renderAll();
+  };
+  card.querySelector("[data-star]").onclick = (e) => {
+    e.stopPropagation();
+    const idx = state.stars.indexOf(q.id);
+    if (idx >= 0) state.stars.splice(idx, 1); else state.stars.push(q.id);
+    touchState(); renderAll();
+  };
+  card.querySelector("[data-edit-ans]").onclick = (e) => {
+    e.stopPropagation();
+    openEditAnsModal(q);
+  };
+  card.querySelectorAll("[data-etag]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const tg = b.dataset.etag;
+      const s = new Set(state.errTags[q.id] || []);
+      if (s.has(tg)) s.delete(tg); else s.add(tg);
+      state.errTags[q.id] = Array.from(s);
+      touchState(); renderAll();
+    };
+  });
+  const ta = card.querySelector("[data-note]");
+  if (ta) {
+    ta.oninput = () => {
+      state.notes[q.id] = ta.value;
+      touchState();
+    };
+  }
+  return card;
+}
+
+function giveUpQuestion(qid) {
+  const r = getRound();
+  const q = QUESTIONS.find(x => x.id === qid);
+  if (!q || r.results[qid]) return;
+  r.results[qid] = {
+    sel: [],
+    status: "err",
+    giveup: true,
+    ts: Date.now()
+  };
+  delete r.drafts[qid];
+  r.updatedAt = Date.now();
+  touchState();
+  renderAll();
+}
+
+function submitQuestion(qid) {
+  const r = getRound();
+  const q = QUESTIONS.find(x => x.id === qid);
+  if (!q) return;
+  const picked = r.drafts[qid] || [];
+  if (picked.length === 0) return;
+  r.results[qid] = {
+    sel: [...picked].sort(),
+    status: gradeQuestion(q, picked),
+    ts: Date.now()
+  };
+  delete r.drafts[qid];
+  r.updatedAt = Date.now();
+  touchState();
+  renderAll();
+}
+
+function renderMainArea() {
+  const qa = document.getElementById("quizArea");
+  const sa = document.getElementById("studyArea");
+  const sn = document.getElementById("singleNav");
+
+  if (studyMode === "blanks") {
+    qa.classList.add("hidden"); sn.classList.add("hidden");
+    sa.classList.remove("hidden");
+    const formatBlank = (str) => escapeHtml(str).replace(/\{\{([\s\S]*?)\}\}/g, (_, ans) => `<span class="blank-ans${window._maskBlanks ? " masked" : ""}">${ans}</span>`);
+    sa.innerHTML = `<div class="study-head-bar"><strong>填空题完整版（${BLANKS.length} 题 · 蓝色为填空答案）</strong><button class="btn" id="btnToggleBlanks">${window._maskBlanks ? "显示蓝色答案" : "隐藏答案自测"}</button></div>` +
+      BLANKS.map((line, idx) => `<div class="study-item"><div class="study-a" style="font-size:14.5px;line-height:1.75;"><strong>${idx + 1}. </strong>${formatBlank(line)}</div></div>`).join("");
+    const tb = document.getElementById("btnToggleBlanks");
+    if (tb) tb.onclick = () => { window._maskBlanks = !window._maskBlanks; renderMainArea(); };
+    return;
+  }
+
+  if (studyMode === "terms" || studyMode === "essay") {
+    qa.classList.add("hidden"); sn.classList.add("hidden");
+    sa.classList.remove("hidden");
+    const items = studyMode === "terms" ? TERMS : ESSAYS;
+    sa.innerHTML = `<strong style="display:block;margin-bottom:10px;">${studyMode === "terms" ? "一、名词解释（4 题）" : "三、问答题（6 题）"}</strong>` +
+      items.map((it, idx) => `<div class="study-item"><div class="study-q">${idx + 1}. ${escapeHtml(it.t || it.term || it.q || "")}</div><div class="study-a">${escapeHtml(it.a || it.answer || "")}</div></div>`).join("");
+    return;
+  }
+
+  sa.classList.add("hidden");
+  qa.classList.remove("hidden");
+  qa.innerHTML = "";
+  const list = getVisibleQuestions();
+
+  if (list.length === 0) {
+    qa.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);padding:32px;">当前筛选/模式下暂无题目</div>`;
+    sn.classList.add("hidden");
+    return;
+  }
+
+  if (viewMode === "single") {
+    sn.classList.remove("hidden");
+    let idx = list.findIndex(q => q.id === focusQId);
+    if (idx < 0) { idx = 0; focusQId = list[0].id; }
+    qa.appendChild(buildQuestionCard(list[idx]));
+    document.getElementById("singlePos").textContent = `${idx + 1} / ${list.length}`;
+    document.getElementById("btnPrev").disabled = idx === 0;
+    document.getElementById("btnNext").disabled = idx === list.length - 1;
+  } else {
+    sn.classList.add("hidden");
+    list.forEach(q => qa.appendChild(buildQuestionCard(q)));
+  }
+}
+
+function renderAll() {
+  document.querySelectorAll("#modeSeg [data-mode]").forEach(b => {
+    b.classList.toggle("btn-active", b.dataset.mode === studyMode);
+  });
+  document.getElementById("btnViewToggle").textContent = viewMode === "list" ? "切换单题专注" : "切换整卷列表";
+  renderTopStats();
+  renderMainArea();
+}
+
+function setMode(m) {
+  studyMode = m;
+  renderAll();
+}
+
+// =========================================================================
+// 5. 交互事件与弹窗逻辑
+// =========================================================================
+document.getElementById("btnTheme").onclick = () => {
+  state.theme = state.theme === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", state.theme);
+  touchState();
+};
+
+document.getElementById("modeSeg").onclick = (e) => {
+  const b = e.target.closest("[data-mode]");
+  if (b) setMode(b.dataset.mode);
+};
+
+document.getElementById("btnViewToggle").onclick = () => {
+  viewMode = viewMode === "list" ? "single" : "list";
+  renderAll();
+};
+
+document.getElementById("btnPanelStats").onclick = () => {
+  document.getElementById("statsPanel").classList.toggle("hidden");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
+document.getElementById("btnCloseStats").onclick = () => {
+  document.getElementById("statsPanel").classList.add("hidden");
+};
+document.getElementById("btnClearFilter").onclick = () => {
+  topicFilter = null; renderAll();
+};
+
+document.getElementById("gridFilter").onclick = (e) => {
+  const b = e.target.closest("[data-gf]");
+  if (!b) return;
+  gridFilter = b.dataset.gf;
+  document.querySelectorAll("#gridFilter [data-gf]").forEach(x => x.classList.toggle("btn-active", x === b));
+  renderTopStats();
+};
+
+document.getElementById("btnSubmitAll").onclick = () => {
+  const r = getRound();
+  let count = 0;
+  r.poolIds.forEach(id => {
+    if (!r.results[id] && r.drafts[id] && r.drafts[id].length > 0) {
+      const q = QUESTIONS.find(x => x.id === id);
+      r.results[id] = { sel: [...r.drafts[id]].sort(), status: gradeQuestion(q, r.drafts[id]), ts: Date.now() };
+      delete r.drafts[id];
+      count++;
+    }
+  });
+  if (count > 0) { touchState(); renderAll(); }
+  else alert("当前没有已勾选但未提交的题目。");
+};
+
+document.getElementById("btnPrev").onclick = () => {
+  const list = getVisibleQuestions();
+  const idx = list.findIndex(q => q.id === focusQId);
+  if (idx > 0) { focusQId = list[idx - 1].id; renderAll(); window.scrollTo(0, 0); }
+};
+document.getElementById("btnNext").onclick = () => {
+  const list = getVisibleQuestions();
+  const idx = list.findIndex(q => q.id === focusQId);
+  if (idx < list.length - 1) { focusQId = list[idx + 1].id; renderAll(); window.scrollTo(0, 0); }
+};
+
+// Modals open/close
+document.querySelectorAll("[data-close]").forEach(b => {
+  b.onclick = () => document.getElementById(b.dataset.close).classList.remove("open");
+});
+document.querySelectorAll(".modal-bg").forEach(bg => {
+  bg.addEventListener("click", (e) => { if (e.target === bg) bg.classList.remove("open"); });
+});
+
+// New Round
+document.getElementById("btnNewRound").onclick = () => {
+  document.getElementById("newRoundModal").classList.add("open");
+};
+document.getElementById("btnConfirmNewRound").onclick = () => {
+  const scope = document.querySelector('input[name="rscope"]:checked').value;
+  let ids = QUESTIONS.map(q => q.id);
+  if (scope === "wrong") {
+    ids = QUESTIONS.filter(q => getHistoryStats(q.id).wrongCnt > 0).map(q => q.id);
+  } else if (scope === "x_miss_err") {
+    ids = QUESTIONS.filter(q => q.type === "X" && getHistoryStats(q.id).wrongCnt > 0).map(q => q.id);
+  } else if (scope === "star") {
+    ids = QUESTIONS.filter(q => state.stars.includes(q.id)).map(q => q.id);
+  } else if (scope === "smart") {
+    ids = QUESTIONS.filter(q => {
+      const h = getHistoryStats(q.id);
+      return h.wrongCnt > 0 || state.stars.includes(q.id) || h.consecOk < 2;
+    }).map(q => q.id);
+  }
+  if (ids.length === 0) {
+    alert("该筛选范围内暂时没有符合条件的题目，请换个范围。");
+    return;
+  }
+  const n = state.rounds.length + 1;
+  const nr = makeRound("r" + Date.now(), `第 ${n} 轮`, ids);
+  state.rounds.push(nr);
+  state.activeRoundId = nr.id;
+  focusQId = ids[0];
+  studyMode = "quiz";
+  document.getElementById("newRoundModal").classList.remove("open");
+  touchState(); renderAll(); window.scrollTo(0, 0);
+};
+
+// Edit Single Answer
+function openEditAnsModal(q) {
+  editTargetQId = q.id;
+  document.getElementById("editAnsTitle").textContent = `修改 ${q.id} 标答（${q.type === "A" ? "单选" : "多选"}）`;
+  const cur = getAns(q);
+  const box = document.getElementById("editAnsChecks");
+  box.innerHTML = ["A","B","C","D","E"].filter(k => q.options[k]).map(k => `
+    <label class="round-chip"><input type="${q.type === "A" ? "radio" : "checkbox"}" name="edans" value="${k}" ${cur.includes(k) ? "checked" : ""}> ${k}</label>
+  `).join("");
+  document.getElementById("editAnsModal").classList.add("open");
+}
+document.getElementById("btnSaveSingleAns").onclick = () => {
+  const picked = Array.from(document.querySelectorAll('input[name="edans"]:checked')).map(x => x.value).sort();
+  if (!picked.length) return alert("请至少勾选 1 个正确选项。");
+  state.ansOverrides[editTargetQId] = picked;
+  regradeAll();
+  document.getElementById("editAnsModal").classList.remove("open");
+  touchState(); renderAll();
+};
+
+// Backup / Bulk Answers / Markdown / Clear
+document.getElementById("btnPanelBackup").onclick = () => {
+  document.getElementById("backupModal").classList.add("open");
+};
+document.getElementById("btnExportJson").onclick = () => {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `${STORAGE_KEY}_backup.json`;
+  a.click();
+};
+document.getElementById("importJsonFile").onchange = (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    try {
+      const p = JSON.parse(rd.result);
+      if (!p || !Array.isArray(p.rounds)) throw new Error("格式无效");
+      state = p;
+      regradeAll();
+      touchState(); renderAll();
+      alert("导入成功！");
+    } catch (err) {
+      alert("导入失败：" + err.message);
+    }
+  };
+  rd.readAsText(file);
+};
+document.getElementById("btnApplyBulkAns").onclick = () => {
+  const raw = document.getElementById("bulkAnsInput").value.trim();
+  const tokens = raw.split(/\s+/).filter(Boolean);
+  let ok = 0;
+  tokens.forEach(tok => {
+    const m = tok.match(/^([AX]\d+)[:=：]([A-E]+)$/i);
+    if (m) {
+      const id = m[1].toUpperCase();
+      const q = QUESTIONS.find(x => x.id === id);
+      if (q) {
+        state.ansOverrides[id] = Array.from(new Set(m[2].toUpperCase().split(""))).sort();
+        ok++;
+      }
+    }
+  });
+  regradeAll();
+  touchState(); renderAll();
+  document.getElementById("bulkAnsMsg").textContent = `已更新 ${ok} 题标答`;
+};
+document.getElementById("btnResetAnsOverrides").onclick = () => {
+  state.ansOverrides = {};
+  regradeAll();
+  touchState(); renderAll();
+  document.getElementById("bulkAnsMsg").textContent = "已恢复默认标答";
+};
+
+document.getElementById("btnGenMd").onclick = () => {
+  const lines = [`# 分细一-8章-核苷酸代谢 · 复盘报告`, ""];
+  lines.push("## 各轮战绩");
+  state.rounds.forEach(r => {
+    const d = r.poolIds.filter(id => r.results[id]);
+    const ok = d.filter(id => r.results[id].status === "ok").length;
+    lines.push(`- ${r.name}：${d.length}/${r.poolIds.length} 题，全对 ${ok}（${d.length ? Math.round(ok/d.length*100) : 0}%）`);
+  });
+  lines.push("", "## 错题 / 漏选 / 重点题汇总");
+  QUESTIONS.forEach(q => {
+    const h = getHistoryStats(q.id);
+    const st = state.stars.includes(q.id);
+    const note = state.notes[q.id] || "";
+    const tags = (state.errTags[q.id] || []).join("、");
+    if (h.wrongCnt > 0 || st || note) {
+      lines.push(`- **${q.id}** ${q.q}｜标答：**${getAns(q).join("")}**｜${h.seq.join(" → ") || "未做"}${st ? " ★重点" : ""}${tags ? `｜错因：${tags}` : ""}${note ? `\n  笔记：${note}` : ""}`);
+    }
+  });
+  const md = lines.join("\n");
+  const ta = document.getElementById("mdPreview");
+  ta.value = md; ta.classList.remove("hidden");
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(md).then(() => alert("已复制 Markdown 复盘报告到剪贴板！")).catch(() => { ta.select(); });
+  } else {
+    ta.select();
+  }
+};
+
+document.getElementById("btnAskClear").onclick = () => {
+  document.getElementById("clearConfirmModal").classList.add("open");
+};
+document.getElementById("btnDoClear").onclick = () => {
+  state = emptyState();
+  touchState();
+  document.getElementById("clearConfirmModal").classList.remove("open");
+  document.getElementById("backupModal").classList.remove("open");
+  focusQId = QUESTIONS[0].id;
+  renderAll();
+};
+
+// Sync Pill & Auth Modal
+document.getElementById("syncPill").onclick = () => {
+  if (fb.user) pullCloud();
+  else openAuthModal();
+};
+document.getElementById("btnAuth").onclick = openAuthModal;
+let authMode = "login";
+function setAuthMode(mode) {
+  authMode = mode;
+  document.getElementById("authErr").classList.add("hidden");
+  document.getElementById("authOk").classList.add("hidden");
+  document.getElementById("tabLogin").classList.toggle("btn-active", mode === "login");
+  document.getElementById("tabSignup").classList.toggle("btn-active", mode === "signup");
+  document.getElementById("authResetRow").classList.toggle("hidden", mode !== "login");
+  document.getElementById("btnLoginSubmit").textContent = mode === "login" ? "登录同步" : "注册并登录";
+  document.getElementById("authPass").setAttribute("autocomplete", mode === "login" ? "current-password" : "new-password");
+}
+function formatAuthErr(err) {
+  const map = {
+    "auth/invalid-credential": "邮箱或密码不正确，请检查后再试。",
+    "auth/user-not-found": "该邮箱尚未注册，请切换到「注册新账号」。",
+    "auth/wrong-password": "密码不正确，如忘记可点下方重置密码。",
+    "auth/email-already-in-use": "该邮箱已经注册过，请直接切换到「登录」。",
+    "auth/weak-password": "密码至少需要 6 位。",
+    "auth/invalid-email": "邮箱格式不正确。",
+    "auth/too-many-requests": "操作太频繁，请稍后再试。"
+  };
+  return map[err && err.code] || (err && (err.message || err.code)) || "未知错误";
+}
+document.getElementById("tabLogin").onclick = () => setAuthMode("login");
+document.getElementById("tabSignup").onclick = () => setAuthMode("signup");
+document.getElementById("btnResetPass").onclick = async () => {
+  const errEl = document.getElementById("authErr");
+  const okEl = document.getElementById("authOk");
+  errEl.classList.add("hidden"); okEl.classList.add("hidden");
+  if (!fb.ready) {
+    errEl.textContent = "当前环境无法连接云端，请检查网络后再试。";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  const email = document.getElementById("authEmail").value.trim();
+  if (!email) {
+    errEl.textContent = "请先在上方填写你的邮箱地址。";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  try {
+    await fb.fns.sendPasswordResetEmail(fb.auth, email);
+    okEl.textContent = "重置密码邮件已发送至 " + email + "（请留意垃圾箱）。";
+    okEl.classList.remove("hidden");
+  } catch (err) {
+    errEl.textContent = "发送失败：" + formatAuthErr(err);
+    errEl.classList.remove("hidden");
+  }
+};
+function openAuthModal() {
+  document.getElementById("authErr").classList.add("hidden");
+  document.getElementById("authOk").classList.add("hidden");
+  if (fb.user) {
+    document.getElementById("authTabs").classList.add("hidden");
+    document.getElementById("authForm").classList.add("hidden");
+    document.getElementById("authSignedIn").classList.remove("hidden");
+    document.getElementById("authUserLabel").textContent = fb.user.email || fb.user.uid;
+  } else {
+    setAuthMode("login");
+    document.getElementById("authTabs").classList.remove("hidden");
+    document.getElementById("authForm").classList.remove("hidden");
+    document.getElementById("authSignedIn").classList.add("hidden");
+  }
+  document.getElementById("authModal").classList.add("open");
+}
+document.getElementById("authForm").onsubmit = async (e) => {
+  e.preventDefault();
+  const errEl = document.getElementById("authErr");
+  const okEl = document.getElementById("authOk");
+  errEl.classList.add("hidden"); okEl.classList.add("hidden");
+  if (!fb.ready) {
+    errEl.textContent = "当前环境无法连接 Firebase 云端（离线或网络受限），已自动使用本地存储模式。";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  const email = document.getElementById("authEmail").value.trim();
+  const pass = document.getElementById("authPass").value;
+  const btn = document.getElementById("btnLoginSubmit");
+  btn.disabled = true; btn.textContent = authMode === "login" ? "登录中..." : "注册中...";
+  try {
+    if (authMode === "login") {
+      await fb.fns.signInWithEmailAndPassword(fb.auth, email, pass);
+    } else {
+      await fb.fns.createUserWithEmailAndPassword(fb.auth, email, pass);
+    }
+    document.getElementById("authPass").value = "";
+    document.getElementById("authModal").classList.remove("open");
+  } catch (err) {
+    errEl.textContent = (authMode === "login" ? "登录失败：" : "注册失败：") + formatAuthErr(err);
+    errEl.classList.remove("hidden");
+  } finally {
+    btn.disabled = false; btn.textContent = authMode === "login" ? "登录同步" : "注册并登录";
+  }
+};
+document.getElementById("btnLogout").onclick = async () => {
+  if (fb.ready) await fb.fns.signOut(fb.auth);
+  document.getElementById("authModal").classList.remove("open");
+};
+
+// Desktop Shortcuts
+window.addEventListener("keydown", (e) => {
+  if (document.querySelector(".modal-bg.open")) return;
+  if (["INPUT","TEXTAREA","SELECT"].includes(e.target.tagName)) return;
+  if (studyMode === "terms" || studyMode === "essay") return;
+  const q = QUESTIONS.find(x => x.id === focusQId);
+  if (!q) return;
+  const r = getRound();
+  const k = e.key.toUpperCase();
+  if (["A","B","C","D","E"].includes(k) && q.options[k]) {
+    if (e.shiftKey) {
+      if (!r.results[q.id]) {
+        const s = new Set(r.elims[q.id] || []);
+        if (s.has(k)) s.delete(k); else s.add(k);
+        r.elims[q.id] = Array.from(s);
+        touchState(); renderAll();
+      }
+    } else if (!r.results[q.id] && studyMode !== "review") {
+      r.drafts[q.id] = r.drafts[q.id] || [];
+      if (q.type === "A") r.drafts[q.id] = [k];
+      else {
+        const s = new Set(r.drafts[q.id]);
+        if (s.has(k)) s.delete(k); else s.add(k);
+        r.drafts[q.id] = Array.from(s).sort();
+      }
+      touchState(); renderAll();
+    }
+  } else if (k === "F") {
+    const idx = state.stars.indexOf(q.id);
+    if (idx >= 0) state.stars.splice(idx, 1); else state.stars.push(q.id);
+    touchState(); renderAll();
+  } else if (e.key === "Enter") {
+    if (!r.results[q.id] && (r.drafts[q.id] || []).length) submitQuestion(q.id);
+    else if (viewMode === "single") document.getElementById("btnNext").click();
+  } else if (e.key === "ArrowLeft") {
+    const list = getVisibleQuestions();
+    const idx = list.findIndex(x => x.id === focusQId);
+    if (idx > 0) { focusQId = list[idx-1].id; renderAll(); }
+  } else if (e.key === "ArrowRight") {
+    const list = getVisibleQuestions();
+    const idx = list.findIndex(x => x.id === focusQId);
+    if (idx < list.length - 1) { focusQId = list[idx+1].id; renderAll(); }
+  }
+});
+
+// =========================================================================
+// 6. 首屏立即同步渲染 + 后台非阻塞启动云端同步
+// =========================================================================
+renderAll();
+setTimeout(initFirebaseBackground, 50);
+</script>
+</body>
+</html>
