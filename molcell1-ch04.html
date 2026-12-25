@@ -1,0 +1,3686 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="分细一-4章-生物氧化">
+<title>分细一-4章-生物氧化</title>
+<style>
+:root {
+  --bg: #f3f5f9;
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+  --surface-3: #eef2f7;
+  --border: #dfe5ee;
+  --text: #16202e;
+  --muted: #64748b;
+  --primary: #2563eb;
+  --primary-h: #1d4ed8;
+  --primary-soft: #eff6ff;
+  --ok: #15803d;
+  --ok-bg: #dcfce7;
+  --ok-bd: #86efac;
+  --miss: #b45309;
+  --miss-bg: #fef3c7;
+  --miss-bd: #fcd34d;
+  --err: #b91c1c;
+  --err-bg: #fee2e2;
+  --err-bd: #fca5a5;
+  --star: #ca8a04;
+  --star-bg: #fef9c3;
+  --info: #1d4ed8;
+  --info-bg: #dbeafe;
+  --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+  --r: 12px;
+  --rs: 8px;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+}
+[data-theme="dark"] {
+  --bg: #0f141c;
+  --surface: #171f2b;
+  --surface-2: #1c2635;
+  --surface-3: #222e40;
+  --border: #2c3a4f;
+  --text: #e6ecf5;
+  --muted: #93a4bc;
+  --primary: #3b82f6;
+  --primary-h: #60a5fa;
+  --primary-soft: #172a4a;
+  --ok: #4ade80;
+  --ok-bg: #112e1d;
+  --ok-bd: #1f5c37;
+  --miss: #fbbf24;
+  --miss-bg: #31250c;
+  --miss-bd: #6b4e16;
+  --err: #f87171;
+  --err-bg: #36171a;
+  --err-bd: #70292f;
+  --star: #facc15;
+  --star-bg: #332a0c;
+  --info: #60a5fa;
+  --info-bg: #162b4d;
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  font-size: 14px;
+  padding-bottom: calc(36px + env(safe-area-inset-bottom));
+}
+.topbar {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding-top: env(safe-area-inset-top);
+}
+.topbar-in {
+  max-width: 1020px; margin: 0 auto;
+  padding: 8px 14px 6px;
+}
+.top-row1 {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+}
+.brand-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+.title { font-size: 15px; font-weight: 700; white-space: nowrap; }
+.sync-pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 11px; color: var(--muted);
+  background: var(--surface-3); border: 1px solid var(--border);
+  padding: 2px 9px; border-radius: 999px; cursor: pointer;
+  white-space: nowrap;
+}
+.sync-pill.ok { color: var(--ok); border-color: var(--ok-bd); background: var(--ok-bg); }
+.sync-pill.err { color: var(--err); border-color: var(--err-bd); background: var(--err-bg); }
+.sync-pill.syncing { color: var(--miss); border-color: var(--miss-bd); background: var(--miss-bg); }
+.top-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.prog-track {
+  height: 4px; background: var(--surface-3); border-radius: 99px;
+  overflow: hidden; margin: 7px 0 6px;
+}
+.prog-fill {
+  height: 100%; background: var(--primary); width: 0%; transition: width .2s;
+}
+.top-row2 {
+  display: flex; flex-direction: column; align-items: stretch; gap: 6px;
+}
+.top-subrow {
+  display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
+}
+.seg { display: contents; }
+.top-row2 .btn { padding: 4px 8px; font-size: 12px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  padding: 5px 10px; border-radius: var(--rs);
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--text); font-size: 12px; font-weight: 600;
+  cursor: pointer; font-family: inherit; white-space: nowrap;
+  transition: background .12s, border-color .12s;
+}
+.btn:hover:not(:disabled) { background: var(--surface-3); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn-p { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn-p:hover:not(:disabled) { background: var(--primary-h); }
+.btn-d { color: var(--err); border-color: var(--err-bd); background: var(--err-bg); }
+.btn-active { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn-icon { padding: 5px 7px; }
+.container { max-width: 1020px; margin: 0 auto; padding: 14px; display: flex; flex-direction: column; gap: 14px; }
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); box-shadow: var(--shadow); padding: 16px;
+}
+.q-card { padding: 16px; }
+.q-head {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 8px; margin-bottom: 8px; flex-wrap: wrap;
+}
+.badges { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.badge {
+  font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+  background: var(--surface-3); color: var(--muted); border: 1px solid var(--border);
+}
+.b-a { background: var(--info-bg); color: var(--info); border-color: transparent; }
+.b-b { background: #e0f2fe; color: #0369a1; border-color: transparent; }
+[data-theme="dark"] .b-b { background: #0c2d48; color: #38bdf8; }
+.b-tf { background: #fef3c7; color: #b45309; border-color: transparent; }
+[data-theme="dark"] .b-tf { background: #451a03; color: #fbbf24; }
+.blank-ans { color: var(--primary); font-weight: 700; padding: 0 3px; border-bottom: 1.5px solid var(--primary); }
+.blank-ans.masked { background: var(--primary-soft); color: transparent; border-radius: 4px; user-select: none; }
+.study-head-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.b-x { background: #ede9fe; color: #6d28d9; border-color: transparent; }
+[data-theme="dark"] .b-x { background: #2e1d52; color: #c4b5fd; }
+.b-ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+.b-miss { background: var(--miss-bg); color: var(--miss); border-color: var(--miss-bd); }
+.b-err { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); }
+.b-star { background: var(--star-bg); color: var(--star); border-color: var(--miss-bd); }
+.b-topic { font-weight: 500; cursor: pointer; }
+.b-topic:hover { border-color: var(--primary); color: var(--primary); }
+.q-stem { font-size: 16px; font-weight: 600; margin: 4px 0 12px; line-height: 1.5; }
+.opts { display: flex; flex-direction: column; gap: 8px; }
+.opt-row { display: flex; align-items: stretch; gap: 6px; }
+.opt-btn {
+  flex: 1; text-align: left; display: flex; align-items: flex-start; gap: 10px;
+  padding: 10px 12px; border-radius: var(--rs);
+  border: 1.5px solid var(--border); background: var(--surface);
+  color: var(--text); font-size: 14px; line-height: 1.45;
+  cursor: pointer; font-family: inherit;
+}
+.opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--surface-2); }
+.opt-btn.sel { border-color: var(--primary); background: var(--primary-soft); }
+.opt-btn.elim .opt-txt { text-decoration: line-through; opacity: .45; }
+.opt-btn.c-ok { border-color: var(--ok-bd); background: var(--ok-bg); }
+.opt-btn.c-err { border-color: var(--err-bd); background: var(--err-bg); }
+.opt-btn.c-miss { border-color: var(--miss-bd); background: var(--miss-bg); border-style: dashed; }
+.opt-k {
+  width: 24px; height: 24px; border-radius: 6px; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700;
+  background: var(--surface-3); border: 1px solid var(--border); color: var(--text);
+}
+.opt-btn.sel .opt-k { background: var(--primary); color: #fff; border-color: var(--primary); }
+.opt-btn.c-ok .opt-k { background: var(--ok); color: #fff; border-color: var(--ok); }
+.opt-btn.c-err .opt-k { background: var(--err); color: #fff; border-color: var(--err); }
+.opt-btn.c-miss .opt-k { background: var(--miss); color: #fff; border-color: var(--miss); }
+.elim-btn {
+  width: 34px; border-radius: var(--rs); border: 1px solid var(--border);
+  background: var(--surface-2); color: var(--muted); cursor: pointer;
+  font-size: 12px; font-weight: 700; flex-shrink: 0;
+}
+.elim-btn.on { background: var(--surface-3); color: var(--text); border-color: var(--muted); }
+.q-foot {
+  margin-top: 12px; display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; flex-wrap: wrap;
+}
+.exp-wrap {
+  margin-top: 14px; border-top: 1px dashed var(--border); padding-top: 12px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.exp-summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  padding: 8px 12px; border-radius: var(--rs); font-size: 13px; font-weight: 600;
+  background: var(--surface-2); border: 1px solid var(--border);
+}
+.exp-summary.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+.exp-summary.miss { background: var(--miss-bg); color: var(--miss); border-color: var(--miss-bd); }
+.exp-summary.err { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); }
+.note-box {
+  font-size: 12px; padding: 8px 10px; border-radius: var(--rs);
+  background: var(--miss-bg); color: var(--miss); border: 1px solid var(--miss-bd);
+}
+.tb-box {
+  font-size: 12px; padding: 8px 10px; border-radius: var(--rs);
+  background: var(--info-bg); color: var(--info); border: 1px solid var(--border);
+}
+.exp-list { display: flex; flex-direction: column; gap: 6px; }
+.exp-card {
+  padding: 9px 11px; border-radius: var(--rs);
+  border: 1px solid var(--border); background: var(--surface-2);
+  font-size: 13px; line-height: 1.5;
+}
+.exp-card.is-ok { border-left: 4px solid var(--ok); }
+.exp-card.is-err { border-left: 4px solid var(--err); }
+.exp-card.is-miss { border-left: 4px solid var(--miss); }
+.exp-card-head {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 3px; font-weight: 700;
+}
+.tag-mini {
+  font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 99px;
+}
+.meta-editor {
+  margin-top: 8px; padding: 10px; border-radius: var(--rs);
+  background: var(--surface-2); border: 1px solid var(--border);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.err-tags { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.err-tag {
+  font-size: 11px; padding: 3px 8px; border-radius: 99px;
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--muted); cursor: pointer;
+}
+.err-tag.on { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); font-weight: 700; }
+textarea, input[type="text"], input[type="email"], input[type="password"], select {
+  font-family: inherit; font-size: 13px; color: var(--text);
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--rs); padding: 7px 10px;
+}
+textarea { width: 100%; resize: vertical; min-height: 54px; }
+.grid-nav {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 6px;
+}
+.cell {
+  height: 36px; border-radius: 7px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); font-size: 11px; font-weight: 700;
+  cursor: pointer; position: relative; display: flex; align-items: center; justify-content: center;
+}
+.cell.cur { outline: 2px solid var(--primary); outline-offset: 1px; }
+.cell.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+.cell.miss { background: var(--miss-bg); color: var(--miss); border-color: var(--miss-bd); }
+.cell.err { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); }
+.cell.star::after {
+  content: "★"; position: absolute; top: -4px; right: 1px; font-size: 9px; color: var(--star);
+}
+.stats-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px;
+}
+.stat-box {
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: var(--rs); padding: 8px 10px; text-align: center;
+}
+.stat-v { font-size: 18px; font-weight: 700; }
+.stat-l { font-size: 11px; color: var(--muted); }
+.topic-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 6px 8px; border-radius: var(--rs); border: 1px solid var(--border);
+  background: var(--surface-2); font-size: 12px; cursor: pointer;
+}
+.topic-row:hover { border-color: var(--primary); }
+.round-chip {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px;
+  border-radius: var(--rs); border: 1px solid var(--border); background: var(--surface-2);
+  font-size: 12px; cursor: pointer;
+}
+.round-chip.active { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); font-weight: 700; }
+.single-nav {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 14px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r);
+}
+.study-item {
+  border: 1px solid var(--border); border-radius: var(--rs);
+  padding: 12px; background: var(--surface-2); margin-bottom: 8px;
+}
+.study-q { font-weight: 700; font-size: 14px; margin-bottom: 6px; }
+.study-a { font-size: 13px; white-space: pre-line; color: var(--text); }
+.modal-bg {
+  position: fixed; inset: 0; background: rgba(0, 0, 0, 0.5);
+  display: none; align-items: center; justify-content: center; padding: 14px; z-index: 100;
+}
+.modal-bg.open { display: flex; }
+.modal {
+  width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 18px; box-shadow: 0 20px 50px rgba(0,0,0,0.28);
+}
+.modal h3 { margin: 0 0 8px; font-size: 16px; }
+.modal-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+.hidden { display: none !important; }
+.muted { color: var(--muted); font-size: 12px; }
+.row-wrap { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+@media (max-width: 640px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .q-stem { font-size: 15px; }
+  .opt-btn { font-size: 13.5px; padding: 9px 10px; }
+  .card, .q-card { padding: 12px; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="top-row1">
+      <div class="brand-wrap">
+        <a class="btn" href="./index.html" style="text-decoration:none;padding:4px 9px;font-size:12px;" title="返回刷题总目录">← 目录</a>
+        <span class="title">分细一-4章-生物氧化</span>
+        <span class="sync-pill" id="syncPill" title="点击重试同步或查看状态">📱 已暂存本地</span>
+        <span class="badge" id="roundBadge">第 1 轮 · 0/72</span>
+      </div>
+      <div class="top-actions">
+        <button class="btn btn-icon" id="btnTheme" title="切换浅色/深色模式" aria-label="切换主题">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <button class="btn" id="btnAuth">云端登录</button>
+      </div>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+    <div class="top-row2">
+      <div class="top-subrow">
+        <button class="btn" id="btnPanelStats" style="border-color:var(--primary);color:var(--primary);">题卡</button>
+        <div class="seg" id="modeSeg">
+          <button class="btn btn-active" data-mode="quiz">刷题</button>
+          <button class="btn" data-mode="review">背题复盘</button>
+          <button class="btn" data-mode="focus">错题与重点</button>
+          <button class="btn" data-mode="terms">名解(6)</button>
+          <button class="btn" data-mode="essay">问答(5)</button>
+        </div>
+      </div>
+      <div class="top-subrow">
+        <button class="btn btn-p" id="btnNewRound">+ 新一轮</button>
+        <button class="btn" id="btnSubmitAll">整卷交卷</button>
+        <button class="btn" id="btnViewToggle">切换单题专注</button>
+        <button class="btn" id="btnPanelBackup">备份/数据</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- Collapsible Filter Banner -->
+  <div class="card hidden" id="filterBanner" style="padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+    <span id="filterBannerText" style="font-size:13px;font-weight:600;"></span>
+    <button class="btn" id="btnClearFilter">清除筛选</button>
+  </div>
+
+  <!-- Stats & Navigation Grid Panel -->
+  <section class="card" id="statsPanel">
+    <div class="row-wrap" style="justify-content:space-between;margin-bottom:10px;">
+      <strong>轮次对比与历史快照</strong>
+      <button class="btn" id="btnCloseStats">收起</button>
+    </div>
+    <div class="row-wrap" id="roundsBar" style="margin-bottom:12px;"></div>
+    <div class="stats-grid">
+      <div class="stat-box"><div class="stat-v" id="stDone">0/72</div><div class="stat-l">本轮已交</div></div>
+      <div class="stat-box"><div class="stat-v" id="stAcc">-</div><div class="stat-l">本轮全对率</div></div>
+      <div class="stat-box"><div class="stat-v" id="stMiss" style="color:var(--miss);">0</div><div class="stat-l">漏选(X型)</div></div>
+      <div class="stat-box"><div class="stat-v" id="stErr" style="color:var(--err);">0</div><div class="stat-l">错选/多选</div></div>
+    </div>
+    <div style="margin-bottom:10px;">
+      <div class="row-wrap" style="justify-content:space-between;margin-bottom:6px;">
+        <strong style="font-size:13px;">题卡导航宫格（点击跳题）</strong>
+        <div class="row-wrap" id="gridFilter">
+          <button class="btn btn-active" data-gf="all">全部</button>
+          <button class="btn" data-gf="A">A型</button>
+          <button class="btn" data-gf="X">X型</button>
+          <button class="btn" data-gf="unanswered">未做</button>
+          <button class="btn" data-gf="wrong">错/漏</button>
+          <button class="btn" data-gf="star">重点</button>
+        </div>
+      </div>
+      <div class="grid-nav" id="gridNav"></div>
+    </div>
+    <div>
+      <strong style="font-size:13px;display:block;margin-bottom:6px;">考点薄弱分析（点击筛选该考点题目）</strong>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px;" id="topicStats"></div>
+    </div>
+  </section>
+
+  <!-- Quiz / Review Container -->
+  <div id="quizArea" style="display:flex;flex-direction:column;gap:12px;"></div>
+
+  <!-- Single View Footer Nav -->
+  <div class="single-nav hidden" id="singleNav">
+    <button class="btn" id="btnPrev">← 上一题</button>
+    <span class="muted" id="singlePos" style="font-weight:700;">1 / 72</span>
+    <button class="btn btn-p" id="btnNext">下一题 →</button>
+  </div>
+
+  <!-- Study Area (名词解释 & 问答题) -->
+  <section class="card hidden" id="studyArea"></section>
+
+  <div class="muted" style="text-align:center;padding:6px 0;">
+    快捷键：<code>A–E</code> 选择 · <code>Shift+A–E</code> 排除 · <code>Enter</code> 提交/下一题 · <code>←/→</code> 切题 · <code>F</code> 标为重点
+  </div>
+</main>
+
+<!-- Modal: Start New Round -->
+<div class="modal-bg" id="newRoundModal">
+  <div class="modal">
+    <h3>开启新一轮复习（保留全部历史记录）</h3>
+    <p class="muted">之前各轮的作答、正确率快照、错因与笔记都会完整保留。请选择本轮刷题范围：</p>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;" id="scopeOpts">
+      <label class="round-chip"><input type="radio" name="rscope" value="all" checked> 全卷重刷（72 题）</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="wrong"> 仅刷错题（历史错过或上一轮未全对）</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="x_miss_err"> 仅刷 X 型漏选或错选题</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="star"> 仅刷重点收藏题</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="smart"> 智能复盘池（错题 + 重点 + 尚未连对2次）</label>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" data-close="newRoundModal">取消</button>
+      <button class="btn btn-p" id="btnConfirmNewRound">开始新轮次</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Backup / Data / Bulk Answer / Clear -->
+<div class="modal-bg" id="backupModal">
+  <div class="modal">
+    <h3>备份、标答校对与数据管理</h3>
+    <div style="display:flex;flex-direction:column;gap:12px;margin-top:10px;">
+      <div style="padding:10px;border:1px solid var(--border);border-radius:var(--rs);background:var(--surface-2);">
+        <strong style="font-size:13px;">进度备份（JSON）</strong>
+        <div class="row-wrap" style="margin-top:8px;">
+          <button class="btn" id="btnExportJson">导出 JSON 备份</button>
+          <label class="btn" style="margin:0;">导入 JSON 备份<input type="file" id="importJsonFile" accept=".json" class="hidden"></label>
+        </div>
+      </div>
+
+      <div style="padding:10px;border:1px solid var(--border);border-radius:var(--rs);background:var(--surface-2);">
+        <strong style="font-size:13px;">Markdown 复盘报告</strong>
+        <div class="row-wrap" style="margin-top:8px;">
+          <button class="btn btn-p" id="btnGenMd">一键复制复盘报告</button>
+        </div>
+        <textarea id="mdPreview" class="hidden" style="margin-top:8px;min-height:110px;" readonly></textarea>
+      </div>
+
+      <div style="padding:10px;border:1px solid var(--border);border-radius:var(--rs);background:var(--surface-2);">
+        <strong style="font-size:13px;">批量粘贴标答（校对书后答案）</strong>
+        <div class="muted" style="margin:4px 0;">格式示例：<code>A1:B A2:D X3:ABDE</code>（空格或换行分隔，留空不改）</div>
+        <textarea id="bulkAnsInput" placeholder="例如：&#10;A26:E&#10;X3:ABDE&#10;X18:ABCD"></textarea>
+        <div class="row-wrap" style="margin-top:6px;">
+          <button class="btn" id="btnApplyBulkAns">应用批量标答</button>
+          <button class="btn" id="btnResetAnsOverrides">恢复默认标答</button>
+          <span class="muted" id="bulkAnsMsg"></span>
+        </div>
+      </div>
+
+      <div style="padding:10px;border:1px solid var(--err-bd);border-radius:var(--rs);background:var(--err-bg);">
+        <strong style="font-size:13px;color:var(--err);">危险区域（彻底抹除，与「开启新一轮」不同）</strong>
+        <div class="muted" style="margin:4px 0 8px;">仅当你确定要删除全部轮次、错题、笔记与收藏时使用。</div>
+        <button class="btn btn-d" id="btnAskClear">清空作答记录</button>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" data-close="backupModal">关闭</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Double-Confirm Clear -->
+<div class="modal-bg" id="clearConfirmModal">
+  <div class="modal">
+    <h3 style="color:var(--err);">二次确认：清空全部作答记录</h3>
+    <p class="muted">此操作会永久清空本套题所有轮次的历史快照、作答、错因标签与个人笔记，无法撤销。如只是想重刷，请点取消并改用「+ 新一轮」。</p>
+    <div class="modal-foot">
+      <button class="btn" data-close="clearConfirmModal">取消</button>
+      <button class="btn btn-d" id="btnDoClear">确定彻底清空</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Manual Edit Answer for Single Question -->
+<div class="modal-bg" id="editAnsModal">
+  <div class="modal">
+    <h3 id="editAnsTitle">修改标答</h3>
+    <p class="muted">对照书后参考答案勾选本题正确选项，保存后将立即按新标答重新判分。</p>
+    <div class="row-wrap" id="editAnsChecks" style="margin:10px 0;"></div>
+    <div class="modal-foot">
+      <button class="btn" data-close="editAnsModal">取消</button>
+      <button class="btn btn-p" id="btnSaveSingleAns">保存标答</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Cloud Auth (Login / Register / Password Reset) -->
+<div class="modal-bg" id="authModal">
+  <div class="modal">
+    <h3 id="authTitle">云端同步账号</h3>
+    <p class="muted" id="authDesc">登录或免费注册邮箱账号，实现手机与电脑跨设备云端同步（每人进度完全独立、互不可见）。未登录也可离线完整使用。</p>
+    <div id="authErr" class="note-box hidden" style="margin-bottom:10px;background:var(--err-bg);color:var(--err);border-color:var(--err-bd);"></div>
+    <div id="authOk" class="note-box hidden" style="margin-bottom:10px;background:var(--ok-bg);color:var(--ok);border-color:var(--ok-bd);"></div>
+    <div id="authTabs" class="seg" style="margin-bottom:12px;">
+      <button type="button" class="btn btn-active" id="tabLogin">登录</button>
+      <button type="button" class="btn" id="tabSignup">注册新账号</button>
+    </div>
+    <form id="authForm">
+      <div style="margin-bottom:8px;">
+        <div class="muted" style="margin-bottom:3px;">邮箱</div>
+        <input type="email" id="authEmail" required style="width:100%;" placeholder="your@email.com" autocomplete="email">
+      </div>
+      <div style="margin-bottom:6px;">
+        <div class="muted" style="margin-bottom:3px;">密码</div>
+        <input type="password" id="authPass" required minlength="6" style="width:100%;" placeholder="至少 6 位" autocomplete="current-password">
+      </div>
+      <div id="authResetRow" style="text-align:right;margin-bottom:10px;">
+        <button type="button" id="btnResetPass" style="background:none;border:none;color:var(--pri);font-size:12px;cursor:pointer;padding:2px 0;">忘记密码？发送重置邮件</button>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" data-close="authModal">取消</button>
+        <button type="submit" class="btn btn-p" id="btnLoginSubmit">登录同步</button>
+      </div>
+    </form>
+    <div id="authSignedIn" class="hidden">
+      <div class="tb-box" style="margin-bottom:10px;">当前已登录：<strong id="authUserLabel"></strong></div>
+      <div class="modal-foot">
+        <button class="btn" data-close="authModal">关闭</button>
+        <button class="btn btn-d" id="btnLogout">退出登录</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// =========================================================================
+// 1. 独立题库区（QUESTIONS）— 方便后续核对、勘误或追加
+// =========================================================================
+const STORAGE_KEY = "quiz_molcell1_ch04_ax_v1";
+const APP_ID = "med-quiz-molcell1-ch04";
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyB-cPNJswjxIxMDrpO90zhWvgZi35LtHH0",
+  authDomain: "homework-1ed6a.firebaseapp.com",
+  projectId: "homework-1ed6a",
+  storageBucket: "homework-1ed6a.firebasestorage.app",
+  messagingSenderId: "30011273248",
+  appId: "1:30011273248:web:e80a38bb0e2bf5006fcc45",
+  measurementId: "G-1MVZ40WLJB"
+};
+
+const QUESTIONS = [
+  {
+    "id": "A1",
+    "type": "A",
+    "num": "1",
+    "q": "体内生物氧化有以下特点，除了",
+    "options": {
+      "A": "在有水、体温、pH近中性条件下进行",
+      "B": "有酶的催化",
+      "C": "释放的能量全部生成ATP",
+      "D": "脱下的氢主要与氧结合生成水",
+      "E": "CO₂由脱羧产生"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "生物氧化特点"
+    ],
+    "explanations": {
+      "A": "正确表述，体内生物氧化必须在温和的生理环境（有水、37℃体温、pH近中性）下进行，不像体外燃烧那样需要高温明火。",
+      "B": "正确表述，生物氧化全程依赖一系列酶的催化，从而实现分步缓慢释能。",
+      "C": "本题选C！生物氧化释放的能量绝不会「全部」变成ATP——大约只有40%左右储存进ATP供细胞使用，其余约60%会以热能形式散失，用来维持体温！",
+      "D": "正确表述，体内氧化主要是底物脱氢，脱下的氢经呼吸链传递给氧生成水（代谢水）。",
+      "E": "正确表述，体内CO₂不是碳原子直接和氧燃烧生成的，而是由有机酸经过「脱羧反应」产生的。"
+    }
+  },
+  {
+    "id": "A2",
+    "type": "A",
+    "num": "2",
+    "q": "▲琥珀酸氧化呼吸链中不含有的组分是",
+    "options": {
+      "A": "Cyt b",
+      "B": "CoQ",
+      "C": "FMN",
+      "D": "Cyt c1",
+      "E": "Cyt c"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "琥珀酸氧化呼吸链",
+      "呼吸链组成"
+    ],
+    "explanations": {
+      "A": "错误，Cyt b位于复合体Ⅲ中，两条呼吸链在CoQ之后汇合，都经过复合体Ⅲ，所以含有Cyt b。",
+      "B": "错误，CoQ（泛醌）是两条呼吸链的公共汇合点，两者都有。",
+      "C": "正确！FMN只存在于「复合体Ⅰ（NADH-CoQ还原酶）」里，是NADH氧化呼吸链专属的起点辅基；琥珀酸氧化呼吸链从复合体Ⅱ出发，用的是FAD，绝对不含FMN！",
+      "D": "错误，Cyt c1位于复合体Ⅲ中，琥珀酸氧化呼吸链包含复合体Ⅲ。",
+      "E": "错误，Cyt c负责在复合体Ⅲ和复合体Ⅳ之间传递电子，两条呼吸链都含有。"
+    }
+  },
+  {
+    "id": "A3",
+    "type": "A",
+    "num": "3",
+    "q": "能在线粒体内膜中移动的电子载体是",
+    "options": {
+      "A": "FAD",
+      "B": "铁硫蛋白",
+      "C": "Cyt b",
+      "D": "泛醌",
+      "E": "FMN"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "泛醌",
+      "呼吸链电子载体"
+    ],
+    "explanations": {
+      "A": "错误，FAD紧紧结合在复合体Ⅱ内部，不能在膜中自由移动。",
+      "B": "错误，铁硫蛋白（Fe-S）镶嵌在复合体Ⅰ、Ⅱ、Ⅲ内部，不自由移动。",
+      "C": "错误，Cyt b固定在复合体Ⅲ中，不能自由移动。",
+      "D": "正确！泛醌（CoQ）是呼吸链中唯一的「脂溶性」小分子，不含蛋白质，能像小船一样在线粒体内膜的脂质双分子层中自由游走扩散，把复合体Ⅰ/Ⅱ的电子运给复合体Ⅲ！",
+      "E": "错误，FMN紧密结合在复合体Ⅰ中，不能自由移动。"
+    }
+  },
+  {
+    "id": "A4",
+    "type": "A",
+    "num": "4",
+    "q": "关于Cyt的错误描述是",
+    "options": {
+      "A": "Cyt中Fe²⁺与Fe³⁺互变传电子",
+      "B": "Cyt aa₃含有Cu⁺",
+      "C": "Cyt c是脂溶性物质",
+      "D": "Cyt是含铁卟啉的蛋白",
+      "E": "Cyt为单电子传递体"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "细胞色素",
+      "Cyt c"
+    ],
+    "explanations": {
+      "A": "正确表述，细胞色素（Cyt）通过血红素中央铁离子的价态变化（Fe²⁺ ⇌ Fe³⁺）来传递电子。",
+      "B": "正确表述，复合体Ⅳ（Cyt aa₃）除了含血红素铁外，还含有铜离子（Cu⁺/Cu²⁺）参与电子传递。",
+      "C": "本题选C！Cyt c是「水溶性」球状蛋白质，疏松结合在线粒体内膜的外侧表面，极易提取纯化；呼吸链里真正脂溶性的只有泛醌（CoQ）！",
+      "D": "正确表述，细胞色素是一类以铁卟啉（血红素）为辅基的色蛋白。",
+      "E": "正确表述，因为一个铁离子每次只能在Fe²⁺和Fe³⁺之间得失1个电子，所以Cyt都是「单电子传递体」。"
+    }
+  },
+  {
+    "id": "A5",
+    "type": "A",
+    "num": "5",
+    "q": "能催化单纯电子转移的物质是",
+    "options": {
+      "A": "以NAD⁺为辅酶的酶",
+      "B": "需氧脱氢酶",
+      "C": "单加氧酶",
+      "D": "铁硫蛋白",
+      "E": "泛醌"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "递氢体与递电子体",
+      "铁硫蛋白"
+    ],
+    "explanations": {
+      "A": "错误，NAD⁺接受氢（2H = 2H⁺+2e⁻）变成NADH+H⁺，属于递氢体。",
+      "B": "错误，需氧脱氢酶以FAD/FMN为辅基，传递的是氢原子（2H），属于递氢体。",
+      "C": "错误，单加氧酶催化氧分子中的一个氧原子加入底物使其羟化，不是单纯电子传递。",
+      "D": "正确！铁硫蛋白（Fe-S）和细胞色素（Cyt）一样，靠铁离子的Fe²⁺⇌Fe³⁺价态变化来传递电子，属于「单纯递电子体」（只传电子不传H⁺）！",
+      "E": "错误，泛醌（CoQ）既传氢又传电子（还原型为CoQH₂），属于递氢体。"
+    }
+  },
+  {
+    "id": "A6",
+    "type": "A",
+    "num": "6",
+    "q": "关于呼吸链的正确描述是",
+    "options": {
+      "A": "各种Cyt均可以O₂为受电子体",
+      "B": "递电子体都是递氢体",
+      "C": "只含有一种铁硫蛋白",
+      "D": "氢和电子的传递有严格的方向和顺序",
+      "E": "泛醌通常以与蛋白质结合形式存在"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "呼吸链特点"
+    ],
+    "explanations": {
+      "A": "错误，所有细胞色素中「只有Cyt aa₃（准确说是Cyt a₃）」能直接把电子交给O₂，其他Cyt都不行。",
+      "B": "错误，说反了！应该是「递氢体都是递电子体」（因为氢原子包含质子和电子），但单纯的递电子体（如Cyt、Fe-S）不传质子，不是递氢体！",
+      "C": "错误，复合体Ⅰ、Ⅱ、Ⅲ中含有多种不同结构的铁硫中心（如2Fe-2S、4Fe-4S等）。",
+      "D": "正确！呼吸链各组分按照标准氧化还原电位「由低到高」严格排列，电子只能像水流一样从低电位单向流向高电位（最终给O₂），方向和顺序绝不混乱！",
+      "E": "错误，泛醌（CoQ）不含蛋白质，以游离脂溶性小分子形式在线粒体内膜中自由扩散。"
+    }
+  },
+  {
+    "id": "A7",
+    "type": "A",
+    "num": "7",
+    "q": "不含有高能键的物质是",
+    "options": {
+      "A": "乙酰CoA",
+      "B": "葡糖-6-磷酸",
+      "C": "磷酸肌酸",
+      "D": "1,3-二磷酸甘油酸",
+      "E": "磷酸烯醇丙酮酸"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "高能化合物",
+      "高能键"
+    ],
+    "explanations": {
+      "A": "错误，乙酰CoA含有「高能硫酯键」（-C~S-），水解自由能大于30kJ/mol，属于高能化合物。",
+      "B": "正确！葡糖-6-磷酸（G-6-P）里的磷酸键只是普通的「低能磷酸酯键」，水解仅释放约13.8kJ/mol能量（高能键标准是>21kJ/mol），所以它不是高能化合物！",
+      "C": "错误，磷酸肌酸含有高能磷酰胺键（N~P），是肌肉和脑储存高能键的重要形式。",
+      "D": "错误，1,3-二磷酸甘油酸1位含有高能酰基磷酸键，可通过底物水平磷酸化生成ATP。",
+      "E": "错误，磷酸烯醇丙酮酸（PEP）含有高能烯醇式磷酸键，能量极高。"
+    }
+  },
+  {
+    "id": "A8",
+    "type": "A",
+    "num": "8",
+    "q": "氰化物中毒是由于",
+    "options": {
+      "A": "作用于呼吸中枢换气不足",
+      "B": "干扰Hb运氧能力",
+      "C": "抑制呼吸链电子传递",
+      "D": "破坏线粒体结构",
+      "E": "解除氧化与磷酸化的偶联"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "呼吸链抑制剂",
+      "氰化物中毒"
+    ],
+    "explanations": {
+      "A": "错误，氰化物不直接抑制呼吸中枢换气，反而因细胞缺氧反射性引起呼吸急促。",
+      "B": "错误，干扰血红蛋白（Hb）运氧能力是CO中毒的机制之一；氰化物中毒时血液里并不缺氧，只是细胞用不了氧。",
+      "C": "正确！氰化物（CN⁻）是剧毒的「呼吸链抑制剂」，能死死结合复合体Ⅳ中的氧化型Cyt a₃（Fe³⁺），彻底阻断电子传给O₂，导致细胞内窒息死亡！",
+      "D": "错误，氰化物并不直接破坏线粒体膜结构。",
+      "E": "错误，解除偶联是解偶联剂（如2,4-二硝基苯酚）的作用，不是氰化物。"
+    }
+  },
+  {
+    "id": "A9",
+    "type": "A",
+    "num": "9",
+    "q": "仅存在于琥珀酸氧化呼吸链中的呼吸链组分是",
+    "options": {
+      "A": "泛醌",
+      "B": "铁硫蛋白",
+      "C": "FAD",
+      "D": "血红素",
+      "E": "FMN"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "琥珀酸氧化呼吸链",
+      "FAD"
+    ],
+    "explanations": {
+      "A": "错误，泛醌（CoQ）两条呼吸链都有，是公共汇合点。",
+      "B": "错误，铁硫蛋白（Fe-S）在复合体Ⅰ、Ⅱ、Ⅲ中都存在，两条呼吸链都有。",
+      "C": "正确！记住一对镜像考点：复合体Ⅰ（NADH呼吸链专属）用「FMN」，复合体Ⅱ（琥珀酸呼吸链专属）用「FAD」！所以仅存在于琥珀酸呼吸链的是FAD。",
+      "D": "错误，血红素是细胞色素的辅基，两条呼吸链的复合体Ⅲ、Ⅳ都含血红素。",
+      "E": "错误，FMN仅存在于NADH氧化呼吸链的复合体Ⅰ中，琥珀酸呼吸链里没有。"
+    }
+  },
+  {
+    "id": "A10",
+    "type": "A",
+    "num": "10",
+    "q": "关于呼吸链的叙述哪项是不正确的",
+    "options": {
+      "A": "呼吸链的各组分按电位由低到高的顺序排列",
+      "B": "呼吸链中的递氢体同时也都是递电子体",
+      "C": "复合体Ⅱ参与NADH氧化呼吸链的组成",
+      "D": "电子传递过程中伴有ADP磷酸化",
+      "E": "泛醌是两条呼吸链的汇合点"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "呼吸链组成",
+      "复合体Ⅱ"
+    ],
+    "explanations": {
+      "A": "正确表述，电子顺着标准氧化还原电位由低到高传递，才能自发释放能量。",
+      "B": "正确表述，一个氢原子 = 1个质子(H⁺) + 1个电子(e⁻)，所以凡是能传氢的，必然同时传电子。",
+      "C": "本题选C！两条呼吸链是「两条并行起点，在CoQ处汇合」：NADH呼吸链走「Ⅰ→CoQ→Ⅲ→Ⅳ」，琥珀酸呼吸链走「Ⅱ→CoQ→Ⅲ→Ⅳ」，复合体Ⅱ根本不参与NADH呼吸链！",
+      "D": "正确表述，电子传递释放的能量驱动质子泵建立梯度，偶联ADP磷酸化生成ATP。",
+      "E": "正确表述，泛醌（CoQ）接收来自复合体Ⅰ和复合体Ⅱ的电子，是两条呼吸链的汇合点。"
+    }
+  },
+  {
+    "id": "A11",
+    "type": "A",
+    "num": "11",
+    "q": "NADH-CoQ还原酶中可以下列哪个物质作为受氢体",
+    "options": {
+      "A": "NAD⁺",
+      "B": "FAD",
+      "C": "CoQ",
+      "D": "FMN",
+      "E": "Cyt c"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "复合体Ⅰ",
+      "FMN"
+    ],
+    "explanations": {
+      "A": "错误，NADH是复合体Ⅰ的「供氢体」（把氢交出去变成NAD⁺），不是复合体Ⅰ内部的受氢体。",
+      "B": "错误，FAD位于复合体Ⅱ（琥珀酸-CoQ还原酶），不在复合体Ⅰ中。",
+      "C": "错误，CoQ是复合体Ⅰ的「产物/下游电子受体」，不包含在复合体Ⅰ自身内部。",
+      "D": "正确！复合体Ⅰ（NADH-CoQ还原酶）内部的第一个接力棒就是辅基「FMN」，它直接从NADH+H⁺手里接过2个氢（2H）变成FMNH₂，再传给铁硫蛋白！",
+      "E": "错误，Cyt c位于复合体Ⅲ与Ⅳ之间，与复合体Ⅰ无关。"
+    }
+  },
+  {
+    "id": "A12",
+    "type": "A",
+    "num": "12",
+    "q": "能直接以氧作为电子接受体的是",
+    "options": {
+      "A": "Cyt b",
+      "B": "Cyt c",
+      "C": "Cyt b₁",
+      "D": "Cyt aa₃",
+      "E": "Cyt c1"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "复合体Ⅳ",
+      "Cyt aa₃"
+    ],
+    "explanations": {
+      "A": "错误，Cyt b位于复合体Ⅲ，把电子传给铁硫蛋白/Cyt c1，不能直接传给O₂。",
+      "B": "错误，Cyt c把电子从复合体Ⅲ传给复合体Ⅳ，不能直接传给O₂。",
+      "C": "错误，Cyt b类均不能直接激活并还原O₂。",
+      "D": "正确！Cyt aa₃（即复合体Ⅳ、细胞色素c氧化酶）是呼吸链的「最后一站」，只有它含有能直接结合并激活O₂的活性中心（Cyt a₃与Cu），把电子交给O₂生成水！",
+      "E": "错误，Cyt c1位于复合体Ⅲ，将电子传递给Cyt c。"
+    }
+  },
+  {
+    "id": "A13",
+    "type": "A",
+    "num": "13",
+    "q": "▲呼吸链电子传递过程中可直接被磷酸化的物质是",
+    "options": {
+      "A": "CDP",
+      "B": "ADP",
+      "C": "GDP",
+      "D": "TDP",
+      "E": "UDP"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "氧化磷酸化",
+      "ATP合酶"
+    ],
+    "explanations": {
+      "A": "错误，CTP是由ATP将磷酸基团转移给CDP生成的，不是呼吸链直接磷酸化。",
+      "B": "正确！氧化磷酸化的终点是线粒体内膜上的「ATP合酶」，它专一性地催化「ADP + Pi → ATP」，其他核苷三磷酸（GTP/UTP/CTP）都是靠ATP再转磷酸得来的！",
+      "C": "错误，GDP主要在三羧酸循环的底物水平磷酸化（琥珀酰CoA合成酶）中被磷酸化为GTP。",
+      "D": "错误，TDP不直接参与氧化磷酸化。",
+      "E": "错误，UTP也是由ATP转给UDP高能磷酸键生成的。"
+    }
+  },
+  {
+    "id": "A14",
+    "type": "A",
+    "num": "14",
+    "q": "线粒体外每摩尔NADH+H⁺经苹果酸-天冬氨酸穿梭后产生ATP的摩尔数是",
+    "options": {
+      "A": "1.5",
+      "B": "2",
+      "C": "2.5",
+      "D": "3",
+      "E": "3.5"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "苹果酸-天冬氨酸穿梭",
+      "ATP生成量"
+    ],
+    "explanations": {
+      "A": "错误，1.5mol ATP是经「α-磷酸甘油穿梭」（进入FADH₂呼吸链）产生的量。",
+      "B": "错误，旧教材中FADH₂曾按2计算，现行统编教材标准为NADH=2.5、FADH₂=1.5。",
+      "C": "正确！苹果酸-天冬氨酸穿梭（主要在肝、心肌）把胞液NADH的氢无损地转变成线粒体内「NADH」，走NADH氧化呼吸链（复合体Ⅰ→Ⅲ→Ⅳ），每摩尔生成「2.5mol ATP」！",
+      "D": "错误，3是早期旧教材的近似值，现行生物化学标准P/O值为2.5。",
+      "E": "错误，无此数值。"
+    }
+  },
+  {
+    "id": "A15",
+    "type": "A",
+    "num": "15",
+    "q": "呼吸链中Cyt c有如下特性，除了",
+    "options": {
+      "A": "其氧化还原电位高于Cyt c1",
+      "B": "是与线粒体内膜外结合的球状蛋白质",
+      "C": "水溶性好，易从线粒体中提取纯化",
+      "D": "血红素中Fe原子与蛋白质相连",
+      "E": "在复合体Ⅲ、复合体Ⅳ之间传递电子"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "Cyt c特性"
+    ],
+    "explanations": {
+      "A": "正确表述，电子从Cyt c1传给Cyt c，因此Cyt c的氧化还原电位必然高于Cyt c1。",
+      "B": "正确表述，Cyt c是结合在线粒体内膜外侧（膜间隙侧）的外周球状蛋白质。",
+      "C": "正确表述，Cyt c水溶性极好，与膜结合疏松，很容易用盐溶液从线粒体中提取纯化。",
+      "D": "本题选D！Cyt c的血红素是通过「卟啉环上的侧链」与蛋白质中的半胱氨酸以硫醚键共价相连，而血红素中央的「Fe原子」位于卟啉环中心负责得失电子，并非以Fe原子共价连接蛋白质！",
+      "E": "正确表述，Cyt c的功能就是在复合体Ⅲ和复合体Ⅳ之间穿梭传递电子。"
+    }
+  },
+  {
+    "id": "A16",
+    "type": "A",
+    "num": "16",
+    "q": "下列各点均符合ATP的生成和特点，除了",
+    "options": {
+      "A": "ATP生成的主要方式是氧化磷酸化",
+      "B": "ATP生成量可通过P/O值间接测出",
+      "C": "ATP是体内能量的直接供给者",
+      "D": "ATP和ADP不断地相互转变",
+      "E": "ATP中含3个高能磷酸键"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "ATP结构与特点"
+    ],
+    "explanations": {
+      "A": "正确表述，人体绝大部分ATP来自线粒体氧化磷酸化，少部分来自底物水平磷酸化。",
+      "B": "正确表述，P/O值表示每消耗1mol氧原子消耗的无机磷摩尔数，即生成的ATP摩尔数。",
+      "C": "正确表述，ATP是生物体内的「能量通货」，直接为肌肉收缩、主动转运、生物合成等供能。",
+      "D": "正确表述，细胞内ATP含量很少但周转极快，ATP与ADP处于高速动态循环中。",
+      "E": "本题选E！超经典陷阱题：ATP虽然有「3个磷酸基团」（A-P~P~P），但最靠近腺苷的那个是普通磷酸酯键，只有后面「2个」才是高能磷酸键（~）！"
+    }
+  },
+  {
+    "id": "A17",
+    "type": "A",
+    "num": "17",
+    "q": "肌肉细胞储存高能磷酸键的主要形式是",
+    "options": {
+      "A": "ATP",
+      "B": "GTP",
+      "C": "UTP",
+      "D": "ADP",
+      "E": "磷酸肌酸"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "磷酸肌酸",
+      "高能磷酸键储存"
+    ],
+    "explanations": {
+      "A": "错误，ATP是能量的「直接供体（现金）」，在细胞内储量很少，不能大量囤积。",
+      "B": "错误，GTP主要用于蛋白质合成、信号转导等特定反应，不是储能库。",
+      "C": "错误，UTP主要用于糖原合成等反应，不是肌肉储能形式。",
+      "D": "错误，ADP是ATP水解后的低能产物。",
+      "E": "正确！如果把ATP比作口袋里的「零钱」，那么「磷酸肌酸（CP）」就是肌肉和脑细胞里的「活期储蓄库」——安静时把多余ATP的高能键存成磷酸肌酸，剧烈运动时瞬间转回ATP救急！"
+    }
+  },
+  {
+    "id": "A18",
+    "type": "A",
+    "num": "18",
+    "q": "关于氧化磷酸化偶联机制的化学渗透学说描述中，哪一项是错误的",
+    "options": {
+      "A": "H⁺不能自由通过线粒体内膜",
+      "B": "有质子泵功能的复合体将H⁺从线粒体基质泵运到内膜外侧",
+      "C": "在线粒体内膜内外形成H⁺电化学梯度",
+      "D": "线粒体内膜外侧pH比膜内侧高",
+      "E": "释放能量用于ADP和Pi合成ATP"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "化学渗透学说"
+    ],
+    "explanations": {
+      "A": "正确表述，线粒体内膜对H⁺高度不通透，这是维持质子梯度不漏电的前提。",
+      "B": "正确表述，复合体Ⅰ、Ⅲ、Ⅳ具有质子泵功能，把H⁺从线粒体基质（内侧）泵到膜间隙（外侧）。",
+      "C": "正确表述，H⁺在内膜外侧大量堆积，形成跨膜的浓度梯度（ΔpH）和电位梯度（Δψ），合称电化学梯度。",
+      "D": "本题选D！记住化学常识：H⁺浓度越高，酸性越强，pH值反而「越低」！因为质子泵把大量H⁺泵到了内膜外侧，所以内膜外侧H⁺多、偏酸，pH比膜内侧「低」才对！",
+      "E": "正确表述，H⁺顺梯度经ATP合酶的F₀通道回流时，释放的势能驱动ADP+Pi合成ATP。"
+    }
+  },
+  {
+    "id": "A19",
+    "type": "A",
+    "num": "19",
+    "q": "以下哪种物质不包含在呼吸链的4种复合体中",
+    "options": {
+      "A": "FAD",
+      "B": "FMN",
+      "C": "Cyt c",
+      "D": "Cyt b",
+      "E": "Cyt a₃"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "呼吸链复合体",
+      "Cyt c"
+    ],
+    "explanations": {
+      "A": "错误，FAD包含在复合体Ⅱ中。",
+      "B": "错误，FMN包含在复合体Ⅰ中。",
+      "C": "正确！呼吸链中有两个「独行侠」不属于四大复合体：一个是脂溶性的「泛醌（CoQ）」（游走在Ⅰ/Ⅱ与Ⅲ之间），另一个就是水溶性的「Cyt c」（游走在Ⅲ与Ⅳ之间）！",
+      "D": "错误，Cyt b包含在复合体Ⅲ中。",
+      "E": "错误，Cyt a₃包含在复合体Ⅳ中。"
+    }
+  },
+  {
+    "id": "A20",
+    "type": "A",
+    "num": "20",
+    "q": "2,4-二硝基苯酚能抑制下列哪种细胞功能",
+    "options": {
+      "A": "糖酵解",
+      "B": "糖异生",
+      "C": "氧化磷酸化",
+      "D": "柠檬酸循环",
+      "E": "磷酸戊糖途径"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "解偶联剂",
+      "2,4-二硝基苯酚"
+    ],
+    "explanations": {
+      "A": "错误，糖酵解在胞液中进行，不依赖线粒体跨膜质子梯度，不受解偶联剂抑制。",
+      "B": "错误，2,4-二硝基苯酚不直接作用于糖异生酶系。",
+      "C": "正确！2,4-二硝基苯酚（DNP）是经典的「解偶联剂」：它像在蓄水大坝上凿洞一样，把H⁺直接漏回线粒体基质，导致质子梯度消失、ADP无法磷酸化生成ATP（氧化与磷酸化脱偶联），能量白白变成热能散失！",
+      "D": "错误，解偶联后呼吸链电子传递反而加快，柠檬酸循环不会受抑制反而加速。",
+      "E": "错误，磷酸戊糖途径在胞液中进行，不受其直接抑制。"
+    }
+  },
+  {
+    "id": "A21",
+    "type": "A",
+    "num": "21",
+    "q": "以下哪种物质是生理条件下调节氧化磷酸化速率的主要因素",
+    "options": {
+      "A": "甲状腺激素",
+      "B": "ADP",
+      "C": "呼吸链抑制剂",
+      "D": "线粒体突变",
+      "E": "解偶联剂"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "氧化磷酸化调节",
+      "ADP"
+    ],
+    "explanations": {
+      "A": "错误，甲状腺激素也能调节氧化磷酸化，但它是通过促进ATP分解使ADP升高来起作用的，最核心的生理调节物是ADP。",
+      "B": "正确！细胞「按需生产」ATP：当细胞剧烈活动消耗大量ATP时，产物「ADP」浓度飙升（[ADP]/[ATP]比值升高），立刻强力驱动氧化磷酸化加速；反之ATP充足、ADP少时就减速！",
+      "C": "错误，呼吸链抑制剂属于外源毒物/药物，不是正常生理调节因素。",
+      "D": "错误，线粒体DNA突变属于病理因素，不是生理调节因素。",
+      "E": "错误，化学解偶联剂不是日常主要生理调节因素。"
+    }
+  },
+  {
+    "id": "A22",
+    "type": "A",
+    "num": "22",
+    "q": "氧化磷酸化作用是指将生物氧化过程释放的能量转移并生成",
+    "options": {
+      "A": "FAD",
+      "B": "NADH",
+      "C": "NADPH",
+      "D": "ATP",
+      "E": "ADP"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "氧化磷酸化概念"
+    ],
+    "explanations": {
+      "A": "错误，FAD是氧化型辅基，不是能量储存产物。",
+      "B": "错误，NADH是脱氢反应产生的还原当量，它是氧化磷酸化的「原料」而非产物。",
+      "C": "错误，NADPH主要来自磷酸戊糖途径，用于生物合成。",
+      "D": "正确！氧化磷酸化 = 代谢物脱氢经呼吸链「氧化」成水 + 释放的能量促使ADP「磷酸化」生成「ATP」！",
+      "E": "错误，ADP是合成ATP的底物，不是最终产物。"
+    }
+  },
+  {
+    "id": "A23",
+    "type": "A",
+    "num": "23",
+    "q": "符合高能磷酸化合物代谢变化的是",
+    "options": {
+      "A": "磷酸肌酸通过肌酸接受~P转变而来",
+      "B": "磷酸肌酸是脂肪组织中储能的一种方式",
+      "C": "UDP+ATP不能转变成ADP+UTP",
+      "D": "ATP不是磷酸基团共同中间传递体",
+      "E": "以上都不符合"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "高能磷酸化合物",
+      "磷酸肌酸"
+    ],
+    "explanations": {
+      "A": "正确！在肌酸激酶（CK）催化下，ATP把高能磷酸基（~P）交给肌酸，生成磷酸肌酸储存起来（肌酸 + ATP ⇌ 磷酸肌酸 + ADP）。",
+      "B": "错误，磷酸肌酸主要存在于「骨骼肌、心肌和脑组织」中，脂肪组织主要储存甘油三酯。",
+      "C": "错误，在核苷二磷酸激酶催化下，UDP + ATP ⇌ UTP + ADP 是完全可以相互转变的。",
+      "D": "错误，ATP恰恰就是体内高能磷酸基团的「共同中间传递体」。",
+      "E": "错误，A项正确。"
+    }
+  },
+  {
+    "id": "A24",
+    "type": "A",
+    "num": "24",
+    "q": "★下列辅酶中，不参与递氢的是",
+    "options": {
+      "A": "NAD⁺",
+      "B": "FAD",
+      "C": "FH₄",
+      "D": "CoQ",
+      "E": "FMN"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "辅酶功能",
+      "四氢叶酸"
+    ],
+    "explanations": {
+      "A": "错误，NAD⁺是典型的递氢辅酶（NAD⁺ + 2H ⇌ NADH + H⁺）。",
+      "B": "错误，FAD是典型的递氢辅基（FAD + 2H ⇌ FADH₂）。",
+      "C": "正确！FH₄是「四氢叶酸」，它的拿手好戏是搬运「一碳单位」（如甲基、亚甲基、甲酰基等，用于合成核酸），根本不参与呼吸链递氢！",
+      "D": "错误，CoQ（泛醌）既递氢又递电子（CoQ + 2H ⇌ CoQH₂）。",
+      "E": "错误，FMN是复合体Ⅰ中的递氢辅基（FMN + 2H ⇌ FMNH₂）。"
+    }
+  },
+  {
+    "id": "A25",
+    "type": "A",
+    "num": "25",
+    "q": "对氧化磷酸化有调节作用的激素是",
+    "options": {
+      "A": "甲状腺激素",
+      "B": "生长素",
+      "C": "肾上腺素",
+      "D": "肾上腺皮质激素",
+      "E": "胰岛素"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "氧化磷酸化调节",
+      "甲状腺激素"
+    ],
+    "explanations": {
+      "A": "正确！甲状腺激素能诱导细胞膜上Na⁺,K⁺-ATP酶合成增多（狂耗ATP产生大量ADP，推动氧化磷酸化加速），还能诱导解偶联蛋白（UCP）表达使产热大增，所以甲亢病人怕热多汗、基础代谢率极高！",
+      "B": "错误，生长素主要促进骨骼生长和蛋白质合成，不是氧化磷酸化特异性调节激素。",
+      "C": "错误，肾上腺素主要调节糖原分解、脂肪动员和心血管活动。",
+      "D": "错误，肾上腺皮质激素主要调节糖异生、水盐代谢及抗炎。",
+      "E": "错误，胰岛素主要促进葡萄糖摄取利用与合成代谢。"
+    }
+  },
+  {
+    "id": "A26",
+    "type": "A",
+    "num": "26",
+    "q": "线粒体内膜两侧形成质子梯度的能量来源是",
+    "options": {
+      "A": "磷酸肌酸水解",
+      "B": "ATP水解",
+      "C": "磷酸烯醇丙酮酸水解",
+      "D": "质子顺梯度回流释放的能量",
+      "E": "呼吸链在传递电子时所释放的能量"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "化学渗透学说",
+      "质子梯度"
+    ],
+    "explanations": {
+      "A": "错误，磷酸肌酸用于肌肉紧急补充ATP，与线粒体质子泵无关。",
+      "B": "错误，建立质子梯度是为了「合成」ATP，不是靠水解ATP来建的。",
+      "C": "错误，磷酸烯醇丙酮酸在糖酵解中通过底物水平磷酸化生成ATP。",
+      "D": "错误，因果颠倒！质子顺梯度回流释放的能量是用来「合成ATP」的，不是用来「形成质子梯度」的。",
+      "E": "正确！把线粒体想象成水力发电站：呼吸链传递电子就像放水释放的能量，复合体Ⅰ、Ⅲ、Ⅳ利用这份能量充当「水泵（质子泵）」，把H⁺泵到内膜外侧蓄起高水位（质子梯度）！"
+    }
+  },
+  {
+    "id": "A27",
+    "type": "A",
+    "num": "27",
+    "q": "何谓P/O值",
+    "options": {
+      "A": "每合成1mol氧原子所消耗ATP的摩尔数",
+      "B": "每消耗1分子氧所生成ATP的摩尔数",
+      "C": "每消耗1mol氧原子所消耗的无机磷克数",
+      "D": "每消耗1mol氧原子所消耗无机磷摩尔数",
+      "E": "以上说法均不对"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "P/O值"
+    ],
+    "explanations": {
+      "A": "错误，呼吸链是「消耗」氧原子、「合成」ATP，选项把消耗和合成全写反了。",
+      "B": "错误，分母必须是「1mol氧原子（1/2 O₂）」而不是「1分子氧（O₂）」！",
+      "C": "错误，单位是「摩尔数」而不是「克数」。",
+      "D": "正确！字面拆解很好记：P/O = 消耗的无机磷(Pi)摩尔数 ÷ 消耗的氧原子(O)摩尔数。因为每消耗1mol无机磷就合成1mol ATP，所以P/O值直接反映了消耗1mol氧原子能产多少mol ATP！",
+      "E": "错误，D项完全准确。"
+    }
+  },
+  {
+    "id": "A28",
+    "type": "A",
+    "num": "28",
+    "q": "呼吸链存在于",
+    "options": {
+      "A": "细胞膜",
+      "B": "内质网",
+      "C": "线粒体外膜",
+      "D": "线粒体内膜",
+      "E": "溶酶体"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "呼吸链定位"
+    ],
+    "explanations": {
+      "A": "错误，真核细胞（人体细胞）的呼吸链不位于细胞膜（原核生物没有线粒体才在细胞膜）。",
+      "B": "错误，内质网主要负责蛋白质加工、脂质合成及单加氧酶系生物转化。",
+      "C": "错误，线粒体外膜通透性大，不含呼吸链复合体。",
+      "D": "正确！呼吸链的四大复合体和ATP合酶全部有序排列在「线粒体内膜」上，内膜向内折叠成「嵴」就是为了增大面积、多装几条呼吸链生产线！",
+      "E": "错误，溶酶体是细胞内的「消化垃圾场」，含水解酶，不含呼吸链。"
+    }
+  },
+  {
+    "id": "A29",
+    "type": "A",
+    "num": "29",
+    "q": "体内CO₂主要来自于",
+    "options": {
+      "A": "脂肪酸被氧化",
+      "B": "碳原子被氧化",
+      "C": "有机酸脱羧基",
+      "D": "呼吸链的氧化",
+      "E": "糖酵解"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "CO₂生成",
+      "脱羧反应"
+    ],
+    "explanations": {
+      "A": "错误，脂肪酸β-氧化生成乙酰CoA，本身并不直接产生CO₂，乙酰CoA进三羧酸循环脱羧才产生CO₂。",
+      "B": "错误，碳原子直接与氧结合生成CO₂是体外木炭燃烧的方式，体内不是这样。",
+      "C": "正确！人体呼出的CO₂全部来自代谢过程中「有机酸的脱羧反应」（如丙酮酸氧化脱羧、三羧酸循环中的异柠檬酸和α-酮戊二酸脱羧等）！",
+      "D": "错误，呼吸链只负责把氢交给氧生成「水（H₂O）」，不产生CO₂！",
+      "E": "错误，糖酵解把葡萄糖变成丙酮酸，全程没有脱羧，不产生CO₂。"
+    }
+  },
+  {
+    "id": "A30",
+    "type": "A",
+    "num": "30",
+    "q": "下列哪种蛋白质不含血红素",
+    "options": {
+      "A": "过氧化氢酶",
+      "B": "过氧化物酶",
+      "C": "铁硫蛋白",
+      "D": "Cyt",
+      "E": "肌红蛋白"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "血红素蛋白",
+      "铁硫蛋白"
+    ],
+    "explanations": {
+      "A": "错误，过氧化氢酶（CAT）是以血红素（铁卟啉）为辅基的酶。",
+      "B": "错误，过氧化物酶也含有血红素辅基。",
+      "C": "正确！铁硫蛋白（Fe-S）虽然名字里带「铁」，但它的铁是直接和无机硫、半胱氨酸硫结合形成「铁硫簇（非血红素铁）」，完全不含血红素（铁卟啉环）！",
+      "D": "错误，细胞色素（Cyt）的本质就是含血红素（铁卟啉）的电子传递蛋白。",
+      "E": "错误，肌红蛋白含有1分子血红素用于储氧。"
+    }
+  },
+  {
+    "id": "A31",
+    "type": "A",
+    "num": "31",
+    "q": "关于线粒体内膜上物质的转运，错误的是",
+    "options": {
+      "A": "NADH不能自由通过线粒体内膜",
+      "B": "ADP能自由通过线粒体内膜",
+      "C": "穿梭机制可帮助物质的转运",
+      "D": "在骨骼肌中存在α-磷酸甘油穿梭",
+      "E": "α-磷酸甘油脱氢酶（线粒体内膜）的辅基是FAD"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "线粒体内膜转运",
+      "穿梭机制"
+    ],
+    "explanations": {
+      "A": "正确表述，线粒体内膜选择通透性极强，胞液中的NADH无法直接穿过，必须走穿梭机制。",
+      "B": "本题选B！ADP和ATP带大量负电荷，都「不能自由通过」线粒体内膜，必须依靠内膜上的「腺苷酸转运蛋白（ANT）」进行1:1逆向交换（进1个ADP，出1个ATP）！",
+      "C": "正确表述，苹果酸-天冬氨酸穿梭和α-磷酸甘油穿梭就是用来把胞液NADH的氢运进线粒体的。",
+      "D": "正确表述，脑和骨骼肌主要采用α-磷酸甘油穿梭，肝和心肌主要采用苹果酸-天冬氨酸穿梭。",
+      "E": "正确表述，线粒体内膜上的α-磷酸甘油脱氢酶以FAD为辅基，所以该穿梭最终走FADH₂呼吸链，产1.5 ATP。"
+    }
+  },
+  {
+    "id": "A32",
+    "type": "A",
+    "num": "32",
+    "q": "机体消除ROS的酶有",
+    "options": {
+      "A": "单加氧酶和双加氧酶",
+      "B": "过氧化氢酶和SOD",
+      "C": "脱氢酶和谷胱甘肽过氧化物酶",
+      "D": "过氧化物酶和氧化酶",
+      "E": "脱氢酶和氧化酶"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "活性氧(ROS)",
+      "抗氧化酶体系"
+    ],
+    "explanations": {
+      "A": "错误，加氧酶是催化氧原子掺入底物的酶，不是清除活性氧（ROS）的抗氧化酶。",
+      "B": "正确！人体清除有害活性氧（ROS）的黄金搭档：先由「SOD（超氧化物歧化酶）」把剧毒的超氧阴离子（O₂⁻·）变成过氧化氢（H₂O₂），再由「过氧化氢酶（CAT）」或谷胱甘肽过氧化物酶把H₂O₂分解成无害的水（H₂O）！",
+      "C": "错误，谷胱甘肽过氧化物酶确实能清除ROS，但普通脱氢酶不能。",
+      "D": "错误，氧化酶催化氧化反应时反而可能产生H₂O₂等活性氧。",
+      "E": "错误，脱氢酶和氧化酶都不是专门清除ROS的抗氧化酶。"
+    }
+  },
+  {
+    "id": "A33",
+    "type": "A",
+    "num": "33",
+    "q": "下列关于泛醌的叙述不正确的是",
+    "options": {
+      "A": "有很强的疏水性",
+      "B": "又称CoQ",
+      "C": "可传递氢和电子",
+      "D": "在复合体Ⅰ和复合体Ⅱ中都存在",
+      "E": "能在线粒体内膜自由扩散"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "泛醌",
+      "CoQ"
+    ],
+    "explanations": {
+      "A": "正确表述，泛醌带有很长的类异戊二烯疏水侧链，脂溶性极强。",
+      "B": "正确表述，泛醌（ubiquinone）又称辅酶Q（CoQ）。",
+      "C": "正确表述，泛醌既能结合氢原子又能传递电子，是递氢体也是递电子体。",
+      "D": "本题选D！泛醌（CoQ）是独立游离在膜脂中的「公共搬运工」，它负责把复合体Ⅰ和复合体Ⅱ的电子接走传给复合体Ⅲ，但它本身「不包含在」四大复合体中的任何一个里面！",
+      "E": "正确表述，脂溶性的特点使CoQ能在线粒体内膜脂质双层中自由扩散。"
+    }
+  },
+  {
+    "id": "A34",
+    "type": "A",
+    "num": "34",
+    "q": "下列哪种物质可使机体耗氧量增加？",
+    "options": {
+      "A": "氰化物",
+      "B": "二硝基苯酚",
+      "C": "硫化氢",
+      "D": "CO",
+      "E": "抗霉素A"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "解偶联剂",
+      "耗氧量"
+    ],
+    "explanations": {
+      "A": "错误，氰化物阻断复合体Ⅳ，呼吸链卡死，耗氧量急剧「下降」。",
+      "B": "正确！2,4-二硝基苯酚是「解偶联剂」，它把质子梯度漏光后，呼吸链没了反向阻力，反而疯狂加速空转——电子拼命传给O₂，导致「耗氧量剧增、产热大增」，却合成不了ATP！",
+      "C": "错误，硫化氢（H₂S）同氰化物一样抑制复合体Ⅳ，使耗氧量下降。",
+      "D": "错误，CO抑制复合体Ⅳ，使耗氧量下降。",
+      "E": "错误，抗霉素A抑制复合体Ⅲ，阻断电子传递，使耗氧量下降。"
+    }
+  },
+  {
+    "id": "A35",
+    "type": "A",
+    "num": "35",
+    "q": "呼吸链中属于脂溶性成分的是",
+    "options": {
+      "A": "FMN",
+      "B": "NADH",
+      "C": "铁硫蛋白",
+      "D": "Cyt c1",
+      "E": "CoQ"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "泛醌",
+      "脂溶性成分"
+    ],
+    "explanations": {
+      "A": "错误，FMN来源于水溶性维生素B₂（核黄素），是水溶性的。",
+      "B": "错误，NADH来源于水溶性维生素PP（烟酰胺），是水溶性的。",
+      "C": "错误，铁硫蛋白是蛋白质组分，不是脂溶性小分子。",
+      "D": "错误，Cyt c1是复合体Ⅲ中的血红素蛋白亚基。",
+      "E": "正确！CoQ（泛醌）是整个呼吸链中唯一的「脂溶性」小分子，能在疏水的线粒体内膜脂双层里自由穿行！"
+    }
+  },
+  {
+    "id": "A36",
+    "type": "A",
+    "num": "36",
+    "q": "线粒体内生成的ATP的转运是通过",
+    "options": {
+      "A": "α-磷酸甘油穿梭",
+      "B": "苹果酸-天冬氨酸穿梭",
+      "C": "腺苷酸转运蛋白转运",
+      "D": "肉碱穿梭",
+      "E": "草酰乙酸转运"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "ATP转运",
+      "腺苷酸转运蛋白"
+    ],
+    "explanations": {
+      "A": "错误，α-磷酸甘油穿梭是把胞液NADH的氢运「进」线粒体。",
+      "B": "错误，苹果酸-天冬氨酸穿梭也是把胞液NADH的氢运「进」线粒体。",
+      "C": "正确！线粒体里造好的ATP要运到胞液里给细胞用，同时把胞液里用完剩下的ADP运进线粒体当原料，这个1换1的旋转门就是内膜上的「腺苷酸转运蛋白（ANT）」！",
+      "D": "错误，肉碱穿梭是把长链脂酰CoA运进线粒体进行β-氧化。",
+      "E": "错误，草酰乙酸本身不能自由通过线粒体内膜，也不负责转运ATP。"
+    }
+  },
+  {
+    "id": "A37",
+    "type": "A",
+    "num": "37",
+    "q": "各种Cyt在呼吸链中的排列顺序是",
+    "options": {
+      "A": "Cyt c1→Cyt c→Cyt a→Cyt b→Cyt a₃→1/2 O₂",
+      "B": "Cyt c1→Cyt c→Cyt aa₃→Cyt b→1/2 O₂",
+      "C": "Cyt a→Cyt a₃→Cyt b→Cyt c1→Cyt c→1/2 O₂",
+      "D": "Cyt b→Cyt a→Cyt a₃→Cyt c1→Cyt c→1/2 O₂",
+      "E": "Cyt b→Cyt c1→Cyt c→Cyt aa₃→1/2 O₂"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "细胞色素排列顺序"
+    ],
+    "explanations": {
+      "A": "错误，顺序混乱，Cyt b排在最前面，Cyt a₃排在最后。",
+      "B": "错误，Cyt b应在Cyt c1之前。",
+      "C": "错误，Cyt aa₃应排在最后紧挨O₂。",
+      "D": "错误，Cyt aa₃应排在Cyt c之后。",
+      "E": "正确！超好记口诀「b → c1 → c → aa₃ → 氧」（谐音：别吃茶啊氧）：复合体Ⅲ含Cyt b和Cyt c1，接着传给游离的Cyt c，最后交到复合体Ⅳ（Cyt aa₃）并还原1/2 O₂！"
+    }
+  },
+  {
+    "id": "A38",
+    "type": "A",
+    "num": "38",
+    "q": "★下列关于呼吸链的叙述，错误的是",
+    "options": {
+      "A": "在传递氢和电子过程中可偶联ADP磷酸化",
+      "B": "CO可使呼吸链的功能丧失",
+      "C": "递氢体同时也是递电子体",
+      "D": "递电子体也都是递氢体",
+      "E": "呼吸链的组分通常按标准氧化还原电位由小到大的顺序排列"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "呼吸链",
+      "递氢体与递电子体"
+    ],
+    "explanations": {
+      "A": "正确表述，电子传递释能偶联ADP磷酸化生成ATP，即氧化磷酸化。",
+      "B": "正确表述，CO结合还原型Cyt a₃抑制复合体Ⅳ，使呼吸链电子传递中断。",
+      "C": "正确表述，因为氢原子包含质子(H⁺)和电子(e⁻)，所以递氢体必然同时递电子。",
+      "D": "本题选D！必考辨析：递氢体⊂递电子体，但反过来不成立！像铁硫蛋白（Fe-S）和细胞色素（Cyt）只靠铁离子价态变化传电子，根本不携带H⁺，它们是单纯递电子体，不是递氢体！",
+      "E": "正确表述，电子只能从电位低（还原性强）的组分流向电位高（氧化性强）的组分。"
+    }
+  },
+  {
+    "id": "A39",
+    "type": "A",
+    "num": "39",
+    "q": "下列与ATP合酶有关的叙述，错误的是",
+    "options": {
+      "A": "功能是使ADP磷酸化生成ATP",
+      "B": "又可称为复合体Ⅴ",
+      "C": "存在于线粒体内膜上",
+      "D": "由F₀和F₁两部分组成",
+      "E": "F₁形成质子通道"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "ATP合酶结构"
+    ],
+    "explanations": {
+      "A": "正确表述，ATP合酶利用质子回流能量催化ADP+Pi→ATP。",
+      "B": "正确表述，线粒体内膜上呼吸链有复合体Ⅰ~Ⅳ，ATP合酶常被称为复合体Ⅴ。",
+      "C": "正确表述，ATP合酶镶嵌在线粒体内膜上，头部（F₁）朝向线粒体基质。",
+      "D": "正确表述，ATP合酶由疏水跨膜部分F₀和亲水头部F₁组成。",
+      "E": "本题选E！记混就丢分：嵌在膜里的疏水「F₀」（记忆：0像个洞/通道）才是「质子通道」（也是寡霉素的结合靶点）；伸在基质里的亲水「F₁」是催化合成ATP的「加工厂」！"
+    }
+  },
+  {
+    "id": "A40",
+    "type": "A",
+    "num": "40",
+    "q": "下列关于呼吸链的叙述正确的是",
+    "options": {
+      "A": "泛醌是递氢体",
+      "B": "两条呼吸链的汇合点是Cyt c",
+      "C": "两条呼吸链都含有FAD",
+      "D": "复合体Ⅰ、复合体Ⅱ、复合体Ⅲ、复合体Ⅳ都完全镶嵌在线粒体内膜中",
+      "E": "递电子体同时也是递氢体"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "呼吸链组成",
+      "泛醌"
+    ],
+    "explanations": {
+      "A": "正确！泛醌（CoQ）接受2个氢原子变成还原型泛醌（CoQH₂），所以它是递氢体（同时也是递电子体）。",
+      "B": "错误，两条呼吸链的汇合点是「泛醌（CoQ）」，不是Cyt c。",
+      "C": "错误，只有琥珀酸氧化呼吸链（复合体Ⅱ）含FAD，NADH氧化呼吸链（复合体Ⅰ）含的是FMN。",
+      "D": "错误，复合体Ⅰ、Ⅲ、Ⅳ是跨膜蛋白（具质子泵功能），而复合体Ⅱ仅部分嵌在内膜内侧表面，没有跨膜质子泵功能。",
+      "E": "错误，说反了！应该是递氢体同时也是递电子体。"
+    }
+  },
+  {
+    "id": "A41",
+    "type": "A",
+    "num": "41",
+    "q": "与CO中毒机制有关的是",
+    "options": {
+      "A": "氧化磷酸化解偶联",
+      "B": "加速ATP水解为ADP和Pi",
+      "C": "影响电子从复合体Ⅳ到O₂的传递",
+      "D": "氧化分解的能量大部分以热能形式释放",
+      "E": "影响电子在Cyt b到Cyt c1的传递"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "CO中毒",
+      "呼吸链抑制剂"
+    ],
+    "explanations": {
+      "A": "错误，解偶联是2,4-二硝基苯酚等解偶联剂的作用。",
+      "B": "错误，CO不加速ATP水解。",
+      "C": "正确！CO在呼吸链上的靶点是「复合体Ⅳ（Cyt c氧化酶）」中的还原型Cyt a₃，阻断电子从复合体Ⅳ传给O₂！（此外CO还会抢占血红蛋白结合位点影响运氧。）",
+      "D": "错误，那是解偶联剂（如DNP、UCP）引起的现象。",
+      "E": "错误，阻断复合体Ⅲ中Cyt b到Cyt c1之间电子传递的是「抗霉素A」。"
+    }
+  },
+  {
+    "id": "A42",
+    "type": "A",
+    "num": "42",
+    "q": "关于电子传递链的叙述错误的是",
+    "options": {
+      "A": "最多见的电子传递链从NADH开始",
+      "B": "电子传递可驱动质子移出线粒体内膜外",
+      "C": "电子的传递有严格的方向和顺序",
+      "D": "氧化磷酸化在线粒体内进行",
+      "E": "电子被排至线粒体内膜外"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "电子传递链",
+      "化学渗透学说"
+    ],
+    "explanations": {
+      "A": "正确表述，体内绝大多数脱氢酶以NAD⁺为辅酶，所以NADH氧化呼吸链是最多见、最主要的呼吸链。",
+      "B": "正确表述，复合体Ⅰ、Ⅲ、Ⅳ利用电子传递释能将质子（H⁺）泵出到内膜外侧。",
+      "C": "正确表述，电子严格按氧化还原电位由低到高的方向单向传递。",
+      "D": "正确表述，真核细胞的氧化磷酸化发生在线粒体内膜。",
+      "E": "本题选E！被泵到线粒体内膜外侧的是「质子（H⁺）」，而「电子（e⁻）」一直沿着内膜上的复合体传递，最终在内膜基质侧交给O₂结合H⁺生成水，绝不会被排到膜外！"
+    }
+  },
+  {
+    "id": "A43",
+    "type": "A",
+    "num": "43",
+    "q": "▲相对浓度升高时可加速氧化磷酸化的物质是",
+    "options": {
+      "A": "NADP⁺",
+      "B": "ADP",
+      "C": "NADPH",
+      "D": "UTP",
+      "E": "FAD"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "氧化磷酸化调节",
+      "ADP"
+    ],
+    "explanations": {
+      "A": "错误，NADP⁺主要参与磷酸戊糖途径等反应，不是氧化磷酸化的主要调节物。",
+      "B": "正确！ADP既是合成ATP的直接原料，又是细胞「缺能」的信号灯——ADP相对浓度（[ADP]/[ATP]）升高时，氧化磷酸化立刻开足马力加速产ATP！",
+      "C": "错误，NADPH主要为生物合成提供还原力，不进呼吸链，也不加速氧化磷酸化。",
+      "D": "错误，UTP是高能核苷酸，不直接加速氧化磷酸化。",
+      "E": "错误，FAD是氧化型辅基，不是加速氧化磷酸化的主要调节信号。"
+    }
+  },
+  {
+    "id": "A44",
+    "type": "A",
+    "num": "44",
+    "q": "▲与ATP生成有关的主要过程是",
+    "options": {
+      "A": "氧化与磷酸化的偶联",
+      "B": "CO对电子传递的影响",
+      "C": "能量的储存与利用",
+      "D": "2H与1/2 O₂的结合",
+      "E": "乳酸脱氢酶催化的反应"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "ATP生成",
+      "氧化磷酸化"
+    ],
+    "explanations": {
+      "A": "正确！人体90%以上的ATP都是通过线粒体内膜上的「氧化磷酸化」（即电子传递氧化过程与ADP磷酸化过程紧密偶联）生成的！",
+      "B": "错误，CO抑制电子传递，会阻止ATP生成。",
+      "C": "错误，这是ATP生成之后的去向和意义，而非生成ATP的具体过程。",
+      "D": "错误，如果只是2H和1/2 O₂单纯结合（如解偶联时），能量全变成热散失了，没有「偶联磷酸化」就无法生成ATP。",
+      "E": "错误，乳酸脱氢酶催化丙酮酸与乳酸互变，不直接生成ATP。"
+    }
+  },
+  {
+    "id": "A45",
+    "type": "A",
+    "num": "45",
+    "q": "★下列代谢物经相应脱氢酶催化脱下的2H不能经过NADH呼吸链氧化的是",
+    "options": {
+      "A": "异柠檬酸",
+      "B": "苹果酸",
+      "C": "α-酮戊二酸",
+      "D": "琥珀酸",
+      "E": "丙酮酸"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "琥珀酸脱氢酶",
+      "呼吸链分流"
+    ],
+    "explanations": {
+      "A": "错误，异柠檬酸脱氢酶以NAD⁺为辅酶，脱下的2H进入NADH呼吸链。",
+      "B": "错误，苹果酸脱氢酶以NAD⁺为辅酶，脱下的2H进入NADH呼吸链。",
+      "C": "错误，α-酮戊二酸脱氢酶复合体以NAD⁺为辅酶，脱下的2H进入NADH呼吸链。",
+      "D": "正确！三羧酸循环里4次脱氢，前3个（异柠檬酸、α-酮戊二酸、苹果酸）和丙酮酸脱氢都用NAD⁺走NADH呼吸链，唯独「琥珀酸脱氢酶」（就是复合体Ⅱ本身！）用「FAD」作辅基，走琥珀酸（FADH₂）呼吸链！",
+      "E": "错误，丙酮酸脱氢酶复合体以NAD⁺为辅酶，脱下的2H进入NADH呼吸链。"
+    }
+  },
+  {
+    "id": "A46",
+    "type": "A",
+    "num": "46",
+    "q": "苹果酸-天冬氨酸穿梭作用的生理意义在于",
+    "options": {
+      "A": "将草酰乙酸带入线粒体彻底氧化",
+      "B": "维持线粒体内外有机酸的平衡",
+      "C": "进行谷氨酸、草酰乙酸转氨基作用",
+      "D": "为三羧酸循环提供足够的草酰乙酸",
+      "E": "将线粒体外NADH+H⁺的2H带入线粒体内"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "苹果酸-天冬氨酸穿梭"
+    ],
+    "explanations": {
+      "A": "错误，草酰乙酸只是穿梭中的载体分子，循环使用而非被彻底氧化消耗。",
+      "B": "错误，维持有机酸平衡不是该穿梭系统的核心生理目的。",
+      "C": "错误，谷草转氨酶（AST）催化的转氨基只是穿梭循环中的一个中间步骤，不是最终目的。",
+      "D": "错误，草酰乙酸在穿梭中进出守恒，并不净增加三羧酸循环的草酰乙酸。",
+      "E": "正确！糖酵解在胞液（线粒体外）产生了大量NADH+H⁺，但它进不去线粒体内膜；苹果酸-天冬氨酸穿梭的真正使命，就是通过「接力传递」把线粒体外NADH+H⁺上的「2H」运进线粒体基质，交给呼吸链氧化产2.5 ATP！"
+    }
+  },
+  {
+    "id": "A2_1",
+    "type": "A",
+    "num": "A2-1",
+    "q": "患者，女性，31岁，因心悸、怕热多汗、食欲亢进、消瘦无力来院就诊。体格检查：体温37.5℃，脉率100/min，双侧甲状腺弥散性对称性肿大。基础代谢率+59%（正常范围：-10%～+15%）。T₃、T₄水平升高，甲状腺摄¹³¹I率增高。结合其他检查诊断为甲状腺功能亢进症。关于该患者基础代谢率增加的原因错误的是",
+    "options": {
+      "A": "甲状腺激素使ATP分解加速",
+      "B": "呼吸链电子传递加速",
+      "C": "甲状腺激素可促进氧化磷酸化",
+      "D": "ATP合成大于分解",
+      "E": "甲状腺激素可诱导解偶联蛋白表达"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "甲状腺激素",
+      "氧化磷酸化调节",
+      "甲亢"
+    ],
+    "explanations": {
+      "A": "正确表述，甲状腺激素诱导细胞膜Na⁺,K⁺-ATP酶合成增多，使ATP分解大大加速。",
+      "B": "正确表述，ADP增多加上解偶联作用，使呼吸链电子传递和耗氧量明显加速。",
+      "C": "正确表述，ATP分解加速导致ADP浓度升高，从而强烈促进氧化磷酸化进行。",
+      "D": "本题选D！甲亢患者虽然ATP合成加快了，但因为Na⁺,K⁺-ATP酶狂耗ATP且解偶联蛋白使能量大量以热能散失，ATP实际是「分解大于合成」（否则就不会消瘦无力、怕热多汗了）！",
+      "E": "正确表述，甲状腺激素可诱导解偶联蛋白（UCP）基因表达，使产热量显著增加。"
+    }
+  },
+  {
+    "id": "A2_2",
+    "type": "A",
+    "num": "A2-2",
+    "q": "患者，男性，50岁，自服苦杏仁约250g，2h后出现口舌麻木、恶心呕吐、腹痛、腹泻来院就诊。考虑苦杏仁中毒。苦杏仁中含有苦杏仁苷（氰苷），水解后可产生氢氰酸，因此食用过量或生食可引起氢氰酸中毒，抑制细胞呼吸。下列描述正确的是",
+    "options": {
+      "A": "氢氰酸可结合Cyt a₃",
+      "B": "氢氰酸可结合Cyt c1",
+      "C": "呼吸链被阻断部位之前的组分均处于氧化状态",
+      "D": "抑制呼吸链电子传递，不抑制ATP生成",
+      "E": "可通过吸氧治疗逆转中毒症状"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "氢氰酸中毒",
+      "复合体Ⅳ抑制剂"
+    ],
+    "explanations": {
+      "A": "正确！氢氰酸（CN⁻）与复合体Ⅳ中的氧化型Cyt a₃（Fe³⁺）紧密结合，阻断电子传给O₂，导致细胞内窒息！",
+      "B": "错误，Cyt c1位于复合体Ⅲ，不是氰化物的结合靶点。",
+      "C": "错误，电子传递像流水一样在Cyt a₃处被堵死，上游（阻断部位之前）堆满传不下去的电子，所以全部处于「还原状态」而非氧化状态！",
+      "D": "错误，电子传递停了，质子泵就停工，氧化磷酸化合成ATP当然也会被严重抑制！",
+      "E": "错误，氰化物中毒不是血液缺氧，而是细胞里的呼吸链坏了「用不了氧」，单纯吸氧无法逆转，需要用亚硝酸钠-硫代硫酸钠等特效解毒剂。"
+    }
+  },
+  {
+    "id": "A2_3",
+    "type": "A",
+    "num": "A2-3",
+    "q": "心肌梗死时，阻塞部位会发生缺血缺氧，使线粒体电子传递和氧化磷酸化受阻，从而造成组织损伤。治疗后的再灌注可产生ROS而进一步加重组织损害。应用抗氧化剂可减少缺血再灌注损伤、保护机体。下列描述错误的是",
+    "options": {
+      "A": "ROS可通过线粒体呼吸链产生",
+      "B": "代谢物脱下的2个电子同时传递给氧时即可产生ROS",
+      "C": "ROS可引起脂质、蛋白质和核酸等生物分子氧化损伤",
+      "D": "谷胱甘肽过氧化物酶可将H₂O₂还原为H₂O",
+      "E": "SOD可将超氧阴离子还原为H₂O₂，再被过氧化氢酶消除"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "活性氧(ROS)",
+      "缺血再灌注损伤"
+    ],
+    "explanations": {
+      "A": "正确表述，线粒体呼吸链（主要是复合体Ⅰ和Ⅲ）是体内产生ROS的主要来源。",
+      "B": "本题选B！正常呼吸链是4个电子完整传给O₂生成无害的水（H₂O）；而当呼吸链中漏出「单个电子（1个电子）」传给O₂时，才会产生带有未成对电子的超氧阴离子（O₂⁻·）等ROS（并非「2个电子同时传递」）！",
+      "C": "正确表述，ROS化学性质极活泼，会攻击细胞膜脂质（脂质过氧化）、蛋白质和DNA，造成严重氧化损伤。",
+      "D": "正确表述，谷胱甘肽过氧化物酶利用还原型谷胱甘肽（GSH）将H₂O₂还原为无害的H₂O。",
+      "E": "正确表述，SOD先把O₂⁻·歧化为H₂O₂，再由过氧化氢酶（CAT）将H₂O₂分解为H₂O和O₂。"
+    }
+  },
+  {
+    "id": "A2_4",
+    "type": "A",
+    "num": "A2-4",
+    "q": "拉夫特病（Luft disease）患者以骨骼肌无力为主要表现。肌肉组织活检电镜下可见线粒体异常增大，嵴结构异常。酶学检查可见线粒体ATP酶活性异常升高。系列证据显示患者线粒体氧化磷酸化脱偶联。关于该病的描述正确的是",
+    "options": {
+      "A": "线粒体ATP水平异常升高",
+      "B": "线粒体电子传递速率很低",
+      "C": "氰化物不能抑制电子传递",
+      "D": "患者表现高基础代谢率和体温升高",
+      "E": "以上均不对"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "氧化磷酸化脱偶联",
+      "拉夫特病"
+    ],
+    "explanations": {
+      "A": "错误，氧化磷酸化脱偶联后，能量无法用来合成ATP，因此ATP水平是「降低」的（所以骨骼肌无力）。",
+      "B": "错误，脱偶联后质子梯度消失，没有了反向阻力，呼吸链电子传递速率反而「异常增高」。",
+      "C": "错误，脱偶联只是呼吸链和ATP合成脱钩，呼吸链本身仍在工作，氰化物依然能抑制其复合体Ⅳ阻断电子传递。",
+      "D": "正确！氧化磷酸化脱偶联时，营养物质氧化加速、耗氧量剧增，但释放的能量全变成「热能」散失，所以患者表现为极高的基础代谢率、体温升高、怕热多汗但肌肉无力！",
+      "E": "错误，D项正确。"
+    }
+  },
+  {
+    "id": "A2_5",
+    "type": "A",
+    "num": "A2-5",
+    "q": "将离体的线粒体放在无氧环境中，经过一段时间以后，其内膜上呼吸链的成分将完全以还原形式存在，这时如果通入氧气，哪一种复合体将最先被氧化",
+    "options": {
+      "A": "复合体Ⅰ",
+      "B": "复合体Ⅱ",
+      "C": "复合体Ⅲ",
+      "D": "复合体Ⅳ",
+      "E": "复合体Ⅴ"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "呼吸链顺序",
+      "复合体Ⅳ"
+    ],
+    "explanations": {
+      "A": "错误，复合体Ⅰ在最上游，要等下游复合体把电子交出去后才会最后被氧化。",
+      "B": "错误，复合体Ⅱ在最上游，不会最先被氧化。",
+      "C": "错误，复合体Ⅲ排在复合体Ⅳ之前，要等复合体Ⅳ和Cyt c先被氧化后才轮到它。",
+      "D": "正确！想象一下排队传水桶：无氧时大家都手里抱着电子（还原态），突然通入O₂（终点），离O₂最近的「复合体Ⅳ（Cyt c氧化酶）」第一个把电子交出去，最先从还原态变成「氧化态」！",
+      "E": "错误，复合体Ⅴ是ATP合酶，不直接参与电子传递的氧化还原反应。"
+    }
+  },
+  {
+    "id": "A2_6",
+    "type": "A",
+    "num": "A2-6",
+    "q": "氰化物（CN⁻）是剧毒物，使人中毒致死机制是",
+    "options": {
+      "A": "与肌红蛋白中Fe²⁺结合使之不能运输O₂",
+      "B": "与Cyt a₃中Fe³⁺结合使之不能激活1/2 O₂",
+      "C": "与血红蛋白中Fe²⁺结合使之不能运输O₂",
+      "D": "与Cyt b中Fe³⁺结合使之不能传递电子",
+      "E": "与Cyt c中Fe³⁺结合使之不能传递电子"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "氰化物中毒机制",
+      "Cyt a₃"
+    ],
+    "explanations": {
+      "A": "错误，肌红蛋白负责储氧而非运氧，且不是氰化物致死靶点。",
+      "B": "正确！必背精准细节对比：氰化物（CN⁻）结合的是「氧化型Cyt a₃（Fe³⁺）」，使之不能接受电子并激活1/2 O₂；而一氧化碳（CO）结合的是「还原型Cyt a₃（Fe²⁺）」！",
+      "C": "错误，与血红蛋白中Fe²⁺结合使其不能运氧的是「一氧化碳（CO）」，不是氰化物。",
+      "D": "错误，氰化物不作用于复合体Ⅲ的Cyt b。",
+      "E": "错误，氰化物不作用于游离的Cyt c。"
+    }
+  },
+  {
+    "id": "A2_7",
+    "type": "A",
+    "num": "A2-7",
+    "q": "甲状腺功能亢进患者，甲状腺激素分泌增高，不会出现",
+    "options": {
+      "A": "产热增加",
+      "B": "ATP分解增快",
+      "C": "耗氧量增多",
+      "D": "呼吸加快",
+      "E": "氧化磷酸化反应受抑制"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "甲状腺激素",
+      "氧化磷酸化调节"
+    ],
+    "explanations": {
+      "A": "错误，甲亢患者解偶联蛋白表达增加且代谢旺盛，产热明显增加（怕热多汗）。",
+      "B": "错误，甲状腺激素诱导Na⁺,K⁺-ATP酶合成，使ATP分解显著增快。",
+      "C": "错误，物质氧化分解加速，耗氧量明显增多。",
+      "D": "错误，耗氧量增多导致代偿性呼吸加快。",
+      "E": "本题选E！甲状腺激素使ATP分解增多、ADP升高，反而会「促进」氧化磷酸化反应加速进行，绝不会抑制氧化磷酸化！"
+    }
+  },
+  {
+    "id": "A2_8",
+    "type": "A",
+    "num": "A2-8",
+    "q": "关于营养物质在体外燃烧和生物体内氧化的叙述，哪一项是正确的",
+    "options": {
+      "A": "都是逐步释放能量",
+      "B": "都需要催化剂",
+      "C": "反应步骤相同",
+      "D": "释放能量相同",
+      "E": "终产物不相同"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "生物氧化与体外燃烧对比"
+    ],
+    "explanations": {
+      "A": "错误，体内氧化是分步逐步释能，体外燃烧是一步剧烈释能（发光发热）。",
+      "B": "错误，体内氧化需要酶催化，体外燃烧靠高温点燃，不需要酶催化。",
+      "C": "错误，体内氧化经过复杂的酶促脱氢、脱羧步骤，与体外直接燃烧步骤完全不同。",
+      "D": "正确！根据热力学盖斯定律，只要始态（如葡萄糖+O₂）和终态（CO₂+H₂O）完全相同，无论中间怎么走，体外燃烧和体内彻底氧化「释放的总能量完全相同」！（注：蛋白质在体内氧化生成尿素，略少于体外燃烧，但对糖、脂肪及总体规律而言教材强调释能相同、终产物相同。）",
+      "E": "错误，糖和脂肪在体内彻底氧化与体外燃烧的终产物都是CO₂和H₂O。"
+    }
+  },
+  {
+    "id": "A2_9",
+    "type": "A",
+    "num": "A2-9",
+    "q": "线粒体内膜内外的质子梯度蕴藏的电化学势能，可转换给ADP和Pi生成ATP，即氧化过程与磷酸化过程相偶联，这与线粒体内膜ATP合酶的结构、功能密切相关。下列物质中，哪种物质可以抑制ATP合酶",
+    "options": {
+      "A": "鱼藤酮",
+      "B": "萎锈灵",
+      "C": "粉蝶霉素",
+      "D": "寡霉素",
+      "E": "抗霉素A"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "ATP合酶抑制剂",
+      "寡霉素"
+    ],
+    "explanations": {
+      "A": "错误，鱼藤酮是复合体Ⅰ的抑制剂。",
+      "B": "错误，萎锈灵是复合体Ⅱ的抑制剂。",
+      "C": "错误，粉蝶霉素A是复合体Ⅰ的抑制剂。",
+      "D": "正确！必背口诀「寡妇堵通道」：「寡霉素」特异性结合ATP合酶的F₀质子通道，堵死H⁺回流之路，既抑制ATP合成，又间接抑制电子传递！",
+      "E": "错误，抗霉素A是复合体Ⅲ的抑制剂。"
+    }
+  },
+  {
+    "id": "A2_10",
+    "type": "A",
+    "num": "A2-10",
+    "q": "鱼藤酮是呼吸链专一性的抑制剂，它作用于下面哪一种物质",
+    "options": {
+      "A": "NADH-CoQ还原酶",
+      "B": "琥珀酸-CoQ还原酶",
+      "C": "CoQ-Cyt c还原酶",
+      "D": "Cyt c氧化酶",
+      "E": "CoQ"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "呼吸链抑制剂",
+      "复合体Ⅰ"
+    ],
+    "explanations": {
+      "A": "正确！四大复合体抑制剂速记：复合体Ⅰ（NADH-CoQ还原酶）=「鱼藤酮、粉蝶霉素A、异戊巴比妥（阿米妥）」！",
+      "B": "错误，复合体Ⅱ（琥珀酸-CoQ还原酶）的抑制剂是萎锈灵、丙二酸。",
+      "C": "错误，复合体Ⅲ（CoQ-Cyt c还原酶）的抑制剂是抗霉素A、二巯基丙醇。",
+      "D": "错误，复合体Ⅳ（Cyt c氧化酶）的抑制剂是CN⁻、CO、H₂S、叠氮化物（N₃⁻）。",
+      "E": "错误，鱼藤酮阻断的是复合体Ⅰ向CoQ传递电子的过程，作用靶点是复合体Ⅰ（NADH-CoQ还原酶）。"
+    }
+  },
+  {
+    "id": "A2_11",
+    "type": "A",
+    "num": "A2-11",
+    "q": "冬季利用煤炉取暖或使用燃气热水器洗澡时，室内不通风则容易造成CO中毒。CO能与下列哪种物质结合从而阻断呼吸链？",
+    "options": {
+      "A": "Cyt c1",
+      "B": "Cyt c",
+      "C": "还原型Cyt a₃",
+      "D": "氧化型Cyt a₃",
+      "E": "Cyt b"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "CO中毒机制",
+      "还原型Cyt a₃"
+    ],
+    "explanations": {
+      "A": "错误，Cyt c1位于复合体Ⅲ，不与CO结合。",
+      "B": "错误，Cyt c不与CO结合。",
+      "C": "正确！精准区分：CO结合的是「还原型Cyt a₃（Fe²⁺）」，就像CO也喜欢结合含Fe²⁺的血红蛋白一样！而氰化物（CN⁻）结合的是氧化型Cyt a₃（Fe³⁺）！",
+      "D": "错误，与氧化型Cyt a₃（Fe³⁺）结合的是氰化物（CN⁻）、叠氮化物等，不是CO。",
+      "E": "错误，Cyt b位于复合体Ⅲ，不与CO结合。"
+    }
+  },
+  {
+    "id": "A2_12",
+    "type": "A",
+    "num": "A2-12",
+    "q": "人的单加氧酶有数百种同工酶，参与类固醇激素、胆汁酸、胆色素合成、维生素D₃羟化及生物转化作用等反应过程。下列关于单加氧酶的叙述，错误的是",
+    "options": {
+      "A": "在线粒体中含量最多",
+      "B": "能使底物分子发生羟化",
+      "C": "发挥催化作用时需要氧分子",
+      "D": "产物中常有H₂O",
+      "E": "此酶又称混合功能氧化酶"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "单加氧酶",
+      "混合功能氧化酶"
+    ],
+    "explanations": {
+      "A": "本题选A！单加氧酶（主要是细胞色素P450酶系）在「肝细胞滑面内质网（微粒体）」中含量最丰富（肝脏是解毒和生物转化大本营），线粒体中也有少量（如肾上腺皮质合成类固醇激素），但绝不是线粒体中最多！",
+      "B": "正确表述，单加氧酶把O₂中的一个氧原子加到底物分子上，使其发生羟化（又称羟化酶）。",
+      "C": "正确表述，单加氧酶催化反应需要分子氧（O₂）和NADPH+H⁺参与。",
+      "D": "正确表述，O₂中一个氧原子羟化底物，另一个氧原子与NADPH+H⁺提供的氢结合生成H₂O。",
+      "E": "正确表述，因为同时完成底物羟化和氢的氧化生成水两种功能，故又称「混合功能氧化酶」。"
+    }
+  },
+  {
+    "id": "B1",
+    "type": "A",
+    "subType": "B",
+    "num": "B1",
+    "groupLabel": "B型题（1～3题共用备选答案：A. 阿米妥  B. 寡霉素  C. 铁螯合剂  D. CO  E. 2,4-二硝基苯酚）",
+    "q": "氧化磷酸化的解偶联剂是",
+    "options": {
+      "A": "阿米妥",
+      "B": "寡霉素",
+      "C": "铁螯合剂",
+      "D": "CO",
+      "E": "2,4-二硝基苯酚"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "氧化磷酸化抑制剂",
+      "解偶联剂"
+    ],
+    "explanations": {
+      "A": "错误，阿米妥（异戊巴比妥）是复合体Ⅰ抑制剂。",
+      "B": "错误，寡霉素是ATP合酶（质子通道F₀）抑制剂。",
+      "C": "错误，铁螯合剂可螯合铁离子影响含铁蛋白（如铁硫蛋白）功能，不是解偶联剂。",
+      "D": "错误，CO是复合体Ⅳ（Cyt c氧化酶）抑制剂。",
+      "E": "正确！2,4-二硝基苯酚（DNP）是最经典的化学「解偶联剂」，使质子梯度消散，氧化照常加速但不能生成ATP。"
+    }
+  },
+  {
+    "id": "B2",
+    "type": "A",
+    "subType": "B",
+    "num": "B2",
+    "groupLabel": "B型题（1～3题共用备选答案：A. 阿米妥  B. 寡霉素  C. 铁螯合剂  D. CO  E. 2,4-二硝基苯酚）",
+    "q": "Cyt c氧化酶的抑制剂是",
+    "options": {
+      "A": "阿米妥",
+      "B": "寡霉素",
+      "C": "铁螯合剂",
+      "D": "CO",
+      "E": "2,4-二硝基苯酚"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "氧化磷酸化抑制剂",
+      "复合体Ⅳ"
+    ],
+    "explanations": {
+      "A": "错误，阿米妥抑制复合体Ⅰ（NADH-CoQ还原酶）。",
+      "B": "错误，寡霉素抑制ATP合酶。",
+      "C": "错误，铁螯合剂不是Cyt c氧化酶的特异性经典抑制剂。",
+      "D": "正确！Cyt c氧化酶就是「复合体Ⅳ」，它的经典抑制剂是CN⁻、CO、H₂S、N₃⁻，选CO！",
+      "E": "错误，2,4-二硝基苯酚是解偶联剂。"
+    }
+  },
+  {
+    "id": "B3",
+    "type": "A",
+    "subType": "B",
+    "num": "B3",
+    "groupLabel": "B型题（1～3题共用备选答案：A. 阿米妥  B. 寡霉素  C. 铁螯合剂  D. CO  E. 2,4-二硝基苯酚）",
+    "q": "可阻断质子通道的物质是",
+    "options": {
+      "A": "阿米妥",
+      "B": "寡霉素",
+      "C": "铁螯合剂",
+      "D": "CO",
+      "E": "2,4-二硝基苯酚"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "ATP合酶抑制剂",
+      "寡霉素"
+    ],
+    "explanations": {
+      "A": "错误，阿米妥阻断复合体Ⅰ的电子传递。",
+      "B": "正确！「寡霉素」专门结合在ATP合酶的疏水跨膜部分「F₀」上，像塞子一样堵死质子回流通道！",
+      "C": "错误，铁螯合剂不阻断ATP合酶质子通道。",
+      "D": "错误，CO阻断复合体Ⅳ的电子传递。",
+      "E": "错误，2,4-二硝基苯酚反而是「增加」质子通透性让质子漏回基质。"
+    }
+  },
+  {
+    "id": "B4",
+    "type": "A",
+    "subType": "B",
+    "num": "B4",
+    "groupLabel": "B型题（4～6题共用备选答案：A. CoQ  B. FAD  C. NAD⁺  D. Cyt c  E. Fe-S）",
+    "q": "分子中含有烟酰胺的物质是",
+    "options": {
+      "A": "CoQ",
+      "B": "FAD",
+      "C": "NAD⁺",
+      "D": "Cyt c",
+      "E": "Fe-S"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "辅酶组成",
+      "NAD⁺"
+    ],
+    "explanations": {
+      "A": "错误，CoQ（泛醌）是苯醌衍生物，不含烟酰胺。",
+      "B": "错误，FAD含有的是维生素B₂（核黄素）。",
+      "C": "正确！NAD⁺的中文全称就是「烟酰胺腺嘌呤二核苷酸」（含维生素PP/烟酰胺），烟酰胺环就是它接受氢的活性部位！",
+      "D": "错误，Cyt c含血红素（铁卟啉），不含烟酰胺。",
+      "E": "错误，Fe-S是铁硫簇，不含烟酰胺。"
+    }
+  },
+  {
+    "id": "B5",
+    "type": "A",
+    "subType": "B",
+    "num": "B5",
+    "groupLabel": "B型题（4～6题共用备选答案：A. CoQ  B. FAD  C. NAD⁺  D. Cyt c  E. Fe-S）",
+    "q": "含有维生素B₂的物质是",
+    "options": {
+      "A": "CoQ",
+      "B": "FAD",
+      "C": "NAD⁺",
+      "D": "Cyt c",
+      "E": "Fe-S"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "辅酶组成",
+      "FAD",
+      "维生素B₂"
+    ],
+    "explanations": {
+      "A": "错误，CoQ不含维生素B₂。",
+      "B": "正确！维生素B₂又叫「核黄素」，它在体内生成的两种活性辅基就是「FAD（黄素腺嘌呤二核苷酸）」和「FMN（黄素单核苷酸）」！",
+      "C": "错误，NAD⁺含的是维生素PP（烟酰胺）。",
+      "D": "错误，Cyt c含血红素，不含维生素B₂。",
+      "E": "错误，Fe-S不含维生素B₂。"
+    }
+  },
+  {
+    "id": "B6",
+    "type": "A",
+    "subType": "B",
+    "num": "B6",
+    "groupLabel": "B型题（4～6题共用备选答案：A. CoQ  B. FAD  C. NAD⁺  D. Cyt c  E. Fe-S）",
+    "q": "呼吸链中唯一的脂溶性物质是",
+    "options": {
+      "A": "CoQ",
+      "B": "FAD",
+      "C": "NAD⁺",
+      "D": "Cyt c",
+      "E": "Fe-S"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "泛醌",
+      "CoQ"
+    ],
+    "explanations": {
+      "A": "正确！CoQ（泛醌）不含蛋白质，具有很长的疏水长链，是呼吸链中唯一的「脂溶性」电子载体！",
+      "B": "错误，FAD是水溶性黄素辅基。",
+      "C": "错误，NAD⁺是水溶性烟酰胺辅酶。",
+      "D": "错误，Cyt c是水溶性球状蛋白质。",
+      "E": "错误，Fe-S是结合在蛋白复合体内的非血红素铁硫中心。"
+    }
+  },
+  {
+    "id": "B7",
+    "type": "A",
+    "subType": "B",
+    "num": "B7",
+    "groupLabel": "B型题（7～9题共用备选答案：A. Cyt c  B. 苹果酸脱氢酶  C. NADH-CoQ还原酶  D. Cyt c氧化酶  E. ATP合酶）",
+    "q": "催化将电子从NADH+H⁺传递给CoQ的是",
+    "options": {
+      "A": "Cyt c",
+      "B": "苹果酸脱氢酶",
+      "C": "NADH-CoQ还原酶",
+      "D": "Cyt c氧化酶",
+      "E": "ATP合酶"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "复合体Ⅰ",
+      "NADH-CoQ还原酶"
+    ],
+    "explanations": {
+      "A": "错误，Cyt c负责在复合体Ⅲ和复合体Ⅳ之间传递电子。",
+      "B": "错误，苹果酸脱氢酶催化苹果酸脱氢生成草酰乙酸和NADH+H⁺，不直接把电子给CoQ。",
+      "C": "正确！看名字就能秒答：复合体Ⅰ全称「NADH-CoQ还原酶」，顾名思义就是把NADH+H⁺的电子传给CoQ并将其还原成CoQH₂！",
+      "D": "错误，Cyt c氧化酶（复合体Ⅳ）是把Cyt c的电子传给O₂。",
+      "E": "错误，ATP合酶催化ADP+Pi合成ATP，不传递电子。"
+    }
+  },
+  {
+    "id": "B8",
+    "type": "A",
+    "subType": "B",
+    "num": "B8",
+    "groupLabel": "B型题（7～9题共用备选答案：A. Cyt c  B. 苹果酸脱氢酶  C. NADH-CoQ还原酶  D. Cyt c氧化酶  E. ATP合酶）",
+    "q": "含有Cyt aa₃的是",
+    "options": {
+      "A": "Cyt c",
+      "B": "苹果酸脱氢酶",
+      "C": "NADH-CoQ还原酶",
+      "D": "Cyt c氧化酶",
+      "E": "ATP合酶"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "复合体Ⅳ",
+      "Cyt aa₃"
+    ],
+    "explanations": {
+      "A": "错误，Cyt c是游离单亚基蛋白，不含Cyt aa₃。",
+      "B": "错误，苹果酸脱氢酶不含细胞色素。",
+      "C": "错误，NADH-CoQ还原酶（复合体Ⅰ）含FMN和Fe-S，不含细胞色素。",
+      "D": "正确！复合体Ⅳ又叫「Cyt c氧化酶」，它的核心电子传递组分就是「Cyt aa₃」和铜离子（Cu）！",
+      "E": "错误，ATP合酶不含细胞色素。"
+    }
+  },
+  {
+    "id": "B9",
+    "type": "A",
+    "subType": "B",
+    "num": "B9",
+    "groupLabel": "B型题（7～9题共用备选答案：A. Cyt c  B. 苹果酸脱氢酶  C. NADH-CoQ还原酶  D. Cyt c氧化酶  E. ATP合酶）",
+    "q": "含有Fe-S中心的物质是",
+    "options": {
+      "A": "Cyt c",
+      "B": "苹果酸脱氢酶",
+      "C": "NADH-CoQ还原酶",
+      "D": "Cyt c氧化酶",
+      "E": "ATP合酶"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "复合体Ⅰ",
+      "铁硫中心"
+    ],
+    "explanations": {
+      "A": "错误，Cyt c只含血红素铁，不含Fe-S中心。",
+      "B": "错误，苹果酸脱氢酶以NAD⁺为辅酶，不含Fe-S中心。",
+      "C": "正确！呼吸链四大复合体中，复合体Ⅰ（NADH-CoQ还原酶）、Ⅱ、Ⅲ都含有Fe-S中心，而复合体Ⅳ（Cyt c氧化酶）不含Fe-S（它含的是Cu）！",
+      "D": "错误，复合体Ⅳ含血红素（Cyt a、Cyt a₃）和铜离子（Cu），不含Fe-S中心。",
+      "E": "错误，ATP合酶不含Fe-S中心。"
+    }
+  },
+  {
+    "id": "B10",
+    "type": "A",
+    "subType": "B",
+    "num": "B10",
+    "groupLabel": "B型题（10～12题共用备选答案：A. ADP  B. ATP  C. 磷酸肌酸  D. UDP  E. GDP）",
+    "q": "参与各种供能反应最多的高能磷酸化合物是",
+    "options": {
+      "A": "ADP",
+      "B": "ATP",
+      "C": "磷酸肌酸",
+      "D": "UDP",
+      "E": "GDP"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "ATP功能"
+    ],
+    "explanations": {
+      "A": "错误，ADP是ATP供能后的产物，不是主要供能者。",
+      "B": "正确！ATP是生物体内的「通用能量货币」，绝大多数耗能生理活动（肌肉收缩、离子泵、合成代谢等）都直接由ATP供能！",
+      "C": "错误，磷酸肌酸只负责「储存」高能键，不能直接给细胞各种耗能反应供能，必须先转给ADP变成ATP才行。",
+      "D": "错误，UDP不是高能三磷酸核苷，供能形式是UTP且应用范围远小于ATP。",
+      "E": "错误，GDP不是主要供能化合物。"
+    }
+  },
+  {
+    "id": "B11",
+    "type": "A",
+    "subType": "B",
+    "num": "B11",
+    "groupLabel": "B型题（10～12题共用备选答案：A. ADP  B. ATP  C. 磷酸肌酸  D. UDP  E. GDP）",
+    "q": "在脑和肌肉中储存能量的物质是",
+    "options": {
+      "A": "ADP",
+      "B": "ATP",
+      "C": "磷酸肌酸",
+      "D": "UDP",
+      "E": "GDP"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "磷酸肌酸",
+      "能量储存"
+    ],
+    "explanations": {
+      "A": "错误，ADP不是储能物质。",
+      "B": "错误，ATP是直接供能物质，在细胞内储量极少。",
+      "C": "正确！「磷酸肌酸（CP）」是骨骼肌、心肌和脑组织中储存高能磷酸键的主要形式，能量充足时存起来，急需时瞬间转成ATP！",
+      "D": "错误，UDP不是储能物质。",
+      "E": "错误，GDP不是储能物质。"
+    }
+  },
+  {
+    "id": "B12",
+    "type": "A",
+    "subType": "B",
+    "num": "B12",
+    "groupLabel": "B型题（10～12题共用备选答案：A. ADP  B. ATP  C. 磷酸肌酸  D. UDP  E. GDP）",
+    "q": "底物水平磷酸化生成的是",
+    "options": {
+      "A": "ADP",
+      "B": "ATP",
+      "C": "磷酸肌酸",
+      "D": "UDP",
+      "E": "GDP"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "底物水平磷酸化"
+    ],
+    "explanations": {
+      "A": "错误，ADP是底物水平磷酸化的原料（受磷体），不是产物。",
+      "B": "正确！底物水平磷酸化是代谢物自身形成高能键后，直接把高能磷酸基转给ADP（或GDP）生成「ATP」（或GTP），五个选项里只有ATP符合！",
+      "C": "错误，磷酸肌酸是ATP把高能键转给肌酸生成的，不属于底物水平磷酸化。",
+      "D": "错误，UDP不是底物水平磷酸化产物。",
+      "E": "错误，GDP是原料，磷酸化后的产物是GTP（选项里没有GTP）。"
+    }
+  },
+  {
+    "id": "X1",
+    "type": "X",
+    "num": "X1",
+    "q": "能够影响氧化磷酸化的因素有",
+    "options": {
+      "A": "[ADP]/[ATP]",
+      "B": "甲状腺激素",
+      "C": "线粒体DNA突变",
+      "D": "抗霉素A",
+      "E": "叠氮化物"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "氧化磷酸化调节与影响因素"
+    ],
+    "explanations": {
+      "A": "正确。[ADP]/[ATP]比值是生理条件下调节氧化磷酸化速率的最主要因素（比值高则加速）。",
+      "B": "正确。甲状腺激素可诱导Na⁺,K⁺-ATP酶和解偶联蛋白表达，显著影响氧化磷酸化。",
+      "C": "正确。线粒体DNA（mtDNA）编码部分呼吸链复合体亚基，突变会直接损害氧化磷酸化功能。",
+      "D": "正确。抗霉素A是复合体Ⅲ的呼吸链抑制剂，可阻断电子传递从而抑制氧化磷酸化。",
+      "E": "正确。叠氮化物（N₃⁻）是复合体Ⅳ（Cyt c氧化酶）抑制剂，可抑制氧化磷酸化。"
+    }
+  },
+  {
+    "id": "X2",
+    "type": "X",
+    "num": "X2",
+    "q": "下列哪些化合物属于高能化合物",
+    "options": {
+      "A": "果糖-1,6-双磷酸",
+      "B": "琥珀酰CoA",
+      "C": "1,3-二磷酸甘油酸",
+      "D": "磷酸肌酸",
+      "E": "GTP"
+    },
+    "ans": [
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "高能化合物"
+    ],
+    "explanations": {
+      "A": "错误，果糖-1,6-双磷酸（F-1,6-BP）中的两个磷酸键都是普通低能磷酸酯键，不是高能化合物！",
+      "B": "正确。琥珀酰CoA含有「高能硫酯键」，在三羧酸循环中可通过底物水平磷酸化生成GTP。",
+      "C": "正确。1,3-二磷酸甘油酸1位含有「高能酰基磷酸键」，在糖酵解中可经底物水平磷酸化生成ATP。",
+      "D": "正确。磷酸肌酸含有「高能磷酰胺键」，是脑和肌肉储存高能键的形式。",
+      "E": "正确。GTP与ATP类似，含有2个「高能焦磷酸键」，属于高能磷酸化合物。"
+    }
+  }
+];
+
+const BLANKS = [];
+
+const TERMS = [
+  {
+    "t": "1. 生物氧化（biological oxidation）",
+    "a": "是物质在生物体内进行的氧化，主要是指糖、脂肪、蛋白质等营养物质在体内氧化分解时逐步释放能量，最终生成H₂O和CO₂的过程。"
+  },
+  {
+    "t": "2. 呼吸链（respiratory chain）",
+    "a": "是指线粒体内膜上存在的多种酶与辅酶组成的复合体按一定顺序排列成的连锁性电子传递链，可使代谢物脱下的氢传递到氧生成水。"
+  },
+  {
+    "t": "3. 氧化磷酸化（oxidative phosphorylation）",
+    "a": "是指代谢物氧化脱下的氢经线粒体呼吸链传递给氧生成水，同时释放能量使ADP磷酸化生成ATP的过程。"
+  },
+  {
+    "t": "4. 底物水平磷酸化（substrate level phosphorylation）",
+    "a": "指代谢物因脱氢、脱水等作用而引起分子内能量重新分布，形成高能键，然后将高能键转移给ADP（或GDP）生成ATP（或GTP）的过程。"
+  },
+  {
+    "t": "5. ATP合酶（ATP synthase）",
+    "a": "是位于线粒体内膜上催化ADP磷酸化合成ATP的酶，ATP合酶由亲水部分F₁和疏水部分F₀组成。"
+  },
+  {
+    "t": "6. P/O值（P/O ratio）",
+    "a": "是指物质氧化时，每消耗1摩尔氧原子所消耗无机磷的摩尔数。"
+  }
+];
+
+const ESSAYS = [
+  {
+    "q": "1. 写出两条呼吸链中各组分的排列顺序。",
+    "a": "① NADH氧化呼吸链中各组分的排列顺序：\nNADH → 复合体Ⅰ → CoQ → 复合体Ⅲ → Cyt c → 复合体Ⅳ → O₂\n② 琥珀酸氧化呼吸链中各组分的排列顺序：\nFADH₂ → 复合体Ⅱ → CoQ → 复合体Ⅲ → Cyt c → 复合体Ⅳ → O₂"
+  },
+  {
+    "q": "2. 线粒体外的NADH如何进入呼吸链氧化产能？",
+    "a": "线粒体外产生的NADH可通过α-磷酸甘油穿梭、苹果酸-天冬氨酸穿梭两种穿梭方式进入线粒体：\n① 苹果酸-天冬氨酸穿梭：经NADH进入NADH氧化呼吸链，生成2.5分子ATP。这种穿梭方式主要存在于肝、心肌等组织中。\n② α-磷酸甘油穿梭：经FADH₂进入FADH₂氧化呼吸链，生成1.5分子ATP。这种穿梭方式主要存在于脑、骨骼肌等组织中。"
+  },
+  {
+    "q": "3. 人体ATP的生成方式有哪些？",
+    "a": "人体ATP的生成方式有如下两种：\n① 氧化磷酸化：代谢物氧化脱下的氢经线粒体呼吸链传递给氧生成水，同时释放能量使ADP磷酸化生成ATP。氧化磷酸化是机体内ATP生成的主要方式。物质脱下的2H经NADH氧化呼吸链可生成2.5分子ATP，经琥珀酸氧化呼吸链可生成1.5分子ATP。\n② 底物水平磷酸化：代谢物因脱氢、脱水等作用而引起分子内能量重新分布，形成高能键，然后将高能键转移给ADP（或GDP）生成ATP（或GTP）的过程。例如1,3-二磷酸甘油酸生成3-磷酸甘油酸。"
+  },
+  {
+    "q": "4. 什么是氧化磷酸化？氧化磷酸化的调节及影响因素有哪些？",
+    "a": "代谢物氧化脱下的氢经线粒体呼吸链传递给氧生成水，同时释放能量使ADP磷酸化生成ATP的过程，称为氧化磷酸化。\n氧化磷酸化的调节及影响因素有如下几种：\n① ADP的调节作用是影响氧化磷酸化速率的重要因素：ADP↑ → 氧化磷酸化↑；ADP↓ → 氧化磷酸化↓。\n② 甲状腺激素的作用：通过诱导Na⁺,K⁺-ATP酶的合成，使ATP分解增多促进氧化磷酸化进行；同时诱导解偶联蛋白基因表达，使物质氧化释能和产热量增加，基础代谢率提高。\n③ 氧化磷酸化抑制剂：以不同方式作用于不同环节。某些化学试剂或药物对氧化磷酸化的影响可分为呼吸链抑制剂、解偶联剂、ATP合酶抑制剂3类。\n④ 线粒体DNA突变可影响氧化磷酸化功能：线粒体DNA能表达呼吸链复合体的某些亚基及RNA。氧化磷酸化过程中产生的自由基可造成线粒体DNA的突变进而影响氧化磷酸化功能，造成ATP生成减少。"
+  },
+  {
+    "q": "5.【分析论述题】某化工厂电焊工王某在该厂丙酮氰醇车间对堵塞的管道进行切割时，不慎使管内余存的氢氰酸逸出，王某由此吸入氰化氢气体，致头晕、乏力，进而呼吸困难、意识丧失，皮肤黏膜呈樱桃红色。诊断为急性氢氰酸中毒。解释氰化物中毒的生物化学机制。",
+    "a": "① 氰化物作为呼吸链抑制剂，可抑制细胞呼吸。\n② 呼吸链是由多种酶和辅酶构成的递氢体和递电子体按一定顺序排列在线粒体内膜上形成一条使氢氧化成水并释放能量的连锁性电子传递链。两条呼吸链的排列顺序为：\nNADH → 复合体Ⅰ → CoQ → 复合体Ⅲ → Cyt c → 复合体Ⅳ → O₂；\nFADH₂ → 复合体Ⅱ → CoQ → 复合体Ⅲ → Cyt c → 复合体Ⅳ → O₂。\n③ 氰化物能与复合体Ⅳ中的Cyt a₃紧密结合，阻断电子从Cyt a到Cyt a₃间的传递，抑制Cyt c氧化酶，使细胞无法利用氧进行氧化磷酸化生成ATP，引起细胞内窒息死亡（静脉血氧未耗尽，故皮肤黏膜呈樱桃红色）。"
+  }
+];
+
+const ERR_TAG_OPTIONS = ["概念混淆", "审题失误", "漏选", "记忆模糊", "口径差异"];
+
+// =========================================================================
+// 2. 容错本地持久化与多轮次状态
+// =========================================================================
+function makeRound(id, name, poolIds) {
+  return {
+    id, name,
+    createdAt: Date.now(),
+    updatedAt: Date.now(),
+    poolIds: poolIds || QUESTIONS.map(q => q.id),
+    drafts: {},     // { qId: ["A"] }
+    elims: {},      // { qId: ["C"] }
+    results: {}     // { qId: { sel, status: 'ok'|'miss'|'err', ts } }
+  };
+}
+
+function emptyState() {
+  const r1 = makeRound("r1", "第 1 轮");
+  return {
+    version: 1,
+    theme: "light",
+    updatedAt: 0,
+    activeRoundId: r1.id,
+    rounds: [r1],
+    stars: [],
+    notes: {},        // { qId: "note text" }
+    errTags: {},      // { qId: ["概念混淆"] }
+    ansOverrides: {}  // { qId: ["B"] }
+  };
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return emptyState();
+    const p = JSON.parse(raw);
+    if (!p || !Array.isArray(p.rounds) || p.rounds.length === 0) return emptyState();
+    p.stars = Array.isArray(p.stars) ? p.stars : [];
+    p.notes = p.notes || {};
+    p.errTags = p.errTags || {};
+    p.ansOverrides = p.ansOverrides || {};
+    p.theme = p.theme === "dark" ? "dark" : "light";
+    p.rounds.forEach(r => {
+      r.drafts = r.drafts || {};
+      r.elims = r.elims || {};
+      r.results = r.results || {};
+      if (!Array.isArray(r.poolIds) || r.poolIds.length === 0) r.poolIds = QUESTIONS.map(q => q.id);
+    });
+    return p;
+  } catch (e) {
+    return emptyState();
+  }
+}
+
+function saveLocal() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {}
+}
+
+let state = loadState();
+let studyMode = "quiz";   // 'quiz' | 'review' | 'focus' | 'terms' | 'essay'
+let viewMode = "list";    // 'list' | 'single'
+let gridFilter = "all";
+let topicFilter = null;
+let focusQId = QUESTIONS[0].id;
+let editTargetQId = null;
+
+document.documentElement.setAttribute("data-theme", state.theme);
+
+function getRound() {
+  let r = state.rounds.find(x => x.id === state.activeRoundId);
+  if (!r) { r = state.rounds[0]; state.activeRoundId = r.id; }
+  return r;
+}
+
+function getAns(q) {
+  return (state.ansOverrides && state.ansOverrides[q.id]) ? state.ansOverrides[q.id] : q.ans;
+}
+
+function gradeQuestion(q, selected) {
+  const ans = getAns(q);
+  const selSet = new Set(selected || []);
+  const ansSet = new Set(ans);
+  if (q.type === "A") {
+    return (selSet.size === 1 && ansSet.has([...selSet][0])) ? "ok" : "err";
+  }
+  // X type strict grading: ok / miss / err
+  if (selSet.size === 0) return "err";
+  let hasWrong = false;
+  for (const k of selSet) if (!ansSet.has(k)) hasWrong = true;
+  if (hasWrong) return "err";
+  if (selSet.size === ansSet.size) return "ok";
+  return "miss";
+}
+
+function regradeAll() {
+  state.rounds.forEach(r => {
+    for (const [qid, res] of Object.entries(r.results || {})) {
+      const q = QUESTIONS.find(x => x.id === qid);
+      if (q) res.status = gradeQuestion(q, res.sel);
+    }
+  });
+}
+
+function getHistoryStats(qid) {
+  const seq = [];
+  let wrongCnt = 0;
+  let consecOk = 0;
+  state.rounds.forEach((r, idx) => {
+    const res = r.results[qid];
+    if (res) {
+      const label = res.status === "ok" ? "全对" : (res.status === "miss" ? "漏选" : "错选");
+      seq.push(`R${idx+1}${label}`);
+      if (res.status !== "ok") { wrongCnt++; consecOk = 0; }
+      else consecOk++;
+    }
+  });
+  return { seq, wrongCnt, consecOk };
+}
+
+function getVisibleQuestions() {
+  const r = getRound();
+  let list = QUESTIONS.filter(q => r.poolIds.includes(q.id));
+  if (studyMode === "focus") {
+    list = QUESTIONS.filter(q => {
+      const h = getHistoryStats(q.id);
+      return state.stars.includes(q.id) || h.wrongCnt > 0;
+    });
+  } else if (studyMode === "review") {
+    list = QUESTIONS;
+  }
+  if (topicFilter) {
+    list = list.filter(q => q.topics.includes(topicFilter));
+  }
+  return list;
+}
+
+// =========================================================================
+// 3. 同步状态与后台非阻塞云端连接（4秒超时，失败静默降级纯本地）
+// =========================================================================
+let fb = { ready: false, user: null, auth: null, db: null, fns: null };
+let syncTimer = null;
+
+function setSyncPill(kind, txt) {
+  const el = document.getElementById("syncPill");
+  el.className = "sync-pill" + (kind ? " " + kind : "");
+  el.textContent = txt;
+}
+
+function touchState() {
+  state.updatedAt = Date.now();
+  saveLocal();
+  if (fb.user && fb.db) {
+    setSyncPill("syncing", "🔄 同步中...");
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(() => pushCloud(), 700);
+  } else {
+    setSyncPill("", "📱 已暂存本地");
+  }
+}
+
+function totalAnsweredCount(st) {
+  return (st.rounds || []).reduce((s, r) => s + Object.keys(r.results || {}).length, 0);
+}
+
+function mergeStates(local, remote) {
+  const lc = totalAnsweredCount(local), rc = totalAnsweredCount(remote);
+  if (rc === 0 && lc > 0) return { merged: local, needPush: true };
+  if (lc === 0 && rc > 0) return { merged: remote, needPush: false };
+  const rMap = new Map();
+  (remote.rounds || []).forEach(r => rMap.set(r.id, JSON.parse(JSON.stringify(r))));
+  let needPush = false;
+  (local.rounds || []).forEach(lr => {
+    if (!rMap.has(lr.id)) {
+      rMap.set(lr.id, JSON.parse(JSON.stringify(lr)));
+      needPush = true;
+    } else {
+      const mr = rMap.get(lr.id);
+      mr.results = mr.results || {};
+      mr.drafts = mr.drafts || {};
+      mr.elims = mr.elims || {};
+      for (const [k, v] of Object.entries(lr.results || {})) {
+        if (!mr.results[k] || (v.ts || 0) > (mr.results[k].ts || 0)) {
+          mr.results[k] = v; needPush = true;
+        }
+      }
+      for (const [k, v] of Object.entries(lr.elims || {})) {
+        if (!mr.elims[k]) { mr.elims[k] = v; needPush = true; }
+      }
+    }
+  });
+  const stars = Array.from(new Set([...(remote.stars || []), ...(local.stars || [])]));
+  if (stars.length !== (remote.stars || []).length) needPush = true;
+  const notes = Object.assign({}, remote.notes || {}, local.notes || {});
+  const errTags = Object.assign({}, remote.errTags || {}, local.errTags || {});
+  const ansOverrides = Object.assign({}, remote.ansOverrides || {}, local.ansOverrides || {});
+  const rounds = Array.from(rMap.values()).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+  const useLocal = (local.updatedAt || 0) >= (remote.updatedAt || 0);
+  return {
+    merged: {
+      version: 1,
+      theme: local.theme,
+      updatedAt: Math.max(local.updatedAt || 0, remote.updatedAt || 0),
+      activeRoundId: useLocal ? local.activeRoundId : (remote.activeRoundId || rounds[0].id),
+      rounds, stars, notes, errTags, ansOverrides
+    },
+    needPush
+  };
+}
+
+async function pullCloud() {
+  if (!fb.user || !fb.db) return;
+  setSyncPill("syncing", "🔄 同步中...");
+  try {
+    const ref = fb.fns.doc(fb.db, "artifacts", APP_ID, "users", fb.user.uid, "progress", "state");
+    const snap = await Promise.race([
+      fb.fns.getDoc(ref),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 4000))
+    ]);
+    if (snap && snap.exists()) {
+      const remote = snap.data().payload;
+      if (remote) {
+        const { merged, needPush } = mergeStates(state, remote);
+        state = merged;
+        saveLocal();
+        renderAll();
+        if (needPush) await pushCloud();
+        else setSyncPill("ok", "☁️ 云端已保存");
+      }
+    } else {
+      await pushCloud();
+    }
+  } catch (e) {
+    setSyncPill("err", "⚠️ 同步失败·重试");
+  }
+}
+
+async function pushCloud() {
+  if (!fb.user || !fb.db) return;
+  try {
+    const ref = fb.fns.doc(fb.db, "artifacts", APP_ID, "users", fb.user.uid, "progress", "state");
+    await Promise.race([
+      fb.fns.setDoc(ref, {
+        payload: state,
+        totalAnswered: totalAnsweredCount(state),
+        updatedAt: fb.fns.serverTimestamp()
+      }, { merge: true }),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 4000))
+    ]);
+    setSyncPill("ok", "☁️ 云端已保存");
+  } catch (e) {
+    setSyncPill("err", "⚠️ 同步失败·重试");
+  }
+}
+
+async function initFirebaseBackground() {
+  try {
+    const loadWithTimeout = (url) => Promise.race([
+      import(url),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("cdn timeout")), 4000))
+    ]);
+    const [appMod, authMod, fsMod] = await Promise.all([
+      loadWithTimeout("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"),
+      loadWithTimeout("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js"),
+      loadWithTimeout("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js")
+    ]);
+    const app = appMod.initializeApp(FIREBASE_CONFIG);
+    fb.auth = authMod.getAuth(app);
+    fb.db = fsMod.getFirestore(app);
+    fb.fns = {
+      signInWithEmailAndPassword: authMod.signInWithEmailAndPassword,
+      createUserWithEmailAndPassword: authMod.createUserWithEmailAndPassword,
+      sendPasswordResetEmail: authMod.sendPasswordResetEmail,
+      signOut: authMod.signOut,
+      onAuthStateChanged: authMod.onAuthStateChanged,
+      doc: fsMod.doc,
+      getDoc: fsMod.getDoc,
+      setDoc: fsMod.setDoc,
+      serverTimestamp: fsMod.serverTimestamp
+    };
+    fb.ready = true;
+    fb.fns.onAuthStateChanged(fb.auth, async (u) => {
+      fb.user = u;
+      document.getElementById("btnAuth").textContent = u ? "已登录云端" : "云端登录";
+      if (u) await pullCloud();
+      else setSyncPill("", "📱 已暂存本地");
+    });
+  } catch (e) {
+    // Offline or blocked CDN: silently remain in pure localStorage mode
+    fb.ready = false;
+    setSyncPill("", "📱 已暂存本地");
+  }
+}
+
+// =========================================================================
+// 4. 渲染逻辑（首屏同步快渲染，零阻塞）
+// =========================================================================
+function escapeHtml(s) {
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+
+function renderTopStats() {
+  const r = getRound();
+  const total = r.poolIds.length;
+  const doneIds = r.poolIds.filter(id => r.results[id]);
+  const okCnt = doneIds.filter(id => r.results[id].status === "ok").length;
+  const missCnt = doneIds.filter(id => r.results[id].status === "miss").length;
+  const errCnt = doneIds.filter(id => r.results[id].status === "err").length;
+  const pct = total ? Math.round((doneIds.length / total) * 100) : 0;
+
+  document.getElementById("roundBadge").textContent = `${r.name} · ${doneIds.length}/${total}`;
+  document.getElementById("progFill").style.width = pct + "%";
+  document.getElementById("stDone").textContent = `${doneIds.length}/${total}`;
+  document.getElementById("stAcc").textContent = doneIds.length ? Math.round((okCnt / doneIds.length) * 100) + "%" : "-";
+  document.getElementById("stMiss").textContent = String(missCnt);
+  document.getElementById("stErr").textContent = String(errCnt);
+
+  // Rounds bar
+  const rb = document.getElementById("roundsBar");
+  rb.innerHTML = "";
+  state.rounds.forEach(rd => {
+    const d = rd.poolIds.filter(id => rd.results[id]);
+    const ok = d.filter(id => rd.results[id].status === "ok").length;
+    const acc = d.length ? Math.round((ok / d.length) * 100) + "%" : "未做";
+    const chip = document.createElement("button");
+    chip.className = "round-chip" + (rd.id === r.id ? " active" : "");
+    chip.textContent = `${rd.name} (${d.length}/${rd.poolIds.length} · ${acc})`;
+    chip.onclick = () => {
+      state.activeRoundId = rd.id;
+      touchState(); renderAll();
+    };
+    rb.appendChild(chip);
+  });
+
+  // Nav grid
+  const gn = document.getElementById("gridNav");
+  gn.innerHTML = "";
+  const poolQs = QUESTIONS.filter(q => r.poolIds.includes(q.id));
+  const filtered = poolQs.filter(q => {
+    const res = r.results[q.id];
+    if (gridFilter === "A") return q.type === "A";
+    if (gridFilter === "X") return q.type === "X";
+    if (gridFilter === "unanswered") return !res;
+    if (gridFilter === "wrong") return res && res.status !== "ok";
+    if (gridFilter === "star") return state.stars.includes(q.id);
+    return true;
+  });
+  filtered.forEach(q => {
+    const cell = document.createElement("button");
+    cell.className = "cell";
+    const res = r.results[q.id];
+    if (res) cell.classList.add(res.status);
+    if (state.stars.includes(q.id)) cell.classList.add("star");
+    if (q.id === focusQId) cell.classList.add("cur");
+    cell.textContent = q.id;
+    cell.onclick = () => {
+      focusQId = q.id;
+      if (studyMode === "terms" || studyMode === "essay" || studyMode === "blanks") setMode("quiz");
+      renderAll();
+      setTimeout(() => {
+        const el = document.getElementById("qc_" + q.id);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 30);
+    };
+    gn.appendChild(cell);
+  });
+
+  // Topic stats
+  const tMap = {};
+  QUESTIONS.forEach(q => {
+    const h = getHistoryStats(q.id);
+    q.topics.forEach(t => {
+      if (!tMap[t]) tMap[t] = { total: 0, attempts: 0, errors: 0 };
+      tMap[t].total++;
+      state.rounds.forEach(rd => {
+        const rs = rd.results[q.id];
+        if (rs) {
+          tMap[t].attempts++;
+          if (rs.status !== "ok") tMap[t].errors++;
+        }
+      });
+    });
+  });
+  const ts = document.getElementById("topicStats");
+  ts.innerHTML = "";
+  Object.entries(tMap)
+    .sort((a, b) => b[1].errors - a[1].errors)
+    .forEach(([t, v]) => {
+      const row = document.createElement("div");
+      row.className = "topic-row";
+      const acc = v.attempts ? Math.round(((v.attempts - v.errors) / v.attempts) * 100) + "%" : "未测";
+      row.innerHTML = `<span><strong>${escapeHtml(t)}</strong> (${v.total}题)</span><span class="muted">错${v.errors} · ${acc}</span>`;
+      row.onclick = () => {
+        topicFilter = (topicFilter === t) ? null : t;
+        renderAll();
+      };
+      ts.appendChild(row);
+    });
+
+  // Filter banner
+  const fbEl = document.getElementById("filterBanner");
+  if (topicFilter) {
+    fbEl.classList.remove("hidden");
+    document.getElementById("filterBannerText").textContent = `当前筛选考点：${topicFilter}`;
+  } else {
+    fbEl.classList.add("hidden");
+  }
+}
+
+function buildQuestionCard(q) {
+  const r = getRound();
+  const res = r.results[q.id];
+  const ans = getAns(q);
+  const isReview = (studyMode === "review");
+  const showExp = !!res || isReview;
+  const sel = res ? res.sel : (r.drafts[q.id] || []);
+  const elims = r.elims[q.id] || [];
+  const isStar = state.stars.includes(q.id);
+  const hist = getHistoryStats(q.id);
+  const isOverride = !!state.ansOverrides[q.id];
+
+  const card = document.createElement("article");
+  card.className = "card q-card";
+  card.id = "qc_" + q.id;
+  if (q.id === focusQId) card.style.borderColor = "var(--primary)";
+
+  let statusBadge = "";
+  if (res) {
+    if (res.status === "ok") statusBadge = `<span class="badge b-ok">全对</span>`;
+    else if (res.status === "miss") statusBadge = `<span class="badge b-miss">漏选</span>`;
+    else if (res.giveup) statusBadge = `<span class="badge b-err">不会/未答</span>`;
+    else statusBadge = `<span class="badge b-err">错选</span>`;
+  }
+  let histBadge = "";
+  if (hist.consecOk >= 2) histBadge = `<span class="badge b-ok">连对${hist.consecOk}次已掌握</span>`;
+  else if (hist.seq.length) histBadge = `<span class="badge">${hist.seq.join(" → ")}</span>`;
+  if (hist.wrongCnt >= 2) histBadge += `<span class="badge b-err">累计错${hist.wrongCnt}次</span>`;
+
+  const topicHtml = q.topics.map(t => `<span class="badge b-topic" data-topic="${escapeHtml(t)}">#${escapeHtml(t)}</span>`).join("");
+
+  let optsHtml = "";
+  ["A","B","C","D","E"].forEach(k => {
+    if (!q.options[k]) return;
+    const isSel = sel.includes(k);
+    const isAns = ans.includes(k);
+    const isElim = elims.includes(k);
+    let cls = "opt-btn";
+    if (showExp) {
+      if (isAns && (isSel || isReview)) cls += " c-ok";
+      else if (isAns && !isSel) cls += " c-miss";
+      else if (!isAns && isSel) cls += " c-err";
+    } else {
+      if (isSel) cls += " sel";
+    }
+    if (isElim && !showExp) cls += " elim";
+    optsHtml += `
+      <div class="opt-row">
+        <button class="${cls}" data-opt="${k}" ${showExp && !isReview ? "disabled" : ""}>
+          <span class="opt-k">${k}</span>
+          <span class="opt-txt">${escapeHtml(q.options[k])}</span>
+        </button>
+        ${!showExp ? `<button class="elim-btn ${isElim ? "on" : ""}" data-elim="${k}" title="排除选项 (Shift+${k})">✕</button>` : ""}
+      </div>
+    `;
+  });
+
+  let expHtml = "";
+  if (showExp) {
+    const sumCls = res ? res.status : "";
+    const sumTxt = res
+      ? (res.status === "ok" ? "✓ 全对" : (res.status === "miss" ? "△ 漏选（未选全正确答案）" : (res.giveup ? "✗ 不会/直接看答案（已记入错题与重点）" : "✗ 错选（含多选或错项）")))
+      : "背题复盘模式";
+    const cards = ["A","B","C","D","E"].filter(k => q.options[k]).map(k => {
+      const isAns = ans.includes(k);
+      const isSel = sel.includes(k);
+      let badge = "";
+      let cardCls = "exp-card";
+      if (res) {
+        if (isAns && isSel) { badge = `<span class="tag-mini b-ok">已选且正确</span>`; cardCls += " is-ok"; }
+        else if (isAns && !isSel) { badge = `<span class="tag-mini b-miss">你漏选了</span>`; cardCls += " is-miss"; }
+        else if (!isAns && isSel) { badge = `<span class="tag-mini b-err">你误选了</span>`; cardCls += " is-err"; }
+        else { badge = `<span class="tag-mini badge">未选且非答案</span>`; }
+      } else {
+        if (isAns) { badge = `<span class="tag-mini b-ok">标准答案</span>`; cardCls += " is-ok"; }
+      }
+      return `
+        <div class="${cardCls}">
+          <div class="exp-card-head">
+            <span>${k}.</span>
+            ${badge}
+          </div>
+          <div>${escapeHtml(q.explanations[k] || "暂无解析")}</div>
+        </div>
+      `;
+    }).join("");
+
+    const vNote = q.verifyNote ? `<div class="note-box">${escapeHtml(q.verifyNote)}</div>` : "";
+    const tNote = q.textbookNote ? `<div class="tb-box">📘 教材口径提示：${escapeHtml(q.textbookNote)}</div>` : "";
+
+    const curTags = state.errTags[q.id] || [];
+    const tagsHtml = ERR_TAG_OPTIONS.map(tg => `<button class="err-tag ${curTags.includes(tg) ? "on" : ""}" data-etag="${tg}">${tg}</button>`).join("");
+    const noteVal = state.notes[q.id] || "";
+
+    expHtml = `
+      <div class="exp-wrap">
+        <div class="exp-summary ${sumCls}">
+          <span>${sumTxt}</span>
+          <span>标答：<strong>${ans.join("、")}</strong>${isOverride ? "（已手动修改）" : ""} ${res ? `｜ 你的选择：${sel.join("、") || "未选"}` : ""}</span>
+        </div>
+        ${vNote}${tNote}
+        <div class="exp-list">${cards}</div>
+        <div class="meta-editor">
+          <div class="err-tags"><span class="muted">错因标签：</span>${tagsHtml}</div>
+          <textarea data-note="${q.id}" placeholder="跨轮次个人笔记（自动保存）...">${escapeHtml(noteVal)}</textarea>
+        </div>
+      </div>
+    `;
+  }
+
+  card.innerHTML = `
+    <div class="q-head">
+      <div class="badges">
+        <span class="badge">${q.id}</span>
+        <span class="badge ${q.subType === "B" ? "b-b" : (q.subType === "TF" ? "b-tf" : (q.type === "A" ? "b-a" : "b-x"))}">${q.subType === "B" ? "B型单选" : (q.subType === "TF" ? "判断题" : (q.type === "A" ? "A型单选" : "X型多选"))}</span>
+        ${statusBadge}
+        ${histBadge}
+        ${topicHtml}
+      </div>
+      <div class="row-wrap">
+        <button class="btn" data-edit-ans="${q.id}" title="手动修改本题标答">改标答</button>
+        <button class="btn ${isStar ? "b-star" : ""}" data-star="${q.id}" title="收藏为重点 (F)">${isStar ? "★ 重点" : "☆ 重点"}</button>
+      </div>
+    </div>
+    <div class="q-stem">${q.num}. ${escapeHtml(q.q)}</div>
+    <div class="opts">${optsHtml}</div>
+    ${!showExp ? `
+      <div class="q-foot">
+        <span class="muted">已选：<strong>${sel.length ? [...sel].sort().join("、") : "未选"}</strong></span>
+        <div class="row-wrap">
+          ${studyMode === "quiz" ? `<button class="btn" data-giveup="${q.id}" title="不会做，直接记为错题并查看答案与解析">不会/看答案</button>` : ""}
+          <button class="btn btn-p" data-submit="${q.id}" ${sel.length === 0 ? "disabled" : ""}>提交本题</button>
+        </div>
+      </div>
+    ` : (res ? `
+      <div class="q-foot" style="justify-content:flex-end;">
+        <button class="btn" data-redo="${q.id}">重做本题（本轮）</button>
+      </div>
+    ` : "")}
+    ${expHtml}
+  `;
+
+  // Bind events
+  card.addEventListener("click", () => { focusQId = q.id; });
+  card.querySelectorAll("[data-topic]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const t = b.dataset.topic;
+      topicFilter = (topicFilter === t) ? null : t;
+      renderAll();
+    };
+  });
+  card.querySelectorAll("[data-opt]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      if (res || isReview) return;
+      const k = b.dataset.opt;
+      r.drafts[q.id] = r.drafts[q.id] || [];
+      if (q.type === "A") {
+        r.drafts[q.id] = [k];
+      } else {
+        const s = new Set(r.drafts[q.id]);
+        if (s.has(k)) s.delete(k); else s.add(k);
+        r.drafts[q.id] = Array.from(s).sort();
+      }
+      touchState(); renderAll();
+    };
+  });
+  card.querySelectorAll("[data-elim]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const k = b.dataset.elim;
+      const s = new Set(r.elims[q.id] || []);
+      if (s.has(k)) s.delete(k); else s.add(k);
+      r.elims[q.id] = Array.from(s);
+      touchState(); renderAll();
+    };
+  });
+  const giveupBtn = card.querySelector("[data-giveup]");
+  if (giveupBtn) giveupBtn.onclick = (e) => {
+    e.stopPropagation();
+    giveUpQuestion(q.id);
+  };
+  const subBtn = card.querySelector("[data-submit]");
+  if (subBtn) subBtn.onclick = (e) => {
+    e.stopPropagation();
+    submitQuestion(q.id);
+  };
+  const redoBtn = card.querySelector("[data-redo]");
+  if (redoBtn) redoBtn.onclick = (e) => {
+    e.stopPropagation();
+    delete r.results[q.id];
+    touchState(); renderAll();
+  };
+  card.querySelector("[data-star]").onclick = (e) => {
+    e.stopPropagation();
+    const idx = state.stars.indexOf(q.id);
+    if (idx >= 0) state.stars.splice(idx, 1); else state.stars.push(q.id);
+    touchState(); renderAll();
+  };
+  card.querySelector("[data-edit-ans]").onclick = (e) => {
+    e.stopPropagation();
+    openEditAnsModal(q);
+  };
+  card.querySelectorAll("[data-etag]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const tg = b.dataset.etag;
+      const s = new Set(state.errTags[q.id] || []);
+      if (s.has(tg)) s.delete(tg); else s.add(tg);
+      state.errTags[q.id] = Array.from(s);
+      touchState(); renderAll();
+    };
+  });
+  const ta = card.querySelector("[data-note]");
+  if (ta) {
+    ta.oninput = () => {
+      state.notes[q.id] = ta.value;
+      touchState();
+    };
+  }
+  return card;
+}
+
+function giveUpQuestion(qid) {
+  const r = getRound();
+  const q = QUESTIONS.find(x => x.id === qid);
+  if (!q || r.results[qid]) return;
+  r.results[qid] = {
+    sel: [],
+    status: "err",
+    giveup: true,
+    ts: Date.now()
+  };
+  delete r.drafts[qid];
+  r.updatedAt = Date.now();
+  touchState();
+  renderAll();
+}
+
+function submitQuestion(qid) {
+  const r = getRound();
+  const q = QUESTIONS.find(x => x.id === qid);
+  if (!q) return;
+  const picked = r.drafts[qid] || [];
+  if (picked.length === 0) return;
+  r.results[qid] = {
+    sel: [...picked].sort(),
+    status: gradeQuestion(q, picked),
+    ts: Date.now()
+  };
+  delete r.drafts[qid];
+  r.updatedAt = Date.now();
+  touchState();
+  renderAll();
+}
+
+function renderMainArea() {
+  const qa = document.getElementById("quizArea");
+  const sa = document.getElementById("studyArea");
+  const sn = document.getElementById("singleNav");
+
+  if (studyMode === "blanks") {
+    qa.classList.add("hidden"); sn.classList.add("hidden");
+    sa.classList.remove("hidden");
+    const formatBlank = (str) => escapeHtml(str).replace(/\{\{([\s\S]*?)\}\}/g, (_, ans) => `<span class="blank-ans${window._maskBlanks ? " masked" : ""}">${ans}</span>`);
+    sa.innerHTML = `<div class="study-head-bar"><strong>填空题完整版（${BLANKS.length} 题 · 蓝色为填空答案）</strong><button class="btn" id="btnToggleBlanks">${window._maskBlanks ? "显示蓝色答案" : "隐藏答案自测"}</button></div>` +
+      BLANKS.map((line, idx) => `<div class="study-item"><div class="study-a" style="font-size:14.5px;line-height:1.75;"><strong>${idx + 1}. </strong>${formatBlank(line)}</div></div>`).join("");
+    const tb = document.getElementById("btnToggleBlanks");
+    if (tb) tb.onclick = () => { window._maskBlanks = !window._maskBlanks; renderMainArea(); };
+    return;
+  }
+
+  if (studyMode === "terms" || studyMode === "essay") {
+    qa.classList.add("hidden"); sn.classList.add("hidden");
+    sa.classList.remove("hidden");
+    const items = studyMode === "terms" ? TERMS : ESSAYS;
+    sa.innerHTML = `<strong style="display:block;margin-bottom:10px;">${studyMode === "terms" ? "一、名词解释（6 题）" : "三、问答题（5 题）"}</strong>` +
+      items.map((it, idx) => `<div class="study-item"><div class="study-q">${idx + 1}. ${escapeHtml(it.t || it.term || it.q || "")}</div><div class="study-a">${escapeHtml(it.a || it.answer || "")}</div></div>`).join("");
+    return;
+  }
+
+  sa.classList.add("hidden");
+  qa.classList.remove("hidden");
+  qa.innerHTML = "";
+  const list = getVisibleQuestions();
+
+  if (list.length === 0) {
+    qa.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);padding:32px;">当前筛选/模式下暂无题目</div>`;
+    sn.classList.add("hidden");
+    return;
+  }
+
+  if (viewMode === "single") {
+    sn.classList.remove("hidden");
+    let idx = list.findIndex(q => q.id === focusQId);
+    if (idx < 0) { idx = 0; focusQId = list[0].id; }
+    qa.appendChild(buildQuestionCard(list[idx]));
+    document.getElementById("singlePos").textContent = `${idx + 1} / ${list.length}`;
+    document.getElementById("btnPrev").disabled = idx === 0;
+    document.getElementById("btnNext").disabled = idx === list.length - 1;
+  } else {
+    sn.classList.add("hidden");
+    list.forEach(q => qa.appendChild(buildQuestionCard(q)));
+  }
+}
+
+function renderAll() {
+  document.querySelectorAll("#modeSeg [data-mode]").forEach(b => {
+    b.classList.toggle("btn-active", b.dataset.mode === studyMode);
+  });
+  document.getElementById("btnViewToggle").textContent = viewMode === "list" ? "切换单题专注" : "切换整卷列表";
+  renderTopStats();
+  renderMainArea();
+}
+
+function setMode(m) {
+  studyMode = m;
+  renderAll();
+}
+
+// =========================================================================
+// 5. 交互事件与弹窗逻辑
+// =========================================================================
+document.getElementById("btnTheme").onclick = () => {
+  state.theme = state.theme === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", state.theme);
+  touchState();
+};
+
+document.getElementById("modeSeg").onclick = (e) => {
+  const b = e.target.closest("[data-mode]");
+  if (b) setMode(b.dataset.mode);
+};
+
+document.getElementById("btnViewToggle").onclick = () => {
+  viewMode = viewMode === "list" ? "single" : "list";
+  renderAll();
+};
+
+document.getElementById("btnPanelStats").onclick = () => {
+  document.getElementById("statsPanel").classList.toggle("hidden");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
+document.getElementById("btnCloseStats").onclick = () => {
+  document.getElementById("statsPanel").classList.add("hidden");
+};
+document.getElementById("btnClearFilter").onclick = () => {
+  topicFilter = null; renderAll();
+};
+
+document.getElementById("gridFilter").onclick = (e) => {
+  const b = e.target.closest("[data-gf]");
+  if (!b) return;
+  gridFilter = b.dataset.gf;
+  document.querySelectorAll("#gridFilter [data-gf]").forEach(x => x.classList.toggle("btn-active", x === b));
+  renderTopStats();
+};
+
+document.getElementById("btnSubmitAll").onclick = () => {
+  const r = getRound();
+  let count = 0;
+  r.poolIds.forEach(id => {
+    if (!r.results[id] && r.drafts[id] && r.drafts[id].length > 0) {
+      const q = QUESTIONS.find(x => x.id === id);
+      r.results[id] = { sel: [...r.drafts[id]].sort(), status: gradeQuestion(q, r.drafts[id]), ts: Date.now() };
+      delete r.drafts[id];
+      count++;
+    }
+  });
+  if (count > 0) { touchState(); renderAll(); }
+  else alert("当前没有已勾选但未提交的题目。");
+};
+
+document.getElementById("btnPrev").onclick = () => {
+  const list = getVisibleQuestions();
+  const idx = list.findIndex(q => q.id === focusQId);
+  if (idx > 0) { focusQId = list[idx - 1].id; renderAll(); window.scrollTo(0, 0); }
+};
+document.getElementById("btnNext").onclick = () => {
+  const list = getVisibleQuestions();
+  const idx = list.findIndex(q => q.id === focusQId);
+  if (idx < list.length - 1) { focusQId = list[idx + 1].id; renderAll(); window.scrollTo(0, 0); }
+};
+
+// Modals open/close
+document.querySelectorAll("[data-close]").forEach(b => {
+  b.onclick = () => document.getElementById(b.dataset.close).classList.remove("open");
+});
+document.querySelectorAll(".modal-bg").forEach(bg => {
+  bg.addEventListener("click", (e) => { if (e.target === bg) bg.classList.remove("open"); });
+});
+
+// New Round
+document.getElementById("btnNewRound").onclick = () => {
+  document.getElementById("newRoundModal").classList.add("open");
+};
+document.getElementById("btnConfirmNewRound").onclick = () => {
+  const scope = document.querySelector('input[name="rscope"]:checked').value;
+  let ids = QUESTIONS.map(q => q.id);
+  if (scope === "wrong") {
+    ids = QUESTIONS.filter(q => getHistoryStats(q.id).wrongCnt > 0).map(q => q.id);
+  } else if (scope === "x_miss_err") {
+    ids = QUESTIONS.filter(q => q.type === "X" && getHistoryStats(q.id).wrongCnt > 0).map(q => q.id);
+  } else if (scope === "star") {
+    ids = QUESTIONS.filter(q => state.stars.includes(q.id)).map(q => q.id);
+  } else if (scope === "smart") {
+    ids = QUESTIONS.filter(q => {
+      const h = getHistoryStats(q.id);
+      return h.wrongCnt > 0 || state.stars.includes(q.id) || h.consecOk < 2;
+    }).map(q => q.id);
+  }
+  if (ids.length === 0) {
+    alert("该筛选范围内暂时没有符合条件的题目，请换个范围。");
+    return;
+  }
+  const n = state.rounds.length + 1;
+  const nr = makeRound("r" + Date.now(), `第 ${n} 轮`, ids);
+  state.rounds.push(nr);
+  state.activeRoundId = nr.id;
+  focusQId = ids[0];
+  studyMode = "quiz";
+  document.getElementById("newRoundModal").classList.remove("open");
+  touchState(); renderAll(); window.scrollTo(0, 0);
+};
+
+// Edit Single Answer
+function openEditAnsModal(q) {
+  editTargetQId = q.id;
+  document.getElementById("editAnsTitle").textContent = `修改 ${q.id} 标答（${q.type === "A" ? "单选" : "多选"}）`;
+  const cur = getAns(q);
+  const box = document.getElementById("editAnsChecks");
+  box.innerHTML = ["A","B","C","D","E"].filter(k => q.options[k]).map(k => `
+    <label class="round-chip"><input type="${q.type === "A" ? "radio" : "checkbox"}" name="edans" value="${k}" ${cur.includes(k) ? "checked" : ""}> ${k}</label>
+  `).join("");
+  document.getElementById("editAnsModal").classList.add("open");
+}
+document.getElementById("btnSaveSingleAns").onclick = () => {
+  const picked = Array.from(document.querySelectorAll('input[name="edans"]:checked')).map(x => x.value).sort();
+  if (!picked.length) return alert("请至少勾选 1 个正确选项。");
+  state.ansOverrides[editTargetQId] = picked;
+  regradeAll();
+  document.getElementById("editAnsModal").classList.remove("open");
+  touchState(); renderAll();
+};
+
+// Backup / Bulk Answers / Markdown / Clear
+document.getElementById("btnPanelBackup").onclick = () => {
+  document.getElementById("backupModal").classList.add("open");
+};
+document.getElementById("btnExportJson").onclick = () => {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `${STORAGE_KEY}_backup.json`;
+  a.click();
+};
+document.getElementById("importJsonFile").onchange = (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    try {
+      const p = JSON.parse(rd.result);
+      if (!p || !Array.isArray(p.rounds)) throw new Error("格式无效");
+      state = p;
+      regradeAll();
+      touchState(); renderAll();
+      alert("导入成功！");
+    } catch (err) {
+      alert("导入失败：" + err.message);
+    }
+  };
+  rd.readAsText(file);
+};
+document.getElementById("btnApplyBulkAns").onclick = () => {
+  const raw = document.getElementById("bulkAnsInput").value.trim();
+  const tokens = raw.split(/\s+/).filter(Boolean);
+  let ok = 0;
+  tokens.forEach(tok => {
+    const m = tok.match(/^([AX]\d+)[:=：]([A-E]+)$/i);
+    if (m) {
+      const id = m[1].toUpperCase();
+      const q = QUESTIONS.find(x => x.id === id);
+      if (q) {
+        state.ansOverrides[id] = Array.from(new Set(m[2].toUpperCase().split(""))).sort();
+        ok++;
+      }
+    }
+  });
+  regradeAll();
+  touchState(); renderAll();
+  document.getElementById("bulkAnsMsg").textContent = `已更新 ${ok} 题标答`;
+};
+document.getElementById("btnResetAnsOverrides").onclick = () => {
+  state.ansOverrides = {};
+  regradeAll();
+  touchState(); renderAll();
+  document.getElementById("bulkAnsMsg").textContent = "已恢复默认标答";
+};
+
+document.getElementById("btnGenMd").onclick = () => {
+  const lines = [`# 分细一-4章-生物氧化 · 复盘报告`, ""];
+  lines.push("## 各轮战绩");
+  state.rounds.forEach(r => {
+    const d = r.poolIds.filter(id => r.results[id]);
+    const ok = d.filter(id => r.results[id].status === "ok").length;
+    lines.push(`- ${r.name}：${d.length}/${r.poolIds.length} 题，全对 ${ok}（${d.length ? Math.round(ok/d.length*100) : 0}%）`);
+  });
+  lines.push("", "## 错题 / 漏选 / 重点题汇总");
+  QUESTIONS.forEach(q => {
+    const h = getHistoryStats(q.id);
+    const st = state.stars.includes(q.id);
+    const note = state.notes[q.id] || "";
+    const tags = (state.errTags[q.id] || []).join("、");
+    if (h.wrongCnt > 0 || st || note) {
+      lines.push(`- **${q.id}** ${q.q}｜标答：**${getAns(q).join("")}**｜${h.seq.join(" → ") || "未做"}${st ? " ★重点" : ""}${tags ? `｜错因：${tags}` : ""}${note ? `\n  笔记：${note}` : ""}`);
+    }
+  });
+  const md = lines.join("\n");
+  const ta = document.getElementById("mdPreview");
+  ta.value = md; ta.classList.remove("hidden");
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(md).then(() => alert("已复制 Markdown 复盘报告到剪贴板！")).catch(() => { ta.select(); });
+  } else {
+    ta.select();
+  }
+};
+
+document.getElementById("btnAskClear").onclick = () => {
+  document.getElementById("clearConfirmModal").classList.add("open");
+};
+document.getElementById("btnDoClear").onclick = () => {
+  state = emptyState();
+  touchState();
+  document.getElementById("clearConfirmModal").classList.remove("open");
+  document.getElementById("backupModal").classList.remove("open");
+  focusQId = QUESTIONS[0].id;
+  renderAll();
+};
+
+// Sync Pill & Auth Modal
+document.getElementById("syncPill").onclick = () => {
+  if (fb.user) pullCloud();
+  else openAuthModal();
+};
+document.getElementById("btnAuth").onclick = openAuthModal;
+let authMode = "login";
+function setAuthMode(mode) {
+  authMode = mode;
+  document.getElementById("authErr").classList.add("hidden");
+  document.getElementById("authOk").classList.add("hidden");
+  document.getElementById("tabLogin").classList.toggle("btn-active", mode === "login");
+  document.getElementById("tabSignup").classList.toggle("btn-active", mode === "signup");
+  document.getElementById("authResetRow").classList.toggle("hidden", mode !== "login");
+  document.getElementById("btnLoginSubmit").textContent = mode === "login" ? "登录同步" : "注册并登录";
+  document.getElementById("authPass").setAttribute("autocomplete", mode === "login" ? "current-password" : "new-password");
+}
+function formatAuthErr(err) {
+  const map = {
+    "auth/invalid-credential": "邮箱或密码不正确，请检查后再试。",
+    "auth/user-not-found": "该邮箱尚未注册，请切换到「注册新账号」。",
+    "auth/wrong-password": "密码不正确，如忘记可点下方重置密码。",
+    "auth/email-already-in-use": "该邮箱已经注册过，请直接切换到「登录」。",
+    "auth/weak-password": "密码至少需要 6 位。",
+    "auth/invalid-email": "邮箱格式不正确。",
+    "auth/too-many-requests": "操作太频繁，请稍后再试。"
+  };
+  return map[err && err.code] || (err && (err.message || err.code)) || "未知错误";
+}
+document.getElementById("tabLogin").onclick = () => setAuthMode("login");
+document.getElementById("tabSignup").onclick = () => setAuthMode("signup");
+document.getElementById("btnResetPass").onclick = async () => {
+  const errEl = document.getElementById("authErr");
+  const okEl = document.getElementById("authOk");
+  errEl.classList.add("hidden"); okEl.classList.add("hidden");
+  if (!fb.ready) {
+    errEl.textContent = "当前环境无法连接云端，请检查网络后再试。";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  const email = document.getElementById("authEmail").value.trim();
+  if (!email) {
+    errEl.textContent = "请先在上方填写你的邮箱地址。";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  try {
+    await fb.fns.sendPasswordResetEmail(fb.auth, email);
+    okEl.textContent = "重置密码邮件已发送至 " + email + "（请留意垃圾箱）。";
+    okEl.classList.remove("hidden");
+  } catch (err) {
+    errEl.textContent = "发送失败：" + formatAuthErr(err);
+    errEl.classList.remove("hidden");
+  }
+};
+function openAuthModal() {
+  document.getElementById("authErr").classList.add("hidden");
+  document.getElementById("authOk").classList.add("hidden");
+  if (fb.user) {
+    document.getElementById("authTabs").classList.add("hidden");
+    document.getElementById("authForm").classList.add("hidden");
+    document.getElementById("authSignedIn").classList.remove("hidden");
+    document.getElementById("authUserLabel").textContent = fb.user.email || fb.user.uid;
+  } else {
+    setAuthMode("login");
+    document.getElementById("authTabs").classList.remove("hidden");
+    document.getElementById("authForm").classList.remove("hidden");
+    document.getElementById("authSignedIn").classList.add("hidden");
+  }
+  document.getElementById("authModal").classList.add("open");
+}
+document.getElementById("authForm").onsubmit = async (e) => {
+  e.preventDefault();
+  const errEl = document.getElementById("authErr");
+  const okEl = document.getElementById("authOk");
+  errEl.classList.add("hidden"); okEl.classList.add("hidden");
+  if (!fb.ready) {
+    errEl.textContent = "当前环境无法连接 Firebase 云端（离线或网络受限），已自动使用本地存储模式。";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  const email = document.getElementById("authEmail").value.trim();
+  const pass = document.getElementById("authPass").value;
+  const btn = document.getElementById("btnLoginSubmit");
+  btn.disabled = true; btn.textContent = authMode === "login" ? "登录中..." : "注册中...";
+  try {
+    if (authMode === "login") {
+      await fb.fns.signInWithEmailAndPassword(fb.auth, email, pass);
+    } else {
+      await fb.fns.createUserWithEmailAndPassword(fb.auth, email, pass);
+    }
+    document.getElementById("authPass").value = "";
+    document.getElementById("authModal").classList.remove("open");
+  } catch (err) {
+    errEl.textContent = (authMode === "login" ? "登录失败：" : "注册失败：") + formatAuthErr(err);
+    errEl.classList.remove("hidden");
+  } finally {
+    btn.disabled = false; btn.textContent = authMode === "login" ? "登录同步" : "注册并登录";
+  }
+};
+document.getElementById("btnLogout").onclick = async () => {
+  if (fb.ready) await fb.fns.signOut(fb.auth);
+  document.getElementById("authModal").classList.remove("open");
+};
+
+// Desktop Shortcuts
+window.addEventListener("keydown", (e) => {
+  if (document.querySelector(".modal-bg.open")) return;
+  if (["INPUT","TEXTAREA","SELECT"].includes(e.target.tagName)) return;
+  if (studyMode === "terms" || studyMode === "essay") return;
+  const q = QUESTIONS.find(x => x.id === focusQId);
+  if (!q) return;
+  const r = getRound();
+  const k = e.key.toUpperCase();
+  if (["A","B","C","D","E"].includes(k) && q.options[k]) {
+    if (e.shiftKey) {
+      if (!r.results[q.id]) {
+        const s = new Set(r.elims[q.id] || []);
+        if (s.has(k)) s.delete(k); else s.add(k);
+        r.elims[q.id] = Array.from(s);
+        touchState(); renderAll();
+      }
+    } else if (!r.results[q.id] && studyMode !== "review") {
+      r.drafts[q.id] = r.drafts[q.id] || [];
+      if (q.type === "A") r.drafts[q.id] = [k];
+      else {
+        const s = new Set(r.drafts[q.id]);
+        if (s.has(k)) s.delete(k); else s.add(k);
+        r.drafts[q.id] = Array.from(s).sort();
+      }
+      touchState(); renderAll();
+    }
+  } else if (k === "F") {
+    const idx = state.stars.indexOf(q.id);
+    if (idx >= 0) state.stars.splice(idx, 1); else state.stars.push(q.id);
+    touchState(); renderAll();
+  } else if (e.key === "Enter") {
+    if (!r.results[q.id] && (r.drafts[q.id] || []).length) submitQuestion(q.id);
+    else if (viewMode === "single") document.getElementById("btnNext").click();
+  } else if (e.key === "ArrowLeft") {
+    const list = getVisibleQuestions();
+    const idx = list.findIndex(x => x.id === focusQId);
+    if (idx > 0) { focusQId = list[idx-1].id; renderAll(); }
+  } else if (e.key === "ArrowRight") {
+    const list = getVisibleQuestions();
+    const idx = list.findIndex(x => x.id === focusQId);
+    if (idx < list.length - 1) { focusQId = list[idx+1].id; renderAll(); }
+  }
+});
+
+// =========================================================================
+// 6. 首屏立即同步渲染 + 后台非阻塞启动云端同步
+// =========================================================================
+renderAll();
+setTimeout(initFirebaseBackground, 50);
+</script>
+</body>
+</html>
