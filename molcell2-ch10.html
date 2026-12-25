@@ -1,0 +1,4293 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="分细二-10章-基因诊断与基因治疗">
+<title>分细二-10章-基因诊断与基因治疗</title>
+<style>
+:root {
+  --bg: #f3f5f9;
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+  --surface-3: #eef2f7;
+  --border: #dfe5ee;
+  --text: #16202e;
+  --muted: #64748b;
+  --primary: #2563eb;
+  --primary-h: #1d4ed8;
+  --primary-soft: #eff6ff;
+  --ok: #15803d;
+  --ok-bg: #dcfce7;
+  --ok-bd: #86efac;
+  --miss: #b45309;
+  --miss-bg: #fef3c7;
+  --miss-bd: #fcd34d;
+  --err: #b91c1c;
+  --err-bg: #fee2e2;
+  --err-bd: #fca5a5;
+  --star: #ca8a04;
+  --star-bg: #fef9c3;
+  --info: #1d4ed8;
+  --info-bg: #dbeafe;
+  --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+  --r: 12px;
+  --rs: 8px;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+}
+[data-theme="dark"] {
+  --bg: #0f141c;
+  --surface: #171f2b;
+  --surface-2: #1c2635;
+  --surface-3: #222e40;
+  --border: #2c3a4f;
+  --text: #e6ecf5;
+  --muted: #93a4bc;
+  --primary: #3b82f6;
+  --primary-h: #60a5fa;
+  --primary-soft: #172a4a;
+  --ok: #4ade80;
+  --ok-bg: #112e1d;
+  --ok-bd: #1f5c37;
+  --miss: #fbbf24;
+  --miss-bg: #31250c;
+  --miss-bd: #6b4e16;
+  --err: #f87171;
+  --err-bg: #36171a;
+  --err-bd: #70292f;
+  --star: #facc15;
+  --star-bg: #332a0c;
+  --info: #60a5fa;
+  --info-bg: #162b4d;
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  font-size: 14px;
+  padding-bottom: calc(36px + env(safe-area-inset-bottom));
+}
+.topbar {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding-top: env(safe-area-inset-top);
+}
+.topbar-in {
+  max-width: 1020px; margin: 0 auto;
+  padding: 8px 14px 6px;
+}
+.top-row1 {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+}
+.brand-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+.title { font-size: 15px; font-weight: 700; white-space: nowrap; }
+.sync-pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 11px; color: var(--muted);
+  background: var(--surface-3); border: 1px solid var(--border);
+  padding: 2px 9px; border-radius: 999px; cursor: pointer;
+  white-space: nowrap;
+}
+.sync-pill.ok { color: var(--ok); border-color: var(--ok-bd); background: var(--ok-bg); }
+.sync-pill.err { color: var(--err); border-color: var(--err-bd); background: var(--err-bg); }
+.sync-pill.syncing { color: var(--miss); border-color: var(--miss-bd); background: var(--miss-bg); }
+.top-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.prog-track {
+  height: 4px; background: var(--surface-3); border-radius: 99px;
+  overflow: hidden; margin: 7px 0 6px;
+}
+.prog-fill {
+  height: 100%; background: var(--primary); width: 0%; transition: width .2s;
+}
+.top-row2 {
+  display: flex; flex-direction: column; align-items: stretch; gap: 6px;
+}
+.top-subrow {
+  display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
+}
+.seg { display: contents; }
+.top-row2 .btn { padding: 4px 8px; font-size: 12px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  padding: 5px 10px; border-radius: var(--rs);
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--text); font-size: 12px; font-weight: 600;
+  cursor: pointer; font-family: inherit; white-space: nowrap;
+  transition: background .12s, border-color .12s;
+}
+.btn:hover:not(:disabled) { background: var(--surface-3); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn-p { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn-p:hover:not(:disabled) { background: var(--primary-h); }
+.btn-d { color: var(--err); border-color: var(--err-bd); background: var(--err-bg); }
+.btn-active { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn-icon { padding: 5px 7px; }
+.container { max-width: 1020px; margin: 0 auto; padding: 14px; display: flex; flex-direction: column; gap: 14px; }
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); box-shadow: var(--shadow); padding: 16px;
+}
+.q-card { padding: 16px; }
+.q-head {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 8px; margin-bottom: 8px; flex-wrap: wrap;
+}
+.badges { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.badge {
+  font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+  background: var(--surface-3); color: var(--muted); border: 1px solid var(--border);
+}
+.b-a { background: var(--info-bg); color: var(--info); border-color: transparent; }
+.b-b { background: #e0f2fe; color: #0369a1; border-color: transparent; }
+[data-theme="dark"] .b-b { background: #0c2d48; color: #38bdf8; }
+.b-tf { background: #fef3c7; color: #b45309; border-color: transparent; }
+[data-theme="dark"] .b-tf { background: #451a03; color: #fbbf24; }
+.blank-ans { color: var(--primary); font-weight: 700; padding: 0 3px; border-bottom: 1.5px solid var(--primary); }
+.blank-ans.masked { background: var(--primary-soft); color: transparent; border-radius: 4px; user-select: none; }
+.study-head-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.b-x { background: #ede9fe; color: #6d28d9; border-color: transparent; }
+[data-theme="dark"] .b-x { background: #2e1d52; color: #c4b5fd; }
+.b-ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+.b-miss { background: var(--miss-bg); color: var(--miss); border-color: var(--miss-bd); }
+.b-err { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); }
+.b-star { background: var(--star-bg); color: var(--star); border-color: var(--miss-bd); }
+.b-topic { font-weight: 500; cursor: pointer; }
+.b-topic:hover { border-color: var(--primary); color: var(--primary); }
+.q-stem { font-size: 16px; font-weight: 600; margin: 4px 0 12px; line-height: 1.5; }
+.opts { display: flex; flex-direction: column; gap: 8px; }
+.opt-row { display: flex; align-items: stretch; gap: 6px; }
+.opt-btn {
+  flex: 1; text-align: left; display: flex; align-items: flex-start; gap: 10px;
+  padding: 10px 12px; border-radius: var(--rs);
+  border: 1.5px solid var(--border); background: var(--surface);
+  color: var(--text); font-size: 14px; line-height: 1.45;
+  cursor: pointer; font-family: inherit;
+}
+.opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--surface-2); }
+.opt-btn.sel { border-color: var(--primary); background: var(--primary-soft); }
+.opt-btn.elim .opt-txt { text-decoration: line-through; opacity: .45; }
+.opt-btn.c-ok { border-color: var(--ok-bd); background: var(--ok-bg); }
+.opt-btn.c-err { border-color: var(--err-bd); background: var(--err-bg); }
+.opt-btn.c-miss { border-color: var(--miss-bd); background: var(--miss-bg); border-style: dashed; }
+.opt-k {
+  width: 24px; height: 24px; border-radius: 6px; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700;
+  background: var(--surface-3); border: 1px solid var(--border); color: var(--text);
+}
+.opt-btn.sel .opt-k { background: var(--primary); color: #fff; border-color: var(--primary); }
+.opt-btn.c-ok .opt-k { background: var(--ok); color: #fff; border-color: var(--ok); }
+.opt-btn.c-err .opt-k { background: var(--err); color: #fff; border-color: var(--err); }
+.opt-btn.c-miss .opt-k { background: var(--miss); color: #fff; border-color: var(--miss); }
+.elim-btn {
+  width: 34px; border-radius: var(--rs); border: 1px solid var(--border);
+  background: var(--surface-2); color: var(--muted); cursor: pointer;
+  font-size: 12px; font-weight: 700; flex-shrink: 0;
+}
+.elim-btn.on { background: var(--surface-3); color: var(--text); border-color: var(--muted); }
+.q-foot {
+  margin-top: 12px; display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; flex-wrap: wrap;
+}
+.exp-wrap {
+  margin-top: 14px; border-top: 1px dashed var(--border); padding-top: 12px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.exp-summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  padding: 8px 12px; border-radius: var(--rs); font-size: 13px; font-weight: 600;
+  background: var(--surface-2); border: 1px solid var(--border);
+}
+.exp-summary.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+.exp-summary.miss { background: var(--miss-bg); color: var(--miss); border-color: var(--miss-bd); }
+.exp-summary.err { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); }
+.note-box {
+  font-size: 12px; padding: 8px 10px; border-radius: var(--rs);
+  background: var(--miss-bg); color: var(--miss); border: 1px solid var(--miss-bd);
+}
+.tb-box {
+  font-size: 12px; padding: 8px 10px; border-radius: var(--rs);
+  background: var(--info-bg); color: var(--info); border: 1px solid var(--border);
+}
+.exp-list { display: flex; flex-direction: column; gap: 6px; }
+.exp-card {
+  padding: 9px 11px; border-radius: var(--rs);
+  border: 1px solid var(--border); background: var(--surface-2);
+  font-size: 13px; line-height: 1.5;
+}
+.exp-card.is-ok { border-left: 4px solid var(--ok); }
+.exp-card.is-err { border-left: 4px solid var(--err); }
+.exp-card.is-miss { border-left: 4px solid var(--miss); }
+.exp-card-head {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 3px; font-weight: 700;
+}
+.tag-mini {
+  font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 99px;
+}
+.meta-editor {
+  margin-top: 8px; padding: 10px; border-radius: var(--rs);
+  background: var(--surface-2); border: 1px solid var(--border);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.err-tags { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.err-tag {
+  font-size: 11px; padding: 3px 8px; border-radius: 99px;
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--muted); cursor: pointer;
+}
+.err-tag.on { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); font-weight: 700; }
+textarea, input[type="text"], input[type="email"], input[type="password"], select {
+  font-family: inherit; font-size: 13px; color: var(--text);
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--rs); padding: 7px 10px;
+}
+textarea { width: 100%; resize: vertical; min-height: 54px; }
+.grid-nav {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 6px;
+}
+.cell {
+  height: 36px; border-radius: 7px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); font-size: 11px; font-weight: 700;
+  cursor: pointer; position: relative; display: flex; align-items: center; justify-content: center;
+}
+.cell.cur { outline: 2px solid var(--primary); outline-offset: 1px; }
+.cell.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+.cell.miss { background: var(--miss-bg); color: var(--miss); border-color: var(--miss-bd); }
+.cell.err { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); }
+.cell.star::after {
+  content: "★"; position: absolute; top: -4px; right: 1px; font-size: 9px; color: var(--star);
+}
+.stats-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px;
+}
+.stat-box {
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: var(--rs); padding: 8px 10px; text-align: center;
+}
+.stat-v { font-size: 18px; font-weight: 700; }
+.stat-l { font-size: 11px; color: var(--muted); }
+.topic-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 6px 8px; border-radius: var(--rs); border: 1px solid var(--border);
+  background: var(--surface-2); font-size: 12px; cursor: pointer;
+}
+.topic-row:hover { border-color: var(--primary); }
+.round-chip {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px;
+  border-radius: var(--rs); border: 1px solid var(--border); background: var(--surface-2);
+  font-size: 12px; cursor: pointer;
+}
+.round-chip.active { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); font-weight: 700; }
+.single-nav {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 14px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r);
+}
+.study-item {
+  border: 1px solid var(--border); border-radius: var(--rs);
+  padding: 12px; background: var(--surface-2); margin-bottom: 8px;
+}
+.study-q { font-weight: 700; font-size: 14px; margin-bottom: 6px; }
+.study-a { font-size: 13px; white-space: pre-line; color: var(--text); }
+.modal-bg {
+  position: fixed; inset: 0; background: rgba(0, 0, 0, 0.5);
+  display: none; align-items: center; justify-content: center; padding: 14px; z-index: 100;
+}
+.modal-bg.open { display: flex; }
+.modal {
+  width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 18px; box-shadow: 0 20px 50px rgba(0,0,0,0.28);
+}
+.modal h3 { margin: 0 0 8px; font-size: 16px; }
+.modal-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+.hidden { display: none !important; }
+.muted { color: var(--muted); font-size: 12px; }
+.row-wrap { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+@media (max-width: 640px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .q-stem { font-size: 15px; }
+  .opt-btn { font-size: 13.5px; padding: 9px 10px; }
+  .card, .q-card { padding: 12px; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="top-row1">
+      <div class="brand-wrap">
+        <a class="btn" href="./index.html" style="text-decoration:none;padding:4px 9px;font-size:12px;" title="返回刷题总目录">← 目录</a>
+        <span class="title">分细二-10章-基因诊断与基因治疗</span>
+        <span class="sync-pill" id="syncPill" title="点击重试同步或查看状态">📱 已暂存本地</span>
+        <span class="badge" id="roundBadge">第 1 轮 · 0/94</span>
+      </div>
+      <div class="top-actions">
+        <button class="btn btn-icon" id="btnTheme" title="切换浅色/深色模式" aria-label="切换主题">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <button class="btn" id="btnAuth">云端登录</button>
+      </div>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+    <div class="top-row2">
+      <div class="top-subrow">
+        <button class="btn" id="btnPanelStats" style="border-color:var(--primary);color:var(--primary);">题卡</button>
+        <div class="seg" id="modeSeg">
+          <button class="btn btn-active" data-mode="quiz">刷题</button>
+          <button class="btn" data-mode="review">背题复盘</button>
+          <button class="btn" data-mode="focus">错题与重点</button>
+          <button class="btn" data-mode="terms">名解(10)</button>
+          <button class="btn" data-mode="essay">问答(10)</button>
+        </div>
+      </div>
+      <div class="top-subrow">
+        <button class="btn btn-p" id="btnNewRound">+ 新一轮</button>
+        <button class="btn" id="btnSubmitAll">整卷交卷</button>
+        <button class="btn" id="btnViewToggle">切换单题专注</button>
+        <button class="btn" id="btnPanelBackup">备份/数据</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- Collapsible Filter Banner -->
+  <div class="card hidden" id="filterBanner" style="padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+    <span id="filterBannerText" style="font-size:13px;font-weight:600;"></span>
+    <button class="btn" id="btnClearFilter">清除筛选</button>
+  </div>
+
+  <!-- Stats & Navigation Grid Panel -->
+  <section class="card" id="statsPanel">
+    <div class="row-wrap" style="justify-content:space-between;margin-bottom:10px;">
+      <strong>轮次对比与历史快照</strong>
+      <button class="btn" id="btnCloseStats">收起</button>
+    </div>
+    <div class="row-wrap" id="roundsBar" style="margin-bottom:12px;"></div>
+    <div class="stats-grid">
+      <div class="stat-box"><div class="stat-v" id="stDone">0/94</div><div class="stat-l">本轮已交</div></div>
+      <div class="stat-box"><div class="stat-v" id="stAcc">-</div><div class="stat-l">本轮全对率</div></div>
+      <div class="stat-box"><div class="stat-v" id="stMiss" style="color:var(--miss);">0</div><div class="stat-l">漏选(X型)</div></div>
+      <div class="stat-box"><div class="stat-v" id="stErr" style="color:var(--err);">0</div><div class="stat-l">错选/多选</div></div>
+    </div>
+    <div style="margin-bottom:10px;">
+      <div class="row-wrap" style="justify-content:space-between;margin-bottom:6px;">
+        <strong style="font-size:13px;">题卡导航宫格（点击跳题）</strong>
+        <div class="row-wrap" id="gridFilter">
+          <button class="btn btn-active" data-gf="all">全部</button>
+          <button class="btn" data-gf="A">A型</button>
+          <button class="btn" data-gf="X">X型</button>
+          <button class="btn" data-gf="unanswered">未做</button>
+          <button class="btn" data-gf="wrong">错/漏</button>
+          <button class="btn" data-gf="star">重点</button>
+        </div>
+      </div>
+      <div class="grid-nav" id="gridNav"></div>
+    </div>
+    <div>
+      <strong style="font-size:13px;display:block;margin-bottom:6px;">考点薄弱分析（点击筛选该考点题目）</strong>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px;" id="topicStats"></div>
+    </div>
+  </section>
+
+  <!-- Quiz / Review Container -->
+  <div id="quizArea" style="display:flex;flex-direction:column;gap:12px;"></div>
+
+  <!-- Single View Footer Nav -->
+  <div class="single-nav hidden" id="singleNav">
+    <button class="btn" id="btnPrev">← 上一题</button>
+    <span class="muted" id="singlePos" style="font-weight:700;">1 / 94</span>
+    <button class="btn btn-p" id="btnNext">下一题 →</button>
+  </div>
+
+  <!-- Study Area (名词解释 & 问答题) -->
+  <section class="card hidden" id="studyArea"></section>
+
+  <div class="muted" style="text-align:center;padding:6px 0;">
+    快捷键：<code>A–E</code> 选择 · <code>Shift+A–E</code> 排除 · <code>Enter</code> 提交/下一题 · <code>←/→</code> 切题 · <code>F</code> 标为重点
+  </div>
+</main>
+
+<!-- Modal: Start New Round -->
+<div class="modal-bg" id="newRoundModal">
+  <div class="modal">
+    <h3>开启新一轮复习（保留全部历史记录）</h3>
+    <p class="muted">之前各轮的作答、正确率快照、错因与笔记都会完整保留。请选择本轮刷题范围：</p>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;" id="scopeOpts">
+      <label class="round-chip"><input type="radio" name="rscope" value="all" checked> 全卷重刷（94 题）</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="wrong"> 仅刷错题（历史错过或上一轮未全对）</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="x_miss_err"> 仅刷 X 型漏选或错选题</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="star"> 仅刷重点收藏题</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="smart"> 智能复盘池（错题 + 重点 + 尚未连对2次）</label>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" data-close="newRoundModal">取消</button>
+      <button class="btn btn-p" id="btnConfirmNewRound">开始新轮次</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Backup / Data / Bulk Answer / Clear -->
+<div class="modal-bg" id="backupModal">
+  <div class="modal">
+    <h3>备份、标答校对与数据管理</h3>
+    <div style="display:flex;flex-direction:column;gap:12px;margin-top:10px;">
+      <div style="padding:10px;border:1px solid var(--border);border-radius:var(--rs);background:var(--surface-2);">
+        <strong style="font-size:13px;">进度备份（JSON）</strong>
+        <div class="row-wrap" style="margin-top:8px;">
+          <button class="btn" id="btnExportJson">导出 JSON 备份</button>
+          <label class="btn" style="margin:0;">导入 JSON 备份<input type="file" id="importJsonFile" accept=".json" class="hidden"></label>
+        </div>
+      </div>
+
+      <div style="padding:10px;border:1px solid var(--border);border-radius:var(--rs);background:var(--surface-2);">
+        <strong style="font-size:13px;">Markdown 复盘报告</strong>
+        <div class="row-wrap" style="margin-top:8px;">
+          <button class="btn btn-p" id="btnGenMd">一键复制复盘报告</button>
+        </div>
+        <textarea id="mdPreview" class="hidden" style="margin-top:8px;min-height:110px;" readonly></textarea>
+      </div>
+
+      <div style="padding:10px;border:1px solid var(--border);border-radius:var(--rs);background:var(--surface-2);">
+        <strong style="font-size:13px;">批量粘贴标答（校对书后答案）</strong>
+        <div class="muted" style="margin:4px 0;">格式示例：<code>A1:B A2:D X3:ABDE</code>（空格或换行分隔，留空不改）</div>
+        <textarea id="bulkAnsInput" placeholder="例如：&#10;A26:E&#10;X3:ABDE&#10;X18:ABCD"></textarea>
+        <div class="row-wrap" style="margin-top:6px;">
+          <button class="btn" id="btnApplyBulkAns">应用批量标答</button>
+          <button class="btn" id="btnResetAnsOverrides">恢复默认标答</button>
+          <span class="muted" id="bulkAnsMsg"></span>
+        </div>
+      </div>
+
+      <div style="padding:10px;border:1px solid var(--err-bd);border-radius:var(--rs);background:var(--err-bg);">
+        <strong style="font-size:13px;color:var(--err);">危险区域（彻底抹除，与「开启新一轮」不同）</strong>
+        <div class="muted" style="margin:4px 0 8px;">仅当你确定要删除全部轮次、错题、笔记与收藏时使用。</div>
+        <button class="btn btn-d" id="btnAskClear">清空作答记录</button>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" data-close="backupModal">关闭</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Double-Confirm Clear -->
+<div class="modal-bg" id="clearConfirmModal">
+  <div class="modal">
+    <h3 style="color:var(--err);">二次确认：清空全部作答记录</h3>
+    <p class="muted">此操作会永久清空本套题所有轮次的历史快照、作答、错因标签与个人笔记，无法撤销。如只是想重刷，请点取消并改用「+ 新一轮」。</p>
+    <div class="modal-foot">
+      <button class="btn" data-close="clearConfirmModal">取消</button>
+      <button class="btn btn-d" id="btnDoClear">确定彻底清空</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Manual Edit Answer for Single Question -->
+<div class="modal-bg" id="editAnsModal">
+  <div class="modal">
+    <h3 id="editAnsTitle">修改标答</h3>
+    <p class="muted">对照书后参考答案勾选本题正确选项，保存后将立即按新标答重新判分。</p>
+    <div class="row-wrap" id="editAnsChecks" style="margin:10px 0;"></div>
+    <div class="modal-foot">
+      <button class="btn" data-close="editAnsModal">取消</button>
+      <button class="btn btn-p" id="btnSaveSingleAns">保存标答</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Cloud Auth (Login / Register / Password Reset) -->
+<div class="modal-bg" id="authModal">
+  <div class="modal">
+    <h3 id="authTitle">云端同步账号</h3>
+    <p class="muted" id="authDesc">登录或免费注册邮箱账号，实现手机与电脑跨设备云端同步（每人进度完全独立、互不可见）。未登录也可离线完整使用。</p>
+    <div id="authErr" class="note-box hidden" style="margin-bottom:10px;background:var(--err-bg);color:var(--err);border-color:var(--err-bd);"></div>
+    <div id="authOk" class="note-box hidden" style="margin-bottom:10px;background:var(--ok-bg);color:var(--ok);border-color:var(--ok-bd);"></div>
+    <div id="authTabs" class="seg" style="margin-bottom:12px;">
+      <button type="button" class="btn btn-active" id="tabLogin">登录</button>
+      <button type="button" class="btn" id="tabSignup">注册新账号</button>
+    </div>
+    <form id="authForm">
+      <div style="margin-bottom:8px;">
+        <div class="muted" style="margin-bottom:3px;">邮箱</div>
+        <input type="email" id="authEmail" required style="width:100%;" placeholder="your@email.com" autocomplete="email">
+      </div>
+      <div style="margin-bottom:6px;">
+        <div class="muted" style="margin-bottom:3px;">密码</div>
+        <input type="password" id="authPass" required minlength="6" style="width:100%;" placeholder="至少 6 位" autocomplete="current-password">
+      </div>
+      <div id="authResetRow" style="text-align:right;margin-bottom:10px;">
+        <button type="button" id="btnResetPass" style="background:none;border:none;color:var(--pri);font-size:12px;cursor:pointer;padding:2px 0;">忘记密码？发送重置邮件</button>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" data-close="authModal">取消</button>
+        <button type="submit" class="btn btn-p" id="btnLoginSubmit">登录同步</button>
+      </div>
+    </form>
+    <div id="authSignedIn" class="hidden">
+      <div class="tb-box" style="margin-bottom:10px;">当前已登录：<strong id="authUserLabel"></strong></div>
+      <div class="modal-foot">
+        <button class="btn" data-close="authModal">关闭</button>
+        <button class="btn btn-d" id="btnLogout">退出登录</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// =========================================================================
+// 1. 独立题库区（QUESTIONS）— 方便后续核对、勘误或追加
+// =========================================================================
+const STORAGE_KEY = "quiz_molcell2_ch10_ax_v1";
+const APP_ID = "med-quiz-molcell2-ch10";
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyB-cPNJswjxIxMDrpO90zhWvgZi35LtHH0",
+  authDomain: "homework-1ed6a.firebaseapp.com",
+  projectId: "homework-1ed6a",
+  storageBucket: "homework-1ed6a.firebasestorage.app",
+  messagingSenderId: "30011273248",
+  appId: "1:30011273248:web:e80a38bb0e2bf5006fcc45",
+  measurementId: "G-1MVZ40WLJB"
+};
+
+const QUESTIONS = [
+  {
+    "id": "A1",
+    "type": "A",
+    "num": "1",
+    "q": "基因诊断是指",
+    "options": {
+      "A": "对生物体的DNA结构进行定性分析和DNA含量进行定量分析",
+      "B": "对生物体的RNA结构进行定性分析和RNA含量定量分析",
+      "C": "对生物体的蛋白质结构进行定性分析和蛋白质含量进行定量分析",
+      "D": "对生物体的基因表达产物进行定性和定量分析",
+      "E": "对生物体的DNA结构及其产物（主要指mRNA）进行定性和定量分析"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "基因诊断概念"
+    ],
+    "explanations": {
+      "A": "片面，只提到了DNA，遗漏了基因转录产物mRNA。",
+      "B": "片面，只提到了RNA，遗漏了基因组DNA结构变化。",
+      "C": "错误，检测蛋白质属于传统免疫学/生化诊断，不是核心基因诊断定义。",
+      "D": "片面，仅提表达产物而遗漏了DNA本身的结构检测（如突变、缺失）。",
+      "E": "正确。基因诊断的完整定义就是用分子生物学技术对「DNA结构及其转录产物（主要指mRNA）」进行定性（有没有突变/外源病原体）和定量（拷贝数/表达量多少）分析，从而诊断疾病。"
+    }
+  },
+  {
+    "id": "A2",
+    "type": "A",
+    "num": "2",
+    "q": "关于基因诊断的描述，不正确的是",
+    "options": {
+      "A": "它是在源头上识别基因正常与否，属于“病因诊断”",
+      "B": "基因诊断中采用的PCR等技术具有放大效应，故灵敏度高",
+      "C": "基因诊断往往针对的是特定基因的检测，故特异性强",
+      "D": "单基因遗传病非常适合进行基因诊断",
+      "E": "恶性肿瘤、心脑血管等复杂性疾病不适合进行基因诊断"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "基因诊断特点",
+      "适用范围"
+    ],
+    "explanations": {
+      "A": "错误（描述正确），直接查致病基因是否异常，属于追根溯源的病因诊断。",
+      "B": "错误（描述正确），PCR可把极微量核酸指数放大，灵敏度极高。",
+      "C": "错误（描述正确），引物和探针靠碱基互补精准配对，特异性很强。",
+      "D": "错误（描述正确），单基因遗传病病因单一明确，最适合直接基因诊断。",
+      "E": "正确（本题选不正确）。恶性肿瘤（如肺癌EGFR、乳腺癌BRCA、白血病BCR-ABL）、心脑血管病（如家族性高胆固醇血症、华法林药物基因检测）等复杂疾病同样广泛应用于基因诊断以指导分型、风险评估和精准靶向用药！"
+    }
+  },
+  {
+    "id": "A3",
+    "type": "A",
+    "num": "3",
+    "q": "关于基因诊断的描述，正确的是",
+    "options": {
+      "A": "羊水不适合作为样本用于基因诊断",
+      "B": "唾液和尿液可以作为样本用于基因诊断",
+      "C": "精液和毛发不适合作为样本用于基因诊断",
+      "D": "与常规诊断方法相比，基因诊断的主要劣势是价格显著高于常规诊断方法",
+      "E": "恶性肿瘤、心脑血管等复杂性疾病不适合进行基因诊断"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "基因诊断样本来源"
+    ],
+    "explanations": {
+      "A": "错误，羊水里含有胎儿脱落细胞，是产前基因诊断最经典的样本之一。",
+      "B": "正确。只要含有细胞（或游离核酸），就能抽提DNA做基因诊断：唾液中有口腔脱落上皮细胞、尿液中有泌尿道脱落细胞，完全可以作为无创基因诊断样本！",
+      "C": "错误，精液和带毛囊的毛发富含DNA，在法医DNA指纹和基因诊断中极其常用。",
+      "D": "错误，随着PCR和测序技术普及，常规基因检测成本已大幅下降，并非主要劣势。",
+      "E": "错误，肿瘤和心脑血管等复杂疾病也广泛采用基因诊断进行分型和精准用药指导。"
+    }
+  },
+  {
+    "id": "A4",
+    "type": "A",
+    "num": "4",
+    "q": "关于基因诊断的描述，不正确的是",
+    "options": {
+      "A": "基因诊断的定量分析通常是测定特定基因表达产物量",
+      "B": "基因诊断的定性分析通常是进行基因分型和基因突变检测",
+      "C": "基因诊断中采用的PCR技术具有放大效应，故灵敏度高",
+      "D": "基因诊断往往针对的是特定基因的检测，故特异性强",
+      "E": "变性高效液相色谱（DHPLC）最适合的基因诊断检测用途是基因拷贝数检测"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "基因诊断",
+      "DHPLC"
+    ],
+    "explanations": {
+      "A": "错误（描述正确），定量分析测定基因拷贝数或mRNA表达产物量。",
+      "B": "错误（描述正确），定性分析判断有没有基因突变以及属于哪种基因型。",
+      "C": "错误（描述正确），PCR放大效应赋予了基因诊断极高灵敏度。",
+      "D": "错误（描述正确），针对特定核酸序列配对，特异性很强。",
+      "E": "正确（本题选不正确）。变性高效液相色谱（DHPLC）靠杂合双链与纯合双链在部分变性条件下的洗脱时间差异，最适合的是「点突变、SNP及小片段插入/缺失的快速筛查」，而不是基因拷贝数检测（测拷贝数常用qPCR/FISH）！"
+    }
+  },
+  {
+    "id": "A5",
+    "type": "A",
+    "num": "5",
+    "q": "利用几根毛发进行基因诊断主要体现了基因诊断的哪项特点",
+    "options": {
+      "A": "特异性高",
+      "B": "灵敏度高",
+      "C": "稳定性好",
+      "D": "应用范围广",
+      "E": "早期诊断"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "基因诊断特点"
+    ],
+    "explanations": {
+      "A": "错误，特异性高指能精准区分单个碱基差异而不误判。",
+      "B": "正确。几根毛发（毛囊）里提取出来的DNA量极其微小（纳克甚至皮克级），却能经PCR放大完成准确检测，最直观地体现了基因诊断「灵敏度高」的特点！",
+      "C": "错误，稳定性好指DNA在体外耐保存不易降解。",
+      "D": "错误，应用范围广指可涵盖遗传病、肿瘤、传染病、法医鉴定等多种领域。",
+      "E": "错误，早期诊断指在症状出现之前甚至产前就能检出致病基因。"
+    }
+  },
+  {
+    "id": "A6",
+    "type": "A",
+    "num": "6",
+    "q": "下列用于基因诊断的样本中，哪种最适合进行RNA的检测",
+    "options": {
+      "A": "毛发",
+      "B": "唾液",
+      "C": "尿液",
+      "D": "血液",
+      "E": "新鲜组织块"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "基因诊断样本",
+      "RNA检测"
+    ],
+    "explanations": {
+      "A": "错误，毛发多为角质化死细胞，RNA几乎降解殆尽，只适合测稳定的DNA。",
+      "B": "错误，唾液中富含RNA酶（RNase），RNA极易降解。",
+      "C": "错误，尿液中细胞极少且环境不利于RNA保存。",
+      "D": "错误，外周血虽可测白细胞RNA，但成熟红细胞无核且无法代表实体病变组织（如肿瘤/肝脏）的特异转录表达。",
+      "E": "正确。RNA非常脆弱极易被RNase降解，且基因表达具有组织特异性，因此「新鲜组织块」（迅速液氮冻存或放RNA保护液中）RNA含量最丰富、完整性最好，最适合做RNA表达检测！"
+    }
+  },
+  {
+    "id": "A7",
+    "type": "A",
+    "num": "7",
+    "q": "基因诊断的定性分析通常是检测",
+    "options": {
+      "A": "基因拷贝数和基因表达产物量",
+      "B": "基因分型和基因表达产物量",
+      "C": "基因分型和基因突变",
+      "D": "基因拷贝数和基因突变",
+      "E": "基因突变和基因表达产物量"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "基因诊断定性与定量"
+    ],
+    "explanations": {
+      "A": "错误，拷贝数和表达产物量都属于「定量」分析（测多少）。",
+      "B": "错误，表达产物量属于定量分析。",
+      "C": "正确。「定性」就是看“是什么性质/有没有变坏”——即「基因分型」（属于哪种亚型/等位基因）和「基因突变」（有没有发生突变）。",
+      "D": "错误，基因拷贝数属于定量分析。",
+      "E": "错误，基因表达产物量属于定量分析。"
+    }
+  },
+  {
+    "id": "A8",
+    "type": "A",
+    "num": "8",
+    "q": "基因诊断的定量分析通常是测定",
+    "options": {
+      "A": "基因拷贝数和基因表达产物量",
+      "B": "基因分型和基因表达产物量",
+      "C": "基因分型和基因突变",
+      "D": "基因拷贝数和基因突变",
+      "E": "基因突变和基因表达产物量"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "基因诊断定性与定量"
+    ],
+    "explanations": {
+      "A": "正确。「定量」就是测“有多少”——即「基因拷贝数」（如病毒载量、癌基因扩增倍数）和「基因表达产物量」（如mRNA表达高低）。",
+      "B": "错误，基因分型属于定性分析。",
+      "C": "错误，这两项均属于定性分析（对应第7题）。",
+      "D": "错误，基因突变检测属于定性分析。",
+      "E": "错误，基因突变检测属于定性分析。"
+    }
+  },
+  {
+    "id": "A9",
+    "type": "A",
+    "num": "9",
+    "q": "采用基因诊断技术检测外源感染性病原体基因",
+    "options": {
+      "A": "只能定性分析病原体基因是否在人体存在",
+      "B": "只能定量分析病原体基因在人体内的含量",
+      "C": "不能定性分析病原体基因是否在人体存在",
+      "D": "不能定量分析病原体基因在人体内的含量",
+      "E": "既能定性分析病原体基因是否在人体存在，又能定量分析病原体基因在人体内的含量"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "病原体基因诊断"
+    ],
+    "explanations": {
+      "A": "错误，实时定量PCR还能精确测定病原体载量（定量）。",
+      "B": "错误，同样能判断病原体是否存在及分型（定性）。",
+      "C": "错误，常规PCR、核酸杂交等都可定性检测病原体是否存在。",
+      "D": "错误，临床检测乙肝HBV-DNA、HIV-RNA病毒载量就是典型的定量分析。",
+      "E": "正确。例如乙肝、新冠、HIV核酸检测，既能回答「有没有感染」（定性），又能通过qPCR测定「体内病毒载量有多高、抗病毒药吃得管不管用」（定量）！"
+    }
+  },
+  {
+    "id": "A10",
+    "type": "A",
+    "num": "10",
+    "q": "与Southern印迹技术相比，PCR技术用于基因诊断的突出优势是",
+    "options": {
+      "A": "实验结果可靠",
+      "B": "特异性好",
+      "C": "灵敏度高",
+      "D": "实验成本低",
+      "E": "不需要使用探针"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "PCR与Southern印迹对比"
+    ],
+    "explanations": {
+      "A": "错误，Southern印迹结果同样非常可靠，并非PCR独有的突出优势。",
+      "B": "错误，Southern印迹结合酶切大小与探针杂交，特异性也很强。",
+      "C": "正确。Southern印迹没有信号放大步骤，需要微克级大量DNA；而PCR能把哪怕几个拷贝的靶DNA在2小时内指数放大百万倍，「灵敏度高」是其最突出的优势！",
+      "D": "错误，最核心的技术优势是极高的灵敏度。",
+      "E": "错误，实时定量PCR中TaqMan法也需要使用探针。"
+    }
+  },
+  {
+    "id": "A11",
+    "type": "A",
+    "num": "11",
+    "q": "与等位基因特异性寡核苷酸分子杂交技术相比，反向杂交技术的突出优势是",
+    "options": {
+      "A": "实验结果可靠",
+      "B": "特异性好",
+      "C": "灵敏度高",
+      "D": "能同时检测多种突变",
+      "E": "不需要使用探针"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "反向斑点杂交",
+      "RDB",
+      "ASO"
+    ],
+    "explanations": {
+      "A": "错误，传统ASO和反向斑点杂交（RDB）可靠性相当。",
+      "B": "错误，两者都靠等位基因特异性寡核苷酸探针配对，特异性原理相同。",
+      "C": "错误，两者均结合PCR扩增，灵敏度相当。",
+      "D": "正确！对比秒懂：正向ASO是把样品点膜上，一次只能加「1种探针」测1个突变；而「反向斑点杂交（RDB）」反过来把「几十种已知突变探针」全预先排在一张膜条上，拿患者的标记PCR产物一次杂交上去，就能「同时检测多种突变」（如一次性筛查我国20多种β-地贫突变）！",
+      "E": "错误，反向斑点杂交需要把大量探针固定在膜上，并非不用探针。"
+    }
+  },
+  {
+    "id": "A12",
+    "type": "A",
+    "num": "12",
+    "q": "变性高效液相色谱（DHPLC）最适合的基因诊断检测用途是",
+    "options": {
+      "A": "基因拷贝数检测",
+      "B": "基因表达水平检测",
+      "C": "外源感染性病原体基因检测",
+      "D": "基因缺失或插入检测",
+      "E": "点突变检测或筛查"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "DHPLC",
+      "点突变筛查"
+    ],
+    "explanations": {
+      "A": "错误，基因拷贝数检测应用qPCR、MLPA或FISH。",
+      "B": "错误，基因表达水平检测应用RT-qPCR、RNA-seq或基因芯片。",
+      "C": "错误，病原体检测首选荧光定量PCR。",
+      "D": "错误，虽然DHPLC也能检出小片段插入/缺失，但其最主要、最经典的核心用途是高通量筛查单碱基点突变和SNP（且能发现未知新突变）。",
+      "E": "正确。DHPLC将PCR产物变性复性后，若有单个碱基点突变就会形成带“鼓包”的异源双链，在部分变性温度下比纯合双链更早被洗脱下来出现双峰/多峰，非常适合「点突变检测或筛查」！"
+    }
+  },
+  {
+    "id": "A13",
+    "type": "A",
+    "num": "13",
+    "q": "采用变性高效液相色谱（DHPLC）技术进行基因点突变检测或筛查时，通常涉及哪种分子生物学方法的使用",
+    "options": {
+      "A": "PCR",
+      "B": "DNA测序",
+      "C": "反向斑点杂交",
+      "D": "Northern印迹",
+      "E": "Southern印迹"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "DHPLC",
+      "PCR"
+    ],
+    "explanations": {
+      "A": "正确。做DHPLC之前，必须先用「PCR」把待筛查的基因外显子片段（通常200～500 bp）大量扩增出来，再变性复性上机跑色谱！",
+      "B": "错误，DNA测序是DHPLC筛出阳性异常峰之后用来确认具体突变碱基的下一步手段。",
+      "C": "错误，反向斑点杂交是另一种独立的突变检测技术，不与DHPLC联用。",
+      "D": "错误，Northern印迹检测RNA，与DHPLC无关。",
+      "E": "错误，Southern印迹不用于DHPLC上样前处理。"
+    }
+  },
+  {
+    "id": "A14",
+    "type": "A",
+    "num": "14",
+    "q": "最为直接和确切的基因突变检测方法是",
+    "options": {
+      "A": "PCR",
+      "B": "DNA测序",
+      "C": "反向斑点杂交",
+      "D": "变性高效液相色谱",
+      "E": "Southern印迹"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "DNA测序",
+      "基因突变检测金标准"
+    ],
+    "explanations": {
+      "A": "错误，普通PCR只看片段长度，看不出内部哪个碱基变了。",
+      "B": "正确。无论RFLP、ASO、SSCP还是DHPLC都是间接推断，唯有「DNA测序」能把A、T、G、C碱基一个不落地直接读出来，是检测基因突变最直接、最确切的「金标准」！",
+      "C": "错误，反向斑点杂交只能检测事先设计好的已知突变位点。",
+      "D": "错误，DHPLC只能筛查出“某段有突变”，但不知道具体是第几个碱基变成了什么。",
+      "E": "错误，Southern印迹只看杂交条带大小，无法直接读出单碱基突变。"
+    }
+  },
+  {
+    "id": "A15",
+    "type": "A",
+    "num": "15",
+    "q": "法医学个体识别的核心技术是",
+    "options": {
+      "A": "PCR",
+      "B": "DNA测序",
+      "C": "Northern印迹",
+      "D": "Southern印迹",
+      "E": "基于STR的DNA指纹技术"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "DNA指纹",
+      "STR",
+      "法医个体识别"
+    ],
+    "explanations": {
+      "A": "错误，PCR只是扩增手段，不是个体识别的完整核心技术名称。",
+      "B": "错误，全基因组测序成本高，法医常规个体识别和亲子鉴定不靠全测序。",
+      "C": "错误，Northern印迹测RNA，不用于法医个体识别。",
+      "D": "错误，早期VNTR DNA指纹虽用Southern印迹，但现代法医核心技术已全面升级为STR。",
+      "E": "正确。短串联重复序列（STR）在不同人之间重复次数千差万别，同时检测15～20个STR基因座几乎不可能有两个无关的人完全一样（除同卵双胞胎），因此「基于STR的DNA指纹技术」是现代法医个体识别和亲子鉴定的核心技术！"
+    }
+  },
+  {
+    "id": "A16",
+    "type": "A",
+    "num": "16",
+    "q": "采用基于STR的DNA指纹技术进行法医学个体识别时，通常涉及哪种分子生物学方法的使用",
+    "options": {
+      "A": "PCR",
+      "B": "DNA测序",
+      "C": "反向斑点杂交",
+      "D": "Northern印迹",
+      "E": "Southern印迹"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "STR",
+      "PCR"
+    ],
+    "explanations": {
+      "A": "正确。现代STR分型就是用荧光标记的多重「PCR」引物同时扩增十几个STR位点，再通过毛细管电泳按长度精准分型，哪怕案发现场只有微量血痕或一根头发都能检出！",
+      "B": "错误，STR看的是扩增片段的「长度（重复次数）」，常规不需测序。",
+      "C": "错误，反向斑点杂交用于点突变筛查，不用于STR长度分型。",
+      "D": "错误，Northern印迹测RNA。",
+      "E": "错误，STR片段很短（100～400 bp），直接多重PCR+毛细管电泳即可，不需要繁琐的Southern印迹。"
+    }
+  },
+  {
+    "id": "A17",
+    "type": "A",
+    "num": "17",
+    "q": "采用PCR技术对传染病病原体进行基因检测时，其主要缺陷是",
+    "options": {
+      "A": "不能进行病原微生物的现场快速检测",
+      "B": "需要体外分离培养病原微生物",
+      "C": "不能进行病毒或致病菌的快速分型",
+      "D": "不能判断病原体进入人体后机体的反应",
+      "E": "不能判断病原体拷贝数的多少"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "病原体PCR检测局限性"
+    ],
+    "explanations": {
+      "A": "错误，便携式快速PCR仪已可实现较快现场检测。",
+      "B": "错误，PCR的最大优点恰恰是「不需要」体外培养病原体，直接提核酸就能测！",
+      "C": "错误，用型别特异性引物PCR可以快速分型（如HPV 16/18分型）。",
+      "D": "正确。PCR只管查样本里「有没有病原体核酸」，但它回答不了「人体免疫系统有没有产生抗体、处于急性期还是无症状携带、或者只是死病毒残留碎片」（判断机体反应需要结合血清学抗体检测和临床表现）！",
+      "E": "错误，实时定量PCR完全可以精确测定病原体拷贝数（病毒载量）。"
+    }
+  },
+  {
+    "id": "A18",
+    "type": "A",
+    "num": "18",
+    "q": "关于基因治疗的描述，不正确的是",
+    "options": {
+      "A": "它针对的是疾病的根源，即异常的基因本身",
+      "B": "在核酸水平上开展的对疾病的治疗都属于基因治疗",
+      "C": "单基因遗传病非常适合进行基因治疗",
+      "D": "恶性肿瘤、心脑血管等复杂性疾病不适合进行基因治疗",
+      "E": "最为理想的基因治疗方法就是对缺陷基因进行精准的原位修复"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "基因治疗概念与范围"
+    ],
+    "explanations": {
+      "A": "错误（描述正确），基因治疗直击异常基因源头，属于治本的病因治疗。",
+      "B": "错误（描述正确），将DNA、mRNA、siRNA、反义寡核苷酸等核酸作为药物导入靶细胞治疗疾病均属广义基因治疗。",
+      "C": "错误（描述正确），单基因遗传病病因清晰明确，是基因治疗最经典的适应证。",
+      "D": "正确（本题选不正确）。目前全球获批开展临床试验的基因治疗方案中，「恶性肿瘤」占比其实是最高的（超过60%，如CAR-T、溶瘤病毒、p53腺病毒等），心脑血管病、艾滋病等复杂性疾病同样适合开展基因治疗！",
+      "E": "错误（描述正确），把坏基因在原位精准修好（基因矫正/基因替换）既消除病根又保留天然调控，理论上最理想。"
+    }
+  },
+  {
+    "id": "A19",
+    "type": "A",
+    "num": "19",
+    "q": "关于基因治疗的描述，正确的是",
+    "options": {
+      "A": "可以使用生殖细胞作为靶细胞",
+      "B": "最常用的载体是腺病毒载体",
+      "C": "单基因遗传病非常适合进行基因治疗",
+      "D": "恶性肿瘤、心脑血管等复杂性疾病不适合进行基因治疗",
+      "E": "最为理想的基因治疗方法就是基因增补"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "基因治疗基本原则"
+    ],
+    "explanations": {
+      "A": "错误，国际与我国伦理法规严禁以人类生殖细胞作为临床基因治疗靶细胞。",
+      "B": "错误，教材中指出目前基因治疗应用最多的载体是「逆转录病毒载体」（见A28、A48、B12）。",
+      "C": "正确。单基因遗传病由单一明确基因缺陷引起，非常适合进行基因治疗（如ADA-SCID、血友病、SMA、地中海贫血）。",
+      "D": "错误，恶性肿瘤和心脑血管病等复杂性疾病也广泛开展基因治疗。",
+      "E": "错误，基因增补（基因添加）是目前「最常用」的策略，但理论上「最理想」的是精准原位修复（基因矫正/基因替换）。"
+    }
+  },
+  {
+    "id": "A20",
+    "type": "A",
+    "num": "20",
+    "q": "在基因治疗中，目前最常用的策略是",
+    "options": {
+      "A": "基因矫正",
+      "B": "基因修复",
+      "C": "基因添加",
+      "D": "基因失活",
+      "E": "基因敲除"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "基因治疗策略",
+      "基因添加"
+    ],
+    "explanations": {
+      "A": "错误，基因矫正理论上最理想，但在人体内精准单碱基纠错目前技术难度大、效率低，并非最常用。",
+      "B": "错误，同源重组原位基因修复在体内效率太低，临床应用较少。",
+      "C": "正确！对比必背：「最理想」= 基因矫正/修复；「最常用」= 基因添加（又称基因增补/基因增强）——不管原来的坏基因，直接塞进去一个正常基因表达正常蛋白来补偿功能，技术最成熟、应用最广！",
+      "D": "错误，基因失活适用于癌基因/病毒基因过度表达类疾病，总体应用少于基因添加。",
+      "E": "错误，基因敲除临床应用目前仍少于经典的基因添加策略。"
+    }
+  },
+  {
+    "id": "A21",
+    "type": "A",
+    "num": "21",
+    "q": "通过同源重组，将正常基因导入特定的细胞，替换原有的缺陷基因，这种基因治疗策略是",
+    "options": {
+      "A": "基因矫正",
+      "B": "基因替换",
+      "C": "基因添加",
+      "D": "基因失活",
+      "E": "基因敲除"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "基因替换"
+    ],
+    "explanations": {
+      "A": "错误，基因矫正只精准修改异常的那几个突变碱基，正常部分保留不动。",
+      "B": "正确。抓关键词「同源重组 + 整段原位替换原有缺陷基因」→ 秒选「基因替换」！",
+      "C": "错误，基因添加不去除原来的缺陷基因，只是额外异位加一个正常拷贝。",
+      "D": "错误，基因失活是抑制/沉默过度表达的有害基因。",
+      "E": "错误，基因敲除是直接破坏/删除某个基因使其失活，不替换为正常基因。"
+    }
+  },
+  {
+    "id": "A22",
+    "type": "A",
+    "num": "22",
+    "q": "对致病基因的突变碱基进行纠正，这种基因治疗策略是",
+    "options": {
+      "A": "基因矫正",
+      "B": "基因替换",
+      "C": "基因添加",
+      "D": "基因失活",
+      "E": "基因敲除"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "基因矫正"
+    ],
+    "explanations": {
+      "A": "正确。像用橡皮擦掉错别字改对一样，只精准纠正致病基因中的异常「突变碱基」、保留其余正常部分，称为「基因矫正」。",
+      "B": "错误，基因替换是通过同源重组把整个缺陷基因原位换掉。",
+      "C": "错误，基因添加不改原来的坏基因，而是额外加一份正常基因。",
+      "D": "错误，基因失活是阻断基因表达。",
+      "E": "错误，基因敲除是删除破坏基因。"
+    }
+  },
+  {
+    "id": "A23",
+    "type": "A",
+    "num": "23",
+    "q": "不删除突变的致病基因，而是在基因组的某一位点额外插入正常基因，在体内表达出功能正常的蛋白质，达到治疗疾病的目的，这种对基因进行异位补偿的基因治疗策略是",
+    "options": {
+      "A": "基因矫正",
+      "B": "基因替换",
+      "C": "基因添加",
+      "D": "基因失活",
+      "E": "基因敲除"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "基因添加"
+    ],
+    "explanations": {
+      "A": "错误，基因矫正是在原位直接改突变碱基。",
+      "B": "错误，基因替换是在原位把缺陷基因换掉。",
+      "C": "正确。抓关键词「不删除原基因 + 额外插入正常基因进行异位补偿」→ 秒选「基因添加」（又称基因增强/基因增补）！",
+      "D": "错误，基因失活是抑制致病基因表达。",
+      "E": "错误，基因敲除是删掉致病基因。"
+    }
+  },
+  {
+    "id": "A24",
+    "type": "A",
+    "num": "24",
+    "q": "通过目的基因的非定点整合，使其表达产物补偿缺陷基因的功能或加强原有基因的功能，这种基因治疗策略属于",
+    "options": {
+      "A": "基因矫正",
+      "B": "基因替换",
+      "C": "基因添加",
+      "D": "基因失活",
+      "E": "基因敲除"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "基因添加"
+    ],
+    "explanations": {
+      "A": "错误，基因矫正不涉及非定点整合。",
+      "B": "错误，基因替换必须通过同源重组「定点原位」替换。",
+      "C": "正确。这就是名词解释中「基因添加（基因增强）」的原话定义：不去除异常基因，通过非定点整合导入正常基因，补偿缺陷功能或加强原有功能。",
+      "D": "错误，基因失活是抑制/沉默表达，不是补偿或加强功能。",
+      "E": "错误，基因敲除是删除基因。"
+    }
+  },
+  {
+    "id": "A25",
+    "type": "A",
+    "num": "25",
+    "q": "有些疾病是由于基因的过度表达引起的，因此可通过向患者体内导入有抑制基因表达作用的核酸，阻断致病基因的异常表达，从而达到治疗疾病的目的，这种基因治疗策略是",
+    "options": {
+      "A": "基因矫正",
+      "B": "基因替换",
+      "C": "基因添加",
+      "D": "基因失活",
+      "E": "基因敲除"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "基因失活"
+    ],
+    "explanations": {
+      "A": "错误，基因矫正用于纠正点突变。",
+      "B": "错误，基因替换用于替换缺失/失活的缺陷基因。",
+      "C": "错误，基因添加用于补偿功能缺失，而过度表达的基因需要「关掉/抑制」。",
+      "D": "正确。导入反义寡核苷酸、siRNA、核酶等核酸在转录或翻译水平阻断过度表达的致病基因，称为「基因失活」（又称基因沉默/基因干扰）。",
+      "E": "错误，基因敲除是在DNA水平永久切掉基因，题干导入抑制表达的核酸属于基因失活。"
+    }
+  },
+  {
+    "id": "A26",
+    "type": "A",
+    "num": "26",
+    "q": "利用特定的反义寡核苷酸阻断致病基因异常表达的基因治疗方法属于",
+    "options": {
+      "A": "基因矫正",
+      "B": "基因替换",
+      "C": "基因添加",
+      "D": "基因失活",
+      "E": "基因敲除"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "基因失活",
+      "反义寡核苷酸"
+    ],
+    "explanations": {
+      "A": "错误，反义寡核苷酸不修改DNA碱基。",
+      "B": "错误，不涉及同源重组替换。",
+      "C": "错误，不补充正常蛋白表达。",
+      "D": "正确。反义寡核苷酸（ASON）与靶mRNA互补结合阻断翻译或诱导RNase H降解mRNA，属于典型的「基因失活（基因沉默）」策略。",
+      "E": "错误，反义寡核苷酸作用于mRNA水平，不敲除基因组DNA。"
+    }
+  },
+  {
+    "id": "A27",
+    "type": "A",
+    "num": "27",
+    "q": "野生型病毒必须经过改造，以确保人体安全性才能作为基因治疗载体使用，下列表述错误的是",
+    "options": {
+      "A": "要删除野生型病毒中的复制必需基因",
+      "B": "要删除野生型病毒中的致病基因",
+      "C": "野生型病毒的复制和包装功能改由包装细胞提供",
+      "D": "改造后的病毒载体仍具有独立的感染宿主细胞的能力",
+      "E": "改造后的病毒载体通常丧失了包装形成新的病毒颗粒的能力"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "病毒载体改造",
+      "复制缺陷型病毒"
+    ],
+    "explanations": {
+      "A": "错误（表述正确），删除复制必需基因使其成为复制缺陷型病毒，防止在患者体内失控扩增。",
+      "B": "错误（表述正确），删除致病基因以确保不会让患者生病。",
+      "C": "错误（表述正确），在体外生产时由专门的「包装细胞系」（提供反式互补蛋白）帮它打包成一次性感染颗粒。",
+      "D": "正确（本题选错误）。改造后的复制缺陷型病毒载体虽然能一次性把基因送进靶细胞，但它失去了自主复制和再包装能力，无法像野生型病毒那样在体内不断复制并独立反复感染新细胞（原书此题以此强调其非独立复制感染性）。",
+      "E": "错误（表述正确），进入患者靶细胞后因缺乏包装基因，不会产生新病毒颗粒扩散。"
+    }
+  },
+  {
+    "id": "A28",
+    "type": "A",
+    "num": "28",
+    "q": "目前的基因治疗中，应用最多的载体是",
+    "options": {
+      "A": "腺病毒载体",
+      "B": "腺相关病毒载体",
+      "C": "逆转录病毒载体",
+      "D": "单纯疱疹病毒载体",
+      "E": "慢病毒载体"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "基因治疗载体",
+      "逆转录病毒载体"
+    ],
+    "explanations": {
+      "A": "错误，腺病毒载体虽常用，但教材明确指出目前（历史上累计临床方案中）应用最多的载体是逆转录病毒载体（见A48题题干与B12题）。",
+      "B": "错误，AAV近年来增长迅猛，但按本教材口径仍以逆转录病毒载体为应用最多。",
+      "C": "正确。逆转录病毒载体基因转移效率高、宿主范围广、能整合入基因组长期稳定表达，是本教材认定的目前应用最多的基因治疗载体。",
+      "D": "错误，HSV载体主要针对神经系统等特定应用，总体用量较少。",
+      "E": "错误，慢病毒属于逆转录病毒科的特殊亚类，教材此处单列逆转录病毒载体为最常用。"
+    }
+  },
+  {
+    "id": "A29",
+    "type": "A",
+    "num": "29",
+    "q": "与腺病毒载体比较，逆转录病毒载体的主要优势是",
+    "options": {
+      "A": "基因转移效率高",
+      "B": "治疗基因可整合至宿主细胞染色体基因组",
+      "C": "免疫原性较强",
+      "D": "对静止和分裂细胞都具有感染作用",
+      "E": "细胞宿主范围广泛"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "逆转录病毒与腺病毒对比"
+    ],
+    "explanations": {
+      "A": "错误，腺病毒的瞬时基因转移效率同样极高，不是逆转录病毒独有优势。",
+      "B": "正确！腺病毒最大缺点是不整合进染色体、细胞一分裂就丢了；而「逆转录病毒」能把治疗基因「整合进宿主染色体基因组」，随细胞分裂传给子代细胞，实现「长期稳定表达」（见简答题第6题原文）！",
+      "C": "错误，免疫原性强是「腺病毒」的缺点，不是逆转录病毒的优势。",
+      "D": "错误，恰恰相反！腺病毒对静止和分裂细胞都能感染，而经典逆转录病毒「只能感染分裂期细胞」！",
+      "E": "错误，两者宿主范围都较广，最核心的区别优势在于基因组整合实现长期表达。"
+    }
+  },
+  {
+    "id": "A30",
+    "type": "A",
+    "num": "30",
+    "q": "目前基因治疗禁止哪类细胞作为受体细胞",
+    "options": {
+      "A": "造血干细胞",
+      "B": "成纤维细胞",
+      "C": "生殖细胞",
+      "D": "肌细胞",
+      "E": "癌细胞"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "基因治疗伦理",
+      "生殖细胞"
+    ],
+    "explanations": {
+      "A": "错误，造血干细胞是血液病和免疫缺陷病最常用的合法体细胞靶细胞。",
+      "B": "错误，皮肤成纤维细胞易于取材培养，是常用体细胞靶细胞。",
+      "C": "正确。修饰「生殖细胞（精子、卵子、受精卵）」会永久改变人类基因库并遗传给世世代代，风险不可控，国际医学伦理和法律严格禁止开展人类生殖细胞基因治疗！",
+      "D": "错误，肌细胞是肌营养不良、血友病等基因治疗的常用靶细胞。",
+      "E": "错误，肿瘤细胞是肿瘤自杀基因治疗或溶瘤病毒治疗的直接靶细胞。"
+    }
+  },
+  {
+    "id": "A31",
+    "type": "A",
+    "num": "31",
+    "q": "作为基因治疗靶细胞，具有高度自我更新和分化能力的是",
+    "options": {
+      "A": "造血干细胞",
+      "B": "成纤维细胞",
+      "C": "生殖细胞",
+      "D": "肌细胞",
+      "E": "癌细胞"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "基因治疗靶细胞",
+      "造血干细胞"
+    ],
+    "explanations": {
+      "A": "正确。造血干细胞（HSC）具有强大的「自我更新」和「多向分化」能力，只要把正常基因导进造血干细胞再回输骨髓，就能一辈子源源不断造出带正常基因的新血细胞和免疫细胞！",
+      "B": "错误，成纤维细胞是终末/定向分化的体细胞，不具备多向分化能力。",
+      "C": "错误，生殖细胞禁止用作基因治疗靶细胞。",
+      "D": "错误，骨骼肌细胞是高度分化不再分裂的细胞。",
+      "E": "错误，癌细胞恶性增殖失控，不具备正常组织再生分化功能。"
+    }
+  },
+  {
+    "id": "A32",
+    "type": "A",
+    "num": "32",
+    "q": "造血干细胞作为基因治疗靶细胞的主要优势是",
+    "options": {
+      "A": "易于采集",
+      "B": "可在体外扩增培养",
+      "C": "易于移植",
+      "D": "可携带治疗基因传递给下一代",
+      "E": "具有高度自我更新和分化能力"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "造血干细胞"
+    ],
+    "explanations": {
+      "A": "错误，相比普通外周血淋巴细胞，造血干细胞比例极低、采集分选难度更大。",
+      "B": "错误，造血干细胞在体外扩增同时保持干性其实比较困难。",
+      "C": "错误，骨髓/造血干细胞移植前常需清髓预处理，并非最主要优势。",
+      "D": "错误，造血干细胞是体细胞，不会将基因遗传给下一代（也不允许遗传给下一代）。",
+      "E": "正确。高度自我更新和分化能力意味着「一次修饰移植，可能终身起效」，这是造血干细胞无可替代的核心优势！"
+    }
+  },
+  {
+    "id": "A33",
+    "type": "A",
+    "num": "33",
+    "q": "在基因治疗中，核酸药物传递的生物学方法主要是用什么来介导基因导入",
+    "options": {
+      "A": "质粒载体",
+      "B": "病毒载体",
+      "C": "脂质体",
+      "D": "电穿孔",
+      "E": "基因枪"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "基因转移方法",
+      "病毒载体"
+    ],
+    "explanations": {
+      "A": "错误，裸质粒直接注射属于物理/非病毒方法。",
+      "B": "正确。基因转移方法分三大类：①物理法（显微注射、电穿孔、基因枪）；②化学法（脂质体、磷酸钙）；③生物学法——即利用改造的「病毒载体」（逆转录病毒、慢病毒、腺病毒、AAV等）高效感染导入！",
+      "C": "错误，脂质体属于化学法。",
+      "D": "错误，电穿孔属于物理法。",
+      "E": "错误，基因枪（颗粒轰击）属于物理法。"
+    }
+  },
+  {
+    "id": "A34",
+    "type": "A",
+    "num": "34",
+    "q": "治疗基因导入宿主细胞后，如果要检测基因是否整合到基因组相应的部位，可以用什么技术进行分析",
+    "options": {
+      "A": "FISH",
+      "B": "Northern印迹",
+      "C": "Western印迹",
+      "D": "DNA指纹技术",
+      "E": "ELISA"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "FISH",
+      "整合定位检测"
+    ],
+    "explanations": {
+      "A": "正确。抓关键词「整合到基因组相应的部位（定位）」→ 秒选 FISH（荧光原位杂交），可在中期染色体上直接看见治疗基因发亮并确认它插在哪条染色体的哪个区带！",
+      "B": "错误，Northern印迹检测mRNA转录表达，不能看染色体整合位置。",
+      "C": "错误，Western印迹检测蛋白质表达量。",
+      "D": "错误，DNA指纹用于个体识别和亲子鉴定。",
+      "E": "错误，ELISA用于定量检测蛋白质/抗体浓度。"
+    }
+  },
+  {
+    "id": "A35",
+    "type": "A",
+    "num": "35",
+    "q": "基因治疗目前存在的主要问题不包括",
+    "options": {
+      "A": "缺乏高效和靶向性的基因转移系统",
+      "B": "缺乏切实有效的治疗靶基因",
+      "C": "对治疗基因的表达还无法做到精确调控",
+      "D": "限于伦理问题，现有基因治疗实验多选择常规治疗失败或晚期肿瘤患者，尚难以客观地评价治疗效果",
+      "E": "缺乏基因治疗相关的法律法规"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "基因治疗现存问题",
+      "法规监管"
+    ],
+    "explanations": {
+      "A": "错误（属于主要问题），如何安全、高效且精准靶向病变器官仍是最大瓶颈。",
+      "B": "错误（属于主要问题），许多复杂多基因病的真正核心治疗靶基因尚未完全明确。",
+      "C": "错误（属于主要问题），导入的基因往往持续表达，难以像天然基因那样随生理需求精细开关。",
+      "D": "错误（属于主要问题），晚期患者本身预后差，临床试验疗效评估困难。",
+      "E": "正确（本题选不包括）。欧美（FDA/RAC）以及中国（国家药监局NMPA等）早已建立了非常严格完善的基因治疗临床审批与监管法律法规体系，并非“缺乏法律法规”。"
+    }
+  },
+  {
+    "id": "A36",
+    "type": "A",
+    "num": "36",
+    "q": "几乎所有的疾病都与基因有关系。引起人类疾病的内因包括",
+    "options": {
+      "A": "外伤",
+      "B": "流感病毒",
+      "C": "点突变",
+      "D": "HBV感染",
+      "E": "轮状病毒感染"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "疾病内因与外因"
+    ],
+    "explanations": {
+      "A": "错误，外伤是机械性外在环境因素。",
+      "B": "错误，流感病毒是外源生物病原体。",
+      "C": "正确。人体自身基因组发生的「点突变」（以及缺失、插入、重排等遗传变异）是导致疾病的典型内在遗传因素（内因）。",
+      "D": "错误，乙肝病毒（HBV）感染是外源病原体因素。",
+      "E": "错误，轮状病毒感染是外源病原体因素。"
+    }
+  },
+  {
+    "id": "A37",
+    "type": "A",
+    "num": "37",
+    "q": "外在的环境因素也会导致疾病的发生，包括",
+    "options": {
+      "A": "外伤",
+      "B": "病原体的侵入",
+      "C": "前病毒插入",
+      "D": "基因扩增",
+      "E": "基因结构改变"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "疾病内因与外因"
+    ],
+    "explanations": {
+      "A": "错误（原书教材在「疾病与基因的关系」中将外在环境生物致病因素重点聚焦于与基因诊断相关的病原体侵入，故标答为B）。",
+      "B": "正确。细菌、病毒等外源「病原体的侵入」是引起感染性疾病（也是基因诊断三大应用领域之一）的核心外在环境因素。",
+      "C": "错误，前病毒插入属于基因结构水平改变。",
+      "D": "错误，基因扩增属于内在基因组变异。",
+      "E": "错误，基因结构改变属于内在遗传改变。"
+    }
+  },
+  {
+    "id": "A38",
+    "type": "A",
+    "num": "38",
+    "q": "单个基因的异常所引起的一类疾病即单基因病，包括",
+    "options": {
+      "A": "癌症",
+      "B": "高血压",
+      "C": "ADA缺乏症",
+      "D": "冠心病",
+      "E": "糖尿病"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "单基因遗传病",
+      "ADA缺乏症"
+    ],
+    "explanations": {
+      "A": "错误，绝大多数癌症是多基因多步骤遗传损伤加环境因素引起的复杂疾病。",
+      "B": "错误，原发性高血压是典型的多基因遗传病。",
+      "C": "正确。腺苷脱氨酶缺乏症（ADA-SCID）由单个ADA基因隐性突变引起，是经典的常染色体隐性单基因遗传病（也是人类首例基因治疗的病种！）。",
+      "D": "错误，冠心病是典型的多基因复杂疾病。",
+      "E": "错误，常见糖尿病属于多基因遗传病。"
+    }
+  },
+  {
+    "id": "A39",
+    "type": "A",
+    "num": "39",
+    "q": "基因诊断具有十分重要的临床意义，不属于这个范畴的是",
+    "options": {
+      "A": "操作简单、价格便宜",
+      "B": "早期、确切诊断",
+      "C": "分期分型",
+      "D": "疗效监测",
+      "E": "预后判断"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "基因诊断临床意义"
+    ],
+    "explanations": {
+      "A": "正确（本题选不属于）。「操作简单、价格便宜」说的是检验技术本身的操作经济属性（且很多基因诊断其实并不便宜、操作要求高），不属于“临床诊疗意义”范畴！",
+      "B": "错误（属于），基因诊断可在无症状期甚至产前做出早期、确切病因诊断。",
+      "C": "错误（属于），分子分型可指导靶向治疗（如肺癌EGFR突变分型）。",
+      "D": "错误（属于），如定量监测白血病BCR-ABL融合基因或乙肝病毒载量评估疗效。",
+      "E": "错误（属于），特定基因突变谱可帮助判断肿瘤复发风险和患者预后。"
+    }
+  },
+  {
+    "id": "A40",
+    "type": "A",
+    "num": "40",
+    "q": "基因诊断以DNA和RNA为诊断材料，是第几代诊断技术",
+    "options": {
+      "A": "1",
+      "B": "2",
+      "C": "3",
+      "D": "4",
+      "E": "5"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "基因诊断发展史"
+    ],
+    "explanations": {
+      "A": "错误，第1代诊断技术是基于形态学/物理检查（望闻问切、病理形态）。",
+      "B": "错误，第2代是生物化学检验（测血糖、肝肾功能酶等代谢物）。",
+      "C": "错误，第3代是免疫学检验（抗原-抗体反应）。",
+      "D": "正确！医学检验诊断四代演进：1代形态→2代生化→3代免疫→「第4代」分子/基因诊断（直接以DNA和RNA为诊断材料）！",
+      "E": "错误，基因诊断被称为第4代诊断技术。"
+    }
+  },
+  {
+    "id": "A41",
+    "type": "A",
+    "num": "41",
+    "q": "实际工作中，需要根据临床资料提示的疾病与基因的关系来确定基因诊断的具体方法，现有水平上不适合直接诊断途径的疾病是",
+    "options": {
+      "A": "珠蛋白生成障碍性贫血",
+      "B": "唐氏综合征",
+      "C": "杜氏肌营养不良",
+      "D": "乳腺癌",
+      "E": "哮喘"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "直接基因诊断适用范围"
+    ],
+    "explanations": {
+      "A": "错误，地中海贫血致病基因（α/β珠蛋白基因）非常明确，适合直接基因诊断。",
+      "B": "错误，唐氏综合征为21三体，染色体核型/无创产前基因检测可直接诊断。",
+      "C": "错误，杜氏肌营养不良（DMD）由明确DMD基因缺失/突变引起，适合直接诊断。",
+      "D": "错误，遗传性乳腺癌（BRCA1/2）及HER-2扩增均已常规开展直接分子检测。",
+      "E": "正确。哮喘是高度复杂的多基因+环境过敏原共同作用疾病，涉及上百个微效易感基因且缺乏单一明确致病基因，目前无法靠单一直接基因诊断确诊。"
+    }
+  },
+  {
+    "id": "A42",
+    "type": "A",
+    "num": "42",
+    "q": "目前常用的基因诊断技术和方法，在临床运用中不需要考虑的因素是",
+    "options": {
+      "A": "标本采集要易于操作",
+      "B": "标本处理简单",
+      "C": "检测步骤要简单",
+      "D": "结果要稳定",
+      "E": "价格便宜"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "临床基因诊断技术要求"
+    ],
+    "explanations": {
+      "A": "错误（需要考虑），便于临床取材（如采外周血、拭子）才能普及应用。",
+      "B": "错误（需要考虑），样本前处理简便才能减少误差和污染。",
+      "C": "错误（需要考虑），流程简便、周期短才能满足临床时效。",
+      "D": "错误（需要考虑），结果稳定、重复性好是临床检验的生命线。",
+      "E": "正确（原书标答）。基因诊断以准确、稳定、简便、高灵敏度为首要技术考量，价格便宜并非判断技术是否适用的必要前提（如高端NGS检测虽较贵但在精准医疗中仍不可或缺）。"
+    }
+  },
+  {
+    "id": "A43",
+    "type": "A",
+    "num": "43",
+    "q": "SNP是指在基因组水平上由单个核苷酸的变异所引起的DNA序列多态性，包括哪种方式的基因变异",
+    "options": {
+      "A": "置换",
+      "B": "缺失",
+      "C": "插入",
+      "D": "重排",
+      "E": "易位"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "SNP",
+      "单核苷酸多态性"
+    ],
+    "explanations": {
+      "A": "正确。SNP（单核苷酸多态性）最主要、最经典的形式就是单个碱基的「置换」（转换如A↔G、C↔T，或颠换如A↔T、G↔C，占人群遗传多态性的90%以上）。",
+      "B": "错误，缺失属于Indel（插入/缺失多态性），不是狭义经典SNP的主要形式。",
+      "C": "错误，插入属于Indel，不是经典单核苷酸置换型SNP。",
+      "D": "错误，重排是大片段染色质结构变异。",
+      "E": "错误，易位是染色体片段级结构畸变。"
+    }
+  },
+  {
+    "id": "A44",
+    "type": "A",
+    "num": "44",
+    "q": "基因治疗是以核酸药物的转移为基础，所导入的遗传物质不包括",
+    "options": {
+      "A": "与缺陷基因对应的正常基因",
+      "B": "反义RNA",
+      "C": "与缺陷基因无关的治疗基因",
+      "D": "在体内表达具有特异功能蛋白质的同源基因",
+      "E": "不含治疗基因的逆转录病毒载体"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "基因治疗导入物质"
+    ],
+    "explanations": {
+      "A": "错误（包括），用于单基因病基因添加或替换。",
+      "B": "错误（包括），用于基因失活（沉默过度表达的致病基因）。",
+      "C": "错误（包括），如肿瘤治疗中导入自杀基因、细胞因子基因或CAR基因。",
+      "D": "错误（包括），导入功能性同源基因替代或增强体内功能。",
+      "E": "正确（本题选不包括）。「不含治疗基因的空病毒载体」里面没有装任何治疗性核酸药物，打进体内只剩免疫反应风险而无任何治疗作用（详见A2-27杰西悲剧案例）！"
+    }
+  },
+  {
+    "id": "A45",
+    "type": "A",
+    "num": "45",
+    "q": "在现有条件下，基因治疗可以选择的靶细胞包括",
+    "options": {
+      "A": "精子",
+      "B": "卵子",
+      "C": "胚胎细胞",
+      "D": "淋巴细胞",
+      "E": "受精卵"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "基因治疗靶细胞",
+      "体细胞基因治疗"
+    ],
+    "explanations": {
+      "A": "错误，精子属于生殖细胞，严禁用于人类基因治疗。",
+      "B": "错误，卵子属于生殖细胞，严禁用于人类基因治疗。",
+      "C": "错误，人类胚胎细胞涉及可遗传生殖系改造，严禁用于临床基因治疗。",
+      "D": "正确。现有伦理和法规只允许「体细胞基因治疗」——选项里唯一属于体细胞的就是「淋巴细胞」（如首例ADA-SCID治疗和CAR-T疗法均以T淋巴细胞为靶细胞）！",
+      "E": "错误，受精卵属于生殖系细胞，严禁临床基因治疗。"
+    }
+  },
+  {
+    "id": "A46",
+    "type": "A",
+    "num": "46",
+    "q": "基因治疗中选择合适的载体后需要使用相应的基因转移方式，其中属于物理方法的是",
+    "options": {
+      "A": "显微注射法",
+      "B": "直接注射",
+      "C": "受体介导",
+      "D": "脂质体法",
+      "E": "DNA-磷酸钙共沉淀法"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "基因转移物理方法"
+    ],
+    "explanations": {
+      "A": "正确。显微注射法（用玻璃微针在显微镜下直接扎进细胞核注入DNA，以及电穿孔、基因枪）是典型的「物理方法」。",
+      "B": "错误，相比直接注射裸DNA，显微注射法是最经典的细胞级物理导入法标准答案。",
+      "C": "错误，受体介导内吞属于化学/生物学偶联靶向法。",
+      "D": "错误，脂质体法属于「化学方法」。",
+      "E": "错误，DNA-磷酸钙共沉淀法属于「化学方法」。"
+    }
+  },
+  {
+    "id": "A47",
+    "type": "A",
+    "num": "47",
+    "q": "基因治疗中选择合适的载体后需要使用相应的基因转移方式，其中属于化学方法的是",
+    "options": {
+      "A": "电穿孔法",
+      "B": "显微注射法",
+      "C": "脂质体法",
+      "D": "颗粒轰击法",
+      "E": "逆转录病毒载体"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "基因转移化学方法"
+    ],
+    "explanations": {
+      "A": "错误，电穿孔法用高压电脉冲打孔，属于物理方法。",
+      "B": "错误，显微注射法属于物理方法。",
+      "C": "正确。脂质体法（阳离子脂质体与负电DNA形成脂质复合物膜融合进细胞）与磷酸钙共沉淀法是两大经典「化学方法」！（mRNA疫苗也正是用脂质纳米颗粒LNP递送的）。",
+      "D": "错误，颗粒轰击法（基因枪）属于物理方法。",
+      "E": "错误，逆转录病毒载体属于「生物学方法」。"
+    }
+  },
+  {
+    "id": "A48",
+    "type": "A",
+    "num": "48",
+    "q": "目前有多种病毒的载体可作为基因治疗的载体，其中逆转录病毒是用得最多的，是因为其具有较多优点，但不包括",
+    "options": {
+      "A": "宿主细胞类型广泛",
+      "B": "能整合入细胞基因组，使外源基因长期稳定表达",
+      "C": "对感染细胞毒性较小",
+      "D": "只能感染分裂期细胞",
+      "E": "基因转移效率高"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "逆转录病毒载体优缺点"
+    ],
+    "explanations": {
+      "A": "错误（是优点），宿主细胞范围较广泛。",
+      "B": "错误（是优点），整合入染色体实现长期稳定表达是其最大王牌优点。",
+      "C": "错误（是优点），改造后无复制毒力，对靶细胞毒性小。",
+      "D": "正确（这是「缺点」，不是优点！）。经典γ-逆转录病毒必须在细胞有丝分裂核膜解体时才能进入细胞核整合，因此「只能感染分裂期细胞」，对神经元、心肌细胞等不分裂的终末细胞无能为力！",
+      "E": "错误（是优点），病毒介导转移效率很高。"
+    }
+  },
+  {
+    "id": "A49",
+    "type": "A",
+    "num": "49",
+    "q": "尽管不同的基因治疗方案其治疗程序也不尽相同，但基本程序大同小异，不属于基因治疗程序的是",
+    "options": {
+      "A": "治疗靶点基因的选择",
+      "B": "核酸药物的制备及传递",
+      "C": "靶细胞选择",
+      "D": "基因表达及治疗效果检测",
+      "E": "动物模型试验"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "基因治疗基本程序"
+    ],
+    "explanations": {
+      "A": "错误（属于），第一步就是选准治疗靶基因。",
+      "B": "错误（属于），制备核酸药物及选择载体传递系统是核心步骤。",
+      "C": "错误（属于），选择合适体细胞靶细胞（如造血干细胞、T细胞）。",
+      "D": "错误（属于），导入后必须检测基因整合、表达及临床疗效安全性。",
+      "E": "正确（本题选不属于）。教材归纳的基因治疗6步基本程序为：①选择靶点基因→②选择靶细胞→③核酸药物制备→④核酸药物传递→⑤基因表达及疗效检测→⑥临床试验申请审批；「动物模型试验」属于临床前基础研究，未单列为临床基因治疗程序步骤（见简答题第4题）。"
+    }
+  },
+  {
+    "id": "A50",
+    "type": "A",
+    "num": "50",
+    "q": "基因治疗临床研究存在的主要问题之一就是技术性问题，但不包括",
+    "options": {
+      "A": "严格保护患者隐私",
+      "B": "治疗性基因的可控性",
+      "C": "治疗性基因的长期稳定表达",
+      "D": "治疗性基因的转移效率",
+      "E": "疾病发病机制的研究"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "基因治疗技术问题与伦理问题"
+    ],
+    "explanations": {
+      "A": "正确（本题选不属于技术性问题）。「严格保护患者隐私」属于医学「伦理与社会法律问题」，不是实验技术问题！",
+      "B": "错误（属于技术性问题），如何精确开关控制外源基因表达量是重大技术难题。",
+      "C": "错误（属于技术性问题），如何避免基因沉默实现长期稳定表达是技术难题。",
+      "D": "错误（属于技术性问题），提高体内靶向转染/感染效率是核心技术瓶颈。",
+      "E": "错误（属于技术/科学基础问题），摸清疾病分子机制是选准靶点的技术前提。"
+    }
+  },
+  {
+    "id": "A2_1",
+    "type": "A",
+    "num": "A2-1",
+    "q": "患者，女，21岁，出现会阴溃疡症状3天，双侧大阴唇有多处触痛和水疱性病变，双侧腹股沟淋巴结中度触痛，初步诊断为单纯疱疹病毒（HSV）感染。医生从溃疡处用棉拭子取样送检。请问对该样品进行快速基因检测的首选方法是",
+    "options": {
+      "A": "PCR",
+      "B": "DNA测序",
+      "C": "反向斑点杂交",
+      "D": "变性高效液相色谱",
+      "E": "Southern印迹"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "病原体基因诊断",
+      "PCR"
+    ],
+    "explanations": {
+      "A": "正确。棉拭子采样病毒量少且要求「快速」明确有没有HSV感染，PCR灵敏度极高、1～2小时出结果，是病原体快速基因检测绝对首选！",
+      "B": "错误，DNA测序耗时较长、成本高，不作常规病原体初筛首选。",
+      "C": "错误，反向斑点杂交主要用于同时检测多种已知点突变。",
+      "D": "错误，DHPLC用于筛查点突变/SNP，不用于快速病原体检测。",
+      "E": "错误，Southern印迹需大量DNA且耗时几天，不适合临床快速检测。"
+    }
+  },
+  {
+    "id": "A2_2",
+    "type": "A",
+    "num": "A2-2",
+    "q": "世界卫生组织面临埃博拉病毒、寨卡病毒、流感病毒、中东呼吸综合征病毒等挑战。提早诊断的关键是在病毒还处于潜伏期时直接检测病毒核酸。下列哪种是检测病毒核酸最快速有效的方法",
+    "options": {
+      "A": "反向点杂交",
+      "B": "荧光定量PCR",
+      "C": "Southern印迹",
+      "D": "Northern印迹",
+      "E": "基因测序技术"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "荧光定量PCR",
+      "病毒核酸检测"
+    ],
+    "explanations": {
+      "A": "错误，反向点杂交灵敏度和速度不如荧光定量PCR。",
+      "B": "正确。潜伏期病毒载量极低，荧光定量PCR（RT-qPCR）闭管实时监测、防污染、灵敏度极高且1～2小时即可定性+定量出报告，是全球传染病防控（如新冠、流感、埃博拉）检测病毒核酸的金标准首选！",
+      "C": "错误，Southern印迹测DNA，耗时久、灵敏度低。",
+      "D": "错误，Northern印迹需大量RNA、操作繁琐，不适合临床潜伏期快速筛查。",
+      "E": "错误，测序成本高、耗时长，常用于毒株溯源变异分析而非大规模快速初筛。"
+    }
+  },
+  {
+    "id": "A2_3",
+    "type": "A",
+    "num": "A2-3",
+    "q": "α地中海贫血主要是由于α珠蛋白基因缺失，使α珠蛋白链的合成受到抑制而引起的溶血性贫血。对这种α珠蛋白基因缺失进行快速检测的首选方法是",
+    "options": {
+      "A": "Northern印迹",
+      "B": "PCR",
+      "C": "反向斑点杂交",
+      "D": "变性高效液相色谱",
+      "E": "DNA指纹技术"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "α地中海贫血",
+      "Gap-PCR"
+    ],
+    "explanations": {
+      "A": "错误，Northern印迹检测mRNA，不用于快速检测基因大片段缺失。",
+      "B": "正确。α-地中海贫血最常见是大片段基因缺失（如东南亚型--SEA、右侧缺失-α3.7等），临床上用跨越缺失断裂点的「跨越断裂点PCR（Gap-PCR）」即可快速准确检出！",
+      "C": "错误，反向斑点杂交（RDB）最适合检测「点突变」（如β-地中海贫血）。",
+      "D": "错误，DHPLC适合检测单碱基点突变/小indel，不适合大片段基因缺失。",
+      "E": "错误，DNA指纹技术用于法医个体识别和亲子鉴定。"
+    }
+  },
+  {
+    "id": "A2_4",
+    "type": "A",
+    "num": "A2-4",
+    "q": "α-珠蛋白生成障碍性贫血主要是由于α-珠蛋白基因缺失引起的溶血性贫血。基于当前基因治疗的现状与进展，对该疾病患者进行基因治疗的临床试验策略是",
+    "options": {
+      "A": "基因矫正",
+      "B": "基因替换",
+      "C": "基因添加",
+      "D": "基因失活",
+      "E": "基因敲除"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "基因治疗策略",
+      "基因添加"
+    ],
+    "explanations": {
+      "A": "错误，整个α珠蛋白基因都「缺失」了，不是改一两个错别字（基因矫正）能解决的。",
+      "B": "错误，同源重组原位基因替换在人体内效率太低，目前临床上极少采用。",
+      "C": "正确。抓审题关键词「基于当前基因治疗的现状与进展」（现实最常用策略）→ 直接用慢病毒载体把正常α珠蛋白基因「添加（增补）」进患者造血干细胞即可补偿造血功能！",
+      "D": "错误，患者是基因缺失（少了），不是过度表达（多了），不能用基因失活。",
+      "E": "错误，不能对已经缺失的基因再敲除。"
+    }
+  },
+  {
+    "id": "A2_5",
+    "type": "A",
+    "num": "A2-5",
+    "q": "α-珠蛋白生成障碍性贫血主要是由于α-珠蛋白基因缺失引起的溶血性贫血。如果研究人员拟采用基因增补策略对该疾病患者进行基因治疗实验研究，则应首选下述哪类细胞作为靶细胞",
+    "options": {
+      "A": "生殖细胞",
+      "B": "造血干细胞",
+      "C": "肌细胞",
+      "D": "成纤维细胞",
+      "E": "肝细胞"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "造血干细胞",
+      "地中海贫血基因治疗"
+    ],
+    "explanations": {
+      "A": "错误，严禁使用生殖细胞进行基因治疗。",
+      "B": "正确。血红蛋白是在骨髓红系造血细胞中合成的，而「造血干细胞」具有终身自我更新和分化成红细胞的能力，回输后即可一劳永逸持续制造正常红细胞！",
+      "C": "错误，肌细胞不能分化产生红细胞，也不合成血红蛋白。",
+      "D": "错误，成纤维细胞不是造血细胞。",
+      "E": "错误，成人肝脏不负责常规红细胞生成。"
+    }
+  },
+  {
+    "id": "A2_6",
+    "type": "A",
+    "num": "A2-6",
+    "q": "β-珠蛋白生成障碍性贫血是我国华南地区最常见的常染色体隐性遗传性血液病之一，国际上已报道约170种β-珠蛋白基因突变体，我国也已发现20多种突变体。在临床上，如果要对患者进行β-珠蛋白基因多个突变位点的检测，首选的方法是",
+    "options": {
+      "A": "Western blot",
+      "B": "Northern印迹",
+      "C": "反向斑点杂交",
+      "D": "荧光原位杂交",
+      "E": "PCR-RFLP"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "反向斑点杂交",
+      "β地中海贫血"
+    ],
+    "explanations": {
+      "A": "错误，Western blot检测蛋白质，无法定位多种基因点突变。",
+      "B": "错误，Northern印迹测RNA，无法同时鉴定20多种点突变。",
+      "C": "正确！对比α和β地贫检测必背：α地贫大片段缺失→Gap-PCR；β地贫有20多种常见点突变→「反向斑点杂交（RDB）」（把20多种突变探针全点在一张膜条上，一次杂交全部筛出）！",
+      "D": "错误，FISH用于染色体大片段缺失/易位定位，看不出单碱基点突变。",
+      "E": "错误，大多数β-地贫点突变并不改变限制酶切点，不能用PCR-RFLP。"
+    }
+  },
+  {
+    "id": "A2_7",
+    "type": "A",
+    "num": "A2-7",
+    "q": "表皮生长因子受体（EGFR）19号外显子突变患者的治疗顺序是先靶向治疗后化疗，21号外显子突变患者的治疗顺序是先化疗后靶向治疗。对于非小细胞肺癌患者，有必要检测EGFR外显子突变，这体现了基因诊断的哪方面临床意义",
+    "options": {
+      "A": "操作简单",
+      "B": "早期确切诊断",
+      "C": "分期分型",
+      "D": "疗效监测",
+      "E": "适用范围广"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "基因诊断临床意义",
+      "分子分型"
+    ],
+    "explanations": {
+      "A": "错误，操作简单不是临床意义。",
+      "B": "错误，患者已经确诊为非小细胞肺癌，查19还是21外显子突变是为了细分亚型选治疗方案，不是初次诊断。",
+      "C": "正确。根据不同外显子突变把同一种肺癌细分成不同「分子亚型（分期分型）」，从而决定先靶向还是先化疗的精准治疗方案！",
+      "D": "错误，这是治疗前的分子分型选药，不是治疗后的疗效监测。",
+      "E": "错误，适用范围广不是题干强调的临床意义。"
+    }
+  },
+  {
+    "id": "A2_8",
+    "type": "A",
+    "num": "A2-8",
+    "q": "β-珠蛋白生成障碍性贫血是由于β-珠蛋白基因突变导致的遗传性溶血性贫血。基于当前基因治疗的现状与进展，若对该疾病患者进行基因治疗，选择哪种策略最为合适",
+    "options": {
+      "A": "基因矫正",
+      "B": "基因替换",
+      "C": "基因添加",
+      "D": "基因失活",
+      "E": "基因敲除"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "基因添加",
+      "现状与理想对比"
+    ],
+    "explanations": {
+      "A": "错误，基因矫正是最「理想」的策略（见下一题A2-9！），但当前技术最成熟最合适临床开展的是基因添加。",
+      "B": "错误，基因替换目前体内同源重组效率过低。",
+      "C": "正确！这两道连环题（A2-8和A2-9）超经典：问「基于当前现状最合适/最常用」→ 选「基因添加（C）」；问「最为理想」→ 选「基因矫正（A）」！",
+      "D": "错误，β地贫是功能缺失病，不是基因过表达病。",
+      "E": "错误，敲除β珠蛋白基因只会加重贫血（注：敲除BCL11A重激活HbF虽是前沿策略，但本题考的是基础经典策略区分）。"
+    }
+  },
+  {
+    "id": "A2_9",
+    "type": "A",
+    "num": "A2-9",
+    "q": "β-珠蛋白生成障碍性贫血是由于β-珠蛋白基因点突变导致β-珠蛋白缺失（β⁰）或合成不足（β⁺）的遗传性溶血性贫血。若对该疾病患者进行基因治疗，下述哪种策略是最为理想的",
+    "options": {
+      "A": "基因矫正",
+      "B": "基因替换",
+      "C": "基因添加",
+      "D": "基因失活",
+      "E": "基因敲除"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "基因矫正",
+      "现状与理想对比"
+    ],
+    "explanations": {
+      "A": "正确！β-地贫主要是「点突变」，理论上「最为理想」的策略就是直接把出错的那1个碱基原位改回正常、完全保留天然调控序列——即「基因矫正」！",
+      "B": "错误，点突变只需精准改错碱基（基因矫正），无需整段替换。",
+      "C": "错误，基因添加是当前最常用的现实妥协策略，存在随机整合插入突变风险，不如原位基因矫正理想。",
+      "D": "错误，功能缺失病不能用基因失活。",
+      "E": "错误，不能直接敲除缺陷β基因来治本。"
+    }
+  },
+  {
+    "id": "A2_10",
+    "type": "A",
+    "num": "A2-10",
+    "q": "β-珠蛋白生成障碍性贫血是我国华南地区最常见的常染色体隐性遗传性血液病之一。如果研究人员拟采用基因增补策略对该疾病患者进行基因治疗实验研究，则应首选下述哪类细胞作为靶细胞",
+    "options": {
+      "A": "生殖细胞",
+      "B": "造血干细胞",
+      "C": "肌细胞",
+      "D": "成纤维细胞",
+      "E": "肝细胞"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "造血干细胞"
+    ],
+    "explanations": {
+      "A": "错误，严禁用于人类生殖细胞。",
+      "B": "正确。与α-地贫同理，β-地贫也是红系血红蛋白病，首选能自我更新并分化为红细胞的「造血干细胞」作靶细胞。",
+      "C": "错误，肌细胞不能造血。",
+      "D": "错误，成纤维细胞不能分化为红细胞。",
+      "E": "错误，成人肝细胞不产生红细胞。"
+    }
+  },
+  {
+    "id": "A2_11",
+    "type": "A",
+    "num": "A2-11",
+    "q": "β-珠蛋白生成障碍性贫血主要是由于β-珠蛋白不同类型的点突变所致，但这些点突变往往不涉及限制性酶切位点的改变，所以下列哪个方法不适合检测β-珠蛋白生成障碍性贫血症",
+    "options": {
+      "A": "PCR-ASO",
+      "B": "AS-PCR",
+      "C": "DNA直接测序",
+      "D": "反向印迹杂交",
+      "E": "PCR-RFLP"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "PCR-RFLP局限性",
+      "β地中海贫血"
+    ],
+    "explanations": {
+      "A": "错误（适合），PCR-ASO靠等位基因特异性探针杂交，不需要酶切位点改变。",
+      "B": "错误（适合），AS-PCR把突变碱基设计在引物3'端，不需要酶切位点改变。",
+      "C": "错误（适合），DNA直接测序能检出任何点突变。",
+      "D": "错误（适合），反向斑点杂交正是β-地贫临床多突变检测首选。",
+      "E": "正确（不适合）！RFLP（限制性片段长度多态性）发挥作用的前提是「突变恰好制造出或破坏了一个限制酶切位点」；题干已明确说这些点突变「不涉及限制性酶切位点改变」，所以PCR-RFLP完全测不出来！"
+    }
+  },
+  {
+    "id": "A2_12",
+    "type": "A",
+    "num": "A2-12",
+    "q": "血友病是一种遗传性凝血功能障碍的血液疾病，根据致病基因不同可分为甲、乙、丙3种类型。某患者通过常规检测后怀疑是凝血因子Ⅷ基因突变引起凝血因子缺乏，该患者后续进行基因诊断，最快速准确的方法是",
+    "options": {
+      "A": "PCR",
+      "B": "FISH",
+      "C": "反向杂交",
+      "D": "RFLP",
+      "E": "免疫印迹"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "血友病基因诊断",
+      "PCR"
+    ],
+    "explanations": {
+      "A": "正确。血友病甲（凝血因子Ⅷ缺乏）常见内含子22倒位、缺失或点突变，基于PCR的技术（如长距离PCR/LD-PCR、PCR结合测序）是临床最快速准确的基因诊断基础方法。",
+      "B": "错误，FISH无法检出基因内部的倒位或点突变。",
+      "C": "错误，血友病突变谱极度分散异质，反向杂交难以覆盖。",
+      "D": "错误，RFLP属于间接连锁分析或仅限特定酶切位点，耗时长且有局限。",
+      "E": "错误，免疫印迹（Western blot）测蛋白质，不属于基因诊断。"
+    }
+  },
+  {
+    "id": "A2_13",
+    "type": "A",
+    "num": "A2-13",
+    "q": "苯丙酮尿症绝大多数是由于苯丙氨酸羟化酶基因点突变（多为错义突变），导致肝脏苯丙氨酸羟化酶缺乏而产生的先天性代谢缺陷病。在临床上，如果要采用基因诊断技术对苯丙氨酸羟化酶基因的点突变进行检测，选择下述哪种方法较为合适",
+    "options": {
+      "A": "Southern印迹",
+      "B": "Northern印迹",
+      "C": "ASO分子杂交",
+      "D": "反向点杂交",
+      "E": "DNA指纹技术"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "苯丙酮尿症",
+      "ASO分子杂交"
+    ],
+    "explanations": {
+      "A": "错误，常规Southern印迹看不出单碱基错义点突变。",
+      "B": "错误，Northern印迹检测mRNA丰度（且需肝活检取RNA），不适合检出点突变。",
+      "C": "正确。等位基因特异性寡核苷酸探针（ASO）对单碱基错配极其敏感（差1个碱基就洗掉了），是检测苯丙酮尿症（PKU）等单基因病已知点突变的经典合适方法。",
+      "D": "错误，反向点杂交更强调「同时检测几十种已知突变」（如A2-6题β-地贫），本题原书标答指定为经典ASO分子杂交（C）。",
+      "E": "错误，DNA指纹用于个体识别和亲子鉴定。"
+    }
+  },
+  {
+    "id": "A2_14",
+    "type": "A",
+    "num": "A2-14",
+    "q": "苯丙酮尿症绝大多数是由于苯丙氨酸羟化酶基因点突变导致肝脏酶缺乏。基于当前基因治疗的现状与进展，若对该疾病患者进行基因治疗，选择哪种策略最为合适",
+    "options": {
+      "A": "基因矫正",
+      "B": "基因替换",
+      "C": "基因添加",
+      "D": "基因失活",
+      "E": "基因敲除"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "基因添加",
+      "苯丙酮尿症"
+    ],
+    "explanations": {
+      "A": "错误，基因矫正是最理想但目前临床转化难度较大的策略。",
+      "B": "错误，原位同源重组替换目前体内效率太低。",
+      "C": "正确。再次遇到关键词「基于当前基因治疗的现状与进展」→ 选目前临床最成熟的「基因添加（基因增补）」（如用AAV载体把正常PAH基因导入肝细胞表达正常酶）！",
+      "D": "错误，PKU是酶缺乏病，不能用基因失活。",
+      "E": "错误，PKU不能用基因敲除治疗。"
+    }
+  },
+  {
+    "id": "A2_15",
+    "type": "A",
+    "num": "A2-15",
+    "q": "腺苷酸脱氨酶缺乏症（ADA-SCID）是因ADA基因突变导致免疫细胞分化增殖障碍的常染色体隐性遗传病。若对该疾病患者进行基因治疗，下述哪种策略是最为理想的",
+    "options": {
+      "A": "基因矫正",
+      "B": "基因替换",
+      "C": "基因添加",
+      "D": "基因失活",
+      "E": "基因敲除"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "基因矫正",
+      "ADA-SCID"
+    ],
+    "explanations": {
+      "A": "正确！抓关键词「最为理想的」→ 把致病基因突变碱基精准修回正常、保留天然基因表达调控的「基因矫正」是最为理想的策略！",
+      "B": "错误，基因替换需替换整段基因，对点突变而言基因矫正最为精准理想。",
+      "C": "错误，基因添加是当前最常用的现实策略（有随机整合风险），不如原位基因矫正理想。",
+      "D": "错误，ADA缺乏症是功能丧失病，不能用基因失活。",
+      "E": "错误，不能用基因敲除。"
+    }
+  },
+  {
+    "id": "A2_16",
+    "type": "A",
+    "num": "A2-16",
+    "q": "腺苷酸脱氨酶缺乏症（ADA-SCID）导致严重联合免疫功能低下。如果研究人员拟采用基因增补策略对该疾病患者进行基因治疗实验研究，则应首选下述哪类细胞作为靶细胞",
+    "options": {
+      "A": "造血干细胞",
+      "B": "淋巴细胞",
+      "C": "肌细胞",
+      "D": "成纤维细胞",
+      "E": "肝细胞"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "ADA-SCID",
+      "靶细胞选择"
+    ],
+    "explanations": {
+      "A": "提示：现代临床更倾向用造血干细胞实现永久治愈，但本教材结合1990年首例经典ADA-SCID基因治疗方案（见下一题A2-17）及B7题，均将「淋巴细胞（B）」作为ADA缺乏症的标答靶细胞。",
+      "B": "正确（原书标答）。1990年人类历史上第一例获批的ADA-SCID基因治疗就是分离患儿外周血T淋巴细胞，体外导入正常ADA基因扩增后回输（操作比造血干细胞更成熟安全）。",
+      "C": "错误，肌细胞不是免疫细胞。",
+      "D": "错误，成纤维细胞不参与免疫应答。",
+      "E": "错误，肝细胞不参与免疫细胞分化。"
+    }
+  },
+  {
+    "id": "A2_17",
+    "type": "A",
+    "num": "A2-17",
+    "q": "1990年9月，一位4岁携带ADA单基因缺陷的小女孩接受了世界上第一例基因治疗：使用逆转录病毒携带正常ADA基因片段，转染体外培养的患儿自身T淋巴细胞，使ADA基因表达后再输回患儿体内，患儿免疫功能明显改善。该基因治疗采用的是哪种策略",
+    "options": {
+      "A": "基因矫正",
+      "B": "基因替换",
+      "C": "基因添加",
+      "D": "基因失活",
+      "E": "基因敲除"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "基因添加",
+      "首例基因治疗"
+    ],
+    "explanations": {
+      "A": "错误，并未修改细胞内原有的突变ADA碱基。",
+      "B": "错误，逆转录病毒是随机整合，并非原位替换。",
+      "C": "正确。保留原有突变基因不动，通过逆转录病毒额外塞进一份正常ADA基因来补偿酶活性，正是经典的「基因添加（基因增补）」策略！",
+      "D": "错误，这是补充正常基因，不是抑制表达。",
+      "E": "错误，并未敲除任何基因。"
+    }
+  },
+  {
+    "id": "A2_18",
+    "type": "A",
+    "num": "A2-18",
+    "q": "1990年9月，美国医生安德森·W实施世界首例ADA-SCID基因治疗，将正常ADA基因片段导入体外培养的患儿自身T淋巴细胞后回输，患儿免疫功能明显改善。在该基因治疗方案中，最有可能采用的基因治疗载体是哪种",
+    "options": {
+      "A": "腺病毒载体",
+      "B": "腺相关病毒载体",
+      "C": "单纯疱疹病毒载体",
+      "D": "逆转录病毒载体",
+      "E": "HIV载体"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "逆转录病毒载体",
+      "首例基因治疗"
+    ],
+    "explanations": {
+      "A": "错误，腺病毒不整合进染色体，T细胞体外扩增时很快丢失。",
+      "B": "错误，1990年首例试验尚未采用AAV载体。",
+      "C": "错误，HSV载体主要用于神经系统。",
+      "D": "正确。题干中其实都直接剧透了——1990年首例ADA-SCID基因治疗采用的就是能整合进分裂期T细胞染色体的「逆转录病毒载体」！",
+      "E": "错误，HIV改造的慢病毒载体是后来才发展起来的。"
+    }
+  },
+  {
+    "id": "A2_19",
+    "type": "A",
+    "num": "A2-19",
+    "q": "EGFR突变型肺腺癌患者采用EGFR-TKI靶向治疗效果良好，其EGFR基因突变90%表现为第19外显子缺失和第20外显子（注：临床常见为第21外显子L858R）点突变。若对此类患者的EGFR基因进行检测确定是否进行靶向治疗，应选择下述哪种方法为佳",
+    "options": {
+      "A": "基因芯片技术",
+      "B": "Southern印迹",
+      "C": "Northern印迹",
+      "D": "ASO分子杂交",
+      "E": "ARMS-PCR"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "ARMS-PCR",
+      "肿瘤伴随诊断"
+    ],
+    "explanations": {
+      "A": "错误，基因芯片成本高、灵敏度对低丰度肿瘤组织（混有大量正常细胞）不如ARMS-PCR。",
+      "B": "错误，Southern印迹检不出低比例点突变。",
+      "C": "错误，Northern印迹测RNA丰度，不测EGFR热点突变。",
+      "D": "错误，ASO杂交灵敏度不够高，肿瘤穿刺样本里癌细胞比例低时容易漏检。",
+      "E": "正确！ARMS-PCR（扩增受阻突变体系PCR，即等位基因特异性PCR结合荧光定量TaqMan探针）专门针对已知热点突变，灵敏度高达1%（在99%正常细胞背景里也能揪出1%突变癌细胞），是目前临床肺癌EGFR突变检测最经典的伴随诊断方法（见简答题第2题原文）！"
+    }
+  },
+  {
+    "id": "A2_20",
+    "type": "A",
+    "num": "A2-20",
+    "q": "2013年5月，安吉丽娜·朱莉因家族有乳腺癌病史，经检测发现BRCA基因突变而预防性切除双侧乳腺，将患乳腺癌风险由87%降至5%。朱莉这种通过检测基因突变预测患癌风险的做法，体现了基因诊断哪方面的临床意义",
+    "options": {
+      "A": "确定个体对疾病的易感性",
+      "B": "早期诊断",
+      "C": "疾病的分期分型",
+      "D": "疗效监测",
+      "E": "预后判断"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "基因诊断临床意义",
+      "疾病易感性"
+    ],
+    "explanations": {
+      "A": "正确。朱莉当时是「完全健康的未患病者」，查BRCA1突变并不是诊断她已经得了癌，而是「确定她未来患乳腺癌的遗传易感性（高风险）」从而采取预防干预！",
+      "B": "错误，她此时尚未发生癌变，不属于疾病早期诊断。",
+      "C": "错误，尚未患病，谈不上疾病分期分型。",
+      "D": "错误，未接受肿瘤治疗，不属于疗效监测。",
+      "E": "错误，尚未患病，不属于预后判断。"
+    }
+  },
+  {
+    "id": "A2_21",
+    "type": "A",
+    "num": "A2-21",
+    "q": "某患者平时身体健康，最近出现两次不明原因晕厥，心电图偶见早搏，医生怀疑长QT间期综合征（有15种亚型，不同亚型治疗方法和风险不同）。最终通过基因检测确诊为长QT间期综合征1型，口服美托洛尔稳定了病情。这个案例说明了",
+    "options": {
+      "A": "基因检测是以DNA为材料",
+      "B": "基因诊断适用于遗传性疾病",
+      "C": "基因诊断有助于疾病的预后判断",
+      "D": "基因诊断有助于疾病的早期分期分型",
+      "E": "致病基因结构不确定"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "基因诊断临床意义",
+      "分子分型"
+    ],
+    "explanations": {
+      "A": "错误，这只是常识，未切中题干“15种亚型→确诊1型→针对性用药”的核心。",
+      "B": "错误，过于笼统，未点出精准分型指导选药的关键。",
+      "C": "错误，题干重点在于区分15种亚型以选对药物美托洛尔，而不是预后判断。",
+      "D": "正确。在发生致命猝死之前，通过基因检测明确了「15种亚型中的1型」，精准指导β受体阻滞剂用药，完美体现了基因诊断「早期分期分型」的临床价值！",
+      "E": "错误，能做基因检测确诊1型恰恰说明致病基因结构非常明确。"
+    }
+  },
+  {
+    "id": "A2_22",
+    "type": "A",
+    "num": "A2-22",
+    "q": "2018年湖南长沙一位“13号染色体长臂缺失综合征”患儿的母亲，产前曾做无创基因检测（NIPT），但未能起到筛查作用，最终生出带生理缺陷的婴儿。这起事件表明了",
+    "options": {
+      "A": "基因检测不准确",
+      "B": "基因检测可以代替其他检测方式",
+      "C": "被检基因的变化与该患儿疾病的发生有直接因果关系",
+      "D": "13号染色体长臂缺失综合征的发病机制不清楚",
+      "E": "有效、准确、全面的产前检查应该是“传统产检+基因筛查+高风险人群产前诊断”模式"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "无创产前基因检测",
+      "产前筛查与诊断"
+    ],
+    "explanations": {
+      "A": "错误，常规NIPT主要针对21、18、13三体等染色体「数目异常」，对染色体局部微小片段缺失存在检测局限，不能一竿子打翻说基因检测不准确。",
+      "B": "错误，恰恰相反，该事件警示无创基因筛查「绝不能替代」B超排畸和羊水穿刺核型/芯片等产前诊断！",
+      "C": "错误，未点出本案例对产前检查体系的核心启示。",
+      "D": "错误，13q缺失综合征的染色体病因非常明确。",
+      "E": "正确。任何单一筛查手段都有盲区，唯有「传统产检（超声/唐筛）+ 无创基因筛查 + 高风险人群介入性产前诊断（羊穿）」三道防线结合，才是科学全面的产前检查模式！"
+    }
+  },
+  {
+    "id": "A2_23",
+    "type": "A",
+    "num": "A2-23",
+    "q": "2017年美国FDA批准基因疗法Luxturna上市：以腺相关病毒（AAV）为载体，将正常的RPE65基因导入患者视网膜细胞内，产生正常功能蛋白改善视力，治疗莱伯先天性黑朦。这个案例说明",
+    "options": {
+      "A": "腺相关病毒为载体开展基因治疗非常安全",
+      "B": "莱伯先天性黑朦是多基因疾病",
+      "C": "Luxturna基因疗法采用的是基因添加策略",
+      "D": "RPE65基因的结构不明确",
+      "E": "莱伯先天性黑朦采用间接基因诊断"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "基因添加",
+      "Luxturna"
+    ],
+    "explanations": {
+      "A": "错误，虽然AAV安全性较好，但任何基因治疗载体都仍有潜在免疫反应等风险，不能绝对说“非常安全”，且本题核心考策略判断。",
+      "B": "错误，该病由RPE65单基因突变引起，属于单基因遗传病。",
+      "C": "正确。用AAV把「正常的RPE65基因」直接送进视网膜细胞表达正常蛋白以补偿缺陷（不去除原突变基因），正是典型的「基因添加（基因增补）」策略！",
+      "D": "错误，能直接合成导入正常RPE65基因说明其结构非常明确。",
+      "E": "错误，致病基因明确，可采用直接基因诊断。"
+    }
+  },
+  {
+    "id": "A2_24",
+    "type": "A",
+    "num": "A2-24",
+    "q": "某地司法鉴定中心开展入学亲子鉴定，证明孩子是父母亲生的，这体现了基因诊断在法医学亲子鉴定上的应用。现有条件下在亲子鉴定时肯定会用到的分子生物学技术是",
+    "options": {
+      "A": "分子杂交技术",
+      "B": "PCR技术",
+      "C": "RFLP分析",
+      "D": "DNA测序",
+      "E": "DNA芯片"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "亲子鉴定",
+      "STR-PCR"
+    ],
+    "explanations": {
+      "A": "错误，现代STR亲子鉴定已不需要传统的Southern分子杂交。",
+      "B": "正确。现代司法亲子鉴定标准流程是采集血痕/口腔拭子→提取DNA→多重荧光「PCR」扩增20个左右STR基因座→毛细管电泳比对，PCR技术是绝对必用的核心步骤！",
+      "C": "错误，RFLP是早年已被STR-PCR淘汰的旧方法。",
+      "D": "错误，常规STR亲子鉴定按片段长度分型，不需要DNA测序。",
+      "E": "错误，司法亲子鉴定常规使用STR-PCR毛细管电泳，而非DNA芯片。"
+    }
+  },
+  {
+    "id": "A2_25",
+    "type": "A",
+    "num": "A2-25",
+    "q": "2016年《Nature》报道中国率先将CRISPR-Cas9基因编辑技术用于转移性非小细胞肺癌临床试验：从患者体内分离出T细胞，用CRISPR-Cas9切除其中的PD-1基因，体外扩增后回输患者体内杀伤肿瘤。该临床试验方案的策略是",
+    "options": {
+      "A": "基因添加",
+      "B": "基因替换",
+      "C": "基因失活",
+      "D": "基因矫正",
+      "E": "基因敲除"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "基因敲除",
+      "CRISPR/Cas9",
+      "PD-1"
+    ],
+    "explanations": {
+      "A": "错误，没有往细胞里添加新基因。",
+      "B": "错误，没有用另一个基因替换PD-1。",
+      "C": "错误，基因失活多指RNAi/反义核酸在RNA水平沉默表达，而CRISPR-Cas9是直接在DNA水平把PD-1基因「切掉破坏」。",
+      "D": "错误，PD-1本身不是突变基因，而是T细胞上的免疫“刹车”分子，这里不是矫正突变而是故意拆掉刹车。",
+      "E": "正确！用CRISPR-Cas9直接「切除」T细胞基因组里的PD-1基因，属于标准的「基因敲除」策略！"
+    }
+  },
+  {
+    "id": "A2_26",
+    "type": "A",
+    "num": "A2-26",
+    "q": "2012年，6岁白血病女孩Emily成为全球首位接受CAR-T疗法的儿童患者：从患者血液提取T细胞，用灭活HIV载体（慢病毒）给T细胞装上能识别并攻击癌细胞的嵌合抗原受体（CAR）基因，扩增后回输体内，癌细胞完全消失。该临床试验方案的策略是",
+    "options": {
+      "A": "基因添加联合免疫治疗",
+      "B": "基因替换联合免疫治疗",
+      "C": "基因失活联合免疫治疗",
+      "D": "基因矫正联合免疫治疗",
+      "E": "基因敲除联合免疫治疗"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "CAR-T",
+      "基因添加"
+    ],
+    "explanations": {
+      "A": "正确！CAR-T相当于给患者自身的免疫T细胞「额外添加（安装）」了一个能精准瞄准白血病细胞的CAR雷达基因（基因添加），再放回体内靠免疫细胞消灭肿瘤（免疫治疗），即「基因添加联合免疫治疗」！",
+      "B": "错误，并未原位替换T细胞原有基因。",
+      "C": "错误，不是抑制基因表达。",
+      "D": "错误，不是纠正点突变。",
+      "E": "错误，经典CAR-T核心是额外导入CAR基因（添加），而非敲除基因。"
+    }
+  },
+  {
+    "id": "A2_27",
+    "type": "A",
+    "num": "A2-27",
+    "q": "1999年，18岁男孩Jesse Gelsinger（鸟氨酸氨甲酰基转移酶缺乏症患者）参加宾夕法尼亚大学基因治疗Ⅰ期临床试验，大剂量注射腺病毒载体当晚即高烧昏迷，数日后因多脏器衰竭去世。这个案例说明基因治疗存在的主要问题是",
+    "options": {
+      "A": "安全性问题",
+      "B": "稳定表达问题",
+      "C": "个体化治疗",
+      "D": "疾病发生机制",
+      "E": "优后原则问题"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "基因治疗安全性",
+      "腺病毒免疫风暴"
+    ],
+    "explanations": {
+      "A": "正确。这是基因治疗史上最著名的悲剧案例：大剂量腺病毒载体触发了致命的全身免疫细胞因子风暴导致患者死亡，敲响了基因治疗「安全性问题」（载体免疫毒性与插入致癌风险）的警钟！",
+      "B": "错误，患者当晚即发生急性免疫风暴死亡，与长期稳定表达无关。",
+      "C": "错误，核心教训是载体毒性导致的严重安全性事故。",
+      "D": "错误，OTC缺乏症发病机制非常明确。",
+      "E": "错误，直接暴露的是临床试验的安全性问题。"
+    }
+  },
+  {
+    "id": "B1",
+    "type": "A",
+    "subType": "B",
+    "num": "B1",
+    "groupLabel": "B型题（1～3题共用备选答案：A. DHPLC  B. DNA指纹技术  C. ASO分子杂交  D. 反向点杂交  E. DNA测序技术）",
+    "q": "用于法医个体识别的核心技术是",
+    "options": {
+      "A": "DHPLC",
+      "B": "DNA指纹技术",
+      "C": "ASO分子杂交",
+      "D": "反向点杂交",
+      "E": "DNA测序技术"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "DNA指纹技术"
+    ],
+    "explanations": {
+      "A": "错误，DHPLC用于快速筛查未知/已知点突变。",
+      "B": "正确。基于STR的DNA指纹技术是法医个体识别和亲子鉴定的核心技术。",
+      "C": "错误，ASO用于检测单个已知点突变。",
+      "D": "错误，反向点杂交用于同时检测多个已知点突变。",
+      "E": "错误，DNA测序是突变确诊金标准，非日常法医个体识别核心技术。"
+    }
+  },
+  {
+    "id": "B2",
+    "type": "A",
+    "subType": "B",
+    "num": "B2",
+    "groupLabel": "B型题（1～3题共用备选答案：A. DHPLC  B. DNA指纹技术  C. ASO分子杂交  D. 反向点杂交  E. DNA测序技术）",
+    "q": "最为直接和确切的检测基因突变的基因诊断方法是",
+    "options": {
+      "A": "DHPLC",
+      "B": "DNA指纹技术",
+      "C": "ASO分子杂交",
+      "D": "反向点杂交",
+      "E": "DNA测序技术"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "DNA测序"
+    ],
+    "explanations": {
+      "A": "错误，DHPLC只能筛查是否有突变，不能直接读出碱基变化。",
+      "B": "错误，DNA指纹用于个体识别。",
+      "C": "错误，ASO只能检测预先已知的特定点突变。",
+      "D": "错误，反向点杂交只能检测预设的已知突变。",
+      "E": "正确。DNA测序直接读取每一个碱基，是最直接、最确切的突变检测金标准。"
+    }
+  },
+  {
+    "id": "B3",
+    "type": "A",
+    "subType": "B",
+    "num": "B3",
+    "groupLabel": "B型题（1～3题共用备选答案：A. DHPLC  B. DNA指纹技术  C. ASO分子杂交  D. 反向点杂交  E. DNA测序技术）",
+    "q": "能够快速筛选发现新的未知突变位点的基因诊断技术是",
+    "options": {
+      "A": "DHPLC",
+      "B": "DNA指纹技术",
+      "C": "ASO分子杂交",
+      "D": "反向点杂交",
+      "E": "DNA测序技术"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "DHPLC"
+    ],
+    "explanations": {
+      "A": "正确。DHPLC不需要预先知道突变在哪里，只要PCR片段内任何位置出现未知新突变，复性后就会形成异源双链产生异常洗脱峰，非常适合高通量快速筛查未知新突变！",
+      "B": "错误，DNA指纹不用于筛查致病点突变。",
+      "C": "错误，ASO必须事先知道突变序列才能合成探针，无法发现未知突变。",
+      "D": "错误，反向点杂交只能测膜上点好的已知突变。",
+      "E": "错误，测序是确诊手段（对应第2题），快速筛查未知突变位点对应DHPLC（A）。"
+    }
+  },
+  {
+    "id": "B4",
+    "type": "A",
+    "subType": "B",
+    "num": "B4",
+    "groupLabel": "B型题（4～6题共用备选答案：A. DHPLC  B. DNA指纹技术  C. ASO分子杂交  D. 反向点杂交  E. Northern印迹）",
+    "q": "可以同时检测多个点突变的分子杂交技术是",
+    "options": {
+      "A": "DHPLC",
+      "B": "DNA指纹技术",
+      "C": "ASO分子杂交",
+      "D": "反向点杂交",
+      "E": "Northern印迹"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "反向点杂交"
+    ],
+    "explanations": {
+      "A": "错误，DHPLC是液相色谱技术，不是分子杂交技术。",
+      "B": "错误，DNA指纹用于个体识别。",
+      "C": "错误，传统正向ASO一次通常只测单个点突变（对应第5题）。",
+      "D": "正确。反向点杂交（RDB）把多种不同突变探针固定在同一张膜上，一次杂交即可同时检测多个已知点突变。",
+      "E": "错误，Northern印迹检测mRNA表达量与大小。"
+    }
+  },
+  {
+    "id": "B5",
+    "type": "A",
+    "subType": "B",
+    "num": "B5",
+    "groupLabel": "B型题（4～6题共用备选答案：A. DHPLC  B. DNA指纹技术  C. ASO分子杂交  D. 反向点杂交  E. Northern印迹）",
+    "q": "能有效检测单个点突变的分子杂交技术是",
+    "options": {
+      "A": "DHPLC",
+      "B": "DNA指纹技术",
+      "C": "ASO分子杂交",
+      "D": "反向点杂交",
+      "E": "Northern印迹"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "ASO分子杂交"
+    ],
+    "explanations": {
+      "A": "错误，DHPLC不是分子杂交技术。",
+      "B": "错误，DNA指纹不用于单点突变检测。",
+      "C": "正确。ASO（等位基因特异性寡核苷酸）分子杂交用一对野生型和突变型探针精准识别单个碱基点突变。",
+      "D": "错误，反向点杂交侧重同时检测多个点突变（第4题）。",
+      "E": "错误，Northern印迹不用于单碱基点突变检测。"
+    }
+  },
+  {
+    "id": "B6",
+    "type": "A",
+    "subType": "B",
+    "num": "B6",
+    "groupLabel": "B型题（4～6题共用备选答案：A. DHPLC  B. DNA指纹技术  C. ASO分子杂交  D. 反向点杂交  E. Northern印迹）",
+    "q": "能够快速筛选发现新的未知突变位点的基因诊断技术是",
+    "options": {
+      "A": "DHPLC",
+      "B": "DNA指纹技术",
+      "C": "ASO分子杂交",
+      "D": "反向点杂交",
+      "E": "Northern印迹"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "DHPLC"
+    ],
+    "explanations": {
+      "A": "正确。DHPLC无需预知突变位点，自动化高通量快速筛查新的未知突变位点。",
+      "B": "错误，DNA指纹用于个体识别。",
+      "C": "错误，ASO只能测已知点突变。",
+      "D": "错误，反向点杂交只能测已知点突变。",
+      "E": "错误，Northern印迹测RNA表达，不能筛查DNA未知点突变。"
+    }
+  },
+  {
+    "id": "B7",
+    "type": "A",
+    "subType": "B",
+    "num": "B7",
+    "groupLabel": "B型题（7～8题共用备选答案：A. 造血干细胞  B. 淋巴细胞  C. 肌细胞  D. 成纤维细胞  E. 肝细胞）",
+    "q": "腺苷酸脱氨酶缺乏症的基因治疗应选择的靶细胞是",
+    "options": {
+      "A": "造血干细胞",
+      "B": "淋巴细胞",
+      "C": "肌细胞",
+      "D": "成纤维细胞",
+      "E": "肝细胞"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "ADA-SCID",
+      "基因治疗靶细胞"
+    ],
+    "explanations": {
+      "A": "错误（按本教材配对，A对应第8题α-地贫，B对应第7题ADA缺乏症——历史首例ADA-SCID即采用T淋巴细胞）。",
+      "B": "正确。ADA缺乏症主要导致T/B淋巴细胞发育和免疫功能严重受损，1990年首例经典治疗即选用患儿自身「淋巴细胞」为靶细胞。",
+      "C": "错误，肌细胞与免疫缺陷无关。",
+      "D": "错误，成纤维细胞不是免疫效应细胞。",
+      "E": "错误，肝细胞不负责免疫功能。"
+    }
+  },
+  {
+    "id": "B8",
+    "type": "A",
+    "subType": "B",
+    "num": "B8",
+    "groupLabel": "B型题（7～8题共用备选答案：A. 造血干细胞  B. 淋巴细胞  C. 肌细胞  D. 成纤维细胞  E. 肝细胞）",
+    "q": "α-珠蛋白生成障碍性贫血的基因治疗应选择的靶细胞是",
+    "options": {
+      "A": "造血干细胞",
+      "B": "淋巴细胞",
+      "C": "肌细胞",
+      "D": "成纤维细胞",
+      "E": "肝细胞"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "α地中海贫血",
+      "造血干细胞"
+    ],
+    "explanations": {
+      "A": "正确。α-地贫累及红细胞血红蛋白合成，首选可自我更新并持续分化成红细胞的「造血干细胞」。",
+      "B": "错误，淋巴细胞不分化为红细胞，不合成血红蛋白。",
+      "C": "错误，肌细胞不造血。",
+      "D": "错误，成纤维细胞不造血。",
+      "E": "错误，肝细胞不生成成人红细胞。"
+    }
+  },
+  {
+    "id": "B9",
+    "type": "A",
+    "subType": "B",
+    "num": "B9",
+    "groupLabel": "B型题（9～11题共用备选答案：A. 基因矫正  B. 基因替换  C. 基因添加  D. 基因失活  E. 基因敲除）",
+    "q": "目前基因治疗最为常用的治疗策略是",
+    "options": {
+      "A": "基因矫正",
+      "B": "基因替换",
+      "C": "基因添加",
+      "D": "基因失活",
+      "E": "基因敲除"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "基因添加"
+    ],
+    "explanations": {
+      "A": "错误，基因矫正是最理想策略（对应第10题）。",
+      "B": "错误，基因替换体内效率低，目前很少用。",
+      "C": "正确。基因添加（基因增补）技术最成熟，是目前基因治疗最常用的策略。",
+      "D": "错误，基因失活针对过度表达类疾病（对应第11题）。",
+      "E": "错误，基因敲除临床总体应用仍少于基因添加。"
+    }
+  },
+  {
+    "id": "B10",
+    "type": "A",
+    "subType": "B",
+    "num": "B10",
+    "groupLabel": "B型题（9～11题共用备选答案：A. 基因矫正  B. 基因替换  C. 基因添加  D. 基因失活  E. 基因敲除）",
+    "q": "β-珠蛋白生成障碍性贫血的主要致病原因是β-珠蛋白基因点突变，对该疾病患者进行基因治疗，最为理想的治疗策略是",
+    "options": {
+      "A": "基因矫正",
+      "B": "基因替换",
+      "C": "基因添加",
+      "D": "基因失活",
+      "E": "基因敲除"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "基因矫正"
+    ],
+    "explanations": {
+      "A": "正确。针对点突变，「最为理想」的策略是把出错的单个碱基精准改对、保留正常部分——即「基因矫正」。",
+      "B": "错误，无需替换整段正常序列。",
+      "C": "错误，基因添加是当前最常用的策略，而非理论上最理想的策略。",
+      "D": "错误，功能缺失病不能用基因失活。",
+      "E": "错误，不能直接敲除缺陷β基因来根治。"
+    }
+  },
+  {
+    "id": "B11",
+    "type": "A",
+    "subType": "B",
+    "num": "B11",
+    "groupLabel": "B型题（9～11题共用备选答案：A. 基因矫正  B. 基因替换  C. 基因添加  D. 基因失活  E. 基因敲除）",
+    "q": "假定某疾病的致病原因是因为某个基因过度表达所导致，那么该病的治疗策略应是",
+    "options": {
+      "A": "基因矫正",
+      "B": "基因替换",
+      "C": "基因添加",
+      "D": "基因失活",
+      "E": "基因敲除"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "基因失活"
+    ],
+    "explanations": {
+      "A": "错误，基因矫正用于纠正点突变。",
+      "B": "错误，基因替换用于替换缺陷基因。",
+      "C": "错误，已经过度表达了，绝不能再添加。",
+      "D": "正确。针对基因「过度表达」引起的疾病，用siRNA、反义寡核苷酸等阻断抑制其表达，即「基因失活（基因沉默）」。",
+      "E": "错误，教材中抑制基因过度表达的标准对应策略为基因失活（见A25题）。"
+    }
+  },
+  {
+    "id": "B12",
+    "type": "A",
+    "subType": "B",
+    "num": "B12",
+    "groupLabel": "B型题（12～13题共用备选答案：A. 腺病毒载体  B. 腺相关病毒载体  C. 单纯疱疹病毒载体  D. 逆转录病毒载体  E. 酵母人工染色体）",
+    "q": "目前基因治疗最为常用的载体是",
+    "options": {
+      "A": "腺病毒载体",
+      "B": "腺相关病毒载体",
+      "C": "单纯疱疹病毒载体",
+      "D": "逆转录病毒载体",
+      "E": "酵母人工染色体"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "逆转录病毒载体"
+    ],
+    "explanations": {
+      "A": "错误，腺病毒对应第13题（免疫原性较强）。",
+      "B": "错误，按本教材统计口径最常用的是逆转录病毒载体。",
+      "C": "错误，HSV载体应用相对较少。",
+      "D": "正确。逆转录病毒载体是本教材明确认定的目前基因治疗应用最多的载体。",
+      "E": "错误，YAC是酵母克隆载体，不用于人类基因治疗。"
+    }
+  },
+  {
+    "id": "B13",
+    "type": "A",
+    "subType": "B",
+    "num": "B13",
+    "groupLabel": "B型题（12～13题共用备选答案：A. 腺病毒载体  B. 腺相关病毒载体  C. 单纯疱疹病毒载体  D. 逆转录病毒载体  E. 酵母人工染色体）",
+    "q": "免疫原性较强的载体是",
+    "options": {
+      "A": "腺病毒载体",
+      "B": "腺相关病毒载体",
+      "C": "单纯疱疹病毒载体",
+      "D": "逆转录病毒载体",
+      "E": "酵母人工染色体"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "腺病毒载体缺点"
+    ],
+    "explanations": {
+      "A": "正确！腺病毒载体最大缺点就是「免疫原性强」（容易引发强烈炎症甚至致命免疫风暴，如1999年Jesse事件），且不整合进基因组导致表达短暂。",
+      "B": "错误，腺相关病毒（AAV）的最大优点恰恰是「免疫原性极低、安全性高」。",
+      "C": "错误，免疫原性最强最具代表性的是腺病毒载体。",
+      "D": "错误，逆转录病毒免疫原性相对较低，主要风险是随机整合致癌。",
+      "E": "错误，YAC不是基因治疗病毒载体。"
+    }
+  },
+  {
+    "id": "B14",
+    "type": "A",
+    "subType": "B",
+    "num": "B14",
+    "groupLabel": "B型题（14～15题共用备选答案）",
+    "q": "逆转录病毒载体用于基因治疗的缺点是",
+    "options": {
+      "A": "能定点整合到基因组，可以达到更好的基因治疗效果",
+      "B": "在靶细胞基因组上随机整合，可能激活原癌基因或破坏抑癌基因的正常表达",
+      "C": "需要辅助包装细胞系，操作太烦琐",
+      "D": "治疗基因不整合到靶细胞基因组中，故易随细胞分裂或死亡而丢失，不能长期表达",
+      "E": "基因转移效率太低"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "逆转录病毒载体缺点"
+    ],
+    "explanations": {
+      "A": "错误，逆转录病毒是「随机」整合，不是定点整合。",
+      "B": "正确！整合是把双刃剑：好处是能长期表达，最大坏处就是「随机乱插」，万一正好插在原癌基因旁边把它激活、或者插进抑癌基因里把它破坏，就可能诱发白血病等肿瘤（插入诱变）！",
+      "C": "错误，所有复制缺陷型病毒载体都需要包装细胞，不是核心安全缺点。",
+      "D": "错误，这是「腺病毒载体」的缺点（对应第15题）。",
+      "E": "错误，逆转录病毒基因转移效率很高。"
+    }
+  },
+  {
+    "id": "B15",
+    "type": "A",
+    "subType": "B",
+    "num": "B15",
+    "groupLabel": "B型题（14～15题共用备选答案）",
+    "q": "腺病毒载体用于基因治疗的缺点是",
+    "options": {
+      "A": "能定点整合到基因组，可以达到更好的基因治疗效果",
+      "B": "在靶细胞基因组上随机整合，可能激活原癌基因或破坏抑癌基因的正常表达",
+      "C": "需要辅助包装细胞系，操作太烦琐",
+      "D": "治疗基因不整合到靶细胞基因组中，故易随细胞分裂或死亡而丢失，不能长期表达",
+      "E": "基因转移效率太低"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "腺病毒载体缺点"
+    ],
+    "explanations": {
+      "A": "错误，腺病毒不整合到基因组。",
+      "B": "错误，这是逆转录病毒载体的缺点（对应第14题）。",
+      "C": "错误，不是腺病毒的核心局限。",
+      "D": "正确。腺病毒DNA游离在细胞核中「不整合」入染色体，虽然避免了插入致癌风险，但随着细胞分裂会被迅速稀释丢失，无法实现长期稳定表达！",
+      "E": "错误，腺病毒的瞬时基因转移效率其实非常高。"
+    }
+  },
+  {
+    "id": "X1",
+    "type": "X",
+    "num": "1",
+    "q": "基因诊断具有特异性高、灵敏度好、稳定性高和适用范围广等特点，主要检测",
+    "options": {
+      "A": "个体的基因序列特征",
+      "B": "基因突变",
+      "C": "基因的拷贝数",
+      "D": "基因的表达水平",
+      "E": "是否存在外源病原体基因"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "基因诊断检测内容"
+    ],
+    "explanations": {
+      "A": "正确。如STR基因分型、个体识别及药物基因多态性检测。",
+      "B": "正确。如遗传病点突变、缺失及肿瘤驱动基因突变检测。",
+      "C": "正确。如染色体三体、HER-2基因扩增倍数及病原体载量。",
+      "D": "正确。如特定mRNA转录表达水平定量监测。",
+      "E": "正确。如病毒、细菌、寄生虫等外源感染性病原体核酸检测。"
+    }
+  },
+  {
+    "id": "X2",
+    "type": "X",
+    "num": "2",
+    "q": "基因治疗是从基因水平治疗疾病，可以导入患者的遗传物质包括",
+    "options": {
+      "A": "与缺陷基因对应的正常基因",
+      "B": "与缺陷基因无关的治疗基因",
+      "C": "与缺陷基因无关的遗传物质",
+      "D": "工程化的嵌合抗原受体",
+      "E": "直接注射治疗基因DNA片段"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C"
+    ],
+    "topics": [
+      "基因治疗导入物质"
+    ],
+    "explanations": {
+      "A": "正确。如单基因遗传病中导入正常ADA、RPE65、凝血因子基因。",
+      "B": "正确。如肿瘤治疗中导入自杀基因（HSV-tk）、细胞因子基因等。",
+      "C": "正确。如导入siRNA、反义寡核苷酸、核酶、miRNA等功能性非编码核酸物质。",
+      "D": "错误，嵌合抗原受体（CAR）本身是「蛋白质」受体（不是遗传物质，编码它的CAR基因才是遗传物质）。",
+      "E": "错误，“直接注射DNA片段”描述的是一种「导入操作方式」，而不是“遗传物质的种类”。"
+    }
+  }
+];
+
+const BLANKS = [];
+
+const TERMS = [
+  {
+    "t": "1. 基因诊断",
+    "a": "指通过采用分子生物学技术检测DNA或RNA在结构或表达上的变化，从而对疾病做出诊断。"
+  },
+  {
+    "t": "2. AS-PCR",
+    "a": "等位基因特异性PCR（allele-specific PCR），是指引物设计时将突变与正常等位基因所不同的碱基设计在引物3'端，根据PCR扩增的有无判断靶序列是否存在单个碱基的改变。"
+  },
+  {
+    "t": "3. DNA指纹",
+    "a": "若以PCR扩增人基因组DNA重复序列，采用相同的引物可以扩增出不同长度的DNA片段。针对重复序列人工合成寡核苷酸短片段作为探针，与经过酶切的人基因组DNA进行Southern印迹杂交，可以得到大小不等的杂交带，而且杂交带的数目和分子量大小具有个体特异性，就像人的指纹一样，故而称为DNA指纹。"
+  },
+  {
+    "t": "4. 基因治疗",
+    "a": "指将核酸作为药物导入患者特定靶细胞，使其在体内发挥作用，以最终达到治疗疾病目的的治疗方法。"
+  },
+  {
+    "t": "5. 基因替换",
+    "a": "指将正常的目的基因导入特定的细胞，通过体内基因同源重组，以导入的正常目的基因原位替换病变细胞内的致病缺陷基因，使细胞内的DNA完全恢复正常状态。"
+  },
+  {
+    "t": "6. 基因矫正",
+    "a": "指将致病基因中的异常碱基进行纠正，而正常部分予以保留。"
+  },
+  {
+    "t": "7. 基因添加",
+    "a": "也称基因增强，是指将正常基因导入病变细胞或其他细胞，不去除异常基因，而是通过基因的非定点整合，使其表达产物补偿缺陷基因的功能或使原有的功能得以加强。"
+  },
+  {
+    "t": "8. 基因失活",
+    "a": "也称基因沉默或基因干扰，是指将特定的核酸序列导入细胞内，在转录或翻译水平抑制或阻断某些基因的表达，以达到治疗疾病的目的。"
+  },
+  {
+    "t": "9. 自杀基因疗法",
+    "a": "是将一些病毒或细菌中存在的所谓“自杀基因”导入人体靶细胞，这些基因可产生某些特殊的酶，能将对人体原本无毒或低毒的药物前体在人体细胞内转化为细胞毒性物质，从而导致靶细胞的死亡。因正常细胞不含这种外源基因，故不受影响。"
+  },
+  {
+    "t": "10. CAR-T",
+    "a": "嵌合抗原受体T细胞免疫疗法。基本原理和步骤是：先从癌症患者身上分离免疫T细胞，然后用基因工程技术给T细胞加入一个能识别肿瘤细胞并且同时激活T细胞的嵌合抗原受体（嵌合抗体），即制备CAR-T细胞，再体外培养大量扩增CAR-T细胞，把扩增好的CAR-T细胞回输到患者体内杀伤肿瘤。"
+  }
+];
+
+const ESSAYS = [
+  {
+    "q": "1. 什么是基因诊断？与基于临床症状的传统判断相比，基因诊断有何优势？",
+    "a": "基因诊断指通过采用分子生物学技术检测DNA或RNA在结构或表达上的变化，从而对疾病做出诊断。\n【优势】可用于基因诊断的临床样品非常广泛（外周血、羊水、唾液、尿液、毛发、组织等）。基因诊断不依赖疾病表型改变，直接以致病基因、疾病相关基因、外源性病原体基因或其表达产物为诊断对象，具有特异性强、灵敏度高、可早期诊断（甚至症状前/产前诊断）、应用范围广等独特优势。"
+  },
+  {
+    "q": "2. 基因诊断的常用技术有哪些？简述其适用范围和优缺点。",
+    "a": "基因诊断的常用技术包括分子杂交与印迹、PCR、基因芯片、DNA测序和分子构象检测等几类：\n① Southern印迹：广泛应用于缺失、插入、易位等基因突变及RFLP鉴定；灵敏度相对较低、耗时较长。\n② 斑点杂交（Dot blot/RDB）：简便、快速、灵敏、样品用量少（反向斑点杂交可同时测多种已知突变）；缺点是无法测定目的基因大小，特异性较低，有一定假阳性。\n③ FISH（荧光原位杂交）：结合探针高特异性与组织学定位优势，对染色体/细胞中DNA做定性、定量和定位分析，可多色同时检测多靶点，但不适用于单碱基点突变。\n④ PCR与定量PCR：特异性高、灵敏度高、简便快捷、适用性强。定量PCR广泛用于病原体鉴定与定量、基因分型、突变筛查、表达监控；ARMS-PCR联合TaqMan探针常用于临床已知位点突变检测。\n⑤ 基因芯片：大规模、高通量、自动化，适合同时检测多个基因、多个位点。\n⑥ DNA测序：检测基因结构和突变最直接、最准确的金标准。\n⑦ 分子构象检测（PCR-SSCP、DHPLC）：PCR-SSCP操作简单、灵敏度较高、可同时分析多样本，缺点是不能确定突变具体部位和性质；DHPLC适合高通量筛查SNP、未知点突变及小片段插入/缺失。"
+  },
+  {
+    "q": "3. 什么是直接体内基因治疗和间接体内基因治疗？试比较其优缺点。",
+    "a": "① 直接体内基因治疗（体内法，in vivo）：将外源基因直接或通过各种载体导入患者体内有关组织器官，使其进入相应细胞并表达。\n- 优点：操作简便、容易推广，不需要对靶细胞进行体外特殊培养。\n- 缺点：靶组织转移效率较低、外源基因稳定整合水平低、疗效持续时间短，可能产生全身免疫排斥或载体毒性。\n② 间接体内基因治疗（回体法，ex vivo）：先将合适靶细胞从患者体内取出，在体外培养扩增并导入外源基因、筛选鉴定后再回输患者体内发挥作用。\n- 优点：技术体系成熟、可控性强、安全性较高、治疗效果通常优于直接体内法，因此在临床试验（如ADA-SCID、CAR-T）中广泛使用。\n- 缺点：技术相对复杂、难度大、成本高、难以大规模推广（仅适用于易于体外分离培养回输的靶细胞如造血干细胞、淋巴细胞）。"
+  },
+  {
+    "q": "4. 简述基因治疗的基本程序。",
+    "a": "一般来讲，基因治疗的基本程序主要包括6个步骤：\n① 选择治疗靶点基因；\n② 选择基因治疗的靶细胞；\n③ 核酸药物的制备；\n④ 核酸药物的传递（载体与导入方式）；\n⑤ 基因表达及治疗效果检测；\n⑥ 临床试验的申请和审批。"
+  },
+  {
+    "q": "5. 比较常用于基因治疗的3种病毒载体（逆转录病毒、腺病毒、腺相关病毒）的优缺点。",
+    "a": "【原书参考答案】参见表20-2。\n【核心对比要点】\n① 逆转录病毒载体：\n- 优点：基因转移效率高、宿主范围广、能整合入宿主染色体实现长期稳定表达、免疫原性低；\n- 缺点：只能感染分裂期细胞；随机整合有激活原癌基因或破坏抑癌基因的插入致癌风险；容量有限（约8 kb）。\n② 腺病毒载体：\n- 优点：转移效率极高、能感染分裂期和静止期细胞、装载容量较大（可达30+ kb）、不整合入染色体无插入致癌风险；\n- 缺点：免疫原性强（易引起强烈炎症反应甚至免疫风暴）；不整合导致随细胞分裂丢失、表达时间短暂。\n③ 腺相关病毒载体（AAV）：\n- 优点：安全性最高、不致病、免疫原性极低、能感染分裂和静止期细胞（如神经元、心肌、视网膜、肝细胞）并可长期稳定表达；\n- 缺点：外源基因装载容量很小（仅约4.5～4.7 kb），制备成本较高。"
+  },
+  {
+    "q": "6. 简述逆转录病毒载体用于基因治疗的优势和缺点。",
+    "a": "① 优势：逆转录病毒可将治疗基因整合入宿主细胞基因组并长期稳定表达，这是逆转录病毒作为载体区别于其他非整合病毒载体的最主要优势；此外还具有基因转移效率高、细胞宿主范围较广泛、DNA整合效率高、免疫原性较低等优点。\n② 缺点：主要存在安全性问题——其在靶细胞基因组上的「随机整合」可能激活原癌基因或破坏抑癌基因从而诱发肿瘤（插入诱变），且经典逆转录病毒只能感染分裂期细胞。"
+  },
+  {
+    "q": "7. 现阶段人类基因治疗的应用应限于哪些疾病？不能用于哪些目的？",
+    "a": "（1）应限于以下3方面疾病：\n① 严重的、现阶段难以治愈的单基因遗传病，以及恶性肿瘤和艾滋病等难治性重大疾病；\n② 治疗技术比较成熟、导入基因表达调控手段有效，且经动物实验证明安全有效的疾病；\n③ 导入基因不会激活有害基因（如原癌基因）或抑制正常功能基因。\n（2）严禁用于以下3方面目的：\n① 人类生殖细胞基因治疗（避免不可控改变人类基因库遗传给后代）；\n② 促进性优生目的（如优化身高、智力、外貌等非疾病改良）；\n③ 政治或军事目的等。"
+  },
+  {
+    "q": "8.【分析论述题1】镰状细胞贫血常见的致病突变是β-珠蛋白基因的第6位密码子GAG（编码谷氨酸）突变为GTG（编码缬氨酸）。针对该点突变，请你设计一个基于PCR技术的基因诊断方法，简述其基本原理和主要流程。",
+    "a": "【原书要点】可采用 PCR-RFLP、PCR-ASO、AS-PCR、PCR结合测序或 PCR-DHPLC 进行诊断。\n【设计方案示例（以最经典的 PCR-RFLP 为例）】\n① 基本原理：正常β-珠蛋白基因第6位密码子处的序列（CCTGAGG）恰好是限制性内切酶 MstⅡ（或 DdeⅠ）的识别位点；当A→T点突变（GAG→GTG）发生后，该 MstⅡ 酶切位点消失。因此用PCR扩增包含该位点的基因片段并用 MstⅡ 酶切后，正常序列会被切成2条小片段，突变序列切不开保持1条大片段。\n② 主要流程：采集患者外周血提取基因组DNA → 设计跨越β-珠蛋白基因第6位密码子两侧的特异引物进行PCR扩增 → 取PCR产物加入MstⅡ限制酶37℃酶切 → 琼脂糖凝胶电泳分离并紫外成像分析条带：仅见2条小带为正常纯合子，仅见1条大带为镰状细胞贫血患者（纯合子），1条大带+2条小带为无症状杂合携带者。（亦可设计AS-PCR：将3'末端碱基分别设计为A和T的两条上游引物分别扩增，根据有无扩增条带直接分型）。"
+  },
+  {
+    "q": "9.【分析论述题2】针对镰状细胞贫血最常见的β-珠蛋白基因第6位密码子的点突变，请你设计一个基于FISH（注：单碱基点突变常规采用ASO/原位杂交或Padlock探针原位杂交）技术的基因诊断方法，简述其基本原理和主要流程。",
+    "a": "【原书提示】参见分子生物学常用技术和基因诊断常用分子生物学技术相关内容。\n【设计要点与原理说明】\n① 基本原理：荧光原位杂交（FISH）利用荧光标记的特异性寡核苷酸探针与固定在玻片上的细胞基因组DNA进行原位碱基互补杂交。针对单碱基点突变（GAG→GTG），需设计两条高严谨度等位基因特异性荧光探针（如绿色荧光标记正常野生型探针匹配GAG，红色荧光标记突变型探针匹配GTG），通过严格控制杂交和洗脱温度（仅完全互补的探针稳定结合，单碱基错配即被洗脱），在荧光显微镜下根据细胞核内红/绿荧光信号判读基因型。\n② 主要流程：采集外周血制备细胞涂片/中期染色体片并固定 → 变性处理使靶DNA解链为单链 → 加入分别用绿/红荧光标记的正常与突变特异性探针在严格温度下原位杂交 → 高严谨度洗片除去非特异及错配结合探针 → DAPI复染细胞核，荧光显微镜观察：仅见2个绿点为正常纯合子，仅见2个红点为纯合患者，1绿1红为杂合携带者。（注：临床常规检测此类单碱基点突变优先选择灵敏度和成本更优的PCR-RFLP、ASO或Sanger测序）。"
+  },
+  {
+    "q": "10.【分析论述题3】一名4岁女孩被诊断不幸罹患腺苷脱氨酶缺乏引起的重症联合免疫缺陷（ADA-SCID）疾病，请你为她设计一个基于体细胞的间接体内基因治疗方案，简述其基本原理和主要流程。",
+    "a": "【原书提示】参见基因治疗相关内容（1990年世界首例ADA-SCID基因治疗经典方案）。\n【方案设计】\n① 基本原理：采用「间接体内基因治疗（回体法，ex vivo）」结合「基因添加（基因增补）」策略。以安全改造的复制缺陷型逆转录病毒（或慢病毒）为载体，将正常人ADA基因体外导入患者自身T淋巴细胞（或造血干细胞）并稳定整合表达正常ADA酶，回输患者体内重建免疫功能。\n② 主要流程：\n1. 选择靶基因与构建载体：获取正常人ADA基因cDNA，克隆入复制缺陷型逆转录病毒表达载体，经包装细胞制备高滴度、无复制能力的重组病毒颗粒并严格质检；\n2. 分离与培养靶细胞：从患儿外周血分离自身T淋巴细胞（或采集骨髓/外周血动员CD34⁺造血干细胞），在体外用IL-2等细胞因子刺激增殖培养；\n3. 体外基因导入：用携带正常ADA基因的重组逆转录病毒载体在体外感染扩增中的靶细胞；\n4. 筛选与质检：检测外源ADA基因整合情况、ADA酶活性恢复水平及无菌/无复制型病毒安全性；\n5. 细胞回输与随访监测：将基因修饰并大量扩增的自体细胞静脉回输患儿体内（T细胞方案需定期多次回输），长期随访监测外周血ADA酶活性、T/B细胞免疫功能重建及有无插入诱变等不良反应。"
+  }
+];
+
+const ERR_TAG_OPTIONS = ["概念混淆", "审题失误", "漏选", "记忆模糊", "口径差异"];
+
+// =========================================================================
+// 2. 容错本地持久化与多轮次状态
+// =========================================================================
+function makeRound(id, name, poolIds) {
+  return {
+    id, name,
+    createdAt: Date.now(),
+    updatedAt: Date.now(),
+    poolIds: poolIds || QUESTIONS.map(q => q.id),
+    drafts: {},     // { qId: ["A"] }
+    elims: {},      // { qId: ["C"] }
+    results: {}     // { qId: { sel, status: 'ok'|'miss'|'err', ts } }
+  };
+}
+
+function emptyState() {
+  const r1 = makeRound("r1", "第 1 轮");
+  return {
+    version: 1,
+    theme: "light",
+    updatedAt: 0,
+    activeRoundId: r1.id,
+    rounds: [r1],
+    stars: [],
+    notes: {},        // { qId: "note text" }
+    errTags: {},      // { qId: ["概念混淆"] }
+    ansOverrides: {}  // { qId: ["B"] }
+  };
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return emptyState();
+    const p = JSON.parse(raw);
+    if (!p || !Array.isArray(p.rounds) || p.rounds.length === 0) return emptyState();
+    p.stars = Array.isArray(p.stars) ? p.stars : [];
+    p.notes = p.notes || {};
+    p.errTags = p.errTags || {};
+    p.ansOverrides = p.ansOverrides || {};
+    p.theme = p.theme === "dark" ? "dark" : "light";
+    p.rounds.forEach(r => {
+      r.drafts = r.drafts || {};
+      r.elims = r.elims || {};
+      r.results = r.results || {};
+      if (!Array.isArray(r.poolIds) || r.poolIds.length === 0) r.poolIds = QUESTIONS.map(q => q.id);
+    });
+    return p;
+  } catch (e) {
+    return emptyState();
+  }
+}
+
+function saveLocal() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {}
+}
+
+let state = loadState();
+let studyMode = "quiz";   // 'quiz' | 'review' | 'focus' | 'terms' | 'essay'
+let viewMode = "list";    // 'list' | 'single'
+let gridFilter = "all";
+let topicFilter = null;
+let focusQId = QUESTIONS[0].id;
+let editTargetQId = null;
+
+document.documentElement.setAttribute("data-theme", state.theme);
+
+function getRound() {
+  let r = state.rounds.find(x => x.id === state.activeRoundId);
+  if (!r) { r = state.rounds[0]; state.activeRoundId = r.id; }
+  return r;
+}
+
+function getAns(q) {
+  return (state.ansOverrides && state.ansOverrides[q.id]) ? state.ansOverrides[q.id] : q.ans;
+}
+
+function gradeQuestion(q, selected) {
+  const ans = getAns(q);
+  const selSet = new Set(selected || []);
+  const ansSet = new Set(ans);
+  if (q.type === "A") {
+    return (selSet.size === 1 && ansSet.has([...selSet][0])) ? "ok" : "err";
+  }
+  // X type strict grading: ok / miss / err
+  if (selSet.size === 0) return "err";
+  let hasWrong = false;
+  for (const k of selSet) if (!ansSet.has(k)) hasWrong = true;
+  if (hasWrong) return "err";
+  if (selSet.size === ansSet.size) return "ok";
+  return "miss";
+}
+
+function regradeAll() {
+  state.rounds.forEach(r => {
+    for (const [qid, res] of Object.entries(r.results || {})) {
+      const q = QUESTIONS.find(x => x.id === qid);
+      if (q) res.status = gradeQuestion(q, res.sel);
+    }
+  });
+}
+
+function getHistoryStats(qid) {
+  const seq = [];
+  let wrongCnt = 0;
+  let consecOk = 0;
+  state.rounds.forEach((r, idx) => {
+    const res = r.results[qid];
+    if (res) {
+      const label = res.status === "ok" ? "全对" : (res.status === "miss" ? "漏选" : "错选");
+      seq.push(`R${idx+1}${label}`);
+      if (res.status !== "ok") { wrongCnt++; consecOk = 0; }
+      else consecOk++;
+    }
+  });
+  return { seq, wrongCnt, consecOk };
+}
+
+function getVisibleQuestions() {
+  const r = getRound();
+  let list = QUESTIONS.filter(q => r.poolIds.includes(q.id));
+  if (studyMode === "focus") {
+    list = QUESTIONS.filter(q => {
+      const h = getHistoryStats(q.id);
+      return state.stars.includes(q.id) || h.wrongCnt > 0;
+    });
+  } else if (studyMode === "review") {
+    list = QUESTIONS;
+  }
+  if (topicFilter) {
+    list = list.filter(q => q.topics.includes(topicFilter));
+  }
+  return list;
+}
+
+// =========================================================================
+// 3. 同步状态与后台非阻塞云端连接（4秒超时，失败静默降级纯本地）
+// =========================================================================
+let fb = { ready: false, user: null, auth: null, db: null, fns: null };
+let syncTimer = null;
+
+function setSyncPill(kind, txt) {
+  const el = document.getElementById("syncPill");
+  el.className = "sync-pill" + (kind ? " " + kind : "");
+  el.textContent = txt;
+}
+
+function touchState() {
+  state.updatedAt = Date.now();
+  saveLocal();
+  if (fb.user && fb.db) {
+    setSyncPill("syncing", "🔄 同步中...");
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(() => pushCloud(), 700);
+  } else {
+    setSyncPill("", "📱 已暂存本地");
+  }
+}
+
+function totalAnsweredCount(st) {
+  return (st.rounds || []).reduce((s, r) => s + Object.keys(r.results || {}).length, 0);
+}
+
+function mergeStates(local, remote) {
+  const lc = totalAnsweredCount(local), rc = totalAnsweredCount(remote);
+  if (rc === 0 && lc > 0) return { merged: local, needPush: true };
+  if (lc === 0 && rc > 0) return { merged: remote, needPush: false };
+  const rMap = new Map();
+  (remote.rounds || []).forEach(r => rMap.set(r.id, JSON.parse(JSON.stringify(r))));
+  let needPush = false;
+  (local.rounds || []).forEach(lr => {
+    if (!rMap.has(lr.id)) {
+      rMap.set(lr.id, JSON.parse(JSON.stringify(lr)));
+      needPush = true;
+    } else {
+      const mr = rMap.get(lr.id);
+      mr.results = mr.results || {};
+      mr.drafts = mr.drafts || {};
+      mr.elims = mr.elims || {};
+      for (const [k, v] of Object.entries(lr.results || {})) {
+        if (!mr.results[k] || (v.ts || 0) > (mr.results[k].ts || 0)) {
+          mr.results[k] = v; needPush = true;
+        }
+      }
+      for (const [k, v] of Object.entries(lr.elims || {})) {
+        if (!mr.elims[k]) { mr.elims[k] = v; needPush = true; }
+      }
+    }
+  });
+  const stars = Array.from(new Set([...(remote.stars || []), ...(local.stars || [])]));
+  if (stars.length !== (remote.stars || []).length) needPush = true;
+  const notes = Object.assign({}, remote.notes || {}, local.notes || {});
+  const errTags = Object.assign({}, remote.errTags || {}, local.errTags || {});
+  const ansOverrides = Object.assign({}, remote.ansOverrides || {}, local.ansOverrides || {});
+  const rounds = Array.from(rMap.values()).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+  const useLocal = (local.updatedAt || 0) >= (remote.updatedAt || 0);
+  return {
+    merged: {
+      version: 1,
+      theme: local.theme,
+      updatedAt: Math.max(local.updatedAt || 0, remote.updatedAt || 0),
+      activeRoundId: useLocal ? local.activeRoundId : (remote.activeRoundId || rounds[0].id),
+      rounds, stars, notes, errTags, ansOverrides
+    },
+    needPush
+  };
+}
+
+async function pullCloud() {
+  if (!fb.user || !fb.db) return;
+  setSyncPill("syncing", "🔄 同步中...");
+  try {
+    const ref = fb.fns.doc(fb.db, "artifacts", APP_ID, "users", fb.user.uid, "progress", "state");
+    const snap = await Promise.race([
+      fb.fns.getDoc(ref),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 4000))
+    ]);
+    if (snap && snap.exists()) {
+      const remote = snap.data().payload;
+      if (remote) {
+        const { merged, needPush } = mergeStates(state, remote);
+        state = merged;
+        saveLocal();
+        renderAll();
+        if (needPush) await pushCloud();
+        else setSyncPill("ok", "☁️ 云端已保存");
+      }
+    } else {
+      await pushCloud();
+    }
+  } catch (e) {
+    setSyncPill("err", "⚠️ 同步失败·重试");
+  }
+}
+
+async function pushCloud() {
+  if (!fb.user || !fb.db) return;
+  try {
+    const ref = fb.fns.doc(fb.db, "artifacts", APP_ID, "users", fb.user.uid, "progress", "state");
+    await Promise.race([
+      fb.fns.setDoc(ref, {
+        payload: state,
+        totalAnswered: totalAnsweredCount(state),
+        updatedAt: fb.fns.serverTimestamp()
+      }, { merge: true }),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 4000))
+    ]);
+    setSyncPill("ok", "☁️ 云端已保存");
+  } catch (e) {
+    setSyncPill("err", "⚠️ 同步失败·重试");
+  }
+}
+
+async function initFirebaseBackground() {
+  try {
+    const loadWithTimeout = (url) => Promise.race([
+      import(url),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("cdn timeout")), 4000))
+    ]);
+    const [appMod, authMod, fsMod] = await Promise.all([
+      loadWithTimeout("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"),
+      loadWithTimeout("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js"),
+      loadWithTimeout("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js")
+    ]);
+    const app = appMod.initializeApp(FIREBASE_CONFIG);
+    fb.auth = authMod.getAuth(app);
+    fb.db = fsMod.getFirestore(app);
+    fb.fns = {
+      signInWithEmailAndPassword: authMod.signInWithEmailAndPassword,
+      createUserWithEmailAndPassword: authMod.createUserWithEmailAndPassword,
+      sendPasswordResetEmail: authMod.sendPasswordResetEmail,
+      signOut: authMod.signOut,
+      onAuthStateChanged: authMod.onAuthStateChanged,
+      doc: fsMod.doc,
+      getDoc: fsMod.getDoc,
+      setDoc: fsMod.setDoc,
+      serverTimestamp: fsMod.serverTimestamp
+    };
+    fb.ready = true;
+    fb.fns.onAuthStateChanged(fb.auth, async (u) => {
+      fb.user = u;
+      document.getElementById("btnAuth").textContent = u ? "已登录云端" : "云端登录";
+      if (u) await pullCloud();
+      else setSyncPill("", "📱 已暂存本地");
+    });
+  } catch (e) {
+    // Offline or blocked CDN: silently remain in pure localStorage mode
+    fb.ready = false;
+    setSyncPill("", "📱 已暂存本地");
+  }
+}
+
+// =========================================================================
+// 4. 渲染逻辑（首屏同步快渲染，零阻塞）
+// =========================================================================
+function escapeHtml(s) {
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+
+function renderTopStats() {
+  const r = getRound();
+  const total = r.poolIds.length;
+  const doneIds = r.poolIds.filter(id => r.results[id]);
+  const okCnt = doneIds.filter(id => r.results[id].status === "ok").length;
+  const missCnt = doneIds.filter(id => r.results[id].status === "miss").length;
+  const errCnt = doneIds.filter(id => r.results[id].status === "err").length;
+  const pct = total ? Math.round((doneIds.length / total) * 100) : 0;
+
+  document.getElementById("roundBadge").textContent = `${r.name} · ${doneIds.length}/${total}`;
+  document.getElementById("progFill").style.width = pct + "%";
+  document.getElementById("stDone").textContent = `${doneIds.length}/${total}`;
+  document.getElementById("stAcc").textContent = doneIds.length ? Math.round((okCnt / doneIds.length) * 100) + "%" : "-";
+  document.getElementById("stMiss").textContent = String(missCnt);
+  document.getElementById("stErr").textContent = String(errCnt);
+
+  // Rounds bar
+  const rb = document.getElementById("roundsBar");
+  rb.innerHTML = "";
+  state.rounds.forEach(rd => {
+    const d = rd.poolIds.filter(id => rd.results[id]);
+    const ok = d.filter(id => rd.results[id].status === "ok").length;
+    const acc = d.length ? Math.round((ok / d.length) * 100) + "%" : "未做";
+    const chip = document.createElement("button");
+    chip.className = "round-chip" + (rd.id === r.id ? " active" : "");
+    chip.textContent = `${rd.name} (${d.length}/${rd.poolIds.length} · ${acc})`;
+    chip.onclick = () => {
+      state.activeRoundId = rd.id;
+      touchState(); renderAll();
+    };
+    rb.appendChild(chip);
+  });
+
+  // Nav grid
+  const gn = document.getElementById("gridNav");
+  gn.innerHTML = "";
+  const poolQs = QUESTIONS.filter(q => r.poolIds.includes(q.id));
+  const filtered = poolQs.filter(q => {
+    const res = r.results[q.id];
+    if (gridFilter === "A") return q.type === "A";
+    if (gridFilter === "X") return q.type === "X";
+    if (gridFilter === "unanswered") return !res;
+    if (gridFilter === "wrong") return res && res.status !== "ok";
+    if (gridFilter === "star") return state.stars.includes(q.id);
+    return true;
+  });
+  filtered.forEach(q => {
+    const cell = document.createElement("button");
+    cell.className = "cell";
+    const res = r.results[q.id];
+    if (res) cell.classList.add(res.status);
+    if (state.stars.includes(q.id)) cell.classList.add("star");
+    if (q.id === focusQId) cell.classList.add("cur");
+    cell.textContent = q.id;
+    cell.onclick = () => {
+      focusQId = q.id;
+      if (studyMode === "terms" || studyMode === "essay" || studyMode === "blanks") setMode("quiz");
+      renderAll();
+      setTimeout(() => {
+        const el = document.getElementById("qc_" + q.id);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 30);
+    };
+    gn.appendChild(cell);
+  });
+
+  // Topic stats
+  const tMap = {};
+  QUESTIONS.forEach(q => {
+    const h = getHistoryStats(q.id);
+    q.topics.forEach(t => {
+      if (!tMap[t]) tMap[t] = { total: 0, attempts: 0, errors: 0 };
+      tMap[t].total++;
+      state.rounds.forEach(rd => {
+        const rs = rd.results[q.id];
+        if (rs) {
+          tMap[t].attempts++;
+          if (rs.status !== "ok") tMap[t].errors++;
+        }
+      });
+    });
+  });
+  const ts = document.getElementById("topicStats");
+  ts.innerHTML = "";
+  Object.entries(tMap)
+    .sort((a, b) => b[1].errors - a[1].errors)
+    .forEach(([t, v]) => {
+      const row = document.createElement("div");
+      row.className = "topic-row";
+      const acc = v.attempts ? Math.round(((v.attempts - v.errors) / v.attempts) * 100) + "%" : "未测";
+      row.innerHTML = `<span><strong>${escapeHtml(t)}</strong> (${v.total}题)</span><span class="muted">错${v.errors} · ${acc}</span>`;
+      row.onclick = () => {
+        topicFilter = (topicFilter === t) ? null : t;
+        renderAll();
+      };
+      ts.appendChild(row);
+    });
+
+  // Filter banner
+  const fbEl = document.getElementById("filterBanner");
+  if (topicFilter) {
+    fbEl.classList.remove("hidden");
+    document.getElementById("filterBannerText").textContent = `当前筛选考点：${topicFilter}`;
+  } else {
+    fbEl.classList.add("hidden");
+  }
+}
+
+function buildQuestionCard(q) {
+  const r = getRound();
+  const res = r.results[q.id];
+  const ans = getAns(q);
+  const isReview = (studyMode === "review");
+  const showExp = !!res || isReview;
+  const sel = res ? res.sel : (r.drafts[q.id] || []);
+  const elims = r.elims[q.id] || [];
+  const isStar = state.stars.includes(q.id);
+  const hist = getHistoryStats(q.id);
+  const isOverride = !!state.ansOverrides[q.id];
+
+  const card = document.createElement("article");
+  card.className = "card q-card";
+  card.id = "qc_" + q.id;
+  if (q.id === focusQId) card.style.borderColor = "var(--primary)";
+
+  let statusBadge = "";
+  if (res) {
+    if (res.status === "ok") statusBadge = `<span class="badge b-ok">全对</span>`;
+    else if (res.status === "miss") statusBadge = `<span class="badge b-miss">漏选</span>`;
+    else if (res.giveup) statusBadge = `<span class="badge b-err">不会/未答</span>`;
+    else statusBadge = `<span class="badge b-err">错选</span>`;
+  }
+  let histBadge = "";
+  if (hist.consecOk >= 2) histBadge = `<span class="badge b-ok">连对${hist.consecOk}次已掌握</span>`;
+  else if (hist.seq.length) histBadge = `<span class="badge">${hist.seq.join(" → ")}</span>`;
+  if (hist.wrongCnt >= 2) histBadge += `<span class="badge b-err">累计错${hist.wrongCnt}次</span>`;
+
+  const topicHtml = q.topics.map(t => `<span class="badge b-topic" data-topic="${escapeHtml(t)}">#${escapeHtml(t)}</span>`).join("");
+
+  let optsHtml = "";
+  ["A","B","C","D","E"].forEach(k => {
+    if (!q.options[k]) return;
+    const isSel = sel.includes(k);
+    const isAns = ans.includes(k);
+    const isElim = elims.includes(k);
+    let cls = "opt-btn";
+    if (showExp) {
+      if (isAns && (isSel || isReview)) cls += " c-ok";
+      else if (isAns && !isSel) cls += " c-miss";
+      else if (!isAns && isSel) cls += " c-err";
+    } else {
+      if (isSel) cls += " sel";
+    }
+    if (isElim && !showExp) cls += " elim";
+    optsHtml += `
+      <div class="opt-row">
+        <button class="${cls}" data-opt="${k}" ${showExp && !isReview ? "disabled" : ""}>
+          <span class="opt-k">${k}</span>
+          <span class="opt-txt">${escapeHtml(q.options[k])}</span>
+        </button>
+        ${!showExp ? `<button class="elim-btn ${isElim ? "on" : ""}" data-elim="${k}" title="排除选项 (Shift+${k})">✕</button>` : ""}
+      </div>
+    `;
+  });
+
+  let expHtml = "";
+  if (showExp) {
+    const sumCls = res ? res.status : "";
+    const sumTxt = res
+      ? (res.status === "ok" ? "✓ 全对" : (res.status === "miss" ? "△ 漏选（未选全正确答案）" : (res.giveup ? "✗ 不会/直接看答案（已记入错题与重点）" : "✗ 错选（含多选或错项）")))
+      : "背题复盘模式";
+    const cards = ["A","B","C","D","E"].filter(k => q.options[k]).map(k => {
+      const isAns = ans.includes(k);
+      const isSel = sel.includes(k);
+      let badge = "";
+      let cardCls = "exp-card";
+      if (res) {
+        if (isAns && isSel) { badge = `<span class="tag-mini b-ok">已选且正确</span>`; cardCls += " is-ok"; }
+        else if (isAns && !isSel) { badge = `<span class="tag-mini b-miss">你漏选了</span>`; cardCls += " is-miss"; }
+        else if (!isAns && isSel) { badge = `<span class="tag-mini b-err">你误选了</span>`; cardCls += " is-err"; }
+        else { badge = `<span class="tag-mini badge">未选且非答案</span>`; }
+      } else {
+        if (isAns) { badge = `<span class="tag-mini b-ok">标准答案</span>`; cardCls += " is-ok"; }
+      }
+      return `
+        <div class="${cardCls}">
+          <div class="exp-card-head">
+            <span>${k}.</span>
+            ${badge}
+          </div>
+          <div>${escapeHtml(q.explanations[k] || "暂无解析")}</div>
+        </div>
+      `;
+    }).join("");
+
+    const vNote = q.verifyNote ? `<div class="note-box">${escapeHtml(q.verifyNote)}</div>` : "";
+    const tNote = q.textbookNote ? `<div class="tb-box">📘 教材口径提示：${escapeHtml(q.textbookNote)}</div>` : "";
+
+    const curTags = state.errTags[q.id] || [];
+    const tagsHtml = ERR_TAG_OPTIONS.map(tg => `<button class="err-tag ${curTags.includes(tg) ? "on" : ""}" data-etag="${tg}">${tg}</button>`).join("");
+    const noteVal = state.notes[q.id] || "";
+
+    expHtml = `
+      <div class="exp-wrap">
+        <div class="exp-summary ${sumCls}">
+          <span>${sumTxt}</span>
+          <span>标答：<strong>${ans.join("、")}</strong>${isOverride ? "（已手动修改）" : ""} ${res ? `｜ 你的选择：${sel.join("、") || "未选"}` : ""}</span>
+        </div>
+        ${vNote}${tNote}
+        <div class="exp-list">${cards}</div>
+        <div class="meta-editor">
+          <div class="err-tags"><span class="muted">错因标签：</span>${tagsHtml}</div>
+          <textarea data-note="${q.id}" placeholder="跨轮次个人笔记（自动保存）...">${escapeHtml(noteVal)}</textarea>
+        </div>
+      </div>
+    `;
+  }
+
+  card.innerHTML = `
+    <div class="q-head">
+      <div class="badges">
+        <span class="badge">${q.id}</span>
+        <span class="badge ${q.subType === "B" ? "b-b" : (q.subType === "TF" ? "b-tf" : (q.type === "A" ? "b-a" : "b-x"))}">${q.subType === "B" ? "B型单选" : (q.subType === "TF" ? "判断题" : (q.type === "A" ? "A型单选" : "X型多选"))}</span>
+        ${statusBadge}
+        ${histBadge}
+        ${topicHtml}
+      </div>
+      <div class="row-wrap">
+        <button class="btn" data-edit-ans="${q.id}" title="手动修改本题标答">改标答</button>
+        <button class="btn ${isStar ? "b-star" : ""}" data-star="${q.id}" title="收藏为重点 (F)">${isStar ? "★ 重点" : "☆ 重点"}</button>
+      </div>
+    </div>
+    <div class="q-stem">${q.num}. ${escapeHtml(q.q)}</div>
+    <div class="opts">${optsHtml}</div>
+    ${!showExp ? `
+      <div class="q-foot">
+        <span class="muted">已选：<strong>${sel.length ? [...sel].sort().join("、") : "未选"}</strong></span>
+        <div class="row-wrap">
+          ${studyMode === "quiz" ? `<button class="btn" data-giveup="${q.id}" title="不会做，直接记为错题并查看答案与解析">不会/看答案</button>` : ""}
+          <button class="btn btn-p" data-submit="${q.id}" ${sel.length === 0 ? "disabled" : ""}>提交本题</button>
+        </div>
+      </div>
+    ` : (res ? `
+      <div class="q-foot" style="justify-content:flex-end;">
+        <button class="btn" data-redo="${q.id}">重做本题（本轮）</button>
+      </div>
+    ` : "")}
+    ${expHtml}
+  `;
+
+  // Bind events
+  card.addEventListener("click", () => { focusQId = q.id; });
+  card.querySelectorAll("[data-topic]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const t = b.dataset.topic;
+      topicFilter = (topicFilter === t) ? null : t;
+      renderAll();
+    };
+  });
+  card.querySelectorAll("[data-opt]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      if (res || isReview) return;
+      const k = b.dataset.opt;
+      r.drafts[q.id] = r.drafts[q.id] || [];
+      if (q.type === "A") {
+        r.drafts[q.id] = [k];
+      } else {
+        const s = new Set(r.drafts[q.id]);
+        if (s.has(k)) s.delete(k); else s.add(k);
+        r.drafts[q.id] = Array.from(s).sort();
+      }
+      touchState(); renderAll();
+    };
+  });
+  card.querySelectorAll("[data-elim]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const k = b.dataset.elim;
+      const s = new Set(r.elims[q.id] || []);
+      if (s.has(k)) s.delete(k); else s.add(k);
+      r.elims[q.id] = Array.from(s);
+      touchState(); renderAll();
+    };
+  });
+  const giveupBtn = card.querySelector("[data-giveup]");
+  if (giveupBtn) giveupBtn.onclick = (e) => {
+    e.stopPropagation();
+    giveUpQuestion(q.id);
+  };
+  const subBtn = card.querySelector("[data-submit]");
+  if (subBtn) subBtn.onclick = (e) => {
+    e.stopPropagation();
+    submitQuestion(q.id);
+  };
+  const redoBtn = card.querySelector("[data-redo]");
+  if (redoBtn) redoBtn.onclick = (e) => {
+    e.stopPropagation();
+    delete r.results[q.id];
+    touchState(); renderAll();
+  };
+  card.querySelector("[data-star]").onclick = (e) => {
+    e.stopPropagation();
+    const idx = state.stars.indexOf(q.id);
+    if (idx >= 0) state.stars.splice(idx, 1); else state.stars.push(q.id);
+    touchState(); renderAll();
+  };
+  card.querySelector("[data-edit-ans]").onclick = (e) => {
+    e.stopPropagation();
+    openEditAnsModal(q);
+  };
+  card.querySelectorAll("[data-etag]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const tg = b.dataset.etag;
+      const s = new Set(state.errTags[q.id] || []);
+      if (s.has(tg)) s.delete(tg); else s.add(tg);
+      state.errTags[q.id] = Array.from(s);
+      touchState(); renderAll();
+    };
+  });
+  const ta = card.querySelector("[data-note]");
+  if (ta) {
+    ta.oninput = () => {
+      state.notes[q.id] = ta.value;
+      touchState();
+    };
+  }
+  return card;
+}
+
+function giveUpQuestion(qid) {
+  const r = getRound();
+  const q = QUESTIONS.find(x => x.id === qid);
+  if (!q || r.results[qid]) return;
+  r.results[qid] = {
+    sel: [],
+    status: "err",
+    giveup: true,
+    ts: Date.now()
+  };
+  delete r.drafts[qid];
+  r.updatedAt = Date.now();
+  touchState();
+  renderAll();
+}
+
+function submitQuestion(qid) {
+  const r = getRound();
+  const q = QUESTIONS.find(x => x.id === qid);
+  if (!q) return;
+  const picked = r.drafts[qid] || [];
+  if (picked.length === 0) return;
+  r.results[qid] = {
+    sel: [...picked].sort(),
+    status: gradeQuestion(q, picked),
+    ts: Date.now()
+  };
+  delete r.drafts[qid];
+  r.updatedAt = Date.now();
+  touchState();
+  renderAll();
+}
+
+function renderMainArea() {
+  const qa = document.getElementById("quizArea");
+  const sa = document.getElementById("studyArea");
+  const sn = document.getElementById("singleNav");
+
+  if (studyMode === "blanks") {
+    qa.classList.add("hidden"); sn.classList.add("hidden");
+    sa.classList.remove("hidden");
+    const formatBlank = (str) => escapeHtml(str).replace(/\{\{([\s\S]*?)\}\}/g, (_, ans) => `<span class="blank-ans${window._maskBlanks ? " masked" : ""}">${ans}</span>`);
+    sa.innerHTML = `<div class="study-head-bar"><strong>填空题完整版（${BLANKS.length} 题 · 蓝色为填空答案）</strong><button class="btn" id="btnToggleBlanks">${window._maskBlanks ? "显示蓝色答案" : "隐藏答案自测"}</button></div>` +
+      BLANKS.map((line, idx) => `<div class="study-item"><div class="study-a" style="font-size:14.5px;line-height:1.75;"><strong>${idx + 1}. </strong>${formatBlank(line)}</div></div>`).join("");
+    const tb = document.getElementById("btnToggleBlanks");
+    if (tb) tb.onclick = () => { window._maskBlanks = !window._maskBlanks; renderMainArea(); };
+    return;
+  }
+
+  if (studyMode === "terms" || studyMode === "essay") {
+    qa.classList.add("hidden"); sn.classList.add("hidden");
+    sa.classList.remove("hidden");
+    const items = studyMode === "terms" ? TERMS : ESSAYS;
+    sa.innerHTML = `<strong style="display:block;margin-bottom:10px;">${studyMode === "terms" ? "一、名词解释（10 题）" : "三、问答题（10 题）"}</strong>` +
+      items.map((it, idx) => `<div class="study-item"><div class="study-q">${idx + 1}. ${escapeHtml(it.t || it.term || it.q || "")}</div><div class="study-a">${escapeHtml(it.a || it.answer || "")}</div></div>`).join("");
+    return;
+  }
+
+  sa.classList.add("hidden");
+  qa.classList.remove("hidden");
+  qa.innerHTML = "";
+  const list = getVisibleQuestions();
+
+  if (list.length === 0) {
+    qa.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);padding:32px;">当前筛选/模式下暂无题目</div>`;
+    sn.classList.add("hidden");
+    return;
+  }
+
+  if (viewMode === "single") {
+    sn.classList.remove("hidden");
+    let idx = list.findIndex(q => q.id === focusQId);
+    if (idx < 0) { idx = 0; focusQId = list[0].id; }
+    qa.appendChild(buildQuestionCard(list[idx]));
+    document.getElementById("singlePos").textContent = `${idx + 1} / ${list.length}`;
+    document.getElementById("btnPrev").disabled = idx === 0;
+    document.getElementById("btnNext").disabled = idx === list.length - 1;
+  } else {
+    sn.classList.add("hidden");
+    list.forEach(q => qa.appendChild(buildQuestionCard(q)));
+  }
+}
+
+function renderAll() {
+  document.querySelectorAll("#modeSeg [data-mode]").forEach(b => {
+    b.classList.toggle("btn-active", b.dataset.mode === studyMode);
+  });
+  document.getElementById("btnViewToggle").textContent = viewMode === "list" ? "切换单题专注" : "切换整卷列表";
+  renderTopStats();
+  renderMainArea();
+}
+
+function setMode(m) {
+  studyMode = m;
+  renderAll();
+}
+
+// =========================================================================
+// 5. 交互事件与弹窗逻辑
+// =========================================================================
+document.getElementById("btnTheme").onclick = () => {
+  state.theme = state.theme === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", state.theme);
+  touchState();
+};
+
+document.getElementById("modeSeg").onclick = (e) => {
+  const b = e.target.closest("[data-mode]");
+  if (b) setMode(b.dataset.mode);
+};
+
+document.getElementById("btnViewToggle").onclick = () => {
+  viewMode = viewMode === "list" ? "single" : "list";
+  renderAll();
+};
+
+document.getElementById("btnPanelStats").onclick = () => {
+  document.getElementById("statsPanel").classList.toggle("hidden");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
+document.getElementById("btnCloseStats").onclick = () => {
+  document.getElementById("statsPanel").classList.add("hidden");
+};
+document.getElementById("btnClearFilter").onclick = () => {
+  topicFilter = null; renderAll();
+};
+
+document.getElementById("gridFilter").onclick = (e) => {
+  const b = e.target.closest("[data-gf]");
+  if (!b) return;
+  gridFilter = b.dataset.gf;
+  document.querySelectorAll("#gridFilter [data-gf]").forEach(x => x.classList.toggle("btn-active", x === b));
+  renderTopStats();
+};
+
+document.getElementById("btnSubmitAll").onclick = () => {
+  const r = getRound();
+  let count = 0;
+  r.poolIds.forEach(id => {
+    if (!r.results[id] && r.drafts[id] && r.drafts[id].length > 0) {
+      const q = QUESTIONS.find(x => x.id === id);
+      r.results[id] = { sel: [...r.drafts[id]].sort(), status: gradeQuestion(q, r.drafts[id]), ts: Date.now() };
+      delete r.drafts[id];
+      count++;
+    }
+  });
+  if (count > 0) { touchState(); renderAll(); }
+  else alert("当前没有已勾选但未提交的题目。");
+};
+
+document.getElementById("btnPrev").onclick = () => {
+  const list = getVisibleQuestions();
+  const idx = list.findIndex(q => q.id === focusQId);
+  if (idx > 0) { focusQId = list[idx - 1].id; renderAll(); window.scrollTo(0, 0); }
+};
+document.getElementById("btnNext").onclick = () => {
+  const list = getVisibleQuestions();
+  const idx = list.findIndex(q => q.id === focusQId);
+  if (idx < list.length - 1) { focusQId = list[idx + 1].id; renderAll(); window.scrollTo(0, 0); }
+};
+
+// Modals open/close
+document.querySelectorAll("[data-close]").forEach(b => {
+  b.onclick = () => document.getElementById(b.dataset.close).classList.remove("open");
+});
+document.querySelectorAll(".modal-bg").forEach(bg => {
+  bg.addEventListener("click", (e) => { if (e.target === bg) bg.classList.remove("open"); });
+});
+
+// New Round
+document.getElementById("btnNewRound").onclick = () => {
+  document.getElementById("newRoundModal").classList.add("open");
+};
+document.getElementById("btnConfirmNewRound").onclick = () => {
+  const scope = document.querySelector('input[name="rscope"]:checked').value;
+  let ids = QUESTIONS.map(q => q.id);
+  if (scope === "wrong") {
+    ids = QUESTIONS.filter(q => getHistoryStats(q.id).wrongCnt > 0).map(q => q.id);
+  } else if (scope === "x_miss_err") {
+    ids = QUESTIONS.filter(q => q.type === "X" && getHistoryStats(q.id).wrongCnt > 0).map(q => q.id);
+  } else if (scope === "star") {
+    ids = QUESTIONS.filter(q => state.stars.includes(q.id)).map(q => q.id);
+  } else if (scope === "smart") {
+    ids = QUESTIONS.filter(q => {
+      const h = getHistoryStats(q.id);
+      return h.wrongCnt > 0 || state.stars.includes(q.id) || h.consecOk < 2;
+    }).map(q => q.id);
+  }
+  if (ids.length === 0) {
+    alert("该筛选范围内暂时没有符合条件的题目，请换个范围。");
+    return;
+  }
+  const n = state.rounds.length + 1;
+  const nr = makeRound("r" + Date.now(), `第 ${n} 轮`, ids);
+  state.rounds.push(nr);
+  state.activeRoundId = nr.id;
+  focusQId = ids[0];
+  studyMode = "quiz";
+  document.getElementById("newRoundModal").classList.remove("open");
+  touchState(); renderAll(); window.scrollTo(0, 0);
+};
+
+// Edit Single Answer
+function openEditAnsModal(q) {
+  editTargetQId = q.id;
+  document.getElementById("editAnsTitle").textContent = `修改 ${q.id} 标答（${q.type === "A" ? "单选" : "多选"}）`;
+  const cur = getAns(q);
+  const box = document.getElementById("editAnsChecks");
+  box.innerHTML = ["A","B","C","D","E"].filter(k => q.options[k]).map(k => `
+    <label class="round-chip"><input type="${q.type === "A" ? "radio" : "checkbox"}" name="edans" value="${k}" ${cur.includes(k) ? "checked" : ""}> ${k}</label>
+  `).join("");
+  document.getElementById("editAnsModal").classList.add("open");
+}
+document.getElementById("btnSaveSingleAns").onclick = () => {
+  const picked = Array.from(document.querySelectorAll('input[name="edans"]:checked')).map(x => x.value).sort();
+  if (!picked.length) return alert("请至少勾选 1 个正确选项。");
+  state.ansOverrides[editTargetQId] = picked;
+  regradeAll();
+  document.getElementById("editAnsModal").classList.remove("open");
+  touchState(); renderAll();
+};
+
+// Backup / Bulk Answers / Markdown / Clear
+document.getElementById("btnPanelBackup").onclick = () => {
+  document.getElementById("backupModal").classList.add("open");
+};
+document.getElementById("btnExportJson").onclick = () => {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `${STORAGE_KEY}_backup.json`;
+  a.click();
+};
+document.getElementById("importJsonFile").onchange = (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    try {
+      const p = JSON.parse(rd.result);
+      if (!p || !Array.isArray(p.rounds)) throw new Error("格式无效");
+      state = p;
+      regradeAll();
+      touchState(); renderAll();
+      alert("导入成功！");
+    } catch (err) {
+      alert("导入失败：" + err.message);
+    }
+  };
+  rd.readAsText(file);
+};
+document.getElementById("btnApplyBulkAns").onclick = () => {
+  const raw = document.getElementById("bulkAnsInput").value.trim();
+  const tokens = raw.split(/\s+/).filter(Boolean);
+  let ok = 0;
+  tokens.forEach(tok => {
+    const m = tok.match(/^([AX]\d+)[:=：]([A-E]+)$/i);
+    if (m) {
+      const id = m[1].toUpperCase();
+      const q = QUESTIONS.find(x => x.id === id);
+      if (q) {
+        state.ansOverrides[id] = Array.from(new Set(m[2].toUpperCase().split(""))).sort();
+        ok++;
+      }
+    }
+  });
+  regradeAll();
+  touchState(); renderAll();
+  document.getElementById("bulkAnsMsg").textContent = `已更新 ${ok} 题标答`;
+};
+document.getElementById("btnResetAnsOverrides").onclick = () => {
+  state.ansOverrides = {};
+  regradeAll();
+  touchState(); renderAll();
+  document.getElementById("bulkAnsMsg").textContent = "已恢复默认标答";
+};
+
+document.getElementById("btnGenMd").onclick = () => {
+  const lines = [`# 分细二-10章-基因诊断与基因治疗 · 复盘报告`, ""];
+  lines.push("## 各轮战绩");
+  state.rounds.forEach(r => {
+    const d = r.poolIds.filter(id => r.results[id]);
+    const ok = d.filter(id => r.results[id].status === "ok").length;
+    lines.push(`- ${r.name}：${d.length}/${r.poolIds.length} 题，全对 ${ok}（${d.length ? Math.round(ok/d.length*100) : 0}%）`);
+  });
+  lines.push("", "## 错题 / 漏选 / 重点题汇总");
+  QUESTIONS.forEach(q => {
+    const h = getHistoryStats(q.id);
+    const st = state.stars.includes(q.id);
+    const note = state.notes[q.id] || "";
+    const tags = (state.errTags[q.id] || []).join("、");
+    if (h.wrongCnt > 0 || st || note) {
+      lines.push(`- **${q.id}** ${q.q}｜标答：**${getAns(q).join("")}**｜${h.seq.join(" → ") || "未做"}${st ? " ★重点" : ""}${tags ? `｜错因：${tags}` : ""}${note ? `\n  笔记：${note}` : ""}`);
+    }
+  });
+  const md = lines.join("\n");
+  const ta = document.getElementById("mdPreview");
+  ta.value = md; ta.classList.remove("hidden");
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(md).then(() => alert("已复制 Markdown 复盘报告到剪贴板！")).catch(() => { ta.select(); });
+  } else {
+    ta.select();
+  }
+};
+
+document.getElementById("btnAskClear").onclick = () => {
+  document.getElementById("clearConfirmModal").classList.add("open");
+};
+document.getElementById("btnDoClear").onclick = () => {
+  state = emptyState();
+  touchState();
+  document.getElementById("clearConfirmModal").classList.remove("open");
+  document.getElementById("backupModal").classList.remove("open");
+  focusQId = QUESTIONS[0].id;
+  renderAll();
+};
+
+// Sync Pill & Auth Modal
+document.getElementById("syncPill").onclick = () => {
+  if (fb.user) pullCloud();
+  else openAuthModal();
+};
+document.getElementById("btnAuth").onclick = openAuthModal;
+let authMode = "login";
+function setAuthMode(mode) {
+  authMode = mode;
+  document.getElementById("authErr").classList.add("hidden");
+  document.getElementById("authOk").classList.add("hidden");
+  document.getElementById("tabLogin").classList.toggle("btn-active", mode === "login");
+  document.getElementById("tabSignup").classList.toggle("btn-active", mode === "signup");
+  document.getElementById("authResetRow").classList.toggle("hidden", mode !== "login");
+  document.getElementById("btnLoginSubmit").textContent = mode === "login" ? "登录同步" : "注册并登录";
+  document.getElementById("authPass").setAttribute("autocomplete", mode === "login" ? "current-password" : "new-password");
+}
+function formatAuthErr(err) {
+  const map = {
+    "auth/invalid-credential": "邮箱或密码不正确，请检查后再试。",
+    "auth/user-not-found": "该邮箱尚未注册，请切换到「注册新账号」。",
+    "auth/wrong-password": "密码不正确，如忘记可点下方重置密码。",
+    "auth/email-already-in-use": "该邮箱已经注册过，请直接切换到「登录」。",
+    "auth/weak-password": "密码至少需要 6 位。",
+    "auth/invalid-email": "邮箱格式不正确。",
+    "auth/too-many-requests": "操作太频繁，请稍后再试。"
+  };
+  return map[err && err.code] || (err && (err.message || err.code)) || "未知错误";
+}
+document.getElementById("tabLogin").onclick = () => setAuthMode("login");
+document.getElementById("tabSignup").onclick = () => setAuthMode("signup");
+document.getElementById("btnResetPass").onclick = async () => {
+  const errEl = document.getElementById("authErr");
+  const okEl = document.getElementById("authOk");
+  errEl.classList.add("hidden"); okEl.classList.add("hidden");
+  if (!fb.ready) {
+    errEl.textContent = "当前环境无法连接云端，请检查网络后再试。";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  const email = document.getElementById("authEmail").value.trim();
+  if (!email) {
+    errEl.textContent = "请先在上方填写你的邮箱地址。";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  try {
+    await fb.fns.sendPasswordResetEmail(fb.auth, email);
+    okEl.textContent = "重置密码邮件已发送至 " + email + "（请留意垃圾箱）。";
+    okEl.classList.remove("hidden");
+  } catch (err) {
+    errEl.textContent = "发送失败：" + formatAuthErr(err);
+    errEl.classList.remove("hidden");
+  }
+};
+function openAuthModal() {
+  document.getElementById("authErr").classList.add("hidden");
+  document.getElementById("authOk").classList.add("hidden");
+  if (fb.user) {
+    document.getElementById("authTabs").classList.add("hidden");
+    document.getElementById("authForm").classList.add("hidden");
+    document.getElementById("authSignedIn").classList.remove("hidden");
+    document.getElementById("authUserLabel").textContent = fb.user.email || fb.user.uid;
+  } else {
+    setAuthMode("login");
+    document.getElementById("authTabs").classList.remove("hidden");
+    document.getElementById("authForm").classList.remove("hidden");
+    document.getElementById("authSignedIn").classList.add("hidden");
+  }
+  document.getElementById("authModal").classList.add("open");
+}
+document.getElementById("authForm").onsubmit = async (e) => {
+  e.preventDefault();
+  const errEl = document.getElementById("authErr");
+  const okEl = document.getElementById("authOk");
+  errEl.classList.add("hidden"); okEl.classList.add("hidden");
+  if (!fb.ready) {
+    errEl.textContent = "当前环境无法连接 Firebase 云端（离线或网络受限），已自动使用本地存储模式。";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  const email = document.getElementById("authEmail").value.trim();
+  const pass = document.getElementById("authPass").value;
+  const btn = document.getElementById("btnLoginSubmit");
+  btn.disabled = true; btn.textContent = authMode === "login" ? "登录中..." : "注册中...";
+  try {
+    if (authMode === "login") {
+      await fb.fns.signInWithEmailAndPassword(fb.auth, email, pass);
+    } else {
+      await fb.fns.createUserWithEmailAndPassword(fb.auth, email, pass);
+    }
+    document.getElementById("authPass").value = "";
+    document.getElementById("authModal").classList.remove("open");
+  } catch (err) {
+    errEl.textContent = (authMode === "login" ? "登录失败：" : "注册失败：") + formatAuthErr(err);
+    errEl.classList.remove("hidden");
+  } finally {
+    btn.disabled = false; btn.textContent = authMode === "login" ? "登录同步" : "注册并登录";
+  }
+};
+document.getElementById("btnLogout").onclick = async () => {
+  if (fb.ready) await fb.fns.signOut(fb.auth);
+  document.getElementById("authModal").classList.remove("open");
+};
+
+// Desktop Shortcuts
+window.addEventListener("keydown", (e) => {
+  if (document.querySelector(".modal-bg.open")) return;
+  if (["INPUT","TEXTAREA","SELECT"].includes(e.target.tagName)) return;
+  if (studyMode === "terms" || studyMode === "essay") return;
+  const q = QUESTIONS.find(x => x.id === focusQId);
+  if (!q) return;
+  const r = getRound();
+  const k = e.key.toUpperCase();
+  if (["A","B","C","D","E"].includes(k) && q.options[k]) {
+    if (e.shiftKey) {
+      if (!r.results[q.id]) {
+        const s = new Set(r.elims[q.id] || []);
+        if (s.has(k)) s.delete(k); else s.add(k);
+        r.elims[q.id] = Array.from(s);
+        touchState(); renderAll();
+      }
+    } else if (!r.results[q.id] && studyMode !== "review") {
+      r.drafts[q.id] = r.drafts[q.id] || [];
+      if (q.type === "A") r.drafts[q.id] = [k];
+      else {
+        const s = new Set(r.drafts[q.id]);
+        if (s.has(k)) s.delete(k); else s.add(k);
+        r.drafts[q.id] = Array.from(s).sort();
+      }
+      touchState(); renderAll();
+    }
+  } else if (k === "F") {
+    const idx = state.stars.indexOf(q.id);
+    if (idx >= 0) state.stars.splice(idx, 1); else state.stars.push(q.id);
+    touchState(); renderAll();
+  } else if (e.key === "Enter") {
+    if (!r.results[q.id] && (r.drafts[q.id] || []).length) submitQuestion(q.id);
+    else if (viewMode === "single") document.getElementById("btnNext").click();
+  } else if (e.key === "ArrowLeft") {
+    const list = getVisibleQuestions();
+    const idx = list.findIndex(x => x.id === focusQId);
+    if (idx > 0) { focusQId = list[idx-1].id; renderAll(); }
+  } else if (e.key === "ArrowRight") {
+    const list = getVisibleQuestions();
+    const idx = list.findIndex(x => x.id === focusQId);
+    if (idx < list.length - 1) { focusQId = list[idx+1].id; renderAll(); }
+  }
+});
+
+// =========================================================================
+// 6. 首屏立即同步渲染 + 后台非阻塞启动云端同步
+// =========================================================================
+renderAll();
+setTimeout(initFirebaseBackground, 50);
+</script>
+</body>
+</html>
