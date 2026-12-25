@@ -1,0 +1,3746 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="分细二-3章-多基因遗传">
+<title>分细二-3章-多基因遗传</title>
+<style>
+:root {
+  --bg: #f3f5f9;
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+  --surface-3: #eef2f7;
+  --border: #dfe5ee;
+  --text: #16202e;
+  --muted: #64748b;
+  --primary: #2563eb;
+  --primary-h: #1d4ed8;
+  --primary-soft: #eff6ff;
+  --ok: #15803d;
+  --ok-bg: #dcfce7;
+  --ok-bd: #86efac;
+  --miss: #b45309;
+  --miss-bg: #fef3c7;
+  --miss-bd: #fcd34d;
+  --err: #b91c1c;
+  --err-bg: #fee2e2;
+  --err-bd: #fca5a5;
+  --star: #ca8a04;
+  --star-bg: #fef9c3;
+  --info: #1d4ed8;
+  --info-bg: #dbeafe;
+  --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+  --r: 12px;
+  --rs: 8px;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+}
+[data-theme="dark"] {
+  --bg: #0f141c;
+  --surface: #171f2b;
+  --surface-2: #1c2635;
+  --surface-3: #222e40;
+  --border: #2c3a4f;
+  --text: #e6ecf5;
+  --muted: #93a4bc;
+  --primary: #3b82f6;
+  --primary-h: #60a5fa;
+  --primary-soft: #172a4a;
+  --ok: #4ade80;
+  --ok-bg: #112e1d;
+  --ok-bd: #1f5c37;
+  --miss: #fbbf24;
+  --miss-bg: #31250c;
+  --miss-bd: #6b4e16;
+  --err: #f87171;
+  --err-bg: #36171a;
+  --err-bd: #70292f;
+  --star: #facc15;
+  --star-bg: #332a0c;
+  --info: #60a5fa;
+  --info-bg: #162b4d;
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  font-size: 14px;
+  padding-bottom: calc(36px + env(safe-area-inset-bottom));
+}
+.topbar {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding-top: env(safe-area-inset-top);
+}
+.topbar-in {
+  max-width: 1020px; margin: 0 auto;
+  padding: 8px 14px 6px;
+}
+.top-row1 {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+}
+.brand-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+.title { font-size: 15px; font-weight: 700; white-space: nowrap; }
+.sync-pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 11px; color: var(--muted);
+  background: var(--surface-3); border: 1px solid var(--border);
+  padding: 2px 9px; border-radius: 999px; cursor: pointer;
+  white-space: nowrap;
+}
+.sync-pill.ok { color: var(--ok); border-color: var(--ok-bd); background: var(--ok-bg); }
+.sync-pill.err { color: var(--err); border-color: var(--err-bd); background: var(--err-bg); }
+.sync-pill.syncing { color: var(--miss); border-color: var(--miss-bd); background: var(--miss-bg); }
+.top-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.prog-track {
+  height: 4px; background: var(--surface-3); border-radius: 99px;
+  overflow: hidden; margin: 7px 0 6px;
+}
+.prog-fill {
+  height: 100%; background: var(--primary); width: 0%; transition: width .2s;
+}
+.top-row2 {
+  display: flex; flex-direction: column; align-items: stretch; gap: 6px;
+}
+.top-subrow {
+  display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
+}
+.seg { display: contents; }
+.top-row2 .btn { padding: 4px 8px; font-size: 12px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  padding: 5px 10px; border-radius: var(--rs);
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--text); font-size: 12px; font-weight: 600;
+  cursor: pointer; font-family: inherit; white-space: nowrap;
+  transition: background .12s, border-color .12s;
+}
+.btn:hover:not(:disabled) { background: var(--surface-3); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn-p { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn-p:hover:not(:disabled) { background: var(--primary-h); }
+.btn-d { color: var(--err); border-color: var(--err-bd); background: var(--err-bg); }
+.btn-active { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn-icon { padding: 5px 7px; }
+.container { max-width: 1020px; margin: 0 auto; padding: 14px; display: flex; flex-direction: column; gap: 14px; }
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); box-shadow: var(--shadow); padding: 16px;
+}
+.q-card { padding: 16px; }
+.q-head {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 8px; margin-bottom: 8px; flex-wrap: wrap;
+}
+.badges { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.badge {
+  font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+  background: var(--surface-3); color: var(--muted); border: 1px solid var(--border);
+}
+.b-a { background: var(--info-bg); color: var(--info); border-color: transparent; }
+.b-b { background: #e0f2fe; color: #0369a1; border-color: transparent; }
+[data-theme="dark"] .b-b { background: #0c2d48; color: #38bdf8; }
+.b-tf { background: #fef3c7; color: #b45309; border-color: transparent; }
+[data-theme="dark"] .b-tf { background: #451a03; color: #fbbf24; }
+.blank-ans { color: var(--primary); font-weight: 700; padding: 0 3px; border-bottom: 1.5px solid var(--primary); }
+.blank-ans.masked { background: var(--primary-soft); color: transparent; border-radius: 4px; user-select: none; }
+.study-head-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.b-x { background: #ede9fe; color: #6d28d9; border-color: transparent; }
+[data-theme="dark"] .b-x { background: #2e1d52; color: #c4b5fd; }
+.b-ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+.b-miss { background: var(--miss-bg); color: var(--miss); border-color: var(--miss-bd); }
+.b-err { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); }
+.b-star { background: var(--star-bg); color: var(--star); border-color: var(--miss-bd); }
+.b-topic { font-weight: 500; cursor: pointer; }
+.b-topic:hover { border-color: var(--primary); color: var(--primary); }
+.q-stem { font-size: 16px; font-weight: 600; margin: 4px 0 12px; line-height: 1.5; }
+.opts { display: flex; flex-direction: column; gap: 8px; }
+.opt-row { display: flex; align-items: stretch; gap: 6px; }
+.opt-btn {
+  flex: 1; text-align: left; display: flex; align-items: flex-start; gap: 10px;
+  padding: 10px 12px; border-radius: var(--rs);
+  border: 1.5px solid var(--border); background: var(--surface);
+  color: var(--text); font-size: 14px; line-height: 1.45;
+  cursor: pointer; font-family: inherit;
+}
+.opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--surface-2); }
+.opt-btn.sel { border-color: var(--primary); background: var(--primary-soft); }
+.opt-btn.elim .opt-txt { text-decoration: line-through; opacity: .45; }
+.opt-btn.c-ok { border-color: var(--ok-bd); background: var(--ok-bg); }
+.opt-btn.c-err { border-color: var(--err-bd); background: var(--err-bg); }
+.opt-btn.c-miss { border-color: var(--miss-bd); background: var(--miss-bg); border-style: dashed; }
+.opt-k {
+  width: 24px; height: 24px; border-radius: 6px; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700;
+  background: var(--surface-3); border: 1px solid var(--border); color: var(--text);
+}
+.opt-btn.sel .opt-k { background: var(--primary); color: #fff; border-color: var(--primary); }
+.opt-btn.c-ok .opt-k { background: var(--ok); color: #fff; border-color: var(--ok); }
+.opt-btn.c-err .opt-k { background: var(--err); color: #fff; border-color: var(--err); }
+.opt-btn.c-miss .opt-k { background: var(--miss); color: #fff; border-color: var(--miss); }
+.elim-btn {
+  width: 34px; border-radius: var(--rs); border: 1px solid var(--border);
+  background: var(--surface-2); color: var(--muted); cursor: pointer;
+  font-size: 12px; font-weight: 700; flex-shrink: 0;
+}
+.elim-btn.on { background: var(--surface-3); color: var(--text); border-color: var(--muted); }
+.q-foot {
+  margin-top: 12px; display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; flex-wrap: wrap;
+}
+.exp-wrap {
+  margin-top: 14px; border-top: 1px dashed var(--border); padding-top: 12px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.exp-summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  padding: 8px 12px; border-radius: var(--rs); font-size: 13px; font-weight: 600;
+  background: var(--surface-2); border: 1px solid var(--border);
+}
+.exp-summary.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+.exp-summary.miss { background: var(--miss-bg); color: var(--miss); border-color: var(--miss-bd); }
+.exp-summary.err { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); }
+.note-box {
+  font-size: 12px; padding: 8px 10px; border-radius: var(--rs);
+  background: var(--miss-bg); color: var(--miss); border: 1px solid var(--miss-bd);
+}
+.tb-box {
+  font-size: 12px; padding: 8px 10px; border-radius: var(--rs);
+  background: var(--info-bg); color: var(--info); border: 1px solid var(--border);
+}
+.exp-list { display: flex; flex-direction: column; gap: 6px; }
+.exp-card {
+  padding: 9px 11px; border-radius: var(--rs);
+  border: 1px solid var(--border); background: var(--surface-2);
+  font-size: 13px; line-height: 1.5;
+}
+.exp-card.is-ok { border-left: 4px solid var(--ok); }
+.exp-card.is-err { border-left: 4px solid var(--err); }
+.exp-card.is-miss { border-left: 4px solid var(--miss); }
+.exp-card-head {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 3px; font-weight: 700;
+}
+.tag-mini {
+  font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 99px;
+}
+.meta-editor {
+  margin-top: 8px; padding: 10px; border-radius: var(--rs);
+  background: var(--surface-2); border: 1px solid var(--border);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.err-tags { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.err-tag {
+  font-size: 11px; padding: 3px 8px; border-radius: 99px;
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--muted); cursor: pointer;
+}
+.err-tag.on { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); font-weight: 700; }
+textarea, input[type="text"], input[type="email"], input[type="password"], select {
+  font-family: inherit; font-size: 13px; color: var(--text);
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--rs); padding: 7px 10px;
+}
+textarea { width: 100%; resize: vertical; min-height: 54px; }
+.grid-nav {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 6px;
+}
+.cell {
+  height: 36px; border-radius: 7px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); font-size: 11px; font-weight: 700;
+  cursor: pointer; position: relative; display: flex; align-items: center; justify-content: center;
+}
+.cell.cur { outline: 2px solid var(--primary); outline-offset: 1px; }
+.cell.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+.cell.miss { background: var(--miss-bg); color: var(--miss); border-color: var(--miss-bd); }
+.cell.err { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); }
+.cell.star::after {
+  content: "★"; position: absolute; top: -4px; right: 1px; font-size: 9px; color: var(--star);
+}
+.stats-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px;
+}
+.stat-box {
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: var(--rs); padding: 8px 10px; text-align: center;
+}
+.stat-v { font-size: 18px; font-weight: 700; }
+.stat-l { font-size: 11px; color: var(--muted); }
+.topic-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 6px 8px; border-radius: var(--rs); border: 1px solid var(--border);
+  background: var(--surface-2); font-size: 12px; cursor: pointer;
+}
+.topic-row:hover { border-color: var(--primary); }
+.round-chip {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px;
+  border-radius: var(--rs); border: 1px solid var(--border); background: var(--surface-2);
+  font-size: 12px; cursor: pointer;
+}
+.round-chip.active { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); font-weight: 700; }
+.single-nav {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 14px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r);
+}
+.study-item {
+  border: 1px solid var(--border); border-radius: var(--rs);
+  padding: 12px; background: var(--surface-2); margin-bottom: 8px;
+}
+.study-q { font-weight: 700; font-size: 14px; margin-bottom: 6px; }
+.study-a { font-size: 13px; white-space: pre-line; color: var(--text); }
+.modal-bg {
+  position: fixed; inset: 0; background: rgba(0, 0, 0, 0.5);
+  display: none; align-items: center; justify-content: center; padding: 14px; z-index: 100;
+}
+.modal-bg.open { display: flex; }
+.modal {
+  width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 18px; box-shadow: 0 20px 50px rgba(0,0,0,0.28);
+}
+.modal h3 { margin: 0 0 8px; font-size: 16px; }
+.modal-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+.hidden { display: none !important; }
+.muted { color: var(--muted); font-size: 12px; }
+.row-wrap { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+@media (max-width: 640px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .q-stem { font-size: 15px; }
+  .opt-btn { font-size: 13.5px; padding: 9px 10px; }
+  .card, .q-card { padding: 12px; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="top-row1">
+      <div class="brand-wrap">
+        <a class="btn" href="./index.html" style="text-decoration:none;padding:4px 9px;font-size:12px;" title="返回刷题总目录">← 目录</a>
+        <span class="title">分细二-3章-多基因遗传</span>
+        <span class="sync-pill" id="syncPill" title="点击重试同步或查看状态">📱 已暂存本地</span>
+        <span class="badge" id="roundBadge">第 1 轮 · 0/76</span>
+      </div>
+      <div class="top-actions">
+        <button class="btn btn-icon" id="btnTheme" title="切换浅色/深色模式" aria-label="切换主题">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <button class="btn" id="btnAuth">云端登录</button>
+      </div>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+    <div class="top-row2">
+      <div class="top-subrow">
+        <button class="btn" id="btnPanelStats" style="border-color:var(--primary);color:var(--primary);">题卡</button>
+        <div class="seg" id="modeSeg">
+          <button class="btn btn-active" data-mode="quiz">刷题</button>
+          <button class="btn" data-mode="review">背题复盘</button>
+          <button class="btn" data-mode="focus">错题与重点</button>
+          <button class="btn" data-mode="blanks">填空(12)</button>
+          <button class="btn" data-mode="terms">名解(9)</button>
+          <button class="btn" data-mode="essay">问答(5)</button>
+        </div>
+      </div>
+      <div class="top-subrow">
+        <button class="btn btn-p" id="btnNewRound">+ 新一轮</button>
+        <button class="btn" id="btnSubmitAll">整卷交卷</button>
+        <button class="btn" id="btnViewToggle">切换单题专注</button>
+        <button class="btn" id="btnPanelBackup">备份/数据</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- Collapsible Filter Banner -->
+  <div class="card hidden" id="filterBanner" style="padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+    <span id="filterBannerText" style="font-size:13px;font-weight:600;"></span>
+    <button class="btn" id="btnClearFilter">清除筛选</button>
+  </div>
+
+  <!-- Stats & Navigation Grid Panel -->
+  <section class="card" id="statsPanel">
+    <div class="row-wrap" style="justify-content:space-between;margin-bottom:10px;">
+      <strong>轮次对比与历史快照</strong>
+      <button class="btn" id="btnCloseStats">收起</button>
+    </div>
+    <div class="row-wrap" id="roundsBar" style="margin-bottom:12px;"></div>
+    <div class="stats-grid">
+      <div class="stat-box"><div class="stat-v" id="stDone">0/76</div><div class="stat-l">本轮已交</div></div>
+      <div class="stat-box"><div class="stat-v" id="stAcc">-</div><div class="stat-l">本轮全对率</div></div>
+      <div class="stat-box"><div class="stat-v" id="stMiss" style="color:var(--miss);">0</div><div class="stat-l">漏选(X型)</div></div>
+      <div class="stat-box"><div class="stat-v" id="stErr" style="color:var(--err);">0</div><div class="stat-l">错选/多选</div></div>
+    </div>
+    <div style="margin-bottom:10px;">
+      <div class="row-wrap" style="justify-content:space-between;margin-bottom:6px;">
+        <strong style="font-size:13px;">题卡导航宫格（点击跳题）</strong>
+        <div class="row-wrap" id="gridFilter">
+          <button class="btn btn-active" data-gf="all">全部</button>
+          <button class="btn" data-gf="A">A型</button>
+          <button class="btn" data-gf="X">X型</button>
+          <button class="btn" data-gf="unanswered">未做</button>
+          <button class="btn" data-gf="wrong">错/漏</button>
+          <button class="btn" data-gf="star">重点</button>
+        </div>
+      </div>
+      <div class="grid-nav" id="gridNav"></div>
+    </div>
+    <div>
+      <strong style="font-size:13px;display:block;margin-bottom:6px;">考点薄弱分析（点击筛选该考点题目）</strong>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px;" id="topicStats"></div>
+    </div>
+  </section>
+
+  <!-- Quiz / Review Container -->
+  <div id="quizArea" style="display:flex;flex-direction:column;gap:12px;"></div>
+
+  <!-- Single View Footer Nav -->
+  <div class="single-nav hidden" id="singleNav">
+    <button class="btn" id="btnPrev">← 上一题</button>
+    <span class="muted" id="singlePos" style="font-weight:700;">1 / 76</span>
+    <button class="btn btn-p" id="btnNext">下一题 →</button>
+  </div>
+
+  <!-- Study Area (名词解释 & 问答题) -->
+  <section class="card hidden" id="studyArea"></section>
+
+  <div class="muted" style="text-align:center;padding:6px 0;">
+    快捷键：<code>A–E</code> 选择 · <code>Shift+A–E</code> 排除 · <code>Enter</code> 提交/下一题 · <code>←/→</code> 切题 · <code>F</code> 标为重点
+  </div>
+</main>
+
+<!-- Modal: Start New Round -->
+<div class="modal-bg" id="newRoundModal">
+  <div class="modal">
+    <h3>开启新一轮复习（保留全部历史记录）</h3>
+    <p class="muted">之前各轮的作答、正确率快照、错因与笔记都会完整保留。请选择本轮刷题范围：</p>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;" id="scopeOpts">
+      <label class="round-chip"><input type="radio" name="rscope" value="all" checked> 全卷重刷（76 题）</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="wrong"> 仅刷错题（历史错过或上一轮未全对）</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="x_miss_err"> 仅刷 X 型漏选或错选题</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="star"> 仅刷重点收藏题</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="smart"> 智能复盘池（错题 + 重点 + 尚未连对2次）</label>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" data-close="newRoundModal">取消</button>
+      <button class="btn btn-p" id="btnConfirmNewRound">开始新轮次</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Backup / Data / Bulk Answer / Clear -->
+<div class="modal-bg" id="backupModal">
+  <div class="modal">
+    <h3>备份、标答校对与数据管理</h3>
+    <div style="display:flex;flex-direction:column;gap:12px;margin-top:10px;">
+      <div style="padding:10px;border:1px solid var(--border);border-radius:var(--rs);background:var(--surface-2);">
+        <strong style="font-size:13px;">进度备份（JSON）</strong>
+        <div class="row-wrap" style="margin-top:8px;">
+          <button class="btn" id="btnExportJson">导出 JSON 备份</button>
+          <label class="btn" style="margin:0;">导入 JSON 备份<input type="file" id="importJsonFile" accept=".json" class="hidden"></label>
+        </div>
+      </div>
+
+      <div style="padding:10px;border:1px solid var(--border);border-radius:var(--rs);background:var(--surface-2);">
+        <strong style="font-size:13px;">Markdown 复盘报告</strong>
+        <div class="row-wrap" style="margin-top:8px;">
+          <button class="btn btn-p" id="btnGenMd">一键复制复盘报告</button>
+        </div>
+        <textarea id="mdPreview" class="hidden" style="margin-top:8px;min-height:110px;" readonly></textarea>
+      </div>
+
+      <div style="padding:10px;border:1px solid var(--border);border-radius:var(--rs);background:var(--surface-2);">
+        <strong style="font-size:13px;">批量粘贴标答（校对书后答案）</strong>
+        <div class="muted" style="margin:4px 0;">格式示例：<code>A1:B A2:D X3:ABDE</code>（空格或换行分隔，留空不改）</div>
+        <textarea id="bulkAnsInput" placeholder="例如：&#10;A26:E&#10;X3:ABDE&#10;X18:ABCD"></textarea>
+        <div class="row-wrap" style="margin-top:6px;">
+          <button class="btn" id="btnApplyBulkAns">应用批量标答</button>
+          <button class="btn" id="btnResetAnsOverrides">恢复默认标答</button>
+          <span class="muted" id="bulkAnsMsg"></span>
+        </div>
+      </div>
+
+      <div style="padding:10px;border:1px solid var(--err-bd);border-radius:var(--rs);background:var(--err-bg);">
+        <strong style="font-size:13px;color:var(--err);">危险区域（彻底抹除，与「开启新一轮」不同）</strong>
+        <div class="muted" style="margin:4px 0 8px;">仅当你确定要删除全部轮次、错题、笔记与收藏时使用。</div>
+        <button class="btn btn-d" id="btnAskClear">清空作答记录</button>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" data-close="backupModal">关闭</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Double-Confirm Clear -->
+<div class="modal-bg" id="clearConfirmModal">
+  <div class="modal">
+    <h3 style="color:var(--err);">二次确认：清空全部作答记录</h3>
+    <p class="muted">此操作会永久清空本套题所有轮次的历史快照、作答、错因标签与个人笔记，无法撤销。如只是想重刷，请点取消并改用「+ 新一轮」。</p>
+    <div class="modal-foot">
+      <button class="btn" data-close="clearConfirmModal">取消</button>
+      <button class="btn btn-d" id="btnDoClear">确定彻底清空</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Manual Edit Answer for Single Question -->
+<div class="modal-bg" id="editAnsModal">
+  <div class="modal">
+    <h3 id="editAnsTitle">修改标答</h3>
+    <p class="muted">对照书后参考答案勾选本题正确选项，保存后将立即按新标答重新判分。</p>
+    <div class="row-wrap" id="editAnsChecks" style="margin:10px 0;"></div>
+    <div class="modal-foot">
+      <button class="btn" data-close="editAnsModal">取消</button>
+      <button class="btn btn-p" id="btnSaveSingleAns">保存标答</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Cloud Auth (Login / Register / Password Reset) -->
+<div class="modal-bg" id="authModal">
+  <div class="modal">
+    <h3 id="authTitle">云端同步账号</h3>
+    <p class="muted" id="authDesc">登录或免费注册邮箱账号，实现手机与电脑跨设备云端同步（每人进度完全独立、互不可见）。未登录也可离线完整使用。</p>
+    <div id="authErr" class="note-box hidden" style="margin-bottom:10px;background:var(--err-bg);color:var(--err);border-color:var(--err-bd);"></div>
+    <div id="authOk" class="note-box hidden" style="margin-bottom:10px;background:var(--ok-bg);color:var(--ok);border-color:var(--ok-bd);"></div>
+    <div id="authTabs" class="seg" style="margin-bottom:12px;">
+      <button type="button" class="btn btn-active" id="tabLogin">登录</button>
+      <button type="button" class="btn" id="tabSignup">注册新账号</button>
+    </div>
+    <form id="authForm">
+      <div style="margin-bottom:8px;">
+        <div class="muted" style="margin-bottom:3px;">邮箱</div>
+        <input type="email" id="authEmail" required style="width:100%;" placeholder="your@email.com" autocomplete="email">
+      </div>
+      <div style="margin-bottom:6px;">
+        <div class="muted" style="margin-bottom:3px;">密码</div>
+        <input type="password" id="authPass" required minlength="6" style="width:100%;" placeholder="至少 6 位" autocomplete="current-password">
+      </div>
+      <div id="authResetRow" style="text-align:right;margin-bottom:10px;">
+        <button type="button" id="btnResetPass" style="background:none;border:none;color:var(--pri);font-size:12px;cursor:pointer;padding:2px 0;">忘记密码？发送重置邮件</button>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" data-close="authModal">取消</button>
+        <button type="submit" class="btn btn-p" id="btnLoginSubmit">登录同步</button>
+      </div>
+    </form>
+    <div id="authSignedIn" class="hidden">
+      <div class="tb-box" style="margin-bottom:10px;">当前已登录：<strong id="authUserLabel"></strong></div>
+      <div class="modal-foot">
+        <button class="btn" data-close="authModal">关闭</button>
+        <button class="btn btn-d" id="btnLogout">退出登录</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// =========================================================================
+// 1. 独立题库区（QUESTIONS）— 方便后续核对、勘误或追加
+// =========================================================================
+const STORAGE_KEY = "quiz_molcell2_ch03_ax_v1";
+const APP_ID = "med-quiz-molcell2-ch03";
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyB-cPNJswjxIxMDrpO90zhWvgZi35LtHH0",
+  authDomain: "homework-1ed6a.firebaseapp.com",
+  projectId: "homework-1ed6a",
+  storageBucket: "homework-1ed6a.firebasestorage.app",
+  messagingSenderId: "30011273248",
+  appId: "1:30011273248:web:e80a38bb0e2bf5006fcc45",
+  measurementId: "G-1MVZ40WLJB"
+};
+
+const QUESTIONS = [
+  {
+    "id": "A1",
+    "num": 1,
+    "type": "A",
+    "q": "多基因遗传的遗传基础是2对或2对以上微效基因，这些基因的性质是",
+    "options": {
+      "A": "显性",
+      "B": "隐性",
+      "C": "共显性",
+      "D": "显性和隐性",
+      "E": "外显不全"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "多基因假说",
+      "微效基因性质"
+    ],
+    "explanations": {
+      "A": "微效基因之间没有完全显性关系。",
+      "B": "微效基因之间也不是显隐性掩盖关系。",
+      "C": "正确。在多基因假说中，决定数量性状的多对微效基因彼此之间没有显隐性之分，而是呈「共显性」，且各对基因的作用相互累加（累积效应）。",
+      "D": "显隐性区分常见于单基因主基因（质量性状），非微效基因特征。",
+      "E": "外显不全属于单基因AD遗传的变异现象。"
+    }
+  },
+  {
+    "id": "A2",
+    "num": 2,
+    "type": "A",
+    "q": "下列关于多基因遗传的说法错误的是",
+    "options": {
+      "A": "遗传基础是主要的",
+      "B": "多为两对以上等位基因",
+      "C": "这些基因性质为共显性",
+      "D": "环境因素起到不可替代的作用",
+      "E": "微效基因和环境因素共同作用"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "多基因遗传特点"
+    ],
+    "explanations": {
+      "A": "错误（符合题意）。多基因遗传病中遗传因素和环境因素的作用比重因病而异（有的遗传率高如70%~80%，有的遗传率低仅30%~40%以环境为主），不能一概说「遗传基础是主要的」。",
+      "B": "正确说法。多基因遗传由两对或两对以上微效基因控制。",
+      "C": "正确说法。各对微效基因之间呈共显性。",
+      "D": "正确说法。环境因素对多基因性状和疾病的形成起重要作用。",
+      "E": "正确说法。多基因遗传由多对微效基因与环境因素共同决定。"
+    }
+  },
+  {
+    "id": "A3",
+    "num": 3,
+    "type": "A",
+    "q": "下列疾病中不属于多基因遗传病的是",
+    "options": {
+      "A": "精神分裂症",
+      "B": "糖尿病",
+      "C": "先天性幽门狭窄",
+      "D": "唇裂",
+      "E": "软骨发育不全"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "常见多基因遗传病鉴别"
+    ],
+    "explanations": {
+      "A": "精神分裂症是典型的多基因遗传病（遗传率约80%）。",
+      "B": "糖尿病属于多基因复杂性疾病。",
+      "C": "先天性幽门狭窄是典型的有性别阈值差异的多基因遗传病。",
+      "D": "唇裂（及唇腭裂）是经典多基因遗传病。",
+      "E": "正确（不属于）。软骨发育不全是典型的常染色体显性（AD，不完全显性）单基因遗传病，由FGFR3基因突变引起。"
+    }
+  },
+  {
+    "id": "A4",
+    "num": 4,
+    "type": "A",
+    "q": "关于多基因遗传病的叙述，不正确的是",
+    "options": {
+      "A": "患者同胞发病风险相同",
+      "B": "呈单峰分布",
+      "C": "发病有家族聚居倾向",
+      "D": "呈连续分布",
+      "E": "发病率与亲属关系远近相关"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "多基因遗传病特点"
+    ],
+    "explanations": {
+      "A": "不正确（符合题意）。多基因遗传病患者同胞的发病风险并非固定相同——它会随家庭中受累人数、患者病情严重程度及性别差异而变化（例如单侧唇裂与双侧唇腭裂同胞再发风险不同；家中已有1个患儿和2个患儿时再发风险也不同）。",
+      "B": "正确叙述。易患性在群体中呈单峰正态分布。",
+      "C": "正确叙述。患者亲属患病率明显高于一般人群，有家族聚集倾向。",
+      "D": "正确叙述。易患性变异在群体中呈连续分布。",
+      "E": "正确叙述。随亲属级别降低（一级→二级→三级），发病风险迅速下降。"
+    }
+  },
+  {
+    "id": "A5",
+    "num": 5,
+    "type": "A",
+    "q": "哮喘的遗传方式为",
+    "options": {
+      "A": "X连锁隐性遗传",
+      "B": "染色体遗传",
+      "C": "复杂的多基因遗传",
+      "D": "常染色体隐性遗传",
+      "E": "常染色体显性遗传"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "常见多基因遗传病",
+      "哮喘"
+    ],
+    "explanations": {
+      "A": "哮喘无X连锁性别交叉遗传规律。",
+      "B": "哮喘无特定染色体数目或结构畸变。",
+      "C": "正确。支气管哮喘由多对易感基因与环境变应原、感染等因素共同作用引起，属于复杂的多基因遗传。",
+      "D": "不符合AR单基因分离比例。",
+      "E": "不符合AD单基因分离比例。"
+    }
+  },
+  {
+    "id": "A6",
+    "num": 6,
+    "type": "A",
+    "q": "下列哪项不是微效基因所具备的特点",
+    "options": {
+      "A": "基因之间是共显性",
+      "B": "每对基因作用是微小的",
+      "C": "彼此之间有累加作用",
+      "D": "基因之间是显性",
+      "E": "是2对或2对以上"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "微效基因特点"
+    ],
+    "explanations": {
+      "A": "属于微效基因特点，彼此无显隐性区分，呈共显性。",
+      "B": "属于微效基因特点，单个基因对表型效应微小。",
+      "C": "属于微效基因特点，多对基因效应可累加产生明显表型。",
+      "D": "符合题意（不是特点）。微效基因彼此间是「共显性」，不存在一方掩盖另一方的显隐性关系。",
+      "E": "属于微效基因特点，通常由2对或2对以上等位基因共同控制。"
+    }
+  },
+  {
+    "id": "A7",
+    "num": 7,
+    "type": "A",
+    "q": "糖尿病属于",
+    "options": {
+      "A": "线粒体遗传病",
+      "B": "单基因遗传病",
+      "C": "染色体遗传病",
+      "D": "复杂性疾病",
+      "E": "以上都不是"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "多基因遗传病",
+      "复杂性疾病"
+    ],
+    "explanations": {
+      "A": "仅极少数特殊类型（如线粒体糖尿病）属此类，临床绝大多数糖尿病不是。",
+      "B": "仅极少数MODY属单基因病，绝大多数糖尿病不符合单基因遗传。",
+      "C": "无典型染色体畸变。",
+      "D": "正确。常见糖尿病由多对微效基因与环境因素（饮食、肥胖、病毒感染等）共同作用引起，属于多基因复杂性疾病。",
+      "E": "D项正确，故不选E。"
+    }
+  },
+  {
+    "id": "A8",
+    "num": 8,
+    "type": "A",
+    "q": "下面哪种性状不属于质量性状",
+    "options": {
+      "A": "ABO血型",
+      "B": "血压",
+      "C": "红绿色盲",
+      "D": "多指",
+      "E": "先天性聋哑"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "质量性状与数量性状对比"
+    ],
+    "explanations": {
+      "A": "ABO血型受一对复等位基因控制，分为A/B/AB/O不连续类型，属质量性状。",
+      "B": "正确（不属于质量性状）。血压在人群中呈连续正态分布，由多对微效基因和环境因素共同决定，属于典型的「数量性状」。",
+      "C": "红绿色盲为XR单基因控制的不连续性状，属质量性状。",
+      "D": "多指为AD单基因控制的不连续性状，属质量性状。",
+      "E": "先天性聋哑为AR单基因控制的不连续性状，属质量性状。"
+    }
+  },
+  {
+    "id": "A9",
+    "num": 9,
+    "type": "A",
+    "q": "下列疾病中属于多基因遗传病的是",
+    "options": {
+      "A": "苯丙酮尿症",
+      "B": "亨廷顿舞蹈症",
+      "C": "地中海贫血症",
+      "D": "先天性幽门狭窄",
+      "E": "多指症A1型"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "常见多基因遗传病"
+    ],
+    "explanations": {
+      "A": "苯丙酮尿症是AR单基因遗传病。",
+      "B": "亨廷顿舞蹈症是AD（延迟显性）单基因遗传病。",
+      "C": "地中海贫血是AR（珠蛋白基因缺陷）单基因分子病。",
+      "D": "正确。先天性幽门狭窄属于典型的多基因遗传病。",
+      "E": "多指症A1型是AD单基因遗传病。"
+    }
+  },
+  {
+    "id": "A10",
+    "num": 10,
+    "type": "A",
+    "q": "下列不符合数量性状变异特点的是",
+    "options": {
+      "A": "一对性状存在着一系列中间过渡类型",
+      "B": "一个群体性状变异曲线是不连续的",
+      "C": "分布近似于正态曲线",
+      "D": "一对性状间无质的差异",
+      "E": "大部分个体的表型都接近于中间类型"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "数量性状变异特点"
+    ],
+    "explanations": {
+      "A": "符合数量性状特点（如从矮到高存在连续的中间过渡身高）。",
+      "B": "不符合（选B）。变异曲线不连续（双峰或三峰）是「质量性状（单基因）」的特点；数量性状在群体中的变异曲线是连续的单峰正态分布。",
+      "C": "符合数量性状特点，呈钟形正态分布。",
+      "D": "符合数量性状特点，个体间只有量的差异而无质的截然界限。",
+      "E": "符合数量性状特点，中间类型最多，极端类型很少。"
+    }
+  },
+  {
+    "id": "A11",
+    "num": 11,
+    "type": "A",
+    "q": "人类的身高属多基因遗传，如果将某人群身高变异的分布绘成曲线，可以看到",
+    "options": {
+      "A": "曲线是不连续的两个峰",
+      "B": "曲线是不连续的三个峰",
+      "C": "可能出现两个或三个峰",
+      "D": "曲线是连续的一个峰",
+      "E": "曲线是不规则的、无法判定"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "数量性状正态分布"
+    ],
+    "explanations": {
+      "A": "不连续双峰是单基因完全显性质量性状的分布曲线。",
+      "B": "不连续三峰是单基因不完全显性/共显性质量性状的分布曲线。",
+      "C": "两峰或三峰均属单基因质量性状特征。",
+      "D": "正确。身高是多基因控制的数量性状，在群体中呈连续变异，分布曲线为连续的单峰（近似正态/钟形曲线）。",
+      "E": "随机大群体中数量性状服从规律的正态分布，并非无法判定。"
+    }
+  },
+  {
+    "id": "A12",
+    "num": 12,
+    "type": "A",
+    "q": "在多基因病中由多基因基础决定的发生某种遗传病风险的高低称为",
+    "options": {
+      "A": "遗传率",
+      "B": "易感性",
+      "C": "易患性",
+      "D": "阈值",
+      "E": "风险度"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "易感性与易患性区分"
+    ],
+    "explanations": {
+      "A": "遗传率是衡量遗传因素对易患性变异贡献大小的百分比指标。",
+      "B": "正确。仅由「遗传基础（多基因）」决定的个体患病风险称为易感性（susceptibility）；若加上环境因素共同作用，则称为易患性（liability）。",
+      "C": "易患性 = 遗传基础（易感性）+ 环境因素共同决定，题干只强调「多基因基础」，故选易感性。",
+      "D": "阈值是指易患性达到发病所需的最低限度。",
+      "E": "风险度不是该概念的标准教材术语。"
+    }
+  },
+  {
+    "id": "A13",
+    "num": 13,
+    "type": "A",
+    "q": "多基因遗传病的遗传率越高，则表示该种多基因病",
+    "options": {
+      "A": "主要是遗传因素的作用",
+      "B": "主要是环境因素的作用",
+      "C": "主要是遗传因素的作用，环境因素作用较小",
+      "D": "主要是环境因素的作用，遗传因素作用较小",
+      "E": "遗传因素和环境因素的作用各一半"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "遗传率意义"
+    ],
+    "explanations": {
+      "A": "A项表述不如C项完整准确。",
+      "B": "遗传率越低才表示环境因素起主要作用。",
+      "C": "正确。遗传率（h²）反映遗传因素在决定易患性变异中所占的比重；遗传率越高（如70%~80%），说明主要是遗传因素起作用，环境因素作用较小。",
+      "D": "与遗传率高的含义相反。",
+      "E": "各占一半对应遗传率约50%。"
+    }
+  },
+  {
+    "id": "A14",
+    "num": 14,
+    "type": "A",
+    "q": "一种多基因遗传病的复发风险与",
+    "options": {
+      "A": "该病的遗传率的大小有关，而与一般群体的发病率的大小无关",
+      "B": "一般群体的发病率的大小有关，而与该病的遗传率的大小无关",
+      "C": "该病的遗传率和一般群体的发病率的大小都有关",
+      "D": "亲缘关系的远近无关",
+      "E": "群体易患性平均值有关"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "多基因病再发风险因素"
+    ],
+    "explanations": {
+      "A": "错误。复发风险既与遗传率有关，也与群体发病率有关（如Edward公式 f = √p）。",
+      "B": "错误。忽略了遗传率的影响。",
+      "C": "正确。多基因遗传病的再发风险与遗传率（h²）和一般群体发病率（p）的大小均密切相关（此外还与亲属级别、患病人数、病情轻重及性别差异有关）。",
+      "D": "错误。亲缘关系越近风险越高，越远风险骤降。",
+      "E": "群体易患性平均值是通过群体发病率间接反映的，不如C项全面准确。"
+    }
+  },
+  {
+    "id": "A15",
+    "num": 15,
+    "type": "A",
+    "q": "一个家庭患某种多基因患者数多，说明这个家庭患此病的",
+    "options": {
+      "A": "阈值较高",
+      "B": "阈值较低",
+      "C": "易患性较高",
+      "D": "易患性较低",
+      "E": "遗传率较高"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "易患性与家族聚集"
+    ],
+    "explanations": {
+      "A": "对同一种疾病而言，人群（同性别）的发病阈值是固定的。",
+      "B": "同上，发病阈值相对固定，家庭患者多是因为携带的易患基因多、易患性平均值高。",
+      "C": "正确。一个家庭中患病人数越多，说明父母携带的微效易患基因越多，整个家庭的易患性平均值越高（更靠近阈值），亲属再发风险也越高。",
+      "D": "易患性低则家庭中发病人数少。",
+      "E": "遗传率是针对某一种疾病的群体属性，不是单个家庭改变的指标。"
+    }
+  },
+  {
+    "id": "A16",
+    "num": 16,
+    "type": "A",
+    "q": "遗传率是",
+    "options": {
+      "A": "遗传病发病率的高低",
+      "B": "致病基因有害程度",
+      "C": "遗传因素对性状影响程度",
+      "D": "遗传性状的表现程度",
+      "E": "遗传性状的异质性"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "遗传率定义"
+    ],
+    "explanations": {
+      "A": "发病率是指群体中患病个体比例，不等同于遗传率。",
+      "B": "致病基因有害程度通常用选择系数或适合度衡量。",
+      "C": "正确。遗传率（heritability，h²）表示在多基因性状或疾病的易患性变异中，遗传因素所起作用的大小（影响程度），一般用百分率表示。",
+      "D": "遗传性状的表现程度称为表现度（expressivity）。",
+      "E": "遗传性状的异质性称为遗传异质性。"
+    }
+  },
+  {
+    "id": "A17",
+    "num": 17,
+    "type": "A",
+    "q": "不符合多基因病的阈值、易患性平均值与发病规律的是",
+    "options": {
+      "A": "群体易患性平均值越高，群体发病率越高",
+      "B": "群体易患性平均值越低，群体发病率越低",
+      "C": "群体易患性平均值与发病阈值越近，群体发病率越高",
+      "D": "群体易患性平均值越高，群体发病率越低",
+      "E": "群体易患性平均值与发病阈值越远，群体发病率越低"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "易患性平均值与阈值关系"
+    ],
+    "explanations": {
+      "A": "符合规律。易患性平均值越高（曲线越靠近阈值），超过阈值发病的比例越大。",
+      "B": "符合规律。易患性平均值越低，超过阈值的个体越少，发病率越低。",
+      "C": "符合规律。平均值与阈值距离（X）越小，发病率越高。",
+      "D": "不符合规律（选D）。与A项正好相反，易患性平均值越高，超过阈值的人越多，群体发病率应越高而非越低。",
+      "E": "符合规律。平均值离阈值越远（X越大），发病率越低。"
+    }
+  },
+  {
+    "id": "A18",
+    "num": 18,
+    "type": "A",
+    "q": "如果一个群体中某病发病率是0.13%，易患性平均值与阈值的距离为",
+    "options": {
+      "A": "1σ",
+      "B": "2σ",
+      "C": "3σ",
+      "D": "4σ",
+      "E": "以上都不对"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "正态分布与阈值距离"
+    ],
+    "explanations": {
+      "A": "标准正态分布右尾大于1σ的面积约为15.87%。",
+      "B": "右尾大于2σ的面积约为2.28%。",
+      "C": "正确。在标准正态分布中，均值右侧3σ以外的尾部面积约占0.135%（教材及PPT经典例题：q = 0.13%，X ≈ 3.012σ ≈ 3σ）。",
+      "D": "右尾大于4σ的面积极小（约0.003%）。",
+      "E": "C项正确，故不选E。"
+    }
+  },
+  {
+    "id": "A19",
+    "num": 19,
+    "type": "A",
+    "q": "在多基因遗传病中，两个极端变异的个体杂交后，子1代是",
+    "options": {
+      "A": "均为极端的个体",
+      "B": "均为中间的个体",
+      "C": "多数为极端的个体，少数为中间的个体",
+      "D": "多数为中间的个体，少数为极端的个体",
+      "E": "极端个体和中间个体各占一半"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "数量性状杂交规律"
+    ],
+    "explanations": {
+      "A": "错误。两极端纯合体（如AABBCC × aabbcc）杂交后子1代全为杂合子（AaBbCc），不会呈极端型。",
+      "B": "正确。两个极端变异纯合个体杂交后，子1代基因型均相同（全为杂合中间型），故表型均为中间类型（仅因环境因素有一定小幅波动）。",
+      "C": "错误。子1代不会以极端个体为主。",
+      "D": "多数中间、少数极端是「子2代（F₂）」经基因分离自由组合后的表现，不是子1代。",
+      "E": "错误。不符合数量性状杂交规律。"
+    }
+  },
+  {
+    "id": "A20",
+    "num": 20,
+    "type": "A",
+    "q": "在一个随机杂交的群体中，多基因遗传的变异范围广泛，大多数个体接近于中间类型，极端变异的个体很少。这些变异的产生是由",
+    "options": {
+      "A": "遗传基础和环境因素共同作用的结果",
+      "B": "遗传基础的作用大小决定的",
+      "C": "环境因素的作用大小决定的",
+      "D": "多对基因的分离和自由组合的作用结果",
+      "E": "主基因作用"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "多基因遗传变异机制"
+    ],
+    "explanations": {
+      "A": "正确。随机杂交群体中多基因数量性状的广泛连续变异，是多对微效基因的分离自由组合（遗传基础）与环境因素共同作用的结果。",
+      "B": "忽略了环境因素对数量性状的影响，不全面。",
+      "C": "忽略了多对微效基因的遗传基础，不全面。",
+      "D": "仅提及遗传机制而未包含环境因素，不如A项全面。",
+      "E": "主基因决定单基因质量性状，非多基因数量性状。"
+    }
+  },
+  {
+    "id": "A21",
+    "num": 21,
+    "type": "A",
+    "q": "下列哪种患者的后代发病风险高",
+    "options": {
+      "A": "单侧唇裂",
+      "B": "单侧腭裂",
+      "C": "双侧唇裂",
+      "D": "单侧唇裂+腭裂",
+      "E": "双侧唇裂+腭裂"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "再发风险与病情严重程度"
+    ],
+    "explanations": {
+      "A": "单侧唇裂畸形最轻，携带的易患基因相对最少，后代风险最低。",
+      "B": "单侧腭裂程度较双侧唇裂合并腭裂轻。",
+      "C": "双侧唇裂未合并腭裂，严重程度次于E。",
+      "D": "单侧唇裂+腭裂比双侧唇裂+腭裂轻。",
+      "E": "正确。多基因遗传病具有累加效应，患者病情越严重（双侧唇裂合并腭裂最重），说明其携带的易患性基因越多，因此其后代（一级亲属）再发风险最高。"
+    }
+  },
+  {
+    "id": "A22",
+    "num": 22,
+    "type": "A",
+    "q": "精神分裂症的一般人群发病率为1%，在患者一级亲属768人中，有80人发病，精神分裂症的遗传率约为",
+    "options": {
+      "A": "1%",
+      "B": "10.4%",
+      "C": "40%",
+      "D": "60%",
+      "E": "80%"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "Edward公式",
+      "精神分裂症遗传率"
+    ],
+    "explanations": {
+      "A": "1%是一般群体发病率p。",
+      "B": "10.4%（80/768）是患者一级亲属发病率f，不是遗传率。",
+      "C": "40%明显偏低。",
+      "D": "60%偏低。",
+      "E": "正确。一般群体发病率 p = 1% = 0.01，其平方根 √p = 0.1 = 10%；本题一级亲属实际发病率 f = 80/768 ≈ 10.4% ≈ √p，正好符合Edward公式适用条件（p在0.1%~1%、遗传率h²在70%~80%），且精神分裂症经典遗传率约为80%。"
+    }
+  },
+  {
+    "id": "A23",
+    "num": 23,
+    "type": "A",
+    "q": "先天性幽门狭窄是一种多基因遗传病，男性发病率为0.5%，女性发病率为0.1%，下列哪种情况发病率最高",
+    "options": {
+      "A": "女性患者的儿子",
+      "B": "男性患者的儿子",
+      "C": "女性患者的女儿",
+      "D": "男性患者的女儿",
+      "E": "以上都不是"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "性别阈值差异",
+      "Carter效应"
+    ],
+    "explanations": {
+      "A": "正确。男性发病率高（阈值低）、女性发病率低（阈值高）。女性要发病必须携带比男性患者更多的易患基因；她将大量易患基因传给阈值低的儿子时，儿子最容易跨过阈值发病，因此「低发性别患者所生的异性（高发性别）后代」——女性患者的儿子发病率最高（约20%）。",
+      "B": "男性患者携带的易患基因少于女性患者，故儿子发病率低于A（约5%）。",
+      "C": "女儿属于高阈值性别，不易跨过阈值（约7%），低于儿子。",
+      "D": "男性患者易患基因较少且女儿阈值高，发病率最低（约2.5%）。",
+      "E": "A项正确，故不选E。"
+    }
+  },
+  {
+    "id": "A24",
+    "num": 24,
+    "type": "A",
+    "q": "先天性巨结肠乃多基因遗传病，发病率男性高于女性，则",
+    "options": {
+      "A": "男性患者所生儿子患该病风险最高",
+      "B": "男性患者所生女儿患该病风险最高",
+      "C": "女性患者所生儿子患该病风险最高",
+      "D": "女性患者所生女儿患该病风险最高",
+      "E": "以上均不是"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "性别阈值差异",
+      "Carter效应"
+    ],
+    "explanations": {
+      "A": "男性发病率高（阈值低），携带的易患基因少于女性患者，风险不如C。",
+      "B": "男性患者所生女儿（高阈值）风险最低。",
+      "C": "正确。规律口诀「低发亲代生高发子代风险最高」：女性发病率低 → 阈值高 → 女性患者携带的易患基因最多；儿子属于高发（低阈值）性别，故女性患者所生儿子患病风险最高。",
+      "D": "女儿阈值高，风险低于女性患者所生儿子。",
+      "E": "C项正确，故不选E。"
+    }
+  },
+  {
+    "id": "A25",
+    "num": 25,
+    "type": "A",
+    "q": "对多基因遗传病，后代发病风险的估计与（）无关",
+    "options": {
+      "A": "群体发病率",
+      "B": "患者年龄",
+      "C": "家庭患病人数",
+      "D": "病情严重程度",
+      "E": "遗传率"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "多基因病再发风险因素"
+    ],
+    "explanations": {
+      "A": "有关。群体发病率越高，再发风险越高。",
+      "B": "正确（无关）。多基因病再发风险估计主要考虑遗传率、群体发病率、亲属级别、家庭患病人数、病情严重程度及性别差异，与患者年龄无关（注：高龄产妇主要增加染色体不分离风险）。",
+      "C": "有关。家庭患病人数越多，再发风险越高。",
+      "D": "有关。患者病情越重，再发风险越高。",
+      "E": "有关。遗传率越高，亲属再发风险越高。"
+    }
+  },
+  {
+    "id": "A26",
+    "num": 26,
+    "type": "A",
+    "q": "Xᵣ₁的含义是指",
+    "options": {
+      "A": "患者一级亲属易患性平均值与阈值之差",
+      "B": "患者亲属易患性平均值与阈值之差",
+      "C": "患者易患性平均值与阈值之差",
+      "D": "患者易患性平均值与群体易患性平均值之差",
+      "E": "患者一级亲属易患性平均值与患者易患性平均值之差"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "Falconer公式参数",
+      "Xr含义"
+    ],
+    "textbookNote": "【原书标答存疑】原书参考答案印为 E，但按 Falconer 遗传率计算公式（b = (Xg - Xr) / ag），X 均代表「某群体易患性平均值与阈值之差」（见本题库第 40 题：Xg = 一般群体易患性平均值与阈值之差，选 A），因此 Xr₁（患者一级亲属的 X 值）在标准教材中应指 A「患者一级亲属易患性平均值与阈值之差」。此处保留原书标答 E 以防与学校旧题库判分冲突，复习理解请务必以 A 为准！",
+    "explanations": {
+      "A": "学理正确定义：在Falconer模型中，Xg为一般群体均值到阈值的标准差距离，Xr₁为患者一级亲属均值到阈值的标准差距离。",
+      "B": "未指明是一级亲属（下标1表示一级亲属）。",
+      "C": "患者均值超过阈值，与阈值之差不是Xr₁。",
+      "D": "患者均值与一般群体均值之差称为ag。",
+      "E": "原书参考答案印为 E（疑似印刷/命题笔误，详见下方教材口径提示）。"
+    }
+  },
+  {
+    "id": "A27",
+    "num": 27,
+    "type": "A",
+    "q": "多基因遗传病患者亲属的发病风险随着亲缘系数降低而骤降，下列患者的亲属中发病率最低的是",
+    "options": {
+      "A": "儿女",
+      "B": "孙子、孙女",
+      "C": "侄儿、侄女",
+      "D": "外甥、外甥女",
+      "E": "表兄妹"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "亲属级别",
+      "多基因病再发风险"
+    ],
+    "explanations": {
+      "A": "儿女为一级亲属（亲缘系数1/2），发病风险最高。",
+      "B": "孙子、孙女为二级亲属（亲缘系数1/4）。",
+      "C": "侄儿、侄女为二级亲属（亲缘系数1/4）。",
+      "D": "外甥、外甥女为二级亲属（亲缘系数1/4）。",
+      "E": "正确。表兄妹为三级亲属（亲缘系数1/8），在五个选项中亲缘关系最远，因此发病率最低。"
+    }
+  },
+  {
+    "id": "A28",
+    "num": 28,
+    "type": "A",
+    "q": "当群体发病率为0.1%~1%，遗传率为70%~80%时，患者一级亲属的发病率为",
+    "options": {
+      "A": "大于群体发病率",
+      "B": "小于群体发病率",
+      "C": "大于群体发病率的平方根",
+      "D": "约等于群体发病率的平方根",
+      "E": "约等于群体发病率"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "Edward公式"
+    ],
+    "explanations": {
+      "A": "虽确实大于群体发病率，但不如D项精确给出了Edward公式的定量关系。",
+      "B": "错误，患者亲属风险高于一般群体。",
+      "C": "当群体发病率极低或遗传率极高时可能偏离，但在0.1%~1%且h²为70%~80%的标准条件下是「约等于」平方根。",
+      "D": "正确。Edward经验公式：当群体发病率p为0.1%~1%、遗传率h²为70%~80%时，患者一级亲属的发病风险 f ≈ √p（约等于群体发病率的平方根）。",
+      "E": "错误，一级亲属风险远高于一般群体发病率。"
+    }
+  },
+  {
+    "id": "A29",
+    "num": 29,
+    "type": "A",
+    "q": "某疾病为多基因遗传病，发病率男性高于女性。现有两个家庭，一个家庭生育了一个该病的男患儿，另一家庭生育了一个女患儿。若再次生育，（）家庭再生患儿的风险高",
+    "options": {
+      "A": "生男患的",
+      "B": "生女患的",
+      "C": "两个家庭都高",
+      "D": "无法预测",
+      "E": "两个家庭一样高"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "性别阈值差异"
+    ],
+    "explanations": {
+      "A": "男性发病率高（阈值低），生出男患儿所需的父母易患基因数量相对较少。",
+      "B": "正确。女性发病率低 → 女性发病阈值高 → 能生出女患儿说明该家庭父母携带了更多的易患性基因，因此再次生育时风险更高。",
+      "C": "两个家庭风险有明显高低之分。",
+      "D": "可根据阈值模型明确预测。",
+      "E": "两家庭携带的易患基因负荷不同，风险不一样高。"
+    }
+  },
+  {
+    "id": "A30",
+    "num": 30,
+    "type": "A",
+    "q": "关于精神分裂症下列叙述不正确的是",
+    "options": {
+      "A": "基因有累积效应",
+      "B": "环境因素有一定影响",
+      "C": "由多对微效基因决定",
+      "D": "患者子女中约有1/4再发风险",
+      "E": "易患性在人群中呈正态分布"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "精神分裂症",
+      "多基因病特点"
+    ],
+    "explanations": {
+      "A": "正确叙述。多基因病微效基因有累积效应。",
+      "B": "正确叙述。精神分裂症遗传率约80%，环境因素占约20%有一定影响。",
+      "C": "正确叙述。由多对微效基因控制。",
+      "D": "不正确（选D）。1/4是常染色体隐性（AR）单基因病两个携带者婚配的固定分离比；精神分裂症群体发病率约1%、遗传率80%，按Edward公式子女（一级亲属）再发风险约为 √0.01 = 10%（约1/10），而非1/4。",
+      "E": "正确叙述。易患性在群体中呈正态分布。"
+    }
+  },
+  {
+    "id": "A31",
+    "num": 31,
+    "type": "A",
+    "q": "先天性巨结肠是一种多基因遗传病，发病率女性高于男性（按本题假设）。现有两个家庭，一个家庭生育了一个该病的男患儿，另一家庭生育了一个女患儿。若再次生育，（）家庭再生患儿的风险高",
+    "options": {
+      "A": "生男患的",
+      "B": "生女患的",
+      "C": "两个家庭都高",
+      "D": "无法预测",
+      "E": "两个家庭一样高"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "性别阈值差异"
+    ],
+    "explanations": {
+      "A": "正确。紧扣题干条件「发病率女性高于男性」→ 男性发病率低、阈值高 → 生出男患儿的家庭携带了更多的易患性基因，故再次生育风险更高。（注：现实医学中先天性巨结肠实际男性多于女性，做题以本题干给定条件为准。）",
+      "B": "在本题假设下女性为高发（低阈值）性别，风险低于生男患家庭。",
+      "C": "两者存在明确高低差异。",
+      "D": "可以预测。",
+      "E": "两家庭风险不等。"
+    }
+  },
+  {
+    "id": "A32",
+    "num": 32,
+    "type": "A",
+    "q": "在多基因遗传病中，p和q指的是",
+    "options": {
+      "A": "基因频率",
+      "B": "基因型频率",
+      "C": "染色体短臂和长臂",
+      "D": "表型频率",
+      "E": "以上均不是"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "多基因病符号含义"
+    ],
+    "explanations": {
+      "A": "在群体遗传学（单基因）中p、q指等位基因频率，但在多基因病发病率统计中不是。",
+      "B": "基因型频率通常记为p²、2pq、q²。",
+      "C": "p、q在细胞遗传学染色体命名中代表短臂和长臂。",
+      "D": "正确。在多基因遗传病中，常以p（或q）代表群体中某种多基因病的发病率（即患病表型频率）与正常表型频率（p + q = 1）。",
+      "E": "D项正确，故不选E。"
+    }
+  },
+  {
+    "id": "A33",
+    "num": 33,
+    "type": "A",
+    "q": "某多基因遗传病的遗传率为76%，群体发病率为0.49%，一对夫妇，女的表型正常，男的患该病，若生孩子也患该病的风险为",
+    "options": {
+      "A": "0.7%",
+      "B": "76%",
+      "C": "0.49%",
+      "D": "0.76%",
+      "E": "7%"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "Edward公式计算"
+    ],
+    "explanations": {
+      "A": "0.7%是小数点算错了一位（√0.0049 = 0.07 = 7%，不是0.7%！）。",
+      "B": "76%是遗传率，不是再发风险。",
+      "C": "0.49%是一般群体发病率。",
+      "D": "0.76%计算错误。",
+      "E": "正确。群体发病率 p = 0.49% = 0.0049（在0.1%~1%之间），遗传率76%（在70%~80%之间），完全满足Edward公式：孩子（一级亲属）发病风险 f ≈ √p = √0.0049 = 0.07 = 7%。"
+    }
+  },
+  {
+    "id": "A34",
+    "num": 34,
+    "type": "A",
+    "q": "一对夫妇生出一个唇裂的患儿后，再次发病风险为4%，如果再生出一个患儿后，那么第三次生育的发病风险是",
+    "options": {
+      "A": "小于4%",
+      "B": "4%~8%",
+      "C": "10%",
+      "D": "20%",
+      "E": "50%"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "多基因病再发风险",
+      "患病人数影响"
+    ],
+    "explanations": {
+      "A": "家中患儿增加后，再发风险必然升高而非降低。",
+      "B": "经典教材经验数据：生1个唇裂患儿再发风险约4%，生2个唇裂患儿后第3胎再发风险升至约10%。",
+      "C": "正确。多基因遗传病家庭中受累人数越多，说明父母携带的易患基因越多，再发风险显著升高；唇裂经典数据为1个患儿→约4%，2个患儿→约10%。",
+      "D": "20%过高。",
+      "E": "50%是单基因AD遗传的分离比。"
+    }
+  },
+  {
+    "id": "A35",
+    "num": 35,
+    "type": "A",
+    "q": "癫痫是一种多基因遗传病，在我国该病的发病率为0.36%，遗传率约为70%。一对表型正常夫妇结婚后，头胎因患有癫痫而夭折。如果他们再次生育，患癫痫的风险是",
+    "options": {
+      "A": "70%",
+      "B": "60%",
+      "C": "6%",
+      "D": "0.6%",
+      "E": "0.36%"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "Edward公式计算"
+    ],
+    "explanations": {
+      "A": "70%是遗传率。",
+      "B": "60%小数点算错。",
+      "C": "正确。群体发病率 p = 0.36% = 0.0036（0.1%~1%），遗传率70%（70%~80%），头胎患儿的同胞（次胎）为其一级亲属，按Edward公式：f ≈ √p = √0.0036 = 0.06 = 6%。",
+      "D": "0.6%小数点少移了一位。",
+      "E": "0.36%是一般群体发病率。"
+    }
+  },
+  {
+    "id": "A36",
+    "num": 36,
+    "type": "A",
+    "q": "在多基因遗传病中，利用Edward公式估算患者一级亲属的发病风险时，必须注意公式应用的条件是",
+    "options": {
+      "A": "群体发病率0.1%~1%，遗传率为70%~80%",
+      "B": "群体发病率70%~80%，遗传率为0.1%~1%",
+      "C": "群体发病率1%~10%，遗传率为70%~80%",
+      "D": "群体发病率70%~80%，遗传率为1%~10%",
+      "E": "任何条件不予考虑均可使用"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "Edward公式适用条件"
+    ],
+    "explanations": {
+      "A": "正确。Edward经验公式（f ≈ √p）的严格适用条件是：一般群体发病率p在0.1%~1%之间，且遗传率h²在70%~80%之间。",
+      "B": "把发病率和遗传率的数值范围写反了。",
+      "C": "群体发病率范围应为0.1%~1%，不是1%~10%。",
+      "D": "数值范围颠倒且错误。",
+      "E": "偏离适用条件时误差会很大，不能无条件使用。"
+    }
+  },
+  {
+    "id": "A37",
+    "num": 37,
+    "type": "A",
+    "q": "如果精神分裂症的发病群体率为1/100，遗传率为80%，一对夫妇的儿子患精神分裂症后，才发现丈夫的弟弟也患有精神分裂症，如果该夫妇再生一个孩子患精神分裂症的风险是",
+    "options": {
+      "A": "1/5",
+      "B": "1/10",
+      "C": "1/100",
+      "D": "1/10³",
+      "E": "1/10⁴"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "多基因病多患儿再发风险"
+    ],
+    "explanations": {
+      "A": "正确。若家中仅1个患儿，按Edward公式再生孩子风险为 √(1/100) = 1/10；现家中除儿子（一级亲属）外，丈夫的弟弟（二级亲属）也患病，说明该家族易患基因负荷显著增高，再生患儿风险明显高于1/10（约升至1/5即20%）。",
+      "B": "1/10是家中仅有1名患者时的Edward公式估算值，忽略了叔叔也患病的叠加效应。",
+      "C": "1/100是一般人群发病率。",
+      "D": "远低于一般群体发病率，显然错误。",
+      "E": "远低于一般群体发病率，显然错误。"
+    }
+  },
+  {
+    "id": "A38",
+    "num": 38,
+    "type": "A",
+    "q": "多基因遗传病的再发风险与下列哪个因素无关",
+    "options": {
+      "A": "遗传率",
+      "B": "亲属级别",
+      "C": "群体易患性平均值",
+      "D": "患者病情",
+      "E": "患者数目"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "多基因病再发风险因素"
+    ],
+    "explanations": {
+      "A": "有关，遗传率越高再发风险越高。",
+      "B": "有关，亲属级别越近（亲缘系数越大）再发风险越高。",
+      "C": "正确（原书标答，与本题英文第4题一致）。遗传咨询评估多基因病再发风险的经典五大因素为：遗传率、亲属级别、患者数目、患者病情严重程度和性别差异，一般不直接以「群体易患性平均值」作为独立参数。",
+      "D": "有关，病情越重再发风险越高。",
+      "E": "有关，家系中患者越多再发风险越高。"
+    }
+  },
+  {
+    "id": "A39",
+    "num": 39,
+    "type": "A",
+    "q": "下列表述正确的是",
+    "options": {
+      "A": "Xg > Xr > ag",
+      "B": "ag > Xg > Xr",
+      "C": "Xr > Xg > ag",
+      "D": "Xg > ag > Xr",
+      "E": "ar > Xg > ag"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "Falconer模型参数大小关系"
+    ],
+    "explanations": {
+      "A": "错误。患者均值位于阈值右侧，故患者均值到一般群体均值的距离 ag 必然大于阈值到一般群体均值的距离 Xg。",
+      "B": "正确。在正态分布图上从左到右依次为：一般群体均值 → 患者亲属均值 → 阈值 → 患者均值。因此：ag（一般群体均值到患者均值）> Xg（一般群体均值到阈值）> Xr（亲属均值到阈值）。",
+      "C": "错误，Xr小于Xg。",
+      "D": "错误，ag大于Xg。",
+      "E": "错误，ag最大。"
+    }
+  },
+  {
+    "id": "A40",
+    "num": 40,
+    "type": "A",
+    "q": "Xg的含义是指",
+    "options": {
+      "A": "一般群体易患性平均值与阈值之差",
+      "B": "患者亲属易患性平均值与阈值之差",
+      "C": "患者易患性平均值与阈值之差",
+      "D": "一般群体易患性平均值与患者易患性平均值之差",
+      "E": "对照易患性平均值与阈值之差"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "Falconer模型",
+      "Xg含义"
+    ],
+    "explanations": {
+      "A": "正确。Xg（下标g代表general population一般群体）是指一般群体易患性平均值与发病阈值之间的标准差距离。",
+      "B": "患者亲属易患性平均值与阈值之差是Xr。",
+      "C": "患者均值超过阈值，两者之差不是Xg。",
+      "D": "一般群体均值与患者均值之差是ag。",
+      "E": "标准术语为「一般群体」而非对照。"
+    }
+  },
+  {
+    "id": "B41",
+    "num": 41,
+    "type": "A",
+    "subType": "B",
+    "q": "（41~44题共用备选答案）某种多基因病男性发病率高于女性，女性患者生育的后代则",
+    "options": {
+      "A": "阈值低",
+      "B": "群体易患性平均值高",
+      "C": "发病风险高",
+      "D": "遗传率高",
+      "E": "群体发病率低"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "性别阈值差异"
+    ],
+    "explanations": {
+      "A": "女性发病率低对应女性阈值高而非低。",
+      "B": "不是群体整体易患性高，而是该女性患者后代发病风险高。",
+      "C": "正确。发病率低的性别（女性）阈值高，女性患者携带更多易患基因，因此其生育的后代发病风险高。",
+      "D": "遗传率不因单个患者性别而改变。",
+      "E": "与题意不符。"
+    }
+  },
+  {
+    "id": "B42",
+    "num": 42,
+    "type": "A",
+    "subType": "B",
+    "q": "（41~44题共用备选答案）群体易患性平均值与阈值相距较远，则",
+    "options": {
+      "A": "阈值低",
+      "B": "群体易患性平均值高",
+      "C": "发病风险高",
+      "D": "遗传率高",
+      "E": "群体发病率低"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "阈值与群体发病率"
+    ],
+    "explanations": {
+      "A": "相距远说明阈值相对高。",
+      "B": "相距远说明群体易患性平均值较低。",
+      "C": "相距远发病风险低。",
+      "D": "距离与遗传率无直接等同关系。",
+      "E": "正确。群体易患性平均值离发病阈值越远，正态分布右侧超过阈值的面积越小，群体发病率越低。"
+    }
+  },
+  {
+    "id": "B43",
+    "num": 43,
+    "type": "A",
+    "subType": "B",
+    "q": "（41~44题共用备选答案）在多基因病中，如果遗传因素起的作用较大，则",
+    "options": {
+      "A": "阈值低",
+      "B": "群体易患性平均值高",
+      "C": "发病风险高",
+      "D": "遗传率高",
+      "E": "群体发病率低"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "遗传率"
+    ],
+    "explanations": {
+      "A": "与阈值高低无直接对应。",
+      "B": "与易患性平均值无直接对应。",
+      "C": "遗传因素占比大直接对应的概念是遗传率高。",
+      "D": "正确。遗传率（h²）衡量遗传因素在易患性变异中所占的比重，遗传因素作用越大则遗传率越高。",
+      "E": "与群体发病率高低无必然联系。"
+    }
+  },
+  {
+    "id": "B44",
+    "num": 44,
+    "type": "A",
+    "subType": "B",
+    "q": "（41~44题共用备选答案）多基因病的发病率有性别差异时，发病率高的性别则",
+    "options": {
+      "A": "阈值低",
+      "B": "群体易患性平均值高",
+      "C": "发病风险高",
+      "D": "遗传率高",
+      "E": "群体发病率低"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "性别阈值差异"
+    ],
+    "explanations": {
+      "A": "正确。存在性别发病差异的多基因病，发病率高的性别其发病阈值较低（只需较少易患基因即可发病）。",
+      "B": "男女群体携带的常染色体微效基因均值相同，差异在于阈值高低。",
+      "C": "本题配伍考查发病率高与阈值的对应关系，故选A。",
+      "D": "与遗传率无关。",
+      "E": "题干明确是发病率高的性别。"
+    }
+  },
+  {
+    "id": "B45",
+    "num": 45,
+    "type": "A",
+    "subType": "B",
+    "q": "（45~49题共用备选答案）（）是多基因病的遗传基础",
+    "options": {
+      "A": "遗传率",
+      "B": "易患性",
+      "C": "群体发病率",
+      "D": "微效基因",
+      "E": "发病阈值"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "多基因病核心概念"
+    ],
+    "explanations": {
+      "A": "遗传率是衡量遗传因素作用大小的统计指标。",
+      "B": "易患性是遗传与环境共同决定的患病风险。",
+      "C": "群体发病率是群体中患病个体的比例。",
+      "D": "正确。多对微效基因（具有共显性和累加效应）是多基因遗传病的遗传基础。",
+      "E": "发病阈值是导致发病所需的最低易患性限度。"
+    }
+  },
+  {
+    "id": "B46",
+    "num": 46,
+    "type": "A",
+    "subType": "B",
+    "q": "（45~49题共用备选答案）阈值的高低可以决定",
+    "options": {
+      "A": "遗传率",
+      "B": "易患性",
+      "C": "群体发病率",
+      "D": "微效基因",
+      "E": "发病阈值"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "阈值与群体发病率"
+    ],
+    "explanations": {
+      "A": "阈值高低不决定遗传率。",
+      "B": "易患性分布决定每个人的位置，阈值切分出患病群体。",
+      "C": "正确。阈值越低，超过阈值的个体比例越大，群体发病率越高；反之越低。",
+      "D": "微效基因是遗传基础。",
+      "E": "不能同义反复。"
+    }
+  },
+  {
+    "id": "B47",
+    "num": 47,
+    "type": "A",
+    "subType": "B",
+    "q": "（45~49题共用备选答案）（）是指多基因病中遗传因素所起作用的大小",
+    "options": {
+      "A": "遗传率",
+      "B": "易患性",
+      "C": "群体发病率",
+      "D": "微效基因",
+      "E": "发病阈值"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "遗传率定义"
+    ],
+    "explanations": {
+      "A": "正确。遗传率即衡量遗传因素在决定多基因病易患性变异中所起作用大小的指标。",
+      "B": "易患性是遗传+环境综合风险。",
+      "C": "群体发病率是患病比例。",
+      "D": "微效基因是分子/基因实体。",
+      "E": "发病阈值是发病临界点。"
+    }
+  },
+  {
+    "id": "B48",
+    "num": 48,
+    "type": "A",
+    "subType": "B",
+    "q": "（45~49题共用备选答案）多基因病中呈连续变异，呈常态分布的是",
+    "options": {
+      "A": "遗传率",
+      "B": "易患性",
+      "C": "群体发病率",
+      "D": "微效基因",
+      "E": "发病阈值"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "易患性分布"
+    ],
+    "explanations": {
+      "A": "遗传率是一个百分数值。",
+      "B": "正确。在群体中，个体的易患性属于数量性状，呈连续变异且近似正态（常态）分布。",
+      "C": "群体发病率是一个比例值。",
+      "D": "微效基因是离散的等位基因。",
+      "E": "发病阈值是一个临界点。"
+    }
+  },
+  {
+    "id": "B49",
+    "num": 49,
+    "type": "A",
+    "subType": "B",
+    "q": "（45~49题共用备选答案）（）是指在一定条件下发病所必需的最低的易患基因数量",
+    "options": {
+      "A": "遗传率",
+      "B": "易患性",
+      "C": "群体发病率",
+      "D": "微效基因",
+      "E": "发病阈值"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "发病阈值定义"
+    ],
+    "explanations": {
+      "A": "遗传率衡量遗传贡献比重。",
+      "B": "易患性是连续分布的患病风险。",
+      "C": "群体发病率是群体患病比例。",
+      "D": "微效基因是基因本身。",
+      "E": "正确。在一定环境条件下，发病阈值代表造成个体发病所需的最低易患性基因数量（临界值）。"
+    }
+  },
+  {
+    "id": "B50",
+    "num": 50,
+    "type": "A",
+    "subType": "B",
+    "q": "（50~52题共用备选答案）质量性状变异分布图",
+    "options": {
+      "A": "符合孟德尔遗传方式",
+      "B": "呈正态分布",
+      "C": "呈显隐性关系",
+      "D": "没有显隐性关系",
+      "E": "可分为2~3个峰"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "质量性状分布图"
+    ],
+    "explanations": {
+      "A": "这是基因传递规律，不是「分布图」形态特征。",
+      "B": "单峰正态分布是数量性状分布图特征。",
+      "C": "显隐性关系是基因间作用方式，非分布图形态。",
+      "D": "共显性是基因间作用方式。",
+      "E": "正确。质量性状（单基因）变异是不连续的，群体分布图呈不连续的2个峰（完全显性）或3个峰（不完全显性/共显性）。"
+    }
+  },
+  {
+    "id": "B51",
+    "num": 51,
+    "type": "A",
+    "subType": "B",
+    "q": "（50~52题共用备选答案）控制质量性状和数量性状的基因",
+    "options": {
+      "A": "符合孟德尔遗传方式",
+      "B": "呈正态分布",
+      "C": "呈显隐性关系",
+      "D": "没有显隐性关系",
+      "E": "可分为2~3个峰"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "孟德尔遗传规律"
+    ],
+    "explanations": {
+      "A": "正确。无论是单基因质量性状还是多基因数量性状，其「每一对基因」本身的传递均遵循孟德尔分离定律和自由组合定律。",
+      "B": "仅数量性状表型呈正态分布。",
+      "C": "微效基因不呈显隐性关系。",
+      "D": "主基因多呈显隐性关系。",
+      "E": "仅质量性状呈2~3个峰。"
+    }
+  },
+  {
+    "id": "B52",
+    "num": 52,
+    "type": "A",
+    "subType": "B",
+    "q": "（50~52题共用备选答案）数量性状变异分布图",
+    "options": {
+      "A": "符合孟德尔遗传方式",
+      "B": "呈正态分布",
+      "C": "呈显隐性关系",
+      "D": "没有显隐性关系",
+      "E": "可分为2~3个峰"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "数量性状分布图"
+    ],
+    "explanations": {
+      "A": "非分布图形态。",
+      "B": "正确。数量性状变异在群体中是连续的，其分布图呈单峰正态分布。",
+      "C": "非分布图形态。",
+      "D": "非分布图形态。",
+      "E": "2~3个峰是质量性状分布图。"
+    }
+  },
+  {
+    "id": "B53",
+    "num": 53,
+    "type": "A",
+    "subType": "B",
+    "q": "（53~55题共用备选答案）多基因遗传病患者同胞的发病率约为",
+    "options": {
+      "A": "0.1%",
+      "B": "1%~10%",
+      "C": "1/2或1/4",
+      "D": "70%~80%",
+      "E": "1%"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "多基因病同胞发病率"
+    ],
+    "explanations": {
+      "A": "0.1%是多基因病一般群体发病率的下限标准。",
+      "B": "正确。常见多基因病患者同胞（一级亲属）的发病风险一般远低于单基因病（1/2或1/4），通常在1%~10%之间。",
+      "C": "1/2或1/4是单基因AD/AR遗传的经典同胞风险。",
+      "D": "70%~80%是Edward公式要求的遗传率范围。",
+      "E": "1%过于单一，经典区间是1%~10%。"
+    }
+  },
+  {
+    "id": "B54",
+    "num": 54,
+    "type": "A",
+    "subType": "B",
+    "q": "（53~55题共用备选答案）多基因病的发病率往往大于",
+    "options": {
+      "A": "0.1%",
+      "B": "1%~10%",
+      "C": "1/2或1/4",
+      "D": "70%~80%",
+      "E": "1%"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "多基因病群体发病率特征"
+    ],
+    "explanations": {
+      "A": "正确。多基因遗传病在人群中较常见，其群体发病率往往高于0.1%（1/1000），远高于大多数单基因病。",
+      "B": "1%~10%是患者同胞发病率范围。",
+      "C": "单基因遗传分离比。",
+      "D": "高遗传率区间。",
+      "E": "部分多基因病发病率在0.1%~1%之间（如唇裂、幽门狭窄、癫痫），故下限为0.1%。"
+    }
+  },
+  {
+    "id": "B55",
+    "num": 55,
+    "type": "A",
+    "subType": "B",
+    "q": "（53~55题共用备选答案）利用Edward公式估计患者一级亲属的发病风险时，要求遗传率为",
+    "options": {
+      "A": "0.1%",
+      "B": "1%~10%",
+      "C": "1/2或1/4",
+      "D": "70%~80%",
+      "E": "1%"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "Edward公式条件"
+    ],
+    "explanations": {
+      "A": "0.1%是群体发病率下限。",
+      "B": "1%~10%是同胞发病率范围。",
+      "C": "单基因分离比。",
+      "D": "正确。Edward公式（f ≈ √p）要求群体发病率为0.1%~1%，遗传率为70%~80%。",
+      "E": "1%是群体发病率上限。"
+    }
+  },
+  {
+    "id": "X56",
+    "num": 56,
+    "type": "X",
+    "q": "关于多基因遗传，下列说法正确的是",
+    "options": {
+      "A": "受两对以上等位基因控制",
+      "B": "每对基因的作用是微小的",
+      "C": "基因间是共显性的",
+      "D": "基因间的作用可互相抵消",
+      "E": "受环境因素影响"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C",
+      "E"
+    ],
+    "topics": [
+      "多基因遗传特点"
+    ],
+    "explanations": {
+      "A": "正确。由两对或两对以上微效基因共同控制。",
+      "B": "正确。单对微效基因对表型的贡献微小。",
+      "C": "正确。各对微效基因之间无显隐性，呈共显性。",
+      "D": "错误。微效基因之间的作用是相互累加的（累积效应），而非互相抵消。",
+      "E": "正确。多基因遗传除遗传因素外，明显受环境因素影响。"
+    }
+  },
+  {
+    "id": "X57",
+    "num": 57,
+    "type": "X",
+    "q": "属于多基因遗传的常见性状有",
+    "options": {
+      "A": "身高",
+      "B": "智力",
+      "C": "ABO血型",
+      "D": "血压",
+      "E": "高度近视"
+    },
+    "ans": [
+      "A",
+      "B",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "多基因性状实例"
+    ],
+    "explanations": {
+      "A": "正确。身高是经典多基因数量性状。",
+      "B": "正确。智力呈连续正态分布，属多基因数量性状。",
+      "C": "错误。ABO血型是单基因（复等位基因）控制的质量性状。",
+      "D": "正确。血压是典型多基因数量性状。",
+      "E": "正确。高度近视在人群中既存在单基因型也存在多基因遗传型（本书此题将其归入常见多基因性状）。"
+    }
+  },
+  {
+    "id": "X58",
+    "num": 58,
+    "type": "X",
+    "q": "下列属于数量性状遗传特点的是",
+    "options": {
+      "A": "相对性状差异显著",
+      "B": "相对性状差异不显著",
+      "C": "变异是连续的",
+      "D": "变异是不连续的",
+      "E": "呈正态分布"
+    },
+    "ans": [
+      "B",
+      "C",
+      "E"
+    ],
+    "topics": [
+      "数量性状特点"
+    ],
+    "explanations": {
+      "A": "错误。相对性状差异显著是质量性状的特点。",
+      "B": "正确。邻近个体间仅存在微小量变，相对性状差异不显著。",
+      "C": "正确。群体中存在一系列中间过渡类型，变异是连续的。",
+      "D": "错误。不连续变异属于质量性状。",
+      "E": "正确。群体变异呈单峰正态分布。"
+    }
+  },
+  {
+    "id": "X59",
+    "num": 59,
+    "type": "X",
+    "q": "根据多基因假说，数量性状的遗传基础为",
+    "options": {
+      "A": "一对基因",
+      "B": "多对基因",
+      "C": "基因间呈显隐性",
+      "D": "基因间呈共显性",
+      "E": "符合孟德尔遗传方式"
+    },
+    "ans": [
+      "B",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "多基因假说"
+    ],
+    "explanations": {
+      "A": "错误。一对基因是单基因质量性状的遗传基础。",
+      "B": "正确。由两对以上（多对）微效基因控制。",
+      "C": "错误。微效基因间无显隐性区分。",
+      "D": "正确。每对基因之间呈共显性，且具累加效应。",
+      "E": "正确。每一对微效基因的传递依然遵循孟德尔分离律和自由组合律。"
+    }
+  },
+  {
+    "id": "X60",
+    "num": 60,
+    "type": "X",
+    "q": "在一个随机杂交的群体中，多基因遗传的特点是",
+    "options": {
+      "A": "大多数个体接近中间类型",
+      "B": "极端变异的个体很少",
+      "C": "中间类型和极端变异的个体都很多",
+      "D": "变异范围广泛",
+      "E": "个体均为中间类型"
+    },
+    "ans": [
+      "A",
+      "B",
+      "D"
+    ],
+    "topics": [
+      "随机杂交群体多基因特点"
+    ],
+    "explanations": {
+      "A": "正确。正态分布峰值在中央，大多数个体接近中间类型。",
+      "B": "正确。位于曲线两尾端的极端变异个体很少。",
+      "C": "错误。极端变异个体很少，并非都很多。",
+      "D": "正确。多对基因随机组合加上环境作用使群体变异范围广泛。",
+      "E": "错误。均呈中间类型是两极端个体杂交的F₁代特征，不是随机杂交群体。"
+    }
+  },
+  {
+    "id": "X61",
+    "num": 61,
+    "type": "X",
+    "q": "一种多基因病的阈值与群体易患性平均值相距越近，则其群体",
+    "options": {
+      "A": "发病率越低",
+      "B": "阈值越低",
+      "C": "发病率越高",
+      "D": "阈值越高",
+      "E": "发病率和阈值均越高"
+    },
+    "ans": [
+      "B",
+      "C"
+    ],
+    "topics": [
+      "阈值与群体发病率"
+    ],
+    "explanations": {
+      "A": "错误。相距越近，超过阈值的面积越大，发病率应越高。",
+      "B": "正确。教材明确表述：平均值与阈值距离越小，说明群体易患性高、阈值越低、群体发病率越大。",
+      "C": "正确。曲线右尾超过阈值的患病比例越高。",
+      "D": "错误。相距越远才表示阈值越高。",
+      "E": "错误。发病率高对应阈值低，二者变化方向相反。"
+    }
+  },
+  {
+    "id": "X62",
+    "num": 62,
+    "type": "X",
+    "q": "多基因遗传病复发风险与（）有关",
+    "options": {
+      "A": "患者病情严重程度",
+      "B": "家系中患者人数",
+      "C": "亲缘关系的远近",
+      "D": "群体的发病率",
+      "E": "遗传率的大小"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "多基因病复发风险因素"
+    ],
+    "explanations": {
+      "A": "正确。病情越重，再发风险越高。",
+      "B": "正确。家系中患者越多，再发风险越高。",
+      "C": "正确。亲缘关系越近，再发风险越高。",
+      "D": "正确。一般群体发病率越高，再发风险越高。",
+      "E": "正确。遗传率越高，亲属再发风险越高。"
+    }
+  },
+  {
+    "id": "X63",
+    "num": 63,
+    "type": "X",
+    "q": "多基因病患者的同胞及子女的发病风险包括",
+    "options": {
+      "A": "大于群体发病率",
+      "B": "小于群体发病率",
+      "C": "与群体发病率相近",
+      "D": "1%~10%之间",
+      "E": "等于群体发病率的平方根"
+    },
+    "ans": [
+      "A",
+      "D"
+    ],
+    "topics": [
+      "一级亲属发病风险"
+    ],
+    "explanations": {
+      "A": "正确。患者一级亲属携带更多易患基因，发病风险明显大于一般群体发病率。",
+      "B": "错误。不可能低于一般群体。",
+      "C": "错误。一般三级亲属才接近群体发病率，一级亲属显著高于群体。",
+      "D": "正确。多基因病患者同胞及子女的发病风险通常在1%~10%之间。",
+      "E": "错误。只有满足群体发病率0.1%~1%且遗传率70%~80%时才「约等于」√p，并非所有多基因病均等于√p。"
+    }
+  },
+  {
+    "id": "X64",
+    "num": 64,
+    "type": "X",
+    "q": "多基因遗传与单基因遗传的区别在于",
+    "options": {
+      "A": "遗传基础是主基因",
+      "B": "遗传基础是微效基因",
+      "C": "患者一级亲属再发风险相同",
+      "D": "群体变异曲线呈双峰或三峰",
+      "E": "多基因性状形成受环境因子和微效基因共同作用"
+    },
+    "ans": [
+      "B",
+      "C",
+      "E"
+    ],
+    "topics": [
+      "多基因与单基因遗传对比"
+    ],
+    "explanations": {
+      "A": "错误。主基因是单基因遗传的基础，不是多基因遗传特点。",
+      "B": "正确。多基因遗传的遗传基础是多对微效基因（区别于单基因主基因）。",
+      "C": "正确（原书计为正确）。在多基因遗传中，患者双亲、同胞和子女均属于一级亲属（亲缘系数同为1/2），其理论再发风险相同；而在单基因AR中双亲通常不发病、同胞为1/4、子女一般不发病，三者不同。",
+      "D": "错误。双峰或三峰是单基因质量性状的分布曲线，多基因呈单峰正态曲线。",
+      "E": "正确。多基因性状受微效基因和环境因素共同作用。"
+    }
+  },
+  {
+    "id": "X65",
+    "num": 65,
+    "type": "X",
+    "q": "影响多基因遗传病发病风险的因素是",
+    "options": {
+      "A": "环境因素与微效基因协同作用",
+      "B": "染色体缺失",
+      "C": "发病率的性别差异",
+      "D": "出生顺序",
+      "E": "多基因的累加效应"
+    },
+    "ans": [
+      "A",
+      "C",
+      "E"
+    ],
+    "topics": [
+      "多基因病发病机制与风险因素"
+    ],
+    "explanations": {
+      "A": "正确。环境与微效基因共同决定易患性。",
+      "B": "错误。染色体缺失属于染色体结构畸变（如5p-猫叫综合征），非多基因病机制。",
+      "C": "正确。性别差异导致不同性别阈值不同，影响亲属再发风险。",
+      "D": "错误。出生顺序本身不改变基因传递概率。",
+      "E": "正确。多对微效基因的累加效应决定易患性是否越过阈值。"
+    }
+  },
+  {
+    "id": "X66",
+    "num": 66,
+    "type": "X",
+    "q": "多基因遗传病的特点是",
+    "options": {
+      "A": "发病有家族聚集倾向",
+      "B": "发病率有种族差异",
+      "C": "近亲婚配子女发病风险增高",
+      "D": "随亲属级别降低，患者亲属发病风险迅速降低",
+      "E": "患者的双亲、同胞和子女有相同的发病风险"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "多基因遗传病特点"
+    ],
+    "explanations": {
+      "A": "正确。患者亲属患病率明显高于一般人群，呈家族聚集。",
+      "B": "正确。不同种族群体基因库与环境不同，发病率有种族差异（如唇腭裂黄种人高于黑种人）。",
+      "C": "正确。近亲婚配使子代获得相同易患基因机会增加，发病风险增高（但增幅不如AR单基因病剧烈）。",
+      "D": "正确。一级→二级→三级亲属发病风险骤降。",
+      "E": "正确。双亲、同胞、子女均为一级亲属（亲缘系数同为1/2），理论发病风险相同。"
+    }
+  },
+  {
+    "id": "X67",
+    "num": 67,
+    "type": "X",
+    "q": "当多基因遗传病发病率有性别差异时，则",
+    "options": {
+      "A": "发病率低的性别，则阈值低，该性别患者子女发病风险相对较低",
+      "B": "发病率低的性别，则阈值高，该性别患者子女发病风险相对较高",
+      "C": "发病率高的性别，则阈值高，该性别患者子女发病风险相对较高",
+      "D": "发病率高的性别，则阈值低，该性别患者子女发病风险相对较低",
+      "E": "发病率高的性别，则阈值低，该性别患者子女发病风险相对较高"
+    },
+    "ans": [
+      "B",
+      "D"
+    ],
+    "topics": [
+      "性别阈值差异"
+    ],
+    "explanations": {
+      "A": "错误。发病率低的性别阈值高，且其患者子女发病风险相对较高。",
+      "B": "正确。发病率低 → 阈值高 → 该性别患者携带更多易患基因 → 子女发病风险相对较高。",
+      "C": "错误。发病率高的性别阈值低。",
+      "D": "正确。发病率高 → 阈值低 → 该性别患者所需易患基因相对较少 → 子女发病风险相对较低。",
+      "E": "错误。发病率高的性别患者子女风险应相对较低。"
+    }
+  },
+  {
+    "id": "X68",
+    "num": 68,
+    "type": "X",
+    "q": "对多基因遗传病患者后代发病风险的估计中，与下列哪些因素有关",
+    "options": {
+      "A": "群体发病率",
+      "B": "孕妇年龄",
+      "C": "家庭中患病人数",
+      "D": "病情严重程度",
+      "E": "遗传率"
+    },
+    "ans": [
+      "A",
+      "C",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "多基因病再发风险因素"
+    ],
+    "explanations": {
+      "A": "正确。群体发病率越高，后代风险越高。",
+      "B": "错误。孕妇高龄主要显著增加染色体不分离（如21三体）风险，不是多基因病遗传咨询的常规估算因子。",
+      "C": "正确。家庭中患病人数越多，后代风险越高。",
+      "D": "正确。患者病情越重，后代风险越高。",
+      "E": "正确。遗传率越高，后代风险越高。"
+    }
+  },
+  {
+    "id": "TF1",
+    "num": 69,
+    "type": "A",
+    "subType": "TF",
+    "q": "【判断题】多基因遗传病的发病取决于遗传因素和环境因素。",
+    "options": {
+      "A": "正确（T）",
+      "B": "错误（F）"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "多基因遗传病概念"
+    ],
+    "textbookNote": "【原书标答存疑】原书参考答案印为 F（错误），但本书教材精要及第1章填空第4题均明确指出「多基因病的发生取决于遗传和环境两种因素」，按学理本题应为 T（正确）。此处保留原书标答 F（B）并作勘误提示，请结合老师授课口径判断。",
+    "explanations": {
+      "A": "按教材正文，多基因遗传病确实由遗传因素（多对微效基因）和环境因素共同决定。",
+      "B": "原书参考答案印为 F（疑似印刷笔误，详见下方教材口径提示）。"
+    }
+  },
+  {
+    "id": "TF2",
+    "num": 70,
+    "type": "A",
+    "subType": "TF",
+    "q": "【判断题】polygene hypothesis（多基因假说）阐述的是quantitative character（数量性状）遗传的特点。",
+    "options": {
+      "A": "正确（T）",
+      "B": "错误（F）"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "多基因假说"
+    ],
+    "explanations": {
+      "A": "正确（T）。多基因假说正是用来解释数量性状（如身高、血压、智力等）呈连续正态分布的遗传机制。",
+      "B": "错误，该表述符合教材所述规律。"
+    }
+  },
+  {
+    "id": "TF3",
+    "num": 71,
+    "type": "A",
+    "subType": "TF",
+    "q": "【判断题】在多基因病易患性的正态分布曲线中，X值和a值呈正相关。",
+    "options": {
+      "A": "正确（T）",
+      "B": "错误（F）"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "Falconer曲线参数"
+    ],
+    "explanations": {
+      "A": "正确（T）。X值为一般群体均值到阈值的距离，a值为一般群体均值到患者均值的距离；发病率越低、阈值越右移，X值增大，患者群体的平均易患性也随之右移，a值同步增大，二者呈正相关。",
+      "B": "错误，该表述符合教材所述规律。"
+    }
+  },
+  {
+    "id": "TF4",
+    "num": 72,
+    "type": "A",
+    "subType": "TF",
+    "q": "【判断题】liability（易患性）指在遗传和环境因素共同作用下，个体患某种遗传病的可能性。",
+    "options": {
+      "A": "正确（T）",
+      "B": "错误（F）"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "易患性定义"
+    ],
+    "textbookNote": "【原书标答存疑】原书参考答案印为 F（错误），但本书名词解释第6题及英文答案第5题对 liability 的定义恰恰是「由遗传因素和环境因素共同作用决定一个个体患病的风险/可能性」。此处保留原书标答 F（B）并作勘误提示。",
+    "explanations": {
+      "A": "按教材名词解释，liability（易患性）正是由遗传因素和环境因素共同作用决定的患病风险。",
+      "B": "原书参考答案印为 F（疑似印刷错位或笔误，详见下方教材口径提示）。"
+    }
+  },
+  {
+    "id": "TF5",
+    "num": 73,
+    "type": "A",
+    "subType": "TF",
+    "q": "【判断题】在多基因病易患性的正态分布曲线中，X值越大，群体的易患性越低。",
+    "options": {
+      "A": "正确（T）",
+      "B": "错误（F）"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "X值与易患性"
+    ],
+    "explanations": {
+      "A": "正确（T）。X值表示群体易患性平均值与阈值之间的距离；X值越大说明平均值离阈值越远，群体易患性越低、群体发病率越小。",
+      "B": "错误，该表述符合教材所述规律。"
+    }
+  },
+  {
+    "id": "TF6",
+    "num": 74,
+    "type": "A",
+    "subType": "TF",
+    "q": "【判断题】数量性状的遗传规律符合孟德尔遗传规律。",
+    "options": {
+      "A": "正确（T）",
+      "B": "错误（F）"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "数量性状与孟德尔规律"
+    ],
+    "explanations": {
+      "A": "错误。只是「每一对微效基因」本身符合孟德尔定律，而数量性状整体的传递和表型比例不符合单基因孟德尔规律。",
+      "B": "正确（该说法错误）。多基因决定的数量性状在整体表型传递上不符合经典的孟德尔遗传规律（无3:1、1:1等固定分离比），且受环境影响。"
+    }
+  },
+  {
+    "id": "TF7",
+    "num": 75,
+    "type": "A",
+    "subType": "TF",
+    "q": "【判断题】遗传病的易感性是由遗传因素和环境因素共同决定的。",
+    "options": {
+      "A": "正确（T）",
+      "B": "错误（F）"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "易感性与易患性区分"
+    ],
+    "explanations": {
+      "A": "错误。由遗传和环境共同决定的是「易患性（liability）」，不是易感性。",
+      "B": "正确（该说法错误）。易感性（susceptibility）仅由「遗传基础（多基因）」决定，不包含环境因素；遗传+环境共同决定的是「易患性」。"
+    }
+  },
+  {
+    "id": "TF8",
+    "num": 76,
+    "type": "A",
+    "subType": "TF",
+    "q": "【判断题】微效基因在多基因病的遗传中发挥的作用也不是完全相同的。",
+    "options": {
+      "A": "正确（T）",
+      "B": "错误（F）"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "微效基因作用"
+    ],
+    "explanations": {
+      "A": "正确（T）。多基因遗传中不同微效基因对表型的效应大小虽都较微小，但彼此间并非完全均等（甚至常存在个别效应稍大的主效/易感基因）。",
+      "B": "错误，该表述符合教材所述规律。"
+    }
+  }
+];
+
+const BLANKS = [
+  "性状变异在群体中呈不连续分布的称为{{质量}}性状。",
+  "性状变异在群体中呈连续分布的称为{{数量}}性状。",
+  "数量性状变异呈{{正态}}分布。",
+  "质量性状的遗传基础主要取决于{{单个}}基因。",
+  "数量性状的遗传基础取决于{{两}}对以上的等位基因。",
+  "控制数量性状的基因遗传方式遵循{{孟德尔}}遗传规律。",
+  "控制数量性状的每对基因彼此之间没有显隐性的区分，而是{{共显性}}。",
+  "控制数量性状的每对基因作用是微小的，称为{{微效基因}}，但若干对基因的作用累积起来，可以形成一个明显的表型效应，称为{{累积效应}}。",
+  "多基因遗传除了受遗传因素的影响，还受{{环境}}因素的影响。",
+  "一个群体的易患性平均值可由该群体的{{发病率}}作出估计。",
+  "易患性是一种{{数量}}性状。",
+  "数量性状在遗传过程中，子代将向平均值靠拢，这是一种{{回归}}现象。"
+];
+
+const TERMS = [
+  {
+    "t": "质量性状（qualitative character）",
+    "a": "单基因遗传中的变异，在一个群体中可以被明显地区别，是不连续的。"
+  },
+  {
+    "t": "数量性状（quantitative character）",
+    "a": "是指个体间的差异只是量的变化，邻近的两个个体之间的差异很小，变异在群体中是连续的。"
+  },
+  {
+    "t": "多基因遗传（polygenic inheritance）",
+    "a": "一些遗传性状或遗传病的传递基础不是一对基因，而是由多对基因共同作用，这种遗传方式称为多基因遗传。"
+  },
+  {
+    "t": "微效基因（minor gene）",
+    "a": "在多基因性状中，每对基因作用是微小的，这类基因称为微效基因。"
+  },
+  {
+    "t": "累积效应（additive effect）",
+    "a": "多基因性状中，每对基因作用是微小的，但几对基因作用累积起来可以形成明显的效应。"
+  },
+  {
+    "t": "易患性（liability）",
+    "a": "是指在多基因遗传中，由遗传因素和环境因素共同作用决定一个个体是否易患病的风险。"
+  },
+  {
+    "t": "发病阈值（threshold）",
+    "a": "当一个个体易患性高到一定的限度时，就可能发病，这种由易患性导致的多基因遗传病发病最低限度称为发病阈值。"
+  },
+  {
+    "t": "遗传率（heritability）",
+    "a": "是指在多基因遗传病中，易患性的高低受遗传因素和环境因素共同作用，其中遗传因素所起作用的大小可以用遗传率来估算。"
+  },
+  {
+    "t": "易感性（susceptibility）",
+    "a": "由遗传基础决定一个个体患病的风险称为易感性。"
+  }
+];
+
+const ESSAYS = [
+  {
+    "q": "质量性状与数量性状的区别是什么？",
+    "a": "1. 质量性状：通常由一对等位基因（主基因）所控制，彼此为显隐性或共显性，相对性状的差异明显（有质的差异），变异在群体中是不连续的（呈2~3个峰），不受或很少受环境因素影响。\n2. 数量性状：遗传基础是多对微效基因，彼此间为共显性并具累积效应，个体间只有量的差异、无明显界限，变异在群体中是连续的（呈单峰正态分布），受遗传和环境因素共同影响。"
+  },
+  {
+    "q": "简述多基因遗传病的形成机制是什么？",
+    "a": "1. 多基因性状或多基因病的形成受多对微效基因控制；\n2. 每对微效基因彼此之间是共显性的，并有累积效应；\n3. 这些基因各自的传递遵循孟德尔分离律和自由组合律；\n4. 多基因性状或多基因病的形成除受遗传因素影响外，也受环境因素的影响，当个体易患性超过发病阈值时即发病。"
+  },
+  {
+    "q": "多基因病具有哪些遗传特点？",
+    "a": "1. 群体发病率较高，往往高于0.1%；\n2. 发病有家族聚集倾向，患者亲属发病率高于一般群体；\n3. 发病率有种族差异；\n4. 近亲婚配时，子女发病风险也增高；\n5. 亲缘系数相同（如双亲、同胞、子女均为一级亲属），理论上有相同的发病风险；\n6. 随着亲属级别的降低（一级→二级→三级），发病风险迅速降低。"
+  },
+  {
+    "q": "对多基因病作遗传咨询时要考虑哪些因素？",
+    "a": "应综合考虑以下5个因素：\n1. 遗传率：遗传率越高，患者亲属发病风险越高；\n2. 亲属级别：和患者亲缘关系越近的亲属，发病风险越高；\n3. 患者数量：家里患者越多，患者亲属发病风险越高；\n4. 病情严重程度：患者病情越重，说明携带易患基因越多，亲属发病风险越高；\n5. 性别差异：对于发病率有性别差异的多基因病，发病率低的性别阈值高，其患者亲属发病风险高，尤其是异性（高发性别）亲属。"
+  },
+  {
+    "q": "数量性状的遗传特点是什么？",
+    "a": "1. 两个极端变异的个体杂交后，子1代都是中间类型，但也有一定变异范围，这是环境因素影响的结果；\n2. 两个中间类型的子1代个体杂交后，子2代大多数个体仍是中间类型，但变异范围更广泛，有时会出现极端变异个体，这是基因的分离和自由组合及环境因素影响的结果；\n3. 在一个随机杂交的群体中，变异范围很广泛，但是大多数个体接近中间类型，极端变异的个体很少。"
+  }
+];
+
+const ERR_TAG_OPTIONS = ["概念混淆", "审题失误", "漏选", "记忆模糊", "口径差异"];
+
+// =========================================================================
+// 2. 容错本地持久化与多轮次状态
+// =========================================================================
+function makeRound(id, name, poolIds) {
+  return {
+    id, name,
+    createdAt: Date.now(),
+    updatedAt: Date.now(),
+    poolIds: poolIds || QUESTIONS.map(q => q.id),
+    drafts: {},     // { qId: ["A"] }
+    elims: {},      // { qId: ["C"] }
+    results: {}     // { qId: { sel, status: 'ok'|'miss'|'err', ts } }
+  };
+}
+
+function emptyState() {
+  const r1 = makeRound("r1", "第 1 轮");
+  return {
+    version: 1,
+    theme: "light",
+    updatedAt: 0,
+    activeRoundId: r1.id,
+    rounds: [r1],
+    stars: [],
+    notes: {},        // { qId: "note text" }
+    errTags: {},      // { qId: ["概念混淆"] }
+    ansOverrides: {}  // { qId: ["B"] }
+  };
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return emptyState();
+    const p = JSON.parse(raw);
+    if (!p || !Array.isArray(p.rounds) || p.rounds.length === 0) return emptyState();
+    p.stars = Array.isArray(p.stars) ? p.stars : [];
+    p.notes = p.notes || {};
+    p.errTags = p.errTags || {};
+    p.ansOverrides = p.ansOverrides || {};
+    p.theme = p.theme === "dark" ? "dark" : "light";
+    p.rounds.forEach(r => {
+      r.drafts = r.drafts || {};
+      r.elims = r.elims || {};
+      r.results = r.results || {};
+      if (!Array.isArray(r.poolIds) || r.poolIds.length === 0) r.poolIds = QUESTIONS.map(q => q.id);
+    });
+    return p;
+  } catch (e) {
+    return emptyState();
+  }
+}
+
+function saveLocal() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {}
+}
+
+let state = loadState();
+let studyMode = "quiz";   // 'quiz' | 'review' | 'focus' | 'terms' | 'essay'
+let viewMode = "list";    // 'list' | 'single'
+let gridFilter = "all";
+let topicFilter = null;
+let focusQId = QUESTIONS[0].id;
+let editTargetQId = null;
+
+document.documentElement.setAttribute("data-theme", state.theme);
+
+function getRound() {
+  let r = state.rounds.find(x => x.id === state.activeRoundId);
+  if (!r) { r = state.rounds[0]; state.activeRoundId = r.id; }
+  return r;
+}
+
+function getAns(q) {
+  return (state.ansOverrides && state.ansOverrides[q.id]) ? state.ansOverrides[q.id] : q.ans;
+}
+
+function gradeQuestion(q, selected) {
+  const ans = getAns(q);
+  const selSet = new Set(selected || []);
+  const ansSet = new Set(ans);
+  if (q.type === "A") {
+    return (selSet.size === 1 && ansSet.has([...selSet][0])) ? "ok" : "err";
+  }
+  // X type strict grading: ok / miss / err
+  if (selSet.size === 0) return "err";
+  let hasWrong = false;
+  for (const k of selSet) if (!ansSet.has(k)) hasWrong = true;
+  if (hasWrong) return "err";
+  if (selSet.size === ansSet.size) return "ok";
+  return "miss";
+}
+
+function regradeAll() {
+  state.rounds.forEach(r => {
+    for (const [qid, res] of Object.entries(r.results || {})) {
+      const q = QUESTIONS.find(x => x.id === qid);
+      if (q) res.status = gradeQuestion(q, res.sel);
+    }
+  });
+}
+
+function getHistoryStats(qid) {
+  const seq = [];
+  let wrongCnt = 0;
+  let consecOk = 0;
+  state.rounds.forEach((r, idx) => {
+    const res = r.results[qid];
+    if (res) {
+      const label = res.status === "ok" ? "全对" : (res.status === "miss" ? "漏选" : "错选");
+      seq.push(`R${idx+1}${label}`);
+      if (res.status !== "ok") { wrongCnt++; consecOk = 0; }
+      else consecOk++;
+    }
+  });
+  return { seq, wrongCnt, consecOk };
+}
+
+function getVisibleQuestions() {
+  const r = getRound();
+  let list = QUESTIONS.filter(q => r.poolIds.includes(q.id));
+  if (studyMode === "focus") {
+    list = QUESTIONS.filter(q => {
+      const h = getHistoryStats(q.id);
+      return state.stars.includes(q.id) || h.wrongCnt > 0;
+    });
+  } else if (studyMode === "review") {
+    list = QUESTIONS;
+  }
+  if (topicFilter) {
+    list = list.filter(q => q.topics.includes(topicFilter));
+  }
+  return list;
+}
+
+// =========================================================================
+// 3. 同步状态与后台非阻塞云端连接（4秒超时，失败静默降级纯本地）
+// =========================================================================
+let fb = { ready: false, user: null, auth: null, db: null, fns: null };
+let syncTimer = null;
+
+function setSyncPill(kind, txt) {
+  const el = document.getElementById("syncPill");
+  el.className = "sync-pill" + (kind ? " " + kind : "");
+  el.textContent = txt;
+}
+
+function touchState() {
+  state.updatedAt = Date.now();
+  saveLocal();
+  if (fb.user && fb.db) {
+    setSyncPill("syncing", "🔄 同步中...");
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(() => pushCloud(), 700);
+  } else {
+    setSyncPill("", "📱 已暂存本地");
+  }
+}
+
+function totalAnsweredCount(st) {
+  return (st.rounds || []).reduce((s, r) => s + Object.keys(r.results || {}).length, 0);
+}
+
+function mergeStates(local, remote) {
+  const lc = totalAnsweredCount(local), rc = totalAnsweredCount(remote);
+  if (rc === 0 && lc > 0) return { merged: local, needPush: true };
+  if (lc === 0 && rc > 0) return { merged: remote, needPush: false };
+  const rMap = new Map();
+  (remote.rounds || []).forEach(r => rMap.set(r.id, JSON.parse(JSON.stringify(r))));
+  let needPush = false;
+  (local.rounds || []).forEach(lr => {
+    if (!rMap.has(lr.id)) {
+      rMap.set(lr.id, JSON.parse(JSON.stringify(lr)));
+      needPush = true;
+    } else {
+      const mr = rMap.get(lr.id);
+      mr.results = mr.results || {};
+      mr.drafts = mr.drafts || {};
+      mr.elims = mr.elims || {};
+      for (const [k, v] of Object.entries(lr.results || {})) {
+        if (!mr.results[k] || (v.ts || 0) > (mr.results[k].ts || 0)) {
+          mr.results[k] = v; needPush = true;
+        }
+      }
+      for (const [k, v] of Object.entries(lr.elims || {})) {
+        if (!mr.elims[k]) { mr.elims[k] = v; needPush = true; }
+      }
+    }
+  });
+  const stars = Array.from(new Set([...(remote.stars || []), ...(local.stars || [])]));
+  if (stars.length !== (remote.stars || []).length) needPush = true;
+  const notes = Object.assign({}, remote.notes || {}, local.notes || {});
+  const errTags = Object.assign({}, remote.errTags || {}, local.errTags || {});
+  const ansOverrides = Object.assign({}, remote.ansOverrides || {}, local.ansOverrides || {});
+  const rounds = Array.from(rMap.values()).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+  const useLocal = (local.updatedAt || 0) >= (remote.updatedAt || 0);
+  return {
+    merged: {
+      version: 1,
+      theme: local.theme,
+      updatedAt: Math.max(local.updatedAt || 0, remote.updatedAt || 0),
+      activeRoundId: useLocal ? local.activeRoundId : (remote.activeRoundId || rounds[0].id),
+      rounds, stars, notes, errTags, ansOverrides
+    },
+    needPush
+  };
+}
+
+async function pullCloud() {
+  if (!fb.user || !fb.db) return;
+  setSyncPill("syncing", "🔄 同步中...");
+  try {
+    const ref = fb.fns.doc(fb.db, "artifacts", APP_ID, "users", fb.user.uid, "progress", "state");
+    const snap = await Promise.race([
+      fb.fns.getDoc(ref),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 4000))
+    ]);
+    if (snap && snap.exists()) {
+      const remote = snap.data().payload;
+      if (remote) {
+        const { merged, needPush } = mergeStates(state, remote);
+        state = merged;
+        saveLocal();
+        renderAll();
+        if (needPush) await pushCloud();
+        else setSyncPill("ok", "☁️ 云端已保存");
+      }
+    } else {
+      await pushCloud();
+    }
+  } catch (e) {
+    setSyncPill("err", "⚠️ 同步失败·重试");
+  }
+}
+
+async function pushCloud() {
+  if (!fb.user || !fb.db) return;
+  try {
+    const ref = fb.fns.doc(fb.db, "artifacts", APP_ID, "users", fb.user.uid, "progress", "state");
+    await Promise.race([
+      fb.fns.setDoc(ref, {
+        payload: state,
+        totalAnswered: totalAnsweredCount(state),
+        updatedAt: fb.fns.serverTimestamp()
+      }, { merge: true }),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 4000))
+    ]);
+    setSyncPill("ok", "☁️ 云端已保存");
+  } catch (e) {
+    setSyncPill("err", "⚠️ 同步失败·重试");
+  }
+}
+
+async function initFirebaseBackground() {
+  try {
+    const loadWithTimeout = (url) => Promise.race([
+      import(url),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("cdn timeout")), 4000))
+    ]);
+    const [appMod, authMod, fsMod] = await Promise.all([
+      loadWithTimeout("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"),
+      loadWithTimeout("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js"),
+      loadWithTimeout("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js")
+    ]);
+    const app = appMod.initializeApp(FIREBASE_CONFIG);
+    fb.auth = authMod.getAuth(app);
+    fb.db = fsMod.getFirestore(app);
+    fb.fns = {
+      signInWithEmailAndPassword: authMod.signInWithEmailAndPassword,
+      createUserWithEmailAndPassword: authMod.createUserWithEmailAndPassword,
+      sendPasswordResetEmail: authMod.sendPasswordResetEmail,
+      signOut: authMod.signOut,
+      onAuthStateChanged: authMod.onAuthStateChanged,
+      doc: fsMod.doc,
+      getDoc: fsMod.getDoc,
+      setDoc: fsMod.setDoc,
+      serverTimestamp: fsMod.serverTimestamp
+    };
+    fb.ready = true;
+    fb.fns.onAuthStateChanged(fb.auth, async (u) => {
+      fb.user = u;
+      document.getElementById("btnAuth").textContent = u ? "已登录云端" : "云端登录";
+      if (u) await pullCloud();
+      else setSyncPill("", "📱 已暂存本地");
+    });
+  } catch (e) {
+    // Offline or blocked CDN: silently remain in pure localStorage mode
+    fb.ready = false;
+    setSyncPill("", "📱 已暂存本地");
+  }
+}
+
+// =========================================================================
+// 4. 渲染逻辑（首屏同步快渲染，零阻塞）
+// =========================================================================
+function escapeHtml(s) {
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+
+function renderTopStats() {
+  const r = getRound();
+  const total = r.poolIds.length;
+  const doneIds = r.poolIds.filter(id => r.results[id]);
+  const okCnt = doneIds.filter(id => r.results[id].status === "ok").length;
+  const missCnt = doneIds.filter(id => r.results[id].status === "miss").length;
+  const errCnt = doneIds.filter(id => r.results[id].status === "err").length;
+  const pct = total ? Math.round((doneIds.length / total) * 100) : 0;
+
+  document.getElementById("roundBadge").textContent = `${r.name} · ${doneIds.length}/${total}`;
+  document.getElementById("progFill").style.width = pct + "%";
+  document.getElementById("stDone").textContent = `${doneIds.length}/${total}`;
+  document.getElementById("stAcc").textContent = doneIds.length ? Math.round((okCnt / doneIds.length) * 100) + "%" : "-";
+  document.getElementById("stMiss").textContent = String(missCnt);
+  document.getElementById("stErr").textContent = String(errCnt);
+
+  // Rounds bar
+  const rb = document.getElementById("roundsBar");
+  rb.innerHTML = "";
+  state.rounds.forEach(rd => {
+    const d = rd.poolIds.filter(id => rd.results[id]);
+    const ok = d.filter(id => rd.results[id].status === "ok").length;
+    const acc = d.length ? Math.round((ok / d.length) * 100) + "%" : "未做";
+    const chip = document.createElement("button");
+    chip.className = "round-chip" + (rd.id === r.id ? " active" : "");
+    chip.textContent = `${rd.name} (${d.length}/${rd.poolIds.length} · ${acc})`;
+    chip.onclick = () => {
+      state.activeRoundId = rd.id;
+      touchState(); renderAll();
+    };
+    rb.appendChild(chip);
+  });
+
+  // Nav grid
+  const gn = document.getElementById("gridNav");
+  gn.innerHTML = "";
+  const poolQs = QUESTIONS.filter(q => r.poolIds.includes(q.id));
+  const filtered = poolQs.filter(q => {
+    const res = r.results[q.id];
+    if (gridFilter === "A") return q.type === "A";
+    if (gridFilter === "X") return q.type === "X";
+    if (gridFilter === "unanswered") return !res;
+    if (gridFilter === "wrong") return res && res.status !== "ok";
+    if (gridFilter === "star") return state.stars.includes(q.id);
+    return true;
+  });
+  filtered.forEach(q => {
+    const cell = document.createElement("button");
+    cell.className = "cell";
+    const res = r.results[q.id];
+    if (res) cell.classList.add(res.status);
+    if (state.stars.includes(q.id)) cell.classList.add("star");
+    if (q.id === focusQId) cell.classList.add("cur");
+    cell.textContent = q.id;
+    cell.onclick = () => {
+      focusQId = q.id;
+      if (studyMode === "terms" || studyMode === "essay" || studyMode === "blanks") setMode("quiz");
+      renderAll();
+      setTimeout(() => {
+        const el = document.getElementById("qc_" + q.id);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 30);
+    };
+    gn.appendChild(cell);
+  });
+
+  // Topic stats
+  const tMap = {};
+  QUESTIONS.forEach(q => {
+    const h = getHistoryStats(q.id);
+    q.topics.forEach(t => {
+      if (!tMap[t]) tMap[t] = { total: 0, attempts: 0, errors: 0 };
+      tMap[t].total++;
+      state.rounds.forEach(rd => {
+        const rs = rd.results[q.id];
+        if (rs) {
+          tMap[t].attempts++;
+          if (rs.status !== "ok") tMap[t].errors++;
+        }
+      });
+    });
+  });
+  const ts = document.getElementById("topicStats");
+  ts.innerHTML = "";
+  Object.entries(tMap)
+    .sort((a, b) => b[1].errors - a[1].errors)
+    .forEach(([t, v]) => {
+      const row = document.createElement("div");
+      row.className = "topic-row";
+      const acc = v.attempts ? Math.round(((v.attempts - v.errors) / v.attempts) * 100) + "%" : "未测";
+      row.innerHTML = `<span><strong>${escapeHtml(t)}</strong> (${v.total}题)</span><span class="muted">错${v.errors} · ${acc}</span>`;
+      row.onclick = () => {
+        topicFilter = (topicFilter === t) ? null : t;
+        renderAll();
+      };
+      ts.appendChild(row);
+    });
+
+  // Filter banner
+  const fbEl = document.getElementById("filterBanner");
+  if (topicFilter) {
+    fbEl.classList.remove("hidden");
+    document.getElementById("filterBannerText").textContent = `当前筛选考点：${topicFilter}`;
+  } else {
+    fbEl.classList.add("hidden");
+  }
+}
+
+function buildQuestionCard(q) {
+  const r = getRound();
+  const res = r.results[q.id];
+  const ans = getAns(q);
+  const isReview = (studyMode === "review");
+  const showExp = !!res || isReview;
+  const sel = res ? res.sel : (r.drafts[q.id] || []);
+  const elims = r.elims[q.id] || [];
+  const isStar = state.stars.includes(q.id);
+  const hist = getHistoryStats(q.id);
+  const isOverride = !!state.ansOverrides[q.id];
+
+  const card = document.createElement("article");
+  card.className = "card q-card";
+  card.id = "qc_" + q.id;
+  if (q.id === focusQId) card.style.borderColor = "var(--primary)";
+
+  let statusBadge = "";
+  if (res) {
+    if (res.status === "ok") statusBadge = `<span class="badge b-ok">全对</span>`;
+    else if (res.status === "miss") statusBadge = `<span class="badge b-miss">漏选</span>`;
+    else if (res.giveup) statusBadge = `<span class="badge b-err">不会/未答</span>`;
+    else statusBadge = `<span class="badge b-err">错选</span>`;
+  }
+  let histBadge = "";
+  if (hist.consecOk >= 2) histBadge = `<span class="badge b-ok">连对${hist.consecOk}次已掌握</span>`;
+  else if (hist.seq.length) histBadge = `<span class="badge">${hist.seq.join(" → ")}</span>`;
+  if (hist.wrongCnt >= 2) histBadge += `<span class="badge b-err">累计错${hist.wrongCnt}次</span>`;
+
+  const topicHtml = q.topics.map(t => `<span class="badge b-topic" data-topic="${escapeHtml(t)}">#${escapeHtml(t)}</span>`).join("");
+
+  let optsHtml = "";
+  ["A","B","C","D","E"].forEach(k => {
+    if (!q.options[k]) return;
+    const isSel = sel.includes(k);
+    const isAns = ans.includes(k);
+    const isElim = elims.includes(k);
+    let cls = "opt-btn";
+    if (showExp) {
+      if (isAns && (isSel || isReview)) cls += " c-ok";
+      else if (isAns && !isSel) cls += " c-miss";
+      else if (!isAns && isSel) cls += " c-err";
+    } else {
+      if (isSel) cls += " sel";
+    }
+    if (isElim && !showExp) cls += " elim";
+    optsHtml += `
+      <div class="opt-row">
+        <button class="${cls}" data-opt="${k}" ${showExp && !isReview ? "disabled" : ""}>
+          <span class="opt-k">${k}</span>
+          <span class="opt-txt">${escapeHtml(q.options[k])}</span>
+        </button>
+        ${!showExp ? `<button class="elim-btn ${isElim ? "on" : ""}" data-elim="${k}" title="排除选项 (Shift+${k})">✕</button>` : ""}
+      </div>
+    `;
+  });
+
+  let expHtml = "";
+  if (showExp) {
+    const sumCls = res ? res.status : "";
+    const sumTxt = res
+      ? (res.status === "ok" ? "✓ 全对" : (res.status === "miss" ? "△ 漏选（未选全正确答案）" : (res.giveup ? "✗ 不会/直接看答案（已记入错题与重点）" : "✗ 错选（含多选或错项）")))
+      : "背题复盘模式";
+    const cards = ["A","B","C","D","E"].filter(k => q.options[k]).map(k => {
+      const isAns = ans.includes(k);
+      const isSel = sel.includes(k);
+      let badge = "";
+      let cardCls = "exp-card";
+      if (res) {
+        if (isAns && isSel) { badge = `<span class="tag-mini b-ok">已选且正确</span>`; cardCls += " is-ok"; }
+        else if (isAns && !isSel) { badge = `<span class="tag-mini b-miss">你漏选了</span>`; cardCls += " is-miss"; }
+        else if (!isAns && isSel) { badge = `<span class="tag-mini b-err">你误选了</span>`; cardCls += " is-err"; }
+        else { badge = `<span class="tag-mini badge">未选且非答案</span>`; }
+      } else {
+        if (isAns) { badge = `<span class="tag-mini b-ok">标准答案</span>`; cardCls += " is-ok"; }
+      }
+      return `
+        <div class="${cardCls}">
+          <div class="exp-card-head">
+            <span>${k}.</span>
+            ${badge}
+          </div>
+          <div>${escapeHtml(q.explanations[k] || "暂无解析")}</div>
+        </div>
+      `;
+    }).join("");
+
+    const vNote = q.verifyNote ? `<div class="note-box">${escapeHtml(q.verifyNote)}</div>` : "";
+    const tNote = q.textbookNote ? `<div class="tb-box">📘 教材口径提示：${escapeHtml(q.textbookNote)}</div>` : "";
+
+    const curTags = state.errTags[q.id] || [];
+    const tagsHtml = ERR_TAG_OPTIONS.map(tg => `<button class="err-tag ${curTags.includes(tg) ? "on" : ""}" data-etag="${tg}">${tg}</button>`).join("");
+    const noteVal = state.notes[q.id] || "";
+
+    expHtml = `
+      <div class="exp-wrap">
+        <div class="exp-summary ${sumCls}">
+          <span>${sumTxt}</span>
+          <span>标答：<strong>${ans.join("、")}</strong>${isOverride ? "（已手动修改）" : ""} ${res ? `｜ 你的选择：${sel.join("、") || "未选"}` : ""}</span>
+        </div>
+        ${vNote}${tNote}
+        <div class="exp-list">${cards}</div>
+        <div class="meta-editor">
+          <div class="err-tags"><span class="muted">错因标签：</span>${tagsHtml}</div>
+          <textarea data-note="${q.id}" placeholder="跨轮次个人笔记（自动保存）...">${escapeHtml(noteVal)}</textarea>
+        </div>
+      </div>
+    `;
+  }
+
+  card.innerHTML = `
+    <div class="q-head">
+      <div class="badges">
+        <span class="badge">${q.id}</span>
+        <span class="badge ${q.subType === "B" ? "b-b" : (q.subType === "TF" ? "b-tf" : (q.type === "A" ? "b-a" : "b-x"))}">${q.subType === "B" ? "B型单选" : (q.subType === "TF" ? "判断题" : (q.type === "A" ? "A型单选" : "X型多选"))}</span>
+        ${statusBadge}
+        ${histBadge}
+        ${topicHtml}
+      </div>
+      <div class="row-wrap">
+        <button class="btn" data-edit-ans="${q.id}" title="手动修改本题标答">改标答</button>
+        <button class="btn ${isStar ? "b-star" : ""}" data-star="${q.id}" title="收藏为重点 (F)">${isStar ? "★ 重点" : "☆ 重点"}</button>
+      </div>
+    </div>
+    <div class="q-stem">${q.num}. ${escapeHtml(q.q)}</div>
+    <div class="opts">${optsHtml}</div>
+    ${!showExp ? `
+      <div class="q-foot">
+        <span class="muted">已选：<strong>${sel.length ? [...sel].sort().join("、") : "未选"}</strong></span>
+        <div class="row-wrap">
+          ${studyMode === "quiz" ? `<button class="btn" data-giveup="${q.id}" title="不会做，直接记为错题并查看答案与解析">不会/看答案</button>` : ""}
+          <button class="btn btn-p" data-submit="${q.id}" ${sel.length === 0 ? "disabled" : ""}>提交本题</button>
+        </div>
+      </div>
+    ` : (res ? `
+      <div class="q-foot" style="justify-content:flex-end;">
+        <button class="btn" data-redo="${q.id}">重做本题（本轮）</button>
+      </div>
+    ` : "")}
+    ${expHtml}
+  `;
+
+  // Bind events
+  card.addEventListener("click", () => { focusQId = q.id; });
+  card.querySelectorAll("[data-topic]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const t = b.dataset.topic;
+      topicFilter = (topicFilter === t) ? null : t;
+      renderAll();
+    };
+  });
+  card.querySelectorAll("[data-opt]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      if (res || isReview) return;
+      const k = b.dataset.opt;
+      r.drafts[q.id] = r.drafts[q.id] || [];
+      if (q.type === "A") {
+        r.drafts[q.id] = [k];
+      } else {
+        const s = new Set(r.drafts[q.id]);
+        if (s.has(k)) s.delete(k); else s.add(k);
+        r.drafts[q.id] = Array.from(s).sort();
+      }
+      touchState(); renderAll();
+    };
+  });
+  card.querySelectorAll("[data-elim]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const k = b.dataset.elim;
+      const s = new Set(r.elims[q.id] || []);
+      if (s.has(k)) s.delete(k); else s.add(k);
+      r.elims[q.id] = Array.from(s);
+      touchState(); renderAll();
+    };
+  });
+  const giveupBtn = card.querySelector("[data-giveup]");
+  if (giveupBtn) giveupBtn.onclick = (e) => {
+    e.stopPropagation();
+    giveUpQuestion(q.id);
+  };
+  const subBtn = card.querySelector("[data-submit]");
+  if (subBtn) subBtn.onclick = (e) => {
+    e.stopPropagation();
+    submitQuestion(q.id);
+  };
+  const redoBtn = card.querySelector("[data-redo]");
+  if (redoBtn) redoBtn.onclick = (e) => {
+    e.stopPropagation();
+    delete r.results[q.id];
+    touchState(); renderAll();
+  };
+  card.querySelector("[data-star]").onclick = (e) => {
+    e.stopPropagation();
+    const idx = state.stars.indexOf(q.id);
+    if (idx >= 0) state.stars.splice(idx, 1); else state.stars.push(q.id);
+    touchState(); renderAll();
+  };
+  card.querySelector("[data-edit-ans]").onclick = (e) => {
+    e.stopPropagation();
+    openEditAnsModal(q);
+  };
+  card.querySelectorAll("[data-etag]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const tg = b.dataset.etag;
+      const s = new Set(state.errTags[q.id] || []);
+      if (s.has(tg)) s.delete(tg); else s.add(tg);
+      state.errTags[q.id] = Array.from(s);
+      touchState(); renderAll();
+    };
+  });
+  const ta = card.querySelector("[data-note]");
+  if (ta) {
+    ta.oninput = () => {
+      state.notes[q.id] = ta.value;
+      touchState();
+    };
+  }
+  return card;
+}
+
+function giveUpQuestion(qid) {
+  const r = getRound();
+  const q = QUESTIONS.find(x => x.id === qid);
+  if (!q || r.results[qid]) return;
+  r.results[qid] = {
+    sel: [],
+    status: "err",
+    giveup: true,
+    ts: Date.now()
+  };
+  delete r.drafts[qid];
+  r.updatedAt = Date.now();
+  touchState();
+  renderAll();
+}
+
+function submitQuestion(qid) {
+  const r = getRound();
+  const q = QUESTIONS.find(x => x.id === qid);
+  if (!q) return;
+  const picked = r.drafts[qid] || [];
+  if (picked.length === 0) return;
+  r.results[qid] = {
+    sel: [...picked].sort(),
+    status: gradeQuestion(q, picked),
+    ts: Date.now()
+  };
+  delete r.drafts[qid];
+  r.updatedAt = Date.now();
+  touchState();
+  renderAll();
+}
+
+function renderMainArea() {
+  const qa = document.getElementById("quizArea");
+  const sa = document.getElementById("studyArea");
+  const sn = document.getElementById("singleNav");
+
+  if (studyMode === "blanks") {
+    qa.classList.add("hidden"); sn.classList.add("hidden");
+    sa.classList.remove("hidden");
+    const formatBlank = (str) => escapeHtml(str).replace(/\{\{([\s\S]*?)\}\}/g, (_, ans) => `<span class="blank-ans${window._maskBlanks ? " masked" : ""}">${ans}</span>`);
+    sa.innerHTML = `<div class="study-head-bar"><strong>填空题完整版（${BLANKS.length} 题 · 蓝色为填空答案）</strong><button class="btn" id="btnToggleBlanks">${window._maskBlanks ? "显示蓝色答案" : "隐藏答案自测"}</button></div>` +
+      BLANKS.map((line, idx) => `<div class="study-item"><div class="study-a" style="font-size:14.5px;line-height:1.75;"><strong>${idx + 1}. </strong>${formatBlank(line)}</div></div>`).join("");
+    const tb = document.getElementById("btnToggleBlanks");
+    if (tb) tb.onclick = () => { window._maskBlanks = !window._maskBlanks; renderMainArea(); };
+    return;
+  }
+
+  if (studyMode === "terms" || studyMode === "essay") {
+    qa.classList.add("hidden"); sn.classList.add("hidden");
+    sa.classList.remove("hidden");
+    const items = studyMode === "terms" ? TERMS : ESSAYS;
+    sa.innerHTML = `<strong style="display:block;margin-bottom:10px;">${studyMode === "terms" ? "一、名词解释（9 题）" : "三、问答题（5 题）"}</strong>` +
+      items.map((it, idx) => `<div class="study-item"><div class="study-q">${idx + 1}. ${escapeHtml(it.t || it.term || it.q || "")}</div><div class="study-a">${escapeHtml(it.a || it.answer || "")}</div></div>`).join("");
+    return;
+  }
+
+  sa.classList.add("hidden");
+  qa.classList.remove("hidden");
+  qa.innerHTML = "";
+  const list = getVisibleQuestions();
+
+  if (list.length === 0) {
+    qa.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);padding:32px;">当前筛选/模式下暂无题目</div>`;
+    sn.classList.add("hidden");
+    return;
+  }
+
+  if (viewMode === "single") {
+    sn.classList.remove("hidden");
+    let idx = list.findIndex(q => q.id === focusQId);
+    if (idx < 0) { idx = 0; focusQId = list[0].id; }
+    qa.appendChild(buildQuestionCard(list[idx]));
+    document.getElementById("singlePos").textContent = `${idx + 1} / ${list.length}`;
+    document.getElementById("btnPrev").disabled = idx === 0;
+    document.getElementById("btnNext").disabled = idx === list.length - 1;
+  } else {
+    sn.classList.add("hidden");
+    list.forEach(q => qa.appendChild(buildQuestionCard(q)));
+  }
+}
+
+function renderAll() {
+  document.querySelectorAll("#modeSeg [data-mode]").forEach(b => {
+    b.classList.toggle("btn-active", b.dataset.mode === studyMode);
+  });
+  document.getElementById("btnViewToggle").textContent = viewMode === "list" ? "切换单题专注" : "切换整卷列表";
+  renderTopStats();
+  renderMainArea();
+}
+
+function setMode(m) {
+  studyMode = m;
+  renderAll();
+}
+
+// =========================================================================
+// 5. 交互事件与弹窗逻辑
+// =========================================================================
+document.getElementById("btnTheme").onclick = () => {
+  state.theme = state.theme === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", state.theme);
+  touchState();
+};
+
+document.getElementById("modeSeg").onclick = (e) => {
+  const b = e.target.closest("[data-mode]");
+  if (b) setMode(b.dataset.mode);
+};
+
+document.getElementById("btnViewToggle").onclick = () => {
+  viewMode = viewMode === "list" ? "single" : "list";
+  renderAll();
+};
+
+document.getElementById("btnPanelStats").onclick = () => {
+  document.getElementById("statsPanel").classList.toggle("hidden");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
+document.getElementById("btnCloseStats").onclick = () => {
+  document.getElementById("statsPanel").classList.add("hidden");
+};
+document.getElementById("btnClearFilter").onclick = () => {
+  topicFilter = null; renderAll();
+};
+
+document.getElementById("gridFilter").onclick = (e) => {
+  const b = e.target.closest("[data-gf]");
+  if (!b) return;
+  gridFilter = b.dataset.gf;
+  document.querySelectorAll("#gridFilter [data-gf]").forEach(x => x.classList.toggle("btn-active", x === b));
+  renderTopStats();
+};
+
+document.getElementById("btnSubmitAll").onclick = () => {
+  const r = getRound();
+  let count = 0;
+  r.poolIds.forEach(id => {
+    if (!r.results[id] && r.drafts[id] && r.drafts[id].length > 0) {
+      const q = QUESTIONS.find(x => x.id === id);
+      r.results[id] = { sel: [...r.drafts[id]].sort(), status: gradeQuestion(q, r.drafts[id]), ts: Date.now() };
+      delete r.drafts[id];
+      count++;
+    }
+  });
+  if (count > 0) { touchState(); renderAll(); }
+  else alert("当前没有已勾选但未提交的题目。");
+};
+
+document.getElementById("btnPrev").onclick = () => {
+  const list = getVisibleQuestions();
+  const idx = list.findIndex(q => q.id === focusQId);
+  if (idx > 0) { focusQId = list[idx - 1].id; renderAll(); window.scrollTo(0, 0); }
+};
+document.getElementById("btnNext").onclick = () => {
+  const list = getVisibleQuestions();
+  const idx = list.findIndex(q => q.id === focusQId);
+  if (idx < list.length - 1) { focusQId = list[idx + 1].id; renderAll(); window.scrollTo(0, 0); }
+};
+
+// Modals open/close
+document.querySelectorAll("[data-close]").forEach(b => {
+  b.onclick = () => document.getElementById(b.dataset.close).classList.remove("open");
+});
+document.querySelectorAll(".modal-bg").forEach(bg => {
+  bg.addEventListener("click", (e) => { if (e.target === bg) bg.classList.remove("open"); });
+});
+
+// New Round
+document.getElementById("btnNewRound").onclick = () => {
+  document.getElementById("newRoundModal").classList.add("open");
+};
+document.getElementById("btnConfirmNewRound").onclick = () => {
+  const scope = document.querySelector('input[name="rscope"]:checked').value;
+  let ids = QUESTIONS.map(q => q.id);
+  if (scope === "wrong") {
+    ids = QUESTIONS.filter(q => getHistoryStats(q.id).wrongCnt > 0).map(q => q.id);
+  } else if (scope === "x_miss_err") {
+    ids = QUESTIONS.filter(q => q.type === "X" && getHistoryStats(q.id).wrongCnt > 0).map(q => q.id);
+  } else if (scope === "star") {
+    ids = QUESTIONS.filter(q => state.stars.includes(q.id)).map(q => q.id);
+  } else if (scope === "smart") {
+    ids = QUESTIONS.filter(q => {
+      const h = getHistoryStats(q.id);
+      return h.wrongCnt > 0 || state.stars.includes(q.id) || h.consecOk < 2;
+    }).map(q => q.id);
+  }
+  if (ids.length === 0) {
+    alert("该筛选范围内暂时没有符合条件的题目，请换个范围。");
+    return;
+  }
+  const n = state.rounds.length + 1;
+  const nr = makeRound("r" + Date.now(), `第 ${n} 轮`, ids);
+  state.rounds.push(nr);
+  state.activeRoundId = nr.id;
+  focusQId = ids[0];
+  studyMode = "quiz";
+  document.getElementById("newRoundModal").classList.remove("open");
+  touchState(); renderAll(); window.scrollTo(0, 0);
+};
+
+// Edit Single Answer
+function openEditAnsModal(q) {
+  editTargetQId = q.id;
+  document.getElementById("editAnsTitle").textContent = `修改 ${q.id} 标答（${q.type === "A" ? "单选" : "多选"}）`;
+  const cur = getAns(q);
+  const box = document.getElementById("editAnsChecks");
+  box.innerHTML = ["A","B","C","D","E"].filter(k => q.options[k]).map(k => `
+    <label class="round-chip"><input type="${q.type === "A" ? "radio" : "checkbox"}" name="edans" value="${k}" ${cur.includes(k) ? "checked" : ""}> ${k}</label>
+  `).join("");
+  document.getElementById("editAnsModal").classList.add("open");
+}
+document.getElementById("btnSaveSingleAns").onclick = () => {
+  const picked = Array.from(document.querySelectorAll('input[name="edans"]:checked')).map(x => x.value).sort();
+  if (!picked.length) return alert("请至少勾选 1 个正确选项。");
+  state.ansOverrides[editTargetQId] = picked;
+  regradeAll();
+  document.getElementById("editAnsModal").classList.remove("open");
+  touchState(); renderAll();
+};
+
+// Backup / Bulk Answers / Markdown / Clear
+document.getElementById("btnPanelBackup").onclick = () => {
+  document.getElementById("backupModal").classList.add("open");
+};
+document.getElementById("btnExportJson").onclick = () => {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `${STORAGE_KEY}_backup.json`;
+  a.click();
+};
+document.getElementById("importJsonFile").onchange = (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    try {
+      const p = JSON.parse(rd.result);
+      if (!p || !Array.isArray(p.rounds)) throw new Error("格式无效");
+      state = p;
+      regradeAll();
+      touchState(); renderAll();
+      alert("导入成功！");
+    } catch (err) {
+      alert("导入失败：" + err.message);
+    }
+  };
+  rd.readAsText(file);
+};
+document.getElementById("btnApplyBulkAns").onclick = () => {
+  const raw = document.getElementById("bulkAnsInput").value.trim();
+  const tokens = raw.split(/\s+/).filter(Boolean);
+  let ok = 0;
+  tokens.forEach(tok => {
+    const m = tok.match(/^([AX]\d+)[:=：]([A-E]+)$/i);
+    if (m) {
+      const id = m[1].toUpperCase();
+      const q = QUESTIONS.find(x => x.id === id);
+      if (q) {
+        state.ansOverrides[id] = Array.from(new Set(m[2].toUpperCase().split(""))).sort();
+        ok++;
+      }
+    }
+  });
+  regradeAll();
+  touchState(); renderAll();
+  document.getElementById("bulkAnsMsg").textContent = `已更新 ${ok} 题标答`;
+};
+document.getElementById("btnResetAnsOverrides").onclick = () => {
+  state.ansOverrides = {};
+  regradeAll();
+  touchState(); renderAll();
+  document.getElementById("bulkAnsMsg").textContent = "已恢复默认标答";
+};
+
+document.getElementById("btnGenMd").onclick = () => {
+  const lines = [`# 分细二-3章-多基因遗传 · 复盘报告`, ""];
+  lines.push("## 各轮战绩");
+  state.rounds.forEach(r => {
+    const d = r.poolIds.filter(id => r.results[id]);
+    const ok = d.filter(id => r.results[id].status === "ok").length;
+    lines.push(`- ${r.name}：${d.length}/${r.poolIds.length} 题，全对 ${ok}（${d.length ? Math.round(ok/d.length*100) : 0}%）`);
+  });
+  lines.push("", "## 错题 / 漏选 / 重点题汇总");
+  QUESTIONS.forEach(q => {
+    const h = getHistoryStats(q.id);
+    const st = state.stars.includes(q.id);
+    const note = state.notes[q.id] || "";
+    const tags = (state.errTags[q.id] || []).join("、");
+    if (h.wrongCnt > 0 || st || note) {
+      lines.push(`- **${q.id}** ${q.q}｜标答：**${getAns(q).join("")}**｜${h.seq.join(" → ") || "未做"}${st ? " ★重点" : ""}${tags ? `｜错因：${tags}` : ""}${note ? `\n  笔记：${note}` : ""}`);
+    }
+  });
+  const md = lines.join("\n");
+  const ta = document.getElementById("mdPreview");
+  ta.value = md; ta.classList.remove("hidden");
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(md).then(() => alert("已复制 Markdown 复盘报告到剪贴板！")).catch(() => { ta.select(); });
+  } else {
+    ta.select();
+  }
+};
+
+document.getElementById("btnAskClear").onclick = () => {
+  document.getElementById("clearConfirmModal").classList.add("open");
+};
+document.getElementById("btnDoClear").onclick = () => {
+  state = emptyState();
+  touchState();
+  document.getElementById("clearConfirmModal").classList.remove("open");
+  document.getElementById("backupModal").classList.remove("open");
+  focusQId = QUESTIONS[0].id;
+  renderAll();
+};
+
+// Sync Pill & Auth Modal
+document.getElementById("syncPill").onclick = () => {
+  if (fb.user) pullCloud();
+  else openAuthModal();
+};
+document.getElementById("btnAuth").onclick = openAuthModal;
+let authMode = "login";
+function setAuthMode(mode) {
+  authMode = mode;
+  document.getElementById("authErr").classList.add("hidden");
+  document.getElementById("authOk").classList.add("hidden");
+  document.getElementById("tabLogin").classList.toggle("btn-active", mode === "login");
+  document.getElementById("tabSignup").classList.toggle("btn-active", mode === "signup");
+  document.getElementById("authResetRow").classList.toggle("hidden", mode !== "login");
+  document.getElementById("btnLoginSubmit").textContent = mode === "login" ? "登录同步" : "注册并登录";
+  document.getElementById("authPass").setAttribute("autocomplete", mode === "login" ? "current-password" : "new-password");
+}
+function formatAuthErr(err) {
+  const map = {
+    "auth/invalid-credential": "邮箱或密码不正确，请检查后再试。",
+    "auth/user-not-found": "该邮箱尚未注册，请切换到「注册新账号」。",
+    "auth/wrong-password": "密码不正确，如忘记可点下方重置密码。",
+    "auth/email-already-in-use": "该邮箱已经注册过，请直接切换到「登录」。",
+    "auth/weak-password": "密码至少需要 6 位。",
+    "auth/invalid-email": "邮箱格式不正确。",
+    "auth/too-many-requests": "操作太频繁，请稍后再试。"
+  };
+  return map[err && err.code] || (err && (err.message || err.code)) || "未知错误";
+}
+document.getElementById("tabLogin").onclick = () => setAuthMode("login");
+document.getElementById("tabSignup").onclick = () => setAuthMode("signup");
+document.getElementById("btnResetPass").onclick = async () => {
+  const errEl = document.getElementById("authErr");
+  const okEl = document.getElementById("authOk");
+  errEl.classList.add("hidden"); okEl.classList.add("hidden");
+  if (!fb.ready) {
+    errEl.textContent = "当前环境无法连接云端，请检查网络后再试。";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  const email = document.getElementById("authEmail").value.trim();
+  if (!email) {
+    errEl.textContent = "请先在上方填写你的邮箱地址。";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  try {
+    await fb.fns.sendPasswordResetEmail(fb.auth, email);
+    okEl.textContent = "重置密码邮件已发送至 " + email + "（请留意垃圾箱）。";
+    okEl.classList.remove("hidden");
+  } catch (err) {
+    errEl.textContent = "发送失败：" + formatAuthErr(err);
+    errEl.classList.remove("hidden");
+  }
+};
+function openAuthModal() {
+  document.getElementById("authErr").classList.add("hidden");
+  document.getElementById("authOk").classList.add("hidden");
+  if (fb.user) {
+    document.getElementById("authTabs").classList.add("hidden");
+    document.getElementById("authForm").classList.add("hidden");
+    document.getElementById("authSignedIn").classList.remove("hidden");
+    document.getElementById("authUserLabel").textContent = fb.user.email || fb.user.uid;
+  } else {
+    setAuthMode("login");
+    document.getElementById("authTabs").classList.remove("hidden");
+    document.getElementById("authForm").classList.remove("hidden");
+    document.getElementById("authSignedIn").classList.add("hidden");
+  }
+  document.getElementById("authModal").classList.add("open");
+}
+document.getElementById("authForm").onsubmit = async (e) => {
+  e.preventDefault();
+  const errEl = document.getElementById("authErr");
+  const okEl = document.getElementById("authOk");
+  errEl.classList.add("hidden"); okEl.classList.add("hidden");
+  if (!fb.ready) {
+    errEl.textContent = "当前环境无法连接 Firebase 云端（离线或网络受限），已自动使用本地存储模式。";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  const email = document.getElementById("authEmail").value.trim();
+  const pass = document.getElementById("authPass").value;
+  const btn = document.getElementById("btnLoginSubmit");
+  btn.disabled = true; btn.textContent = authMode === "login" ? "登录中..." : "注册中...";
+  try {
+    if (authMode === "login") {
+      await fb.fns.signInWithEmailAndPassword(fb.auth, email, pass);
+    } else {
+      await fb.fns.createUserWithEmailAndPassword(fb.auth, email, pass);
+    }
+    document.getElementById("authPass").value = "";
+    document.getElementById("authModal").classList.remove("open");
+  } catch (err) {
+    errEl.textContent = (authMode === "login" ? "登录失败：" : "注册失败：") + formatAuthErr(err);
+    errEl.classList.remove("hidden");
+  } finally {
+    btn.disabled = false; btn.textContent = authMode === "login" ? "登录同步" : "注册并登录";
+  }
+};
+document.getElementById("btnLogout").onclick = async () => {
+  if (fb.ready) await fb.fns.signOut(fb.auth);
+  document.getElementById("authModal").classList.remove("open");
+};
+
+// Desktop Shortcuts
+window.addEventListener("keydown", (e) => {
+  if (document.querySelector(".modal-bg.open")) return;
+  if (["INPUT","TEXTAREA","SELECT"].includes(e.target.tagName)) return;
+  if (studyMode === "terms" || studyMode === "essay") return;
+  const q = QUESTIONS.find(x => x.id === focusQId);
+  if (!q) return;
+  const r = getRound();
+  const k = e.key.toUpperCase();
+  if (["A","B","C","D","E"].includes(k) && q.options[k]) {
+    if (e.shiftKey) {
+      if (!r.results[q.id]) {
+        const s = new Set(r.elims[q.id] || []);
+        if (s.has(k)) s.delete(k); else s.add(k);
+        r.elims[q.id] = Array.from(s);
+        touchState(); renderAll();
+      }
+    } else if (!r.results[q.id] && studyMode !== "review") {
+      r.drafts[q.id] = r.drafts[q.id] || [];
+      if (q.type === "A") r.drafts[q.id] = [k];
+      else {
+        const s = new Set(r.drafts[q.id]);
+        if (s.has(k)) s.delete(k); else s.add(k);
+        r.drafts[q.id] = Array.from(s).sort();
+      }
+      touchState(); renderAll();
+    }
+  } else if (k === "F") {
+    const idx = state.stars.indexOf(q.id);
+    if (idx >= 0) state.stars.splice(idx, 1); else state.stars.push(q.id);
+    touchState(); renderAll();
+  } else if (e.key === "Enter") {
+    if (!r.results[q.id] && (r.drafts[q.id] || []).length) submitQuestion(q.id);
+    else if (viewMode === "single") document.getElementById("btnNext").click();
+  } else if (e.key === "ArrowLeft") {
+    const list = getVisibleQuestions();
+    const idx = list.findIndex(x => x.id === focusQId);
+    if (idx > 0) { focusQId = list[idx-1].id; renderAll(); }
+  } else if (e.key === "ArrowRight") {
+    const list = getVisibleQuestions();
+    const idx = list.findIndex(x => x.id === focusQId);
+    if (idx < list.length - 1) { focusQId = list[idx+1].id; renderAll(); }
+  }
+});
+
+// =========================================================================
+// 6. 首屏立即同步渲染 + 后台非阻塞启动云端同步
+// =========================================================================
+renderAll();
+setTimeout(initFirebaseBackground, 50);
+</script>
+</body>
+</html>

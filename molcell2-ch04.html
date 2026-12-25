@@ -1,0 +1,4113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="分细二-4章-染色体遗传">
+<title>分细二-4章-染色体遗传</title>
+<style>
+:root {
+  --bg: #f3f5f9;
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+  --surface-3: #eef2f7;
+  --border: #dfe5ee;
+  --text: #16202e;
+  --muted: #64748b;
+  --primary: #2563eb;
+  --primary-h: #1d4ed8;
+  --primary-soft: #eff6ff;
+  --ok: #15803d;
+  --ok-bg: #dcfce7;
+  --ok-bd: #86efac;
+  --miss: #b45309;
+  --miss-bg: #fef3c7;
+  --miss-bd: #fcd34d;
+  --err: #b91c1c;
+  --err-bg: #fee2e2;
+  --err-bd: #fca5a5;
+  --star: #ca8a04;
+  --star-bg: #fef9c3;
+  --info: #1d4ed8;
+  --info-bg: #dbeafe;
+  --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+  --r: 12px;
+  --rs: 8px;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+}
+[data-theme="dark"] {
+  --bg: #0f141c;
+  --surface: #171f2b;
+  --surface-2: #1c2635;
+  --surface-3: #222e40;
+  --border: #2c3a4f;
+  --text: #e6ecf5;
+  --muted: #93a4bc;
+  --primary: #3b82f6;
+  --primary-h: #60a5fa;
+  --primary-soft: #172a4a;
+  --ok: #4ade80;
+  --ok-bg: #112e1d;
+  --ok-bd: #1f5c37;
+  --miss: #fbbf24;
+  --miss-bg: #31250c;
+  --miss-bd: #6b4e16;
+  --err: #f87171;
+  --err-bg: #36171a;
+  --err-bd: #70292f;
+  --star: #facc15;
+  --star-bg: #332a0c;
+  --info: #60a5fa;
+  --info-bg: #162b4d;
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  font-size: 14px;
+  padding-bottom: calc(36px + env(safe-area-inset-bottom));
+}
+.topbar {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding-top: env(safe-area-inset-top);
+}
+.topbar-in {
+  max-width: 1020px; margin: 0 auto;
+  padding: 8px 14px 6px;
+}
+.top-row1 {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+}
+.brand-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+.title { font-size: 15px; font-weight: 700; white-space: nowrap; }
+.sync-pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 11px; color: var(--muted);
+  background: var(--surface-3); border: 1px solid var(--border);
+  padding: 2px 9px; border-radius: 999px; cursor: pointer;
+  white-space: nowrap;
+}
+.sync-pill.ok { color: var(--ok); border-color: var(--ok-bd); background: var(--ok-bg); }
+.sync-pill.err { color: var(--err); border-color: var(--err-bd); background: var(--err-bg); }
+.sync-pill.syncing { color: var(--miss); border-color: var(--miss-bd); background: var(--miss-bg); }
+.top-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.prog-track {
+  height: 4px; background: var(--surface-3); border-radius: 99px;
+  overflow: hidden; margin: 7px 0 6px;
+}
+.prog-fill {
+  height: 100%; background: var(--primary); width: 0%; transition: width .2s;
+}
+.top-row2 {
+  display: flex; flex-direction: column; align-items: stretch; gap: 6px;
+}
+.top-subrow {
+  display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
+}
+.seg { display: contents; }
+.top-row2 .btn { padding: 4px 8px; font-size: 12px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  padding: 5px 10px; border-radius: var(--rs);
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--text); font-size: 12px; font-weight: 600;
+  cursor: pointer; font-family: inherit; white-space: nowrap;
+  transition: background .12s, border-color .12s;
+}
+.btn:hover:not(:disabled) { background: var(--surface-3); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn-p { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn-p:hover:not(:disabled) { background: var(--primary-h); }
+.btn-d { color: var(--err); border-color: var(--err-bd); background: var(--err-bg); }
+.btn-active { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn-icon { padding: 5px 7px; }
+.container { max-width: 1020px; margin: 0 auto; padding: 14px; display: flex; flex-direction: column; gap: 14px; }
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); box-shadow: var(--shadow); padding: 16px;
+}
+.q-card { padding: 16px; }
+.q-head {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 8px; margin-bottom: 8px; flex-wrap: wrap;
+}
+.badges { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.badge {
+  font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+  background: var(--surface-3); color: var(--muted); border: 1px solid var(--border);
+}
+.b-a { background: var(--info-bg); color: var(--info); border-color: transparent; }
+.b-b { background: #e0f2fe; color: #0369a1; border-color: transparent; }
+[data-theme="dark"] .b-b { background: #0c2d48; color: #38bdf8; }
+.b-tf { background: #fef3c7; color: #b45309; border-color: transparent; }
+[data-theme="dark"] .b-tf { background: #451a03; color: #fbbf24; }
+.blank-ans { color: var(--primary); font-weight: 700; padding: 0 3px; border-bottom: 1.5px solid var(--primary); }
+.blank-ans.masked { background: var(--primary-soft); color: transparent; border-radius: 4px; user-select: none; }
+.study-head-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.b-x { background: #ede9fe; color: #6d28d9; border-color: transparent; }
+[data-theme="dark"] .b-x { background: #2e1d52; color: #c4b5fd; }
+.b-ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+.b-miss { background: var(--miss-bg); color: var(--miss); border-color: var(--miss-bd); }
+.b-err { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); }
+.b-star { background: var(--star-bg); color: var(--star); border-color: var(--miss-bd); }
+.b-topic { font-weight: 500; cursor: pointer; }
+.b-topic:hover { border-color: var(--primary); color: var(--primary); }
+.q-stem { font-size: 16px; font-weight: 600; margin: 4px 0 12px; line-height: 1.5; }
+.opts { display: flex; flex-direction: column; gap: 8px; }
+.opt-row { display: flex; align-items: stretch; gap: 6px; }
+.opt-btn {
+  flex: 1; text-align: left; display: flex; align-items: flex-start; gap: 10px;
+  padding: 10px 12px; border-radius: var(--rs);
+  border: 1.5px solid var(--border); background: var(--surface);
+  color: var(--text); font-size: 14px; line-height: 1.45;
+  cursor: pointer; font-family: inherit;
+}
+.opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--surface-2); }
+.opt-btn.sel { border-color: var(--primary); background: var(--primary-soft); }
+.opt-btn.elim .opt-txt { text-decoration: line-through; opacity: .45; }
+.opt-btn.c-ok { border-color: var(--ok-bd); background: var(--ok-bg); }
+.opt-btn.c-err { border-color: var(--err-bd); background: var(--err-bg); }
+.opt-btn.c-miss { border-color: var(--miss-bd); background: var(--miss-bg); border-style: dashed; }
+.opt-k {
+  width: 24px; height: 24px; border-radius: 6px; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700;
+  background: var(--surface-3); border: 1px solid var(--border); color: var(--text);
+}
+.opt-btn.sel .opt-k { background: var(--primary); color: #fff; border-color: var(--primary); }
+.opt-btn.c-ok .opt-k { background: var(--ok); color: #fff; border-color: var(--ok); }
+.opt-btn.c-err .opt-k { background: var(--err); color: #fff; border-color: var(--err); }
+.opt-btn.c-miss .opt-k { background: var(--miss); color: #fff; border-color: var(--miss); }
+.elim-btn {
+  width: 34px; border-radius: var(--rs); border: 1px solid var(--border);
+  background: var(--surface-2); color: var(--muted); cursor: pointer;
+  font-size: 12px; font-weight: 700; flex-shrink: 0;
+}
+.elim-btn.on { background: var(--surface-3); color: var(--text); border-color: var(--muted); }
+.q-foot {
+  margin-top: 12px; display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; flex-wrap: wrap;
+}
+.exp-wrap {
+  margin-top: 14px; border-top: 1px dashed var(--border); padding-top: 12px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.exp-summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  padding: 8px 12px; border-radius: var(--rs); font-size: 13px; font-weight: 600;
+  background: var(--surface-2); border: 1px solid var(--border);
+}
+.exp-summary.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+.exp-summary.miss { background: var(--miss-bg); color: var(--miss); border-color: var(--miss-bd); }
+.exp-summary.err { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); }
+.note-box {
+  font-size: 12px; padding: 8px 10px; border-radius: var(--rs);
+  background: var(--miss-bg); color: var(--miss); border: 1px solid var(--miss-bd);
+}
+.tb-box {
+  font-size: 12px; padding: 8px 10px; border-radius: var(--rs);
+  background: var(--info-bg); color: var(--info); border: 1px solid var(--border);
+}
+.exp-list { display: flex; flex-direction: column; gap: 6px; }
+.exp-card {
+  padding: 9px 11px; border-radius: var(--rs);
+  border: 1px solid var(--border); background: var(--surface-2);
+  font-size: 13px; line-height: 1.5;
+}
+.exp-card.is-ok { border-left: 4px solid var(--ok); }
+.exp-card.is-err { border-left: 4px solid var(--err); }
+.exp-card.is-miss { border-left: 4px solid var(--miss); }
+.exp-card-head {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 3px; font-weight: 700;
+}
+.tag-mini {
+  font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 99px;
+}
+.meta-editor {
+  margin-top: 8px; padding: 10px; border-radius: var(--rs);
+  background: var(--surface-2); border: 1px solid var(--border);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.err-tags { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.err-tag {
+  font-size: 11px; padding: 3px 8px; border-radius: 99px;
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--muted); cursor: pointer;
+}
+.err-tag.on { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); font-weight: 700; }
+textarea, input[type="text"], input[type="email"], input[type="password"], select {
+  font-family: inherit; font-size: 13px; color: var(--text);
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--rs); padding: 7px 10px;
+}
+textarea { width: 100%; resize: vertical; min-height: 54px; }
+.grid-nav {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 6px;
+}
+.cell {
+  height: 36px; border-radius: 7px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); font-size: 11px; font-weight: 700;
+  cursor: pointer; position: relative; display: flex; align-items: center; justify-content: center;
+}
+.cell.cur { outline: 2px solid var(--primary); outline-offset: 1px; }
+.cell.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+.cell.miss { background: var(--miss-bg); color: var(--miss); border-color: var(--miss-bd); }
+.cell.err { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); }
+.cell.star::after {
+  content: "★"; position: absolute; top: -4px; right: 1px; font-size: 9px; color: var(--star);
+}
+.stats-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px;
+}
+.stat-box {
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: var(--rs); padding: 8px 10px; text-align: center;
+}
+.stat-v { font-size: 18px; font-weight: 700; }
+.stat-l { font-size: 11px; color: var(--muted); }
+.topic-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 6px 8px; border-radius: var(--rs); border: 1px solid var(--border);
+  background: var(--surface-2); font-size: 12px; cursor: pointer;
+}
+.topic-row:hover { border-color: var(--primary); }
+.round-chip {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px;
+  border-radius: var(--rs); border: 1px solid var(--border); background: var(--surface-2);
+  font-size: 12px; cursor: pointer;
+}
+.round-chip.active { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); font-weight: 700; }
+.single-nav {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 14px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r);
+}
+.study-item {
+  border: 1px solid var(--border); border-radius: var(--rs);
+  padding: 12px; background: var(--surface-2); margin-bottom: 8px;
+}
+.study-q { font-weight: 700; font-size: 14px; margin-bottom: 6px; }
+.study-a { font-size: 13px; white-space: pre-line; color: var(--text); }
+.modal-bg {
+  position: fixed; inset: 0; background: rgba(0, 0, 0, 0.5);
+  display: none; align-items: center; justify-content: center; padding: 14px; z-index: 100;
+}
+.modal-bg.open { display: flex; }
+.modal {
+  width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 18px; box-shadow: 0 20px 50px rgba(0,0,0,0.28);
+}
+.modal h3 { margin: 0 0 8px; font-size: 16px; }
+.modal-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+.hidden { display: none !important; }
+.muted { color: var(--muted); font-size: 12px; }
+.row-wrap { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+@media (max-width: 640px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .q-stem { font-size: 15px; }
+  .opt-btn { font-size: 13.5px; padding: 9px 10px; }
+  .card, .q-card { padding: 12px; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="top-row1">
+      <div class="brand-wrap">
+        <a class="btn" href="./index.html" style="text-decoration:none;padding:4px 9px;font-size:12px;" title="返回刷题总目录">← 目录</a>
+        <span class="title">分细二-4章-染色体遗传</span>
+        <span class="sync-pill" id="syncPill" title="点击重试同步或查看状态">📱 已暂存本地</span>
+        <span class="badge" id="roundBadge">第 1 轮 · 0/88</span>
+      </div>
+      <div class="top-actions">
+        <button class="btn btn-icon" id="btnTheme" title="切换浅色/深色模式" aria-label="切换主题">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <button class="btn" id="btnAuth">云端登录</button>
+      </div>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+    <div class="top-row2">
+      <div class="top-subrow">
+        <button class="btn" id="btnPanelStats" style="border-color:var(--primary);color:var(--primary);">题卡</button>
+        <div class="seg" id="modeSeg">
+          <button class="btn btn-active" data-mode="quiz">刷题</button>
+          <button class="btn" data-mode="review">背题复盘</button>
+          <button class="btn" data-mode="focus">错题与重点</button>
+          <button class="btn" data-mode="blanks">填空(10)</button>
+          <button class="btn" data-mode="terms">名解(23)</button>
+          <button class="btn" data-mode="essay">问答(6)</button>
+        </div>
+      </div>
+      <div class="top-subrow">
+        <button class="btn btn-p" id="btnNewRound">+ 新一轮</button>
+        <button class="btn" id="btnSubmitAll">整卷交卷</button>
+        <button class="btn" id="btnViewToggle">切换单题专注</button>
+        <button class="btn" id="btnPanelBackup">备份/数据</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- Collapsible Filter Banner -->
+  <div class="card hidden" id="filterBanner" style="padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+    <span id="filterBannerText" style="font-size:13px;font-weight:600;"></span>
+    <button class="btn" id="btnClearFilter">清除筛选</button>
+  </div>
+
+  <!-- Stats & Navigation Grid Panel -->
+  <section class="card" id="statsPanel">
+    <div class="row-wrap" style="justify-content:space-between;margin-bottom:10px;">
+      <strong>轮次对比与历史快照</strong>
+      <button class="btn" id="btnCloseStats">收起</button>
+    </div>
+    <div class="row-wrap" id="roundsBar" style="margin-bottom:12px;"></div>
+    <div class="stats-grid">
+      <div class="stat-box"><div class="stat-v" id="stDone">0/88</div><div class="stat-l">本轮已交</div></div>
+      <div class="stat-box"><div class="stat-v" id="stAcc">-</div><div class="stat-l">本轮全对率</div></div>
+      <div class="stat-box"><div class="stat-v" id="stMiss" style="color:var(--miss);">0</div><div class="stat-l">漏选(X型)</div></div>
+      <div class="stat-box"><div class="stat-v" id="stErr" style="color:var(--err);">0</div><div class="stat-l">错选/多选</div></div>
+    </div>
+    <div style="margin-bottom:10px;">
+      <div class="row-wrap" style="justify-content:space-between;margin-bottom:6px;">
+        <strong style="font-size:13px;">题卡导航宫格（点击跳题）</strong>
+        <div class="row-wrap" id="gridFilter">
+          <button class="btn btn-active" data-gf="all">全部</button>
+          <button class="btn" data-gf="A">A型</button>
+          <button class="btn" data-gf="X">X型</button>
+          <button class="btn" data-gf="unanswered">未做</button>
+          <button class="btn" data-gf="wrong">错/漏</button>
+          <button class="btn" data-gf="star">重点</button>
+        </div>
+      </div>
+      <div class="grid-nav" id="gridNav"></div>
+    </div>
+    <div>
+      <strong style="font-size:13px;display:block;margin-bottom:6px;">考点薄弱分析（点击筛选该考点题目）</strong>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px;" id="topicStats"></div>
+    </div>
+  </section>
+
+  <!-- Quiz / Review Container -->
+  <div id="quizArea" style="display:flex;flex-direction:column;gap:12px;"></div>
+
+  <!-- Single View Footer Nav -->
+  <div class="single-nav hidden" id="singleNav">
+    <button class="btn" id="btnPrev">← 上一题</button>
+    <span class="muted" id="singlePos" style="font-weight:700;">1 / 88</span>
+    <button class="btn btn-p" id="btnNext">下一题 →</button>
+  </div>
+
+  <!-- Study Area (名词解释 & 问答题) -->
+  <section class="card hidden" id="studyArea"></section>
+
+  <div class="muted" style="text-align:center;padding:6px 0;">
+    快捷键：<code>A–E</code> 选择 · <code>Shift+A–E</code> 排除 · <code>Enter</code> 提交/下一题 · <code>←/→</code> 切题 · <code>F</code> 标为重点
+  </div>
+</main>
+
+<!-- Modal: Start New Round -->
+<div class="modal-bg" id="newRoundModal">
+  <div class="modal">
+    <h3>开启新一轮复习（保留全部历史记录）</h3>
+    <p class="muted">之前各轮的作答、正确率快照、错因与笔记都会完整保留。请选择本轮刷题范围：</p>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;" id="scopeOpts">
+      <label class="round-chip"><input type="radio" name="rscope" value="all" checked> 全卷重刷（88 题）</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="wrong"> 仅刷错题（历史错过或上一轮未全对）</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="x_miss_err"> 仅刷 X 型漏选或错选题</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="star"> 仅刷重点收藏题</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="smart"> 智能复盘池（错题 + 重点 + 尚未连对2次）</label>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" data-close="newRoundModal">取消</button>
+      <button class="btn btn-p" id="btnConfirmNewRound">开始新轮次</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Backup / Data / Bulk Answer / Clear -->
+<div class="modal-bg" id="backupModal">
+  <div class="modal">
+    <h3>备份、标答校对与数据管理</h3>
+    <div style="display:flex;flex-direction:column;gap:12px;margin-top:10px;">
+      <div style="padding:10px;border:1px solid var(--border);border-radius:var(--rs);background:var(--surface-2);">
+        <strong style="font-size:13px;">进度备份（JSON）</strong>
+        <div class="row-wrap" style="margin-top:8px;">
+          <button class="btn" id="btnExportJson">导出 JSON 备份</button>
+          <label class="btn" style="margin:0;">导入 JSON 备份<input type="file" id="importJsonFile" accept=".json" class="hidden"></label>
+        </div>
+      </div>
+
+      <div style="padding:10px;border:1px solid var(--border);border-radius:var(--rs);background:var(--surface-2);">
+        <strong style="font-size:13px;">Markdown 复盘报告</strong>
+        <div class="row-wrap" style="margin-top:8px;">
+          <button class="btn btn-p" id="btnGenMd">一键复制复盘报告</button>
+        </div>
+        <textarea id="mdPreview" class="hidden" style="margin-top:8px;min-height:110px;" readonly></textarea>
+      </div>
+
+      <div style="padding:10px;border:1px solid var(--border);border-radius:var(--rs);background:var(--surface-2);">
+        <strong style="font-size:13px;">批量粘贴标答（校对书后答案）</strong>
+        <div class="muted" style="margin:4px 0;">格式示例：<code>A1:B A2:D X3:ABDE</code>（空格或换行分隔，留空不改）</div>
+        <textarea id="bulkAnsInput" placeholder="例如：&#10;A26:E&#10;X3:ABDE&#10;X18:ABCD"></textarea>
+        <div class="row-wrap" style="margin-top:6px;">
+          <button class="btn" id="btnApplyBulkAns">应用批量标答</button>
+          <button class="btn" id="btnResetAnsOverrides">恢复默认标答</button>
+          <span class="muted" id="bulkAnsMsg"></span>
+        </div>
+      </div>
+
+      <div style="padding:10px;border:1px solid var(--err-bd);border-radius:var(--rs);background:var(--err-bg);">
+        <strong style="font-size:13px;color:var(--err);">危险区域（彻底抹除，与「开启新一轮」不同）</strong>
+        <div class="muted" style="margin:4px 0 8px;">仅当你确定要删除全部轮次、错题、笔记与收藏时使用。</div>
+        <button class="btn btn-d" id="btnAskClear">清空作答记录</button>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" data-close="backupModal">关闭</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Double-Confirm Clear -->
+<div class="modal-bg" id="clearConfirmModal">
+  <div class="modal">
+    <h3 style="color:var(--err);">二次确认：清空全部作答记录</h3>
+    <p class="muted">此操作会永久清空本套题所有轮次的历史快照、作答、错因标签与个人笔记，无法撤销。如只是想重刷，请点取消并改用「+ 新一轮」。</p>
+    <div class="modal-foot">
+      <button class="btn" data-close="clearConfirmModal">取消</button>
+      <button class="btn btn-d" id="btnDoClear">确定彻底清空</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Manual Edit Answer for Single Question -->
+<div class="modal-bg" id="editAnsModal">
+  <div class="modal">
+    <h3 id="editAnsTitle">修改标答</h3>
+    <p class="muted">对照书后参考答案勾选本题正确选项，保存后将立即按新标答重新判分。</p>
+    <div class="row-wrap" id="editAnsChecks" style="margin:10px 0;"></div>
+    <div class="modal-foot">
+      <button class="btn" data-close="editAnsModal">取消</button>
+      <button class="btn btn-p" id="btnSaveSingleAns">保存标答</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Cloud Auth (Login / Register / Password Reset) -->
+<div class="modal-bg" id="authModal">
+  <div class="modal">
+    <h3 id="authTitle">云端同步账号</h3>
+    <p class="muted" id="authDesc">登录或免费注册邮箱账号，实现手机与电脑跨设备云端同步（每人进度完全独立、互不可见）。未登录也可离线完整使用。</p>
+    <div id="authErr" class="note-box hidden" style="margin-bottom:10px;background:var(--err-bg);color:var(--err);border-color:var(--err-bd);"></div>
+    <div id="authOk" class="note-box hidden" style="margin-bottom:10px;background:var(--ok-bg);color:var(--ok);border-color:var(--ok-bd);"></div>
+    <div id="authTabs" class="seg" style="margin-bottom:12px;">
+      <button type="button" class="btn btn-active" id="tabLogin">登录</button>
+      <button type="button" class="btn" id="tabSignup">注册新账号</button>
+    </div>
+    <form id="authForm">
+      <div style="margin-bottom:8px;">
+        <div class="muted" style="margin-bottom:3px;">邮箱</div>
+        <input type="email" id="authEmail" required style="width:100%;" placeholder="your@email.com" autocomplete="email">
+      </div>
+      <div style="margin-bottom:6px;">
+        <div class="muted" style="margin-bottom:3px;">密码</div>
+        <input type="password" id="authPass" required minlength="6" style="width:100%;" placeholder="至少 6 位" autocomplete="current-password">
+      </div>
+      <div id="authResetRow" style="text-align:right;margin-bottom:10px;">
+        <button type="button" id="btnResetPass" style="background:none;border:none;color:var(--pri);font-size:12px;cursor:pointer;padding:2px 0;">忘记密码？发送重置邮件</button>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" data-close="authModal">取消</button>
+        <button type="submit" class="btn btn-p" id="btnLoginSubmit">登录同步</button>
+      </div>
+    </form>
+    <div id="authSignedIn" class="hidden">
+      <div class="tb-box" style="margin-bottom:10px;">当前已登录：<strong id="authUserLabel"></strong></div>
+      <div class="modal-foot">
+        <button class="btn" data-close="authModal">关闭</button>
+        <button class="btn btn-d" id="btnLogout">退出登录</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// =========================================================================
+// 1. 独立题库区（QUESTIONS）— 方便后续核对、勘误或追加
+// =========================================================================
+const STORAGE_KEY = "quiz_molcell2_ch04_ax_v1";
+const APP_ID = "med-quiz-molcell2-ch04";
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyB-cPNJswjxIxMDrpO90zhWvgZi35LtHH0",
+  authDomain: "homework-1ed6a.firebaseapp.com",
+  projectId: "homework-1ed6a",
+  storageBucket: "homework-1ed6a.firebasestorage.app",
+  messagingSenderId: "30011273248",
+  appId: "1:30011273248:web:e80a38bb0e2bf5006fcc45",
+  measurementId: "G-1MVZ40WLJB"
+};
+
+const QUESTIONS = [
+  {
+    "id": "A1",
+    "num": 1,
+    "type": "A",
+    "q": "下列疾病中需要做染色体检查是",
+    "options": {
+      "A": "Down综合征",
+      "B": "染色体不稳定综合征",
+      "C": "血友病",
+      "D": "精神分裂症",
+      "E": "珠蛋白生成障碍性贫血"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "染色体病诊断",
+      "Down综合征"
+    ],
+    "explanations": {
+      "A": "正确。Down综合征（21三体综合征）是典型的染色体数目异常疾病（47,+21或易位型、嵌合型），确诊必须做染色体核型检查。",
+      "B": "染色体不稳定综合征虽与DNA修复缺陷有关，但常规临床首选染色体核型确诊的代表性染色体病为Down综合征。",
+      "C": "血友病是XR单基因病，染色体核型正常，需做凝血因子或基因检测。",
+      "D": "精神分裂症是多基因病，无特异性染色体异常。",
+      "E": "珠蛋白生成障碍性贫血（地中海贫血）是单基因分子病，染色体核型正常，需做血红蛋白电泳或基因诊断。"
+    }
+  },
+  {
+    "id": "A2",
+    "num": 2,
+    "type": "A",
+    "q": "人类染色体缺乏的染色体类型为",
+    "options": {
+      "A": "中部着丝粒染色体",
+      "B": "亚中部着丝粒染色体",
+      "C": "近端着丝粒染色体",
+      "D": "端着丝粒染色体",
+      "E": "具有前面4种"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "人类染色体形态类型"
+    ],
+    "explanations": {
+      "A": "人类具有中部着丝粒染色体（如1、3、16、19、20号）。",
+      "B": "人类具有亚中部着丝粒染色体（如2、4~12、17、18、X号）。",
+      "C": "人类具有近端着丝粒染色体（D组13~15号、G组21~22号及Y）。",
+      "D": "正确。端着丝粒染色体指着丝粒位于末端、完全没有短臂的染色体（如小鼠常见），人类正常核型中缺乏端着丝粒染色体。",
+      "E": "人类只有前3种，没有端着丝粒染色体。"
+    }
+  },
+  {
+    "id": "A3",
+    "num": 3,
+    "type": "A",
+    "q": "“人类的染色体数目是46”的正确含义是指",
+    "options": {
+      "A": "一个人有46条染色体",
+      "B": "一个人有46对染色体",
+      "C": "一个人的每个体细胞都有46条染色体",
+      "D": "一个人的所有细胞都有46条染色体",
+      "E": "以上都对"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "人类染色体数目"
+    ],
+    "explanations": {
+      "A": "表述错误，人体有数以万亿计的细胞，每个体细胞里都有46条。",
+      "B": "错误，体细胞是23对（46条），不是46对。",
+      "C": "正确。正常人类每个二倍体体细胞核内含有46条（23对）染色体（注：成熟红细胞无核除外）。",
+      "D": "错误。成熟的生殖细胞（精子、卵子）是单倍体，只含23条染色体，不是46条。",
+      "E": "仅C项准确。"
+    }
+  },
+  {
+    "id": "A4",
+    "num": 4,
+    "type": "A",
+    "q": "正常配子的染色体数目是体细胞染色体数目的",
+    "options": {
+      "A": "2倍",
+      "B": "4倍",
+      "C": "1/4",
+      "D": "1倍",
+      "E": "1/2"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "单倍体与二倍体"
+    ],
+    "explanations": {
+      "A": "配子经减数分裂染色体减半，不是加倍。",
+      "B": "4倍错误。",
+      "C": "1/4错误。",
+      "D": "1倍是指与体细胞相同（46条），受精后会变成92条四倍体，错误。",
+      "E": "正确。正常体细胞为二倍体（2n=46），经减数分裂形成的配子（精子/卵子）为单倍体（n=23），是体细胞数目的1/2。"
+    }
+  },
+  {
+    "id": "A5",
+    "num": 5,
+    "type": "A",
+    "q": "X染色体在形态大小上与（）相似",
+    "options": {
+      "A": "A组",
+      "B": "B组",
+      "C": "C组",
+      "D": "E组",
+      "E": "F组"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "丹佛体制分组",
+      "X染色体"
+    ],
+    "explanations": {
+      "A": "A组（1~3号）是最大号染色体，X染色体比A组小。",
+      "B": "B组（4~5号）为大型亚中着丝粒染色体，大于X。",
+      "C": "正确。在常规非显带核型中，X染色体大小与着丝粒位置与C组（6~12号中等大小亚中部着丝粒染色体）相似，介于6号和7号之间。",
+      "D": "E组（16~18号）较小，小于X。",
+      "E": "F组（19~20号）为小型中部着丝粒染色体，远小于X。"
+    }
+  },
+  {
+    "id": "A6",
+    "num": 6,
+    "type": "A",
+    "q": "有随体的染色体是",
+    "options": {
+      "A": "G+E",
+      "B": "D+E",
+      "C": "D+G",
+      "D": "G+F",
+      "E": "E+F"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "随体",
+      "近端着丝粒染色体"
+    ],
+    "explanations": {
+      "A": "E组无随体。",
+      "B": "E组无随体。",
+      "C": "正确。人类具有随体（短臂末端球状结构，含核仁组织区）的染色体是D组（13、14、15号）和G组（21、22号）的近端着丝粒常染色体（注意Y染色体虽属G组近端着丝粒但无随体）。",
+      "D": "F组无随体。",
+      "E": "E组和F组均无随体。"
+    }
+  },
+  {
+    "id": "A7",
+    "num": 7,
+    "type": "A",
+    "q": "目前用于准确识别染色体及其结构畸变类型的核型分析方法主要为",
+    "options": {
+      "A": "常规核型分析",
+      "B": "Q显带核型分析",
+      "C": "G显带核型分析",
+      "D": "R显带核型分析",
+      "E": "T显带核型分析"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "显带技术",
+      "G显带"
+    ],
+    "explanations": {
+      "A": "常规非显带核型只能分组，无法准确辨认组内每条染色体及微小结构畸变。",
+      "B": "Q显带需要荧光显微镜且荧光易淬灭、不便长期保存。",
+      "C": "正确。G显带（胰酶处理+Giemsa染色）带纹清晰、普通光镜即可观察、标本可长期保存，是目前临床和实验室最常用的标准核型分析方法。",
+      "D": "R显带（反带）主要用于观察染色体末端（端粒区）的微小缺失/易位，非日常首选。",
+      "E": "T显带专门用于观察端粒结构。"
+    }
+  },
+  {
+    "id": "A8",
+    "num": 8,
+    "type": "A",
+    "q": "根据国际标准，人类染色体分",
+    "options": {
+      "A": "9组",
+      "B": "8组",
+      "C": "7组",
+      "D": "6组",
+      "E": "5组"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "丹佛体制分组"
+    ],
+    "explanations": {
+      "A": "错误，非9组。",
+      "B": "错误，非8组。",
+      "C": "正确。根据国际Denver（丹佛）体制，人类22对常染色体按大小递减和着丝粒位置分为A、B、C、D、E、F、G共7个组（X归入C组、Y归入G组）。",
+      "D": "错误，非6组。",
+      "E": "错误，非5组。"
+    }
+  },
+  {
+    "id": "A9",
+    "num": 9,
+    "type": "A",
+    "q": "体细胞中，最小的中央着丝粒染色体是",
+    "options": {
+      "A": "A组",
+      "B": "B组",
+      "C": "C组",
+      "D": "E组",
+      "E": "F组"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "染色体分组形态"
+    ],
+    "explanations": {
+      "A": "A组（1、3号）是最大的中央着丝粒染色体。",
+      "B": "B组（4、5号）是大型亚中部着丝粒染色体。",
+      "C": "C组（6~12号）是中型亚中部着丝粒染色体。",
+      "D": "E组（16~18号）中仅16号为中部着丝粒，比F组大。",
+      "E": "正确。F组（19、20号）是人类体细胞中最小的中部（中央）着丝粒染色体（G组21、22号虽更小但属近端着丝粒）。"
+    }
+  },
+  {
+    "id": "A10",
+    "num": 10,
+    "type": "A",
+    "q": "根据国际命名体制规定，染色体臂上作为界标的带应属于",
+    "options": {
+      "A": "界标后一个区（着丝点远端的区）",
+      "B": "界标前一个区",
+      "C": "分成两半，各属两个区",
+      "D": "前一个区和后一个区重复计算",
+      "E": "不属于任何区"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "ISCN显带命名规则"
+    ],
+    "explanations": {
+      "A": "正确。ISCN规定：从着丝粒向端粒方向顺序编号，作为两个相邻区界标的带完全归属于该界标以远（着丝粒远端、即后一个区）的1号带。",
+      "B": "错误，不归属前一个区。",
+      "C": "错误，界标带不拆分。",
+      "D": "错误，不重复计算。",
+      "E": "错误，每条带都归属明确区域。"
+    }
+  },
+  {
+    "id": "A11",
+    "num": 11,
+    "type": "A",
+    "q": "国际命名体制规定普通G显带的带纹命名及表示方法所采用的4个连续书写的符号不包括",
+    "options": {
+      "A": "染色体序号",
+      "B": "臂的符号",
+      "C": "区号",
+      "D": "带号",
+      "E": "亚带"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "ISCN命名符号"
+    ],
+    "explanations": {
+      "A": "包含，第1个符号（如8q27中的8）。",
+      "B": "包含，第2个符号（短臂p或长臂q）。",
+      "C": "包含，第3个符号（区号，如2）。",
+      "D": "包含，第4个符号（带号，如7）。",
+      "E": "正确（不包括）。普通G显带采用4个连续符号（染色体号+臂+区+带）；亚带（需加小数点如1q23.1）是高分辨显带才使用的细分表示。"
+    }
+  },
+  {
+    "id": "A12",
+    "num": 12,
+    "type": "A",
+    "q": "国际命名体制规定普通G显带的带纹命名及表示方法采用4个连续书写的符号，如8q27中的“2”指的是",
+    "options": {
+      "A": "染色体序号",
+      "B": "臂的符号",
+      "C": "区号",
+      "D": "带号",
+      "E": "亚带"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "ISCN带纹解读"
+    ],
+    "explanations": {
+      "A": "8才是染色体序号。",
+      "B": "q才是臂的符号（长臂）。",
+      "C": "正确。8q27从左到右依次为：8号染色体、长臂（q）、2区、7带，故“2”指区号。",
+      "D": "7才是带号。",
+      "E": "无小数点后的亚带。"
+    }
+  },
+  {
+    "id": "A13",
+    "num": 13,
+    "type": "A",
+    "q": "在光镜下观察非显带染色体标本时，可通过计数（）的染色体数目来确定性别",
+    "options": {
+      "A": "C组",
+      "B": "D组",
+      "C": "E组",
+      "D": "F组",
+      "E": "G组"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "非显带核型性别判断"
+    ],
+    "explanations": {
+      "A": "C组共有15条（男）或16条（女），数目多易数错，临床非显带最快最准是数G组。",
+      "B": "D组男女均为6条（13~15号各一对）。",
+      "C": "E组男女均为6条（16~18号各一对）。",
+      "D": "F组男女均为4条（19~20号各一对）。",
+      "E": "正确。G组只有4条常染色体（21、22号），加上Y染色体后男性G组为5条、女性G组为4条，条数最少、特征最明显，通过计数G组即可快速判断性别。"
+    }
+  },
+  {
+    "id": "A14",
+    "num": 14,
+    "type": "A",
+    "q": "人类二倍体细胞染色体数目是46条，成熟的生殖细胞是23条。如果不考虑染色体互换交叉的情况，则由非同源染色体自由组合形成的配子类型是",
+    "options": {
+      "A": "23",
+      "B": "2²³",
+      "C": "23²",
+      "D": "46",
+      "E": "以上都不对"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "减数分裂自由组合"
+    ],
+    "textbookNote": "【原书印刷笔误】原书参考答案印为 A（23），但按减数分裂自由组合规律，每对同源染色体有2种分配去向，23对非同源染色体自由组合可形成的配子类型数应为 2²³ 种（选 B）。此处保留原书标答 A 并作醒目勘误提示！",
+    "explanations": {
+      "A": "原书参考答案误印为 A（23仅是染色体对数，不是配子组合种类数，详见下方教材口径提示）。",
+      "B": "学理正确答案。23对同源染色体彼此独立分配，每对2种可能，共可产生 2²³（约838万）种不同配子。",
+      "C": "23²（529）公式错误。",
+      "D": "46是体细胞染色体总数。",
+      "E": "B项为正确数学表达式。"
+    }
+  },
+  {
+    "id": "A15",
+    "num": 15,
+    "type": "A",
+    "q": "我国正常汉族人的atd角大多为",
+    "options": {
+      "A": "<30°",
+      "B": "<40°",
+      "C": "<50°",
+      "D": "<60°",
+      "E": "<70°"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "皮纹分析",
+      "atd角"
+    ],
+    "explanations": {
+      "A": "正常汉族人atd角均值约41°，大于30°。",
+      "B": "均值约41°，许多正常人在40°~45°之间。",
+      "C": "正确。我国正常汉族人手掌atd角大多在41°左右（<50°）；而21三体综合征患者因轴三叉点t高位（t''），atd角明显增大（常>60°）。",
+      "D": "大于50°~60°已提示异常增大倾向。",
+      "E": "<70°界值过宽。"
+    }
+  },
+  {
+    "id": "A16",
+    "num": 16,
+    "type": "A",
+    "q": "如果染色体不分离发生在第一次减数分裂过程中，其产生的配子受精后形成的受精卵类型是",
+    "options": {
+      "A": "全部正常",
+      "B": "1/2单体型，1/2三体型",
+      "C": "1/2正常，1/2异常",
+      "D": "1/2正常，1/4单体型，1/4三体型",
+      "E": "以上均不正确"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "减数分裂不分离"
+    ],
+    "explanations": {
+      "A": "全部配子均异常，不可能全部正常。",
+      "B": "正确。第一次减数分裂（同源染色体不分离）产生4个配子全部异常：2个(n+1)和2个(n-1)；与正常配子(n)受精后，1/2形成三体型(2n+1)，1/2形成单体型(2n-1)。",
+      "C": "无正常配子产生。",
+      "D": "1/2正常、1/4单体型、1/4三体型是「第二次减数分裂」不分离的结果。",
+      "E": "B项正确。"
+    }
+  },
+  {
+    "id": "A17",
+    "num": 17,
+    "type": "A",
+    "q": "如果染色体不分离发生在第一次减数分裂过程中，其产生的配子的类型是",
+    "options": {
+      "A": "全部正常",
+      "B": "1/2为n，1/2为n+1",
+      "C": "1/2为n，1/2为n-1",
+      "D": "1/2为n+1，1/2为n-1",
+      "E": "1/2正常，1/4为n+1，1/4为n-1"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "第一次减数分裂不分离"
+    ],
+    "explanations": {
+      "A": "全部异常，无正常配子。",
+      "B": "不会产生正常配子n。",
+      "C": "这是减数分裂染色体丢失的结果，不是不分离。",
+      "D": "正确。第一次减数分裂同源染色体不分离，生成的两个次级精/卵母细胞分别为(n+1)和(n-1)，再经正常第二次分裂形成2个(n+1)和2个(n-1)配子，即各占1/2。",
+      "E": "这是第二次减数分裂不分离的配子类型。"
+    }
+  },
+  {
+    "id": "A18",
+    "num": 18,
+    "type": "A",
+    "q": "如果染色体不分离发生在第二次减数分裂过程中，其产生的配子受精后形成的受精卵类型是",
+    "options": {
+      "A": "全部正常",
+      "B": "1/2单体型，1/2三体型",
+      "C": "1/2正常，1/2异常",
+      "D": "1/2正常，1/4单体型，1/4三体型",
+      "E": "以上均不正确"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "第二次减数分裂不分离"
+    ],
+    "explanations": {
+      "A": "有1/2配子异常，不可能全正常。",
+      "B": "这是第一次减数分裂不分离的结果。",
+      "C": "表述笼统，D项更精确指明了异常类型为1/4单体型和1/4三体型。",
+      "D": "正确。第二次减数分裂仅一个次级生殖细胞发生姐妹染色单体不分离，故4个配子中2个正常(n)、1个(n+1)、1个(n-1)；受精后为1/2正常(2n)、1/4三体型(2n+1)、1/4单体型(2n-1)。",
+      "E": "D项正确。"
+    }
+  },
+  {
+    "id": "A19",
+    "num": 19,
+    "type": "A",
+    "q": "如果染色体不分离发生在第二次减数分裂过程中，其产生的配子的类型是",
+    "options": {
+      "A": "全部正常",
+      "B": "1/2为n，1/2为n+1",
+      "C": "1/2为n，1/2为n-1",
+      "D": "1/2为n+1，1/2为n-1",
+      "E": "1/2正常，1/4为n+1，1/4为n-1"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "第二次减数分裂不分离"
+    ],
+    "explanations": {
+      "A": "一半异常。",
+      "B": "缺少n-1配子。",
+      "C": "这是染色体丢失的配子类型。",
+      "D": "这是第一次减数分裂不分离的配子类型。",
+      "E": "正确。第二次减数分裂不分离产生4个配子：2个正常(n)、1个(n+1)、1个(n-1)，比例为1/2正常、1/4(n+1)、1/4(n-1)。"
+    }
+  },
+  {
+    "id": "A20",
+    "num": 20,
+    "type": "A",
+    "q": "（）产生的配子在受精后仅能形成单体型胚胎",
+    "options": {
+      "A": "减数分裂时染色体不分离",
+      "B": "减数分裂时染色体丢失",
+      "C": "卵裂时染色体不分离",
+      "D": "卵裂时染色体丢失",
+      "E": "以上均不对"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "染色体丢失机制"
+    ],
+    "explanations": {
+      "A": "减数分裂不分离同时产生(n+1)和(n-1)配子，既可形成三体型也可形成单体型。",
+      "B": "正确。减数分裂后期某条染色体滞留丢失，只能产生正常配子(n)和缺少一条的配子(n-1)，后者受精后仅能形成单体型(2n-1)胚胎，不会形成三体型。",
+      "C": "卵裂（受精后有丝分裂）不分离形成嵌合体，且不产生配子。",
+      "D": "卵裂时染色体丢失形成(2n/2n-1)嵌合体，且不产生配子。",
+      "E": "B项正确。"
+    }
+  },
+  {
+    "id": "A21",
+    "num": 21,
+    "type": "A",
+    "q": "（）产生的配子在受精后既能形成单体型又能形成三体型胚胎",
+    "options": {
+      "A": "减数分裂时染色体不分离",
+      "B": "减数分裂时染色体丢失",
+      "C": "卵裂时染色体不分离",
+      "D": "卵裂时染色体丢失",
+      "E": "以上均不对"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "减数分裂不分离"
+    ],
+    "explanations": {
+      "A": "正确。减数分裂染色体不分离必然同时产生(n+1)和(n-1)两种异常配子，受精后分别形成三体型(2n+1)和单体型(2n-1)胚胎。",
+      "B": "减数分裂染色体丢失仅形成单体型。",
+      "C": "卵裂是受精后体细胞有丝分裂，形成嵌合体，不产生配子。",
+      "D": "卵裂染色体丢失形成嵌合体，不产生配子。",
+      "E": "A项正确。"
+    }
+  },
+  {
+    "id": "A22",
+    "num": 22,
+    "type": "A",
+    "q": "同源嵌合体形成的主要机制是",
+    "options": {
+      "A": "生殖细胞的减数分裂染色体不分离",
+      "B": "生殖细胞的减数分裂染色体丢失",
+      "C": "受精卵的有丝分裂染色体不分离",
+      "D": "受精卵的有丝分裂染色体丢失",
+      "E": "双雄受精或双雌受精"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "同源嵌合体形成机制"
+    ],
+    "explanations": {
+      "A": "减数分裂不分离形成的是全身细胞核型一致的完全型三体/单体，不是嵌合体。",
+      "B": "减数分裂丢失形成完全型单体。",
+      "C": "正确。同源嵌合体起源于同一个受精卵，主要是在胚胎早期卵裂（受精卵有丝分裂）过程中发生染色体不分离（或丢失），以有丝分裂不分离最常见。",
+      "D": "有丝分裂丢失也可引起嵌合体（如45,X/46,XX），但教材强调同源嵌合体最主要机制是有丝分裂染色体不分离。",
+      "E": "双雄或双雌受精形成的是三倍体（69条染色体），不是嵌合体。"
+    }
+  },
+  {
+    "id": "A23",
+    "num": 23,
+    "type": "A",
+    "q": "下面哪种属于异源嵌合体核型",
+    "options": {
+      "A": "45,X/46,XX",
+      "B": "46,XY/47,XXY",
+      "C": "46,XX/47,XXY",
+      "D": "46,XX/47,XX,+21",
+      "E": "46,XY/47,XY,+21"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "同源与异源嵌合体区分"
+    ],
+    "explanations": {
+      "A": "45,X/46,XX可由同一46,XX受精卵卵裂时丢失一条X形成，属同源嵌合体。",
+      "B": "46,XY/47,XXY可由同一47,XXY受精卵丢失一条X形成，属同源嵌合体。",
+      "C": "正确。46,XX不含Y染色体，不可能通过单次有丝分裂凭空产生含Y的47,XXY细胞系（两者相差一条Y且性染色体来源不同），必起源于两个不同受精卵融合（或双受精），属于异源嵌合体。",
+      "D": "46,XX/47,XX,+21由同一46,XX受精卵卵裂时21号不分离形成，属同源嵌合体。",
+      "E": "46,XY/47,XY,+21同上，属同源嵌合体。"
+    }
+  },
+  {
+    "id": "A24",
+    "num": 24,
+    "type": "A",
+    "q": "46,XX/47,XX,+21形成的主要机制是",
+    "options": {
+      "A": "生殖细胞的减数分裂染色体不分离",
+      "B": "生殖细胞的减数分裂染色体丢失",
+      "C": "受精卵的有丝分裂染色体不分离",
+      "D": "受精卵的有丝分裂染色体丢失",
+      "E": "双雄受精或双雌受精"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "嵌合型21三体机制"
+    ],
+    "explanations": {
+      "A": "减数分裂不分离导致完全型47,XX,+21。",
+      "B": "减数分裂丢失导致21单体（胚胎致死）。",
+      "C": "正确。正常受精卵（46,XX）在早期卵裂（有丝分裂）时发生21号染色体不分离，产生的45,XX,-21细胞系死亡，存活的46,XX和47,XX,+21共同构成嵌合型21三体。",
+      "D": "正常46,XX受精卵丢失染色体只会变成45,-21，不会多出一条+21。",
+      "E": "双雄/双雌受精导致三倍体（69条）。"
+    }
+  },
+  {
+    "id": "A25",
+    "num": 25,
+    "type": "A",
+    "q": "46,XY/47,XY,+21形成的主要机制是",
+    "options": {
+      "A": "第一次减数分裂时染色体不分离",
+      "B": "第二次减数分裂时染色体不分离",
+      "C": "第一次卵裂时染色体不分离",
+      "D": "第二次卵裂时染色体不分离",
+      "E": "卵裂时染色体丢失"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "嵌合型21三体",
+      "第二次卵裂不分离"
+    ],
+    "explanations": {
+      "A": "减数分裂不分离形成完全型47,XY,+21。",
+      "B": "减数分裂不分离形成完全型47,XY,+21。",
+      "C": "若正常46,XY受精卵在第一次卵裂就不分离，两个子细胞分别为47,+21和45,-21（死亡），结果变成完全型47,+21，不再保留46,XY正常细胞系。",
+      "D": "正确。只有在第二次（或以后）卵裂时一个正常46,XY细胞发生21号不分离（产生47,+21和死亡的45,-21），另一半仍保持正常46,XY，才能形成46,XY/47,XY,+21两种细胞系共存的嵌合体！",
+      "E": "正常46,XY丢失染色体不会变成+21。"
+    }
+  },
+  {
+    "id": "A26",
+    "num": 26,
+    "type": "A",
+    "q": "可形成三个不同细胞系的同源嵌合体的主要机制是",
+    "options": {
+      "A": "第一次减数分裂时染色体不分离",
+      "B": "第二次减数分裂时染色体不分离",
+      "C": "第一次卵裂时染色体不分离",
+      "D": "第二次卵裂时染色体不分离",
+      "E": "卵裂时染色体丢失"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "三系同源嵌合体机制"
+    ],
+    "explanations": {
+      "A": "形成单一核型个体。",
+      "B": "形成单一核型个体。",
+      "C": "第一次卵裂不分离仅产生2种异常细胞系（如45,X/47,XXX），没有保留46正常细胞系。",
+      "D": "正确。例如46,XX受精卵在第一次卵裂正常得到两个46,XX细胞，第二次卵裂时其中一个46,XX发生X染色体不分离产生45,X和47,XXX（两者皆可存活），另一个正常分裂保持46,XX，最终形成45,X/46,XX/47,XXX三个细胞系共存的同源嵌合体。",
+      "E": "卵裂时染色体丢失只能形成2个细胞系（如45,X/46,XX）。"
+    }
+  },
+  {
+    "id": "A27",
+    "num": 27,
+    "type": "A",
+    "q": "主要表现是自发性流产效应的染色体异常个体不包括",
+    "options": {
+      "A": "携带臂内倒位染色体的个体",
+      "B": "携带臂间倒位染色体的个体",
+      "C": "携带等臂染色体的个体",
+      "D": "携带罗伯逊易位染色体的个体",
+      "E": "携带相互易位染色体的个体"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "平衡结构畸变与不平衡畸变"
+    ],
+    "explanations": {
+      "A": "臂内倒位属于平衡结构畸变，携带者本人表型正常，生育时易形成不平衡配子致自发性流产。",
+      "B": "臂间倒位同理，主要表现为习惯性/自发性流产。",
+      "C": "正确（不包括）。等臂染色体丢失了一条臂、重复了另一条臂，属于「不平衡」结构畸变，携带者本人直接表现为先天缺陷或染色体病（如46,X,i(Xq)为Turner综合征），而非表型正常仅以流产为主要表现。",
+      "D": "罗伯逊易位携带者遗传物质基本平衡，主要引起流产或易位型患儿。",
+      "E": "相互平衡易位携带者本人表型正常，主要遗传效应是反复自然流产。"
+    }
+  },
+  {
+    "id": "A28",
+    "num": 28,
+    "type": "A",
+    "q": "猫叫综合征属于",
+    "options": {
+      "A": "染色体非整倍体异常形成的单体型",
+      "B": "染色体非整倍体异常形成的三体型",
+      "C": "染色体缺失形成的部分单体型",
+      "D": "染色体重复形成的部分三体型",
+      "E": "染色体嵌合体异常形成的嵌合型"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "猫叫综合征",
+      "5p-"
+    ],
+    "explanations": {
+      "A": "猫叫综合征染色体总数仍为46条，不是整条缺失的单体型。",
+      "B": "不是三体型。",
+      "C": "正确。猫叫综合征核型为46,XX(XY),del(5)(p15)（5p⁻综合征），是5号染色体短臂部分缺失引起的部分单体型染色体结构畸变病。",
+      "D": "不是重复所致的部分三体型。",
+      "E": "典型猫叫综合征不是嵌合型。"
+    }
+  },
+  {
+    "id": "A29",
+    "num": 29,
+    "type": "A",
+    "q": "Turner综合征患者身高可以正常的核型是",
+    "options": {
+      "A": "45,X",
+      "B": "46,X,del(Xp)",
+      "C": "46,X,i(Xp)",
+      "D": "46,X,i(Xq)",
+      "E": "45,X/46,XX"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "Turner综合征",
+      "Xp与身高基因"
+    ],
+    "explanations": {
+      "A": "45,X缺少一条完整X（含Xp身高相关基因SHOX），典型身材矮小。",
+      "B": "46,X,del(Xp)缺失了X短臂，身材矮小。",
+      "C": "正确。决定身高的关键基因（SHOX）位于X染色体短臂（Xp），决定卵巢发育的基因主要在长臂（Xq）。46,X,i(Xp)为X短臂等臂染色体（含3条Xp、缺少1条Xq），故有性腺发育不全表现但身高可以正常！",
+      "D": "46,X,i(Xq)缺少一条Xp，故身材矮小。",
+      "E": "嵌合型虽症状较轻但通常仍偏矮，不如46,X,i(Xp)（及del(Xq)）特指保留完整Xp而身高正常。"
+    }
+  },
+  {
+    "id": "A30",
+    "num": 30,
+    "type": "A",
+    "q": "Turner综合征患者的核型不包括",
+    "options": {
+      "A": "45,X/46,XX",
+      "B": "47,XXX",
+      "C": "46,X,i(Xp)",
+      "D": "46,X,i(Xq)",
+      "E": "46,X,del(Xp)"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "Turner综合征核型"
+    ],
+    "explanations": {
+      "A": "属于嵌合型Turner综合征。",
+      "B": "正确（不包括）。47,XXX是多X综合征（超雌综合征），多了一条X染色体，而Turner综合征本质是X染色体数目或部分片段缺失。",
+      "C": "属于X长臂缺失（短臂等臂）所致Turner综合征。",
+      "D": "属于X短臂缺失（长臂等臂）所致Turner综合征。",
+      "E": "属于X短臂缺失所致Turner综合征。"
+    }
+  },
+  {
+    "id": "A31",
+    "num": 31,
+    "type": "A",
+    "q": "完全型21三体形成的机制是",
+    "options": {
+      "A": "减数分裂时21号染色体不分离",
+      "B": "减数分裂时21号染色体丢失",
+      "C": "卵裂时21号染色体不分离",
+      "D": "卵裂时21号染色体丢失",
+      "E": "由携带14/21罗伯逊易位染色体的亲代遗传而来"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "完全型21三体机制"
+    ],
+    "explanations": {
+      "A": "正确。完全型（游离型）21三体（47,+21，占95%）主要是亲代（多为高龄母亲）生殖细胞减数分裂时21号染色体不分离产生(n+1)配子受精所致。",
+      "B": "减数分裂丢失形成21单体（胚胎致死）。",
+      "C": "卵裂时21号不分离形成嵌合型（46/47,+21）。",
+      "D": "卵裂丢失不能形成21三体。",
+      "E": "亲代罗伯逊易位携带者遗传产生的是易位型21三体（46,-14,+t(14q21q)）。"
+    }
+  },
+  {
+    "id": "A32",
+    "num": 32,
+    "type": "A",
+    "q": "嵌合型21三体（46/47,+21）的不同个体其两种核型的细胞数量比例不同，其临床表现程度也不同，分析表明其两种核型的细胞数量比例不同主要与（）有关",
+    "options": {
+      "A": "减数分裂时21号染色体不分离的时间",
+      "B": "减数分裂时21号染色体丢失的时间",
+      "C": "卵裂时21号染色体不分离的时间",
+      "D": "卵裂时21号染色体丢失的时间",
+      "E": "以上均无关"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "嵌合型21三体"
+    ],
+    "explanations": {
+      "A": "减数分裂不分离不会产生嵌合型。",
+      "B": "与嵌合型21三体无关。",
+      "C": "正确。嵌合型21三体由胚胎早期卵裂时21号染色体不分离形成：发生不分离的卵裂时间越早，47,+21异常细胞系所占比例越高，临床症状越重；发生越晚则异常比例越低、症状越轻。",
+      "D": "正常受精卵丢失不会产生+21。",
+      "E": "C项直接决定比例。"
+    }
+  },
+  {
+    "id": "A33",
+    "num": 33,
+    "type": "A",
+    "q": "在下列核型中，（）为先天愚型携带者的核型，而且其出生的后代中全部为先天愚型患者",
+    "options": {
+      "A": "45,XX,-14,-21,+t(14q,21q)",
+      "B": "46,XX,-14,+t(14q,21q)",
+      "C": "45,XX,-21,-21,+t(21q,21q)",
+      "D": "46,XX,-21,+t(21q,21q)",
+      "E": "45,XX,-22,-1,+t(21q,21q)"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "21/21罗伯逊易位携带者"
+    ],
+    "explanations": {
+      "A": "14/21平衡易位携带者，存活后代中1/3正常、1/3携带者、1/3为患者，并非全部为患者。",
+      "B": "46条且含两条游离21和一条14q21q，本身就是易位型21三体患者，不是携带者。",
+      "C": "正确。45,XX,-21,-21,+t(21q,21q)是21/21同源罗伯逊易位携带者，只产生两种配子：含t(21q21q)的配子（受精后为21三体患者）和不含21号的配子（受精后为21单体，100%流产），因此所有活产后代100%为先天愚型患者！",
+      "D": "这是21/21易位型21三体患者核型（46条，多了一条21q），不是携带者。",
+      "E": "核型书写逻辑错误。"
+    }
+  },
+  {
+    "id": "A34",
+    "num": 34,
+    "type": "A",
+    "q": "下列核型中，哪一种为易位型先天愚型患者的核型",
+    "options": {
+      "A": "46,XX,+21",
+      "B": "46,XX/47,XX,+21",
+      "C": "46,XX,-14,+t(14q,21q)",
+      "D": "45,XX,-14,-21,+t(14q,21q)",
+      "E": "46,XX,-21,+t(14q,21q)"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "易位型21三体核型"
+    ],
+    "explanations": {
+      "A": "书写错误（完全型21三体应为47,XX,+21）。",
+      "B": "嵌合型21三体患者核型。",
+      "C": "正确。46,XX,-14,+t(14q,21q)少了1条游离14、多了1条14q21q易位染色体，实际含有2份14q和3份21q，是经典的14/21易位型21三体患者核型。",
+      "D": "45,XX,-14,-21,+t(14q,21q)实际含2份14q和2份21q，是表型正常的平衡易位携带者。",
+      "E": "46,XX,-21,+t(14q,21q)实际含3份14q和2份21q，是14三体（胚胎致死），不是21三体。"
+    }
+  },
+  {
+    "id": "A35",
+    "num": 35,
+    "type": "A",
+    "q": "核型为45,XX,-14,-21,+t(14q,21q)的个体其出生的后代中一般不可能有下列（）核型",
+    "options": {
+      "A": "45,XX,-14,-21,+t(14q,21q)",
+      "B": "46,XX,-14,+t(14q,21q)",
+      "C": "46,XX,-21,+t(14q,21q)",
+      "D": "46,XX",
+      "E": "以上均可能"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "14/21罗伯逊易位配子分析"
+    ],
+    "explanations": {
+      "A": "可能出生，为表型正常的14/21平衡易位携带者（占存活后代1/3）。",
+      "B": "可能出生，为易位型21三体患儿（占存活后代1/3）。",
+      "C": "正确（一般不可能出生）。46,XX,-21,+t(14q,21q)实际含有3份14q（14三体），属于严重常染色体三体，几乎100%在胚胎早期自然流产，无法存活出生。",
+      "D": "可能出生，为完全正常的后代（占存活后代1/3）。",
+      "E": "C项胚胎致死流产，一般不会出生。"
+    }
+  },
+  {
+    "id": "A36",
+    "num": 36,
+    "type": "A",
+    "q": "14/21罗伯逊易位染色体携带者产生的配子受精后形成的合子中排除100%流产的类型，则其出生的后代中为患者的概率大约为",
+    "options": {
+      "A": "1/2",
+      "B": "1/3",
+      "C": "1/4",
+      "D": "1",
+      "E": "以上都不对"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "14/21罗伯逊易位再发风险"
+    ],
+    "explanations": {
+      "A": "1/2错误。",
+      "B": "正确。14/21携带者理论产生6种配子，受精后6种合子中3种（21单体、14单体、14三体）100%流产；剩余3种可存活类型分别为1/3正常、1/3携带者、1/3易位型21三体患者，故理论概率为1/3。",
+      "C": "1/4错误。",
+      "D": "1（100%）是21/21同源易位携带者的活产患儿概率。",
+      "E": "B项正确。"
+    }
+  },
+  {
+    "id": "A37",
+    "num": 37,
+    "type": "A",
+    "q": "假设母亲为t(22/21)罗伯逊易位携带者，排除基本上100%流产的胚胎类型，理论上其出生的后代中为患者的概率是",
+    "options": {
+      "A": "1",
+      "B": "1/2",
+      "C": "1/3",
+      "D": "1/4",
+      "E": "1/6"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "非同源罗伯逊易位风险"
+    ],
+    "explanations": {
+      "A": "100%仅见于21/21同源罗伯逊易位。",
+      "B": "1/2错误。",
+      "C": "正确。22号与21号为非同源近端着丝粒染色体，与14/21罗伯逊易位规律完全相同：排除22单体、22三体、21单体3种致死流产型后，存活后代中正常、携带者、21三体患者各占1/3。",
+      "D": "1/4错误。",
+      "E": "1/6是未排除3种流产型前的比例。"
+    }
+  },
+  {
+    "id": "A38",
+    "num": 38,
+    "type": "A",
+    "q": "染色体倒位携带者，主要引起的遗传学效应是",
+    "options": {
+      "A": "身体发育迟缓",
+      "B": "智力低下",
+      "C": "多发畸形",
+      "D": "自发性流产",
+      "E": "先心"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "倒位遗传学效应"
+    ],
+    "explanations": {
+      "A": "倒位携带者本身无明显遗传物质增减，体格发育正常。",
+      "B": "携带者本人智力正常。",
+      "C": "携带者本人无多发畸形。",
+      "D": "正确。倒位携带者减数分裂时形成倒位环，环内交换产生重复/缺失的不平衡配子，受精后大多引起胚胎早期自发性流产（习惯性流产）。",
+      "E": "非主要特征效应。"
+    }
+  },
+  {
+    "id": "A39",
+    "num": 39,
+    "type": "A",
+    "q": "常染色体平衡易位携带者，主要引起的遗传学效应是",
+    "options": {
+      "A": "身体发育迟缓",
+      "B": "智力低下",
+      "C": "多发畸形",
+      "D": "自发性流产",
+      "E": "先天性心脏病"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "平衡易位遗传学效应"
+    ],
+    "explanations": {
+      "A": "平衡易位携带者本人表型正常，无发育迟缓。",
+      "B": "本人智力正常。",
+      "C": "本人无多发畸形。",
+      "D": "正确。相互平衡易位携带者减数分裂形成四射体，18种配子中16种为不平衡配子，受精后绝大多数引起自发性流产（习惯性流产）或死胎。",
+      "E": "非主要效应。"
+    }
+  },
+  {
+    "id": "A40",
+    "num": 40,
+    "type": "A",
+    "q": "常染色体病患者在临床上最常见的表现是",
+    "options": {
+      "A": "多发畸形和身体及智力发育迟缓",
+      "B": "皮纹改变",
+      "C": "自发性流产",
+      "D": "不生育",
+      "E": "以上均不是"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "常染色体病共同临床特征"
+    ],
+    "explanations": {
+      "A": "正确。常染色体携带大量调控生长发育和神经系统的基因，一旦数目或结构异常，最共同、最突出的临床表现为多发先天畸形、体格发育迟缓及不同程度智力低下。",
+      "B": "皮纹改变是辅助特征，不如A项核心普遍。",
+      "C": "自发性流产主要是平衡易位/倒位携带者的生育表现。",
+      "D": "不生育和性发育不全主要是性染色体病的突出表现。",
+      "E": "A项正确。"
+    }
+  },
+  {
+    "id": "A41",
+    "num": 41,
+    "type": "A",
+    "q": "常见的数目异常性染色体病在临床上最主要表现不包括",
+    "options": {
+      "A": "性腺发育不全",
+      "B": "生殖器官发育不全",
+      "C": "第二性征发育不全",
+      "D": "两性畸形",
+      "E": "以上均不对"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "性染色体病临床特征"
+    ],
+    "explanations": {
+      "A": "属于主要表现（如Turner卵巢条索状、Klinefelter睾丸小而硬）。",
+      "B": "属于主要表现（生殖器官幼稚）。",
+      "C": "属于主要表现（第二性征缺如或发育不良）。",
+      "D": "正确（不包括）。常见数目异常性染色体病（45,X、47,XXY、47,XXX、47,XYY）性腺性别单一明确，主要表现为性发育不全与不育；真两性畸形主要见于46,XX/46,XY等异源嵌合体，而非单纯数目异常性染色体病。",
+      "E": "D项符合题意。"
+    }
+  },
+  {
+    "id": "A42",
+    "num": 42,
+    "type": "A",
+    "q": "没有纹心和三叉点的指纹类型是",
+    "options": {
+      "A": "弓形纹",
+      "B": "箕形纹",
+      "C": "双箕斗形纹",
+      "D": "螺旋斗形纹",
+      "E": "同心斗形纹"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "皮纹学",
+      "指纹类型"
+    ],
+    "explanations": {
+      "A": "正确。弓形纹嵴线呈弧形从一侧流向另一侧，既无纹心也无三叉点（0纹心、0三叉点）。",
+      "B": "箕形纹有1个纹心和1个三叉点。",
+      "C": "双箕斗形纹有2个纹心和2个三叉点。",
+      "D": "螺旋斗形纹有1个纹心和2个三叉点。",
+      "E": "同心斗形纹有1个纹心和2个三叉点。"
+    }
+  },
+  {
+    "id": "A43",
+    "num": 43,
+    "type": "A",
+    "q": "有1个纹心和1个三叉点的指纹类型是",
+    "options": {
+      "A": "弓形纹",
+      "B": "箕形纹",
+      "C": "双箕斗形纹",
+      "D": "螺旋斗形纹",
+      "E": "同心斗形纹"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "皮纹学",
+      "指纹类型"
+    ],
+    "explanations": {
+      "A": "弓形纹无纹心、无三叉点。",
+      "B": "正确。箕形纹（尺箕、桡箕）嵴线呈簸箕状折返，有1个纹心和1个三叉点。",
+      "C": "双箕斗形纹有2个纹心和2个三叉点。",
+      "D": "螺旋斗形纹有1个纹心和2个三叉点。",
+      "E": "同心斗形纹有1个纹心和2个三叉点。"
+    }
+  },
+  {
+    "id": "A44",
+    "num": 44,
+    "type": "A",
+    "q": "在常规核型分析下组内染色体也可以相互识别的一组染色体是",
+    "options": {
+      "A": "A组",
+      "B": "B组",
+      "C": "C组",
+      "D": "E组",
+      "E": "F组"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "常规核型分析分组特点"
+    ],
+    "explanations": {
+      "A": "正确。A组包含1、2、3号染色体：1号最大且为中部着丝粒，2号为亚中部着丝粒，3号较1号明显小且为中部着丝粒，三者形态差异鲜明，即使不显带也可一眼区分。",
+      "B": "B组（4、5号）形态极相似，不显带难以区分。",
+      "C": "C组（6~12号+X）数量多且相似，不显带无法区分。",
+      "D": "E组（16~18号）中17与18号不显带较难准确区分。",
+      "E": "F组（19、20号）极相似，不显带无法区分。"
+    }
+  },
+  {
+    "id": "A45",
+    "num": 45,
+    "type": "A",
+    "q": "一条染色体发生两次断裂后，断片颠倒180°后重接，形成",
+    "options": {
+      "A": "缺失",
+      "B": "倒位",
+      "C": "易位",
+      "D": "插入",
+      "E": "重复"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "染色体结构畸变",
+      "倒位"
+    ],
+    "explanations": {
+      "A": "缺失指断裂后的片段丢失。",
+      "B": "正确。一条染色体发生两次断裂，中间断片旋转颠倒180°后在原位重接，称为倒位（分为臂内倒位和臂间倒位）。",
+      "C": "易位涉及两条或以上非同源染色体断裂后片段互换或转移。",
+      "D": "插入需至少三次断裂（一条断两处脱出片段，插入另一条断裂处）。",
+      "E": "重复指某染色体片段多出一份。"
+    }
+  },
+  {
+    "id": "B46",
+    "num": 46,
+    "type": "A",
+    "subType": "B",
+    "q": "（46~50题共用备选答案）用于观察染色体着丝粒结构的显带技术是",
+    "options": {
+      "A": "G显带",
+      "B": "C显带",
+      "C": "N显带",
+      "D": "T显带",
+      "E": "R显带"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "显带技术",
+      "C显带"
+    ],
+    "explanations": {
+      "A": "G显带用于整体染色体识别与畸变分析。",
+      "B": "正确。C显带（C来自Centromere着丝粒）专门显示着丝粒区及Y长臂远端的结构异染色质。",
+      "C": "N显带专门显示核仁组织区（NOR，位于D/G组随体柄处）。",
+      "D": "T显带专门显示端粒（Telomere）。",
+      "E": "R显带为反带（Reverse banding）。"
+    }
+  },
+  {
+    "id": "B47",
+    "num": 47,
+    "type": "A",
+    "subType": "B",
+    "q": "（46~50题共用备选答案）用于观察染色体端粒结构的显带技术是",
+    "options": {
+      "A": "G显带",
+      "B": "C显带",
+      "C": "N显带",
+      "D": "T显带",
+      "E": "R显带"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "显带技术",
+      "T显带"
+    ],
+    "explanations": {
+      "A": "G显带用于常规全身显带。",
+      "B": "C显带观察着丝粒。",
+      "C": "N显带观察核仁组织区/随体。",
+      "D": "正确。T显带（T来自Telomere端粒）特异显示染色体末端端粒结构。",
+      "E": "R显带为反带。"
+    }
+  },
+  {
+    "id": "B48",
+    "num": 48,
+    "type": "A",
+    "subType": "B",
+    "q": "（46~50题共用备选答案）用于观察染色体随体结构的显带技术是",
+    "options": {
+      "A": "G显带",
+      "B": "C显带",
+      "C": "N显带",
+      "D": "T显带",
+      "E": "R显带"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "显带技术",
+      "N显带"
+    ],
+    "explanations": {
+      "A": "G显带不特异针对随体区。",
+      "B": "C显带观察着丝粒。",
+      "C": "正确。N显带（核仁组织区显带/银染）专门显示D组和G组近端着丝粒染色体随体柄处的核仁组织区（NOR）。",
+      "D": "T显带观察端粒。",
+      "E": "R显带为反带。"
+    }
+  },
+  {
+    "id": "B49",
+    "num": 49,
+    "type": "A",
+    "subType": "B",
+    "q": "（46~50题共用备选答案）用于准确识别染色体及其结构畸变的显带技术是",
+    "options": {
+      "A": "G显带",
+      "B": "C显带",
+      "C": "N显带",
+      "D": "T显带",
+      "E": "R显带"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "G显带应用"
+    ],
+    "explanations": {
+      "A": "正确。G显带是临床最常用、最标准的用于准确识别每条染色体及检出结构畸变的显带技术。",
+      "B": "C显带仅显着丝粒。",
+      "C": "N显带仅显核仁组织区。",
+      "D": "T显带仅显端粒。",
+      "E": "R显带常作G显带的辅助补充。"
+    }
+  },
+  {
+    "id": "B50",
+    "num": 50,
+    "type": "A",
+    "subType": "B",
+    "q": "（46~50题共用备选答案）称为反带的显带技术是",
+    "options": {
+      "A": "G显带",
+      "B": "C显带",
+      "C": "N显带",
+      "D": "T显带",
+      "E": "R显带"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "R显带"
+    ],
+    "explanations": {
+      "A": "G显带是正带标准参照。",
+      "B": "C显带是着丝粒带。",
+      "C": "N显带是核仁组织区带。",
+      "D": "T显带是端粒带。",
+      "E": "正确。R显带（Reverse banding）深浅带纹分布恰好与G显带相反，故称反带。"
+    }
+  },
+  {
+    "id": "B51",
+    "num": 51,
+    "type": "A",
+    "subType": "B",
+    "q": "（51~57题共用备选答案）人类A组染色体属于",
+    "options": {
+      "A": "中部着丝粒染色体",
+      "B": "亚中部着丝粒染色体",
+      "C": "全部有随体的近端着丝粒染色体",
+      "D": "个别无随体的近端着丝粒染色体",
+      "E": "具有A和B两种"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "丹佛体制A-G组形态"
+    ],
+    "explanations": {
+      "A": "仅1、3号为中部着丝粒，2号是亚中部着丝粒。",
+      "B": "仅2号为亚中部着丝粒。",
+      "C": "这是D组特征。",
+      "D": "这是G组特征（Y无随体）。",
+      "E": "正确。A组包含1、3号（中部着丝粒）和2号（亚中部着丝粒），故兼有A和B两种。"
+    }
+  },
+  {
+    "id": "B52",
+    "num": 52,
+    "type": "A",
+    "subType": "B",
+    "q": "（51~57题共用备选答案）人类B组染色体属于",
+    "options": {
+      "A": "中部着丝粒染色体",
+      "B": "亚中部着丝粒染色体",
+      "C": "全部有随体的近端着丝粒染色体",
+      "D": "个别无随体的近端着丝粒染色体",
+      "E": "具有A和B两种"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "丹佛体制B组"
+    ],
+    "explanations": {
+      "A": "B组无中部着丝粒染色体。",
+      "B": "正确。B组（4、5号）全部为大型亚中部着丝粒染色体。",
+      "C": "近端着丝粒为D/G组。",
+      "D": "近端着丝粒为D/G组。",
+      "E": "B组仅有亚中部着丝粒一种。"
+    }
+  },
+  {
+    "id": "B53",
+    "num": 53,
+    "type": "A",
+    "subType": "B",
+    "q": "（51~57题共用备选答案）人类C组染色体属于",
+    "options": {
+      "A": "中部着丝粒染色体",
+      "B": "亚中部着丝粒染色体",
+      "C": "全部有随体的近端着丝粒染色体",
+      "D": "个别无随体的近端着丝粒染色体",
+      "E": "具有A和B两种"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "丹佛体制C组"
+    ],
+    "explanations": {
+      "A": "C组不是中部着丝粒。",
+      "B": "正确。C组（6~12号及X染色体）全部为中等大小亚中部着丝粒染色体。",
+      "C": "D组特征。",
+      "D": "G组特征。",
+      "E": "C组全为亚中部着丝粒。"
+    }
+  },
+  {
+    "id": "B54",
+    "num": 54,
+    "type": "A",
+    "subType": "B",
+    "q": "（51~57题共用备选答案）人类D组染色体属于",
+    "options": {
+      "A": "中部着丝粒染色体",
+      "B": "亚中部着丝粒染色体",
+      "C": "全部有随体的近端着丝粒染色体",
+      "D": "个别无随体的近端着丝粒染色体",
+      "E": "具有A和B两种"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "丹佛体制D组"
+    ],
+    "explanations": {
+      "A": "非中部着丝粒。",
+      "B": "非亚中部着丝粒。",
+      "C": "正确。D组（13、14、15号）全部为中等大小且均有随体的近端着丝粒染色体。",
+      "D": "那是G组（含无随体的Y染色体）。",
+      "E": "非A和B。"
+    }
+  },
+  {
+    "id": "B55",
+    "num": 55,
+    "type": "A",
+    "subType": "B",
+    "q": "（51~57题共用备选答案）人类E组染色体属于",
+    "options": {
+      "A": "中部着丝粒染色体",
+      "B": "亚中部着丝粒染色体",
+      "C": "全部有随体的近端着丝粒染色体",
+      "D": "个别无随体的近端着丝粒染色体",
+      "E": "具有A和B两种"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "丹佛体制E组"
+    ],
+    "explanations": {
+      "A": "仅16号为中部着丝粒。",
+      "B": "17、18号为亚中部着丝粒。",
+      "C": "D组特征。",
+      "D": "G组特征。",
+      "E": "正确。E组包含16号（中部着丝粒）以及17、18号（亚中部着丝粒），与A组一样兼有A和B两种。"
+    }
+  },
+  {
+    "id": "B56",
+    "num": 56,
+    "type": "A",
+    "subType": "B",
+    "q": "（51~57题共用备选答案）人类F组染色体属于",
+    "options": {
+      "A": "中部着丝粒染色体",
+      "B": "亚中部着丝粒染色体",
+      "C": "全部有随体的近端着丝粒染色体",
+      "D": "个别无随体的近端着丝粒染色体",
+      "E": "具有A和B两种"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "丹佛体制F组"
+    ],
+    "explanations": {
+      "A": "正确。F组（19、20号）全部为小型中部着丝粒染色体。",
+      "B": "非亚中部着丝粒。",
+      "C": "非近端着丝粒。",
+      "D": "非近端着丝粒。",
+      "E": "F组只有中部着丝粒一种。"
+    }
+  },
+  {
+    "id": "B57",
+    "num": 57,
+    "type": "A",
+    "subType": "B",
+    "q": "（51~57题共用备选答案）人类G组染色体属于",
+    "options": {
+      "A": "中部着丝粒染色体",
+      "B": "亚中部着丝粒染色体",
+      "C": "全部有随体的近端着丝粒染色体",
+      "D": "个别无随体的近端着丝粒染色体",
+      "E": "具有A和B两种"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "丹佛体制G组"
+    ],
+    "explanations": {
+      "A": "非中部着丝粒。",
+      "B": "非亚中部着丝粒。",
+      "C": "21、22号有随体，但同属G组的Y染色体没有随体。",
+      "D": "正确。G组包括21、22号（有随体）和Y染色体（无随体），故为个别无随体的近端着丝粒染色体。",
+      "E": "非A和B。"
+    }
+  },
+  {
+    "id": "B58",
+    "num": 58,
+    "type": "A",
+    "subType": "B",
+    "q": "（58~62题共用备选答案）46,XX属于",
+    "options": {
+      "A": "单倍体",
+      "B": "二倍体",
+      "C": "三倍体",
+      "D": "嵌合体",
+      "E": "非整倍体"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "染色体倍性概念"
+    ],
+    "explanations": {
+      "A": "单倍体为23条。",
+      "B": "正确。46,XX为正常女性体细胞核型，含2个染色体组（2n=46），属二倍体。",
+      "C": "三倍体为69条。",
+      "D": "嵌合体含斜杠分隔的两种及以上核型。",
+      "E": "46条为正常整倍体。"
+    }
+  },
+  {
+    "id": "B59",
+    "num": 59,
+    "type": "A",
+    "subType": "B",
+    "q": "（58~62题共用备选答案）23,X属于",
+    "options": {
+      "A": "单倍体",
+      "B": "二倍体",
+      "C": "三倍体",
+      "D": "嵌合体",
+      "E": "非整倍体"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "单倍体"
+    ],
+    "explanations": {
+      "A": "正确。23,X仅含1个染色体组（n=23），是正常配子的单倍体核型。",
+      "B": "二倍体为46条。",
+      "C": "三倍体为69条。",
+      "D": "非嵌合体。",
+      "E": "23为1倍整倍体。"
+    }
+  },
+  {
+    "id": "B60",
+    "num": 60,
+    "type": "A",
+    "subType": "B",
+    "q": "（58~62题共用备选答案）45,X/46,XX属于",
+    "options": {
+      "A": "单倍体",
+      "B": "二倍体",
+      "C": "三倍体",
+      "D": "嵌合体",
+      "E": "非整倍体"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "嵌合体"
+    ],
+    "explanations": {
+      "A": "非单倍体。",
+      "B": "含异常45,X细胞系，非单纯二倍体。",
+      "C": "非三倍体。",
+      "D": "正确。斜杠「/」表示同一个体内存在45,X与46,XX两种不同核型细胞系，属于嵌合体（嵌合型Turner综合征）。",
+      "E": "特指含双细胞系的结构名称为嵌合体。"
+    }
+  },
+  {
+    "id": "B61",
+    "num": 61,
+    "type": "A",
+    "subType": "B",
+    "q": "（58~62题共用备选答案）45,X属于",
+    "options": {
+      "A": "单倍体",
+      "B": "二倍体",
+      "C": "三倍体",
+      "D": "嵌合体",
+      "E": "非整倍体"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "非整倍体",
+      "单体型"
+    ],
+    "explanations": {
+      "A": "非单倍体（23条）。",
+      "B": "少了一条X，非二倍体。",
+      "C": "非三倍体。",
+      "D": "仅一种细胞系，非嵌合体。",
+      "E": "正确。45,X为2n-1（缺失整条X染色体的单体型），不是n=23的整倍数，属于非整倍体。"
+    }
+  },
+  {
+    "id": "B62",
+    "num": 62,
+    "type": "A",
+    "subType": "B",
+    "q": "（58~62题共用备选答案）69,XXX属于",
+    "options": {
+      "A": "单倍体",
+      "B": "二倍体",
+      "C": "三倍体",
+      "D": "嵌合体",
+      "E": "非整倍体"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "三倍体",
+      "整倍体异常"
+    ],
+    "explanations": {
+      "A": "单倍体为23条。",
+      "B": "二倍体为46条。",
+      "C": "正确。69 = 3 × 23（3n），含有三个完整染色体组，属于三倍体（整倍体异常，多见于自然流产胚胎）。",
+      "D": "非嵌合体。",
+      "E": "69是23的整数倍，属于整倍体改变中的多倍体，不是非整倍体。"
+    }
+  },
+  {
+    "id": "B63",
+    "num": 63,
+    "type": "A",
+    "subType": "B",
+    "q": "（63~67题共用备选答案）嵌合型21三体核型是",
+    "options": {
+      "A": "47,XX,+21",
+      "B": "46,XX/47,XX,+21",
+      "C": "46,XX,-14,+t(14q,21q)",
+      "D": "45,XX,-14,-21,+t(14q,21q)",
+      "E": "45,XX,-21,-21,+t(21q,21q)"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "21三体核型鉴别"
+    ],
+    "explanations": {
+      "A": "完全型（游离型）21三体核型。",
+      "B": "正确。斜杠表示正常46,XX与47,XX,+21两种细胞系嵌合共存。",
+      "C": "14/21易位型21三体患者核型。",
+      "D": "14/21罗伯逊易位平衡携带者核型。",
+      "E": "21/21罗伯逊易位平衡携带者核型。"
+    }
+  },
+  {
+    "id": "B64",
+    "num": 64,
+    "type": "A",
+    "subType": "B",
+    "q": "（63~67题共用备选答案）完全型21三体核型是",
+    "options": {
+      "A": "47,XX,+21",
+      "B": "46,XX/47,XX,+21",
+      "C": "46,XX,-14,+t(14q,21q)",
+      "D": "45,XX,-14,-21,+t(14q,21q)",
+      "E": "45,XX,-21,-21,+t(21q,21q)"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "21三体核型鉴别"
+    ],
+    "explanations": {
+      "A": "正确。完全型（游离型）21三体细胞含47条染色体，多出一条游离21号染色体。",
+      "B": "嵌合型。",
+      "C": "易位型患者。",
+      "D": "14/21易位携带者。",
+      "E": "21/21易位携带者。"
+    }
+  },
+  {
+    "id": "B65",
+    "num": 65,
+    "type": "A",
+    "subType": "B",
+    "q": "（63~67题共用备选答案）易位型21三体核型是",
+    "options": {
+      "A": "47,XX,+21",
+      "B": "46,XX/47,XX,+21",
+      "C": "46,XX,-14,+t(14q,21q)",
+      "D": "45,XX,-14,-21,+t(14q,21q)",
+      "E": "45,XX,-21,-21,+t(21q,21q)"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "21三体核型鉴别"
+    ],
+    "explanations": {
+      "A": "完全型。",
+      "B": "嵌合型。",
+      "C": "正确。染色体总数46条，但其中多出的1条21号长臂易位融合在14号上，实际含3份21q，为易位型21三体患者。",
+      "D": "45条，仅含2份21q，为携带者。",
+      "E": "45条，仅含2份21q，为携带者。"
+    }
+  },
+  {
+    "id": "B66",
+    "num": 66,
+    "type": "A",
+    "subType": "B",
+    "q": "（63~67题共用备选答案）出生的后代个体全部为患者的易位型21三体携带者的核型是",
+    "options": {
+      "A": "47,XX,+21",
+      "B": "46,XX/47,XX,+21",
+      "C": "46,XX,-14,+t(14q,21q)",
+      "D": "45,XX,-14,-21,+t(14q,21q)",
+      "E": "45,XX,-21,-21,+t(21q,21q)"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "21/21易位携带者"
+    ],
+    "explanations": {
+      "A": "完全型患者。",
+      "B": "嵌合型患者。",
+      "C": "易位型患者。",
+      "D": "14/21携带者，存活后代中1/3为患者。",
+      "E": "正确。21/21同源罗伯逊易位携带者存活后代100%为21三体患者（另一半21单体流产）。"
+    }
+  },
+  {
+    "id": "B67",
+    "num": 67,
+    "type": "A",
+    "subType": "B",
+    "q": "（63~67题共用备选答案）出生的后代个体1/3为患者的易位型21三体携带者的核型是",
+    "options": {
+      "A": "47,XX,+21",
+      "B": "46,XX/47,XX,+21",
+      "C": "46,XX,-14,+t(14q,21q)",
+      "D": "45,XX,-14,-21,+t(14q,21q)",
+      "E": "45,XX,-21,-21,+t(21q,21q)"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "14/21易位携带者"
+    ],
+    "explanations": {
+      "A": "完全型患者。",
+      "B": "嵌合型患者。",
+      "C": "易位型患者。",
+      "D": "正确。14/21非同源罗伯逊易位携带者，排除3种流产型后，存活后代中1/3正常、1/3携带者、1/3为患者。",
+      "E": "21/21携带者活产后代100%为患者。"
+    }
+  },
+  {
+    "id": "B68",
+    "num": 68,
+    "type": "A",
+    "subType": "B",
+    "q": "（68~72题共用备选答案）核型45,X性染色质检测呈",
+    "options": {
+      "A": "X染色质阳性+",
+      "B": "Y染色质阳性+",
+      "C": "X染色质阳性++",
+      "D": "X染色质阳性+，Y染色质阳性+",
+      "E": "X染色质阴性"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "性染色质计算规律"
+    ],
+    "explanations": {
+      "A": "需2条X才呈1个X染色质阳性。",
+      "B": "无Y染色体。",
+      "C": "需3条X才呈2个X染色质阳性。",
+      "D": "既无多余X也无Y。",
+      "E": "正确。口诀：X染色质数目 = X染色体数 - 1；Y染色质数目 = Y染色体数。45,X只有1条X（1-1=0）且无Y，故X染色质阴性。"
+    }
+  },
+  {
+    "id": "B69",
+    "num": 69,
+    "type": "A",
+    "subType": "B",
+    "q": "（68~72题共用备选答案）核型46,XX性染色质检测呈",
+    "options": {
+      "A": "X染色质阳性+",
+      "B": "Y染色质阳性+",
+      "C": "X染色质阳性++",
+      "D": "X染色质阳性+，Y染色质阳性+",
+      "E": "X染色质阴性"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "性染色质计算规律"
+    ],
+    "explanations": {
+      "A": "正确。46,XX有2条X（2-1=1），故有1个X染色质（阳性+），无Y染色质。",
+      "B": "无Y染色体。",
+      "C": "只有1个X染色质，非2个。",
+      "D": "无Y染色体。",
+      "E": "错误，该核型X染色质呈阳性。"
+    }
+  },
+  {
+    "id": "B70",
+    "num": 70,
+    "type": "A",
+    "subType": "B",
+    "q": "（68~72题共用备选答案）核型46,XY性染色质检测呈",
+    "options": {
+      "A": "X染色质阳性+",
+      "B": "Y染色质阳性+",
+      "C": "X染色质阳性++",
+      "D": "X染色质阳性+，Y染色质阳性+",
+      "E": "X染色质阴性"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "性染色质计算规律"
+    ],
+    "explanations": {
+      "A": "仅1条X（1-1=0），X染色质阴性。",
+      "B": "正确。46,XY有1条X（X染色质阴性）和1条Y（Y染色质阳性+）。",
+      "C": "无X染色质。",
+      "D": "X染色质阴性。",
+      "E": "46,XY与45,X相比多了Y染色质阳性+，故B最准确。"
+    }
+  },
+  {
+    "id": "B71",
+    "num": 71,
+    "type": "A",
+    "subType": "B",
+    "q": "（68~72题共用备选答案）核型47,XXY性染色质检测呈",
+    "options": {
+      "A": "X染色质阳性+",
+      "B": "Y染色质阳性+",
+      "C": "X染色质阳性++",
+      "D": "X染色质阳性+，Y染色质阳性+",
+      "E": "X染色质阴性"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "性染色质计算规律",
+      "克氏综合征"
+    ],
+    "explanations": {
+      "A": "漏了Y染色质阳性。",
+      "B": "漏了X染色质阳性。",
+      "C": "只有2条X，故X染色质只有1个(+)。",
+      "D": "正确。47,XXY有2条X（2-1=1个X染色质+）和1条Y（1个Y染色质+），故二者皆为阳性+。",
+      "E": "错误，该核型X染色质呈阳性。"
+    }
+  },
+  {
+    "id": "B72",
+    "num": 72,
+    "type": "A",
+    "subType": "B",
+    "q": "（68~72题共用备选答案）核型47,XXX性染色质检测呈",
+    "options": {
+      "A": "X染色质阳性+",
+      "B": "Y染色质阳性+",
+      "C": "X染色质阳性++",
+      "D": "X染色质阳性+，Y染色质阳性+",
+      "E": "X染色质阴性"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "性染色质计算规律",
+      "多X综合征"
+    ],
+    "explanations": {
+      "A": "少算了1个X染色质。",
+      "B": "无Y染色体。",
+      "C": "正确。47,XXX有3条X（3-1=2个X染色质），故呈X染色质阳性++。",
+      "D": "无Y染色体。",
+      "E": "错误，该核型X染色质呈阳性。"
+    }
+  },
+  {
+    "id": "X73",
+    "num": 73,
+    "type": "X",
+    "q": "国际命名体制规定普通G显带的带纹命名由（）组成",
+    "options": {
+      "A": "染色体序号",
+      "B": "臂的符号",
+      "C": "区号",
+      "D": "带号",
+      "E": "亚带号"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "topics": [
+      "ISCN命名规则"
+    ],
+    "explanations": {
+      "A": "正确，第1位符号。",
+      "B": "正确，第2位符号（p或q）。",
+      "C": "正确，第3位符号。",
+      "D": "正确，第4位符号。",
+      "E": "错误。亚带号仅用于高分辨显带，普通G显带不含亚带号。"
+    }
+  },
+  {
+    "id": "X74",
+    "num": 74,
+    "type": "X",
+    "q": "Turner综合征患者身高可以正常的核型是",
+    "options": {
+      "A": "45,X",
+      "B": "46,X,del(Xq)",
+      "C": "46,X,i(Xp)",
+      "D": "46,X,i(Xq)",
+      "E": "45,X/46,XX"
+    },
+    "ans": [
+      "B",
+      "C"
+    ],
+    "topics": [
+      "Turner综合征",
+      "Xp与Xq功能"
+    ],
+    "explanations": {
+      "A": "错误。缺少整条X（缺Xp），身材矮小。",
+      "B": "正确。46,X,del(Xq)只缺失了长臂，保留了完整的两条短臂（Xp含身高基因SHOX），故身高可正常。",
+      "C": "正确。46,X,i(Xp)为短臂等臂染色体，含3条Xp，身高可正常。",
+      "D": "错误。46,X,i(Xq)缺少一条Xp，身材矮小。",
+      "E": "错误。嵌合型缺乏稳定完整Xp，一般仍偏矮。"
+    }
+  },
+  {
+    "id": "X75",
+    "num": 75,
+    "type": "X",
+    "q": "通常表型正常而主要表现自发性流产效应的染色体异常个体包括",
+    "options": {
+      "A": "存在臂内倒位染色体的个体",
+      "B": "存在臂间倒位染色体的个体",
+      "C": "存在等臂染色体的个体",
+      "D": "存在罗伯逊易位染色体的个体",
+      "E": "存在相互易位染色体的个体"
+    },
+    "ans": [
+      "A",
+      "B",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "平衡结构畸变遗传效应"
+    ],
+    "explanations": {
+      "A": "正确。臂内倒位携带者遗传物质平衡，表型正常但易发生自发流产。",
+      "B": "正确。臂间倒位携带者同理。",
+      "C": "错误。等臂染色体缺失一整条臂并重复另一条臂，属不平衡畸变，本人直接患病而非表型正常。",
+      "D": "正确。罗伯逊易位携带者表型正常，生育易流产或生畸形儿。",
+      "E": "正确。相互平衡易位携带者表型正常，主要引起习惯性流产。"
+    }
+  },
+  {
+    "id": "X76",
+    "num": 76,
+    "type": "X",
+    "q": "先天愚型患者的核型包括",
+    "options": {
+      "A": "46,XX,+21（原书笔误，标准应为47,XX,+21）",
+      "B": "46,XX/47,XX,+21",
+      "C": "46,XX,-14,+t(14q,21q)",
+      "D": "46,XX,-21,+t(21q,21q)",
+      "E": "46,XX,-21,+t(14q,21q)"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "topics": [
+      "先天愚型核型"
+    ],
+    "textbookNote": "注：原书A项印刷笔误写成了 46,XX,+21（标准完全型21三体应为 47,XX,+21），原书标答将 A 计入正确项（ABCD）。",
+    "explanations": {
+      "A": "正确（原书标答，系47,XX,+21的印刷笔误，代表完全型21三体）。",
+      "B": "正确。嵌合型21三体患者核型。",
+      "C": "正确。14/21易位型21三体患者核型（含3份21q）。",
+      "D": "正确。21/21易位型21三体患者核型（含3份21q）。",
+      "E": "错误。46,XX,-21,+t(14q,21q)实际含3份14q和2份21q，是14三体（胚胎致死），不是先天愚型。"
+    }
+  },
+  {
+    "id": "X77",
+    "num": 77,
+    "type": "X",
+    "q": "染色体整倍体异常（主要指多倍体）的形成机制包括",
+    "options": {
+      "A": "双雄受精",
+      "B": "双雌受精",
+      "C": "核内复制（或内分裂）",
+      "D": "减数分裂时染色体不分离或丢失",
+      "E": "卵裂时染色体不分离或丢失"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C"
+    ],
+    "topics": [
+      "多倍体形成机制"
+    ],
+    "explanations": {
+      "A": "正确。两个精子同时与一个卵子受精（双雄受精）形成三倍体（3n=69）。",
+      "B": "正确。一个未减数二倍体卵子与正常精子受精（双雌受精）形成三倍体（3n=69）。",
+      "C": "正确。DNA复制两次而细胞只分裂一次（核内复制/核内有丝分裂）可形成四倍体（4n=92）。",
+      "D": "错误。减数分裂个别染色体不分离或丢失形成的是「非整倍体」（三体或单体），非整倍体异常。",
+      "E": "错误。卵裂时染色体不分离或丢失形成的是「嵌合体」（非整倍体嵌合）。"
+    }
+  },
+  {
+    "id": "X78",
+    "num": 78,
+    "type": "X",
+    "q": "有1个纹心和2个三叉点的指纹类型包括",
+    "options": {
+      "A": "弓形纹",
+      "B": "箕形纹",
+      "C": "同心斗形纹",
+      "D": "螺旋斗形纹",
+      "E": "双箕斗形纹"
+    },
+    "ans": [
+      "C",
+      "D"
+    ],
+    "topics": [
+      "皮纹学",
+      "斗形纹分类"
+    ],
+    "explanations": {
+      "A": "错误。弓形纹0纹心、0三叉点。",
+      "B": "错误。箕形纹1纹心、1三叉点。",
+      "C": "正确。同心斗形纹有1个纹心和2个三叉点。",
+      "D": "正确。螺旋斗形纹有1个纹心和2个三叉点。",
+      "E": "错误。双箕斗形纹有2个纹心和2个三叉点。"
+    }
+  },
+  {
+    "id": "TF1",
+    "num": 79,
+    "type": "A",
+    "subType": "TF",
+    "q": "【判断题】近端着丝粒染色体都有随体。",
+    "options": {
+      "A": "正确（T）",
+      "B": "错误（F）"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "随体",
+      "Y染色体"
+    ],
+    "explanations": {
+      "A": "错误。漏掉了Y染色体这个例外。",
+      "B": "正确（该说法错误）。人类D组（13~15）和G组（21、22）常染色体有随体，但同属近端着丝粒染色体的Y染色体没有随体。"
+    }
+  },
+  {
+    "id": "TF2",
+    "num": 80,
+    "type": "A",
+    "subType": "TF",
+    "q": "【判断题】目前实验室诊断染色体遗传病主要采用常规核型分析。",
+    "options": {
+      "A": "正确（T）",
+      "B": "错误（F）"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "显带核型分析"
+    ],
+    "explanations": {
+      "A": "错误。常规非显带核型无法精确区分组内染色体及结构畸变。",
+      "B": "正确（该说法错误）。目前实验室诊断染色体病主要采用「G显带核型分析」（显带核型分析），而不是常规非显带核型分析。"
+    }
+  },
+  {
+    "id": "TF3",
+    "num": 81,
+    "type": "A",
+    "subType": "TF",
+    "q": "【判断题】Turner综合征患者身高都表现为矮小。",
+    "options": {
+      "A": "正确（T）",
+      "B": "错误（F）"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "Turner综合征"
+    ],
+    "explanations": {
+      "A": "错误。并非所有核型的Turner综合征患者都矮小。",
+      "B": "正确（该说法错误）。核型为46,X,del(Xq)或46,X,i(Xp)的Turner综合征患者因保留了完整的X短臂（Xp），其身高可以正常。"
+    }
+  },
+  {
+    "id": "TF4",
+    "num": 82,
+    "type": "A",
+    "subType": "TF",
+    "q": "【判断题】有通贯手的个体都存在染色体异常。",
+    "options": {
+      "A": "正确（T）",
+      "B": "错误（F）"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "皮纹学",
+      "通贯手"
+    ],
+    "explanations": {
+      "A": "错误。正常人群中也有约2%~5%的人天生有通贯手（断掌）。",
+      "B": "正确（该说法错误）。通贯手在正常人中也可出现，不能仅凭通贯手就判定存在染色体异常。"
+    }
+  },
+  {
+    "id": "TF5",
+    "num": 83,
+    "type": "A",
+    "subType": "TF",
+    "q": "【判断题】先天愚型都具有通贯手现象。",
+    "options": {
+      "A": "正确（T）",
+      "B": "错误（F）"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "Down综合征",
+      "通贯手"
+    ],
+    "explanations": {
+      "A": "错误。约50%左右的先天愚型患者有通贯手，并非100%都有。",
+      "B": "正确（该说法错误）。通贯手只是21三体综合征的常见皮纹特征之一，并非所有患者都具备。"
+    }
+  },
+  {
+    "id": "TF6",
+    "num": 84,
+    "type": "A",
+    "subType": "TF",
+    "q": "【判断题】部分三体是一种结构畸变导致的染色体病。",
+    "options": {
+      "A": "正确（T）",
+      "B": "错误（F）"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "部分三体",
+      "结构畸变"
+    ],
+    "explanations": {
+      "A": "正确（T）。部分三体是指某条染色体的局部片段多出一份（由重复、不平衡易位或倒位重组等结构畸变引起），而非整条染色体数目增加。",
+      "B": "错误，该表述符合教材所述规律。"
+    }
+  },
+  {
+    "id": "TF7",
+    "num": 85,
+    "type": "A",
+    "subType": "TF",
+    "q": "【判断题】染色体整倍体异常主要存在于自然流产胚胎。",
+    "options": {
+      "A": "正确（T）",
+      "B": "错误（F）"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "整倍体异常"
+    ],
+    "explanations": {
+      "A": "正确（T）。三倍体（3n=69）和四倍体（4n=92）涉及整组基因剂量严重失衡，绝大多数在妊娠早期即发生自然流产，极少存活出生。",
+      "B": "错误，该表述符合教材所述规律。"
+    }
+  },
+  {
+    "id": "TF8",
+    "num": 86,
+    "type": "A",
+    "subType": "TF",
+    "q": "【判断题】插入易位是染色体出现两次断裂时产生的。",
+    "options": {
+      "A": "正确（T）",
+      "B": "错误（F）"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "插入易位"
+    ],
+    "explanations": {
+      "A": "错误。两次断裂只能形成缺失、倒位或两条各断一次的相互易位。",
+      "B": "正确（该说法错误）。插入易位（转位）至少需要「三次断裂」：一条染色体断裂两次产生中间断片，再插入到另一条（或同一条）染色体的第三个断裂点处。"
+    }
+  },
+  {
+    "id": "TF9",
+    "num": 87,
+    "type": "A",
+    "subType": "TF",
+    "q": "【判断题】平衡易位会导致染色体片段发生增减。",
+    "options": {
+      "A": "正确（T）",
+      "B": "错误（F）"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "平衡易位定义"
+    ],
+    "explanations": {
+      "A": "错误。发生片段增减的是不平衡易位。",
+      "B": "正确（该说法错误）。平衡易位仅有染色体片段位置的改变，没有明显的遗传物质（片段）增减，因此携带者通常表型正常。"
+    }
+  },
+  {
+    "id": "TF10",
+    "num": 88,
+    "type": "A",
+    "subType": "TF",
+    "q": "【判断题】XYY综合征中额外的Y染色体肯定来自父亲精子形成过程中第二次减数分裂时Y染色体不分离。",
+    "options": {
+      "A": "正确（T）",
+      "B": "错误（F）"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "XYY综合征形成机制"
+    ],
+    "explanations": {
+      "A": "正确（T）。只有父亲有Y染色体，且在第一次减数分裂时X与Y分离，只有到「第二次减数分裂」时两条Y姐妹染色单体不分离，才能产生含YY的精子，受精后形成47,XYY。",
+      "B": "错误，该表述符合教材所述规律。"
+    }
+  }
+];
+
+const BLANKS = [
+  "染色体畸变可以分为{{结构畸变}}和{{数目畸变}}两大类。",
+  "造成染色体畸变的主要因素包括{{化学因素}}、{{物理因素}}和{{生物因素}}。",
+  "三倍体形成原因是{{双雄受精}}或者{{双雌受精}}。",
+  "核内复制是指一次细胞分裂时，DNA复制了{{2}}次，细胞分裂{{1}}次。",
+  "三体型的细胞中含有{{47}}条染色体。",
+  "染色体不分离可以发生在{{有丝分裂}}过程中，也可以发生在{{减数分裂}}过程中。",
+  "发生在染色体同一臂内的倒位称为{{臂内}}倒位。",
+  "Down综合征包括{{游离型}}、{{易位型}}和{{嵌合型}}三种遗传学类型。",
+  "根据ISCN标准，2q32表示{{第2号染色体}}{{长臂}}{{3区}}{{2带}}。",
+  "等臂染色体一般是由{{着丝粒分裂}}异常造成的。"
+];
+
+const TERMS = [
+  {
+    "t": "核型（karyotype）",
+    "a": "一个体细胞中的所有染色体按其大小、形态等特点有规律依次排列而成的图像。"
+  },
+  {
+    "t": "核型分析（karyotype analysis）",
+    "a": "将待测细胞的全套染色体按照染色体数目、形态特征进行分析，确定其是否与正常核型完全一致的过程。"
+  },
+  {
+    "t": "常规核型分析",
+    "a": "根据国际Denver（丹佛）体制（ISCN）将人类体细胞分裂中期的46条染色体按其相对长度（大小）和着丝粒位置分为23对，包括7个组（A~G组），其中22对常染色体依次编为1~22号，另1对X和Y染色体随性别而异，46,XX代表正常女性，46,XY代表正常男性。"
+  },
+  {
+    "t": "显带核型分析",
+    "a": "用特殊的染色方法使染色体臂上显示出一条条明暗交替或深浅交替的横纹（带）的核型分析方法。"
+  },
+  {
+    "t": "带型（banding pattern）",
+    "a": "是指应用显带技术将人类24种染色体（22种常染色体、X和Y染色体）显示出的各自特异的带纹。"
+  },
+  {
+    "t": "染色体组（chromosome set）",
+    "a": "人类正常的生殖细胞即精子或卵子所含的全套染色体（23条）称为一个染色体组。"
+  },
+  {
+    "t": "单倍体（haploid）",
+    "a": "含有一个染色体组的细胞或个体，如人类配子细胞（精子或卵子，n=23）。"
+  },
+  {
+    "t": "多倍体（polyploid）",
+    "a": "含有三个及其以上染色体组的细胞或个体（如三倍体3n=69、四倍体4n=92）。"
+  },
+  {
+    "t": "单体型（monosomy）",
+    "a": "某对染色体缺失一条（2n-1），导致细胞染色体数目为45，即构成单体型。"
+  },
+  {
+    "t": "三体型（trisomy）",
+    "a": "某对染色体增加了一条（2n+1），导致细胞染色体数目为47，即构成三体型。"
+  },
+  {
+    "t": "多体型（polysomy）",
+    "a": "三体型以上的非整倍体统称为多体型，常见于性染色体中（如48,XXXX）。"
+  },
+  {
+    "t": "嵌合体（mosaic）",
+    "a": "体内同时存在两种或两种以上不同核型细胞系的个体。"
+  },
+  {
+    "t": "同源嵌合体（homologous mosaic）",
+    "a": "体内不同核型的细胞系起源于同一受精卵的个体。"
+  },
+  {
+    "t": "异源嵌合体（allogeneic mosaic）",
+    "a": "体内不同核型的细胞系起源于2个或以上受精卵的个体（如形成真两性畸形）。"
+  },
+  {
+    "t": "衍生染色体（derivative chromosome）",
+    "a": "染色体断裂后形成的新畸变染色体。"
+  },
+  {
+    "t": "等臂染色体（isochromosome）",
+    "a": "由于细胞分裂中期时着丝粒横裂，形成两条只由长臂组成或只由短臂组成的染色体，两个臂在形态和遗传结构上完全相同。"
+  },
+  {
+    "t": "倒位（inversion）",
+    "a": "染色体发生两次断裂，断片颠倒180°在原位重接的畸变类型。"
+  },
+  {
+    "t": "易位（translocation）",
+    "a": "两条或两条以上染色体发生断裂，交换或转移片段位置重接的畸变类型。"
+  },
+  {
+    "t": "相互易位（reciprocal translocation）",
+    "a": "两条非同源染色体断裂相互交换片段的易位。"
+  },
+  {
+    "t": "罗伯逊易位（Robertsonian translocation）",
+    "a": "两条近端着丝粒染色体分别在着丝粒断裂丢失短臂后，剩余两个长臂通过着丝粒融合连接的易位。"
+  },
+  {
+    "t": "平衡易位（balanced translocation）",
+    "a": "仅有位置的改变而没有明显的染色体片段增减，通常不会引起明显表型效应的易位。"
+  },
+  {
+    "t": "平衡易位携带者（balanced translocation carrier）",
+    "a": "具有平衡易位染色体但表型正常的个体。"
+  },
+  {
+    "t": "缺失（deletion）",
+    "a": "指染色体断片的丢失，造成染色体内遗传物质的部分丢失。"
+  }
+];
+
+const ESSAYS = [
+  {
+    "q": "根据染色体的改变，先天愚型可分为几种遗传类型？不同类型形成的机制及再发风险是什么？",
+    "a": "分为以下三种类型：\n1. 完全型（游离型，47,+21）：占95%，发病机制主要是减数分裂时21号染色体不分离；发病率随母亲年龄增高而增大，再发风险低（约1%）。\n2. 嵌合型（46/47,+21）：占2%~4%，发病机制是胚胎早期卵裂时21号染色体不分离，再发风险低。\n3. 易位型（如46,-14,+t(14q21q)或46,-21,+t(21q21q)）：占约4%~5%，增加的一条21号染色体与D组/G组染色体发生罗伯逊易位，亲代常为平衡易位携带者，再发风险高（14/21携带者理论活产患儿风险1/3；21/21携带者活产患儿风险100%）。"
+  },
+  {
+    "q": "一对表型正常的夫妻生育了一个先天愚型的孩子，应该如何处理和解决他们的遗传咨询？",
+    "a": "1. 首先了解家族史，询问家族中是否有人患有先天愚型；\n2. 对患儿进行临床诊断和染色体核型分析（若症状较轻考虑嵌合型，亦须核型确诊）；\n3. 根据患儿及双亲核型进行再发风险估计并提出生育建议：\n① 若为47,+21（完全型），由减数分裂不分离所致，再发风险低，可以再生育（孕期做产前诊断）；\n② 若为46/47,+21（嵌合型），由早期卵裂不分离所致，再发风险低，可以再生育；\n③ 若为14/21或22/21易位型，需检查双亲核型；若一方为平衡易位携带者，再育正常儿概率为1/3，需严格产前诊断或辅助生殖；若为21/21易位且双亲一方为携带者，则活产后代100%为患儿，建议不自然生育。"
+  },
+  {
+    "q": "染色体畸变的遗传学效应有哪些？",
+    "a": "1. 表现自然流产（习惯性流产）的效应：主要见于平衡衍生染色体的结构畸变携带者（如倒位携带者、平衡易位携带者），其本人表型正常，但减数分裂易产生不平衡配子致胚胎流产。\n2. 表现先天缺陷或染色体病的效应：主要见于染色体数目异常形成的单体型和三体型，以及不平衡结构畸变（缺失、重复、等臂染色体等）形成的部分单体型和部分三体型，导致多发畸形、智力与体格发育迟缓或性发育异常。"
+  },
+  {
+    "q": "倒位染色体携带者为什么会出现习惯性流产的现象？",
+    "a": "倒位发生时一般没有遗传物质的丢失，故倒位携带者本人通常无表型改变。但在减数分裂同源染色体联会时，因倒位区段基因顺序颠倒而无法正常配对，必须形成特殊的「倒位环」完成联会。若倒位环内发生交叉重组，后期分离会形成4种配子：1种正常配子、1种倒位配子，其余2种均为含重复和缺失的不平衡配子。不平衡配子受精后形成部分单体和部分三体的异常胚胎，绝大多数在妊娠早期发生自然流产，从而导致临床上的习惯性流产。"
+  },
+  {
+    "q": "【病例分析 1】分析下列案例的发病原因，确定能否再次生育：（1）一对表型正常的夫妇生育一个47,XY,+21的小孩；（2）生育一个46,XX,-14,+t(14q,21q)的小孩；（3）生育一个46,XX,-21,+t(21q,21q)的小孩。",
+    "a": "（1）47,XY,+21：为完全型（游离型）21三体，主要由亲代减数分裂时21号染色体不分离造成，再发风险低，可以选择再次生育（孕期加强产前诊断）。\n（2）46,XX,-14,+t(14q,21q)：为易位型21三体（注：原书参考答案笔误印作「嵌合型」），由21号与14号染色体罗伯逊易位造成，需查双亲核型；若亲代一方为平衡易位携带者，再生患儿理论风险高达1/3，需严格产前诊断或选择辅助生殖。\n（3）46,XX,-21,+t(21q,21q)：为21/21易位型21三体（原书答案亦笔误印作「嵌合型」），若亲代一方为45,-21,-21,+t(21q21q)携带者，其只产生两种配子（含t(21q21q)或缺少21号），子代要么21单体流产、要么100%为21三体患儿，故建议不再自然生育。"
+  },
+  {
+    "q": "【病例分析 2】一位外表正常的妇女因婚后发生习惯性流产就诊，核型为46,XX,t(4;6)(4pter→4q35::6q21→6qter;6pter→6q21::4q35→4qter)。请解释其发生习惯性流产的原因。",
+    "a": "该妇女为4号与6号染色体相互平衡易位携带者（断裂点4q35和6q21），因无遗传物质明显增减故本人外表正常。但在卵子发生的减数分裂中，易位的两条染色体需与另外两条正常同源染色体共同组成「四射体」才能完成联会；后期经对位、邻位-1、邻位-2及3:1分离共可形成18种配子，其中仅1种完全正常、1种为平衡易位配子，其余16种均为不平衡配子。这些不平衡配子受精后形成单体/部分单体、三体/部分三体胚胎，绝大多数发生早期自然流产或死胎，因而表现为习惯性流产。"
+  }
+];
+
+const ERR_TAG_OPTIONS = ["概念混淆", "审题失误", "漏选", "记忆模糊", "口径差异"];
+
+// =========================================================================
+// 2. 容错本地持久化与多轮次状态
+// =========================================================================
+function makeRound(id, name, poolIds) {
+  return {
+    id, name,
+    createdAt: Date.now(),
+    updatedAt: Date.now(),
+    poolIds: poolIds || QUESTIONS.map(q => q.id),
+    drafts: {},     // { qId: ["A"] }
+    elims: {},      // { qId: ["C"] }
+    results: {}     // { qId: { sel, status: 'ok'|'miss'|'err', ts } }
+  };
+}
+
+function emptyState() {
+  const r1 = makeRound("r1", "第 1 轮");
+  return {
+    version: 1,
+    theme: "light",
+    updatedAt: 0,
+    activeRoundId: r1.id,
+    rounds: [r1],
+    stars: [],
+    notes: {},        // { qId: "note text" }
+    errTags: {},      // { qId: ["概念混淆"] }
+    ansOverrides: {}  // { qId: ["B"] }
+  };
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return emptyState();
+    const p = JSON.parse(raw);
+    if (!p || !Array.isArray(p.rounds) || p.rounds.length === 0) return emptyState();
+    p.stars = Array.isArray(p.stars) ? p.stars : [];
+    p.notes = p.notes || {};
+    p.errTags = p.errTags || {};
+    p.ansOverrides = p.ansOverrides || {};
+    p.theme = p.theme === "dark" ? "dark" : "light";
+    p.rounds.forEach(r => {
+      r.drafts = r.drafts || {};
+      r.elims = r.elims || {};
+      r.results = r.results || {};
+      if (!Array.isArray(r.poolIds) || r.poolIds.length === 0) r.poolIds = QUESTIONS.map(q => q.id);
+    });
+    return p;
+  } catch (e) {
+    return emptyState();
+  }
+}
+
+function saveLocal() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {}
+}
+
+let state = loadState();
+let studyMode = "quiz";   // 'quiz' | 'review' | 'focus' | 'terms' | 'essay'
+let viewMode = "list";    // 'list' | 'single'
+let gridFilter = "all";
+let topicFilter = null;
+let focusQId = QUESTIONS[0].id;
+let editTargetQId = null;
+
+document.documentElement.setAttribute("data-theme", state.theme);
+
+function getRound() {
+  let r = state.rounds.find(x => x.id === state.activeRoundId);
+  if (!r) { r = state.rounds[0]; state.activeRoundId = r.id; }
+  return r;
+}
+
+function getAns(q) {
+  return (state.ansOverrides && state.ansOverrides[q.id]) ? state.ansOverrides[q.id] : q.ans;
+}
+
+function gradeQuestion(q, selected) {
+  const ans = getAns(q);
+  const selSet = new Set(selected || []);
+  const ansSet = new Set(ans);
+  if (q.type === "A") {
+    return (selSet.size === 1 && ansSet.has([...selSet][0])) ? "ok" : "err";
+  }
+  // X type strict grading: ok / miss / err
+  if (selSet.size === 0) return "err";
+  let hasWrong = false;
+  for (const k of selSet) if (!ansSet.has(k)) hasWrong = true;
+  if (hasWrong) return "err";
+  if (selSet.size === ansSet.size) return "ok";
+  return "miss";
+}
+
+function regradeAll() {
+  state.rounds.forEach(r => {
+    for (const [qid, res] of Object.entries(r.results || {})) {
+      const q = QUESTIONS.find(x => x.id === qid);
+      if (q) res.status = gradeQuestion(q, res.sel);
+    }
+  });
+}
+
+function getHistoryStats(qid) {
+  const seq = [];
+  let wrongCnt = 0;
+  let consecOk = 0;
+  state.rounds.forEach((r, idx) => {
+    const res = r.results[qid];
+    if (res) {
+      const label = res.status === "ok" ? "全对" : (res.status === "miss" ? "漏选" : "错选");
+      seq.push(`R${idx+1}${label}`);
+      if (res.status !== "ok") { wrongCnt++; consecOk = 0; }
+      else consecOk++;
+    }
+  });
+  return { seq, wrongCnt, consecOk };
+}
+
+function getVisibleQuestions() {
+  const r = getRound();
+  let list = QUESTIONS.filter(q => r.poolIds.includes(q.id));
+  if (studyMode === "focus") {
+    list = QUESTIONS.filter(q => {
+      const h = getHistoryStats(q.id);
+      return state.stars.includes(q.id) || h.wrongCnt > 0;
+    });
+  } else if (studyMode === "review") {
+    list = QUESTIONS;
+  }
+  if (topicFilter) {
+    list = list.filter(q => q.topics.includes(topicFilter));
+  }
+  return list;
+}
+
+// =========================================================================
+// 3. 同步状态与后台非阻塞云端连接（4秒超时，失败静默降级纯本地）
+// =========================================================================
+let fb = { ready: false, user: null, auth: null, db: null, fns: null };
+let syncTimer = null;
+
+function setSyncPill(kind, txt) {
+  const el = document.getElementById("syncPill");
+  el.className = "sync-pill" + (kind ? " " + kind : "");
+  el.textContent = txt;
+}
+
+function touchState() {
+  state.updatedAt = Date.now();
+  saveLocal();
+  if (fb.user && fb.db) {
+    setSyncPill("syncing", "🔄 同步中...");
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(() => pushCloud(), 700);
+  } else {
+    setSyncPill("", "📱 已暂存本地");
+  }
+}
+
+function totalAnsweredCount(st) {
+  return (st.rounds || []).reduce((s, r) => s + Object.keys(r.results || {}).length, 0);
+}
+
+function mergeStates(local, remote) {
+  const lc = totalAnsweredCount(local), rc = totalAnsweredCount(remote);
+  if (rc === 0 && lc > 0) return { merged: local, needPush: true };
+  if (lc === 0 && rc > 0) return { merged: remote, needPush: false };
+  const rMap = new Map();
+  (remote.rounds || []).forEach(r => rMap.set(r.id, JSON.parse(JSON.stringify(r))));
+  let needPush = false;
+  (local.rounds || []).forEach(lr => {
+    if (!rMap.has(lr.id)) {
+      rMap.set(lr.id, JSON.parse(JSON.stringify(lr)));
+      needPush = true;
+    } else {
+      const mr = rMap.get(lr.id);
+      mr.results = mr.results || {};
+      mr.drafts = mr.drafts || {};
+      mr.elims = mr.elims || {};
+      for (const [k, v] of Object.entries(lr.results || {})) {
+        if (!mr.results[k] || (v.ts || 0) > (mr.results[k].ts || 0)) {
+          mr.results[k] = v; needPush = true;
+        }
+      }
+      for (const [k, v] of Object.entries(lr.elims || {})) {
+        if (!mr.elims[k]) { mr.elims[k] = v; needPush = true; }
+      }
+    }
+  });
+  const stars = Array.from(new Set([...(remote.stars || []), ...(local.stars || [])]));
+  if (stars.length !== (remote.stars || []).length) needPush = true;
+  const notes = Object.assign({}, remote.notes || {}, local.notes || {});
+  const errTags = Object.assign({}, remote.errTags || {}, local.errTags || {});
+  const ansOverrides = Object.assign({}, remote.ansOverrides || {}, local.ansOverrides || {});
+  const rounds = Array.from(rMap.values()).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+  const useLocal = (local.updatedAt || 0) >= (remote.updatedAt || 0);
+  return {
+    merged: {
+      version: 1,
+      theme: local.theme,
+      updatedAt: Math.max(local.updatedAt || 0, remote.updatedAt || 0),
+      activeRoundId: useLocal ? local.activeRoundId : (remote.activeRoundId || rounds[0].id),
+      rounds, stars, notes, errTags, ansOverrides
+    },
+    needPush
+  };
+}
+
+async function pullCloud() {
+  if (!fb.user || !fb.db) return;
+  setSyncPill("syncing", "🔄 同步中...");
+  try {
+    const ref = fb.fns.doc(fb.db, "artifacts", APP_ID, "users", fb.user.uid, "progress", "state");
+    const snap = await Promise.race([
+      fb.fns.getDoc(ref),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 4000))
+    ]);
+    if (snap && snap.exists()) {
+      const remote = snap.data().payload;
+      if (remote) {
+        const { merged, needPush } = mergeStates(state, remote);
+        state = merged;
+        saveLocal();
+        renderAll();
+        if (needPush) await pushCloud();
+        else setSyncPill("ok", "☁️ 云端已保存");
+      }
+    } else {
+      await pushCloud();
+    }
+  } catch (e) {
+    setSyncPill("err", "⚠️ 同步失败·重试");
+  }
+}
+
+async function pushCloud() {
+  if (!fb.user || !fb.db) return;
+  try {
+    const ref = fb.fns.doc(fb.db, "artifacts", APP_ID, "users", fb.user.uid, "progress", "state");
+    await Promise.race([
+      fb.fns.setDoc(ref, {
+        payload: state,
+        totalAnswered: totalAnsweredCount(state),
+        updatedAt: fb.fns.serverTimestamp()
+      }, { merge: true }),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 4000))
+    ]);
+    setSyncPill("ok", "☁️ 云端已保存");
+  } catch (e) {
+    setSyncPill("err", "⚠️ 同步失败·重试");
+  }
+}
+
+async function initFirebaseBackground() {
+  try {
+    const loadWithTimeout = (url) => Promise.race([
+      import(url),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("cdn timeout")), 4000))
+    ]);
+    const [appMod, authMod, fsMod] = await Promise.all([
+      loadWithTimeout("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"),
+      loadWithTimeout("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js"),
+      loadWithTimeout("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js")
+    ]);
+    const app = appMod.initializeApp(FIREBASE_CONFIG);
+    fb.auth = authMod.getAuth(app);
+    fb.db = fsMod.getFirestore(app);
+    fb.fns = {
+      signInWithEmailAndPassword: authMod.signInWithEmailAndPassword,
+      createUserWithEmailAndPassword: authMod.createUserWithEmailAndPassword,
+      sendPasswordResetEmail: authMod.sendPasswordResetEmail,
+      signOut: authMod.signOut,
+      onAuthStateChanged: authMod.onAuthStateChanged,
+      doc: fsMod.doc,
+      getDoc: fsMod.getDoc,
+      setDoc: fsMod.setDoc,
+      serverTimestamp: fsMod.serverTimestamp
+    };
+    fb.ready = true;
+    fb.fns.onAuthStateChanged(fb.auth, async (u) => {
+      fb.user = u;
+      document.getElementById("btnAuth").textContent = u ? "已登录云端" : "云端登录";
+      if (u) await pullCloud();
+      else setSyncPill("", "📱 已暂存本地");
+    });
+  } catch (e) {
+    // Offline or blocked CDN: silently remain in pure localStorage mode
+    fb.ready = false;
+    setSyncPill("", "📱 已暂存本地");
+  }
+}
+
+// =========================================================================
+// 4. 渲染逻辑（首屏同步快渲染，零阻塞）
+// =========================================================================
+function escapeHtml(s) {
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+
+function renderTopStats() {
+  const r = getRound();
+  const total = r.poolIds.length;
+  const doneIds = r.poolIds.filter(id => r.results[id]);
+  const okCnt = doneIds.filter(id => r.results[id].status === "ok").length;
+  const missCnt = doneIds.filter(id => r.results[id].status === "miss").length;
+  const errCnt = doneIds.filter(id => r.results[id].status === "err").length;
+  const pct = total ? Math.round((doneIds.length / total) * 100) : 0;
+
+  document.getElementById("roundBadge").textContent = `${r.name} · ${doneIds.length}/${total}`;
+  document.getElementById("progFill").style.width = pct + "%";
+  document.getElementById("stDone").textContent = `${doneIds.length}/${total}`;
+  document.getElementById("stAcc").textContent = doneIds.length ? Math.round((okCnt / doneIds.length) * 100) + "%" : "-";
+  document.getElementById("stMiss").textContent = String(missCnt);
+  document.getElementById("stErr").textContent = String(errCnt);
+
+  // Rounds bar
+  const rb = document.getElementById("roundsBar");
+  rb.innerHTML = "";
+  state.rounds.forEach(rd => {
+    const d = rd.poolIds.filter(id => rd.results[id]);
+    const ok = d.filter(id => rd.results[id].status === "ok").length;
+    const acc = d.length ? Math.round((ok / d.length) * 100) + "%" : "未做";
+    const chip = document.createElement("button");
+    chip.className = "round-chip" + (rd.id === r.id ? " active" : "");
+    chip.textContent = `${rd.name} (${d.length}/${rd.poolIds.length} · ${acc})`;
+    chip.onclick = () => {
+      state.activeRoundId = rd.id;
+      touchState(); renderAll();
+    };
+    rb.appendChild(chip);
+  });
+
+  // Nav grid
+  const gn = document.getElementById("gridNav");
+  gn.innerHTML = "";
+  const poolQs = QUESTIONS.filter(q => r.poolIds.includes(q.id));
+  const filtered = poolQs.filter(q => {
+    const res = r.results[q.id];
+    if (gridFilter === "A") return q.type === "A";
+    if (gridFilter === "X") return q.type === "X";
+    if (gridFilter === "unanswered") return !res;
+    if (gridFilter === "wrong") return res && res.status !== "ok";
+    if (gridFilter === "star") return state.stars.includes(q.id);
+    return true;
+  });
+  filtered.forEach(q => {
+    const cell = document.createElement("button");
+    cell.className = "cell";
+    const res = r.results[q.id];
+    if (res) cell.classList.add(res.status);
+    if (state.stars.includes(q.id)) cell.classList.add("star");
+    if (q.id === focusQId) cell.classList.add("cur");
+    cell.textContent = q.id;
+    cell.onclick = () => {
+      focusQId = q.id;
+      if (studyMode === "terms" || studyMode === "essay" || studyMode === "blanks") setMode("quiz");
+      renderAll();
+      setTimeout(() => {
+        const el = document.getElementById("qc_" + q.id);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 30);
+    };
+    gn.appendChild(cell);
+  });
+
+  // Topic stats
+  const tMap = {};
+  QUESTIONS.forEach(q => {
+    const h = getHistoryStats(q.id);
+    q.topics.forEach(t => {
+      if (!tMap[t]) tMap[t] = { total: 0, attempts: 0, errors: 0 };
+      tMap[t].total++;
+      state.rounds.forEach(rd => {
+        const rs = rd.results[q.id];
+        if (rs) {
+          tMap[t].attempts++;
+          if (rs.status !== "ok") tMap[t].errors++;
+        }
+      });
+    });
+  });
+  const ts = document.getElementById("topicStats");
+  ts.innerHTML = "";
+  Object.entries(tMap)
+    .sort((a, b) => b[1].errors - a[1].errors)
+    .forEach(([t, v]) => {
+      const row = document.createElement("div");
+      row.className = "topic-row";
+      const acc = v.attempts ? Math.round(((v.attempts - v.errors) / v.attempts) * 100) + "%" : "未测";
+      row.innerHTML = `<span><strong>${escapeHtml(t)}</strong> (${v.total}题)</span><span class="muted">错${v.errors} · ${acc}</span>`;
+      row.onclick = () => {
+        topicFilter = (topicFilter === t) ? null : t;
+        renderAll();
+      };
+      ts.appendChild(row);
+    });
+
+  // Filter banner
+  const fbEl = document.getElementById("filterBanner");
+  if (topicFilter) {
+    fbEl.classList.remove("hidden");
+    document.getElementById("filterBannerText").textContent = `当前筛选考点：${topicFilter}`;
+  } else {
+    fbEl.classList.add("hidden");
+  }
+}
+
+function buildQuestionCard(q) {
+  const r = getRound();
+  const res = r.results[q.id];
+  const ans = getAns(q);
+  const isReview = (studyMode === "review");
+  const showExp = !!res || isReview;
+  const sel = res ? res.sel : (r.drafts[q.id] || []);
+  const elims = r.elims[q.id] || [];
+  const isStar = state.stars.includes(q.id);
+  const hist = getHistoryStats(q.id);
+  const isOverride = !!state.ansOverrides[q.id];
+
+  const card = document.createElement("article");
+  card.className = "card q-card";
+  card.id = "qc_" + q.id;
+  if (q.id === focusQId) card.style.borderColor = "var(--primary)";
+
+  let statusBadge = "";
+  if (res) {
+    if (res.status === "ok") statusBadge = `<span class="badge b-ok">全对</span>`;
+    else if (res.status === "miss") statusBadge = `<span class="badge b-miss">漏选</span>`;
+    else if (res.giveup) statusBadge = `<span class="badge b-err">不会/未答</span>`;
+    else statusBadge = `<span class="badge b-err">错选</span>`;
+  }
+  let histBadge = "";
+  if (hist.consecOk >= 2) histBadge = `<span class="badge b-ok">连对${hist.consecOk}次已掌握</span>`;
+  else if (hist.seq.length) histBadge = `<span class="badge">${hist.seq.join(" → ")}</span>`;
+  if (hist.wrongCnt >= 2) histBadge += `<span class="badge b-err">累计错${hist.wrongCnt}次</span>`;
+
+  const topicHtml = q.topics.map(t => `<span class="badge b-topic" data-topic="${escapeHtml(t)}">#${escapeHtml(t)}</span>`).join("");
+
+  let optsHtml = "";
+  ["A","B","C","D","E"].forEach(k => {
+    if (!q.options[k]) return;
+    const isSel = sel.includes(k);
+    const isAns = ans.includes(k);
+    const isElim = elims.includes(k);
+    let cls = "opt-btn";
+    if (showExp) {
+      if (isAns && (isSel || isReview)) cls += " c-ok";
+      else if (isAns && !isSel) cls += " c-miss";
+      else if (!isAns && isSel) cls += " c-err";
+    } else {
+      if (isSel) cls += " sel";
+    }
+    if (isElim && !showExp) cls += " elim";
+    optsHtml += `
+      <div class="opt-row">
+        <button class="${cls}" data-opt="${k}" ${showExp && !isReview ? "disabled" : ""}>
+          <span class="opt-k">${k}</span>
+          <span class="opt-txt">${escapeHtml(q.options[k])}</span>
+        </button>
+        ${!showExp ? `<button class="elim-btn ${isElim ? "on" : ""}" data-elim="${k}" title="排除选项 (Shift+${k})">✕</button>` : ""}
+      </div>
+    `;
+  });
+
+  let expHtml = "";
+  if (showExp) {
+    const sumCls = res ? res.status : "";
+    const sumTxt = res
+      ? (res.status === "ok" ? "✓ 全对" : (res.status === "miss" ? "△ 漏选（未选全正确答案）" : (res.giveup ? "✗ 不会/直接看答案（已记入错题与重点）" : "✗ 错选（含多选或错项）")))
+      : "背题复盘模式";
+    const cards = ["A","B","C","D","E"].filter(k => q.options[k]).map(k => {
+      const isAns = ans.includes(k);
+      const isSel = sel.includes(k);
+      let badge = "";
+      let cardCls = "exp-card";
+      if (res) {
+        if (isAns && isSel) { badge = `<span class="tag-mini b-ok">已选且正确</span>`; cardCls += " is-ok"; }
+        else if (isAns && !isSel) { badge = `<span class="tag-mini b-miss">你漏选了</span>`; cardCls += " is-miss"; }
+        else if (!isAns && isSel) { badge = `<span class="tag-mini b-err">你误选了</span>`; cardCls += " is-err"; }
+        else { badge = `<span class="tag-mini badge">未选且非答案</span>`; }
+      } else {
+        if (isAns) { badge = `<span class="tag-mini b-ok">标准答案</span>`; cardCls += " is-ok"; }
+      }
+      return `
+        <div class="${cardCls}">
+          <div class="exp-card-head">
+            <span>${k}.</span>
+            ${badge}
+          </div>
+          <div>${escapeHtml(q.explanations[k] || "暂无解析")}</div>
+        </div>
+      `;
+    }).join("");
+
+    const vNote = q.verifyNote ? `<div class="note-box">${escapeHtml(q.verifyNote)}</div>` : "";
+    const tNote = q.textbookNote ? `<div class="tb-box">📘 教材口径提示：${escapeHtml(q.textbookNote)}</div>` : "";
+
+    const curTags = state.errTags[q.id] || [];
+    const tagsHtml = ERR_TAG_OPTIONS.map(tg => `<button class="err-tag ${curTags.includes(tg) ? "on" : ""}" data-etag="${tg}">${tg}</button>`).join("");
+    const noteVal = state.notes[q.id] || "";
+
+    expHtml = `
+      <div class="exp-wrap">
+        <div class="exp-summary ${sumCls}">
+          <span>${sumTxt}</span>
+          <span>标答：<strong>${ans.join("、")}</strong>${isOverride ? "（已手动修改）" : ""} ${res ? `｜ 你的选择：${sel.join("、") || "未选"}` : ""}</span>
+        </div>
+        ${vNote}${tNote}
+        <div class="exp-list">${cards}</div>
+        <div class="meta-editor">
+          <div class="err-tags"><span class="muted">错因标签：</span>${tagsHtml}</div>
+          <textarea data-note="${q.id}" placeholder="跨轮次个人笔记（自动保存）...">${escapeHtml(noteVal)}</textarea>
+        </div>
+      </div>
+    `;
+  }
+
+  card.innerHTML = `
+    <div class="q-head">
+      <div class="badges">
+        <span class="badge">${q.id}</span>
+        <span class="badge ${q.subType === "B" ? "b-b" : (q.subType === "TF" ? "b-tf" : (q.type === "A" ? "b-a" : "b-x"))}">${q.subType === "B" ? "B型单选" : (q.subType === "TF" ? "判断题" : (q.type === "A" ? "A型单选" : "X型多选"))}</span>
+        ${statusBadge}
+        ${histBadge}
+        ${topicHtml}
+      </div>
+      <div class="row-wrap">
+        <button class="btn" data-edit-ans="${q.id}" title="手动修改本题标答">改标答</button>
+        <button class="btn ${isStar ? "b-star" : ""}" data-star="${q.id}" title="收藏为重点 (F)">${isStar ? "★ 重点" : "☆ 重点"}</button>
+      </div>
+    </div>
+    <div class="q-stem">${q.num}. ${escapeHtml(q.q)}</div>
+    <div class="opts">${optsHtml}</div>
+    ${!showExp ? `
+      <div class="q-foot">
+        <span class="muted">已选：<strong>${sel.length ? [...sel].sort().join("、") : "未选"}</strong></span>
+        <div class="row-wrap">
+          ${studyMode === "quiz" ? `<button class="btn" data-giveup="${q.id}" title="不会做，直接记为错题并查看答案与解析">不会/看答案</button>` : ""}
+          <button class="btn btn-p" data-submit="${q.id}" ${sel.length === 0 ? "disabled" : ""}>提交本题</button>
+        </div>
+      </div>
+    ` : (res ? `
+      <div class="q-foot" style="justify-content:flex-end;">
+        <button class="btn" data-redo="${q.id}">重做本题（本轮）</button>
+      </div>
+    ` : "")}
+    ${expHtml}
+  `;
+
+  // Bind events
+  card.addEventListener("click", () => { focusQId = q.id; });
+  card.querySelectorAll("[data-topic]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const t = b.dataset.topic;
+      topicFilter = (topicFilter === t) ? null : t;
+      renderAll();
+    };
+  });
+  card.querySelectorAll("[data-opt]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      if (res || isReview) return;
+      const k = b.dataset.opt;
+      r.drafts[q.id] = r.drafts[q.id] || [];
+      if (q.type === "A") {
+        r.drafts[q.id] = [k];
+      } else {
+        const s = new Set(r.drafts[q.id]);
+        if (s.has(k)) s.delete(k); else s.add(k);
+        r.drafts[q.id] = Array.from(s).sort();
+      }
+      touchState(); renderAll();
+    };
+  });
+  card.querySelectorAll("[data-elim]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const k = b.dataset.elim;
+      const s = new Set(r.elims[q.id] || []);
+      if (s.has(k)) s.delete(k); else s.add(k);
+      r.elims[q.id] = Array.from(s);
+      touchState(); renderAll();
+    };
+  });
+  const giveupBtn = card.querySelector("[data-giveup]");
+  if (giveupBtn) giveupBtn.onclick = (e) => {
+    e.stopPropagation();
+    giveUpQuestion(q.id);
+  };
+  const subBtn = card.querySelector("[data-submit]");
+  if (subBtn) subBtn.onclick = (e) => {
+    e.stopPropagation();
+    submitQuestion(q.id);
+  };
+  const redoBtn = card.querySelector("[data-redo]");
+  if (redoBtn) redoBtn.onclick = (e) => {
+    e.stopPropagation();
+    delete r.results[q.id];
+    touchState(); renderAll();
+  };
+  card.querySelector("[data-star]").onclick = (e) => {
+    e.stopPropagation();
+    const idx = state.stars.indexOf(q.id);
+    if (idx >= 0) state.stars.splice(idx, 1); else state.stars.push(q.id);
+    touchState(); renderAll();
+  };
+  card.querySelector("[data-edit-ans]").onclick = (e) => {
+    e.stopPropagation();
+    openEditAnsModal(q);
+  };
+  card.querySelectorAll("[data-etag]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const tg = b.dataset.etag;
+      const s = new Set(state.errTags[q.id] || []);
+      if (s.has(tg)) s.delete(tg); else s.add(tg);
+      state.errTags[q.id] = Array.from(s);
+      touchState(); renderAll();
+    };
+  });
+  const ta = card.querySelector("[data-note]");
+  if (ta) {
+    ta.oninput = () => {
+      state.notes[q.id] = ta.value;
+      touchState();
+    };
+  }
+  return card;
+}
+
+function giveUpQuestion(qid) {
+  const r = getRound();
+  const q = QUESTIONS.find(x => x.id === qid);
+  if (!q || r.results[qid]) return;
+  r.results[qid] = {
+    sel: [],
+    status: "err",
+    giveup: true,
+    ts: Date.now()
+  };
+  delete r.drafts[qid];
+  r.updatedAt = Date.now();
+  touchState();
+  renderAll();
+}
+
+function submitQuestion(qid) {
+  const r = getRound();
+  const q = QUESTIONS.find(x => x.id === qid);
+  if (!q) return;
+  const picked = r.drafts[qid] || [];
+  if (picked.length === 0) return;
+  r.results[qid] = {
+    sel: [...picked].sort(),
+    status: gradeQuestion(q, picked),
+    ts: Date.now()
+  };
+  delete r.drafts[qid];
+  r.updatedAt = Date.now();
+  touchState();
+  renderAll();
+}
+
+function renderMainArea() {
+  const qa = document.getElementById("quizArea");
+  const sa = document.getElementById("studyArea");
+  const sn = document.getElementById("singleNav");
+
+  if (studyMode === "blanks") {
+    qa.classList.add("hidden"); sn.classList.add("hidden");
+    sa.classList.remove("hidden");
+    const formatBlank = (str) => escapeHtml(str).replace(/\{\{([\s\S]*?)\}\}/g, (_, ans) => `<span class="blank-ans${window._maskBlanks ? " masked" : ""}">${ans}</span>`);
+    sa.innerHTML = `<div class="study-head-bar"><strong>填空题完整版（${BLANKS.length} 题 · 蓝色为填空答案）</strong><button class="btn" id="btnToggleBlanks">${window._maskBlanks ? "显示蓝色答案" : "隐藏答案自测"}</button></div>` +
+      BLANKS.map((line, idx) => `<div class="study-item"><div class="study-a" style="font-size:14.5px;line-height:1.75;"><strong>${idx + 1}. </strong>${formatBlank(line)}</div></div>`).join("");
+    const tb = document.getElementById("btnToggleBlanks");
+    if (tb) tb.onclick = () => { window._maskBlanks = !window._maskBlanks; renderMainArea(); };
+    return;
+  }
+
+  if (studyMode === "terms" || studyMode === "essay") {
+    qa.classList.add("hidden"); sn.classList.add("hidden");
+    sa.classList.remove("hidden");
+    const items = studyMode === "terms" ? TERMS : ESSAYS;
+    sa.innerHTML = `<strong style="display:block;margin-bottom:10px;">${studyMode === "terms" ? "一、名词解释（23 题）" : "三、问答题（6 题）"}</strong>` +
+      items.map((it, idx) => `<div class="study-item"><div class="study-q">${idx + 1}. ${escapeHtml(it.t || it.term || it.q || "")}</div><div class="study-a">${escapeHtml(it.a || it.answer || "")}</div></div>`).join("");
+    return;
+  }
+
+  sa.classList.add("hidden");
+  qa.classList.remove("hidden");
+  qa.innerHTML = "";
+  const list = getVisibleQuestions();
+
+  if (list.length === 0) {
+    qa.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);padding:32px;">当前筛选/模式下暂无题目</div>`;
+    sn.classList.add("hidden");
+    return;
+  }
+
+  if (viewMode === "single") {
+    sn.classList.remove("hidden");
+    let idx = list.findIndex(q => q.id === focusQId);
+    if (idx < 0) { idx = 0; focusQId = list[0].id; }
+    qa.appendChild(buildQuestionCard(list[idx]));
+    document.getElementById("singlePos").textContent = `${idx + 1} / ${list.length}`;
+    document.getElementById("btnPrev").disabled = idx === 0;
+    document.getElementById("btnNext").disabled = idx === list.length - 1;
+  } else {
+    sn.classList.add("hidden");
+    list.forEach(q => qa.appendChild(buildQuestionCard(q)));
+  }
+}
+
+function renderAll() {
+  document.querySelectorAll("#modeSeg [data-mode]").forEach(b => {
+    b.classList.toggle("btn-active", b.dataset.mode === studyMode);
+  });
+  document.getElementById("btnViewToggle").textContent = viewMode === "list" ? "切换单题专注" : "切换整卷列表";
+  renderTopStats();
+  renderMainArea();
+}
+
+function setMode(m) {
+  studyMode = m;
+  renderAll();
+}
+
+// =========================================================================
+// 5. 交互事件与弹窗逻辑
+// =========================================================================
+document.getElementById("btnTheme").onclick = () => {
+  state.theme = state.theme === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", state.theme);
+  touchState();
+};
+
+document.getElementById("modeSeg").onclick = (e) => {
+  const b = e.target.closest("[data-mode]");
+  if (b) setMode(b.dataset.mode);
+};
+
+document.getElementById("btnViewToggle").onclick = () => {
+  viewMode = viewMode === "list" ? "single" : "list";
+  renderAll();
+};
+
+document.getElementById("btnPanelStats").onclick = () => {
+  document.getElementById("statsPanel").classList.toggle("hidden");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
+document.getElementById("btnCloseStats").onclick = () => {
+  document.getElementById("statsPanel").classList.add("hidden");
+};
+document.getElementById("btnClearFilter").onclick = () => {
+  topicFilter = null; renderAll();
+};
+
+document.getElementById("gridFilter").onclick = (e) => {
+  const b = e.target.closest("[data-gf]");
+  if (!b) return;
+  gridFilter = b.dataset.gf;
+  document.querySelectorAll("#gridFilter [data-gf]").forEach(x => x.classList.toggle("btn-active", x === b));
+  renderTopStats();
+};
+
+document.getElementById("btnSubmitAll").onclick = () => {
+  const r = getRound();
+  let count = 0;
+  r.poolIds.forEach(id => {
+    if (!r.results[id] && r.drafts[id] && r.drafts[id].length > 0) {
+      const q = QUESTIONS.find(x => x.id === id);
+      r.results[id] = { sel: [...r.drafts[id]].sort(), status: gradeQuestion(q, r.drafts[id]), ts: Date.now() };
+      delete r.drafts[id];
+      count++;
+    }
+  });
+  if (count > 0) { touchState(); renderAll(); }
+  else alert("当前没有已勾选但未提交的题目。");
+};
+
+document.getElementById("btnPrev").onclick = () => {
+  const list = getVisibleQuestions();
+  const idx = list.findIndex(q => q.id === focusQId);
+  if (idx > 0) { focusQId = list[idx - 1].id; renderAll(); window.scrollTo(0, 0); }
+};
+document.getElementById("btnNext").onclick = () => {
+  const list = getVisibleQuestions();
+  const idx = list.findIndex(q => q.id === focusQId);
+  if (idx < list.length - 1) { focusQId = list[idx + 1].id; renderAll(); window.scrollTo(0, 0); }
+};
+
+// Modals open/close
+document.querySelectorAll("[data-close]").forEach(b => {
+  b.onclick = () => document.getElementById(b.dataset.close).classList.remove("open");
+});
+document.querySelectorAll(".modal-bg").forEach(bg => {
+  bg.addEventListener("click", (e) => { if (e.target === bg) bg.classList.remove("open"); });
+});
+
+// New Round
+document.getElementById("btnNewRound").onclick = () => {
+  document.getElementById("newRoundModal").classList.add("open");
+};
+document.getElementById("btnConfirmNewRound").onclick = () => {
+  const scope = document.querySelector('input[name="rscope"]:checked').value;
+  let ids = QUESTIONS.map(q => q.id);
+  if (scope === "wrong") {
+    ids = QUESTIONS.filter(q => getHistoryStats(q.id).wrongCnt > 0).map(q => q.id);
+  } else if (scope === "x_miss_err") {
+    ids = QUESTIONS.filter(q => q.type === "X" && getHistoryStats(q.id).wrongCnt > 0).map(q => q.id);
+  } else if (scope === "star") {
+    ids = QUESTIONS.filter(q => state.stars.includes(q.id)).map(q => q.id);
+  } else if (scope === "smart") {
+    ids = QUESTIONS.filter(q => {
+      const h = getHistoryStats(q.id);
+      return h.wrongCnt > 0 || state.stars.includes(q.id) || h.consecOk < 2;
+    }).map(q => q.id);
+  }
+  if (ids.length === 0) {
+    alert("该筛选范围内暂时没有符合条件的题目，请换个范围。");
+    return;
+  }
+  const n = state.rounds.length + 1;
+  const nr = makeRound("r" + Date.now(), `第 ${n} 轮`, ids);
+  state.rounds.push(nr);
+  state.activeRoundId = nr.id;
+  focusQId = ids[0];
+  studyMode = "quiz";
+  document.getElementById("newRoundModal").classList.remove("open");
+  touchState(); renderAll(); window.scrollTo(0, 0);
+};
+
+// Edit Single Answer
+function openEditAnsModal(q) {
+  editTargetQId = q.id;
+  document.getElementById("editAnsTitle").textContent = `修改 ${q.id} 标答（${q.type === "A" ? "单选" : "多选"}）`;
+  const cur = getAns(q);
+  const box = document.getElementById("editAnsChecks");
+  box.innerHTML = ["A","B","C","D","E"].filter(k => q.options[k]).map(k => `
+    <label class="round-chip"><input type="${q.type === "A" ? "radio" : "checkbox"}" name="edans" value="${k}" ${cur.includes(k) ? "checked" : ""}> ${k}</label>
+  `).join("");
+  document.getElementById("editAnsModal").classList.add("open");
+}
+document.getElementById("btnSaveSingleAns").onclick = () => {
+  const picked = Array.from(document.querySelectorAll('input[name="edans"]:checked')).map(x => x.value).sort();
+  if (!picked.length) return alert("请至少勾选 1 个正确选项。");
+  state.ansOverrides[editTargetQId] = picked;
+  regradeAll();
+  document.getElementById("editAnsModal").classList.remove("open");
+  touchState(); renderAll();
+};
+
+// Backup / Bulk Answers / Markdown / Clear
+document.getElementById("btnPanelBackup").onclick = () => {
+  document.getElementById("backupModal").classList.add("open");
+};
+document.getElementById("btnExportJson").onclick = () => {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `${STORAGE_KEY}_backup.json`;
+  a.click();
+};
+document.getElementById("importJsonFile").onchange = (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    try {
+      const p = JSON.parse(rd.result);
+      if (!p || !Array.isArray(p.rounds)) throw new Error("格式无效");
+      state = p;
+      regradeAll();
+      touchState(); renderAll();
+      alert("导入成功！");
+    } catch (err) {
+      alert("导入失败：" + err.message);
+    }
+  };
+  rd.readAsText(file);
+};
+document.getElementById("btnApplyBulkAns").onclick = () => {
+  const raw = document.getElementById("bulkAnsInput").value.trim();
+  const tokens = raw.split(/\s+/).filter(Boolean);
+  let ok = 0;
+  tokens.forEach(tok => {
+    const m = tok.match(/^([AX]\d+)[:=：]([A-E]+)$/i);
+    if (m) {
+      const id = m[1].toUpperCase();
+      const q = QUESTIONS.find(x => x.id === id);
+      if (q) {
+        state.ansOverrides[id] = Array.from(new Set(m[2].toUpperCase().split(""))).sort();
+        ok++;
+      }
+    }
+  });
+  regradeAll();
+  touchState(); renderAll();
+  document.getElementById("bulkAnsMsg").textContent = `已更新 ${ok} 题标答`;
+};
+document.getElementById("btnResetAnsOverrides").onclick = () => {
+  state.ansOverrides = {};
+  regradeAll();
+  touchState(); renderAll();
+  document.getElementById("bulkAnsMsg").textContent = "已恢复默认标答";
+};
+
+document.getElementById("btnGenMd").onclick = () => {
+  const lines = [`# 分细二-4章-染色体遗传 · 复盘报告`, ""];
+  lines.push("## 各轮战绩");
+  state.rounds.forEach(r => {
+    const d = r.poolIds.filter(id => r.results[id]);
+    const ok = d.filter(id => r.results[id].status === "ok").length;
+    lines.push(`- ${r.name}：${d.length}/${r.poolIds.length} 题，全对 ${ok}（${d.length ? Math.round(ok/d.length*100) : 0}%）`);
+  });
+  lines.push("", "## 错题 / 漏选 / 重点题汇总");
+  QUESTIONS.forEach(q => {
+    const h = getHistoryStats(q.id);
+    const st = state.stars.includes(q.id);
+    const note = state.notes[q.id] || "";
+    const tags = (state.errTags[q.id] || []).join("、");
+    if (h.wrongCnt > 0 || st || note) {
+      lines.push(`- **${q.id}** ${q.q}｜标答：**${getAns(q).join("")}**｜${h.seq.join(" → ") || "未做"}${st ? " ★重点" : ""}${tags ? `｜错因：${tags}` : ""}${note ? `\n  笔记：${note}` : ""}`);
+    }
+  });
+  const md = lines.join("\n");
+  const ta = document.getElementById("mdPreview");
+  ta.value = md; ta.classList.remove("hidden");
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(md).then(() => alert("已复制 Markdown 复盘报告到剪贴板！")).catch(() => { ta.select(); });
+  } else {
+    ta.select();
+  }
+};
+
+document.getElementById("btnAskClear").onclick = () => {
+  document.getElementById("clearConfirmModal").classList.add("open");
+};
+document.getElementById("btnDoClear").onclick = () => {
+  state = emptyState();
+  touchState();
+  document.getElementById("clearConfirmModal").classList.remove("open");
+  document.getElementById("backupModal").classList.remove("open");
+  focusQId = QUESTIONS[0].id;
+  renderAll();
+};
+
+// Sync Pill & Auth Modal
+document.getElementById("syncPill").onclick = () => {
+  if (fb.user) pullCloud();
+  else openAuthModal();
+};
+document.getElementById("btnAuth").onclick = openAuthModal;
+let authMode = "login";
+function setAuthMode(mode) {
+  authMode = mode;
+  document.getElementById("authErr").classList.add("hidden");
+  document.getElementById("authOk").classList.add("hidden");
+  document.getElementById("tabLogin").classList.toggle("btn-active", mode === "login");
+  document.getElementById("tabSignup").classList.toggle("btn-active", mode === "signup");
+  document.getElementById("authResetRow").classList.toggle("hidden", mode !== "login");
+  document.getElementById("btnLoginSubmit").textContent = mode === "login" ? "登录同步" : "注册并登录";
+  document.getElementById("authPass").setAttribute("autocomplete", mode === "login" ? "current-password" : "new-password");
+}
+function formatAuthErr(err) {
+  const map = {
+    "auth/invalid-credential": "邮箱或密码不正确，请检查后再试。",
+    "auth/user-not-found": "该邮箱尚未注册，请切换到「注册新账号」。",
+    "auth/wrong-password": "密码不正确，如忘记可点下方重置密码。",
+    "auth/email-already-in-use": "该邮箱已经注册过，请直接切换到「登录」。",
+    "auth/weak-password": "密码至少需要 6 位。",
+    "auth/invalid-email": "邮箱格式不正确。",
+    "auth/too-many-requests": "操作太频繁，请稍后再试。"
+  };
+  return map[err && err.code] || (err && (err.message || err.code)) || "未知错误";
+}
+document.getElementById("tabLogin").onclick = () => setAuthMode("login");
+document.getElementById("tabSignup").onclick = () => setAuthMode("signup");
+document.getElementById("btnResetPass").onclick = async () => {
+  const errEl = document.getElementById("authErr");
+  const okEl = document.getElementById("authOk");
+  errEl.classList.add("hidden"); okEl.classList.add("hidden");
+  if (!fb.ready) {
+    errEl.textContent = "当前环境无法连接云端，请检查网络后再试。";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  const email = document.getElementById("authEmail").value.trim();
+  if (!email) {
+    errEl.textContent = "请先在上方填写你的邮箱地址。";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  try {
+    await fb.fns.sendPasswordResetEmail(fb.auth, email);
+    okEl.textContent = "重置密码邮件已发送至 " + email + "（请留意垃圾箱）。";
+    okEl.classList.remove("hidden");
+  } catch (err) {
+    errEl.textContent = "发送失败：" + formatAuthErr(err);
+    errEl.classList.remove("hidden");
+  }
+};
+function openAuthModal() {
+  document.getElementById("authErr").classList.add("hidden");
+  document.getElementById("authOk").classList.add("hidden");
+  if (fb.user) {
+    document.getElementById("authTabs").classList.add("hidden");
+    document.getElementById("authForm").classList.add("hidden");
+    document.getElementById("authSignedIn").classList.remove("hidden");
+    document.getElementById("authUserLabel").textContent = fb.user.email || fb.user.uid;
+  } else {
+    setAuthMode("login");
+    document.getElementById("authTabs").classList.remove("hidden");
+    document.getElementById("authForm").classList.remove("hidden");
+    document.getElementById("authSignedIn").classList.add("hidden");
+  }
+  document.getElementById("authModal").classList.add("open");
+}
+document.getElementById("authForm").onsubmit = async (e) => {
+  e.preventDefault();
+  const errEl = document.getElementById("authErr");
+  const okEl = document.getElementById("authOk");
+  errEl.classList.add("hidden"); okEl.classList.add("hidden");
+  if (!fb.ready) {
+    errEl.textContent = "当前环境无法连接 Firebase 云端（离线或网络受限），已自动使用本地存储模式。";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  const email = document.getElementById("authEmail").value.trim();
+  const pass = document.getElementById("authPass").value;
+  const btn = document.getElementById("btnLoginSubmit");
+  btn.disabled = true; btn.textContent = authMode === "login" ? "登录中..." : "注册中...";
+  try {
+    if (authMode === "login") {
+      await fb.fns.signInWithEmailAndPassword(fb.auth, email, pass);
+    } else {
+      await fb.fns.createUserWithEmailAndPassword(fb.auth, email, pass);
+    }
+    document.getElementById("authPass").value = "";
+    document.getElementById("authModal").classList.remove("open");
+  } catch (err) {
+    errEl.textContent = (authMode === "login" ? "登录失败：" : "注册失败：") + formatAuthErr(err);
+    errEl.classList.remove("hidden");
+  } finally {
+    btn.disabled = false; btn.textContent = authMode === "login" ? "登录同步" : "注册并登录";
+  }
+};
+document.getElementById("btnLogout").onclick = async () => {
+  if (fb.ready) await fb.fns.signOut(fb.auth);
+  document.getElementById("authModal").classList.remove("open");
+};
+
+// Desktop Shortcuts
+window.addEventListener("keydown", (e) => {
+  if (document.querySelector(".modal-bg.open")) return;
+  if (["INPUT","TEXTAREA","SELECT"].includes(e.target.tagName)) return;
+  if (studyMode === "terms" || studyMode === "essay") return;
+  const q = QUESTIONS.find(x => x.id === focusQId);
+  if (!q) return;
+  const r = getRound();
+  const k = e.key.toUpperCase();
+  if (["A","B","C","D","E"].includes(k) && q.options[k]) {
+    if (e.shiftKey) {
+      if (!r.results[q.id]) {
+        const s = new Set(r.elims[q.id] || []);
+        if (s.has(k)) s.delete(k); else s.add(k);
+        r.elims[q.id] = Array.from(s);
+        touchState(); renderAll();
+      }
+    } else if (!r.results[q.id] && studyMode !== "review") {
+      r.drafts[q.id] = r.drafts[q.id] || [];
+      if (q.type === "A") r.drafts[q.id] = [k];
+      else {
+        const s = new Set(r.drafts[q.id]);
+        if (s.has(k)) s.delete(k); else s.add(k);
+        r.drafts[q.id] = Array.from(s).sort();
+      }
+      touchState(); renderAll();
+    }
+  } else if (k === "F") {
+    const idx = state.stars.indexOf(q.id);
+    if (idx >= 0) state.stars.splice(idx, 1); else state.stars.push(q.id);
+    touchState(); renderAll();
+  } else if (e.key === "Enter") {
+    if (!r.results[q.id] && (r.drafts[q.id] || []).length) submitQuestion(q.id);
+    else if (viewMode === "single") document.getElementById("btnNext").click();
+  } else if (e.key === "ArrowLeft") {
+    const list = getVisibleQuestions();
+    const idx = list.findIndex(x => x.id === focusQId);
+    if (idx > 0) { focusQId = list[idx-1].id; renderAll(); }
+  } else if (e.key === "ArrowRight") {
+    const list = getVisibleQuestions();
+    const idx = list.findIndex(x => x.id === focusQId);
+    if (idx < list.length - 1) { focusQId = list[idx+1].id; renderAll(); }
+  }
+});
+
+// =========================================================================
+// 6. 首屏立即同步渲染 + 后台非阻塞启动云端同步
+// =========================================================================
+renderAll();
+setTimeout(initFirebaseBackground, 50);
+</script>
+</body>
+</html>
