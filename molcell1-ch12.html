@@ -1,0 +1,4819 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="分细一-12章-蛋白质的生物合成">
+<title>分细一-12章-蛋白质的生物合成</title>
+<style>
+:root {
+  --bg: #f3f5f9;
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+  --surface-3: #eef2f7;
+  --border: #dfe5ee;
+  --text: #16202e;
+  --muted: #64748b;
+  --primary: #2563eb;
+  --primary-h: #1d4ed8;
+  --primary-soft: #eff6ff;
+  --ok: #15803d;
+  --ok-bg: #dcfce7;
+  --ok-bd: #86efac;
+  --miss: #b45309;
+  --miss-bg: #fef3c7;
+  --miss-bd: #fcd34d;
+  --err: #b91c1c;
+  --err-bg: #fee2e2;
+  --err-bd: #fca5a5;
+  --star: #ca8a04;
+  --star-bg: #fef9c3;
+  --info: #1d4ed8;
+  --info-bg: #dbeafe;
+  --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+  --r: 12px;
+  --rs: 8px;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+}
+[data-theme="dark"] {
+  --bg: #0f141c;
+  --surface: #171f2b;
+  --surface-2: #1c2635;
+  --surface-3: #222e40;
+  --border: #2c3a4f;
+  --text: #e6ecf5;
+  --muted: #93a4bc;
+  --primary: #3b82f6;
+  --primary-h: #60a5fa;
+  --primary-soft: #172a4a;
+  --ok: #4ade80;
+  --ok-bg: #112e1d;
+  --ok-bd: #1f5c37;
+  --miss: #fbbf24;
+  --miss-bg: #31250c;
+  --miss-bd: #6b4e16;
+  --err: #f87171;
+  --err-bg: #36171a;
+  --err-bd: #70292f;
+  --star: #facc15;
+  --star-bg: #332a0c;
+  --info: #60a5fa;
+  --info-bg: #162b4d;
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  font-size: 14px;
+  padding-bottom: calc(36px + env(safe-area-inset-bottom));
+}
+.topbar {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding-top: env(safe-area-inset-top);
+}
+.topbar-in {
+  max-width: 1020px; margin: 0 auto;
+  padding: 8px 14px 6px;
+}
+.top-row1 {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+}
+.brand-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+.title { font-size: 15px; font-weight: 700; white-space: nowrap; }
+.sync-pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 11px; color: var(--muted);
+  background: var(--surface-3); border: 1px solid var(--border);
+  padding: 2px 9px; border-radius: 999px; cursor: pointer;
+  white-space: nowrap;
+}
+.sync-pill.ok { color: var(--ok); border-color: var(--ok-bd); background: var(--ok-bg); }
+.sync-pill.err { color: var(--err); border-color: var(--err-bd); background: var(--err-bg); }
+.sync-pill.syncing { color: var(--miss); border-color: var(--miss-bd); background: var(--miss-bg); }
+.top-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.prog-track {
+  height: 4px; background: var(--surface-3); border-radius: 99px;
+  overflow: hidden; margin: 7px 0 6px;
+}
+.prog-fill {
+  height: 100%; background: var(--primary); width: 0%; transition: width .2s;
+}
+.top-row2 {
+  display: flex; flex-direction: column; align-items: stretch; gap: 6px;
+}
+.top-subrow {
+  display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
+}
+.seg { display: contents; }
+.top-row2 .btn { padding: 4px 8px; font-size: 12px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  padding: 5px 10px; border-radius: var(--rs);
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--text); font-size: 12px; font-weight: 600;
+  cursor: pointer; font-family: inherit; white-space: nowrap;
+  transition: background .12s, border-color .12s;
+}
+.btn:hover:not(:disabled) { background: var(--surface-3); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn-p { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn-p:hover:not(:disabled) { background: var(--primary-h); }
+.btn-d { color: var(--err); border-color: var(--err-bd); background: var(--err-bg); }
+.btn-active { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn-icon { padding: 5px 7px; }
+.container { max-width: 1020px; margin: 0 auto; padding: 14px; display: flex; flex-direction: column; gap: 14px; }
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); box-shadow: var(--shadow); padding: 16px;
+}
+.q-card { padding: 16px; }
+.q-head {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 8px; margin-bottom: 8px; flex-wrap: wrap;
+}
+.badges { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.badge {
+  font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+  background: var(--surface-3); color: var(--muted); border: 1px solid var(--border);
+}
+.b-a { background: var(--info-bg); color: var(--info); border-color: transparent; }
+.b-b { background: #e0f2fe; color: #0369a1; border-color: transparent; }
+[data-theme="dark"] .b-b { background: #0c2d48; color: #38bdf8; }
+.b-tf { background: #fef3c7; color: #b45309; border-color: transparent; }
+[data-theme="dark"] .b-tf { background: #451a03; color: #fbbf24; }
+.blank-ans { color: var(--primary); font-weight: 700; padding: 0 3px; border-bottom: 1.5px solid var(--primary); }
+.blank-ans.masked { background: var(--primary-soft); color: transparent; border-radius: 4px; user-select: none; }
+.study-head-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.b-x { background: #ede9fe; color: #6d28d9; border-color: transparent; }
+[data-theme="dark"] .b-x { background: #2e1d52; color: #c4b5fd; }
+.b-ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+.b-miss { background: var(--miss-bg); color: var(--miss); border-color: var(--miss-bd); }
+.b-err { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); }
+.b-star { background: var(--star-bg); color: var(--star); border-color: var(--miss-bd); }
+.b-topic { font-weight: 500; cursor: pointer; }
+.b-topic:hover { border-color: var(--primary); color: var(--primary); }
+.q-stem { font-size: 16px; font-weight: 600; margin: 4px 0 12px; line-height: 1.5; }
+.opts { display: flex; flex-direction: column; gap: 8px; }
+.opt-row { display: flex; align-items: stretch; gap: 6px; }
+.opt-btn {
+  flex: 1; text-align: left; display: flex; align-items: flex-start; gap: 10px;
+  padding: 10px 12px; border-radius: var(--rs);
+  border: 1.5px solid var(--border); background: var(--surface);
+  color: var(--text); font-size: 14px; line-height: 1.45;
+  cursor: pointer; font-family: inherit;
+}
+.opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--surface-2); }
+.opt-btn.sel { border-color: var(--primary); background: var(--primary-soft); }
+.opt-btn.elim .opt-txt { text-decoration: line-through; opacity: .45; }
+.opt-btn.c-ok { border-color: var(--ok-bd); background: var(--ok-bg); }
+.opt-btn.c-err { border-color: var(--err-bd); background: var(--err-bg); }
+.opt-btn.c-miss { border-color: var(--miss-bd); background: var(--miss-bg); border-style: dashed; }
+.opt-k {
+  width: 24px; height: 24px; border-radius: 6px; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700;
+  background: var(--surface-3); border: 1px solid var(--border); color: var(--text);
+}
+.opt-btn.sel .opt-k { background: var(--primary); color: #fff; border-color: var(--primary); }
+.opt-btn.c-ok .opt-k { background: var(--ok); color: #fff; border-color: var(--ok); }
+.opt-btn.c-err .opt-k { background: var(--err); color: #fff; border-color: var(--err); }
+.opt-btn.c-miss .opt-k { background: var(--miss); color: #fff; border-color: var(--miss); }
+.elim-btn {
+  width: 34px; border-radius: var(--rs); border: 1px solid var(--border);
+  background: var(--surface-2); color: var(--muted); cursor: pointer;
+  font-size: 12px; font-weight: 700; flex-shrink: 0;
+}
+.elim-btn.on { background: var(--surface-3); color: var(--text); border-color: var(--muted); }
+.q-foot {
+  margin-top: 12px; display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; flex-wrap: wrap;
+}
+.exp-wrap {
+  margin-top: 14px; border-top: 1px dashed var(--border); padding-top: 12px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.exp-summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  padding: 8px 12px; border-radius: var(--rs); font-size: 13px; font-weight: 600;
+  background: var(--surface-2); border: 1px solid var(--border);
+}
+.exp-summary.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+.exp-summary.miss { background: var(--miss-bg); color: var(--miss); border-color: var(--miss-bd); }
+.exp-summary.err { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); }
+.note-box {
+  font-size: 12px; padding: 8px 10px; border-radius: var(--rs);
+  background: var(--miss-bg); color: var(--miss); border: 1px solid var(--miss-bd);
+}
+.tb-box {
+  font-size: 12px; padding: 8px 10px; border-radius: var(--rs);
+  background: var(--info-bg); color: var(--info); border: 1px solid var(--border);
+}
+.exp-list { display: flex; flex-direction: column; gap: 6px; }
+.exp-card {
+  padding: 9px 11px; border-radius: var(--rs);
+  border: 1px solid var(--border); background: var(--surface-2);
+  font-size: 13px; line-height: 1.5;
+}
+.exp-card.is-ok { border-left: 4px solid var(--ok); }
+.exp-card.is-err { border-left: 4px solid var(--err); }
+.exp-card.is-miss { border-left: 4px solid var(--miss); }
+.exp-card-head {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 3px; font-weight: 700;
+}
+.tag-mini {
+  font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 99px;
+}
+.meta-editor {
+  margin-top: 8px; padding: 10px; border-radius: var(--rs);
+  background: var(--surface-2); border: 1px solid var(--border);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.err-tags { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.err-tag {
+  font-size: 11px; padding: 3px 8px; border-radius: 99px;
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--muted); cursor: pointer;
+}
+.err-tag.on { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); font-weight: 700; }
+textarea, input[type="text"], input[type="email"], input[type="password"], select {
+  font-family: inherit; font-size: 13px; color: var(--text);
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--rs); padding: 7px 10px;
+}
+textarea { width: 100%; resize: vertical; min-height: 54px; }
+.grid-nav {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 6px;
+}
+.cell {
+  height: 36px; border-radius: 7px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); font-size: 11px; font-weight: 700;
+  cursor: pointer; position: relative; display: flex; align-items: center; justify-content: center;
+}
+.cell.cur { outline: 2px solid var(--primary); outline-offset: 1px; }
+.cell.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+.cell.miss { background: var(--miss-bg); color: var(--miss); border-color: var(--miss-bd); }
+.cell.err { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); }
+.cell.star::after {
+  content: "★"; position: absolute; top: -4px; right: 1px; font-size: 9px; color: var(--star);
+}
+.stats-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px;
+}
+.stat-box {
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: var(--rs); padding: 8px 10px; text-align: center;
+}
+.stat-v { font-size: 18px; font-weight: 700; }
+.stat-l { font-size: 11px; color: var(--muted); }
+.topic-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 6px 8px; border-radius: var(--rs); border: 1px solid var(--border);
+  background: var(--surface-2); font-size: 12px; cursor: pointer;
+}
+.topic-row:hover { border-color: var(--primary); }
+.round-chip {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px;
+  border-radius: var(--rs); border: 1px solid var(--border); background: var(--surface-2);
+  font-size: 12px; cursor: pointer;
+}
+.round-chip.active { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); font-weight: 700; }
+.single-nav {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 14px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r);
+}
+.study-item {
+  border: 1px solid var(--border); border-radius: var(--rs);
+  padding: 12px; background: var(--surface-2); margin-bottom: 8px;
+}
+.study-q { font-weight: 700; font-size: 14px; margin-bottom: 6px; }
+.study-a { font-size: 13px; white-space: pre-line; color: var(--text); }
+.modal-bg {
+  position: fixed; inset: 0; background: rgba(0, 0, 0, 0.5);
+  display: none; align-items: center; justify-content: center; padding: 14px; z-index: 100;
+}
+.modal-bg.open { display: flex; }
+.modal {
+  width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 18px; box-shadow: 0 20px 50px rgba(0,0,0,0.28);
+}
+.modal h3 { margin: 0 0 8px; font-size: 16px; }
+.modal-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+.hidden { display: none !important; }
+.muted { color: var(--muted); font-size: 12px; }
+.row-wrap { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+@media (max-width: 640px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .q-stem { font-size: 15px; }
+  .opt-btn { font-size: 13.5px; padding: 9px 10px; }
+  .card, .q-card { padding: 12px; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="top-row1">
+      <div class="brand-wrap">
+        <a class="btn" href="./index.html" style="text-decoration:none;padding:4px 9px;font-size:12px;" title="返回刷题总目录">← 目录</a>
+        <span class="title">分细一-12章-蛋白质的生物合成</span>
+        <span class="sync-pill" id="syncPill" title="点击重试同步或查看状态">📱 已暂存本地</span>
+        <span class="badge" id="roundBadge">第 1 轮 · 0/109</span>
+      </div>
+      <div class="top-actions">
+        <button class="btn btn-icon" id="btnTheme" title="切换浅色/深色模式" aria-label="切换主题">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <button class="btn" id="btnAuth">云端登录</button>
+      </div>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+    <div class="top-row2">
+      <div class="top-subrow">
+        <button class="btn" id="btnPanelStats" style="border-color:var(--primary);color:var(--primary);">题卡</button>
+        <div class="seg" id="modeSeg">
+          <button class="btn btn-active" data-mode="quiz">刷题</button>
+          <button class="btn" data-mode="review">背题复盘</button>
+          <button class="btn" data-mode="focus">错题与重点</button>
+          <button class="btn" data-mode="terms">名解(14)</button>
+          <button class="btn" data-mode="essay">问答(12)</button>
+        </div>
+      </div>
+      <div class="top-subrow">
+        <button class="btn btn-p" id="btnNewRound">+ 新一轮</button>
+        <button class="btn" id="btnSubmitAll">整卷交卷</button>
+        <button class="btn" id="btnViewToggle">切换单题专注</button>
+        <button class="btn" id="btnPanelBackup">备份/数据</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- Collapsible Filter Banner -->
+  <div class="card hidden" id="filterBanner" style="padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+    <span id="filterBannerText" style="font-size:13px;font-weight:600;"></span>
+    <button class="btn" id="btnClearFilter">清除筛选</button>
+  </div>
+
+  <!-- Stats & Navigation Grid Panel -->
+  <section class="card" id="statsPanel">
+    <div class="row-wrap" style="justify-content:space-between;margin-bottom:10px;">
+      <strong>轮次对比与历史快照</strong>
+      <button class="btn" id="btnCloseStats">收起</button>
+    </div>
+    <div class="row-wrap" id="roundsBar" style="margin-bottom:12px;"></div>
+    <div class="stats-grid">
+      <div class="stat-box"><div class="stat-v" id="stDone">0/109</div><div class="stat-l">本轮已交</div></div>
+      <div class="stat-box"><div class="stat-v" id="stAcc">-</div><div class="stat-l">本轮全对率</div></div>
+      <div class="stat-box"><div class="stat-v" id="stMiss" style="color:var(--miss);">0</div><div class="stat-l">漏选(X型)</div></div>
+      <div class="stat-box"><div class="stat-v" id="stErr" style="color:var(--err);">0</div><div class="stat-l">错选/多选</div></div>
+    </div>
+    <div style="margin-bottom:10px;">
+      <div class="row-wrap" style="justify-content:space-between;margin-bottom:6px;">
+        <strong style="font-size:13px;">题卡导航宫格（点击跳题）</strong>
+        <div class="row-wrap" id="gridFilter">
+          <button class="btn btn-active" data-gf="all">全部</button>
+          <button class="btn" data-gf="A">A型</button>
+          <button class="btn" data-gf="X">X型</button>
+          <button class="btn" data-gf="unanswered">未做</button>
+          <button class="btn" data-gf="wrong">错/漏</button>
+          <button class="btn" data-gf="star">重点</button>
+        </div>
+      </div>
+      <div class="grid-nav" id="gridNav"></div>
+    </div>
+    <div>
+      <strong style="font-size:13px;display:block;margin-bottom:6px;">考点薄弱分析（点击筛选该考点题目）</strong>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px;" id="topicStats"></div>
+    </div>
+  </section>
+
+  <!-- Quiz / Review Container -->
+  <div id="quizArea" style="display:flex;flex-direction:column;gap:12px;"></div>
+
+  <!-- Single View Footer Nav -->
+  <div class="single-nav hidden" id="singleNav">
+    <button class="btn" id="btnPrev">← 上一题</button>
+    <span class="muted" id="singlePos" style="font-weight:700;">1 / 109</span>
+    <button class="btn btn-p" id="btnNext">下一题 →</button>
+  </div>
+
+  <!-- Study Area (名词解释 & 问答题) -->
+  <section class="card hidden" id="studyArea"></section>
+
+  <div class="muted" style="text-align:center;padding:6px 0;">
+    快捷键：<code>A–E</code> 选择 · <code>Shift+A–E</code> 排除 · <code>Enter</code> 提交/下一题 · <code>←/→</code> 切题 · <code>F</code> 标为重点
+  </div>
+</main>
+
+<!-- Modal: Start New Round -->
+<div class="modal-bg" id="newRoundModal">
+  <div class="modal">
+    <h3>开启新一轮复习（保留全部历史记录）</h3>
+    <p class="muted">之前各轮的作答、正确率快照、错因与笔记都会完整保留。请选择本轮刷题范围：</p>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;" id="scopeOpts">
+      <label class="round-chip"><input type="radio" name="rscope" value="all" checked> 全卷重刷（109 题）</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="wrong"> 仅刷错题（历史错过或上一轮未全对）</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="x_miss_err"> 仅刷 X 型漏选或错选题</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="star"> 仅刷重点收藏题</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="smart"> 智能复盘池（错题 + 重点 + 尚未连对2次）</label>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" data-close="newRoundModal">取消</button>
+      <button class="btn btn-p" id="btnConfirmNewRound">开始新轮次</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Backup / Data / Bulk Answer / Clear -->
+<div class="modal-bg" id="backupModal">
+  <div class="modal">
+    <h3>备份、标答校对与数据管理</h3>
+    <div style="display:flex;flex-direction:column;gap:12px;margin-top:10px;">
+      <div style="padding:10px;border:1px solid var(--border);border-radius:var(--rs);background:var(--surface-2);">
+        <strong style="font-size:13px;">进度备份（JSON）</strong>
+        <div class="row-wrap" style="margin-top:8px;">
+          <button class="btn" id="btnExportJson">导出 JSON 备份</button>
+          <label class="btn" style="margin:0;">导入 JSON 备份<input type="file" id="importJsonFile" accept=".json" class="hidden"></label>
+        </div>
+      </div>
+
+      <div style="padding:10px;border:1px solid var(--border);border-radius:var(--rs);background:var(--surface-2);">
+        <strong style="font-size:13px;">Markdown 复盘报告</strong>
+        <div class="row-wrap" style="margin-top:8px;">
+          <button class="btn btn-p" id="btnGenMd">一键复制复盘报告</button>
+        </div>
+        <textarea id="mdPreview" class="hidden" style="margin-top:8px;min-height:110px;" readonly></textarea>
+      </div>
+
+      <div style="padding:10px;border:1px solid var(--border);border-radius:var(--rs);background:var(--surface-2);">
+        <strong style="font-size:13px;">批量粘贴标答（校对书后答案）</strong>
+        <div class="muted" style="margin:4px 0;">格式示例：<code>A1:B A2:D X3:ABDE</code>（空格或换行分隔，留空不改）</div>
+        <textarea id="bulkAnsInput" placeholder="例如：&#10;A26:E&#10;X3:ABDE&#10;X18:ABCD"></textarea>
+        <div class="row-wrap" style="margin-top:6px;">
+          <button class="btn" id="btnApplyBulkAns">应用批量标答</button>
+          <button class="btn" id="btnResetAnsOverrides">恢复默认标答</button>
+          <span class="muted" id="bulkAnsMsg"></span>
+        </div>
+      </div>
+
+      <div style="padding:10px;border:1px solid var(--err-bd);border-radius:var(--rs);background:var(--err-bg);">
+        <strong style="font-size:13px;color:var(--err);">危险区域（彻底抹除，与「开启新一轮」不同）</strong>
+        <div class="muted" style="margin:4px 0 8px;">仅当你确定要删除全部轮次、错题、笔记与收藏时使用。</div>
+        <button class="btn btn-d" id="btnAskClear">清空作答记录</button>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" data-close="backupModal">关闭</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Double-Confirm Clear -->
+<div class="modal-bg" id="clearConfirmModal">
+  <div class="modal">
+    <h3 style="color:var(--err);">二次确认：清空全部作答记录</h3>
+    <p class="muted">此操作会永久清空本套题所有轮次的历史快照、作答、错因标签与个人笔记，无法撤销。如只是想重刷，请点取消并改用「+ 新一轮」。</p>
+    <div class="modal-foot">
+      <button class="btn" data-close="clearConfirmModal">取消</button>
+      <button class="btn btn-d" id="btnDoClear">确定彻底清空</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Manual Edit Answer for Single Question -->
+<div class="modal-bg" id="editAnsModal">
+  <div class="modal">
+    <h3 id="editAnsTitle">修改标答</h3>
+    <p class="muted">对照书后参考答案勾选本题正确选项，保存后将立即按新标答重新判分。</p>
+    <div class="row-wrap" id="editAnsChecks" style="margin:10px 0;"></div>
+    <div class="modal-foot">
+      <button class="btn" data-close="editAnsModal">取消</button>
+      <button class="btn btn-p" id="btnSaveSingleAns">保存标答</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Cloud Auth (Login / Register / Password Reset) -->
+<div class="modal-bg" id="authModal">
+  <div class="modal">
+    <h3 id="authTitle">云端同步账号</h3>
+    <p class="muted" id="authDesc">登录或免费注册邮箱账号，实现手机与电脑跨设备云端同步（每人进度完全独立、互不可见）。未登录也可离线完整使用。</p>
+    <div id="authErr" class="note-box hidden" style="margin-bottom:10px;background:var(--err-bg);color:var(--err);border-color:var(--err-bd);"></div>
+    <div id="authOk" class="note-box hidden" style="margin-bottom:10px;background:var(--ok-bg);color:var(--ok);border-color:var(--ok-bd);"></div>
+    <div id="authTabs" class="seg" style="margin-bottom:12px;">
+      <button type="button" class="btn btn-active" id="tabLogin">登录</button>
+      <button type="button" class="btn" id="tabSignup">注册新账号</button>
+    </div>
+    <form id="authForm">
+      <div style="margin-bottom:8px;">
+        <div class="muted" style="margin-bottom:3px;">邮箱</div>
+        <input type="email" id="authEmail" required style="width:100%;" placeholder="your@email.com" autocomplete="email">
+      </div>
+      <div style="margin-bottom:6px;">
+        <div class="muted" style="margin-bottom:3px;">密码</div>
+        <input type="password" id="authPass" required minlength="6" style="width:100%;" placeholder="至少 6 位" autocomplete="current-password">
+      </div>
+      <div id="authResetRow" style="text-align:right;margin-bottom:10px;">
+        <button type="button" id="btnResetPass" style="background:none;border:none;color:var(--pri);font-size:12px;cursor:pointer;padding:2px 0;">忘记密码？发送重置邮件</button>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" data-close="authModal">取消</button>
+        <button type="submit" class="btn btn-p" id="btnLoginSubmit">登录同步</button>
+      </div>
+    </form>
+    <div id="authSignedIn" class="hidden">
+      <div class="tb-box" style="margin-bottom:10px;">当前已登录：<strong id="authUserLabel"></strong></div>
+      <div class="modal-foot">
+        <button class="btn" data-close="authModal">关闭</button>
+        <button class="btn btn-d" id="btnLogout">退出登录</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// =========================================================================
+// 1. 独立题库区（QUESTIONS）— 方便后续核对、勘误或追加
+// =========================================================================
+const STORAGE_KEY = "quiz_molcell1_ch12_ax_v1";
+const APP_ID = "med-quiz-molcell1-ch12";
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyB-cPNJswjxIxMDrpO90zhWvgZi35LtHH0",
+  authDomain: "homework-1ed6a.firebaseapp.com",
+  projectId: "homework-1ed6a",
+  storageBucket: "homework-1ed6a.firebasestorage.app",
+  messagingSenderId: "30011273248",
+  appId: "1:30011273248:web:e80a38bb0e2bf5006fcc45",
+  measurementId: "G-1MVZ40WLJB"
+};
+
+const QUESTIONS = [
+  {
+    "id": "A1",
+    "type": "A",
+    "num": "1",
+    "q": "原核生物起始氨基酰-tRNA是",
+    "options": {
+      "A": "Met-tRNAᵢᴹᵉᵗ",
+      "B": "Met-tRNAₑᴹᵉᵗ",
+      "C": "fMet-tRNAᶠᴹᵉᵗ",
+      "D": "Val-tRNAᵛᵃˡ",
+      "E": "任何氨基酰-tRNA"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "翻译起始",
+      "原核生物",
+      "起始氨基酰-tRNA"
+    ],
+    "explanations": {
+      "A": "错。Met-tRNAᵢᴹᵉᵗ（下标i表示initiation起始）是真核生物用来启动蛋白质合成的起始氨基酰-tRNA，其甲硫氨酸不发生甲酰化。",
+      "B": "错。Met-tRNAₑᴹᵉᵗ（下标e表示elongation延长）用于在肽链延长阶段往肽链内部运送甲硫氨酸，不是起始用的tRNA。",
+      "C": "对。原核生物（如细菌）合成蛋白质时，第一个上场的原料是经过甲酰化修饰的甲硫氨酰-tRNA，即N-甲酰甲硫氨酰-tRNA（fMet-tRNAᶠᴹᵉᵗ），其中f代表甲酰基。",
+      "D": "错。Val-tRNAᵛᵃˡ携带的是缬氨酸，通常在肽链延长阶段使用，不是起始氨基酰-tRNA。",
+      "E": "错。蛋白质合成必须从特定的起始氨基酰-tRNA开始，不能随便拿任何一种氨基酰-tRNA开头。"
+    }
+  },
+  {
+    "id": "A2",
+    "type": "A",
+    "num": "2",
+    "q": "真核生物起始氨基酰-tRNA是",
+    "options": {
+      "A": "Met-tRNAᵢᴹᵉᵗ",
+      "B": "Met-tRNAₑᴹᵉᵗ",
+      "C": "fMet-tRNAᶠᴹᵉᵗ",
+      "D": "Val-tRNAᵛᵃˡ",
+      "E": "任何氨基酰-tRNA"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "翻译起始",
+      "真核生物",
+      "起始氨基酰-tRNA"
+    ],
+    "explanations": {
+      "A": "对。真核生物（包括人类）启动蛋白质合成时使用的是未经甲酰化修饰的起始甲硫氨酰-tRNA，记作Met-tRNAᵢᴹᵉᵗ（i代表起始initiation）。",
+      "B": "错。Met-tRNAₑᴹᵉᵗ（e代表延长elongation）负责在肽链延长过程中往内部插入甲硫氨酸，不用于起始。",
+      "C": "错。fMet-tRNAᶠᴹᵉᵗ带有甲酰基修饰，是原核生物（细菌）特有的起始氨基酰-tRNA。",
+      "D": "错。Val-tRNAᵛᵃˡ携带缬氨酸，仅用于肽链延长阶段，不能启动翻译。",
+      "E": "错。翻译起始具有严格特异性，必须由专用的起始氨基酰-tRNA承担，不能用任意氨基酰-tRNA代替。"
+    }
+  },
+  {
+    "id": "A3",
+    "type": "A",
+    "num": "3",
+    "q": "蛋白质生物合成的方向是",
+    "options": {
+      "A": "从C端到N端",
+      "B": "从N端到C端",
+      "C": "定点双向进行",
+      "D": "从5'端到3'端",
+      "E": "从3'端到5'端"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "翻译方向",
+      "蛋白质生物合成"
+    ],
+    "explanations": {
+      "A": "错。方向说反了，新生多肽链总是先出现N端（氨基端），最后才生成C端（羧基端）。",
+      "B": "对。蛋白质由氨基酸首尾相连而成，一头是游离氨基（N端），另一头是游离羧基（C端）。核糖体合成蛋白质时，严格沿着从N端到C端的方向逐个添加氨基酸。",
+      "C": "错。定点双向进行是DNA复制的特点，而不是蛋白质合成的方向。",
+      "D": "错。从5'端到3'端是核酸（DNA、RNA）的合成方向，也是核糖体阅读mRNA密码子的方向，但蛋白质本身没有5'端和3'端。",
+      "E": "错。蛋白质没有3'端和5'端，这是核酸链的方向表示法。"
+    }
+  },
+  {
+    "id": "A4",
+    "type": "A",
+    "num": "4",
+    "q": "蛋白质生物合成的部位是",
+    "options": {
+      "A": "核小体",
+      "B": "线粒体",
+      "C": "核糖体",
+      "D": "细胞核",
+      "E": "内质网"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "核糖体",
+      "蛋白质生物合成体系"
+    ],
+    "explanations": {
+      "A": "错。核小体是细胞核内DNA缠绕组蛋白形成的结构单位，负责打包遗传物质，不合成蛋白质。",
+      "B": "错。线粒体主要是细胞的“发电厂”（产生ATP），虽然其内部有少量自带的核糖体，但细胞蛋白质合成的根本场所是核糖体本身。",
+      "C": "对。核糖体是细胞内专门负责“读懂mRNA图纸、把氨基酸组装成蛋白质”的微型工厂，所有蛋白质的翻译都在核糖体上进行。",
+      "D": "错。细胞核是DNA复制和转录生成RNA的场所，mRNA必须运出细胞核到细胞质中才能由核糖体翻译成蛋白质。",
+      "E": "错。粗面内质网上附着了许多核糖体，内质网主要负责对新合成的分泌型蛋白进行折叠、加工和运输，真正执行氨基酸连接的是核糖体。"
+    }
+  },
+  {
+    "id": "A5",
+    "type": "A",
+    "num": "5",
+    "q": "蛋白质生物合成中，起始密码子是",
+    "options": {
+      "A": "UAA",
+      "B": "UGA",
+      "C": "UAG",
+      "D": "UUU",
+      "E": "AUG"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "遗传密码",
+      "起始密码子"
+    ],
+    "explanations": {
+      "A": "错。UAA是终止密码子，遇到它时蛋白质合成就会停止，不编码任何氨基酸。",
+      "B": "错。UGA是终止密码子，告诉核糖体肽链合成到此结束。",
+      "C": "错。UAG是终止密码子，负责终止翻译过程。",
+      "D": "错。UUU是编码苯丙氨酸（Phe）的普通密码子，不是起始密码子。",
+      "E": "对。AUG是蛋白质合成的起始密码子，它既充当“开始合成”的信号，又编码甲硫氨酸（原核生物起始时为甲酰甲硫氨酸）。"
+    }
+  },
+  {
+    "id": "A6",
+    "type": "A",
+    "num": "6",
+    "q": "下列关于遗传密码的正确描述是",
+    "options": {
+      "A": "每种氨基酸都有多个密码子",
+      "B": "编码氨基酸的密码子有64个",
+      "C": "细胞核和线粒体使用相同遗传密码",
+      "D": "位于mRNA上",
+      "E": "起始密码子和终止密码子都不止一个"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "遗传密码",
+      "mRNA"
+    ],
+    "explanations": {
+      "A": "错。大多数氨基酸有多个密码子（简并性），但甲硫氨酸（AUG）和色氨酸（UGG）各自只有1个密码子。",
+      "B": "错。遗传密码总共有64个，但其中3个（UAA、UAG、UGA）是终止密码子不编码氨基酸，所以真正编码氨基酸的密码子只有61个。",
+      "C": "错。虽然遗传密码几乎通用，但存在例外：人类线粒体的遗传密码与细胞核并不完全相同（例如线粒体中UGA不作为终止密码，而是编码色氨酸）。",
+      "D": "对。遗传密码就是mRNA链上从5'端到3'端每3个相邻核苷酸组成的三联体，直接作为翻译的“图纸”。",
+      "E": "错。终止密码子有3个（UAA、UAG、UGA），但经典的起始密码子通常只有AUG这1个（极少数原核生物偶用GUG）。"
+    }
+  },
+  {
+    "id": "A7",
+    "type": "A",
+    "num": "7",
+    "q": "核糖体循环过程中，需要碱基配对的步骤是",
+    "options": {
+      "A": "转位",
+      "B": "成肽",
+      "C": "进位",
+      "D": "结合释放因子",
+      "E": "释放肽链"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "核糖体循环",
+      "翻译延长",
+      "进位"
+    ],
+    "explanations": {
+      "A": "错。转位是指核糖体沿着mRNA向3'端移动一个密码子的距离，是位置移动，不涉及新tRNA的碱基配对识别。",
+      "B": "错。成肽是指转肽酶把P位上的肽链转移到A位氨基酸上形成肽键，是化学键的连接，不依赖碱基配对。",
+      "C": "对。进位（注册）是指携带新氨基酸的氨基酰-tRNA进入核糖体A位，它必须通过自身反密码子与mRNA上的密码子进行碱基互补配对，才能确认“送对了氨基酸”。",
+      "D": "错。释放因子是蛋白质分子，它直接识别mRNA上的终止密码子，并不像tRNA那样通过核苷酸碱基互补配对来结合。",
+      "E": "错。释放肽链是水解肽酰-tRNA上的酯键把做好的蛋白质放出来，不涉及碱基配对。"
+    }
+  },
+  {
+    "id": "A8",
+    "type": "A",
+    "num": "8",
+    "q": "氨基酸活化所需能量来源于",
+    "options": {
+      "A": "ATP",
+      "B": "GTP",
+      "C": "CTP",
+      "D": "TTP",
+      "E": "UTP"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "氨基酸活化",
+      "能量消耗"
+    ],
+    "explanations": {
+      "A": "对。氨基酸必须先被“充电”活化，才能连到tRNA上，这个过程由氨基酰-tRNA合成酶催化，专门消耗ATP（水解为AMP和PPi，相当于消耗2个高能磷酸键）。",
+      "B": "错。GTP用于翻译的起始、延长（进位、转位）和终止阶段，而不是氨基酸活化阶段。",
+      "C": "错。CTP主要参与磷脂合成及RNA合成等，不用于氨基酸活化供能。",
+      "D": "错。TTP（dTTP）是合成DNA的原料，不参与蛋白质合成供能。",
+      "E": "错。UTP主要参与糖原合成和RNA合成，不用于氨基酸活化。"
+    }
+  },
+  {
+    "id": "A9",
+    "type": "A",
+    "num": "9",
+    "q": "翻译延长阶段所需能量来源于",
+    "options": {
+      "A": "ATP",
+      "B": "GTP",
+      "C": "CTP",
+      "D": "TTP",
+      "E": "UTP"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "翻译延长",
+      "能量消耗"
+    ],
+    "explanations": {
+      "A": "错。ATP只用在翻译准备阶段的“氨基酸活化”步骤，进入核糖体后的延长阶段不用ATP。",
+      "B": "对。翻译延长阶段包括进位、成肽、转位三步，其中进位（消耗1分子GTP）和转位（消耗1分子GTP）都需要水解GTP来提供能量。",
+      "C": "错。CTP不作为蛋白质翻译延长阶段的供能物质。",
+      "D": "错。TTP不参与翻译延长阶段的供能。",
+      "E": "错。UTP不参与翻译延长阶段的供能。"
+    }
+  },
+  {
+    "id": "A10",
+    "type": "A",
+    "num": "10",
+    "q": "1分子氨基酸活化为1分子氨基酰-tRNA需要消耗的高能磷酸键的数目是",
+    "options": {
+      "A": "1",
+      "B": "2",
+      "C": "3",
+      "D": "4",
+      "E": "5"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "氨基酸活化",
+      "能量消耗"
+    ],
+    "explanations": {
+      "A": "错。1分子ATP在活化氨基酸时不是水解成ADP+Pi（1个高能键），而是水解成AMP+PPi，焦磷酸PPi随后又迅速水解成2分子Pi，共消耗2个高能磷酸键。",
+      "B": "对。氨基酸活化消耗1分子ATP，生成AMP和PPi（焦磷酸），PPi紧接着被焦磷酸酶水解为2个Pi以推动反应彻底进行，因此共消耗2个高能磷酸键。",
+      "C": "错。3个高能磷酸键不符合氨基酸活化的耗能数目。",
+      "D": "错。4个高能磷酸键是“肽链每延长1个氨基酸残基”的总耗能（活化2个 + 进位1个GTP + 转位1个GTP），本题只问“氨基酸活化”这一步。",
+      "E": "错。5个高能磷酸键过多，不符合实际耗能。"
+    }
+  },
+  {
+    "id": "A11",
+    "type": "A",
+    "num": "11",
+    "q": "氨基酸与tRNA结合的化学键是",
+    "options": {
+      "A": "肽键",
+      "B": "酯键",
+      "C": "二硫键",
+      "D": "离子键",
+      "E": "氢键"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "氨基酰-tRNA",
+      "氨基酸活化"
+    ],
+    "explanations": {
+      "A": "错。肽键是两个氨基酸之间首尾相连形成的化学键，用于组成多肽链，而不是氨基酸与tRNA之间的键。",
+      "B": "对。氨基酸的羧基（-COOH）与tRNA 3'末端腺苷酸核糖上的羟基（-OH）脱水缩合，形成高能的酯键（氨基酰酯键），储存的能量供后续成肽使用。",
+      "C": "错。二硫键是两个半胱氨酸巯基氧化形成的键，用于稳定蛋白质空间结构，与tRNA结合无关。",
+      "D": "错。离子键是正负电荷之间的静电吸引，不够牢固，氨基酸必须以共价酯键连在tRNA上。",
+      "E": "错。氢键较弱，主要用于tRNA自身折叠以及密码子与反密码子的配对，不是连接氨基酸和tRNA的共价键。"
+    }
+  },
+  {
+    "id": "A12",
+    "type": "A",
+    "num": "12",
+    "q": "下列关于遗传密码的错误描述是",
+    "options": {
+      "A": "遗传密码具有种属特异性",
+      "B": "遗传密码阅读方向是从5'端至3'端",
+      "C": "遗传密码的基本单位是核苷酸三联体",
+      "D": "密码子第3位碱基一般不影响编码氨基酸的特异性",
+      "E": "遗传密码阅读方向决定多肽链的合成方向"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "遗传密码特点",
+      "通用性"
+    ],
+    "explanations": {
+      "A": "对（此项描述错误，符合题意）。遗传密码具有“通用性”，从病毒、细菌到人类几乎共用同一套遗传密码，并不具有种属特异性。",
+      "B": "错（此项描述正确）。核糖体沿着mRNA从5'端向3'端依次阅读密码子。",
+      "C": "错（此项描述正确）。mRNA上每3个相邻的核苷酸组成一个密码子（三联体密码），决定一个氨基酸或终止信号。",
+      "D": "错（此项描述正确）。由于简并性和摆动性，编码同一种氨基酸的多个密码子往往前两位相同、只有第3位不同，因此第3位碱基变化通常不改变所编码的氨基酸。",
+      "E": "错（此项描述正确）。mRNA从5'→3'的阅读顺序一一对应着多肽链从N端→C端的合成方向。"
+    }
+  },
+  {
+    "id": "A13",
+    "type": "A",
+    "num": "13",
+    "q": "蛋白质生物合成中，不需要消耗能量的环节是",
+    "options": {
+      "A": "起始阶段",
+      "B": "进位",
+      "C": "成肽",
+      "D": "转位",
+      "E": "终止阶段"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "翻译过程",
+      "能量消耗",
+      "成肽"
+    ],
+    "explanations": {
+      "A": "错。翻译起始阶段需要消耗GTP（真核生物扫描mRNA还需额外消耗ATP）来组装核糖体起始复合物。",
+      "B": "错。进位阶段需要延长因子（原核EF-Tu/真核eEF1-α）水解1分子GTP供能。",
+      "C": "对。成肽过程不需要额外消耗ATP或GTP，因为氨基酸在活化连到tRNA上时，其高能酯键里已经提前存好了能量，成肽时直接断开酯键释放能量就能形成肽键。",
+      "D": "错。转位阶段需要转位酶（原核EF-G/真核eEF-2）水解1分子GTP来推动核糖体移动。",
+      "E": "错。终止阶段需要释放因子（如RF-3/eRF-3）水解GTP来促进释放因子解离和肽链释放。"
+    }
+  },
+  {
+    "id": "A14",
+    "type": "A",
+    "num": "14",
+    "q": "氨基酰-tRNA合成酶的高度特异性是指",
+    "options": {
+      "A": "一种氨基酰-tRNA合成酶特异识别一种氨基酸和一种tRNA",
+      "B": "一种氨基酰-tRNA合成酶特异识别多种氨基酸和一种tRNA",
+      "C": "一种氨基酰-tRNA合成酶特异识别一种氨基酸和多种tRNA",
+      "D": "一种氨基酰-tRNA合成酶特异识别多种氨基酸和多种tRNA",
+      "E": "不同氨基酰-tRNA合成酶也可识别相同的氨基酸和tRNA"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "氨基酰-tRNA合成酶",
+      "氨基酸活化"
+    ],
+    "explanations": {
+      "A": "错。细胞内只有20种氨基酰-tRNA合成酶（对应20种氨基酸），但携带同一种氨基酸的tRNA可以有好几种（同工tRNA），所以一种酶要识别同种氨基酸对应的多种tRNA，而不是只认1种tRNA。",
+      "B": "错。如果一种酶能识别多种氨基酸，就会把错误的氨基酸装到tRNA上，导致蛋白质翻译出错。",
+      "C": "对。细胞内20种氨基酸各有1种专属的氨基酰-tRNA合成酶，它严格只认对应的那1种氨基酸，但能识别并结合专门运送这种氨基酸的多种同工tRNA，保证翻译的准确性。",
+      "D": "错。一种酶绝不能识别多种氨基酸，否则会破坏遗传密码翻译的精确性。",
+      "E": "错。不同氨基酰-tRNA合成酶各司其职，互不串门，不会去识别相同的氨基酸和tRNA。"
+    }
+  },
+  {
+    "id": "A15",
+    "type": "A",
+    "num": "15",
+    "q": "蛋白质磷酸化的修饰位点可以是",
+    "options": {
+      "A": "甘氨酸",
+      "B": "酪氨酸",
+      "C": "苯丙氨酸",
+      "D": "谷氨酸",
+      "E": "赖氨酸"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "翻译后加工",
+      "蛋白质磷酸化"
+    ],
+    "explanations": {
+      "A": "错。甘氨酸的侧链只是一个氢原子，没有羟基（-OH），无法接上磷酸基团。",
+      "B": "对。蛋白质磷酸化主要发生在侧链含有羟基（-OH）的氨基酸残基上，即丝氨酸（Ser）、苏氨酸（Thr）和酪氨酸（Tyr）。酪氨酸侧链有酚羟基，是经典磷酸化位点。",
+      "C": "错。苯丙氨酸侧链是苯环，没有羟基（比酪氨酸少一个-OH），因此不能被磷酸化。",
+      "D": "错。谷氨酸侧链是羧基，不是经典真核蛋白质磷酸化的常见位点。",
+      "E": "错。赖氨酸侧链是氨基，常发生乙酰化、甲基化和泛素化修饰，而非磷酸化修饰。"
+    }
+  },
+  {
+    "id": "A16",
+    "type": "A",
+    "num": "16",
+    "q": "决定20种氨基酸的密码子共有",
+    "options": {
+      "A": "60个",
+      "B": "61个",
+      "C": "62个",
+      "D": "63个",
+      "E": "64个"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "遗传密码"
+    ],
+    "explanations": {
+      "A": "错。64个总密码子减去3个终止密码子等于61个，不是60个。",
+      "B": "对。mRNA有4种碱基，每3个组成1个密码子，共有4³=64个密码子；其中UAA、UAG、UGA为3个终止密码子（不编码氨基酸），剩余61个密码子共同决定20种氨基酸。",
+      "C": "错。终止密码子有3个而不是2个，所以编码氨基酸的密码子不是62个。",
+      "D": "错。终止密码子有3个而不是1个，所以不是63个。",
+      "E": "错。64个是遗传密码的总数，包含了3个不编码氨基酸的终止密码子。"
+    }
+  },
+  {
+    "id": "A17",
+    "type": "A",
+    "num": "17",
+    "q": "翻译的产物是",
+    "options": {
+      "A": "snRNA",
+      "B": "rRNA",
+      "C": "hnRNA",
+      "D": "蛋白质",
+      "E": "tRNA"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "翻译概念",
+      "中心法则"
+    ],
+    "explanations": {
+      "A": "错。snRNA（小核RNA）是转录的产物，参与剪接mRNA，不是翻译产物。",
+      "B": "错。rRNA（核糖体RNA）是转录的产物，用来组装核糖体，不是翻译产物。",
+      "C": "错。hnRNA（不均一核RNA，即真核mRNA前体）是转录的产物，不是翻译产物。",
+      "D": "对。在分子生物学中，“翻译”就是把mRNA上的核苷酸“语言”转换成氨基酸序列“语言”，最终生成多肽链（蛋白质）。",
+      "E": "错。tRNA（转运RNA）是转录的产物，在翻译中起搬运氨基酸的作用，但本身不是翻译的产物。"
+    }
+  },
+  {
+    "id": "A18",
+    "type": "A",
+    "num": "18",
+    "q": "不直接参与蛋白质生物合成的是",
+    "options": {
+      "A": "DNA",
+      "B": "氨基酸",
+      "C": "mRNA",
+      "D": "rRNA",
+      "E": "tRNA"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "蛋白质生物合成体系"
+    ],
+    "explanations": {
+      "A": "对。DNA是储存遗传信息的总蓝图，它需要先转录成mRNA，再由mRNA指导蛋白质合成，所以DNA不直接参与翻译过程。",
+      "B": "错。20种氨基酸是组装蛋白质的直接“砖块”（原料）。",
+      "C": "错。mRNA携带遗传密码，是蛋白质合成的直接模板。",
+      "D": "错。rRNA与蛋白质共同组成核糖体，是蛋白质合成的直接场所和催化中心（转肽酶活性来自rRNA）。",
+      "E": "错。tRNA负责搬运氨基酸并通过反密码子识别mRNA上的密码子，直接参与合成。"
+    }
+  },
+  {
+    "id": "A19",
+    "type": "A",
+    "num": "19",
+    "q": "为原核生物起始氨基酰-tRNA提供一碳单位的是",
+    "options": {
+      "A": "甲基",
+      "B": "甲烯基",
+      "C": "甲炔基",
+      "D": "羟甲基",
+      "E": "甲酰基"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "原核生物翻译起始",
+      "一碳单位"
+    ],
+    "explanations": {
+      "A": "错。甲基（-CH₃）常用于DNA或蛋白质的甲基化修饰，不是修饰原核起始甲硫氨酸的基团。",
+      "B": "错。甲烯基（-CH₂-）是一碳单位的一种形式，但不是用来修饰原核起始氨基酰-tRNA的。",
+      "C": "错。甲炔基（-CH=）是一碳单位的一种，但不用于起始甲硫氨酸的修饰。",
+      "D": "错。羟甲基不是提供给原核起始氨基酰-tRNA的一碳单位。",
+      "E": "对。原核生物起始氨基酰-tRNA是N-甲酰甲硫氨酰-tRNA（fMet-tRNAᶠᴹᵉᵗ），由N¹⁰-甲酰四氢叶酸提供一个甲酰基（-CHO）加到甲硫氨酸的氨基上。"
+    }
+  },
+  {
+    "id": "A20",
+    "type": "A",
+    "num": "20",
+    "q": "原核生物起始氨基酰-tRNA所需一碳单位的载体是",
+    "options": {
+      "A": "叶酸",
+      "B": "二氢叶酸",
+      "C": "四氢叶酸",
+      "D": "甲硫氨酸",
+      "E": "S-腺苷甲硫氨酸"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "原核生物翻译起始",
+      "四氢叶酸"
+    ],
+    "explanations": {
+      "A": "错。叶酸本身没有活性，必须在体内还原成四氢叶酸后才能作为一碳单位的载体。",
+      "B": "错。二氢叶酸是叶酸还原为四氢叶酸的中间产物，还不能直接运载甲酰基。",
+      "C": "对。四氢叶酸（FH₄/THF）是体内运载大多数一碳单位的专职载体，原核生物起始甲硫氨酸所需的甲酰基就是由N¹⁰-甲酰四氢叶酸提供的。",
+      "D": "错。甲硫氨酸是被修饰的原料本身，而不是运载甲酰基的载体。",
+      "E": "错。S-腺苷甲硫氨酸（SAM）是体内“甲基”的直接供体，不运载甲酰基。"
+    }
+  },
+  {
+    "id": "A21",
+    "type": "A",
+    "num": "21",
+    "q": "遗传密码的基本特点不包括",
+    "options": {
+      "A": "通用性",
+      "B": "连续性",
+      "C": "简并性",
+      "D": "多样性",
+      "E": "摆动性"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "遗传密码特点"
+    ],
+    "explanations": {
+      "A": "错。通用性是遗传密码的核心特点之一（几乎所有生物共用同一套密码）。",
+      "B": "错。连续性（无标点、不重叠）是遗传密码的基本特点之一。",
+      "C": "错。简并性（一种氨基酸可由多个密码子编码）是遗传密码的基本特点之一。",
+      "D": "对。教材总结的遗传密码基本特点包括方向性、连续性、简并性、摆动性和通用性，不包括“多样性”。",
+      "E": "错。摆动性（密码子第3位碱基与反密码子第1位碱基配对不严格）是遗传密码的基本特点之一。"
+    }
+  },
+  {
+    "id": "A22",
+    "type": "A",
+    "num": "22",
+    "q": "关于多聚核糖体正确的叙述是",
+    "options": {
+      "A": "只存在于细胞核中",
+      "B": "只存在于真核细胞中",
+      "C": "是蛋白质的前体分子",
+      "D": "是多个核糖体与mRNA结合的聚合物",
+      "E": "是多个核糖体聚合形成的复合物"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "多聚核糖体"
+    ],
+    "explanations": {
+      "A": "错。翻译发生在细胞质中，多聚核糖体位于细胞质（游离或附着于内质网），不在细胞核内。",
+      "B": "错。原核细胞和真核细胞中都广泛存在多聚核糖体，用来提高蛋白质合成效率。",
+      "C": "错。多聚核糖体是正在工作的“蛋白质流水线装置”，不是蛋白质前体分子本身。",
+      "D": "对。一条mRNA链上可以同时结合多个核糖体，像串珠一样依次移动、同时合成多条相同的多肽链，这种结构叫多聚核糖体，能极大提高翻译效率。",
+      "E": "错。缺少了关键的“mRNA”，核糖体并不是自己互相粘在一起，而是由同一条mRNA串连起来的。"
+    }
+  },
+  {
+    "id": "A23",
+    "type": "A",
+    "num": "23",
+    "q": "与真核生物翻译起始无关的是",
+    "options": {
+      "A": "AUG",
+      "B": "核糖体",
+      "C": "RNA聚合酶",
+      "D": "帽子结构",
+      "E": "eIF"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "真核生物翻译起始"
+    ],
+    "explanations": {
+      "A": "错。AUG是真核生物mRNA上的起始密码子，翻译从这里启动。",
+      "B": "错。核糖体（先40S小亚基、后60S大亚基）是组装翻译起始复合物的核心主体。",
+      "C": "对。RNA聚合酶是负责“转录”（以DNA为模板合成RNA）的酶，不参与以mRNA为模板合成蛋白质的翻译过程。",
+      "D": "错。真核生物mRNA的5'端帽子结构（m⁷GpppN）会被帽结合蛋白复合物识别，是定位核糖体小亚基、启动翻译的重要标志。",
+      "E": "错。eIF（真核翻译起始因子）在真核生物翻译起始中起关键协调作用。"
+    }
+  },
+  {
+    "id": "A24",
+    "type": "A",
+    "num": "24",
+    "q": "翻译延长阶段的起始步骤为",
+    "options": {
+      "A": "转位",
+      "B": "进位",
+      "C": "成肽",
+      "D": "氨基酸活化",
+      "E": "结合释放因子"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "翻译延长",
+      "核糖体循环"
+    ],
+    "explanations": {
+      "A": "错。转位是翻译延长循环的最后一步（第3步），在成肽之后发生。",
+      "B": "对。翻译延长阶段（核糖体循环）按固定顺序进行：第一步“进位”（新氨基酰-tRNA进入A位）→第二步“成肽”→第三步“转位”。因此起始步骤是进位。",
+      "C": "错。成肽是延长循环的第2步，必须等新氨基酸先进位到A位后才能形成肽键。",
+      "D": "错。氨基酸活化发生在翻译开始之前的准备阶段，不属于延长阶段内部步骤。",
+      "E": "错。结合释放因子发生在翻译终止阶段，不是延长阶段。"
+    }
+  },
+  {
+    "id": "A25",
+    "type": "A",
+    "num": "25",
+    "q": "关于真核生物翻译延长阶段的转位步骤的正确叙述是",
+    "options": {
+      "A": "空载tRNA从P位移到E位，再脱落",
+      "B": "核糖体向mRNA的5'端移动一个密码子的距离",
+      "C": "转位过程需要水解GTP供能",
+      "D": "肽酰-tRNA从P位移到A位",
+      "E": "eEF1-α具有转位酶活性"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "翻译延长",
+      "转位",
+      "真核生物"
+    ],
+    "explanations": {
+      "A": "错。原核生物教材中重点强调空载tRNA经P位→E位脱落；本题标准答案聚焦真核转位的核心耗能特征（选C），而真核转位常直接表述为空载tRNA从P位释放脱离核糖体。",
+      "B": "错。方向说反了，核糖体是沿着mRNA从5'端向3'端移动一个密码子的距离。",
+      "C": "对。无论是原核（EF-G）还是真核（eEF-2），转位步骤都需要转位酶水解1分子GTP来提供能量，推动核糖体沿mRNA向前移动一个密码子。",
+      "D": "错。方向说反了，成肽后肽链连在A位的tRNA上，转位时是把肽酰-tRNA从A位移到P位，从而空出A位迎接下一个氨基酸。",
+      "E": "错。eEF1-α负责“进位”，真核生物中具有转位酶活性的是eEF-2。"
+    }
+  },
+  {
+    "id": "A26",
+    "type": "A",
+    "num": "26",
+    "q": "蛋白质合成终止的原因是",
+    "options": {
+      "A": "核糖体到达mRNA分子的3'端",
+      "B": "释放因子进入A位识别终止密码子",
+      "C": "终止密码子不被识别，导致mRNA读码间断",
+      "D": "特异的氨基酰-tRNA进入A位",
+      "E": "mRNA出现发夹结构，导致核糖体无法移动"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "翻译终止",
+      "释放因子"
+    ],
+    "explanations": {
+      "A": "错。终止密码子后面通常还有一段3'端非翻译区（3'-UTR）和poly(A)尾，核糖体在遇到终止密码子时就停下来了，并不会走到mRNA的最末端。",
+      "B": "对。当核糖体A位遇到终止密码子（UAA、UAG、UGA）时，没有对应的tRNA能进来，而是由释放因子（RF/eRF）进入A位特异识别终止密码子，诱导转肽酶改为水解作用，把肽链释放出来并终止合成。",
+      "C": "错。终止密码子并非“不被识别”，而是由释放因子（蛋白质）专门识别，从而主动触发终止。",
+      "D": "错。没有能与终止密码子配对的氨基酰-tRNA。",
+      "E": "错。发夹结构是原核生物“转录终止”的常见机制，不是蛋白质翻译终止的原因。"
+    }
+  },
+  {
+    "id": "A27",
+    "type": "A",
+    "num": "27",
+    "q": "蛋白质合成终止不包括",
+    "options": {
+      "A": "释放因子进入P位",
+      "B": "核糖体停止移动",
+      "C": "mRNA从核糖体分离",
+      "D": "肽链从核糖体释放",
+      "E": "大小亚基分开"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "翻译终止"
+    ],
+    "explanations": {
+      "A": "对（此项错误，符合题意）。翻译终止时，P位里还占着连有新生肽链的肽酰-tRNA，终止密码子位于A位，所以释放因子是进入A位，而不是P位。",
+      "B": "错（属于终止过程）。识别终止密码子后，核糖体停止沿mRNA继续移动。",
+      "C": "错（属于终止过程）。翻译结束后，mRNA会从核糖体上解离下来。",
+      "D": "错（属于终止过程）。释放因子激活酯键水解，使合成完毕的多肽链从核糖体释放。",
+      "E": "错（属于终止过程）。核糖体的大、小亚基会解聚分开，准备进入下一轮新的翻译。"
+    }
+  },
+  {
+    "id": "A28",
+    "type": "A",
+    "num": "28",
+    "q": "关于原核生物与真核生物翻译起始阶段的区别的正确叙述是",
+    "options": {
+      "A": "原核生物需要的起始因子比真核生物多",
+      "B": "真核生物起始氨基酰-tRNA需要修饰",
+      "C": "原核生物靠帽结合蛋白复合物保证核糖体与mRNA正确定位结合",
+      "D": "真核生物靠S-D序列保证核糖体与mRNA正确定位结合",
+      "E": "真核生物的核糖体先结合起始氨基酰-tRNA再结合mRNA"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "原核与真核翻译起始比较"
+    ],
+    "explanations": {
+      "A": "错。正好相反，原核生物只需3种起始因子（IF-1、IF-2、IF-3），而真核生物复杂得多，需要十多种起始因子（eIF）。",
+      "B": "错。正好相反，原核生物的起始甲硫氨酸需要甲酰化修饰（fMet），真核生物的起始甲硫氨酸不需要甲酰化修饰。",
+      "C": "错。原核生物的mRNA没有5'端帽子结构，靠帽结合蛋白复合物定位的是真核生物。",
+      "D": "错。S-D序列（Shine-Dalgarno序列）是原核生物mRNA特有的核糖体结合位点，真核生物没有S-D序列。",
+      "E": "对。原核生物是小亚基先结合mRNA再结合起始tRNA；而真核生物是40S小亚基先和起始Met-tRNAᵢᴹᵉᵗ结合形成前起始复合物，再去结合mRNA的5'端帽子并扫描寻找第一个AUG。"
+    }
+  },
+  {
+    "id": "A29",
+    "type": "A",
+    "num": "29",
+    "q": "关于蛋白质生物合成的错误叙述是",
+    "options": {
+      "A": "包括起始、延长、终止三个阶段",
+      "B": "延长阶段可以分为进位、成肽、转位三个步骤",
+      "C": "每个阶段都需要各种蛋白质因子参与",
+      "D": "原核生物在细胞质中完成，真核生物在细胞核中完成",
+      "E": "蛋白质的合成过程就是翻译的过程"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "蛋白质生物合成概述"
+    ],
+    "explanations": {
+      "A": "错（此项正确）。蛋白质翻译过程经典地划分为起始、延长、终止三个连续阶段。",
+      "B": "错（此项正确）。肽链每延长一个氨基酸，都要经历进位、成肽、转位三步循环（核糖体循环）。",
+      "C": "错（此项正确）。起始需要起始因子（IF/eIF），延长需要延长因子（EF/eEF），终止需要释放因子（RF/eRF）。",
+      "D": "对（此项错误，符合题意）。无论是原核生物还是真核生物，蛋白质生物合成（翻译）都是在细胞质中的核糖体上完成的（线粒体、叶绿体内也有少量）；细胞核只负责DNA复制和转录，不进行翻译。",
+      "E": "错（此项正确）。将mRNA遗传信息转化为蛋白质氨基酸序列的过程就称为翻译。"
+    }
+  },
+  {
+    "id": "A30",
+    "type": "A",
+    "num": "30",
+    "q": "关于信号肽的错误叙述是",
+    "options": {
+      "A": "通常位于蛋白质的N端",
+      "B": "可以把蛋白质定向输送到细胞的某个部位",
+      "C": "C端有碱性氨基酸",
+      "D": "C端有信号肽酶作用的位点",
+      "E": "中段为疏水核心区"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "信号肽",
+      "蛋白质靶向输送"
+    ],
+    "explanations": {
+      "A": "错（此项正确）。分泌型蛋白的信号肽通常位于新生多肽链最先合成出来的N端，像“快递地址标签”一样一出来就能被识别。",
+      "B": "错（此项正确）。信号肽引导新生蛋白定向进入内质网，进而靶向输送到细胞特定部位或分泌出细胞。",
+      "C": "对（此项错误，符合题意）。信号肽结构分为三段：带正电荷的碱性氨基酸位于N端（碱性N端区），而不是C端；C端是极性加工区，含信号肽酶切割位点。",
+      "D": "错（此项正确）。信号肽的C端含有较小的中性氨基酸构成的切割位点，供内质网腔内的信号肽酶切除信号肽。",
+      "E": "错（此项正确）。信号肽中间段由10~15个疏水氨基酸组成疏水核心区，有利于穿过内质网脂质双分子层膜。"
+    }
+  },
+  {
+    "id": "A31",
+    "type": "A",
+    "num": "31",
+    "q": "蛋白质翻译后加工不包括",
+    "options": {
+      "A": "磷酸化",
+      "B": "去除信号肽",
+      "C": "亚基聚合",
+      "D": "肽链折叠",
+      "E": "蛋白降解"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "翻译后加工"
+    ],
+    "explanations": {
+      "A": "错。磷酸化是典型的共价化学修饰，属于蛋白质翻译后加工的重要方式。",
+      "B": "错。去除信号肽属于肽链的水解剪辑（水解修饰），是分泌蛋白成熟必经的翻译后加工。",
+      "C": "错。多条折叠好的多肽链聚合成具有四级结构的活性蛋白（如血红蛋白），属于翻译后加工。",
+      "D": "错。新生肽链在分子伴侣等帮助下折叠成正确的三维空间结构，是翻译后加工的核心内容。",
+      "E": "对。翻译后加工的目的是把新生肽链变成有生物学活性的成熟蛋白质；而蛋白降解（如泛素-蛋白酶体降解）是把衰老、受损或不需要的蛋白质拆解回收，不属于翻译后加工。"
+    }
+  },
+  {
+    "id": "A32",
+    "type": "A",
+    "num": "32",
+    "q": "分泌型蛋白质的输送需要",
+    "options": {
+      "A": "信号肽酶",
+      "B": "磷酸化酶",
+      "C": "甲基化酶",
+      "D": "脱水酶",
+      "E": "氧化酶"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "分泌型蛋白",
+      "蛋白质靶向输送",
+      "信号肽酶"
+    ],
+    "explanations": {
+      "A": "对。分泌型蛋白质N端带有信号肽，在信号识别颗粒（SRP）引导下跨过内质网膜进入内质网腔后，必须由内质网腔面的信号肽酶把信号肽切掉，才能继续加工和分泌。",
+      "B": "错。磷酸化酶（如糖原磷酸化酶）主要参与糖代谢等底物分解，不是分泌蛋白跨膜输送必需的酶。",
+      "C": "错。甲基化酶负责给蛋白质或DNA加上甲基基团，不是分泌蛋白输送的特异必需酶。",
+      "D": "错。脱水酶催化分子内脱水反应，与分泌型蛋白靶向输送无关。",
+      "E": "错。氧化酶催化氧化还原反应，不是分泌型蛋白输送的标志性酶。"
+    }
+  },
+  {
+    "id": "A33",
+    "type": "A",
+    "num": "33",
+    "q": "只有一个密码子的氨基酸是",
+    "options": {
+      "A": "甲硫氨酸、丙氨酸",
+      "B": "苏氨酸、精氨酸",
+      "C": "色氨酸、甲硫氨酸",
+      "D": "组氨酸、赖氨酸",
+      "E": "丙氨酸、色氨酸"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "遗传密码",
+      "简并性"
+    ],
+    "explanations": {
+      "A": "错。甲硫氨酸只有1个密码子（AUG），但丙氨酸有4个密码子（GCU、GCC、GCA、GCG）。",
+      "B": "错。苏氨酸有4个密码子，精氨酸多达6个密码子。",
+      "C": "对。在20种基本氨基酸中，绝大多数都有2~6个密码子（简并性），只有色氨酸（UGG）和甲硫氨酸（AUG）各自仅有1个密码子，记忆口诀常称“色甲独苗”。",
+      "D": "错。组氨酸有2个密码子，赖氨酸也有2个密码子。",
+      "E": "错。色氨酸只有1个密码子，但丙氨酸有4个密码子。"
+    }
+  },
+  {
+    "id": "A34",
+    "type": "A",
+    "num": "34",
+    "q": "下列氨基酸中不参与蛋白质组成的是",
+    "options": {
+      "A": "同型半胱氨酸",
+      "B": "胱氨酸",
+      "C": "半胱氨酸",
+      "D": "苏氨酸",
+      "E": "蛋氨酸"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "氨基酸",
+      "蛋白质组成"
+    ],
+    "explanations": {
+      "A": "对。同型半胱氨酸是甲硫氨酸代谢过程中的中间产物，不参与蛋白质分子的组成（血液中同型半胱氨酸过高还与心血管疾病相关）。",
+      "B": "错。胱氨酸虽然没有直接的遗传密码，但蛋白质中的两个半胱氨酸通过二硫键相连后就以胱氨酸残基的形式存在于蛋白质分子中。",
+      "C": "错。半胱氨酸是20种基本编码氨基酸之一，直接参与蛋白质组成。",
+      "D": "错。苏氨酸是20种基本编码氨基酸之一，参与蛋白质组成。",
+      "E": "错。蛋氨酸就是甲硫氨酸的别名，是20种基本编码氨基酸之一，更是翻译起始的第一个氨基酸。"
+    }
+  },
+  {
+    "id": "A35",
+    "type": "A",
+    "num": "35",
+    "q": "翻译起始复合物不包括",
+    "options": {
+      "A": "核糖体大亚基",
+      "B": "核糖体小亚基",
+      "C": "mRNA",
+      "D": "DNA",
+      "E": "起始氨基酰-tRNA"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "翻译起始复合物"
+    ],
+    "explanations": {
+      "A": "错。核糖体大亚基（原核50S/真核60S）最后结合上来，形成完整的翻译起始复合物。",
+      "B": "错。核糖体小亚基（原核30S/真核40S）是组装翻译起始复合物的核心成员。",
+      "C": "错。mRNA作为模板夹在大小亚基之间，是翻译起始复合物必不可少的成分。",
+      "D": "对。翻译起始复合物（原核70S或真核80S起始复合物）由核糖体大亚基、小亚基、mRNA模板和起始氨基酰-tRNA共同组成，完全不包含DNA。",
+      "E": "错。起始氨基酰-tRNA（fMet-tRNAᶠᴹᵉᵗ或Met-tRNAᵢᴹᵉᵗ）位于核糖体P位，是起始复合物的必需成员。"
+    }
+  },
+  {
+    "id": "A36",
+    "type": "A",
+    "num": "36",
+    "q": "关于蛋白质生物合成的错误叙述是",
+    "options": {
+      "A": "氨基酸必须活化",
+      "B": "必须有起始因子参与",
+      "C": "必须有GTP参与",
+      "D": "可以在任意的AUG起始",
+      "E": "mRNA做模板"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "翻译起始",
+      "蛋白质生物合成"
+    ],
+    "explanations": {
+      "A": "错（此项正确）。游离氨基酸不能直接连成肽链，必须先消耗ATP活化生成氨基酰-tRNA。",
+      "B": "错（此项正确）。翻译起始阶段必须有原核IF或真核eIF等起始因子参与调控。",
+      "C": "错（此项正确）。起始、延长（进位、转位）和终止都需要GTP水解供能。",
+      "D": "对（此项错误，符合题意）。AUG既可以作起始密码子，也可以在肽链中间编码普通甲硫氨酸。翻译并非随便遇到哪个AUG都能启动：原核生物需要上游S-D序列定位，真核生物通常需要5'端帽子引导扫描到第一个处于合适序列环境（Kozak序列）的AUG才能起始。",
+      "E": "错（此项正确）。mRNA携带遗传密码，是蛋白质合成的直接模板。"
+    }
+  },
+  {
+    "id": "A37",
+    "type": "A",
+    "num": "37",
+    "q": "编码甲硫氨酸的密码子是",
+    "options": {
+      "A": "UAG",
+      "B": "UCA",
+      "C": "AUG",
+      "D": "AGA",
+      "E": "GUA"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "遗传密码",
+      "起始密码子"
+    ],
+    "explanations": {
+      "A": "错。UAG是终止密码子，不编码任何氨基酸。",
+      "B": "错。UCA编码的是丝氨酸（Ser），不是甲硫氨酸。",
+      "C": "对。AUG是甲硫氨酸的唯一密码子，同时也是蛋白质生物合成的起始密码子。",
+      "D": "错。AGA编码的是精氨酸（Arg），不是甲硫氨酸。",
+      "E": "错。GUA是AUG倒过来写的，它编码缬氨酸（Val），注意阅读方向必须是5'→3'。"
+    }
+  },
+  {
+    "id": "A38",
+    "type": "A",
+    "num": "38",
+    "q": "参与蛋白质生物合成的能量物质是",
+    "options": {
+      "A": "ATP、UTP",
+      "B": "ATP、GTP",
+      "C": "GTP、UTP",
+      "D": "GTP、CTP",
+      "E": "GTP、TTP"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "蛋白质生物合成",
+      "能量消耗"
+    ],
+    "explanations": {
+      "A": "错。UTP不参与蛋白质合成供能（UTP常用于糖原合成）。",
+      "B": "对。蛋白质生物合成只使用两种高能核苷三磷酸供能：ATP用于氨基酸活化（以及真核翻译起始扫描），GTP用于翻译起始、延长（进位和转位）及终止阶段。",
+      "C": "错。缺少用于氨基酸活化的ATP，且UTP不参与。",
+      "D": "错。CTP不参与蛋白质合成供能（CTP常用于磷脂合成）。",
+      "E": "错。TTP不参与蛋白质合成供能。"
+    }
+  },
+  {
+    "id": "A39",
+    "type": "A",
+    "num": "39",
+    "q": "能出现在蛋白质分子中的下列氨基酸，没有遗传密码的是",
+    "options": {
+      "A": "色氨酸、甲硫氨酸",
+      "B": "脯氨酸、酪氨酸",
+      "C": "赖氨酸、组氨酸",
+      "D": "丝氨酸、缬氨酸",
+      "E": "胱氨酸、羟脯氨酸"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "翻译后加工",
+      "非编码氨基酸"
+    ],
+    "explanations": {
+      "A": "错。色氨酸（UGG）和甲硫氨酸（AUG）都是20种基本氨基酸，各有1个遗传密码。",
+      "B": "错。脯氨酸和酪氨酸都是20种基本氨基酸，都有对应的遗传密码。",
+      "C": "错。赖氨酸和组氨酸都是20种基本氨基酸，都有对应的遗传密码。",
+      "D": "错。丝氨酸和缬氨酸都是20种基本氨基酸，都有对应的遗传密码。",
+      "E": "对。胱氨酸（由两个半胱氨酸翻译后氧化形成二硫键而来）和羟脯氨酸（胶原蛋白中脯氨酸在翻译后经羟化修饰而来）都存在于蛋白质分子中，但它们没有直接的遗传密码，都是在肽链合成后通过修饰生成的。"
+    }
+  },
+  {
+    "id": "A40",
+    "type": "A",
+    "num": "40",
+    "q": "热激蛋白（热休克蛋白）的生理功能是",
+    "options": {
+      "A": "作为酶参与蛋白质合成",
+      "B": "促进新生多肽链的折叠",
+      "C": "参与蛋白质靶向输送",
+      "D": "肽链合成起始的关键分子",
+      "E": "参与氨基酸残基共价修饰"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "分子伴侣",
+      "热休克蛋白",
+      "蛋白质折叠"
+    ],
+    "explanations": {
+      "A": "错。热激蛋白（如HSP70、HSP60）属于分子伴侣，它们不直接催化肽键形成，也不是合成酶。",
+      "B": "对。热激蛋白是最主要的一类“分子伴侣”，就像蛋白质折叠的“保姆”，能结合刚合成出来的新生多肽链，防止它们乱缠结聚集，帮助它们正确折叠成有功能的空间构象。",
+      "C": "错。蛋白质靶向输送主要由信号肽、信号识别颗粒（SRP）等信号系统引导（部分HSP虽可辅助保持未折叠状态以利跨膜，但其最核心的经典生理功能是促进折叠）。",
+      "D": "错。肽链合成起始的关键分子是起始因子（IF/eIF）和起始氨基酰-tRNA。",
+      "E": "错。氨基酸残基的共价修饰（如磷酸化、乙酰化）由蛋白激酶、乙酰转移酶等专门修饰酶催化，不是热激蛋白的功能。"
+    }
+  },
+  {
+    "id": "A41",
+    "type": "A",
+    "num": "41",
+    "q": "不能影响蛋白质生物合成的物质有",
+    "options": {
+      "A": "白喉毒素",
+      "B": "蓖麻毒素",
+      "C": "泛素",
+      "D": "氯霉素",
+      "E": "四环素"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "蛋白质生物合成抑制剂",
+      "泛素"
+    ],
+    "explanations": {
+      "A": "错。白喉毒素能使真核延长因子eEF-2发生ADP-核糖基化而失活，强烈抑制真核蛋白质合成。",
+      "B": "错。蓖麻毒素能降解真核核糖体大亚基的28S rRNA，使核糖体大亚基失活，阻断蛋白质合成。",
+      "C": "对。泛素（ubiquitin）是一种小分子蛋白质标签，它的作用是贴在衰老或受损蛋白质上，标记它们送去蛋白酶体“降解回收”，并不干扰核糖体合成蛋白质的过程。",
+      "D": "错。氯霉素是抗菌药物，结合原核核糖体大亚基抑制转肽酶活性，阻断细菌蛋白质合成。",
+      "E": "错。四环素是抗菌药物，结合原核核糖体小亚基，抑制细菌蛋白质合成。"
+    }
+  },
+  {
+    "id": "A42",
+    "type": "A",
+    "num": "42",
+    "q": "四环素抑制蛋白质合成的机制是",
+    "options": {
+      "A": "与起始因子结合，抑制翻译起始",
+      "B": "与延长因子结合，抑制翻译延长",
+      "C": "与核糖体大亚基结合，抑制转肽酶活性，阻断翻译延长",
+      "D": "与核糖体小亚基结合，阻碍翻译起始复合物的形成",
+      "E": "与核糖体小亚基结合，改变其构象，引起读码错误"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "抗生素",
+      "四环素",
+      "蛋白质生物合成抑制剂"
+    ],
+    "explanations": {
+      "A": "错。四环素的靶点是原核核糖体小亚基，而不是直接结合起始因子。",
+      "B": "错。抑制延长因子EF-G的是夫西地酸等，不是四环素。",
+      "C": "错。与原核核糖体大亚基结合、抑制转肽酶活性的是氯霉素（以及林可霉素等），不是四环素。",
+      "D": "对。四环素作用于原核核糖体小亚基（30S），阻碍氨基酰-tRNA与小亚基结合（按本教材同步练习归类，对应D项“与核糖体小亚基结合，阻碍翻译起始复合物的形成”）。",
+      "E": "错。与原核核糖体小亚基结合、改变其构象并引起读码错误的是链霉素（氨基糖苷类抗生素），不是四环素。"
+    }
+  },
+  {
+    "id": "A43",
+    "type": "A",
+    "num": "43",
+    "q": "肽链每延长一个氨基酸残基，需要消耗的高能磷酸键的数目是",
+    "options": {
+      "A": "1",
+      "B": "2",
+      "C": "3",
+      "D": "4",
+      "E": "5"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "翻译延长",
+      "能量消耗"
+    ],
+    "explanations": {
+      "A": "错。1个高能磷酸键仅够单次进位或单次转位，远远不够整个氨基酸的添加。",
+      "B": "错。2个高能磷酸键只够“氨基酸活化”这一步，还没算进位和转位。",
+      "C": "错。3个高能磷酸键漏算了1个高能磷酸键。",
+      "D": "对。肽链每延长1个氨基酸，总共消耗4个高能磷酸键：氨基酸活化消耗1分子ATP生成AMP+2Pi（计2个高能键）+ 进位消耗1分子GTP（1个高能键）+ 转位消耗1分子GTP（1个高能键），2+1+1=4。",
+      "E": "错。5个高能磷酸键多算了1个，成肽步骤不消耗额外的ATP或GTP。"
+    }
+  },
+  {
+    "id": "A44",
+    "type": "A",
+    "num": "44",
+    "q": "信号识别颗粒（signal recognition particle，SRP）的作用是",
+    "options": {
+      "A": "指导RNA剪切",
+      "B": "引导分泌型蛋白跨内质网膜",
+      "C": "指引核糖体大小亚基结合",
+      "D": "指导转录终止",
+      "E": "引导蛋白质靶向输送到细胞核"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "信号识别颗粒",
+      "分泌型蛋白",
+      "蛋白质靶向输送"
+    ],
+    "explanations": {
+      "A": "错。指导RNA剪接的是剪接体（含snRNA和蛋白质），不是SRP。",
+      "B": "对。SRP像“快递调度员”，当核糖体刚合成出分泌型蛋白N端的信号肽时，SRP立刻结合上去并暂停翻译，把整个核糖体带到内质网膜上的SRP受体处，从而引导新生分泌型蛋白跨过内质网膜进入内质网腔。",
+      "C": "错。指引核糖体大小亚基结合的是翻译起始因子（IF/eIF），不是SRP。",
+      "D": "错。指导转录终止的是原核ρ因子或终止子结构，与SRP无关。",
+      "E": "错。引导蛋白质进入细胞核的是核定位信号（NLS）和核输入蛋白（importin），不是SRP。"
+    }
+  },
+  {
+    "id": "A45",
+    "type": "A",
+    "num": "45",
+    "q": "遗传密码的简并性是指",
+    "options": {
+      "A": "蛋氨酸密码可作起始密码",
+      "B": "一个密码子可代表多个氨基酸",
+      "C": "多个密码子可代表同一氨基酸",
+      "D": "密码子与反密码子之间不严格配对",
+      "E": "所有生物可使用同一套密码"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "遗传密码特点",
+      "简并性"
+    ],
+    "explanations": {
+      "A": "错。这只是起始密码子AUG的双重身份，不是简并性的定义。",
+      "B": "错。绝对不能混淆！一个密码子只能严格对应一种氨基酸，绝不会代表多个氨基酸，否则翻译就会乱套。",
+      "C": "对。编码氨基酸的密码子有61个，而氨基酸只有20种，因此除了甲硫氨酸和色氨酸外，其余每种氨基酸都可以由2~6个不同的密码子来编码，这种“多对一”现象称为简并性。",
+      "D": "错。密码子第3位与反密码子第1位碱基不严格配对，这叫做遗传密码的“摆动性”，不是简并性。",
+      "E": "错。所有生物几乎共用同一套密码，这叫做遗传密码的“通用性”。"
+    }
+  },
+  {
+    "id": "A46",
+    "type": "A",
+    "num": "46",
+    "q": "能与原核生物核糖体小亚基结合，改变其构象，引起读码错误的抗生素是",
+    "options": {
+      "A": "红霉素",
+      "B": "氯霉素",
+      "C": "链霉素",
+      "D": "嘌呤霉素",
+      "E": "放线菌酮"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "抗生素",
+      "链霉素",
+      "蛋白质生物合成抑制剂"
+    ],
+    "explanations": {
+      "A": "错。红霉素（大环内酯类）结合原核核糖体大亚基（50S），阻止肽链转位/延长。",
+      "B": "错。氯霉素结合原核核糖体大亚基（50S），抑制转肽酶活性。",
+      "C": "对。链霉素（氨基糖苷类）特异性结合原核生物核糖体小亚基（30S），改变其空间构象，既抑制起始又使mRNA读码发生错误，导致细菌合成出无用的错义蛋白而死亡。",
+      "D": "错。嘌呤霉素结构酷似氨基酰-tRNA的末端，可冒名顶替进入原核和真核核糖体A位，导致肽链提前脱落。",
+      "E": "错。放线菌酮作用于真核生物核糖体大亚基（60S），抑制真核转肽酶，对细菌无效。"
+    }
+  },
+  {
+    "id": "A47",
+    "type": "A",
+    "num": "47",
+    "q": "如tRNA的反密码子是GAU，其识别的密码子是",
+    "options": {
+      "A": "AUC",
+      "B": "CUA",
+      "C": "CAU",
+      "D": "AAG",
+      "E": "GAA"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "密码子与反密码子配对",
+      "碱基互补配对"
+    ],
+    "explanations": {
+      "A": "对。核酸序列未标方向时默认从5'端写到3'端，所以反密码子是5'-GAU-3'。密码子与反密码子是“反向平行”互补配对的：3'-CUA-5'，再把密码子按标准5'→3'方向顺过来写就是5'-AUC-3'（A配U、U配A、G配C）。",
+      "B": "错。这是没有反向平行、直接顺着配对算出来的常见陷阱（5'-CUA-3'与5'-GAU-3'反向平行时对不上）。",
+      "C": "错。CAU反过来配对对应的是5'-AUG-3'，与5'-GAU-3'不互补。",
+      "D": "错。AAG与GAU之间碱基无法互补配对。",
+      "E": "错。GAA与GAU之间碱基无法互补配对。"
+    }
+  },
+  {
+    "id": "A48",
+    "type": "A",
+    "num": "48",
+    "q": "下列有关遗传密码的叙述，正确的是",
+    "options": {
+      "A": "遗传密码只代表氨基酸",
+      "B": "一种氨基酸只有一个密码子",
+      "C": "一个密码子可代表多种氨基酸",
+      "D": "每个tRNA上的反密码子只能识别一个密码子",
+      "E": "从病毒到人，丝氨酸的密码子都是AGU"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "遗传密码特点",
+      "通用性"
+    ],
+    "explanations": {
+      "A": "错。除了代表氨基酸的61个密码子，还有3个终止密码子（UAA、UAG、UGA）代表翻译停止信号，不代表氨基酸。",
+      "B": "错。由于简并性，大多数氨基酸有2~6个密码子，只有甲硫氨酸和色氨酸各自仅有1个密码子。",
+      "C": "错。遗传密码没有歧义性，一个密码子只能编码一种特定氨基酸，绝不会代表多种。",
+      "D": "错。由于摆动配对（例如反密码子第1位是次黄嘌呤I时可与U、C、A配对），一个tRNA的反密码子往往可以识别1~3个密码子。",
+      "E": "对。这体现了遗传密码的“通用性”——从最简单的病毒、细菌到高等人类，几乎都使用同一套遗传密码，AGU在它们体内都编码丝氨酸。"
+    }
+  },
+  {
+    "id": "A49",
+    "type": "A",
+    "num": "49",
+    "q": "下列密码子的特点中，与移码突变有关的是",
+    "options": {
+      "A": "通用性",
+      "B": "简并性",
+      "C": "连续性",
+      "D": "摆动性",
+      "E": "方向性"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "遗传密码特点",
+      "连续性",
+      "移码突变"
+    ],
+    "explanations": {
+      "A": "错。通用性指不同生物共用同一套密码，与移码突变无关。",
+      "B": "错。简并性指一种氨基酸可有多个密码子，它能缓冲点突变带来的危害，与移码突变机制无关。",
+      "C": "对。遗传密码具有连续性（密码子之间没有逗号隔开，紧挨着每3个碱基一组连续往下读）。正因为没有标点，一旦中间插入或缺失了1个或2个（非3的倍数）碱基，后面所有三联体的分组全都会错位，这就是“移码突变”。",
+      "D": "错。摆动性指密码子第3位与反密码子第1位配对不严格，与移码突变无关。",
+      "E": "错。方向性指阅读总是从5'端到3'端，但导致插入/缺失碱基后读码框整体错位的根本原因是连续性（无标点）。"
+    }
+  },
+  {
+    "id": "A50",
+    "type": "A",
+    "num": "50",
+    "q": "下列氨基酸中，无相应遗传密码的是",
+    "options": {
+      "A": "异亮氨酸",
+      "B": "天冬酰胺",
+      "C": "脯氨酸",
+      "D": "羟赖氨酸",
+      "E": "色氨酸"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "翻译后加工",
+      "非编码氨基酸"
+    ],
+    "explanations": {
+      "A": "错。异亮氨酸是20种基本编码氨基酸之一，有3个密码子（AUU、AUC、AUA）。",
+      "B": "错。天冬酰胺是20种基本编码氨基酸之一，有2个密码子（AAU、AAC）。",
+      "C": "错。脯氨酸是20种基本编码氨基酸之一，有4个密码子（CCU、CCC、CCA、CCG）。",
+      "D": "对。羟赖氨酸（与羟脯氨酸一样，常见于胶原蛋白中）没有直接的遗传密码，它是先按密码子合成含赖氨酸的肽链，再在翻译后加工中被羟化酶修饰加上羟基形成的。",
+      "E": "错。色氨酸是20种基本编码氨基酸之一，有1个密码子（UGG）。"
+    }
+  },
+  {
+    "id": "A51",
+    "type": "A",
+    "num": "51",
+    "q": "蛋白质生物合成过程中，能在核糖体E位上发生的反应是",
+    "options": {
+      "A": "氨基酰-tRNA进位",
+      "B": "转肽酶催化反应",
+      "C": "卸载tRNA",
+      "D": "与释放因子结合",
+      "E": "与起始因子结合"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "核糖体位点",
+      "E位",
+      "翻译延长"
+    ],
+    "explanations": {
+      "A": "错。氨基酰-tRNA进位发生在A位（氨基酰位/受位），不是E位。",
+      "B": "错。转肽酶催化形成肽键发生在P位和A位之间（大亚基肽酰转移酶中心），不是E位。",
+      "C": "对。核糖体有A、P、E三个位点，其中E代表Exit（出口/排出位）。完成任务、卸下氨基酸的空载tRNA在转位时从P位移到E位，然后从E位脱离核糖体（卸载tRNA）。",
+      "D": "错。释放因子结合在遇到终止密码子的A位，不是E位。",
+      "E": "错。起始复合物组装时起始氨基酰-tRNA定位在P位，与E位无关。"
+    }
+  },
+  {
+    "id": "A52",
+    "type": "A",
+    "num": "52",
+    "q": "蛋白质生物合成时具有GTP酶活性的物质是",
+    "options": {
+      "A": "23S rRNA",
+      "B": "EF-G",
+      "C": "EF-Tu",
+      "D": "RF-1",
+      "E": "RF-2"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "翻译延长因子",
+      "EF-Tu",
+      "GTP酶"
+    ],
+    "explanations": {
+      "A": "错。23S rRNA是原核核糖体大亚基的组成部分，具有“转肽酶”活性（属于核酶），但不具有GTP酶活性。",
+      "B": "错。EF-G主要称为转位酶，负责催化核糖体沿mRNA转位（虽然转位也消耗GTP，但本题按经典考点区分，将GTP酶活性特指给负责进位校对的EF-Tu）。",
+      "C": "对。EF-Tu是原核生物翻译延长因子，它结合GTP后护送氨基酰-tRNA进入核糖体A位；当密码子与反密码子正确配对后，EF-Tu激活自身的GTP酶活性水解GTP并脱落，是教材中强调的具有GTP酶活性的典型延长因子。",
+      "D": "错。RF-1负责识别终止密码子UAA和UAG，本身没有GTP酶活性（具有GTP酶活性的是RF-3）。",
+      "E": "错。RF-2负责识别终止密码子UAA和UGA，本身没有GTP酶活性。"
+    }
+  },
+  {
+    "id": "A53",
+    "type": "A",
+    "num": "53",
+    "q": "下列关于原核生物蛋白质合成的叙述，正确的是",
+    "options": {
+      "A": "一条mRNA编码几种蛋白质",
+      "B": "释放因子是eRF",
+      "C": "起始因子是eIF",
+      "D": "80S核糖体参与合成",
+      "E": "核内合成，细胞质中加工"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "原核生物翻译",
+      "多顺反子"
+    ],
+    "explanations": {
+      "A": "对。原核生物的mRNA通常是“多顺反子”（polycistron），即一条mRNA分子上串联着多个基因的编码区，可以同时编码几种不同的蛋白质（而真核mRNA通常是单顺反子，只编码一种）。",
+      "B": "错。带前缀“e”（eukaryotic）的eRF是真核生物释放因子，原核生物释放因子是RF（RF-1、RF-2、RF-3）。",
+      "C": "错。eIF是真核生物起始因子，原核生物起始因子是IF（IF-1、IF-2、IF-3）。",
+      "D": "错。80S核糖体是真核生物的，原核生物使用的是较小的70S核糖体（50S大亚基+30S小亚基）。",
+      "E": "错。原核生物根本没有成形的细胞核，其转录和翻译都在细胞质中偶联进行。"
+    }
+  },
+  {
+    "id": "A54",
+    "type": "A",
+    "num": "54",
+    "q": "下列选项中，属于蛋白质生物合成抑制的是",
+    "options": {
+      "A": "氟尿嘧啶",
+      "B": "卡那霉素",
+      "C": "甲氨蝶呤",
+      "D": "别嘌呤醇",
+      "E": "利福平"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "蛋白质生物合成抑制剂",
+      "抗生素"
+    ],
+    "explanations": {
+      "A": "错。氟尿嘧啶（5-FU）是嘧啶类似物，主要抑制胸苷酸合酶从而阻断DNA合成，是抗肿瘤药。",
+      "B": "对。卡那霉素属于氨基糖苷类抗生素（与链霉素同类），能结合原核生物核糖体小亚基，引起读码错误并抑制细菌蛋白质生物合成。",
+      "C": "错。甲氨蝶呤抑制二氢叶酸还原酶，阻断四氢叶酸再生，主要影响嘌呤和嘧啶核苷酸合成（DNA合成）。",
+      "D": "错。别嘌呤醇抑制黄嘌呤氧化酶，减少尿酸生成，是治疗痛风的药物，不抑制蛋白质合成。",
+      "E": "错。利福平特异结合细菌RNA聚合酶β亚基，抑制的是“转录”（RNA合成），而不是翻译（蛋白质合成）。"
+    }
+  },
+  {
+    "id": "A55",
+    "type": "A",
+    "num": "55",
+    "q": "对真核和原核生物翻译过程有干扰作用，故难用作抗菌药物的是",
+    "options": {
+      "A": "四环素",
+      "B": "链霉素",
+      "C": "卡那霉素",
+      "D": "嘌呤霉素",
+      "E": "放线菌酮"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "嘌呤霉素",
+      "蛋白质生物合成抑制剂"
+    ],
+    "explanations": {
+      "A": "错。四环素主要选择性抑制原核生物（细菌）核糖体小亚基，是临床常用抗菌药。",
+      "B": "错。链霉素特异性作用于原核生物核糖体小亚基，是经典抗结核/抗菌药物。",
+      "C": "错。卡那霉素特异性作用于原核生物核糖体小亚基，可用作抗菌药。",
+      "D": "对。嘌呤霉素结构极像酪氨酰-tRNA的末端，既能混进细菌（原核）核糖体A位，也能混进人体细胞（真核）核糖体A位，导致肽链提前终止脱落。因为敌我不分、对人体毒性极大，不能用作抗菌药，仅用于科研。",
+      "E": "错。放线菌酮只抑制真核生物核糖体大亚基，对原核生物（细菌）无效，不符合“对真核和原核都有干扰”的描述。"
+    }
+  },
+  {
+    "id": "A56",
+    "type": "A",
+    "num": "56",
+    "q": "能与原核生物的核糖体大亚基结合的抗生素是",
+    "options": {
+      "A": "四环素",
+      "B": "氯霉素",
+      "C": "链霉素",
+      "D": "嘌呤霉素",
+      "E": "放线菌酮"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "抗生素",
+      "氯霉素",
+      "蛋白质生物合成抑制剂"
+    ],
+    "explanations": {
+      "A": "错。四环素结合的是原核生物核糖体小亚基（30S），不是大亚基。",
+      "B": "对。氯霉素能特异性结合原核生物核糖体大亚基（50S），抑制大亚基上的转肽酶活性，从而阻断肽键形成和肽链延长。",
+      "C": "错。链霉素结合的是原核生物核糖体小亚基（30S），引起读码错误。",
+      "D": "错。嘌呤霉素是模拟氨基酰-tRNA进入原核与真核核糖体A位，并非特异结合原核大亚基的抗菌药。",
+      "E": "错。放线菌酮结合的是真核生物核糖体大亚基（60S），不结合原核核糖体大亚基。"
+    }
+  },
+  {
+    "id": "A57",
+    "type": "A",
+    "num": "57",
+    "q": "能够催化蛋白质乙酰化修饰的酶是",
+    "options": {
+      "A": "HAT",
+      "B": "HDAC",
+      "C": "PKMT",
+      "D": "PRMT",
+      "E": "LSD1"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "翻译后加工",
+      "蛋白质乙酰化"
+    ],
+    "explanations": {
+      "A": "对。HAT是组蛋白乙酰转移酶（Histone Acetyltransferase）的英文缩写，能够把乙酰基从乙酰CoA转移到组蛋白等蛋白质的赖氨酸残基上，催化蛋白质乙酰化修饰。",
+      "B": "错。HDAC是组蛋白去乙酰化酶（Histone Deacetylase），作用与HAT相反，负责去掉乙酰基。",
+      "C": "错。PKMT是蛋白质赖氨酸甲基转移酶（Protein Lysine Methyltransferase），催化甲基化而非乙酰化。",
+      "D": "错。PRMT是蛋白质精氨酸甲基转移酶（Protein Arginine Methyltransferase），催化精氨酸甲基化。",
+      "E": "错。LSD1是赖氨酸特异性去甲基化酶1（Lysine-Specific Demethylase 1），负责去甲基化。"
+    }
+  },
+  {
+    "id": "A58",
+    "type": "A",
+    "num": "58",
+    "q": "能够催化蛋白质去乙酰化的酶是",
+    "options": {
+      "A": "HAT",
+      "B": "HDAC",
+      "C": "PKMT",
+      "D": "PRMT",
+      "E": "LSD1"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "翻译后加工",
+      "蛋白质去乙酰化"
+    ],
+    "explanations": {
+      "A": "错。HAT是乙酰转移酶，负责“加上”乙酰基，而不是去掉乙酰基。",
+      "B": "对。HDAC是组蛋白去乙酰化酶（Histone Deacetylase，其中D代表De-去，AC代表Acetyl乙酰），专门催化蛋白质（尤其是组蛋白）的去乙酰化修饰。",
+      "C": "错。PKMT催化的是赖氨酸的甲基化修饰，与去乙酰化无关。",
+      "D": "错。PRMT催化的是精氨酸的甲基化修饰，与去乙酰化无关。",
+      "E": "错。LSD1催化的是赖氨酸的去甲基化，不是去乙酰化。"
+    }
+  },
+  {
+    "id": "A59",
+    "type": "A",
+    "num": "59",
+    "q": "蛋白质泛素化的修饰位点是",
+    "options": {
+      "A": "甘氨酸",
+      "B": "精氨酸",
+      "C": "赖氨酸",
+      "D": "谷氨酸",
+      "E": "组氨酸"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "翻译后加工",
+      "蛋白质泛素化"
+    ],
+    "explanations": {
+      "A": "错。甘氨酸侧链无氨基，不能作为目标蛋白质上连接泛素的修饰位点（注：是泛素分子自身的C端甘氨酸去连目标蛋白的赖氨酸）。",
+      "B": "错。精氨酸常发生甲基化修饰，不是泛素化的典型位点。",
+      "C": "对。泛素化是将泛素小蛋白的C端羧基共价连接到靶蛋白特定赖氨酸（Lys）残基侧链的ε-氨基上，形成异肽键，常用来标记待降解蛋白质或调控信号传导。",
+      "D": "错。谷氨酸侧链是羧基，不是泛素化的修饰位点。",
+      "E": "错。组氨酸侧链是咪唑环，不是经典泛素化的修饰位点。"
+    }
+  },
+  {
+    "id": "A60",
+    "type": "A",
+    "num": "60",
+    "q": "蛋白质乙酰化的修饰位点是",
+    "options": {
+      "A": "甘氨酸",
+      "B": "精氨酸",
+      "C": "赖氨酸",
+      "D": "谷氨酸",
+      "E": "组氨酸"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "翻译后加工",
+      "蛋白质乙酰化"
+    ],
+    "explanations": {
+      "A": "错。甘氨酸侧链只是一个氢原子，没有可供乙酰化的氨基基团。",
+      "B": "错。精氨酸主要发生甲基化修饰，不是乙酰化的经典位点。",
+      "C": "对。蛋白质乙酰化（尤其是组蛋白乙酰化）主要发生在赖氨酸（Lys）残基侧链的ε-氨基上，乙酰化会中和赖氨酸的正电荷，使染色质变得松散、利于基因转录。",
+      "D": "错。谷氨酸侧链带负电的羧基，不发生乙酰化修饰。",
+      "E": "错。组氨酸不是蛋白质乙酰化的经典修饰位点。"
+    }
+  },
+  {
+    "id": "A61",
+    "type": "A",
+    "num": "61",
+    "q": "指导分泌型蛋白靶向运输的信号序列是",
+    "options": {
+      "A": "核定位信号",
+      "B": "信号肽",
+      "C": "内质网滞留信号",
+      "D": "前导肽",
+      "E": "过氧化物酶体基质靶向序列"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "蛋白质靶向输送",
+      "信号肽",
+      "分泌型蛋白"
+    ],
+    "explanations": {
+      "A": "错。核定位信号（NLS）是把蛋白质送进细胞核的“门禁卡”，不指导分泌出细胞。",
+      "B": "对。信号肽位于分泌型蛋白的N端，能被信号识别颗粒（SRP）识别，引导蛋白质进入内质网→高尔基体→分泌泡，最终分泌到细胞外。",
+      "C": "错。内质网滞留信号（如C端的KDEL序列）的作用是把蛋白“留在”内质网里别跑出去，与分泌出细胞相反。",
+      "D": "错。前导肽（导肽）主要负责引导蛋白质定向进入线粒体或叶绿体，不是分泌型蛋白的信号。",
+      "E": "错。过氧化物酶体基质靶向序列（如PTS1的SKL序列）专门把蛋白质运往过氧化物酶体，不指导分泌。"
+    }
+  },
+  {
+    "id": "A2_1",
+    "type": "A",
+    "num": "A2-1",
+    "q": "2013年以来，美国华盛顿、纽约等地已发生多起蓖麻毒素“毒信”事件。蓖麻毒素的毒性很强，是等重量氯化钾毒性的6000倍，曾被用作生化武器。该毒素易损伤肝、肾等实质器官，造成出血和坏死性病变，并能麻痹心血管和抑制呼吸中枢。蓖麻毒素是真核生物蛋白生物合成的抑制剂，具体机制是",
+    "options": {
+      "A": "使真核细胞延长因子eEF-2发生ADP糖基化共价修饰而失活",
+      "B": "使真核细胞起始因子eIF-2发生磷酸化修饰而失活",
+      "C": "与真核细胞核糖体大亚基结合而抑制其转肽酶活性，阻止肽链延长",
+      "D": "与真核细胞核糖体小亚基结合而阻碍翻译起始复合物的形成",
+      "E": "使真核细胞核糖体大亚基的28S rRNA降解，导致大亚基失活"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "蛋白质合成抑制剂",
+      "蓖麻毒素",
+      "核糖体大亚基"
+    ],
+    "explanations": {
+      "A": "错误。这是白喉毒素（而非蓖麻毒素）抑制真核蛋白质合成的机制：白喉毒素使延长因子eEF-2发生ADP-核糖基化修饰而失活。",
+      "B": "错误。这是干扰素激活蛋白激酶（PKR）后抑制病毒及真核翻译的机制：使起始因子eIF-2磷酸化而失活。",
+      "C": "错误。这是放线菌酮抑制真核细胞蛋白质合成的机制，放线菌酮直接抑制真核核糖体大亚基的转肽酶活性。",
+      "D": "错误。这是部分作用于小亚基的抗生素（如卡那霉素等）的机制，而非蓖麻毒素的作用方式。",
+      "E": "正确。蓖麻毒素能特异性水解（脱嘌呤并促使降解）真核核糖体60S大亚基中的28S rRNA，使大亚基彻底失活，从而阻断蛋白质合成。"
+    }
+  },
+  {
+    "id": "A2_2",
+    "type": "A",
+    "num": "A2-2",
+    "q": "与mRNA上密码子AAU配对的反密码子是",
+    "options": {
+      "A": "AUU",
+      "B": "UUA",
+      "C": "CUU",
+      "D": "UUC",
+      "E": "AAG"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "遗传密码",
+      "反密码子",
+      "碱基互补配对"
+    ],
+    "explanations": {
+      "A": "正确。核酸链配对必须遵守“反向平行”和“A配U、G配C”原则。mRNA密码子是5'-AAU-3'，与之反向互补的反密码子为3'-UUA-5'；按生物学惯例统一写成5'→3'方向，就是5'-AUU-3'。",
+      "B": "错误。UUA是按3'→5'方向直接读出的结果，没有转换成标准的5'→3'书写顺序，这是初学者最容易掉进的陷阱。",
+      "C": "错误。CUU（5'-CUU-3'）反向互补对应的密码子是5'-AAG-3'，与AAU不匹配。",
+      "D": "错误。UUC（5'-UUC-3'）反向互补对应的密码子是5'-GAA-3'，与AAU不匹配。",
+      "E": "错误。AAG（5'-AAG-3'）反向互补对应的密码子是5'-CUU-3'，与AAU不匹配。"
+    }
+  },
+  {
+    "id": "A2_3",
+    "type": "A",
+    "num": "A2-3",
+    "q": "西德尼·奥尔特曼（Sidney Altman）和托马斯·R·切赫（Thomas R. Cech）因发现核酶分享了1989年诺贝尔化学奖，蛋白质生物合成过程中属于核酶的是",
+    "options": {
+      "A": "氨基酰-tRNA合成酶",
+      "B": "帽结合蛋白复合物",
+      "C": "转肽酶",
+      "D": "转位酶",
+      "E": "释放因子"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "核酶",
+      "转肽酶",
+      "rRNA"
+    ],
+    "explanations": {
+      "A": "错误。氨基酰-tRNA合成酶的化学本质是蛋白质，负责把氨基酸连接到对应的tRNA上，不是核酶。",
+      "B": "错误。帽结合蛋白复合物（eIF-4F等）是蛋白质复合物，负责识别真核mRNA 5'端的帽子结构，不属于核酶。",
+      "C": "正确。“核酶”是指具有催化活性的RNA。蛋白质合成中催化肽键形成的转肽酶，其本质是核糖体大亚基的rRNA（原核为23S rRNA，真核为28S rRNA），是典型的核酶。",
+      "D": "错误。转位酶（原核为EF-G，真核为eEF-2）本质是蛋白质因子，不是RNA。",
+      "E": "错误。释放因子（RF/eRF）本质是蛋白质，负责识别终止密码子并促使肽链释放，不是核酶。"
+    }
+  },
+  {
+    "id": "A2_4",
+    "type": "A",
+    "num": "A2-4",
+    "q": "促肾上腺皮质激素是由垂体分泌的一种多肽类激素，它能促进肾上腺皮质的组织增生及皮质激素的生成和分泌。检测它的水平可鉴别诊断垂体或肾上腺皮质功能亢进或低下症。促肾上腺皮质激素是由阿黑皮素原转变而来，这个转变过程属于",
+    "options": {
+      "A": "氨基酸残基的共价化学修饰",
+      "B": "肽链折叠",
+      "C": "亚基聚合",
+      "D": "辅基连接",
+      "E": "肽链水解"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "翻译后加工",
+      "肽链水解",
+      "前体加工"
+    ],
+    "explanations": {
+      "A": "错误。共价化学修饰是指在氨基酸侧链上添加磷酸基团、羟基、糖链等化学基团，而阿黑皮素原变成促肾上腺皮质激素（ACTH）是切短肽链的过程。",
+      "B": "错误。肽链折叠是把一条长肽链卷曲成特定三维立体形状的过程，不涉及把一条大前体切成小段活性激素。",
+      "C": "错误。亚基聚合是指多条独立的肽链拼装成一个大蛋白质（如血红蛋白由4条链组成），与本题的切割过程相反。",
+      "D": "错误。辅基连接是指给蛋白质装上非蛋白质的小分子零件（如血红素），与本题不符。",
+      "E": "正确。阿黑皮素原（POMC）是一条很大的无活性前体肽链，需要在特定位点通过蛋白酶进行“肽链水解”（剪切），才能切出促肾上腺皮质激素（ACTH）、内啡肽等多种有活性的小肽激素。"
+    }
+  },
+  {
+    "id": "A2_5",
+    "type": "A",
+    "num": "A2-5",
+    "q": "皮革奶是通过添加皮革水解蛋白从而提高牛奶含氮量，达到提高其蛋白质含量检测指标的牛奶。由于这种皮革水解蛋白中含有严重超标的重金属等有害物质，严重危害消费者的身体健康甚至生命安全。现农业部规定的检测方式主要是检测牛奶是否含有羟脯氨酸，这是动物胶原蛋白的特有成分，而乳酪蛋白中则没有，所以一旦验出，则可认为是皮革奶。羟脯氨酸并不属于标准氨基酸，它是脯氨酸的",
+    "options": {
+      "A": "磷酸化修饰的产物",
+      "B": "羟基化修饰的产物",
+      "C": "羟甲基化修饰的产物",
+      "D": "糖基化修饰的产物",
+      "E": "乙酰化修饰的产物"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "翻译后加工",
+      "羟基化修饰",
+      "羟脯氨酸"
+    ],
+    "explanations": {
+      "A": "错误。磷酸化是加上磷酸基团（常见于丝氨酸、苏氨酸、酪氨酸），不会产生羟脯氨酸。",
+      "B": "正确。胶原蛋白合成后，其肽链中的脯氨酸残基会在维生素C参与下发生“羟基化修饰”（加上一个—OH羟基），生成羟脯氨酸，这是翻译后共价修饰的经典例子。",
+      "C": "错误。羟甲基化是加上—CH2OH基团（常见于DNA碱基修饰），不是羟脯氨酸的生成方式。",
+      "D": "错误。糖基化是在蛋白质上连接糖链形成糖蛋白，不会把脯氨酸变成羟脯氨酸。",
+      "E": "错误。乙酰化是在氨基酸（主要是赖氨酸或肽链N端）上添加乙酰基，与羟脯氨酸无关。"
+    }
+  },
+  {
+    "id": "A2_6",
+    "type": "A",
+    "num": "A2-6",
+    "q": "蛋白质折叠异常，会导致蛋白质空间构象异常，引发蛋白质空间构象病，如阿尔兹海默病、帕金森病等。蛋白质空间构象形成的限速酶是",
+    "options": {
+      "A": "肽酰-脯氨酸顺反异构酶",
+      "B": "蛋白质二硫化物异构酶",
+      "C": "分子伴侣",
+      "D": "蛋白激酶",
+      "E": "甲基转移酶"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "翻译后加工",
+      "蛋白质折叠",
+      "限速酶"
+    ],
+    "explanations": {
+      "A": "正确。肽链中脯氨酸形成的肽键存在顺式和反式两种构象，它们之间的自然转换非常缓慢，是蛋白质折叠的“限速步骤”，而肽酰-脯氨酸顺反异构酶（PPI）专门加速这一步，是蛋白质空间构象形成的限速酶。",
+      "B": "错误。蛋白质二硫化物异构酶（PDI）负责催化肽链内或肽链间正确二硫键的形成与重排，虽参与折叠，但不是教材定义的空间构象形成限速酶。",
+      "C": "错误。分子伴侣（如热激蛋白70、伴侣蛋白）能结合未折叠好的肽链、防止错误聚集并辅助折叠，但它们不是“限速酶”。",
+      "D": "错误。蛋白激酶催化蛋白质的磷酸化修饰（调节活性），不负责催化蛋白质折叠。",
+      "E": "错误。甲基转移酶催化蛋白质或核酸的甲基化修饰，与肽链折叠的限速步骤无关。"
+    }
+  },
+  {
+    "id": "A2_7",
+    "type": "A",
+    "num": "A2-7",
+    "q": "抗肿瘤抗生素是由微生物代谢产生的具有抗肿瘤活性的化学物质。比如，嘌呤霉素被用于治疗淋巴瘤、乳腺癌、肺癌等。嘌呤霉素可抑制真核细胞和原核细胞的蛋白质合成，具体机制是",
+    "options": {
+      "A": "它与核糖体小亚基结合，阻碍翻译起始复合物的形成",
+      "B": "它与核糖体小亚基结合，引起读码错误，影响肽链延长",
+      "C": "它与酪氨酰-tRNA相似，取代后者进入核糖体A位，中断肽链合成",
+      "D": "它与核糖体大亚基结合，抑制转肽酶活性，阻断肽链延长",
+      "E": "它与核糖体小亚基结合，阻碍小亚基变构，阻止转位"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "蛋白质合成抑制剂",
+      "嘌呤霉素",
+      "抗生素"
+    ],
+    "explanations": {
+      "A": "错误。与小亚基结合阻碍起始复合物形成或氨酰-tRNA进位的是四环素类等，不是嘌呤霉素。",
+      "B": "错误。与原核核糖体小亚基结合并引起读码错误的是链霉素（氨基糖苷类抗生素）。",
+      "C": "正确。嘌呤霉素的化学结构与酪氨酰-tRNA的3'端极为相似，能“冒名顶替”进入原核或真核核糖体的A位并与正在延长的肽链结合，但之后无法继续连接下一个氨基酸，导致肽链提前脱落中断。",
+      "D": "错误。与大亚基结合抑制转肽酶活性的是氯霉素（原核）或放线菌酮（真核），不是嘌呤霉素。",
+      "E": "错误。嘌呤霉素不是通过阻止小亚基变构和转位来发挥作用的。"
+    }
+  },
+  {
+    "id": "A2_8",
+    "type": "A",
+    "num": "A2-8",
+    "q": "氯霉素眼药水主要用于治疗由大肠埃希菌、流感嗜血杆菌、金黄色葡萄球菌等敏感菌所致的眼部感染，如沙眼、结膜炎、角膜炎等。氯霉素可抑制原核细胞的蛋白质合成，具体机制是",
+    "options": {
+      "A": "抑制转肽酶，阻断肽链延长",
+      "B": "阻碍翻译起始复合物的形成",
+      "C": "阻碍小亚基变构，阻止转位",
+      "D": "引起读码错误，影响肽链延长",
+      "E": "抑制氨基酰-tRNA与小亚基结合"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "蛋白质合成抑制剂",
+      "氯霉素",
+      "转肽酶"
+    ],
+    "explanations": {
+      "A": "正确。氯霉素能特异性结合在原核生物核糖体50S大亚基上，直接抑制转肽酶（肽酰转移酶）的活性，使氨基酸之间无法形成肽键，从而阻断细菌肽链延长。",
+      "B": "错误。氯霉素作用于肽链延长阶段的大亚基，不阻碍翻译起始复合物的形成。",
+      "C": "错误。氯霉素作用于核糖体大亚基而非小亚基，也不通过阻碍小亚基变构来起作用。",
+      "D": "错误。引起读码错误的是链霉素等氨基糖苷类抗生素，不是氯霉素。",
+      "E": "错误。抑制氨基酰-tRNA与原核核糖体小亚基A位结合的是四环素，不是氯霉素。"
+    }
+  },
+  {
+    "id": "A2_9",
+    "type": "A",
+    "num": "A2-9",
+    "q": "放线菌酮可抑制真核细胞蛋白质合成，若使用放线菌酮处理真核细胞，细胞内的蛋白质会随时间减少，因此放线菌酮在分子生物学实验中被用来确定蛋白质的半衰期或蛋白质的降解速率。下列叙述正确的是",
+    "options": {
+      "A": "用放线菌酮处理细胞后，若蛋白质含量变化不大，说明蛋白质的降解速率快",
+      "B": "用放线菌酮处理细胞后，若蛋白质含量变化明显减少，说明蛋白质的半衰期长",
+      "C": "蛋白质的半衰期是指蛋白质降解到其原浓度1/4所需要的时间",
+      "D": "放线菌酮与核糖体大亚基结合，抑制转肽酶活性，阻断肽链延长",
+      "E": "真核细胞蛋白质降解途径只有溶酶体降解途径"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "蛋白质合成抑制剂",
+      "放线菌酮",
+      "蛋白质半衰期"
+    ],
+    "explanations": {
+      "A": "错误。放线菌酮已经关掉了“新蛋白生产”，如果蛋白含量变化不大，说明它消耗得很慢，即降解速率慢、很稳定。",
+      "B": "错误。含量明显减少说明蛋白质降解得很快，因此它的半衰期很短（而不是长）。",
+      "C": "错误。半衰期顾名思义是指蛋白质降解到原浓度一半（1/2）所需的时间，不是1/4。",
+      "D": "正确。放线菌酮专门作用于真核细胞核糖体60S大亚基，抑制转肽酶活性，从而阻断肽链延长，常用于实验室阻断真核细胞新蛋白合成。",
+      "E": "错误。真核细胞至少有两大主要蛋白质降解途径：溶酶体途径（主要降解胞外蛋白和受损细胞器）和泛素-蛋白酶体途径（主要降解胞内短寿命或错误折叠蛋白）。"
+    }
+  },
+  {
+    "id": "A2_10",
+    "type": "A",
+    "num": "A2-10",
+    "q": "★一个tRNA上的反密码子为IAC，其可识别的密码子是",
+    "options": {
+      "A": "GUA",
+      "B": "GUG",
+      "C": "AUG",
+      "D": "CUG",
+      "E": "UUG"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "遗传密码",
+      "摆动性",
+      "反密码子"
+    ],
+    "explanations": {
+      "A": "正确。反密码子5'-IAC-3'与密码子反向平行配对：反密码子3'端C配密码子5'端G，中间A配U，5'端的次黄嘌呤I（肌苷）具有摆动性，可与密码子第3位的U、C或A配对。因此可识别GUU、GUC、GUA，选项A的GUA正确。",
+      "B": "错误。次黄嘌呤I只能与U、C、A配对，不能与G配对，因此不能识别GUG。",
+      "C": "错误。AUG的5'端第1位是A，不能与反密码子3'端的C配对（C只能配G）。",
+      "D": "错误。CUG的第1位是C，不能与反密码子3'端的C配对。",
+      "E": "错误。UUG的第1位是U，不能与反密码子3'端的C配对。"
+    }
+  },
+  {
+    "id": "A2_11",
+    "type": "A",
+    "num": "A2-11",
+    "q": "实验室培养细胞时，为预防细菌污染，会在培养基中加入青霉素和链霉素。青霉素通过破坏细菌的细胞壁并在细菌繁殖期起杀菌作用，而链霉素可抑制细菌合成蛋白，因为",
+    "options": {
+      "A": "它与核糖体小亚基结合，阻碍翻译起始复合物的形成",
+      "B": "它与核糖体小亚基结合，改变其构象，引起读码错误",
+      "C": "它与核糖体小亚基结合，阻止转位",
+      "D": "它与核糖体大亚基结合，抑制转肽酶，阻断肽链延长",
+      "E": "它与EF-G结合，抑制EF-G，阻止转位"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "蛋白质合成抑制剂",
+      "链霉素",
+      "抗生素"
+    ],
+    "explanations": {
+      "A": "错误。链霉素不仅影响起始，其最经典、核心的考点机制是结合原核30S小亚基改变构象导致读码错误。",
+      "B": "正确。链霉素属于氨基糖苷类抗生素，它与原核生物核糖体30S小亚基结合，改变小亚基构象，使mRNA密码子与tRNA反密码子配对出错（读码错误），从而合成出无功能的错误蛋白，杀死细菌。",
+      "C": "错误。链霉素并不通过阻止转位起主要作用；阻止原核转位的是大环内酯类（如红霉素，结合大亚基）或夫西地酸（作用于EF-G）。",
+      "D": "错误。与原核大亚基结合抑制转肽酶的是氯霉素，不是链霉素。",
+      "E": "错误。链霉素的结合靶点是原核核糖体30S小亚基，而不是延长因子EF-G。"
+    }
+  },
+  {
+    "id": "A2_12",
+    "type": "A",
+    "num": "A2-12",
+    "q": "利用基因工程技术生产有应用价值的药物是当今生物医药发展一个重要的方面。例如，促红细胞生成素（erythropoietin，EPO）具有促进红细胞生成的作用，现已实现在中国仓鼠卵巢（CHO）细胞中表达重组人EPO，治疗慢性肾衰竭导致的贫血、恶性肿瘤或化疗导致的贫血等。CHO能表达人EPO说明",
+    "options": {
+      "A": "遗传密码具有摆动性",
+      "B": "遗传密码具有随机性",
+      "C": "遗传密码具有多样性",
+      "D": "遗传密码具有通用性",
+      "E": "遗传密码具有简并性"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "遗传密码",
+      "通用性",
+      "基因工程"
+    ],
+    "explanations": {
+      "A": "错误。摆动性指密码子第3位碱基与反密码子第1位碱基之间的非常规配对，不能解释不同物种之间能互相读懂基因。",
+      "B": "错误。遗传密码高度精确、有严格对应规律，不具有“随机性”。",
+      "C": "错误。教材中遗传密码的五大特点是方向性、连续性、简并性、通用性、摆动性，“多样性”不是其特点。",
+      "D": "正确。人的EPO基因放进仓鼠细胞（CHO）里，仓鼠细胞能准确把它翻译成人类蛋白质，这正是因为从细菌、仓鼠到人类，不同物种共用同一套遗传密码，即遗传密码的“通用性”。",
+      "E": "错误。简并性指一种氨基酸可由多个密码子编码，与跨物种表达基因的原理不同。"
+    }
+  },
+  {
+    "id": "A2_13",
+    "type": "A",
+    "num": "A2-13",
+    "q": "β-珠蛋白生成障碍性贫血（又称β-地中海贫血）是世界上最常见的单基因遗传病之一，通常被认为是一种常染色体隐性遗传性疾病，但也发现少数显性遗传性β-珠蛋白生成障碍性贫血病例。显性遗传性β-珠蛋白生成障碍性贫血主要是由β-珠蛋白基因的移码突变、错义突变和无义突变所引起，其临床表现差别很大，从轻微的临床症状到输血依赖的症状皆可以存在。下列说法错误的是",
+    "options": {
+      "A": "移码突变是指在mRNA的可读框中插入或缺失核苷酸的基因突变",
+      "B": "移码突变说明遗传密码具有连续性",
+      "C": "错义突变一般改变密码子的第三位碱基",
+      "D": "错义突变不一定会影响蛋白质的结构和功能",
+      "E": "移码突变也可像无义突变一样使肽链合成提前终止"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "基因突变",
+      "遗传密码",
+      "移码突变",
+      "错义突变"
+    ],
+    "explanations": {
+      "A": "正确（不符合题意）。在可读框中插入或缺失（非3的倍数个）核苷酸会导致后面的读码框全部错位，称为移码突变。",
+      "B": "正确（不符合题意）。正因为密码子是一个挨一个“连续”阅读、中间没有标点隔开的，插删一个碱基才会牵一发而动全身，导致移码突变。",
+      "C": "错误（符合题意，为本题答案）。由于遗传密码的简并性，密码子第3位碱基改变往往还是编码同一种氨基酸（同义突变）；真正导致氨基酸种类改变的“错义突变”，通常改变的是密码子的第1位或第2位碱基。",
+      "D": "正确（不符合题意）。如果错义突变替换后的新氨基酸理化性质与原氨基酸相似，或者位于蛋白质的非关键部位，可能对蛋白质结构和功能影响不大。",
+      "E": "正确（不符合题意）。移码突变打乱了后续三联体组合，很容易在下游提前拼出UAA、UAG或UGA等终止密码子，从而像无义突变一样使肽链提前终止。"
+    }
+  },
+  {
+    "id": "A2_14",
+    "type": "A",
+    "num": "A2-14",
+    "q": "1986年，英国的Chambers等发现了硒代半胱氨酸，分子结构与半胱氨酸相比只是把—SH换成了—SeH。Zinoni进一步证实硒代半胱氨酸是由密码子UGA编码。自然界中硫/硒的含量相差很大，在自然条件下有利于半胱氨酸的形成，这可能是天然硒代半胱氨酸含量少的原因之一，但硒代半胱氨酸含量较高的谷胱甘肽过氧化物酶几乎存在于所有细胞中。从以上信息，我们可以得知",
+    "options": {
+      "A": "硒代半胱氨酸不是天然氨基酸",
+      "B": "硒代半胱氨酸是由半胱氨酸衍变而来",
+      "C": "遗传密码的通用性是绝对的",
+      "D": "没有可携带硒代半胱氨酸的tRNA",
+      "E": "终止密码子也可编码氨基酸"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "遗传密码",
+      "硒代半胱氨酸",
+      "终止密码子"
+    ],
+    "explanations": {
+      "A": "错误。题干明确提到“天然硒代半胱氨酸含量少”且存在于几乎所有细胞的谷胱甘肽过氧化物酶中，它是第21种天然编码氨基酸。",
+      "B": "错误。硒代半胱氨酸在体内是由丝氨酸连接在特殊tRNA上后经过修饰转化而来（并非由半胱氨酸直接衍变），题干也未说它由半胱氨酸衍变。",
+      "C": "错误。遗传密码的通用性是相对的而非绝对的（例如线粒体密码子与核基因略有差异，UGA在特定条件下可编码硒代半胱氨酸）。",
+      "D": "错误。既然UGA可以编码硒代半胱氨酸并掺入肽链，就一定有专门携带硒代半胱氨酸的特殊tRNA（tRNA^Sec）。",
+      "E": "正确。UGA通常是翻译的终止密码子，但题干明确指出“硒代半胱氨酸是由密码子UGA编码”，说明在特定序列背景下，终止密码子也可以编码氨基酸。"
+    }
+  },
+  {
+    "id": "A2_15",
+    "type": "A",
+    "num": "A2-15",
+    "q": "tRNA是氨基酸的运载工具及“分子适配器”，其表达水平异常会导致疾病发生。最新研究报道tRNA^Arg_CCG在转移性乳腺癌细胞中高表达，导致富含相应密码子的基因EXOSC2的表达也随之增强，后者可促进乳腺癌肺转移。下列叙述错误的是",
+    "options": {
+      "A": "精氨酸对应6个简并性密码子",
+      "B": "EXOSC2基因中编码精氨酸的密码子更多的是CGG",
+      "C": "携带精氨酸的同工tRNA的反密码子不同",
+      "D": "同工tRNA在细胞内的含量不同",
+      "E": "密码子使用不具有偏好性"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "tRNA",
+      "同工tRNA",
+      "简并性",
+      "密码子偏好性"
+    ],
+    "explanations": {
+      "A": "正确（不符合题意）。精氨酸（Arg）和亮氨酸、丝氨酸一样，在遗传密码表中共有6个密码子（CGU、CGC、CGA、CGG、AGA、AGG）。",
+      "B": "正确（不符合题意）。反密码子5'-CCG-3'反向互补配对的密码子正好是5'-CGG-3'，因此tRNA^Arg_CCG高表达会让富含CGG密码子的EXOSC2翻译增强。",
+      "C": "正确（不符合题意）。能结合同一种氨基酸的不同tRNA叫做同工tRNA，它们需要识别不同的简并密码子，因此反密码子各不相同。",
+      "D": "正确（不符合题意）。细胞内不同同工tRNA的丰度并不均等，甚至在癌细胞中某些特定tRNA会异常高表达。",
+      "E": "错误（符合题意，为本题答案）。不同物种、甚至同一物种的不同基因（如题干中的EXOSC2富含CGG）对简并密码子的使用频率并不均等，存在明显的“密码子使用偏好性”。"
+    }
+  },
+  {
+    "id": "A2_16",
+    "type": "A",
+    "num": "A2-16",
+    "q": "一名20岁患者患有微细胞性贫血（microcytic anemia），检测发现其体内血红蛋白的β链共含有172个氨基酸残基，而不是正常的141个氨基酸残基，其可能是下列哪种基因突变造成的？",
+    "options": {
+      "A": "CGA→UGA",
+      "B": "GAU→GAC",
+      "C": "GCA→GAA",
+      "D": "UAA→CAA",
+      "E": "UAA→UAG"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "基因突变",
+      "终止密码子",
+      "翻译终止"
+    ],
+    "explanations": {
+      "A": "错误。CGA（精氨酸）突变为UGA（终止密码子）属于无义突变，会让肽链提前截断变短，而不是从141个延长到172个。",
+      "B": "错误。GAU和GAC都编码天冬氨酸，这是同义突变，氨基酸数目和种类都不会改变。",
+      "C": "错误。GCA（丙氨酸）突变为GAA（谷氨酸）是错义突变，只替换1个氨基酸，不会让肽链变长。",
+      "D": "正确。UAA是终止密码子，突变为CAA（谷氨酰胺密码子）后，核糖体到了原本该停下来的地方没有停，而是继续往后翻译，直到遇到下一个终止密码子，导致肽链异常延长（如141→172个氨基酸）。",
+      "E": "错误。UAA和UAG都是终止密码子，突变后依然在原位正常终止翻译，肽链长度不变。"
+    }
+  },
+  {
+    "id": "A2_17",
+    "type": "A",
+    "num": "A2-17",
+    "q": "将含有CAA重复序列的多聚核苷酸加入无细胞蛋白合成体系中，经鉴定发现生成了三种同聚多肽（homopolypeptide）：多聚谷氨酰胺、多聚天冬酰胺和多聚苏氨酸。如果谷氨酰胺和天冬酰胺的密码子分别为CAA和AAC，试推测苏氨酸的密码子应该是",
+    "options": {
+      "A": "AAC",
+      "B": "ACA",
+      "C": "CAA",
+      "D": "CAC",
+      "E": "CCA"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "遗传密码",
+      "可读框",
+      "连续性"
+    ],
+    "explanations": {
+      "A": "错误。题干已明确给出AAC是天冬酰胺的密码子。",
+      "B": "正确。把序列CAACAACAACAA...连续写出来，从第1、2、3个碱基分别起读，能且只能切出3种三联体读码框：CAA-CAA-...、AAC-AAC-...、ACA-ACA-...。既然CAA是谷氨酰胺、AAC是天冬酰胺，剩下的ACA必然就是苏氨酸的密码子。",
+      "C": "错误。题干已明确给出CAA是谷氨酰胺的密码子。",
+      "D": "错误。在CAACAACAA...重复序列中，任意连续3个碱基里永远只有1个C和2个A，不可能读出含2个C的CAC。",
+      "E": "错误。同理，CAACAACAA...序列中不会出现连续两个C，不可能读出CCA。"
+    }
+  },
+  {
+    "id": "A2_18",
+    "type": "A",
+    "num": "A2-18",
+    "q": "一个原本应该转运半胱氨酸的tRNA（tRNA^Cys），在活化时错误地携带上了丙氨酸，生成了Ala-tRNA^Cys。如果该错误不被及时校正，那么该丙氨酸残基的命运将会如何",
+    "options": {
+      "A": "将对应于丙氨酸密码子被掺入蛋白质",
+      "B": "将对应于半胱氨酸密码子被掺入蛋白质",
+      "C": "将对应于任意密码子被随机掺入蛋白质",
+      "D": "因其不能被用于蛋白质合成，所以将一直保持与tRNA结合的状态",
+      "E": "将被细胞内的酶催化转变为半胱氨酸"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "氨基酸活化",
+      "tRNA",
+      "翻译保真度"
+    ],
+    "explanations": {
+      "A": "错误。核糖体只认tRNA上的反密码子，不检查它背上扛的是哪种氨基酸。该tRNA的反密码子是识别半胱氨酸密码子的，不会去配对丙氨酸密码子。",
+      "B": "正确。这就是经典的“接头假说”实验结论：一旦氨基酸装上tRNA，核糖体就只根据tRNA的反密码子与mRNA密码子的配对来放行。所以Ala-tRNA^Cys会乖乖停在半胱氨酸密码子处，把丙氨酸错误掺入原本该放半胱氨酸的位置。",
+      "C": "错误。它只能与半胱氨酸密码子配对，不会随机掺入任意位置。",
+      "D": "错误。核糖体无法察觉这个错误，照样会把它用于肽链合成，不会一直留在tRNA上。",
+      "E": "错误。细胞内没有这种直接把连在tRNA上的丙氨酸变成半胱氨酸的酶。"
+    }
+  },
+  {
+    "id": "A2_19",
+    "type": "A",
+    "num": "A2-19",
+    "q": "一个药物公司正在研究一个新的抑制细菌蛋白质合成的抗生素。研究人员发现，当该抗生素加入体外蛋白质合成体系中后，该体系中的mRNA序列AUGUUUUUUUAG被翻译生成的产物仅是一个二肽fMet-Phe。该抗生素最有可能抑制了蛋白质合成的哪一步",
+    "options": {
+      "A": "起始",
+      "B": "进位",
+      "C": "成肽",
+      "D": "转位",
+      "E": "终止"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "翻译延长",
+      "转位",
+      "抗生素"
+    ],
+    "explanations": {
+      "A": "错误。mRNA为AUG(fMet)-UUU(Phe)-UUU(Phe)-UAG(终止)。既然已经合成了fMet-Phe，说明翻译起始（定位AUG并结合fMet-tRNA）已经顺利完成。",
+      "B": "错误。第2个密码子UUU对应的Phe-tRNA已经成功进入A位，说明首次进位没有被阻断。",
+      "C": "错误。fMet和Phe之间已经连成了二肽（fMet-Phe），说明转肽酶催化的成肽反应已经完成。",
+      "D": "正确。成肽后，fMet-Phe二肽连在A位的tRNA上，必须通过“转位”把二肽移到P位、空出A位，第3个密码子UUU才能进来。产物恰好卡在二肽fMet-Phe，说明抑制的正是转位步骤。",
+      "E": "错误。若是抑制终止，核糖体应当已经翻译完第3个密码子生成三肽fMet-Phe-Phe，只是无法从核糖体上释放下来。"
+    }
+  },
+  {
+    "id": "A2_20",
+    "type": "A",
+    "num": "A2-20",
+    "q": "一个囊性纤维化（cystic fibrosis）患者，其细胞中的囊性纤维化跨膜传导调节因子（cystic fibrosis transmembrane conductance regulator，CFTR）基因发生了一个三核苷酸删除突变，导致CFTR蛋白的第508位苯丙氨酸残基删除，继而使该突变蛋白在细胞内折叠错误。该患者体内细胞识别到该突变蛋白，并通过添加泛素分子对其进行修饰，试问被修饰后的突变蛋白的命运如何？",
+    "options": {
+      "A": "泛素将使突变蛋白的功能恢复正常",
+      "B": "分泌到细胞外",
+      "C": "进入储存囊泡",
+      "D": "被细胞内的酶修复",
+      "E": "被蛋白酶体降解"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "翻译后加工",
+      "泛素化",
+      "蛋白酶体降解"
+    ],
+    "explanations": {
+      "A": "错误。泛素相当于细胞里的“垃圾回收标签”，贴上多聚泛素链不是为了修复功能，而是为了标记销毁。",
+      "B": "错误。错误折叠的蛋白会被内质网质量控制系统拦截在细胞内，不会被分泌到细胞外。",
+      "C": "错误。储存囊泡用于存放正常待分泌的蛋白质，而不是被泛素标记的错误折叠蛋白。",
+      "D": "错误。细胞内没有能给缺了氨基酸的突变蛋白“补上氨基酸”的修复酶。",
+      "E": "正确。泛素-蛋白酶体途径是细胞清理异常蛋白质的核心系统：折叠错误的CFTR蛋白被贴上多聚泛素标签后，会被送往蛋白酶体彻底降解成短肽。"
+    }
+  },
+  {
+    "id": "A2_21",
+    "type": "A",
+    "num": "A2-21",
+    "q": "α1抗胰蛋白酶（α1-antitrypsin，AAT）可抑制弹性蛋白酶的作用，如果AAT缺乏可导致肺气肿（emphysema）。AAT在肝中合成，再分泌至胞外，肺中AAT的缺陷实际上是因为肝合成的AAT分泌异常所致。像AAT这样的分泌型蛋白，下列叙述正确的是",
+    "options": {
+      "A": "它们的合成是在游离核糖体中进行",
+      "B": "它们含有一个信号肽靶向输送信号",
+      "C": "它们的氨基端一直含有一个甲硫氨酸",
+      "D": "它们的信号肽一直保留在成熟蛋白质中",
+      "E": "它们的合成和靶向输送不涉及高尔基体"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "蛋白质靶向输送",
+      "分泌型蛋白",
+      "信号肽"
+    ],
+    "explanations": {
+      "A": "错误。分泌型蛋白虽然在游离核糖体上起始翻译，但很快会被引导至粗面内质网膜上的结合核糖体继续合成，不是一直在游离核糖体中完成。",
+      "B": "正确。分泌型蛋白的N端含有一段13~36个氨基酸组成的“信号肽”，相当于寄往细胞外的“快递面单”，负责引导肽链进入内质网和高尔基体分泌通路。",
+      "C": "错误。分泌型蛋白N端包含起始甲硫氨酸在内的整段信号肽在进入内质网腔后会被切掉，因此成熟蛋白的氨基端不会一直保留起始甲硫氨酸。",
+      "D": "错误。信号肽完成引导任务后，会在内质网腔内被信号肽酶切除，不会保留在成熟分泌蛋白中。",
+      "E": "错误。分泌型蛋白必须经过“内质网→高尔基复合体→分泌小泡→细胞外”的途径，高尔基体是必不可少的加工和包装站。"
+    }
+  },
+  {
+    "id": "A2_22",
+    "type": "A",
+    "num": "A2-22",
+    "q": "合成一条由10个氨基酸组成的肽链，需要消耗的高能磷酸键的数量是",
+    "options": {
+      "A": "38",
+      "B": "39",
+      "C": "40",
+      "D": "41",
+      "E": "42"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "蛋白质生物合成",
+      "能量消耗",
+      "高能磷酸键"
+    ],
+    "explanations": {
+      "A": "错误。少算了起始和终止阶段的能量消耗（若只算活化和延长会少算2个）。",
+      "B": "错误。可能漏算了终止阶段释放因子消耗的1个GTP（或起始的1个GTP）。",
+      "C": "正确。按教材标准计算（4n法则）：①10个氨基酸活化各消耗1个ATP（断2个高能磷酸键）=20个；②翻译起始消耗1个GTP=1个；③9次延长循环（每次进位1个GTP+转位1个GTP）=18个；④翻译终止消耗1个GTP=1个。总计20+1+18+1=40个高能磷酸键。",
+      "D": "错误。高估了1个高能磷酸键，10个氨基酸只需9次延长循环，不是10次。",
+      "E": "错误。把延长循环次数误按10次计算（20+1+20+1=42），实际n个氨基酸只有n-1个肽键，只需n-1=9次延长循环。"
+    }
+  },
+  {
+    "id": "A2_23",
+    "type": "A",
+    "num": "A2-23",
+    "q": "我国现行的免疫程序规定，儿童从3月龄开始接种吸附百日咳、白喉、破伤风联合疫苗第1针，连续接种3针；在一岁半至2周岁时再用吸附百日咳、白喉、破伤风联合疫苗加强免疫1针。吸附百日咳、白喉、破伤风联合疫苗是由百日咳疫苗、精制白喉和破伤风类毒素按适量比例配置而成，用于预防百日咳、白喉、破伤风三种疾病。下列叙述错误的是",
+    "options": {
+      "A": "百日咳毒素和白喉毒素均具有ADP-核糖基转移酶活性",
+      "B": "百日咳毒素使Gi蛋白发生ADP-核糖基修饰而失活，导致胞内cAMP高水平，影响细胞信号转导",
+      "C": "白喉毒素使eIF-2发生ADP-核糖基修饰而失活，进而抑制真核细胞蛋白质合成",
+      "D": "破伤风神经痉挛毒素能封闭脊髓抑制性突触末端，阻止抑制性神经递质（甘氨酸和γ-氨基丁酸）的释放",
+      "E": "针对百日咳、白喉或破伤风病患，可配合抗生素治疗"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "白喉毒素",
+      "蛋白质合成抑制剂",
+      "延长因子"
+    ],
+    "explanations": {
+      "A": "正确（不符合题意）。百日咳毒素和白喉毒素虽然作用靶蛋白不同，但本质上都具有ADP-核糖基转移酶活性。",
+      "B": "正确（不符合题意）。Gi蛋白原本负责抑制腺苷酸环化酶、降低cAMP；百日咳毒素使其ADP-核糖基化失活后，抑制解除，胞内cAMP持续升高。",
+      "C": "错误（符合题意，为本题答案）。白喉毒素作用的靶点是真核延长因子eEF-2（不是起始因子eIF-2！），使eEF-2发生ADP-核糖基化失活从而阻断转位。eIF-2是被干扰素诱导磷酸化失活的，注意区分这两个形近词。",
+      "D": "正确（不符合题意）。破伤风毒素阻断抑制性神经递质释放，导致肌肉失去刹车而出现强直性痉挛。",
+      "E": "正确（不符合题意）。这三种病均由细菌感染引起，临床上除使用抗毒素中和毒素外，还可配合抗生素杀灭病原菌。"
+    }
+  },
+  {
+    "id": "B1",
+    "type": "A",
+    "subType": "B",
+    "num": "B1",
+    "groupLabel": "B型题（核糖体上的活性位点）",
+    "q": "原核生物核糖体上A位是",
+    "options": {
+      "A": "释放空载tRNA的位置",
+      "B": "结合肽酰-tRNA的位置",
+      "C": "结合氨基酰-tRNA的位置",
+      "D": "结合起始因子的位置",
+      "E": "结合延长因子的位置"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "核糖体",
+      "A位",
+      "翻译延长"
+    ],
+    "explanations": {
+      "A": "错误。释放空载tRNA的位置是E位（Exit，出口位）。",
+      "B": "错误。结合肽酰-tRNA的位置是P位（Peptidyl，肽酰位）。",
+      "C": "正确。A位是Aminoacyl（氨基酰）位的缩写，专门用来接纳新进来的氨基酰-tRNA（进位）。",
+      "D": "错误。起始因子主要结合在小亚基或起始tRNA上辅助组装，不是A位的定义。",
+      "E": "错误。延长因子负责把氨基酰-tRNA送进A位或催化转位，A位本身的定义是结合氨基酰-tRNA的位置。"
+    }
+  },
+  {
+    "id": "B2",
+    "type": "A",
+    "subType": "B",
+    "num": "B2",
+    "groupLabel": "B型题（核糖体上的活性位点）",
+    "q": "原核生物核糖体上P位是",
+    "options": {
+      "A": "释放空载tRNA的位置",
+      "B": "结合肽酰-tRNA的位置",
+      "C": "结合氨基酰-tRNA的位置",
+      "D": "结合起始因子的位置",
+      "E": "结合延长因子的位置"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "核糖体",
+      "P位",
+      "翻译延长"
+    ],
+    "explanations": {
+      "A": "错误。释放空载tRNA的是E位。",
+      "B": "正确。P位是Peptidyl（肽酰）位的缩写，用来结合带有正在延长肽链的肽酰-tRNA（起始时结合起始氨基酰-tRNA）。",
+      "C": "错误。结合新进氨基酰-tRNA的是A位。",
+      "D": "错误。这不是P位的功能定义。",
+      "E": "错误。这不是P位的功能定义。"
+    }
+  },
+  {
+    "id": "B3",
+    "type": "A",
+    "subType": "B",
+    "num": "B3",
+    "groupLabel": "B型题（核糖体上的活性位点）",
+    "q": "原核生物核糖体上E位是",
+    "options": {
+      "A": "释放空载tRNA的位置",
+      "B": "结合肽酰-tRNA的位置",
+      "C": "结合氨基酰-tRNA的位置",
+      "D": "结合起始因子的位置",
+      "E": "结合延长因子的位置"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "核糖体",
+      "E位",
+      "翻译延长"
+    ],
+    "explanations": {
+      "A": "正确。E位是Exit（排出/出口）位的缩写，当P位上的tRNA交出肽链变成“空载tRNA”后，转位时会移入E位并由此离开核糖体。",
+      "B": "错误。结合肽酰-tRNA的是P位。",
+      "C": "错误。结合氨基酰-tRNA的是A位。",
+      "D": "错误。这不是E位的功能定义。",
+      "E": "错误。这不是E位的功能定义。"
+    }
+  },
+  {
+    "id": "B4",
+    "type": "A",
+    "subType": "B",
+    "num": "B4",
+    "groupLabel": "B型题（遗传密码的特点）",
+    "q": "遗传密码的方向性是指",
+    "options": {
+      "A": "从起始密码子开始，密码子被连续阅读",
+      "B": "有的氨基酸可由多个密码子编码",
+      "C": "阅读方向从5'端至3'端",
+      "D": "不同物种使用同一套遗传密码",
+      "E": "密码子与反密码子出现非常规配对"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "遗传密码",
+      "方向性"
+    ],
+    "explanations": {
+      "A": "错误。这描述的是遗传密码的连续性。",
+      "B": "错误。这描述的是遗传密码的简并性。",
+      "C": "正确。方向性指核糖体阅读mRNA密码子时，必须严格沿着5'端→3'端方向逐一读码。",
+      "D": "错误。这描述的是遗传密码的通用性。",
+      "E": "错误。这描述的是遗传密码的摆动性。"
+    }
+  },
+  {
+    "id": "B5",
+    "type": "A",
+    "subType": "B",
+    "num": "B5",
+    "groupLabel": "B型题（遗传密码的特点）",
+    "q": "遗传密码的连续性是指",
+    "options": {
+      "A": "从起始密码子开始，密码子被连续阅读",
+      "B": "有的氨基酸可由多个密码子编码",
+      "C": "阅读方向从5'端至3'端",
+      "D": "不同物种使用同一套遗传密码",
+      "E": "密码子与反密码子出现非常规配对"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "遗传密码",
+      "连续性"
+    ],
+    "explanations": {
+      "A": "正确。连续性指从起始密码子开始，每3个相邻碱基为一组连续阅读，密码子之间既无间隔（无标点）也无重叠。",
+      "B": "错误。这是简并性。",
+      "C": "错误。这是方向性。",
+      "D": "错误。这是通用性。",
+      "E": "错误。这是摆动性。"
+    }
+  },
+  {
+    "id": "B6",
+    "type": "A",
+    "subType": "B",
+    "num": "B6",
+    "groupLabel": "B型题（遗传密码的特点）",
+    "q": "遗传密码的简并性是指",
+    "options": {
+      "A": "从起始密码子开始，密码子被连续阅读",
+      "B": "有的氨基酸可由多个密码子编码",
+      "C": "阅读方向从5'端至3'端",
+      "D": "不同物种使用同一套遗传密码",
+      "E": "密码子与反密码子出现非常规配对"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "遗传密码",
+      "简并性"
+    ],
+    "explanations": {
+      "A": "错误。这是连续性。",
+      "B": "正确。共有61种编码氨基酸的密码子，而标准氨基酸只有20种，因此大多数氨基酸对应2~6个密码子，称为简并性。",
+      "C": "错误。这是方向性。",
+      "D": "错误。这是通用性。",
+      "E": "错误。这是摆动性。"
+    }
+  },
+  {
+    "id": "B7",
+    "type": "A",
+    "subType": "B",
+    "num": "B7",
+    "groupLabel": "B型题（遗传密码的特点）",
+    "q": "遗传密码的摆动性是指",
+    "options": {
+      "A": "从起始密码子开始，密码子被连续阅读",
+      "B": "有的氨基酸可由多个密码子编码",
+      "C": "阅读方向从5'端至3'端",
+      "D": "不同物种使用同一套遗传密码",
+      "E": "密码子与反密码子出现非常规配对"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "遗传密码",
+      "摆动性"
+    ],
+    "explanations": {
+      "A": "错误。这是连续性。",
+      "B": "错误。这是简并性。",
+      "C": "错误。这是方向性。",
+      "D": "错误。这是通用性。",
+      "E": "正确。摆动性指密码子第3位碱基与反密码子第1位碱基之间有时不严格遵守A-U、G-C配对（如G可配U，I可配U/C/A），从而让一种tRNA能识别多个简并密码子。"
+    }
+  },
+  {
+    "id": "B8",
+    "type": "A",
+    "subType": "B",
+    "num": "B8",
+    "groupLabel": "B型题（遗传密码的特点）",
+    "q": "遗传密码的通用性是指",
+    "options": {
+      "A": "从起始密码子开始，密码子被连续阅读",
+      "B": "有的氨基酸可由多个密码子编码",
+      "C": "阅读方向从5'端至3'端",
+      "D": "不同物种使用同一套遗传密码",
+      "E": "密码子与反密码子出现非常规配对"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "遗传密码",
+      "通用性"
+    ],
+    "explanations": {
+      "A": "错误。这是连续性。",
+      "B": "错误。这是简并性。",
+      "C": "错误。这是方向性。",
+      "D": "正确。通用性指从病毒、细菌到动植物和人类，几乎所有生物都使用同一套遗传密码表。",
+      "E": "错误。这是摆动性。"
+    }
+  },
+  {
+    "id": "B9",
+    "type": "A",
+    "subType": "B",
+    "num": "B9",
+    "groupLabel": "B型题（识别起始密码子的相关序列）",
+    "q": "与原核生物识别起始密码子相关的序列是",
+    "options": {
+      "A": "启动子",
+      "B": "终止子",
+      "C": "增强子",
+      "D": "Kozak共有序列",
+      "E": "S-D序列"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "翻译起始",
+      "S-D序列",
+      "原核生物"
+    ],
+    "explanations": {
+      "A": "错误。启动子是DNA上用于起始“转录”（DNA→RNA）的序列，不是翻译起始序列。",
+      "B": "错误。终止子是DNA上指示“转录”结束的序列。",
+      "C": "错误。增强子是DNA上增强基因转录效率的调控序列。",
+      "D": "错误。Kozak共有序列是真核生物mRNA上帮助核糖体识别起始密码子AUG的序列。",
+      "E": "正确。S-D序列（Shine-Dalgarno序列，富含嘌呤）位于原核mRNA起始密码子AUG上游8~13个核苷酸处，能与核糖体小亚基16S rRNA互补配对，精准定位起始密码子。"
+    }
+  },
+  {
+    "id": "B10",
+    "type": "A",
+    "subType": "B",
+    "num": "B10",
+    "groupLabel": "B型题（识别起始密码子的相关序列）",
+    "q": "与真核生物识别起始密码子相关的序列是",
+    "options": {
+      "A": "启动子",
+      "B": "终止子",
+      "C": "增强子",
+      "D": "Kozak共有序列",
+      "E": "S-D序列"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "翻译起始",
+      "Kozak共有序列",
+      "真核生物"
+    ],
+    "explanations": {
+      "A": "错误。启动子参与转录起始，不参与翻译起始。",
+      "B": "错误。终止子参与转录终止，与翻译无关。",
+      "C": "错误。增强子用于增强转录，与翻译无关。",
+      "D": "正确。真核生物mRNA起始密码子AUG周围有一段保守的Kozak共有序列，核糖体小亚基从5'端帽子向3'端扫描时，借此准确识别真正的起始密码子AUG。",
+      "E": "错误。S-D序列是原核生物特有的核糖体结合位点。"
+    }
+  },
+  {
+    "id": "B11",
+    "type": "A",
+    "subType": "B",
+    "num": "B11",
+    "groupLabel": "B型题（翻译过程中的转肽酶）",
+    "q": "原核生物翻译过程中的转肽酶是",
+    "options": {
+      "A": "核糖体大亚基的28S rRNA",
+      "B": "核糖体大亚基的23S rRNA",
+      "C": "eEF-1",
+      "D": "eEF-2",
+      "E": "EF-Tu"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "转肽酶",
+      "23S rRNA",
+      "核酶"
+    ],
+    "explanations": {
+      "A": "错误。28S rRNA是真核生物核糖体60S大亚基的转肽酶。",
+      "B": "正确。原核生物核糖体50S大亚基中的23S rRNA具有催化肽键形成的转肽酶活性（属于核酶）。",
+      "C": "错误。eEF-1是真核生物负责进位的延长因子。",
+      "D": "错误。eEF-2是真核生物负责转位的延长因子（转位酶）。",
+      "E": "错误。EF-Tu是原核生物负责把氨基酰-tRNA送入A位（进位）的延长因子。"
+    }
+  },
+  {
+    "id": "B12",
+    "type": "A",
+    "subType": "B",
+    "num": "B12",
+    "groupLabel": "B型题（翻译过程中的转肽酶）",
+    "q": "真核生物翻译过程中的转肽酶是",
+    "options": {
+      "A": "核糖体大亚基的28S rRNA",
+      "B": "核糖体大亚基的23S rRNA",
+      "C": "eEF-1",
+      "D": "eEF-2",
+      "E": "EF-Tu"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "转肽酶",
+      "28S rRNA",
+      "核酶"
+    ],
+    "explanations": {
+      "A": "正确。真核生物核糖体60S大亚基中的28S rRNA具有转肽酶活性，催化肽键形成。",
+      "B": "错误。23S rRNA是原核生物核糖体大亚基的转肽酶。",
+      "C": "错误。eEF-1负责真核翻译延长的进位步骤，不是转肽酶。",
+      "D": "错误。eEF-2负责真核翻译延长的转位步骤，不是转肽酶。",
+      "E": "错误。EF-Tu是原核生物的延长因子，负责进位。"
+    }
+  },
+  {
+    "id": "B13",
+    "type": "A",
+    "subType": "B",
+    "num": "B13",
+    "groupLabel": "B型题（蛋白质靶向输送的信号序列）",
+    "q": "指导核蛋白靶向输送的信号序列是",
+    "options": {
+      "A": "过氧化物酶体基质靶向序列",
+      "B": "6-磷酸甘露糖",
+      "C": "前导肽",
+      "D": "内质网滞留信号",
+      "E": "核定位信号"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "蛋白质靶向输送",
+      "核定位信号"
+    ],
+    "explanations": {
+      "A": "错误。这是把蛋白质送往过氧化物酶体的信号序列。",
+      "B": "错误。6-磷酸甘露糖（M6P）是把水解酶送往溶酶体的标志。",
+      "C": "错误。前导肽（导肽）是把核基因编码的蛋白质送往线粒体的信号序列。",
+      "D": "错误。内质网滞留信号（如KDEL序列）负责让内质网驻留蛋白留在内质网。",
+      "E": "正确。核定位信号（NLS，富含碱性氨基酸如赖氨酸、精氨酸）引导细胞质中合成的核蛋白穿过核孔进入细胞核。"
+    }
+  },
+  {
+    "id": "B14",
+    "type": "A",
+    "subType": "B",
+    "num": "B14",
+    "groupLabel": "B型题（蛋白质靶向输送的信号序列）",
+    "q": "指导内质网蛋白靶向输送的信号序列是",
+    "options": {
+      "A": "过氧化物酶体基质靶向序列",
+      "B": "6-磷酸甘露糖",
+      "C": "前导肽",
+      "D": "内质网滞留信号",
+      "E": "核定位信号"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "蛋白质靶向输送",
+      "内质网滞留信号"
+    ],
+    "explanations": {
+      "A": "错误。这是送往过氧化物酶体的信号。",
+      "B": "错误。这是送往溶酶体的信号。",
+      "C": "错误。这是送往线粒体的信号。",
+      "D": "正确。内质网驻留蛋白C端带有内质网滞留信号（如KDEL四肽序列），即使不小心被运到高尔基体，也会被受体识别并送回内质网。",
+      "E": "错误。这是送往细胞核的信号。"
+    }
+  },
+  {
+    "id": "B15",
+    "type": "A",
+    "subType": "B",
+    "num": "B15",
+    "groupLabel": "B型题（蛋白质靶向输送的信号序列）",
+    "q": "指导核基因组编码的线粒体蛋白靶向输送的信号序列是",
+    "options": {
+      "A": "过氧化物酶体基质靶向序列",
+      "B": "6-磷酸甘露糖",
+      "C": "前导肽",
+      "D": "内质网滞留信号",
+      "E": "核定位信号"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "蛋白质靶向输送",
+      "前导肽",
+      "线粒体蛋白"
+    ],
+    "explanations": {
+      "A": "错误。这是送往过氧化物酶体的信号。",
+      "B": "错误。这是送往溶酶体的信号。",
+      "C": "正确。线粒体大多数蛋白质由细胞核基因编码、在胞质游离核糖体上合成，它们N端带有“前导肽”（导肽），引导其穿膜进入线粒体。",
+      "D": "错误。这是用于留在内质网的信号。",
+      "E": "错误。这是送往细胞核的信号。"
+    }
+  },
+  {
+    "id": "B16",
+    "type": "A",
+    "subType": "B",
+    "num": "B16",
+    "groupLabel": "B型题（蛋白质靶向输送的信号序列）",
+    "q": "指导溶酶体蛋白靶向输送的信号是",
+    "options": {
+      "A": "过氧化物酶体基质靶向序列",
+      "B": "6-磷酸甘露糖",
+      "C": "前导肽",
+      "D": "内质网滞留信号",
+      "E": "核定位信号"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "蛋白质靶向输送",
+      "溶酶体",
+      "6-磷酸甘露糖"
+    ],
+    "explanations": {
+      "A": "错误。这是送往过氧化物酶体的信号。",
+      "B": "正确。溶酶体水解酶在高尔基体中被贴上“6-磷酸甘露糖（M6P）”标签，随后被M6P受体识别并分选包装进溶酶体。",
+      "C": "错误。前导肽指导蛋白质进入线粒体。",
+      "D": "错误。内质网滞留信号使蛋白质留在内质网。",
+      "E": "错误。核定位信号指导蛋白质进入细胞核。"
+    }
+  },
+  {
+    "id": "B17",
+    "type": "A",
+    "subType": "B",
+    "num": "B17",
+    "groupLabel": "B型题（蛋白质靶向输送的信号序列）",
+    "q": "指导过氧化物酶体蛋白靶向输送的信号序列是",
+    "options": {
+      "A": "过氧化物酶体基质靶向序列",
+      "B": "6-磷酸甘露糖",
+      "C": "前导肽",
+      "D": "内质网滞留信号",
+      "E": "核定位信号"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "蛋白质靶向输送",
+      "过氧化物酶体"
+    ],
+    "explanations": {
+      "A": "正确。在胞质游离核糖体上合成的过氧化物酶体蛋白，依靠C端或N端的“过氧化物酶体基质靶向序列（PTS）”被精准运入过氧化物酶体。",
+      "B": "错误。6-磷酸甘露糖指导蛋白质运往溶酶体。",
+      "C": "错误。前导肽指导蛋白质运往线粒体。",
+      "D": "错误。内质网滞留信号用于内质网驻留蛋白。",
+      "E": "错误。核定位信号指导蛋白质运往细胞核。"
+    }
+  },
+  {
+    "id": "X1",
+    "type": "X",
+    "num": "X1",
+    "q": "★蛋白质生物合成中，终止密码子是",
+    "options": {
+      "A": "UAA",
+      "B": "UGA",
+      "C": "UAG",
+      "D": "UUU",
+      "E": "AUG"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C"
+    ],
+    "topics": [
+      "遗传密码",
+      "终止密码子"
+    ],
+    "explanations": {
+      "A": "正确。UAA是三个经典终止密码子之一，不编码常规氨基酸，遇到它翻译即停止。",
+      "B": "正确。UGA是三个经典终止密码子之一（除特殊情况下编码硒代半胱氨酸外，均作为终止信号）。",
+      "C": "正确。UAG是三个经典终止密码子之一。",
+      "D": "错误。UUU编码苯丙氨酸（Phe），是人类历史上破译的第一个遗传密码子。",
+      "E": "错误。AUG是起始密码子，同时编码甲硫氨酸（Met）。"
+    }
+  },
+  {
+    "id": "X2",
+    "type": "X",
+    "num": "X2",
+    "q": "每种氨基酰-tRNA合成酶特异识别氨基酸和与该氨基酸结合的一组同工tRNA，这对应于遗传密码的",
+    "options": {
+      "A": "方向性",
+      "B": "连续性",
+      "C": "简并性",
+      "D": "摆动性",
+      "E": "通用性"
+    },
+    "ans": [
+      "C",
+      "D"
+    ],
+    "topics": [
+      "氨基酰-tRNA合成酶",
+      "简并性",
+      "摆动性"
+    ],
+    "explanations": {
+      "A": "错误。方向性是指mRNA从5'→3'方向阅读，与一组同工tRNA识别同一氨基酸无关。",
+      "B": "错误。连续性是指密码子之间无间隔、无重叠，与同工tRNA无关。",
+      "C": "正确。因为一种氨基酸对应多个简并密码子，所以细胞里会有多种携带同一氨基酸的“同工tRNA”去分别识别这些密码子，它们都由同一种氨基酰-tRNA合成酶催化装载。",
+      "D": "正确。由于密码子与反密码子之间存在摆动配对，一种同工tRNA还能兼顾识别不止一个简并密码子，使得同工tRNA的种类少于61种密码子，但仍能覆盖所有简并密码子。",
+      "E": "错误。通用性是指不同物种使用同一套密码，与单个细胞内的同工tRNA机制无关。"
+    }
+  },
+  {
+    "id": "X3",
+    "type": "X",
+    "num": "X3",
+    "q": "★下列哪些因子参与蛋白质翻译延长",
+    "options": {
+      "A": "IF",
+      "B": "EFG",
+      "C": "EFT",
+      "D": "RF",
+      "E": "ρ因子"
+    },
+    "ans": [
+      "B",
+      "C"
+    ],
+    "topics": [
+      "翻译延长",
+      "延长因子"
+    ],
+    "explanations": {
+      "A": "错误。IF（Initiation Factor）是起始因子，参与翻译起始阶段。",
+      "B": "正确。EFG（即EF-G）是原核生物的延长因子，具有转位酶活性，催化核糖体沿mRNA移动（转位）。",
+      "C": "正确。EFT（即EF-T，包括EF-Tu和EF-Ts）是原核生物的延长因子，负责将氨基酰-tRNA送入核糖体A位（进位）。",
+      "D": "错误。RF（Release Factor）是释放因子，参与翻译终止阶段。",
+      "E": "错误。ρ因子（Rho因子）参与的是原核生物的“转录终止”（DNA→RNA），不参与蛋白质翻译。"
+    }
+  },
+  {
+    "id": "X4",
+    "type": "X",
+    "num": "X4",
+    "q": "★能促使蛋白质多肽链折叠成天然构象的蛋白质有",
+    "options": {
+      "A": "解螺旋酶",
+      "B": "拓扑酶",
+      "C": "热激蛋白70",
+      "D": "伴侣蛋白",
+      "E": "转肽酶"
+    },
+    "ans": [
+      "C",
+      "D"
+    ],
+    "topics": [
+      "翻译后加工",
+      "分子伴侣",
+      "蛋白质折叠"
+    ],
+    "explanations": {
+      "A": "错误。解螺旋酶负责在DNA复制或转录时解开DNA双链，与蛋白质折叠无关。",
+      "B": "错误。拓扑异构酶负责消除DNA复制/转录过程中的超螺旋张力，与蛋白质折叠无关。",
+      "C": "正确。热激蛋白70（Hsp70）是典型的分子伴侣，能结合正在合成或尚未折叠的肽链疏水区，防止其乱缠聚集并促进正确折叠。",
+      "D": "正确。伴侣蛋白（如原核GroEL/GroES、真核Hsp60）形成桶状微环境，把未折叠好的肽链包进去帮助其折叠成天然构象。",
+      "E": "错误。转肽酶的本质是rRNA（核酶，不是蛋白质），且它的功能是催化肽键形成而非肽链折叠。"
+    }
+  },
+  {
+    "id": "X5",
+    "type": "X",
+    "num": "X5",
+    "q": "★蛋白质多肽链生物合成后的加工过程有",
+    "options": {
+      "A": "二硫键形成",
+      "B": "氨基端修饰",
+      "C": "多肽链折叠",
+      "D": "辅基的结合",
+      "E": "亚基聚合"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "翻译后加工"
+    ],
+    "explanations": {
+      "A": "正确。肽链中半胱氨酸之间形成二硫键，能像“订书钉”一样稳固蛋白质的空间结构。",
+      "B": "正确。包括去除原核起始甲酰基、切除N端甲硫氨酸或信号肽、N端乙酰化等，都属于氨基端修饰。",
+      "C": "正确。新生肽链必须折叠成特定的三维空间构象（二级、三级结构）才具备生物活性。",
+      "D": "正确。许多结合蛋白需要装上辅基（如血红蛋白结合血红素）才能发挥功能。",
+      "E": "正确。由多条肽链构成的寡聚蛋白（四级结构）需要通过亚基聚合才能成为成熟蛋白质。"
+    }
+  },
+  {
+    "id": "X6",
+    "type": "X",
+    "num": "X6",
+    "q": "★能够影响蛋白质生物合成的物质有",
+    "options": {
+      "A": "白喉毒素",
+      "B": "泛素",
+      "C": "抗生素",
+      "D": "干扰素",
+      "E": "蓖麻毒素"
+    },
+    "ans": [
+      "A",
+      "C",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "蛋白质合成抑制剂",
+      "抗生素",
+      "干扰素",
+      "毒素"
+    ],
+    "explanations": {
+      "A": "正确。白喉毒素使真核延长因子eEF-2发生ADP-核糖基化而失活，抑制翻译延长。",
+      "B": "错误。泛素是给已合成的异常/衰老蛋白质贴标签、引导其被蛋白酶体“降解”的小蛋白，不影响核糖体上的蛋白质生物合成过程。",
+      "C": "正确。许多抗生素（如四环素、氯霉素、链霉素、红霉素、嘌呤霉素、放线菌酮等）可直接阻断原核或真核蛋白质合成。",
+      "D": "正确。干扰素可诱导蛋白激酶使eIF-2磷酸化失活，还能激活RNase L降解病毒mRNA，从而抑制病毒蛋白质合成。",
+      "E": "正确。蓖麻毒素使真核核糖体大亚基的28S rRNA降解失活，强烈抑制真核蛋白质合成。"
+    }
+  },
+  {
+    "id": "X7",
+    "type": "X",
+    "num": "X7",
+    "q": "蛋白质甲基化的修饰位点主要是",
+    "options": {
+      "A": "赖氨酸",
+      "B": "精氨酸",
+      "C": "甘氨酸",
+      "D": "缬氨酸",
+      "E": "苏氨酸"
+    },
+    "ans": [
+      "A",
+      "B"
+    ],
+    "topics": [
+      "翻译后加工",
+      "蛋白质甲基化"
+    ],
+    "explanations": {
+      "A": "正确。赖氨酸（Lys）侧链的氨基是最常见的蛋白质甲基化（如组蛋白甲基化）位点，可发生单、双、三甲基化。",
+      "B": "正确。精氨酸（Arg）侧链的胍基也是蛋白质甲基化的主要修饰位点。",
+      "C": "错误。甘氨酸侧链只有一个氢原子，不是蛋白质甲基化的主要位点。",
+      "D": "错误。缬氨酸侧链是疏水烃基，不是蛋白质甲基化的主要位点。",
+      "E": "错误。苏氨酸侧链含羟基，常见的是磷酸化或O-糖基化修饰，不是甲基化的主要位点。"
+    }
+  },
+  {
+    "id": "X8",
+    "type": "X",
+    "num": "X8",
+    "q": "能够催化蛋白质甲基化修饰的酶是",
+    "options": {
+      "A": "HAT",
+      "B": "HDAC",
+      "C": "PKMT",
+      "D": "PRMT",
+      "E": "LSD1"
+    },
+    "ans": [
+      "C",
+      "D"
+    ],
+    "topics": [
+      "翻译后加工",
+      "蛋白质甲基化",
+      "甲基转移酶"
+    ],
+    "explanations": {
+      "A": "错误。HAT是组蛋白乙酰转移酶（Histone Acetyltransferase），催化蛋白质“乙酰化”，不是甲基化。",
+      "B": "错误。HDAC是组蛋白去乙酰化酶（Histone Deacetylase），催化“去乙酰化”。",
+      "C": "正确。PKMT即蛋白质赖氨酸甲基转移酶（Protein Lysine Methyltransferase，K是赖氨酸的单字母缩写），专门催化赖氨酸甲基化。",
+      "D": "正确。PRMT即蛋白质精氨酸甲基转移酶（Protein Arginine Methyltransferase，R是精氨酸的单字母缩写），专门催化精氨酸甲基化。",
+      "E": "错误。LSD1是赖氨酸特异性去甲基化酶1（Lysine-Specific Demethylase 1），催化的是“去甲基化”而非甲基化。"
+    }
+  }
+];
+
+const BLANKS = [];
+
+const TERMS = [
+  {
+    "t": "翻译",
+    "a": "细胞内以mRNA为模板，按照mRNA分子中由核苷酸组成的密码信息合成蛋白质的过程。"
+  },
+  {
+    "t": "遗传密码",
+    "a": "在mRNA的可读框区，从5'端至3'端方向，以每3个相邻的核苷酸为一组，代表一种氨基酸或肽链合成的终止信号，称为遗传密码。其中的核苷酸三联体称为密码子。"
+  },
+  {
+    "t": "可读框",
+    "a": "从mRNA 5'端的起始密码AUG到3'端终止密码之间的核苷酸序列，称为可读框或开放阅读框（ORF）。"
+  },
+  {
+    "t": "简并性",
+    "a": "同一个氨基酸有两个或更多密码子的现象称为密码子的简并性。"
+  },
+  {
+    "t": "摆动性",
+    "a": "mRNA上的密码子与tRNA上的反密码子之间的配对有时并不严格遵守常见的碱基配对规律，这一现象称为摆动性。"
+  },
+  {
+    "t": "氨基酸活化",
+    "a": "氨基酸与tRNA在氨基酰-tRNA合成酶的催化下生成活化氨基酸，即氨基酰-tRNA的过程。"
+  },
+  {
+    "t": "S-D序列",
+    "a": "在原核生物的mRNA起始密码子AUG上游8～13个核苷酸部位，有一段由4～9个核苷酸组成的一致序列，富含嘌呤碱基，称为S-D序列（Shine-Dalgarno序列）。"
+  },
+  {
+    "t": "多聚核糖体",
+    "a": "在蛋白质合成过程中，同一条mRNA分子能够与多个核糖体结合，同时合成若干条多肽链，结合在同一条mRNA上的核糖体就称为多聚核糖体。"
+  },
+  {
+    "t": "翻译后加工",
+    "a": "新生多肽链从核糖体释放后，一般必须经过细胞内各种复杂的修饰处理过程，才能转变为具有天然构象的有活性的成熟蛋白质，这一过程称为翻译后加工。"
+  },
+  {
+    "t": "分子伴侣",
+    "a": "细胞内一类可以识别肽链的非天然结构，促进各功能域和整体蛋白质正确折叠的保守蛋白质。"
+  },
+  {
+    "t": "蛋白质靶向输送",
+    "a": "蛋白质合成后在细胞内被定向输送到其发挥作用部位的过程称为蛋白质的靶向输送或蛋白质分选。"
+  },
+  {
+    "t": "信号肽",
+    "a": "多数靶向输送到溶酶体、质膜或分泌到细胞外的蛋白质，其肽链的N端有一段长度为13～36个氨基酸残基组成的特异性信号序列，称为信号肽，引导蛋白质的靶向输送。"
+  },
+  {
+    "t": "分泌型蛋白",
+    "a": "在结合核糖体上合成的，后经粗面型内质网分选途径引导至内质网腔，再转运至高尔基复合体，最后在高尔基复合体中被包装进分泌小泡，转运至细胞膜，再分泌到细胞外的蛋白。"
+  },
+  {
+    "t": "抗生素",
+    "a": "它是一类由某些真菌、细菌等微生物产生的代谢产物，可抑制或杀死其他微生物。对宿主无毒性的抗生素可用于预防和治疗感染性疾病。"
+  }
+];
+
+const ESSAYS = [
+  {
+    "q": "1. 简述蛋白质生物合成体系的组成。",
+    "a": "①氨基酸：蛋白质生物合成的原料。\n②3种RNA：mRNA是蛋白质生物合成的模板，tRNA是氨基酸的运载工具，rRNA与蛋白质组成核糖体作为蛋白质合成的场所。\n③能源物质：ATP和GTP。\n④酶：氨基酰-tRNA合成酶、转肽酶和转位酶。\n⑤蛋白质因子：起始因子（IF）、延长因子（EF）、释放因子（RF）。\n⑥无机离子（如Mg²⁺、K⁺等）。"
+  },
+  {
+    "q": "2. 简述mRNA、tRNA和rRNA在蛋白质生物合成中的作用。",
+    "a": "①mRNA的功能是为蛋白质合成提供模板（携带决定氨基酸排列顺序的遗传密码）；\n②tRNA的功能是与氨基酸结合生成氨基酰-tRNA，将氨基酸携带到核糖体用于合成蛋白质，同时通过反密码子识别mRNA上的密码子（起“分子适配器”作用）；\n③rRNA的功能是与核糖体蛋白质共同构成核糖体，为蛋白质合成提供场所（并且大亚基的23S/28S rRNA具有转肽酶活性，小亚基的16S rRNA参与识别原核S-D序列）。"
+  },
+  {
+    "q": "3. 简述遗传密码的特点。",
+    "a": "遗传密码的特点包括以下五个方面：\n①方向性：翻译时遗传密码的阅读方向与mRNA核苷酸序列方向一致，起始密码子总是位于编码区的5'端，而终止密码子位于3'端，必须按照5'到3'方向逐一读码。\n②连续性：按5'到3'方向，从mRNA上起始密码子开始，按一定的可读框架连续读下去，直至遇到终止密码子为止。密码子之间及密码子内部既无间隔又无交叉。\n③简并性：有的氨基酸可由多个密码子编码。\n④通用性：从细菌到人类，使用同一套遗传密码。\n⑤摆动性：mRNA上的密码子与tRNA上的反密码子之间的配对有时并不严格遵守常见的碱基配对规律。"
+  },
+  {
+    "q": "4. 试比较原核生物和真核生物的蛋白质生物合成。",
+    "a": "（原书参考答案：见表12-7。核心要点整理如下）\n①合成场所与偶联：原核生物在胞质中进行，转录与翻译偶联（边转录边翻译）；真核生物在胞质（及粗面内质网）中翻译，与细胞核内的转录在时空上分隔。\n②核糖体：原核为70S（50S大亚基含23S/5S rRNA + 30S小亚基含16S rRNA）；真核为80S（60S大亚基含28S/5.8S/5S rRNA + 40S小亚基含18S rRNA）。\n③mRNA模板：原核多为多顺反子，无5'帽子和3'poly(A)尾，含S-D序列；真核为单顺反子，有5'端m⁷GpppN帽和3'端poly(A)尾，含Kozak共有序列。\n④起始氨基酸与tRNA：原核为甲酰甲硫氨酸（fMet-tRNA_i^fMet）；真核为甲硫氨酸（Met-tRNA_i^Met）。\n⑤蛋白质因子：原核起始因子IF-1/2/3、延长因子EF-Tu/EF-Ts/EF-G、释放因子RF-1/2/3；真核起始因子种类繁多（eIF-1～eIF-6等）、延长因子eEF-1/eEF-2、释放因子eRF（单一eRF1识别全部3种终止密码子，辅以eRF3）。\n⑥转肽酶：原核为23S rRNA，真核为28S rRNA。\n⑦空载tRNA排出：原核经E位排出，真核主要由P位直接离开。"
+  },
+  {
+    "q": "5. 说明在蛋白质生物合成过程中，如何保证翻译产物（蛋白质）的正确性？",
+    "a": "①mRNA分子中的遗传密码决定氨基酸的排列顺序；\n②tRNA分子中的反密码子按碱基互补配对规律识别特定密码子；\n③氨基酰-tRNA合成酶的高度专一性和校对活性保证氨基酸和tRNA的正确连接。"
+  },
+  {
+    "q": "6. 简述蛋白质的翻译后加工方式。",
+    "a": "（原书参考答案：见表12-8。核心要点整理如下）\n①多肽链的折叠：在分子伴侣（如Hsp70、伴侣蛋白）、蛋白质二硫化物异构酶（PDI）及肽酰-脯氨酸顺反异构酶（PPI）等协助下形成正确三维空间构象。\n②一级结构的修饰（肽链水解）：包括切除N端甲酰基、起始甲硫氨酸或信号肽，以及无活性前体蛋白经特异蛋白酶水解切出活性蛋白/肽（如前胰岛素原→胰岛素原→胰岛素，阿黑皮素原→ACTH）。\n③氨基酸残基的共价化学修饰：如磷酸化（丝/苏/酪氨酸）、羟基化（羟脯氨酸、羟赖氨酸）、糖基化（N-连接/O-连接糖蛋白）、乙酰化（赖氨酸/N端）、甲基化（赖/精氨酸）、泛素化（赖氨酸）、二硫键形成等。\n④空间结构与辅基修饰：亚基聚合（形成四级结构）及辅基的连接（如血红素结合）。"
+  },
+  {
+    "q": "7. 简述蛋白质的靶向输送途径（分选途径）。",
+    "a": "（原书参考答案：见表12-10。核心要点整理如下）\n细胞内蛋白质主要通过两大途径进行靶向输送：\n①翻译后转运途径（在胞质游离核糖体上合成完成）：\n- 留在胞质：无分选信号，留作胞质蛋白；\n- 运往细胞核：依靠核定位信号（NLS）经核孔复合体入核；\n- 运往线粒体：依靠N端前导肽（导肽）穿膜进入线粒体；\n- 运往过氧化物酶体：依靠过氧化物酶体基质靶向序列（PTS）进入。\n②共翻译转运途径（粗面内质网分选途径，在结合核糖体上边翻译边转运）：\n- 肽链N端带有信号肽，被信号识别颗粒（SRP）识别并引导至粗面内质网膜，进入内质网腔并切除信号肽；\n- 内质网驻留蛋白依靠C端内质网滞留信号（如KDEL）留在内质网；\n- 其余蛋白经囊泡转运至高尔基复合体进一步加工分选：带有6-磷酸甘露糖（M6P）标签的运往溶酶体；带跨膜区的嵌合成为质膜蛋白；分泌型蛋白包装进分泌小泡运至质膜并分泌到细胞外。"
+  },
+  {
+    "q": "8. 比较复制、转录与翻译三种过程的异同（请从模板、原料、酶、产物、方式、方向、配对、化学键等方面进行比较）。",
+    "a": "（原书参考答案：见表12-14。核心要点对比如下）\n①模板：复制以DNA两条链为模板；转录以DNA的一条链（模板链）为模板；翻译以mRNA为模板。\n②原料：复制为4种dNTP；转录为4种NTP；翻译为20种标准氨基酸。\n③主要酶：复制为DNA聚合酶（及解旋酶、引物酶、连接酶等）；转录为RNA聚合酶；翻译为氨基酰-tRNA合成酶、转肽酶（23S/28S rRNA）、转位酶等。\n④产物：复制生成子代双链DNA；转录生成单链RNA（mRNA、tRNA、rRNA等）；翻译生成多肽链（蛋白质）。\n⑤方式：复制为半保留复制（半不连续）；转录为不对称转录；翻译为多聚核糖体上按三联体密码逐一读码合成。\n⑥方向：复制和转录均按5'→3'方向合成新核酸链（模板阅读方向3'→5'）；翻译按mRNA的5'→3'方向读码，多肽链从N端向C端延长。\n⑦碱基配对：复制为A-T、G-C；转录为A-U、T-A、G-C；翻译为mRNA密码子与tRNA反密码子之间的A-U、G-C配对（第3位具摆动性）。\n⑧生成的化学键：复制与转录均为3',5'-磷酸二酯键；翻译为肽键。"
+  },
+  {
+    "q": "9. 结合真核生物基因的转录和蛋白质生物合成过程，请以胰岛素为例，简要描述人体细胞内的胰岛素基因如何最终表达为成熟的有功能的胰岛素蛋白。",
+    "a": "主要包括转录、转录后加工、翻译、翻译后加工和靶向输送5个阶段：\n①转录（包括起始、延长和终止3个阶段）：基因组DNA中的胰岛素基因被激活，以此为模板，以4种NTP为原料，在RNA聚合酶Ⅱ的催化下，合成hnRNA即mRNA的前体。\n②转录后加工：hnRNA加工修饰为成熟mRNA，具体包括加帽、加尾和剪接（去除内含子后再将外显子连接）；某些mRNA还要进行更为精细的选择性剪接和RNA编辑等加工修饰。\n③翻译（包括起始、延长和终止3个阶段）：以mRNA为模板合成蛋白质，该过程需要复杂的真核生物蛋白质生物合成体系参与，其中氨基酸是原料，mRNA作为模板，tRNA做氨基酸的运载工具和“分子适配器”，rRNA与蛋白质组成核糖体作为合成场所，ATP和GTP作为能源物质，还需要氨基酰-tRNA合成酶、转肽酶、转位酶、蛋白质因子和无机离子参与。\n④翻译后加工和靶向输送：胰岛素前体分子前胰岛素原包含胰岛素的A链和B链部分，两部分之间由C肽连接；前胰岛素原N端的信号肽引导其经粗面型内质网分选途径进行靶向运输到内质网腔，在内质网腔切除信号肽，肽链正确折叠，并形成3个二硫键后，前胰岛素原变成胰岛素原，再切除C肽后变为成熟的胰岛素。随后胰岛素被转运到高尔基复合体，在高尔基复合体中被包装进分泌小泡，转运至细胞膜，再分泌到细胞外。"
+  },
+  {
+    "q": "10. 某个结构基因发生了A、B两种突变，与正常结构基因相比，突变体A在编码区缺失了一个脱氧核苷酸，突变体B则丢失了三个相连的脱氧核苷酸。试结合遗传密码的特点分析哪种突变体对其编码蛋白质的结构和功能影响更大。",
+    "a": "突变体A的影响更大。\n遗传密码的特点之一是连续性，即按5'端到3'端方向，从mRNA上起始密码子开始，按一定的可读框架连续读下去，直至遇到终止密码子为止，密码子之间及密码子内部既无间隔又无交叉。因此，与3个相邻脱氧核苷酸的丢失（突变体B）相比，编码区只丢失1个脱氧核苷酸（突变体A）一般更严重：因为突变体B只是使蛋白产物缺少1个氨基酸（或缺失1个氨基酸的同时再改变1个氨基酸），其余读码框不变；而突变体A引起移码突变，导致蛋白产物从丢失脱氧核苷酸对应的氨基酸开始，其后所有的氨基酸序列都发生改变（甚至提前出现终止密码子）。"
+  },
+  {
+    "q": "【分析论述题 1】试分析：如果真核生物基因中单个碱基发生改变，对其最终表达的蛋白质终产物的活性或功能有何影响？",
+    "a": "真核生物基因中单个碱基发生改变，根据其突变的位点和突变的性质不同，其对蛋白质的活性或功能的影响也不同：\n①突变发生在基因的启动子区：可能会导致启动子活性的显著降低或增强，最终导致蛋白质表达水平的异常升高或降低。\n②突变发生在基因的编码区，这又可分为几种情况：\n  a. 发生在密码子的第三位：因为密码子的简并性，通常为同义突变，即不会导致氨基酸种类的改变，一般对蛋白质没有影响。\n  b. 发生在密码子的第一位或第二位：通常会导致错义突变，即会导致氨基酸种类的改变。一些情况下该位点的氨基酸改变对蛋白质的高级构象形成和功能发挥影响不大，但有些情况下该位点的氨基酸改变对蛋白质的高级构象形成和功能发挥至关重要，会导致蛋白质的高级构象异常，最终会导致蛋白质终产物的定位、活性等发生异常，进而导致疾病的发生。\n  c. 发生无义突变：如果导致一个编码氨基酸的密码子突变为一个终止密码子，即在编码区提前出现终止密码子，会导致肽链合成的提前终止。\n③突变发生在基因的剪接位点：真核生物RNA的剪接一般遵循GU/AG剪接规律，如果剪接位点的GU/AG碱基发生突变，则会导致异常剪接的发生，如会出现个别外显子的缺失，通常会对蛋白质终产物有致命性的影响。\n④突变发生在基因的内含子区域：如果该内含子区域包含重要的调控性元件，则会导致该基因的表达水平发生异常，最终导致蛋白质终产物的表达水平的异常升高或降低。\n⑤突变发生在基因的非翻译区（UTR）：非翻译区在调节基因的翻译速率等方面起重要作用，因此该区的突变可能会导致mRNA的翻译速率发生异常，最终导致蛋白质终产物的表达水平的异常升高或降低。"
+  },
+  {
+    "q": "【分析论述题 2】病例分析：患者，女性，15岁。因发热、咽剧痛、咽部有白色分泌物、抗炎治疗5天不见好转来诊。入院后从咽部脱落下一块灰白色假膜。右侧鼻腔内有较多血性浆液性分泌物，通气不畅，唇干，张口呼吸，口中流出带血唾液等。实验室检查：咽分泌物染色找到白喉杆菌样的细菌，白喉杆菌豚鼠毒力试验阳性。痰培养生长白喉杆菌样的细菌。初步诊断为咽白喉，立即给白喉抗毒素13万单位肌内注射及青霉素、氯霉素等治疗，病情一度平稳。入院第7天，病情突然恶化，心率减慢，心室颤动，经抢救无效死亡。\n（1）从生物化学角度分析白喉的发病机制。\n（2）简述氯霉素的抗菌生化机制。\n（3）简述多肽链延长的过程。\n（4）转肽酶的化学本质是什么？",
+    "a": "（1）白喉毒素具有NAD⁺：白喉酰胺ADP-核糖基转移酶的活性，催化NAD⁺的ADP-核糖基团转移到真核生物蛋白质合成延长因子eEF-2的白喉酰胺残基上。白喉毒素由A、B两个亚基组成，A亚基起催化作用（酶），B亚基可与细胞表面的特异受体结合，结合后使A、B两链之间的二硫键还原，A链被释放进入细胞。进入胞质的A链可使辅酶Ⅰ（NAD⁺）与真核延伸因子eEF-2产生反应，造成eEF-2失活，抑制蛋白质的合成（eEF-2相当于原核的EF-G，促进肽酰-tRNA移位）。具体来说，eEF-2通过其分子中组氨酸衍生物咪唑基上的N与NAD⁺核糖的1'C相互作用生成eEF-2-核糖-ADP，产物称为白喉酰胺。eEF-2-核糖-ADP仍可附着于核糖体，并与GTP结合，但不能促进转位，因而抑制了蛋白质的合成。\n（2）氯霉素作用于原核生物核糖体大亚基，抑制肽酰转移酶（转肽酶）活性，阻断肽链延长，从而抑制细菌生长。\n（3）肽链延长过程是由进位、成肽和转位3个步骤构成的循环过程：\n  ①进位：是指氨基酰-tRNA按照mRNA模板的指令进入并结合到核糖体的A位。\n  ②成肽：是指在转肽酶的催化下，核糖体P位上的起始氨基酰-tRNA的甲酰甲硫氨酰基（原核）或起始氨基酰-tRNA的甲硫氨酰基（真核）或肽酰-tRNA转移到A位，并与A位上的氨基酰-tRNA的α-氨基结合形成肽键。\n  ③转位：是指在转位酶的催化下，核糖体向mRNA的3'端移动一个密码子的距离，使mRNA序列上的下一个密码子进入核糖体的A位，占据A位的肽酰-tRNA进入P位，占据P位的空载tRNA移入E位（对于真核生物而言，占据P位的空载tRNA直接从P位离开核糖体）。\n（4）原核生物中的核糖体50S大亚基的23S rRNA具有转肽酶活性，真核生物中的核糖体60S大亚基的28S rRNA具有转肽酶活性，所以转肽酶是具有催化活性的RNA，即核酶。"
+  }
+];
+
+const ERR_TAG_OPTIONS = ["概念混淆", "审题失误", "漏选", "记忆模糊", "口径差异"];
+
+// =========================================================================
+// 2. 容错本地持久化与多轮次状态
+// =========================================================================
+function makeRound(id, name, poolIds) {
+  return {
+    id, name,
+    createdAt: Date.now(),
+    updatedAt: Date.now(),
+    poolIds: poolIds || QUESTIONS.map(q => q.id),
+    drafts: {},     // { qId: ["A"] }
+    elims: {},      // { qId: ["C"] }
+    results: {}     // { qId: { sel, status: 'ok'|'miss'|'err', ts } }
+  };
+}
+
+function emptyState() {
+  const r1 = makeRound("r1", "第 1 轮");
+  return {
+    version: 1,
+    theme: "light",
+    updatedAt: 0,
+    activeRoundId: r1.id,
+    rounds: [r1],
+    stars: [],
+    notes: {},        // { qId: "note text" }
+    errTags: {},      // { qId: ["概念混淆"] }
+    ansOverrides: {}  // { qId: ["B"] }
+  };
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return emptyState();
+    const p = JSON.parse(raw);
+    if (!p || !Array.isArray(p.rounds) || p.rounds.length === 0) return emptyState();
+    p.stars = Array.isArray(p.stars) ? p.stars : [];
+    p.notes = p.notes || {};
+    p.errTags = p.errTags || {};
+    p.ansOverrides = p.ansOverrides || {};
+    p.theme = p.theme === "dark" ? "dark" : "light";
+    p.rounds.forEach(r => {
+      r.drafts = r.drafts || {};
+      r.elims = r.elims || {};
+      r.results = r.results || {};
+      if (!Array.isArray(r.poolIds) || r.poolIds.length === 0) r.poolIds = QUESTIONS.map(q => q.id);
+    });
+    return p;
+  } catch (e) {
+    return emptyState();
+  }
+}
+
+function saveLocal() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {}
+}
+
+let state = loadState();
+let studyMode = "quiz";   // 'quiz' | 'review' | 'focus' | 'terms' | 'essay'
+let viewMode = "list";    // 'list' | 'single'
+let gridFilter = "all";
+let topicFilter = null;
+let focusQId = QUESTIONS[0].id;
+let editTargetQId = null;
+
+document.documentElement.setAttribute("data-theme", state.theme);
+
+function getRound() {
+  let r = state.rounds.find(x => x.id === state.activeRoundId);
+  if (!r) { r = state.rounds[0]; state.activeRoundId = r.id; }
+  return r;
+}
+
+function getAns(q) {
+  return (state.ansOverrides && state.ansOverrides[q.id]) ? state.ansOverrides[q.id] : q.ans;
+}
+
+function gradeQuestion(q, selected) {
+  const ans = getAns(q);
+  const selSet = new Set(selected || []);
+  const ansSet = new Set(ans);
+  if (q.type === "A") {
+    return (selSet.size === 1 && ansSet.has([...selSet][0])) ? "ok" : "err";
+  }
+  // X type strict grading: ok / miss / err
+  if (selSet.size === 0) return "err";
+  let hasWrong = false;
+  for (const k of selSet) if (!ansSet.has(k)) hasWrong = true;
+  if (hasWrong) return "err";
+  if (selSet.size === ansSet.size) return "ok";
+  return "miss";
+}
+
+function regradeAll() {
+  state.rounds.forEach(r => {
+    for (const [qid, res] of Object.entries(r.results || {})) {
+      const q = QUESTIONS.find(x => x.id === qid);
+      if (q) res.status = gradeQuestion(q, res.sel);
+    }
+  });
+}
+
+function getHistoryStats(qid) {
+  const seq = [];
+  let wrongCnt = 0;
+  let consecOk = 0;
+  state.rounds.forEach((r, idx) => {
+    const res = r.results[qid];
+    if (res) {
+      const label = res.status === "ok" ? "全对" : (res.status === "miss" ? "漏选" : "错选");
+      seq.push(`R${idx+1}${label}`);
+      if (res.status !== "ok") { wrongCnt++; consecOk = 0; }
+      else consecOk++;
+    }
+  });
+  return { seq, wrongCnt, consecOk };
+}
+
+function getVisibleQuestions() {
+  const r = getRound();
+  let list = QUESTIONS.filter(q => r.poolIds.includes(q.id));
+  if (studyMode === "focus") {
+    list = QUESTIONS.filter(q => {
+      const h = getHistoryStats(q.id);
+      return state.stars.includes(q.id) || h.wrongCnt > 0;
+    });
+  } else if (studyMode === "review") {
+    list = QUESTIONS;
+  }
+  if (topicFilter) {
+    list = list.filter(q => q.topics.includes(topicFilter));
+  }
+  return list;
+}
+
+// =========================================================================
+// 3. 同步状态与后台非阻塞云端连接（4秒超时，失败静默降级纯本地）
+// =========================================================================
+let fb = { ready: false, user: null, auth: null, db: null, fns: null };
+let syncTimer = null;
+
+function setSyncPill(kind, txt) {
+  const el = document.getElementById("syncPill");
+  el.className = "sync-pill" + (kind ? " " + kind : "");
+  el.textContent = txt;
+}
+
+function touchState() {
+  state.updatedAt = Date.now();
+  saveLocal();
+  if (fb.user && fb.db) {
+    setSyncPill("syncing", "🔄 同步中...");
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(() => pushCloud(), 700);
+  } else {
+    setSyncPill("", "📱 已暂存本地");
+  }
+}
+
+function totalAnsweredCount(st) {
+  return (st.rounds || []).reduce((s, r) => s + Object.keys(r.results || {}).length, 0);
+}
+
+function mergeStates(local, remote) {
+  const lc = totalAnsweredCount(local), rc = totalAnsweredCount(remote);
+  if (rc === 0 && lc > 0) return { merged: local, needPush: true };
+  if (lc === 0 && rc > 0) return { merged: remote, needPush: false };
+  const rMap = new Map();
+  (remote.rounds || []).forEach(r => rMap.set(r.id, JSON.parse(JSON.stringify(r))));
+  let needPush = false;
+  (local.rounds || []).forEach(lr => {
+    if (!rMap.has(lr.id)) {
+      rMap.set(lr.id, JSON.parse(JSON.stringify(lr)));
+      needPush = true;
+    } else {
+      const mr = rMap.get(lr.id);
+      mr.results = mr.results || {};
+      mr.drafts = mr.drafts || {};
+      mr.elims = mr.elims || {};
+      for (const [k, v] of Object.entries(lr.results || {})) {
+        if (!mr.results[k] || (v.ts || 0) > (mr.results[k].ts || 0)) {
+          mr.results[k] = v; needPush = true;
+        }
+      }
+      for (const [k, v] of Object.entries(lr.elims || {})) {
+        if (!mr.elims[k]) { mr.elims[k] = v; needPush = true; }
+      }
+    }
+  });
+  const stars = Array.from(new Set([...(remote.stars || []), ...(local.stars || [])]));
+  if (stars.length !== (remote.stars || []).length) needPush = true;
+  const notes = Object.assign({}, remote.notes || {}, local.notes || {});
+  const errTags = Object.assign({}, remote.errTags || {}, local.errTags || {});
+  const ansOverrides = Object.assign({}, remote.ansOverrides || {}, local.ansOverrides || {});
+  const rounds = Array.from(rMap.values()).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+  const useLocal = (local.updatedAt || 0) >= (remote.updatedAt || 0);
+  return {
+    merged: {
+      version: 1,
+      theme: local.theme,
+      updatedAt: Math.max(local.updatedAt || 0, remote.updatedAt || 0),
+      activeRoundId: useLocal ? local.activeRoundId : (remote.activeRoundId || rounds[0].id),
+      rounds, stars, notes, errTags, ansOverrides
+    },
+    needPush
+  };
+}
+
+async function pullCloud() {
+  if (!fb.user || !fb.db) return;
+  setSyncPill("syncing", "🔄 同步中...");
+  try {
+    const ref = fb.fns.doc(fb.db, "artifacts", APP_ID, "users", fb.user.uid, "progress", "state");
+    const snap = await Promise.race([
+      fb.fns.getDoc(ref),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 4000))
+    ]);
+    if (snap && snap.exists()) {
+      const remote = snap.data().payload;
+      if (remote) {
+        const { merged, needPush } = mergeStates(state, remote);
+        state = merged;
+        saveLocal();
+        renderAll();
+        if (needPush) await pushCloud();
+        else setSyncPill("ok", "☁️ 云端已保存");
+      }
+    } else {
+      await pushCloud();
+    }
+  } catch (e) {
+    setSyncPill("err", "⚠️ 同步失败·重试");
+  }
+}
+
+async function pushCloud() {
+  if (!fb.user || !fb.db) return;
+  try {
+    const ref = fb.fns.doc(fb.db, "artifacts", APP_ID, "users", fb.user.uid, "progress", "state");
+    await Promise.race([
+      fb.fns.setDoc(ref, {
+        payload: state,
+        totalAnswered: totalAnsweredCount(state),
+        updatedAt: fb.fns.serverTimestamp()
+      }, { merge: true }),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 4000))
+    ]);
+    setSyncPill("ok", "☁️ 云端已保存");
+  } catch (e) {
+    setSyncPill("err", "⚠️ 同步失败·重试");
+  }
+}
+
+async function initFirebaseBackground() {
+  try {
+    const loadWithTimeout = (url) => Promise.race([
+      import(url),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("cdn timeout")), 4000))
+    ]);
+    const [appMod, authMod, fsMod] = await Promise.all([
+      loadWithTimeout("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"),
+      loadWithTimeout("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js"),
+      loadWithTimeout("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js")
+    ]);
+    const app = appMod.initializeApp(FIREBASE_CONFIG);
+    fb.auth = authMod.getAuth(app);
+    fb.db = fsMod.getFirestore(app);
+    fb.fns = {
+      signInWithEmailAndPassword: authMod.signInWithEmailAndPassword,
+      createUserWithEmailAndPassword: authMod.createUserWithEmailAndPassword,
+      sendPasswordResetEmail: authMod.sendPasswordResetEmail,
+      signOut: authMod.signOut,
+      onAuthStateChanged: authMod.onAuthStateChanged,
+      doc: fsMod.doc,
+      getDoc: fsMod.getDoc,
+      setDoc: fsMod.setDoc,
+      serverTimestamp: fsMod.serverTimestamp
+    };
+    fb.ready = true;
+    fb.fns.onAuthStateChanged(fb.auth, async (u) => {
+      fb.user = u;
+      document.getElementById("btnAuth").textContent = u ? "已登录云端" : "云端登录";
+      if (u) await pullCloud();
+      else setSyncPill("", "📱 已暂存本地");
+    });
+  } catch (e) {
+    // Offline or blocked CDN: silently remain in pure localStorage mode
+    fb.ready = false;
+    setSyncPill("", "📱 已暂存本地");
+  }
+}
+
+// =========================================================================
+// 4. 渲染逻辑（首屏同步快渲染，零阻塞）
+// =========================================================================
+function escapeHtml(s) {
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+
+function renderTopStats() {
+  const r = getRound();
+  const total = r.poolIds.length;
+  const doneIds = r.poolIds.filter(id => r.results[id]);
+  const okCnt = doneIds.filter(id => r.results[id].status === "ok").length;
+  const missCnt = doneIds.filter(id => r.results[id].status === "miss").length;
+  const errCnt = doneIds.filter(id => r.results[id].status === "err").length;
+  const pct = total ? Math.round((doneIds.length / total) * 100) : 0;
+
+  document.getElementById("roundBadge").textContent = `${r.name} · ${doneIds.length}/${total}`;
+  document.getElementById("progFill").style.width = pct + "%";
+  document.getElementById("stDone").textContent = `${doneIds.length}/${total}`;
+  document.getElementById("stAcc").textContent = doneIds.length ? Math.round((okCnt / doneIds.length) * 100) + "%" : "-";
+  document.getElementById("stMiss").textContent = String(missCnt);
+  document.getElementById("stErr").textContent = String(errCnt);
+
+  // Rounds bar
+  const rb = document.getElementById("roundsBar");
+  rb.innerHTML = "";
+  state.rounds.forEach(rd => {
+    const d = rd.poolIds.filter(id => rd.results[id]);
+    const ok = d.filter(id => rd.results[id].status === "ok").length;
+    const acc = d.length ? Math.round((ok / d.length) * 100) + "%" : "未做";
+    const chip = document.createElement("button");
+    chip.className = "round-chip" + (rd.id === r.id ? " active" : "");
+    chip.textContent = `${rd.name} (${d.length}/${rd.poolIds.length} · ${acc})`;
+    chip.onclick = () => {
+      state.activeRoundId = rd.id;
+      touchState(); renderAll();
+    };
+    rb.appendChild(chip);
+  });
+
+  // Nav grid
+  const gn = document.getElementById("gridNav");
+  gn.innerHTML = "";
+  const poolQs = QUESTIONS.filter(q => r.poolIds.includes(q.id));
+  const filtered = poolQs.filter(q => {
+    const res = r.results[q.id];
+    if (gridFilter === "A") return q.type === "A";
+    if (gridFilter === "X") return q.type === "X";
+    if (gridFilter === "unanswered") return !res;
+    if (gridFilter === "wrong") return res && res.status !== "ok";
+    if (gridFilter === "star") return state.stars.includes(q.id);
+    return true;
+  });
+  filtered.forEach(q => {
+    const cell = document.createElement("button");
+    cell.className = "cell";
+    const res = r.results[q.id];
+    if (res) cell.classList.add(res.status);
+    if (state.stars.includes(q.id)) cell.classList.add("star");
+    if (q.id === focusQId) cell.classList.add("cur");
+    cell.textContent = q.id;
+    cell.onclick = () => {
+      focusQId = q.id;
+      if (studyMode === "terms" || studyMode === "essay" || studyMode === "blanks") setMode("quiz");
+      renderAll();
+      setTimeout(() => {
+        const el = document.getElementById("qc_" + q.id);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 30);
+    };
+    gn.appendChild(cell);
+  });
+
+  // Topic stats
+  const tMap = {};
+  QUESTIONS.forEach(q => {
+    const h = getHistoryStats(q.id);
+    q.topics.forEach(t => {
+      if (!tMap[t]) tMap[t] = { total: 0, attempts: 0, errors: 0 };
+      tMap[t].total++;
+      state.rounds.forEach(rd => {
+        const rs = rd.results[q.id];
+        if (rs) {
+          tMap[t].attempts++;
+          if (rs.status !== "ok") tMap[t].errors++;
+        }
+      });
+    });
+  });
+  const ts = document.getElementById("topicStats");
+  ts.innerHTML = "";
+  Object.entries(tMap)
+    .sort((a, b) => b[1].errors - a[1].errors)
+    .forEach(([t, v]) => {
+      const row = document.createElement("div");
+      row.className = "topic-row";
+      const acc = v.attempts ? Math.round(((v.attempts - v.errors) / v.attempts) * 100) + "%" : "未测";
+      row.innerHTML = `<span><strong>${escapeHtml(t)}</strong> (${v.total}题)</span><span class="muted">错${v.errors} · ${acc}</span>`;
+      row.onclick = () => {
+        topicFilter = (topicFilter === t) ? null : t;
+        renderAll();
+      };
+      ts.appendChild(row);
+    });
+
+  // Filter banner
+  const fbEl = document.getElementById("filterBanner");
+  if (topicFilter) {
+    fbEl.classList.remove("hidden");
+    document.getElementById("filterBannerText").textContent = `当前筛选考点：${topicFilter}`;
+  } else {
+    fbEl.classList.add("hidden");
+  }
+}
+
+function buildQuestionCard(q) {
+  const r = getRound();
+  const res = r.results[q.id];
+  const ans = getAns(q);
+  const isReview = (studyMode === "review");
+  const showExp = !!res || isReview;
+  const sel = res ? res.sel : (r.drafts[q.id] || []);
+  const elims = r.elims[q.id] || [];
+  const isStar = state.stars.includes(q.id);
+  const hist = getHistoryStats(q.id);
+  const isOverride = !!state.ansOverrides[q.id];
+
+  const card = document.createElement("article");
+  card.className = "card q-card";
+  card.id = "qc_" + q.id;
+  if (q.id === focusQId) card.style.borderColor = "var(--primary)";
+
+  let statusBadge = "";
+  if (res) {
+    if (res.status === "ok") statusBadge = `<span class="badge b-ok">全对</span>`;
+    else if (res.status === "miss") statusBadge = `<span class="badge b-miss">漏选</span>`;
+    else if (res.giveup) statusBadge = `<span class="badge b-err">不会/未答</span>`;
+    else statusBadge = `<span class="badge b-err">错选</span>`;
+  }
+  let histBadge = "";
+  if (hist.consecOk >= 2) histBadge = `<span class="badge b-ok">连对${hist.consecOk}次已掌握</span>`;
+  else if (hist.seq.length) histBadge = `<span class="badge">${hist.seq.join(" → ")}</span>`;
+  if (hist.wrongCnt >= 2) histBadge += `<span class="badge b-err">累计错${hist.wrongCnt}次</span>`;
+
+  const topicHtml = q.topics.map(t => `<span class="badge b-topic" data-topic="${escapeHtml(t)}">#${escapeHtml(t)}</span>`).join("");
+
+  let optsHtml = "";
+  ["A","B","C","D","E"].forEach(k => {
+    if (!q.options[k]) return;
+    const isSel = sel.includes(k);
+    const isAns = ans.includes(k);
+    const isElim = elims.includes(k);
+    let cls = "opt-btn";
+    if (showExp) {
+      if (isAns && (isSel || isReview)) cls += " c-ok";
+      else if (isAns && !isSel) cls += " c-miss";
+      else if (!isAns && isSel) cls += " c-err";
+    } else {
+      if (isSel) cls += " sel";
+    }
+    if (isElim && !showExp) cls += " elim";
+    optsHtml += `
+      <div class="opt-row">
+        <button class="${cls}" data-opt="${k}" ${showExp && !isReview ? "disabled" : ""}>
+          <span class="opt-k">${k}</span>
+          <span class="opt-txt">${escapeHtml(q.options[k])}</span>
+        </button>
+        ${!showExp ? `<button class="elim-btn ${isElim ? "on" : ""}" data-elim="${k}" title="排除选项 (Shift+${k})">✕</button>` : ""}
+      </div>
+    `;
+  });
+
+  let expHtml = "";
+  if (showExp) {
+    const sumCls = res ? res.status : "";
+    const sumTxt = res
+      ? (res.status === "ok" ? "✓ 全对" : (res.status === "miss" ? "△ 漏选（未选全正确答案）" : (res.giveup ? "✗ 不会/直接看答案（已记入错题与重点）" : "✗ 错选（含多选或错项）")))
+      : "背题复盘模式";
+    const cards = ["A","B","C","D","E"].filter(k => q.options[k]).map(k => {
+      const isAns = ans.includes(k);
+      const isSel = sel.includes(k);
+      let badge = "";
+      let cardCls = "exp-card";
+      if (res) {
+        if (isAns && isSel) { badge = `<span class="tag-mini b-ok">已选且正确</span>`; cardCls += " is-ok"; }
+        else if (isAns && !isSel) { badge = `<span class="tag-mini b-miss">你漏选了</span>`; cardCls += " is-miss"; }
+        else if (!isAns && isSel) { badge = `<span class="tag-mini b-err">你误选了</span>`; cardCls += " is-err"; }
+        else { badge = `<span class="tag-mini badge">未选且非答案</span>`; }
+      } else {
+        if (isAns) { badge = `<span class="tag-mini b-ok">标准答案</span>`; cardCls += " is-ok"; }
+      }
+      return `
+        <div class="${cardCls}">
+          <div class="exp-card-head">
+            <span>${k}.</span>
+            ${badge}
+          </div>
+          <div>${escapeHtml(q.explanations[k] || "暂无解析")}</div>
+        </div>
+      `;
+    }).join("");
+
+    const vNote = q.verifyNote ? `<div class="note-box">${escapeHtml(q.verifyNote)}</div>` : "";
+    const tNote = q.textbookNote ? `<div class="tb-box">📘 教材口径提示：${escapeHtml(q.textbookNote)}</div>` : "";
+
+    const curTags = state.errTags[q.id] || [];
+    const tagsHtml = ERR_TAG_OPTIONS.map(tg => `<button class="err-tag ${curTags.includes(tg) ? "on" : ""}" data-etag="${tg}">${tg}</button>`).join("");
+    const noteVal = state.notes[q.id] || "";
+
+    expHtml = `
+      <div class="exp-wrap">
+        <div class="exp-summary ${sumCls}">
+          <span>${sumTxt}</span>
+          <span>标答：<strong>${ans.join("、")}</strong>${isOverride ? "（已手动修改）" : ""} ${res ? `｜ 你的选择：${sel.join("、") || "未选"}` : ""}</span>
+        </div>
+        ${vNote}${tNote}
+        <div class="exp-list">${cards}</div>
+        <div class="meta-editor">
+          <div class="err-tags"><span class="muted">错因标签：</span>${tagsHtml}</div>
+          <textarea data-note="${q.id}" placeholder="跨轮次个人笔记（自动保存）...">${escapeHtml(noteVal)}</textarea>
+        </div>
+      </div>
+    `;
+  }
+
+  card.innerHTML = `
+    <div class="q-head">
+      <div class="badges">
+        <span class="badge">${q.id}</span>
+        <span class="badge ${q.subType === "B" ? "b-b" : (q.subType === "TF" ? "b-tf" : (q.type === "A" ? "b-a" : "b-x"))}">${q.subType === "B" ? "B型单选" : (q.subType === "TF" ? "判断题" : (q.type === "A" ? "A型单选" : "X型多选"))}</span>
+        ${statusBadge}
+        ${histBadge}
+        ${topicHtml}
+      </div>
+      <div class="row-wrap">
+        <button class="btn" data-edit-ans="${q.id}" title="手动修改本题标答">改标答</button>
+        <button class="btn ${isStar ? "b-star" : ""}" data-star="${q.id}" title="收藏为重点 (F)">${isStar ? "★ 重点" : "☆ 重点"}</button>
+      </div>
+    </div>
+    <div class="q-stem">${q.num}. ${escapeHtml(q.q)}</div>
+    <div class="opts">${optsHtml}</div>
+    ${!showExp ? `
+      <div class="q-foot">
+        <span class="muted">已选：<strong>${sel.length ? [...sel].sort().join("、") : "未选"}</strong></span>
+        <div class="row-wrap">
+          ${studyMode === "quiz" ? `<button class="btn" data-giveup="${q.id}" title="不会做，直接记为错题并查看答案与解析">不会/看答案</button>` : ""}
+          <button class="btn btn-p" data-submit="${q.id}" ${sel.length === 0 ? "disabled" : ""}>提交本题</button>
+        </div>
+      </div>
+    ` : (res ? `
+      <div class="q-foot" style="justify-content:flex-end;">
+        <button class="btn" data-redo="${q.id}">重做本题（本轮）</button>
+      </div>
+    ` : "")}
+    ${expHtml}
+  `;
+
+  // Bind events
+  card.addEventListener("click", () => { focusQId = q.id; });
+  card.querySelectorAll("[data-topic]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const t = b.dataset.topic;
+      topicFilter = (topicFilter === t) ? null : t;
+      renderAll();
+    };
+  });
+  card.querySelectorAll("[data-opt]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      if (res || isReview) return;
+      const k = b.dataset.opt;
+      r.drafts[q.id] = r.drafts[q.id] || [];
+      if (q.type === "A") {
+        r.drafts[q.id] = [k];
+      } else {
+        const s = new Set(r.drafts[q.id]);
+        if (s.has(k)) s.delete(k); else s.add(k);
+        r.drafts[q.id] = Array.from(s).sort();
+      }
+      touchState(); renderAll();
+    };
+  });
+  card.querySelectorAll("[data-elim]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const k = b.dataset.elim;
+      const s = new Set(r.elims[q.id] || []);
+      if (s.has(k)) s.delete(k); else s.add(k);
+      r.elims[q.id] = Array.from(s);
+      touchState(); renderAll();
+    };
+  });
+  const giveupBtn = card.querySelector("[data-giveup]");
+  if (giveupBtn) giveupBtn.onclick = (e) => {
+    e.stopPropagation();
+    giveUpQuestion(q.id);
+  };
+  const subBtn = card.querySelector("[data-submit]");
+  if (subBtn) subBtn.onclick = (e) => {
+    e.stopPropagation();
+    submitQuestion(q.id);
+  };
+  const redoBtn = card.querySelector("[data-redo]");
+  if (redoBtn) redoBtn.onclick = (e) => {
+    e.stopPropagation();
+    delete r.results[q.id];
+    touchState(); renderAll();
+  };
+  card.querySelector("[data-star]").onclick = (e) => {
+    e.stopPropagation();
+    const idx = state.stars.indexOf(q.id);
+    if (idx >= 0) state.stars.splice(idx, 1); else state.stars.push(q.id);
+    touchState(); renderAll();
+  };
+  card.querySelector("[data-edit-ans]").onclick = (e) => {
+    e.stopPropagation();
+    openEditAnsModal(q);
+  };
+  card.querySelectorAll("[data-etag]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const tg = b.dataset.etag;
+      const s = new Set(state.errTags[q.id] || []);
+      if (s.has(tg)) s.delete(tg); else s.add(tg);
+      state.errTags[q.id] = Array.from(s);
+      touchState(); renderAll();
+    };
+  });
+  const ta = card.querySelector("[data-note]");
+  if (ta) {
+    ta.oninput = () => {
+      state.notes[q.id] = ta.value;
+      touchState();
+    };
+  }
+  return card;
+}
+
+function giveUpQuestion(qid) {
+  const r = getRound();
+  const q = QUESTIONS.find(x => x.id === qid);
+  if (!q || r.results[qid]) return;
+  r.results[qid] = {
+    sel: [],
+    status: "err",
+    giveup: true,
+    ts: Date.now()
+  };
+  delete r.drafts[qid];
+  r.updatedAt = Date.now();
+  touchState();
+  renderAll();
+}
+
+function submitQuestion(qid) {
+  const r = getRound();
+  const q = QUESTIONS.find(x => x.id === qid);
+  if (!q) return;
+  const picked = r.drafts[qid] || [];
+  if (picked.length === 0) return;
+  r.results[qid] = {
+    sel: [...picked].sort(),
+    status: gradeQuestion(q, picked),
+    ts: Date.now()
+  };
+  delete r.drafts[qid];
+  r.updatedAt = Date.now();
+  touchState();
+  renderAll();
+}
+
+function renderMainArea() {
+  const qa = document.getElementById("quizArea");
+  const sa = document.getElementById("studyArea");
+  const sn = document.getElementById("singleNav");
+
+  if (studyMode === "blanks") {
+    qa.classList.add("hidden"); sn.classList.add("hidden");
+    sa.classList.remove("hidden");
+    const formatBlank = (str) => escapeHtml(str).replace(/\{\{([\s\S]*?)\}\}/g, (_, ans) => `<span class="blank-ans${window._maskBlanks ? " masked" : ""}">${ans}</span>`);
+    sa.innerHTML = `<div class="study-head-bar"><strong>填空题完整版（${BLANKS.length} 题 · 蓝色为填空答案）</strong><button class="btn" id="btnToggleBlanks">${window._maskBlanks ? "显示蓝色答案" : "隐藏答案自测"}</button></div>` +
+      BLANKS.map((line, idx) => `<div class="study-item"><div class="study-a" style="font-size:14.5px;line-height:1.75;"><strong>${idx + 1}. </strong>${formatBlank(line)}</div></div>`).join("");
+    const tb = document.getElementById("btnToggleBlanks");
+    if (tb) tb.onclick = () => { window._maskBlanks = !window._maskBlanks; renderMainArea(); };
+    return;
+  }
+
+  if (studyMode === "terms" || studyMode === "essay") {
+    qa.classList.add("hidden"); sn.classList.add("hidden");
+    sa.classList.remove("hidden");
+    const items = studyMode === "terms" ? TERMS : ESSAYS;
+    sa.innerHTML = `<strong style="display:block;margin-bottom:10px;">${studyMode === "terms" ? "一、名词解释（14 题）" : "三、问答题（12 题）"}</strong>` +
+      items.map((it, idx) => `<div class="study-item"><div class="study-q">${idx + 1}. ${escapeHtml(it.t || it.term || it.q || "")}</div><div class="study-a">${escapeHtml(it.a || it.answer || "")}</div></div>`).join("");
+    return;
+  }
+
+  sa.classList.add("hidden");
+  qa.classList.remove("hidden");
+  qa.innerHTML = "";
+  const list = getVisibleQuestions();
+
+  if (list.length === 0) {
+    qa.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);padding:32px;">当前筛选/模式下暂无题目</div>`;
+    sn.classList.add("hidden");
+    return;
+  }
+
+  if (viewMode === "single") {
+    sn.classList.remove("hidden");
+    let idx = list.findIndex(q => q.id === focusQId);
+    if (idx < 0) { idx = 0; focusQId = list[0].id; }
+    qa.appendChild(buildQuestionCard(list[idx]));
+    document.getElementById("singlePos").textContent = `${idx + 1} / ${list.length}`;
+    document.getElementById("btnPrev").disabled = idx === 0;
+    document.getElementById("btnNext").disabled = idx === list.length - 1;
+  } else {
+    sn.classList.add("hidden");
+    list.forEach(q => qa.appendChild(buildQuestionCard(q)));
+  }
+}
+
+function renderAll() {
+  document.querySelectorAll("#modeSeg [data-mode]").forEach(b => {
+    b.classList.toggle("btn-active", b.dataset.mode === studyMode);
+  });
+  document.getElementById("btnViewToggle").textContent = viewMode === "list" ? "切换单题专注" : "切换整卷列表";
+  renderTopStats();
+  renderMainArea();
+}
+
+function setMode(m) {
+  studyMode = m;
+  renderAll();
+}
+
+// =========================================================================
+// 5. 交互事件与弹窗逻辑
+// =========================================================================
+document.getElementById("btnTheme").onclick = () => {
+  state.theme = state.theme === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", state.theme);
+  touchState();
+};
+
+document.getElementById("modeSeg").onclick = (e) => {
+  const b = e.target.closest("[data-mode]");
+  if (b) setMode(b.dataset.mode);
+};
+
+document.getElementById("btnViewToggle").onclick = () => {
+  viewMode = viewMode === "list" ? "single" : "list";
+  renderAll();
+};
+
+document.getElementById("btnPanelStats").onclick = () => {
+  document.getElementById("statsPanel").classList.toggle("hidden");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
+document.getElementById("btnCloseStats").onclick = () => {
+  document.getElementById("statsPanel").classList.add("hidden");
+};
+document.getElementById("btnClearFilter").onclick = () => {
+  topicFilter = null; renderAll();
+};
+
+document.getElementById("gridFilter").onclick = (e) => {
+  const b = e.target.closest("[data-gf]");
+  if (!b) return;
+  gridFilter = b.dataset.gf;
+  document.querySelectorAll("#gridFilter [data-gf]").forEach(x => x.classList.toggle("btn-active", x === b));
+  renderTopStats();
+};
+
+document.getElementById("btnSubmitAll").onclick = () => {
+  const r = getRound();
+  let count = 0;
+  r.poolIds.forEach(id => {
+    if (!r.results[id] && r.drafts[id] && r.drafts[id].length > 0) {
+      const q = QUESTIONS.find(x => x.id === id);
+      r.results[id] = { sel: [...r.drafts[id]].sort(), status: gradeQuestion(q, r.drafts[id]), ts: Date.now() };
+      delete r.drafts[id];
+      count++;
+    }
+  });
+  if (count > 0) { touchState(); renderAll(); }
+  else alert("当前没有已勾选但未提交的题目。");
+};
+
+document.getElementById("btnPrev").onclick = () => {
+  const list = getVisibleQuestions();
+  const idx = list.findIndex(q => q.id === focusQId);
+  if (idx > 0) { focusQId = list[idx - 1].id; renderAll(); window.scrollTo(0, 0); }
+};
+document.getElementById("btnNext").onclick = () => {
+  const list = getVisibleQuestions();
+  const idx = list.findIndex(q => q.id === focusQId);
+  if (idx < list.length - 1) { focusQId = list[idx + 1].id; renderAll(); window.scrollTo(0, 0); }
+};
+
+// Modals open/close
+document.querySelectorAll("[data-close]").forEach(b => {
+  b.onclick = () => document.getElementById(b.dataset.close).classList.remove("open");
+});
+document.querySelectorAll(".modal-bg").forEach(bg => {
+  bg.addEventListener("click", (e) => { if (e.target === bg) bg.classList.remove("open"); });
+});
+
+// New Round
+document.getElementById("btnNewRound").onclick = () => {
+  document.getElementById("newRoundModal").classList.add("open");
+};
+document.getElementById("btnConfirmNewRound").onclick = () => {
+  const scope = document.querySelector('input[name="rscope"]:checked').value;
+  let ids = QUESTIONS.map(q => q.id);
+  if (scope === "wrong") {
+    ids = QUESTIONS.filter(q => getHistoryStats(q.id).wrongCnt > 0).map(q => q.id);
+  } else if (scope === "x_miss_err") {
+    ids = QUESTIONS.filter(q => q.type === "X" && getHistoryStats(q.id).wrongCnt > 0).map(q => q.id);
+  } else if (scope === "star") {
+    ids = QUESTIONS.filter(q => state.stars.includes(q.id)).map(q => q.id);
+  } else if (scope === "smart") {
+    ids = QUESTIONS.filter(q => {
+      const h = getHistoryStats(q.id);
+      return h.wrongCnt > 0 || state.stars.includes(q.id) || h.consecOk < 2;
+    }).map(q => q.id);
+  }
+  if (ids.length === 0) {
+    alert("该筛选范围内暂时没有符合条件的题目，请换个范围。");
+    return;
+  }
+  const n = state.rounds.length + 1;
+  const nr = makeRound("r" + Date.now(), `第 ${n} 轮`, ids);
+  state.rounds.push(nr);
+  state.activeRoundId = nr.id;
+  focusQId = ids[0];
+  studyMode = "quiz";
+  document.getElementById("newRoundModal").classList.remove("open");
+  touchState(); renderAll(); window.scrollTo(0, 0);
+};
+
+// Edit Single Answer
+function openEditAnsModal(q) {
+  editTargetQId = q.id;
+  document.getElementById("editAnsTitle").textContent = `修改 ${q.id} 标答（${q.type === "A" ? "单选" : "多选"}）`;
+  const cur = getAns(q);
+  const box = document.getElementById("editAnsChecks");
+  box.innerHTML = ["A","B","C","D","E"].filter(k => q.options[k]).map(k => `
+    <label class="round-chip"><input type="${q.type === "A" ? "radio" : "checkbox"}" name="edans" value="${k}" ${cur.includes(k) ? "checked" : ""}> ${k}</label>
+  `).join("");
+  document.getElementById("editAnsModal").classList.add("open");
+}
+document.getElementById("btnSaveSingleAns").onclick = () => {
+  const picked = Array.from(document.querySelectorAll('input[name="edans"]:checked')).map(x => x.value).sort();
+  if (!picked.length) return alert("请至少勾选 1 个正确选项。");
+  state.ansOverrides[editTargetQId] = picked;
+  regradeAll();
+  document.getElementById("editAnsModal").classList.remove("open");
+  touchState(); renderAll();
+};
+
+// Backup / Bulk Answers / Markdown / Clear
+document.getElementById("btnPanelBackup").onclick = () => {
+  document.getElementById("backupModal").classList.add("open");
+};
+document.getElementById("btnExportJson").onclick = () => {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `${STORAGE_KEY}_backup.json`;
+  a.click();
+};
+document.getElementById("importJsonFile").onchange = (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    try {
+      const p = JSON.parse(rd.result);
+      if (!p || !Array.isArray(p.rounds)) throw new Error("格式无效");
+      state = p;
+      regradeAll();
+      touchState(); renderAll();
+      alert("导入成功！");
+    } catch (err) {
+      alert("导入失败：" + err.message);
+    }
+  };
+  rd.readAsText(file);
+};
+document.getElementById("btnApplyBulkAns").onclick = () => {
+  const raw = document.getElementById("bulkAnsInput").value.trim();
+  const tokens = raw.split(/\s+/).filter(Boolean);
+  let ok = 0;
+  tokens.forEach(tok => {
+    const m = tok.match(/^([AX]\d+)[:=：]([A-E]+)$/i);
+    if (m) {
+      const id = m[1].toUpperCase();
+      const q = QUESTIONS.find(x => x.id === id);
+      if (q) {
+        state.ansOverrides[id] = Array.from(new Set(m[2].toUpperCase().split(""))).sort();
+        ok++;
+      }
+    }
+  });
+  regradeAll();
+  touchState(); renderAll();
+  document.getElementById("bulkAnsMsg").textContent = `已更新 ${ok} 题标答`;
+};
+document.getElementById("btnResetAnsOverrides").onclick = () => {
+  state.ansOverrides = {};
+  regradeAll();
+  touchState(); renderAll();
+  document.getElementById("bulkAnsMsg").textContent = "已恢复默认标答";
+};
+
+document.getElementById("btnGenMd").onclick = () => {
+  const lines = [`# 分细一-12章-蛋白质的生物合成 · 复盘报告`, ""];
+  lines.push("## 各轮战绩");
+  state.rounds.forEach(r => {
+    const d = r.poolIds.filter(id => r.results[id]);
+    const ok = d.filter(id => r.results[id].status === "ok").length;
+    lines.push(`- ${r.name}：${d.length}/${r.poolIds.length} 题，全对 ${ok}（${d.length ? Math.round(ok/d.length*100) : 0}%）`);
+  });
+  lines.push("", "## 错题 / 漏选 / 重点题汇总");
+  QUESTIONS.forEach(q => {
+    const h = getHistoryStats(q.id);
+    const st = state.stars.includes(q.id);
+    const note = state.notes[q.id] || "";
+    const tags = (state.errTags[q.id] || []).join("、");
+    if (h.wrongCnt > 0 || st || note) {
+      lines.push(`- **${q.id}** ${q.q}｜标答：**${getAns(q).join("")}**｜${h.seq.join(" → ") || "未做"}${st ? " ★重点" : ""}${tags ? `｜错因：${tags}` : ""}${note ? `\n  笔记：${note}` : ""}`);
+    }
+  });
+  const md = lines.join("\n");
+  const ta = document.getElementById("mdPreview");
+  ta.value = md; ta.classList.remove("hidden");
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(md).then(() => alert("已复制 Markdown 复盘报告到剪贴板！")).catch(() => { ta.select(); });
+  } else {
+    ta.select();
+  }
+};
+
+document.getElementById("btnAskClear").onclick = () => {
+  document.getElementById("clearConfirmModal").classList.add("open");
+};
+document.getElementById("btnDoClear").onclick = () => {
+  state = emptyState();
+  touchState();
+  document.getElementById("clearConfirmModal").classList.remove("open");
+  document.getElementById("backupModal").classList.remove("open");
+  focusQId = QUESTIONS[0].id;
+  renderAll();
+};
+
+// Sync Pill & Auth Modal
+document.getElementById("syncPill").onclick = () => {
+  if (fb.user) pullCloud();
+  else openAuthModal();
+};
+document.getElementById("btnAuth").onclick = openAuthModal;
+let authMode = "login";
+function setAuthMode(mode) {
+  authMode = mode;
+  document.getElementById("authErr").classList.add("hidden");
+  document.getElementById("authOk").classList.add("hidden");
+  document.getElementById("tabLogin").classList.toggle("btn-active", mode === "login");
+  document.getElementById("tabSignup").classList.toggle("btn-active", mode === "signup");
+  document.getElementById("authResetRow").classList.toggle("hidden", mode !== "login");
+  document.getElementById("btnLoginSubmit").textContent = mode === "login" ? "登录同步" : "注册并登录";
+  document.getElementById("authPass").setAttribute("autocomplete", mode === "login" ? "current-password" : "new-password");
+}
+function formatAuthErr(err) {
+  const map = {
+    "auth/invalid-credential": "邮箱或密码不正确，请检查后再试。",
+    "auth/user-not-found": "该邮箱尚未注册，请切换到「注册新账号」。",
+    "auth/wrong-password": "密码不正确，如忘记可点下方重置密码。",
+    "auth/email-already-in-use": "该邮箱已经注册过，请直接切换到「登录」。",
+    "auth/weak-password": "密码至少需要 6 位。",
+    "auth/invalid-email": "邮箱格式不正确。",
+    "auth/too-many-requests": "操作太频繁，请稍后再试。"
+  };
+  return map[err && err.code] || (err && (err.message || err.code)) || "未知错误";
+}
+document.getElementById("tabLogin").onclick = () => setAuthMode("login");
+document.getElementById("tabSignup").onclick = () => setAuthMode("signup");
+document.getElementById("btnResetPass").onclick = async () => {
+  const errEl = document.getElementById("authErr");
+  const okEl = document.getElementById("authOk");
+  errEl.classList.add("hidden"); okEl.classList.add("hidden");
+  if (!fb.ready) {
+    errEl.textContent = "当前环境无法连接云端，请检查网络后再试。";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  const email = document.getElementById("authEmail").value.trim();
+  if (!email) {
+    errEl.textContent = "请先在上方填写你的邮箱地址。";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  try {
+    await fb.fns.sendPasswordResetEmail(fb.auth, email);
+    okEl.textContent = "重置密码邮件已发送至 " + email + "（请留意垃圾箱）。";
+    okEl.classList.remove("hidden");
+  } catch (err) {
+    errEl.textContent = "发送失败：" + formatAuthErr(err);
+    errEl.classList.remove("hidden");
+  }
+};
+function openAuthModal() {
+  document.getElementById("authErr").classList.add("hidden");
+  document.getElementById("authOk").classList.add("hidden");
+  if (fb.user) {
+    document.getElementById("authTabs").classList.add("hidden");
+    document.getElementById("authForm").classList.add("hidden");
+    document.getElementById("authSignedIn").classList.remove("hidden");
+    document.getElementById("authUserLabel").textContent = fb.user.email || fb.user.uid;
+  } else {
+    setAuthMode("login");
+    document.getElementById("authTabs").classList.remove("hidden");
+    document.getElementById("authForm").classList.remove("hidden");
+    document.getElementById("authSignedIn").classList.add("hidden");
+  }
+  document.getElementById("authModal").classList.add("open");
+}
+document.getElementById("authForm").onsubmit = async (e) => {
+  e.preventDefault();
+  const errEl = document.getElementById("authErr");
+  const okEl = document.getElementById("authOk");
+  errEl.classList.add("hidden"); okEl.classList.add("hidden");
+  if (!fb.ready) {
+    errEl.textContent = "当前环境无法连接 Firebase 云端（离线或网络受限），已自动使用本地存储模式。";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  const email = document.getElementById("authEmail").value.trim();
+  const pass = document.getElementById("authPass").value;
+  const btn = document.getElementById("btnLoginSubmit");
+  btn.disabled = true; btn.textContent = authMode === "login" ? "登录中..." : "注册中...";
+  try {
+    if (authMode === "login") {
+      await fb.fns.signInWithEmailAndPassword(fb.auth, email, pass);
+    } else {
+      await fb.fns.createUserWithEmailAndPassword(fb.auth, email, pass);
+    }
+    document.getElementById("authPass").value = "";
+    document.getElementById("authModal").classList.remove("open");
+  } catch (err) {
+    errEl.textContent = (authMode === "login" ? "登录失败：" : "注册失败：") + formatAuthErr(err);
+    errEl.classList.remove("hidden");
+  } finally {
+    btn.disabled = false; btn.textContent = authMode === "login" ? "登录同步" : "注册并登录";
+  }
+};
+document.getElementById("btnLogout").onclick = async () => {
+  if (fb.ready) await fb.fns.signOut(fb.auth);
+  document.getElementById("authModal").classList.remove("open");
+};
+
+// Desktop Shortcuts
+window.addEventListener("keydown", (e) => {
+  if (document.querySelector(".modal-bg.open")) return;
+  if (["INPUT","TEXTAREA","SELECT"].includes(e.target.tagName)) return;
+  if (studyMode === "terms" || studyMode === "essay") return;
+  const q = QUESTIONS.find(x => x.id === focusQId);
+  if (!q) return;
+  const r = getRound();
+  const k = e.key.toUpperCase();
+  if (["A","B","C","D","E"].includes(k) && q.options[k]) {
+    if (e.shiftKey) {
+      if (!r.results[q.id]) {
+        const s = new Set(r.elims[q.id] || []);
+        if (s.has(k)) s.delete(k); else s.add(k);
+        r.elims[q.id] = Array.from(s);
+        touchState(); renderAll();
+      }
+    } else if (!r.results[q.id] && studyMode !== "review") {
+      r.drafts[q.id] = r.drafts[q.id] || [];
+      if (q.type === "A") r.drafts[q.id] = [k];
+      else {
+        const s = new Set(r.drafts[q.id]);
+        if (s.has(k)) s.delete(k); else s.add(k);
+        r.drafts[q.id] = Array.from(s).sort();
+      }
+      touchState(); renderAll();
+    }
+  } else if (k === "F") {
+    const idx = state.stars.indexOf(q.id);
+    if (idx >= 0) state.stars.splice(idx, 1); else state.stars.push(q.id);
+    touchState(); renderAll();
+  } else if (e.key === "Enter") {
+    if (!r.results[q.id] && (r.drafts[q.id] || []).length) submitQuestion(q.id);
+    else if (viewMode === "single") document.getElementById("btnNext").click();
+  } else if (e.key === "ArrowLeft") {
+    const list = getVisibleQuestions();
+    const idx = list.findIndex(x => x.id === focusQId);
+    if (idx > 0) { focusQId = list[idx-1].id; renderAll(); }
+  } else if (e.key === "ArrowRight") {
+    const list = getVisibleQuestions();
+    const idx = list.findIndex(x => x.id === focusQId);
+    if (idx < list.length - 1) { focusQId = list[idx+1].id; renderAll(); }
+  }
+});
+
+// =========================================================================
+// 6. 首屏立即同步渲染 + 后台非阻塞启动云端同步
+// =========================================================================
+renderAll();
+setTimeout(initFirebaseBackground, 50);
+</script>
+</body>
+</html>
