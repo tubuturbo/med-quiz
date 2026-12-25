@@ -1,0 +1,2814 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="分细一-9章-物质代谢的联系与调节">
+<title>分细一-9章-物质代谢的联系与调节</title>
+<style>
+:root {
+  --bg: #f3f5f9;
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+  --surface-3: #eef2f7;
+  --border: #dfe5ee;
+  --text: #16202e;
+  --muted: #64748b;
+  --primary: #2563eb;
+  --primary-h: #1d4ed8;
+  --primary-soft: #eff6ff;
+  --ok: #15803d;
+  --ok-bg: #dcfce7;
+  --ok-bd: #86efac;
+  --miss: #b45309;
+  --miss-bg: #fef3c7;
+  --miss-bd: #fcd34d;
+  --err: #b91c1c;
+  --err-bg: #fee2e2;
+  --err-bd: #fca5a5;
+  --star: #ca8a04;
+  --star-bg: #fef9c3;
+  --info: #1d4ed8;
+  --info-bg: #dbeafe;
+  --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+  --r: 12px;
+  --rs: 8px;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+}
+[data-theme="dark"] {
+  --bg: #0f141c;
+  --surface: #171f2b;
+  --surface-2: #1c2635;
+  --surface-3: #222e40;
+  --border: #2c3a4f;
+  --text: #e6ecf5;
+  --muted: #93a4bc;
+  --primary: #3b82f6;
+  --primary-h: #60a5fa;
+  --primary-soft: #172a4a;
+  --ok: #4ade80;
+  --ok-bg: #112e1d;
+  --ok-bd: #1f5c37;
+  --miss: #fbbf24;
+  --miss-bg: #31250c;
+  --miss-bd: #6b4e16;
+  --err: #f87171;
+  --err-bg: #36171a;
+  --err-bd: #70292f;
+  --star: #facc15;
+  --star-bg: #332a0c;
+  --info: #60a5fa;
+  --info-bg: #162b4d;
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  font-size: 14px;
+  padding-bottom: calc(36px + env(safe-area-inset-bottom));
+}
+.topbar {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding-top: env(safe-area-inset-top);
+}
+.topbar-in {
+  max-width: 1020px; margin: 0 auto;
+  padding: 8px 14px 6px;
+}
+.top-row1 {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+}
+.brand-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+.title { font-size: 15px; font-weight: 700; white-space: nowrap; }
+.sync-pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 11px; color: var(--muted);
+  background: var(--surface-3); border: 1px solid var(--border);
+  padding: 2px 9px; border-radius: 999px; cursor: pointer;
+  white-space: nowrap;
+}
+.sync-pill.ok { color: var(--ok); border-color: var(--ok-bd); background: var(--ok-bg); }
+.sync-pill.err { color: var(--err); border-color: var(--err-bd); background: var(--err-bg); }
+.sync-pill.syncing { color: var(--miss); border-color: var(--miss-bd); background: var(--miss-bg); }
+.top-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.prog-track {
+  height: 4px; background: var(--surface-3); border-radius: 99px;
+  overflow: hidden; margin: 7px 0 6px;
+}
+.prog-fill {
+  height: 100%; background: var(--primary); width: 0%; transition: width .2s;
+}
+.top-row2 {
+  display: flex; flex-direction: column; align-items: stretch; gap: 6px;
+}
+.top-subrow {
+  display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
+}
+.seg { display: contents; }
+.top-row2 .btn { padding: 4px 8px; font-size: 12px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  padding: 5px 10px; border-radius: var(--rs);
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--text); font-size: 12px; font-weight: 600;
+  cursor: pointer; font-family: inherit; white-space: nowrap;
+  transition: background .12s, border-color .12s;
+}
+.btn:hover:not(:disabled) { background: var(--surface-3); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn-p { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn-p:hover:not(:disabled) { background: var(--primary-h); }
+.btn-d { color: var(--err); border-color: var(--err-bd); background: var(--err-bg); }
+.btn-active { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn-icon { padding: 5px 7px; }
+.container { max-width: 1020px; margin: 0 auto; padding: 14px; display: flex; flex-direction: column; gap: 14px; }
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); box-shadow: var(--shadow); padding: 16px;
+}
+.q-card { padding: 16px; }
+.q-head {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 8px; margin-bottom: 8px; flex-wrap: wrap;
+}
+.badges { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.badge {
+  font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+  background: var(--surface-3); color: var(--muted); border: 1px solid var(--border);
+}
+.b-a { background: var(--info-bg); color: var(--info); border-color: transparent; }
+.b-b { background: #e0f2fe; color: #0369a1; border-color: transparent; }
+[data-theme="dark"] .b-b { background: #0c2d48; color: #38bdf8; }
+.b-tf { background: #fef3c7; color: #b45309; border-color: transparent; }
+[data-theme="dark"] .b-tf { background: #451a03; color: #fbbf24; }
+.blank-ans { color: var(--primary); font-weight: 700; padding: 0 3px; border-bottom: 1.5px solid var(--primary); }
+.blank-ans.masked { background: var(--primary-soft); color: transparent; border-radius: 4px; user-select: none; }
+.study-head-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.b-x { background: #ede9fe; color: #6d28d9; border-color: transparent; }
+[data-theme="dark"] .b-x { background: #2e1d52; color: #c4b5fd; }
+.b-ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+.b-miss { background: var(--miss-bg); color: var(--miss); border-color: var(--miss-bd); }
+.b-err { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); }
+.b-star { background: var(--star-bg); color: var(--star); border-color: var(--miss-bd); }
+.b-topic { font-weight: 500; cursor: pointer; }
+.b-topic:hover { border-color: var(--primary); color: var(--primary); }
+.q-stem { font-size: 16px; font-weight: 600; margin: 4px 0 12px; line-height: 1.5; }
+.opts { display: flex; flex-direction: column; gap: 8px; }
+.opt-row { display: flex; align-items: stretch; gap: 6px; }
+.opt-btn {
+  flex: 1; text-align: left; display: flex; align-items: flex-start; gap: 10px;
+  padding: 10px 12px; border-radius: var(--rs);
+  border: 1.5px solid var(--border); background: var(--surface);
+  color: var(--text); font-size: 14px; line-height: 1.45;
+  cursor: pointer; font-family: inherit;
+}
+.opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--surface-2); }
+.opt-btn.sel { border-color: var(--primary); background: var(--primary-soft); }
+.opt-btn.elim .opt-txt { text-decoration: line-through; opacity: .45; }
+.opt-btn.c-ok { border-color: var(--ok-bd); background: var(--ok-bg); }
+.opt-btn.c-err { border-color: var(--err-bd); background: var(--err-bg); }
+.opt-btn.c-miss { border-color: var(--miss-bd); background: var(--miss-bg); border-style: dashed; }
+.opt-k {
+  width: 24px; height: 24px; border-radius: 6px; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700;
+  background: var(--surface-3); border: 1px solid var(--border); color: var(--text);
+}
+.opt-btn.sel .opt-k { background: var(--primary); color: #fff; border-color: var(--primary); }
+.opt-btn.c-ok .opt-k { background: var(--ok); color: #fff; border-color: var(--ok); }
+.opt-btn.c-err .opt-k { background: var(--err); color: #fff; border-color: var(--err); }
+.opt-btn.c-miss .opt-k { background: var(--miss); color: #fff; border-color: var(--miss); }
+.elim-btn {
+  width: 34px; border-radius: var(--rs); border: 1px solid var(--border);
+  background: var(--surface-2); color: var(--muted); cursor: pointer;
+  font-size: 12px; font-weight: 700; flex-shrink: 0;
+}
+.elim-btn.on { background: var(--surface-3); color: var(--text); border-color: var(--muted); }
+.q-foot {
+  margin-top: 12px; display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; flex-wrap: wrap;
+}
+.exp-wrap {
+  margin-top: 14px; border-top: 1px dashed var(--border); padding-top: 12px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.exp-summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  padding: 8px 12px; border-radius: var(--rs); font-size: 13px; font-weight: 600;
+  background: var(--surface-2); border: 1px solid var(--border);
+}
+.exp-summary.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+.exp-summary.miss { background: var(--miss-bg); color: var(--miss); border-color: var(--miss-bd); }
+.exp-summary.err { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); }
+.note-box {
+  font-size: 12px; padding: 8px 10px; border-radius: var(--rs);
+  background: var(--miss-bg); color: var(--miss); border: 1px solid var(--miss-bd);
+}
+.tb-box {
+  font-size: 12px; padding: 8px 10px; border-radius: var(--rs);
+  background: var(--info-bg); color: var(--info); border: 1px solid var(--border);
+}
+.exp-list { display: flex; flex-direction: column; gap: 6px; }
+.exp-card {
+  padding: 9px 11px; border-radius: var(--rs);
+  border: 1px solid var(--border); background: var(--surface-2);
+  font-size: 13px; line-height: 1.5;
+}
+.exp-card.is-ok { border-left: 4px solid var(--ok); }
+.exp-card.is-err { border-left: 4px solid var(--err); }
+.exp-card.is-miss { border-left: 4px solid var(--miss); }
+.exp-card-head {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 3px; font-weight: 700;
+}
+.tag-mini {
+  font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 99px;
+}
+.meta-editor {
+  margin-top: 8px; padding: 10px; border-radius: var(--rs);
+  background: var(--surface-2); border: 1px solid var(--border);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.err-tags { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.err-tag {
+  font-size: 11px; padding: 3px 8px; border-radius: 99px;
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--muted); cursor: pointer;
+}
+.err-tag.on { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); font-weight: 700; }
+textarea, input[type="text"], input[type="email"], input[type="password"], select {
+  font-family: inherit; font-size: 13px; color: var(--text);
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--rs); padding: 7px 10px;
+}
+textarea { width: 100%; resize: vertical; min-height: 54px; }
+.grid-nav {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 6px;
+}
+.cell {
+  height: 36px; border-radius: 7px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); font-size: 11px; font-weight: 700;
+  cursor: pointer; position: relative; display: flex; align-items: center; justify-content: center;
+}
+.cell.cur { outline: 2px solid var(--primary); outline-offset: 1px; }
+.cell.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+.cell.miss { background: var(--miss-bg); color: var(--miss); border-color: var(--miss-bd); }
+.cell.err { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); }
+.cell.star::after {
+  content: "★"; position: absolute; top: -4px; right: 1px; font-size: 9px; color: var(--star);
+}
+.stats-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px;
+}
+.stat-box {
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: var(--rs); padding: 8px 10px; text-align: center;
+}
+.stat-v { font-size: 18px; font-weight: 700; }
+.stat-l { font-size: 11px; color: var(--muted); }
+.topic-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 6px 8px; border-radius: var(--rs); border: 1px solid var(--border);
+  background: var(--surface-2); font-size: 12px; cursor: pointer;
+}
+.topic-row:hover { border-color: var(--primary); }
+.round-chip {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px;
+  border-radius: var(--rs); border: 1px solid var(--border); background: var(--surface-2);
+  font-size: 12px; cursor: pointer;
+}
+.round-chip.active { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); font-weight: 700; }
+.single-nav {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 14px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r);
+}
+.study-item {
+  border: 1px solid var(--border); border-radius: var(--rs);
+  padding: 12px; background: var(--surface-2); margin-bottom: 8px;
+}
+.study-q { font-weight: 700; font-size: 14px; margin-bottom: 6px; }
+.study-a { font-size: 13px; white-space: pre-line; color: var(--text); }
+.modal-bg {
+  position: fixed; inset: 0; background: rgba(0, 0, 0, 0.5);
+  display: none; align-items: center; justify-content: center; padding: 14px; z-index: 100;
+}
+.modal-bg.open { display: flex; }
+.modal {
+  width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 18px; box-shadow: 0 20px 50px rgba(0,0,0,0.28);
+}
+.modal h3 { margin: 0 0 8px; font-size: 16px; }
+.modal-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+.hidden { display: none !important; }
+.muted { color: var(--muted); font-size: 12px; }
+.row-wrap { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+@media (max-width: 640px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .q-stem { font-size: 15px; }
+  .opt-btn { font-size: 13.5px; padding: 9px 10px; }
+  .card, .q-card { padding: 12px; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="top-row1">
+      <div class="brand-wrap">
+        <a class="btn" href="./index.html" style="text-decoration:none;padding:4px 9px;font-size:12px;" title="返回刷题总目录">← 目录</a>
+        <span class="title">分细一-9章-物质代谢的联系与调节</span>
+        <span class="sync-pill" id="syncPill" title="点击重试同步或查看状态">📱 已暂存本地</span>
+        <span class="badge" id="roundBadge">第 1 轮 · 0/40</span>
+      </div>
+      <div class="top-actions">
+        <button class="btn btn-icon" id="btnTheme" title="切换浅色/深色模式" aria-label="切换主题">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <button class="btn" id="btnAuth">云端登录</button>
+      </div>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+    <div class="top-row2">
+      <div class="top-subrow">
+        <button class="btn" id="btnPanelStats" style="border-color:var(--primary);color:var(--primary);">题卡</button>
+        <div class="seg" id="modeSeg">
+          <button class="btn btn-active" data-mode="quiz">刷题</button>
+          <button class="btn" data-mode="review">背题复盘</button>
+          <button class="btn" data-mode="focus">错题与重点</button>
+          <button class="btn" data-mode="terms">名解(4)</button>
+          <button class="btn" data-mode="essay">问答(5)</button>
+        </div>
+      </div>
+      <div class="top-subrow">
+        <button class="btn btn-p" id="btnNewRound">+ 新一轮</button>
+        <button class="btn" id="btnSubmitAll">整卷交卷</button>
+        <button class="btn" id="btnViewToggle">切换单题专注</button>
+        <button class="btn" id="btnPanelBackup">备份/数据</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- Collapsible Filter Banner -->
+  <div class="card hidden" id="filterBanner" style="padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+    <span id="filterBannerText" style="font-size:13px;font-weight:600;"></span>
+    <button class="btn" id="btnClearFilter">清除筛选</button>
+  </div>
+
+  <!-- Stats & Navigation Grid Panel -->
+  <section class="card" id="statsPanel">
+    <div class="row-wrap" style="justify-content:space-between;margin-bottom:10px;">
+      <strong>轮次对比与历史快照</strong>
+      <button class="btn" id="btnCloseStats">收起</button>
+    </div>
+    <div class="row-wrap" id="roundsBar" style="margin-bottom:12px;"></div>
+    <div class="stats-grid">
+      <div class="stat-box"><div class="stat-v" id="stDone">0/40</div><div class="stat-l">本轮已交</div></div>
+      <div class="stat-box"><div class="stat-v" id="stAcc">-</div><div class="stat-l">本轮全对率</div></div>
+      <div class="stat-box"><div class="stat-v" id="stMiss" style="color:var(--miss);">0</div><div class="stat-l">漏选(X型)</div></div>
+      <div class="stat-box"><div class="stat-v" id="stErr" style="color:var(--err);">0</div><div class="stat-l">错选/多选</div></div>
+    </div>
+    <div style="margin-bottom:10px;">
+      <div class="row-wrap" style="justify-content:space-between;margin-bottom:6px;">
+        <strong style="font-size:13px;">题卡导航宫格（点击跳题）</strong>
+        <div class="row-wrap" id="gridFilter">
+          <button class="btn btn-active" data-gf="all">全部</button>
+          <button class="btn" data-gf="A">A型</button>
+          <button class="btn" data-gf="X">X型</button>
+          <button class="btn" data-gf="unanswered">未做</button>
+          <button class="btn" data-gf="wrong">错/漏</button>
+          <button class="btn" data-gf="star">重点</button>
+        </div>
+      </div>
+      <div class="grid-nav" id="gridNav"></div>
+    </div>
+    <div>
+      <strong style="font-size:13px;display:block;margin-bottom:6px;">考点薄弱分析（点击筛选该考点题目）</strong>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px;" id="topicStats"></div>
+    </div>
+  </section>
+
+  <!-- Quiz / Review Container -->
+  <div id="quizArea" style="display:flex;flex-direction:column;gap:12px;"></div>
+
+  <!-- Single View Footer Nav -->
+  <div class="single-nav hidden" id="singleNav">
+    <button class="btn" id="btnPrev">← 上一题</button>
+    <span class="muted" id="singlePos" style="font-weight:700;">1 / 40</span>
+    <button class="btn btn-p" id="btnNext">下一题 →</button>
+  </div>
+
+  <!-- Study Area (名词解释 & 问答题) -->
+  <section class="card hidden" id="studyArea"></section>
+
+  <div class="muted" style="text-align:center;padding:6px 0;">
+    快捷键：<code>A–E</code> 选择 · <code>Shift+A–E</code> 排除 · <code>Enter</code> 提交/下一题 · <code>←/→</code> 切题 · <code>F</code> 标为重点
+  </div>
+</main>
+
+<!-- Modal: Start New Round -->
+<div class="modal-bg" id="newRoundModal">
+  <div class="modal">
+    <h3>开启新一轮复习（保留全部历史记录）</h3>
+    <p class="muted">之前各轮的作答、正确率快照、错因与笔记都会完整保留。请选择本轮刷题范围：</p>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;" id="scopeOpts">
+      <label class="round-chip"><input type="radio" name="rscope" value="all" checked> 全卷重刷（40 题）</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="wrong"> 仅刷错题（历史错过或上一轮未全对）</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="x_miss_err"> 仅刷 X 型漏选或错选题</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="star"> 仅刷重点收藏题</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="smart"> 智能复盘池（错题 + 重点 + 尚未连对2次）</label>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" data-close="newRoundModal">取消</button>
+      <button class="btn btn-p" id="btnConfirmNewRound">开始新轮次</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Backup / Data / Bulk Answer / Clear -->
+<div class="modal-bg" id="backupModal">
+  <div class="modal">
+    <h3>备份、标答校对与数据管理</h3>
+    <div style="display:flex;flex-direction:column;gap:12px;margin-top:10px;">
+      <div style="padding:10px;border:1px solid var(--border);border-radius:var(--rs);background:var(--surface-2);">
+        <strong style="font-size:13px;">进度备份（JSON）</strong>
+        <div class="row-wrap" style="margin-top:8px;">
+          <button class="btn" id="btnExportJson">导出 JSON 备份</button>
+          <label class="btn" style="margin:0;">导入 JSON 备份<input type="file" id="importJsonFile" accept=".json" class="hidden"></label>
+        </div>
+      </div>
+
+      <div style="padding:10px;border:1px solid var(--border);border-radius:var(--rs);background:var(--surface-2);">
+        <strong style="font-size:13px;">Markdown 复盘报告</strong>
+        <div class="row-wrap" style="margin-top:8px;">
+          <button class="btn btn-p" id="btnGenMd">一键复制复盘报告</button>
+        </div>
+        <textarea id="mdPreview" class="hidden" style="margin-top:8px;min-height:110px;" readonly></textarea>
+      </div>
+
+      <div style="padding:10px;border:1px solid var(--border);border-radius:var(--rs);background:var(--surface-2);">
+        <strong style="font-size:13px;">批量粘贴标答（校对书后答案）</strong>
+        <div class="muted" style="margin:4px 0;">格式示例：<code>A1:B A2:D X3:ABDE</code>（空格或换行分隔，留空不改）</div>
+        <textarea id="bulkAnsInput" placeholder="例如：&#10;A26:E&#10;X3:ABDE&#10;X18:ABCD"></textarea>
+        <div class="row-wrap" style="margin-top:6px;">
+          <button class="btn" id="btnApplyBulkAns">应用批量标答</button>
+          <button class="btn" id="btnResetAnsOverrides">恢复默认标答</button>
+          <span class="muted" id="bulkAnsMsg"></span>
+        </div>
+      </div>
+
+      <div style="padding:10px;border:1px solid var(--err-bd);border-radius:var(--rs);background:var(--err-bg);">
+        <strong style="font-size:13px;color:var(--err);">危险区域（彻底抹除，与「开启新一轮」不同）</strong>
+        <div class="muted" style="margin:4px 0 8px;">仅当你确定要删除全部轮次、错题、笔记与收藏时使用。</div>
+        <button class="btn btn-d" id="btnAskClear">清空作答记录</button>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" data-close="backupModal">关闭</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Double-Confirm Clear -->
+<div class="modal-bg" id="clearConfirmModal">
+  <div class="modal">
+    <h3 style="color:var(--err);">二次确认：清空全部作答记录</h3>
+    <p class="muted">此操作会永久清空本套题所有轮次的历史快照、作答、错因标签与个人笔记，无法撤销。如只是想重刷，请点取消并改用「+ 新一轮」。</p>
+    <div class="modal-foot">
+      <button class="btn" data-close="clearConfirmModal">取消</button>
+      <button class="btn btn-d" id="btnDoClear">确定彻底清空</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Manual Edit Answer for Single Question -->
+<div class="modal-bg" id="editAnsModal">
+  <div class="modal">
+    <h3 id="editAnsTitle">修改标答</h3>
+    <p class="muted">对照书后参考答案勾选本题正确选项，保存后将立即按新标答重新判分。</p>
+    <div class="row-wrap" id="editAnsChecks" style="margin:10px 0;"></div>
+    <div class="modal-foot">
+      <button class="btn" data-close="editAnsModal">取消</button>
+      <button class="btn btn-p" id="btnSaveSingleAns">保存标答</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Cloud Auth (Login / Register / Password Reset) -->
+<div class="modal-bg" id="authModal">
+  <div class="modal">
+    <h3 id="authTitle">云端同步账号</h3>
+    <p class="muted" id="authDesc">登录或免费注册邮箱账号，实现手机与电脑跨设备云端同步（每人进度完全独立、互不可见）。未登录也可离线完整使用。</p>
+    <div id="authErr" class="note-box hidden" style="margin-bottom:10px;background:var(--err-bg);color:var(--err);border-color:var(--err-bd);"></div>
+    <div id="authOk" class="note-box hidden" style="margin-bottom:10px;background:var(--ok-bg);color:var(--ok);border-color:var(--ok-bd);"></div>
+    <div id="authTabs" class="seg" style="margin-bottom:12px;">
+      <button type="button" class="btn btn-active" id="tabLogin">登录</button>
+      <button type="button" class="btn" id="tabSignup">注册新账号</button>
+    </div>
+    <form id="authForm">
+      <div style="margin-bottom:8px;">
+        <div class="muted" style="margin-bottom:3px;">邮箱</div>
+        <input type="email" id="authEmail" required style="width:100%;" placeholder="your@email.com" autocomplete="email">
+      </div>
+      <div style="margin-bottom:6px;">
+        <div class="muted" style="margin-bottom:3px;">密码</div>
+        <input type="password" id="authPass" required minlength="6" style="width:100%;" placeholder="至少 6 位" autocomplete="current-password">
+      </div>
+      <div id="authResetRow" style="text-align:right;margin-bottom:10px;">
+        <button type="button" id="btnResetPass" style="background:none;border:none;color:var(--pri);font-size:12px;cursor:pointer;padding:2px 0;">忘记密码？发送重置邮件</button>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" data-close="authModal">取消</button>
+        <button type="submit" class="btn btn-p" id="btnLoginSubmit">登录同步</button>
+      </div>
+    </form>
+    <div id="authSignedIn" class="hidden">
+      <div class="tb-box" style="margin-bottom:10px;">当前已登录：<strong id="authUserLabel"></strong></div>
+      <div class="modal-foot">
+        <button class="btn" data-close="authModal">关闭</button>
+        <button class="btn btn-d" id="btnLogout">退出登录</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// =========================================================================
+// 1. 独立题库区（QUESTIONS）— 方便后续核对、勘误或追加
+// =========================================================================
+const STORAGE_KEY = "quiz_molcell1_ch09_ax_v1";
+const APP_ID = "med-quiz-molcell1-ch09";
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyB-cPNJswjxIxMDrpO90zhWvgZi35LtHH0",
+  authDomain: "homework-1ed6a.firebaseapp.com",
+  projectId: "homework-1ed6a",
+  storageBucket: "homework-1ed6a.firebasestorage.app",
+  messagingSenderId: "30011273248",
+  appId: "1:30011273248:web:e80a38bb0e2bf5006fcc45",
+  measurementId: "G-1MVZ40WLJB"
+};
+
+const QUESTIONS = [
+  {
+    "id": "A1",
+    "type": "A",
+    "num": "1",
+    "q": "别构激活剂与酶结合的部位是",
+    "options": {
+      "A": "活性中心的催化基团",
+      "B": "活性中心的结合基团",
+      "C": "酶分子中的任意部位",
+      "D": "底物结合部位",
+      "E": "酶蛋白中的调节部位"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "别构调节",
+      "别构酶"
+    ],
+    "explanations": {
+      "A": "错误，活性中心的催化基团是专门用来“动手把原料变成产物”的地方，别构激活剂并不直接抢占这里。",
+      "B": "错误，活性中心的结合基团是专门用来抓牢“底物（原料）”的，别构激活剂结合在活性中心之外。",
+      "C": "错误，别构调节具有高度特异性，不是随便贴在酶的任意角落都管用，必须结合在特定的调节部位（别构中心）。",
+      "D": "错误，底物结合部位就是活性中心里抓取原料的地方；如果别的分子挤在这里，那叫竞争性抑制，不是别构激活。",
+      "E": "正确！“别构”字面意思就是“在别的地方改变结构”。别构激活剂结合在酶蛋白活性中心以外的专门“调节部位（别构中心）”，像按下一个开关，让酶的立体形状微调，变得更容易催化反应。"
+    }
+  },
+  {
+    "id": "A2",
+    "type": "A",
+    "num": "2",
+    "q": "脂肪酸氧化、糖异生、酮体生成都可发生的组织是",
+    "options": {
+      "A": "肠黏膜细胞",
+      "B": "肝",
+      "C": "肌肉",
+      "D": "胰腺",
+      "E": "脑组织"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "器官代谢特点",
+      "肝代谢"
+    ],
+    "explanations": {
+      "A": "错误，肠黏膜细胞主要负责消化吸收营养，不能进行酮体生成，也不是主要的糖异生器官。",
+      "B": "正确！肝脏是人体最全能的“代谢总工厂”：既能把脂肪酸氧化拆解供能，又能把非糖物质变成葡萄糖（糖异生）维持血糖，而且是体内唯一能大量合成酮体（给大脑和肌肉当应急燃料）的器官。",
+      "C": "错误，肌肉能氧化脂肪酸供能，但肌肉缺乏葡萄糖-6-磷酸酶，不能把糖异生成血糖送出去，也不能生成酮体（肌肉只能利用酮体）。",
+      "D": "错误，胰腺主要负责分泌消化液和胰岛素/胰高血糖素等激素，不承担酮体生成和主要糖异生任务。",
+      "E": "错误，脑组织几乎不利用脂肪酸氧化供能，也不能进行糖异生或生成酮体。"
+    }
+  },
+  {
+    "id": "A3",
+    "type": "A",
+    "num": "3",
+    "q": "下列组织细胞中不能进行氧化磷酸化的是",
+    "options": {
+      "A": "脑组织",
+      "B": "肌肉组织",
+      "C": "红细胞",
+      "D": "胰腺B细胞",
+      "E": "肝细胞"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "红细胞代谢",
+      "氧化磷酸化"
+    ],
+    "explanations": {
+      "A": "错误，脑组织耗氧量极大，高度依赖线粒体的氧化磷酸化来大量生产能量（ATP）。",
+      "B": "错误，肌肉细胞含有丰富的线粒体，安静和有氧运动时都主要靠氧化磷酸化供能。",
+      "C": "正确！氧化磷酸化（细胞利用氧气高效发电的过程）必须在线粒体里进行。成熟红细胞为了腾出空间多装血红蛋白来搬运氧气，把细胞核和线粒体全扔掉了，因此绝对不能进行氧化磷酸化，只能靠无氧糖酵解拿少量能量。",
+      "D": "错误，胰腺B细胞（胰岛β细胞）有完整线粒体，且正是通过氧化磷酸化产生ATP来感知血糖升高、触发胰岛素分泌。",
+      "E": "错误，肝细胞代谢极其旺盛，含有大量线粒体，氧化磷酸化非常活跃。"
+    }
+  },
+  {
+    "id": "A4",
+    "type": "A",
+    "num": "4",
+    "q": "▲下列哪种组织细胞把葡萄糖作为唯一能利用的能源物质",
+    "options": {
+      "A": "肝脏",
+      "B": "红细胞",
+      "C": "脑细胞",
+      "D": "脂肪组织",
+      "E": "肌肉组织"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "红细胞代谢",
+      "能源物质"
+    ],
+    "explanations": {
+      "A": "错误，肝脏是个“杂食大户”，葡萄糖、脂肪酸、氨基酸全都能用来供能。",
+      "B": "正确！高频必考点：成熟红细胞没有线粒体，既烧不了脂肪酸，也烧不了酮体和氨基酸，只能靠细胞质里的“糖酵解”分解葡萄糖拿能量，所以葡萄糖是它唯一能利用的能源物质！",
+      "C": "错误，注意区分！脑细胞平时主要用葡萄糖，但到了长期饥饿时，脑细胞可以改用“酮体”作为主要燃料，所以葡萄糖不是脑细胞“唯一”能用的燃料。",
+      "D": "错误，脂肪组织既可以利用葡萄糖，也可以氧化脂肪酸供能。",
+      "E": "错误，肌肉组织非常灵活，葡萄糖、脂肪酸、酮体甚至支链氨基酸都可以用来供能。"
+    }
+  },
+  {
+    "id": "A5",
+    "type": "A",
+    "num": "5",
+    "q": "下列叙述中，正确的是",
+    "options": {
+      "A": "三羧酸循环是三大能源物质互变的枢纽，因此，偏食哪种食物都可以",
+      "B": "糖可以转变为脂肪，因此食物中不含脂质物质，不会影响健康",
+      "C": "蛋白质食物完全可以代替糖和脂质食物",
+      "D": "脂质物质是营养必需物质",
+      "E": "食物中不能缺少核酸"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "物质代谢的联系",
+      "营养必需物质"
+    ],
+    "explanations": {
+      "A": "错误，虽然三大营养物质能通过三羧酸循环互相转化，但这种转化是有条件的（比如必需氨基酸、必需脂肪酸人体自己造不出来），所以不能偏食。",
+      "B": "错误，糖虽然能变成普通脂肪，但人体无法合成“必需脂肪酸”（如亚油酸、α-亚麻酸），而且脂溶性维生素（A、D、E、K）必须靠脂肪帮助吸收，完全不吃脂质会生病。",
+      "C": "错误，蛋白质不能代替脂质提供必需脂肪酸，而且长期只靠蛋白质供能会产生大量含氮废物，加重肝肾负担。",
+      "D": "正确！脂质能提供人体自己无法合成的必需脂肪酸，也是细胞膜的重要建材、脂溶性维生素的载体，因此是不可或缺的营养必需物质。",
+      "E": "错误，人体细胞可以自己“从头合成”DNA和RNA所需的核苷酸，因此核酸不属于营养必需物质，食物里缺了也没关系。"
+    }
+  },
+  {
+    "id": "A6",
+    "type": "A",
+    "num": "6",
+    "q": "下列代谢过程中，与肝无关的是",
+    "options": {
+      "A": "药物的羟化反应",
+      "B": "尿素合成",
+      "C": "氧化乙酰乙酸",
+      "D": "合成胆汁酸",
+      "E": "游离胆红素变为结合胆红素"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "肝代谢特点",
+      "酮体利用"
+    ],
+    "explanations": {
+      "A": "错误，药物的羟化反应属于肝脏的生物转化（解毒）第一相反应，主要在肝细胞内质网进行。",
+      "B": "错误，尿素合成（把有毒的氨变成无毒尿素）几乎完全在肝脏中进行。",
+      "C": "正确！乙酰乙酸是酮体的主要成分。记住经典口诀：“肝内生酮肝外用”——肝脏虽然是制造酮体的工厂，但它自己缺少把酮体重新激活氧化的酶（琥珀酰CoA转硫酶），所以肝脏自己不能氧化乙酰乙酸，只能送给脑、心肌、骨骼肌等肝外组织用！",
+      "D": "错误，胆固醇转化为胆汁酸（帮助消化脂肪）是肝脏独有的重要代谢途径。",
+      "E": "错误，游离胆红素与葡萄糖醛酸结合变成水溶性的结合胆红素，是在肝脏内完成的解毒排泄步骤。"
+    }
+  },
+  {
+    "id": "A7",
+    "type": "A",
+    "num": "7",
+    "q": "酶的别构调节作用，不会影响",
+    "options": {
+      "A": "酶与底物的亲和力",
+      "B": "酶促反应速度",
+      "C": "酶分子的构象",
+      "D": "酶促反应平衡点",
+      "E": "酶的催化活性"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "别构调节",
+      "酶促反应特点"
+    ],
+    "explanations": {
+      "A": "错误，别构效应剂结合后，正是通过改变酶与底物结合的难易程度（亲和力）来调节反应的。",
+      "B": "错误，别构调节的直接目的就是加快或减慢酶促反应速度。",
+      "C": "错误，“别构”本身就是通过改变酶分子的三维空间构象（形状）来实现调节的。",
+      "D": "正确！所有酶本质上都是催化剂：催化剂只能改变到达终点的“速度”（快慢），永远不能改变化学反应的“平衡点”（终点位置）。别构调节只是调节酶活性，同样不会改变反应平衡点。",
+      "E": "错误，别构激活提高酶的催化活性，别构抑制降低酶的催化活性，都会直接影响酶活性。"
+    }
+  },
+  {
+    "id": "A8",
+    "type": "A",
+    "num": "8",
+    "q": "下列关于关键酶的叙述，错误的是",
+    "options": {
+      "A": "关键酶常位于代谢途径的起始反应",
+      "B": "关键酶在整个代谢途径中活性最高",
+      "C": "关键酶常受激素调节",
+      "D": "关键酶常催化不可逆反应",
+      "E": "很多关键酶是别构酶"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "关键酶",
+      "限速酶"
+    ],
+    "explanations": {
+      "A": "正确表述（不选），关键酶就像流水线的总闸门，常设在途径的起点或分叉路口，从源头控流最省力。",
+      "B": "错误（本题选B）！恰恰相反，关键酶在整个代谢途径中催化活性“最低”、反应速度最慢！就像一条公路上最窄的收费站决定了整条路的通行速度，因此关键酶又叫“限速酶”。",
+      "C": "正确表述（不选），激素要调控某条代谢途径时，最有效的方式就是直接去调控该途径的关键酶。",
+      "D": "正确表述（不选），关键酶催化的往往是单向不可逆反应，这样才能牢牢决定代谢的“方向”。",
+      "E": "正确表述（不选），大多数关键酶都是别构酶，也常接受化学修饰调节，便于快速精准控速。"
+    }
+  },
+  {
+    "id": "A9",
+    "type": "A",
+    "num": "9",
+    "q": "关于酶含量的调节，错误的是",
+    "options": {
+      "A": "酶含量的调节属细胞水平的调节",
+      "B": "底物常可诱导酶的合成",
+      "C": "产物常抑制酶的合成",
+      "D": "是一种快速调节",
+      "E": "激素或药物也可诱导某些酶的合成"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "酶含量调节",
+      "迟缓调节"
+    ],
+    "explanations": {
+      "A": "正确表述（不选），细胞水平的代谢调节主要包括改变“已有酶的活性”和改变“酶蛋白的含量”两大类。",
+      "B": "正确表述（不选），原料（底物）变多了，细胞就会启动基因多造一些处理这种原料的酶，这叫底物诱导。",
+      "C": "正确表述（不选），产物堆够了，就会发信号减少合成该酶，避免浪费，这叫产物阻遏。",
+      "D": "错误（本题选D）！酶含量的调节需要通过基因转录、翻译来重新制造酶蛋白，或者加速降解已有酶蛋白，通常需要数小时甚至数天才能见效，属于“迟缓调节（慢速调节）”，而不是快速调节（快速调节是别构调节和化学修饰）。",
+      "E": "正确表述（不选），例如胰岛素可诱导糖酵解关键酶合成，苯巴比妥等药物可诱导肝药酶合成。"
+    }
+  },
+  {
+    "id": "A10",
+    "type": "A",
+    "num": "10",
+    "q": "关于酶的化学修饰的叙述，错误的是",
+    "options": {
+      "A": "化学修饰可使酶活性发生显著变化",
+      "B": "通常磷酸化能使酶活性增加",
+      "C": "调节效率比别构调节高",
+      "D": "磷酸化修饰不是唯一的化学修饰方式",
+      "E": "化学修饰受激素的调控"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "共价修饰调节",
+      "磷酸化"
+    ],
+    "explanations": {
+      "A": "正确表述（不选），酶分子接上或摘掉一个化学基团（如磷酸基）后，往往在“有活性”和“无活性”两种状态间剧烈切换。",
+      "B": "错误（本题选B）！磷酸化并没有“一定让酶变活跃”的规律！它对不同酶效果相反：比如“糖原磷酸化酶”磷酸化后被激活（分解糖原），而“糖原合酶”磷酸化后反而被抑制（停止存糖原）。这种相反效果正好避免合成和分解同时空转。",
+      "C": "正确表述（不选），化学修饰本身由另一类酶催化，存在“级联放大效应”（一传十、十传百），所以调节效率比别构调节高得多。",
+      "D": "正确表述（不选），除了最常见的磷酸化/去磷酸化，还有乙酰化、甲基化、腺苷酸化、二硫键互变等多种化学修饰方式。",
+      "E": "正确表述（不选），很多激素（如肾上腺素、胰高血糖素、胰岛素）都是通过信号通路启动蛋白激酶或蛋白磷酸酶，从而实现对酶的化学修饰调控。"
+    }
+  },
+  {
+    "id": "A11",
+    "type": "A",
+    "num": "11",
+    "q": "当ATP/ADP值降低时，产生的效应为",
+    "options": {
+      "A": "抑制柠檬酸合酶",
+      "B": "抑制己糖激酶",
+      "C": "抑制丙酮酸激酶",
+      "D": "抑制磷酸果糖激酶",
+      "E": "抑制糖原合酶"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "细胞能量状态调节",
+      "ATP/ADP比值"
+    ],
+    "explanations": {
+      "A": "错误，ATP/ADP降低意味着细胞“电量不足、缺钱花”。柠檬酸合酶是三羧酸循环（核心发电站）的入口酶，缺电时应该被激活加速发电，而不是被抑制。",
+      "B": "错误，己糖激酶负责启动葡萄糖分解，细胞缺电时应该加速烧糖产ATP，不会抑制它。",
+      "C": "错误，丙酮酸激酶是糖酵解最后一步产ATP的关键酶，ATP少、ADP/AMP多时反而会解除ATP对它的抑制、让它加速工作。",
+      "D": "错误，磷酸果糖激酶-1（PFK-1）是糖酵解最重要的限速酶，ATP是它的抑制剂，ADP/AMP是它的激活剂；因此ATP/ADP降低时它会被强力激活。",
+      "E": "正确！糖原合酶负责把葡萄糖存起来合成糖原（这是消耗能量的“存钱”过程）。细胞现在电量告警（ATP/ADP降低），必须立刻暂停存钱（抑制糖原合酶），把葡萄糖省下来去氧化发电！"
+    }
+  },
+  {
+    "id": "A12",
+    "type": "A",
+    "num": "12",
+    "q": "关于别构酶的描述，正确的是",
+    "options": {
+      "A": "只有代谢途径的最终产物能作为别构酶的效应剂",
+      "B": "别构酶必须由两个或两个以上的亚基组成",
+      "C": "别构效应剂能导致别构酶与底物间的亲和力改变",
+      "D": "别构调节的效率比共价修饰调节的效率高",
+      "E": "别构效应剂一般结合在别构酶的活性中心内"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "别构酶",
+      "别构调节"
+    ],
+    "explanations": {
+      "A": "错误，不只有终产物！反应底物本身、中间代谢物、甚至细胞能量信号分子（如ATP、ADP、AMP、柠檬酸）都可以做别构效应剂。",
+      "B": "错误，虽然绝大多数别构酶是多亚基酶，但自然界也存在少数单亚基的别构酶，说“必须”过于绝对。",
+      "C": "正确！别构效应剂与调节部位结合后，引起酶空间构象变化，从而提高（激活）或降低（抑制）酶与底物的亲和力，这是别构调节最核心的作用机制。",
+      "D": "错误，正好说反了！共价修饰调节有酶促级联放大效应，其调节效率高于别构调节。",
+      "E": "错误，别构效应剂结合在活性中心“以外”的别构调节部位，而不是活性中心内。"
+    }
+  },
+  {
+    "id": "A13",
+    "type": "A",
+    "num": "13",
+    "q": "突然受到惊吓时，以下机体的变化出现最早的是",
+    "options": {
+      "A": "血糖升高",
+      "B": "血糖降低",
+      "C": "脂肪动员减少",
+      "D": "蛋白质大量分解",
+      "E": "糖异生作用显著增强"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "应激代谢",
+      "快速调节"
+    ],
+    "explanations": {
+      "A": "正确！突然受惊吓属于急性应激，交感神经瞬间兴奋并释放大量肾上腺素；肾上腺素通过快速化学修饰（磷酸化）立刻激活肝糖原磷酸化酶，在几秒到几分钟内把肝糖原拆成葡萄糖释放入血，让血糖迅速升高，给大脑和肌肉提供应急燃料！",
+      "B": "错误，应激时升血糖激素（肾上腺素、胰高血糖素等）占主导，血糖是迅速升高而不是降低。",
+      "C": "错误，应激时肾上腺素会促进脂肪动员（把脂肪拆成脂肪酸供能），不是减少。",
+      "D": "错误，蛋白质大量分解和糖异生增强主要在持续应激或饥饿稍后阶段才明显凸显，不如肝糖原快速分解升血糖来得快。",
+      "E": "错误，糖异生（用非糖物质重新造糖）涉及多步反应且部分需要增加酶含量，启动速度远慢于现成肝糖原的直接分解。"
+    }
+  },
+  {
+    "id": "A14",
+    "type": "A",
+    "num": "14",
+    "q": "长时间饥饿时，机体的代谢变化错误的是",
+    "options": {
+      "A": "糖异生增强",
+      "B": "酮体生成增加",
+      "C": "脂肪动员增加",
+      "D": "胰岛素分泌增加",
+      "E": "蛋白分解增加"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "饥饿代谢",
+      "激素调节"
+    ],
+    "explanations": {
+      "A": "正确变化（不选），饥饿时肝糖原很快用光，必须靠肝和肾的糖异生来维持基本血糖（供红细胞等使用）。",
+      "B": "正确变化（不选），大量脂肪动员后，肝脏把脂肪酸转化成大量酮体，成为长期饥饿时大脑的主要替代燃料。",
+      "C": "正确变化（不选），没饭吃时身体必须动用脂肪仓库（脂肪动员增强）来供能。",
+      "D": "错误（本题选D）！胰岛素是唯一的“降血糖、促储存”激素，只有在吃饱血糖升高时才分泌增加。长时间饥饿时血糖偏低，胰岛素分泌必然明显减少，而胰高血糖素分泌增加！",
+      "E": "正确变化（不选），与正常饱食状态相比，饥饿时（尤其是短期饥饿及整体饥饿状态下）机体蛋白质分解增加以提供糖异生原料（尽管长期饥饿时蛋白质分解会比短期饥饿相对减少以节省肌肉，但绝非胰岛素增加这种方向性错误）。"
+    }
+  },
+  {
+    "id": "A15",
+    "type": "A",
+    "num": "15",
+    "q": "饥饿时，肾中哪种代谢途径会增加",
+    "options": {
+      "A": "糖原合成",
+      "B": "糖原分解",
+      "C": "糖异生作用",
+      "D": "磷酸戊糖途径",
+      "E": "糖的有氧氧化"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "饥饿代谢",
+      "肾糖异生"
+    ],
+    "explanations": {
+      "A": "错误，饥饿时缺糖，体内各组织都在省糖、造糖，不会加速把糖存成糖原。",
+      "B": "错误，肾脏本身几乎不储存糖原，糖原分解主要是肝脏（补血糖）和肌肉（自用）的事。",
+      "C": "正确！人体只有肝脏和肾脏能进行糖异生并向血液释放葡萄糖。平时糖异生主要靠肝，但到了长期饥饿时，肾脏的糖异生作用会显著增强，甚至能分担近一半的血糖供应任务！",
+      "D": "错误，磷酸戊糖途径主要用于制造合成脂肪/核酸所需的原料，饥饿时合成代谢受抑制，该途径减弱。",
+      "E": "错误，饥饿时为了把宝贵的葡萄糖省给红细胞和大脑，外周组织对糖的有氧氧化会明显降低，改烧脂肪酸或酮体。"
+    }
+  },
+  {
+    "id": "A16",
+    "type": "A",
+    "num": "16",
+    "q": "应激状态下，血中物质改变哪种是错误的",
+    "options": {
+      "A": "游离脂肪酸增加",
+      "B": "葡萄糖增加",
+      "C": "酮体增加",
+      "D": "氨基酸减少",
+      "E": "甘油增多"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "应激代谢",
+      "血中代谢物变化"
+    ],
+    "explanations": {
+      "A": "正确变化（不选），应激时脂肪动员增强，脂肪拆解后向血液释放大量游离脂肪酸。",
+      "B": "正确变化（不选），应激时肝糖原分解和糖异生加强，血糖（葡萄糖）明显升高。",
+      "C": "正确变化（不选），大量游离脂肪酸涌入肝脏氧化，随之导致肝脏生成并释放入血的酮体增多。",
+      "D": "错误（本题选D）！应激状态下，糖皮质激素等促使肌肉等组织的蛋白质分解加强，肌肉向血液释放丙氨酸、谷氨酰胺等氨基酸明显“增多”（运往肝脏做糖异生原料），因此血中氨基酸不是减少而是增加！",
+      "E": "正确变化（不选），脂肪（甘油三酯）动员水解时，会同时生成游离脂肪酸和甘油并释放入血，所以血中甘油也增多。"
+    }
+  },
+  {
+    "id": "A17",
+    "type": "A",
+    "num": "17",
+    "q": "长期饥饿时，大脑的主要能源物质是",
+    "options": {
+      "A": "葡萄糖",
+      "B": "脂肪酸",
+      "C": "酮体",
+      "D": "氨基酸",
+      "E": "糖原"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "长期饥饿",
+      "脑组织代谢",
+      "酮体"
+    ],
+    "explanations": {
+      "A": "错误，平时正常吃饭时大脑几乎全靠葡萄糖供能；但在长期饥饿时葡萄糖极度稀缺，大脑会大幅减少耗糖，把葡萄糖让给只能用糖的红细胞。",
+      "B": "错误，长链脂肪酸因为和血浆白蛋白结合成大分子，穿不过保护大脑的“血脑屏障”，所以大脑几乎不能直接烧脂肪酸。",
+      "C": "正确！酮体是水溶性小分子，能轻松穿过血脑屏障。长期饥饿时血中酮体浓度大幅升高，大脑的氧化利用酮体能力显著增强，酮体可提供大脑所需能量的60%～70%，成为主要能源物质！",
+      "D": "错误，氨基酸不是大脑的主要能源物质，长期饥饿时身体还会刻意减少蛋白质/氨基酸分解以保命。",
+      "E": "错误，大脑几乎没有糖原储备。"
+    }
+  },
+  {
+    "id": "A18",
+    "type": "A",
+    "num": "18",
+    "q": "饥饿时，肝的哪条代谢途径加快",
+    "options": {
+      "A": "糖酵解",
+      "B": "磷酸戊糖途径",
+      "C": "糖的有氧氧化",
+      "D": "脂肪酸β氧化",
+      "E": "胆固醇合成"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "饥饿代谢",
+      "肝代谢"
+    ],
+    "explanations": {
+      "A": "错误，饥饿时肝脏的任务是“造糖”（糖异生）去补血糖，而不是“烧糖”（糖酵解）。",
+      "B": "错误，磷酸戊糖途径主要为合成脂肪等提供还原力（NADPH），饥饿时不合成脂肪，该途径减弱。",
+      "C": "错误，饥饿时肝脏节省葡萄糖，自身能源转而依赖脂肪酸氧化，糖的有氧氧化减弱。",
+      "D": "正确！饥饿时脂肪组织动员释放大量游离脂肪酸进入肝脏，肝脏加速进行“脂肪酸β氧化”，一方面给自己和糖异生提供能量（ATP），另一方面把多余的乙酰CoA合成酮体送给大脑和肌肉！",
+      "E": "错误，胆固醇合成是耗能的合成代谢，饥饿时（胰岛素降、胰高血糖素升）HMG-CoA还原酶被抑制，胆固醇合成减少。"
+    }
+  },
+  {
+    "id": "A19",
+    "type": "A",
+    "num": "19",
+    "q": "使糖异生增强，糖酵解减弱的主要因素为",
+    "options": {
+      "A": "果糖-2,6-双磷酸浓度降低",
+      "B": "柠檬酸浓度降低",
+      "C": "ATP/ADP值增加",
+      "D": "ATP/ADP值降低",
+      "E": "乙酰CoA浓度降低"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "糖酵解与糖异生协同调节",
+      "果糖-2,6-双磷酸"
+    ],
+    "explanations": {
+      "A": "正确！高频重点：果糖-2,6-双磷酸（F-2,6-BP）是肝脏调节糖酵解和糖异生方向的“最强双向总开关”——它强力激活糖酵解的PFK-1，同时强力抑制糖异生的果糖二磷酸酶-1。当它浓度降低时（如胰高血糖素升高时），糖酵解立刻刹车、糖异生立刻开足马力！",
+      "B": "错误，柠檬酸本身抑制糖酵解、促进糖异生；如果柠檬酸浓度“降低”，反而会解除抑制，使糖酵解增强。",
+      "C": "错误，ATP/ADP增加确实倾向抑制糖酵解，但在生理调节（尤其是激素调控肝脏糖代谢方向）中，最主要、最强的协同调控因子是果糖-2,6-双磷酸。",
+      "D": "错误，ATP/ADP值降低表示细胞缺电，会强力促进糖酵解产能量，而抑制耗能的糖异生，方向完全相反。",
+      "E": "错误，乙酰CoA是糖异生关键酶（丙酮酸羧化酶）的必需激活剂；乙酰CoA浓度降低反而会削弱糖异生。"
+    }
+  },
+  {
+    "id": "A20",
+    "type": "A",
+    "num": "20",
+    "q": "★作用于细胞内受体的激素是",
+    "options": {
+      "A": "类固醇激素",
+      "B": "儿茶酚胺类激素",
+      "C": "生长因子",
+      "D": "肽类激素",
+      "E": "蛋白类激素"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "激素受体",
+      "细胞内受体"
+    ],
+    "explanations": {
+      "A": "正确！高频必考点：细胞膜本质上是一层“油膜”（脂质双分子层）。类固醇激素（如糖皮质激素、性激素、醛固酮等）本身是脂溶性的（亲油），可以直接穿墙钻进细胞里面，找到“细胞内受体（胞质或核受体）”并直接调控基因表达！另外甲状腺素也是作用于细胞内受体。",
+      "B": "错误，儿茶酚胺类激素（如肾上腺素、去甲肾上腺素）是水溶性分子，穿不过油性的细胞膜，只能按细胞膜表面的“门铃”（膜受体）。",
+      "C": "错误，生长因子（如EGF、PDGF等）属于多肽/蛋白质大分子，作用于细胞膜表面的受体（如酪氨酸激酶受体）。",
+      "D": "错误，肽类激素（如胰高血糖素、抗利尿激素）是水溶性的，不能自由穿膜，作用于细胞膜受体。",
+      "E": "错误，蛋白类激素（如胰岛素、生长激素）分子大且亲水，必须结合在细胞膜表面受体上传递信号。"
+    }
+  },
+  {
+    "id": "A21",
+    "type": "A",
+    "num": "21",
+    "q": "磷酸二羟丙酮是哪两种物质代谢途径之间的交叉点",
+    "options": {
+      "A": "糖-氨基酸",
+      "B": "糖-脂肪酸",
+      "C": "糖-胆固醇",
+      "D": "糖-核酸",
+      "E": "糖-甘油"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "物质代谢交叉点",
+      "糖与脂代谢联系"
+    ],
+    "explanations": {
+      "A": "错误，糖与氨基酸代谢的典型交叉点是丙酮酸、α-酮戊二酸、草酰乙酸等α-酮酸。",
+      "B": "错误，糖与脂肪酸（长链碳骨架）代谢的核心交叉点是“乙酰CoA”。",
+      "C": "错误，糖与胆固醇合成的共同桥梁也是“乙酰CoA”。",
+      "D": "错误，糖与核酸代谢的交叉点是磷酸戊糖途径产生的“5-磷酸核糖（PRPP）”。",
+      "E": "正确！糖酵解中间产物“磷酸二羟丙酮（DHAP）”还原一步就变成“3-磷酸甘油”（合成脂肪所需的甘油骨架）；反过来，脂肪分解出来的甘油也能磷酸化再氧化变回磷酸二羟丙酮去进行糖异生。所以它是“糖-甘油”双向互变的精准交叉点！"
+    }
+  },
+  {
+    "id": "A2_1",
+    "type": "A",
+    "num": "A2-1",
+    "q": "2012年5月20日，16名重庆旅客在穿越黔江区灰千梁子原始森林至湖北省坪坝营的途中，不慎迷路被困灰千梁子原始森林。黔江区与湖北省咸丰县紧急组成搜救组，前往事发地展开救援，最终成功救出被困人员。在被救人员中，有人已经长达19h未进食，其体内发生的反应错误的是",
+    "options": {
+      "A": "胰岛素分泌减少",
+      "B": "胰高血糖素分泌增加",
+      "C": "脂肪动员加强",
+      "D": "肌肉蛋白质分解减少",
+      "E": "糖异生作用增加"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "空腹与短期饥饿代谢",
+      "蛋白质分解"
+    ],
+    "explanations": {
+      "A": "正确变化（不选），19小时未进食（超过餐后12h空腹，进入短期饥饿阶段），血糖趋于下降，胰岛素分泌减少。",
+      "B": "正确变化（不选），血糖偏低刺激胰岛α细胞分泌更多胰高血糖素，启动升血糖和动员能源的应急机制。",
+      "C": "正确变化（不选），胰高血糖素升高、胰岛素降低，激活脂肪酶使脂肪动员加强，提供脂肪酸供能。",
+      "D": "错误（本题选D）！19小时未进食时，肝糖原已基本耗尽，身体必须依靠肝脏“糖异生”来维持血糖；此时肌肉蛋白质分解是“加强”（而不是减少），以便释放丙氨酸等氨基酸运到肝脏做糖异生原料！",
+      "E": "正确变化（不选），肝糖原耗竭后，肝糖异生作用明显增强以维持血糖稳定。"
+    }
+  },
+  {
+    "id": "A2_2",
+    "type": "A",
+    "num": "A2-2",
+    "q": "2018年6月23日，泰国少年足球队12名队员和一名教练被困当地“睡美人洞”。由于他们在入洞前吃了东西，所以没有带任何食物入洞，受困期间只能靠从钟乳石滴下的雨水充饥。最终经过各方面的努力，首批4名少年在7月8日获救。下列关于这4名少年机体组织代谢改变的说法，错误的是",
+    "options": {
+      "A": "脑组织以葡萄糖为主要能源物质",
+      "B": "脂肪动员加强",
+      "C": "肌肉组织以脂肪酸为主要能源物质",
+      "D": "肾糖异生作用显著增强",
+      "E": "血中酮体含量显著增加"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "长期饥饿代谢",
+      "酮体供能"
+    ],
+    "explanations": {
+      "A": "错误（本题选A）！6月23日到7月8日长达15天未进食，属于典型的“长期饥饿”。此时身体为了保住肌肉蛋白质和给红细胞省糖，大脑已经发生代谢适应，转而以“酮体”作为主要能源物质，不再以葡萄糖为主要燃料！",
+      "B": "正确变化（不选），长期饥饿时脂肪是体内最大的能量仓库，脂肪动员持续强烈加强。",
+      "C": "正确变化（不选），长期饥饿时肌肉几乎不再烧糖，主要靠氧化脂肪酸供能。",
+      "D": "正确变化（不选），长期饥饿时不仅肝糖异生进行，肾脏的糖异生作用也会显著增强（与肝几乎平分秋色），同时还能帮助中和酮体产生的酸性物质。",
+      "E": "正确变化（不选），大量脂肪酸进入肝脏氧化生成酮体，使血中酮体浓度比平时升高数十倍甚至上百倍。"
+    }
+  },
+  {
+    "id": "A2_3",
+    "type": "A",
+    "num": "A2-3",
+    "q": "对于一个70kg的人来说，下列哪个时间里酮体提供了大脑所需能量的主要部分",
+    "options": {
+      "A": "规律饮食",
+      "B": "禁食过夜",
+      "C": "禁食2天",
+      "D": "禁食4周",
+      "E": "禁食5个月"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "长期饥饿",
+      "脑组织酮体利用"
+    ],
+    "explanations": {
+      "A": "错误，规律饮食时血糖充足，大脑几乎100%依靠葡萄糖供能，酮体微乎其微。",
+      "B": "错误，禁食过夜（约12小时）只是普通空腹，此时靠肝糖原分解和初期糖异生维持血糖，大脑仍主要用葡萄糖。",
+      "C": "错误，禁食2天属于“短期饥饿”初期，酮体刚开始升高，大脑刚开始尝试利用少量酮体，此时主要燃料仍以葡萄糖为主。",
+      "D": "正确！禁食4周（约1个月）属于典型的长期饥饿：一个70kg成年人储存的脂肪足以支撑数周，此时血中酮体浓度达到高峰，可供应大脑所需能量的约60%～70%（主要部分）！",
+      "E": "错误，普通70kg成年人的脂肪储备远远撑不到5个月完全禁食（一般完全断食1～2个月就会因衰竭危及生命）。"
+    }
+  },
+  {
+    "id": "A2_4",
+    "type": "A",
+    "num": "A2-4",
+    "q": "胰岛素瘤是一种罕见的神经内分泌肿瘤，其细胞主要来源于胰腺B细胞。下列哪一项逻辑上符合胰岛素瘤的特征",
+    "options": {
+      "A": "患者体重减轻",
+      "B": "患者体内蛋白质分解加强",
+      "C": "患者经常出现低血糖表现",
+      "D": "患者体内的胰岛素水平降低",
+      "E": "患者体内肝糖原分解加强"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "胰岛素作用",
+      "胰岛素瘤"
+    ],
+    "explanations": {
+      "A": "错误，胰岛素是促进合成与储存（长胖）的激素，且患者常因反复低血糖不得不频繁进食，所以体重往往增加而不是减轻。",
+      "B": "错误，胰岛素促进蛋白质合成、抑制蛋白质分解，因此胰岛素过多不会导致蛋白质分解加强。",
+      "C": "正确！胰腺B细胞（胰岛β细胞）是专门分泌胰岛素的细胞。胰岛素瘤会不受控制地狂分泌大量胰岛素，把血液里的葡萄糖拼命赶进细胞里储存或消耗掉，同时锁死肝糖原分解，导致患者经常出现头晕、出冷汗、昏迷等“低血糖”表现！",
+      "D": "错误，胰岛素瘤自主分泌过多胰岛素，患者体内胰岛素水平是异常升高的。",
+      "E": "错误，胰岛素会强力抑制肝糖原分解、促进肝糖原合成，所以肝糖原分解是被压制的。"
+    }
+  },
+  {
+    "id": "A2_5",
+    "type": "A",
+    "num": "A2-5",
+    "q": "青年女性，因出汗、心慌、颤抖、面色苍白来院急诊，自述早上由于起床晚怕迟到未吃早餐，午餐因为减肥没有吃，傍晚朋友相约打羽毛球，运动后即出现上述症状。实验室检查：血糖2.75mmol/L，该患者出现低血糖的生化基础是",
+    "options": {
+      "A": "肝糖异生作用减弱",
+      "B": "肾糖异生作用减弱",
+      "C": "肌组织脂肪酸氧化减弱",
+      "D": "肌组织糖酵解加强",
+      "E": "组织蛋白质分解减弱"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "运动与低血糖",
+      "肌组织糖酵解"
+    ],
+    "explanations": {
+      "A": "错误，早午未进食时血糖趋低、胰高血糖素升高，健康人体的肝糖异生其实是代偿性“增强”的，只是造糖速度赶不上运动消耗速度。",
+      "B": "错误，同理，空腹/饥饿状态下肾糖异生不会减弱。",
+      "C": "错误，空腹加运动时脂肪动员增强，肌肉脂肪酸氧化也是加强的。",
+      "D": "正确！该女性一天没吃饭，肝糖原早已耗竭；傍晚打羽毛球属于较高强度运动，骨骼肌收缩时糖酵解（无氧/快速耗糖）急剧加强，在短时间内把血液里本就捉襟见肘的葡萄糖迅速抽干，血糖跌破2.8mmol/L（2.75mmol/L），引发交感神经兴奋症状（出汗、心慌、手抖）！",
+      "E": "错误，一天未进食加运动时，为了给糖异生凑原料，组织蛋白质分解不会减弱。"
+    }
+  },
+  {
+    "id": "A2_6",
+    "type": "A",
+    "num": "A2-6",
+    "q": "进食高脂膳食后，关于食物中的脂肪代谢，下列哪一项是正确的",
+    "options": {
+      "A": "大部分游离脂肪酸储存在磷脂中",
+      "B": "在小肠内甘油三酯被组装成LDL形式",
+      "C": "LPL被胰岛素下调",
+      "D": "在肝中甘油三酯被组装成VLDL形式",
+      "E": "以上说法均正确"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "高脂膳食代谢",
+      "脂蛋白运输"
+    ],
+    "explanations": {
+      "A": "错误，人体储存多余脂肪的主要形式是脂肪组织中的“甘油三酯”（中性脂肪），而不是磷脂（磷脂主要用于构成细胞膜）。",
+      "B": "错误，小肠黏膜细胞吸收外源性甘油三酯后，将其组装成“乳糜微粒（CM）”送入淋巴和血液，而不是LDL（低密度脂蛋白）。",
+      "C": "错误，脂蛋白脂肪酶（LPL）负责把血液脂蛋白里的甘油三酯拆解送进脂肪组织储存；胰岛素是促储存激素，因此会“上调（激活）”脂肪组织的LPL，而不是下调。",
+      "D": "正确！进食高脂膳食后，外源脂肪经CM运送，而肝脏合成或重组的“内源性甘油三酯”则是被组装成“极低密度脂蛋白（VLDL）”分泌入血，运往脂肪和肌肉等组织利用或储存！",
+      "E": "错误，A、B、C均错误，仅D正确。"
+    }
+  },
+  {
+    "id": "A2_7",
+    "type": "A",
+    "num": "A2-7",
+    "q": "在肌组织剧烈运动下，下列叙述哪一项是正确的",
+    "options": {
+      "A": "仅消耗血液葡萄糖供能",
+      "B": "停止糖有氧氧化供能",
+      "C": "糖无氧氧化供能明显增加",
+      "D": "加速肌糖原合成",
+      "E": "磷酸肌酸含量增加"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "肌肉剧烈运动代谢",
+      "糖无氧氧化"
+    ],
+    "explanations": {
+      "A": "错误，剧烈运动时肌肉首先大量动用自身储存的“肌糖原”，同时也会摄取血糖并利用磷酸肌酸，绝不只是消耗血糖。",
+      "B": "错误，只要还有氧气供应，糖的有氧氧化依然在全力运转，并没有“停止”，只是氧气供应跟不上暴增的能量需求。",
+      "C": "正确！剧烈运动时肌肉耗能瞬间飙升、局部相对缺氧，虽然糖有氧氧化产能多但速度偏慢且受氧气限制，因此肌肉会大幅加速“糖无氧氧化（糖酵解）”来快速抢发ATP，同时产生大量乳酸（运动后肌肉酸胀的原因之一）！",
+      "D": "错误，剧烈运动时是疯狂“分解”肌糖原供能，绝不会加速合成肌糖原。",
+      "E": "错误，磷酸肌酸是肌肉里的“超级快充应急电池”，剧烈运动头几秒就会被迅速消耗掉来再生ATP，含量应明显减少而非增加。"
+    }
+  },
+  {
+    "id": "A2_8",
+    "type": "A",
+    "num": "A2-8",
+    "q": "患者男性，48岁，实验室检查结果：血糖12mmol/L；游离脂肪酸2.0mmol/L（正常值0.5～0.7mmol/L）；酮体10mmol/L（正常值：0.02～0.2mmol/L）。该结果提示这名受试者为",
+    "options": {
+      "A": "已经饥饿4天者",
+      "B": "已经饥饿1个月者",
+      "C": "未控制的糖尿病患者",
+      "D": "空腹8～10h的健康人",
+      "E": "进食后2h的健康人"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "糖尿病代谢紊乱",
+      "高血糖与酮症"
+    ],
+    "explanations": {
+      "A": "错误，饥饿4天者虽然游离脂肪酸和酮体会升高，但血糖一定是正常偏低或偏低（约3.5～4.5mmol/L），绝不会高达12mmol/L！",
+      "B": "错误，饥饿1个月者酮体虽高，但血糖同样偏低，不会出现12mmol/L的高血糖。",
+      "C": "正确！抓住“高血糖（12mmol/L，正常空腹3.9～6.1）+ 高游离脂肪酸 + 极高酮体（10mmol/L，高出正常50倍）”这个典型组合：未控制的糖尿病患者由于胰岛素严重缺乏或失效，血液里堆满葡萄糖却进不了细胞（高血糖），细胞以为闹饥荒而疯狂动员脂肪（游离脂肪酸飙升）并在肝脏产生海量酮体（糖尿病酮症酸中毒倾向）！",
+      "D": "错误，空腹8～10小时的健康人血糖、游离脂肪酸和酮体都应在正常参考范围内。",
+      "E": "错误，进食后2小时的健康人血糖应小于7.8mmol/L，且胰岛素升高会抑制脂肪动员，游离脂肪酸和酮体都很低。"
+    }
+  },
+  {
+    "id": "A2_9",
+    "type": "A",
+    "num": "A2-9",
+    "q": "普兰林肽（pramlintide）是一种用于降低餐后血糖的胰淀素替代物。胰淀素（amylin）是胰腺B细胞分泌的一种肽类激素，也称胰岛淀粉样多肽，当餐后血糖水平升高时，能抑制胰高血糖素的分泌。服用这种药物后，机体组织的代谢改变正确的是",
+    "options": {
+      "A": "激素敏感性脂肪酶活性升高",
+      "B": "糖原磷酸化酶活性升高",
+      "C": "肌细胞对葡萄糖的摄取加强",
+      "D": "丙酮酸脱氢酶复合体活性降低",
+      "E": "糖原合酶活性降低"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "激素调节",
+      "胰高血糖素与胰岛素拮抗"
+    ],
+    "explanations": {
+      "A": "错误，激素敏感性脂肪酶（HSL）是被胰高血糖素激活来拆解脂肪的。药物抑制了胰高血糖素，相当于胰岛素作用相对占优，HSL活性应该降低。",
+      "B": "错误，糖原磷酸化酶负责分解糖原升血糖，受胰高血糖素激活；胰高血糖素被抑制后，它的活性降低。",
+      "C": "正确！逻辑推理非常清晰：普兰林肽抑制了升血糖的“胰高血糖素”，使体内“胰岛素/胰高血糖素”比值相对升高，整体代谢向“降血糖、促利用、促储存”方向倾斜——因此肌细胞对葡萄糖的摄取和利用加强！",
+      "D": "错误，丙酮酸脱氢酶复合体负责把糖酵解产物送进线粒体彻底氧化烧掉；胰岛素占优时会激活它（活性升高），加速耗糖降血糖。",
+      "E": "错误，糖原合酶负责把血糖存成糖原；胰岛素占优时会激活它（活性升高），而不是降低。"
+    }
+  },
+  {
+    "id": "A2_10",
+    "type": "A",
+    "num": "A2-10",
+    "q": "2型糖尿病伴肥胖的患者，临床上首选的降糖药物为二甲双胍。下列哪一项在逻辑上符合二甲双胍在肌肉中的作用",
+    "options": {
+      "A": "减少循环中的葡萄糖摄取",
+      "B": "加强脂肪酸氧化",
+      "C": "减少脂肪酸氧化",
+      "D": "刺激葡萄糖的释放",
+      "E": "增强糖异生作用"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "2型糖尿病",
+      "二甲双胍机制",
+      "AMPK"
+    ],
+    "explanations": {
+      "A": "错误，二甲双胍是降糖药，在肌肉里是“增加”（而非减少）对血液中葡萄糖的摄取和利用，从而把血糖降下来。",
+      "B": "正确！二甲双胍的核心作用机制之一是激活细胞能量感受器AMPK（相当于模拟运动/低能量信号）：在肌肉中，它既促进葡萄糖摄取，又抑制乙酰CoA羧化酶、解除对脂肪氧化的刹车，从而“加强脂肪酸氧化”，减少脂质堆积并改善胰岛素抵抗（也有助于肥胖患者控体重）！",
+      "C": "错误，与二甲双胍激活AMPK促进耗能代谢的作用正好相反。",
+      "D": "错误，肌肉本身缺乏葡萄糖-6-磷酸酶，不能向血液释放游离葡萄糖；且降糖药也不会刺激葡萄糖释放入血。",
+      "E": "错误，二甲双胍在肝脏中是强力“抑制”糖异生来降空腹血糖的，且肌肉本身也不承担向血液供糖的糖异生任务。"
+    }
+  },
+  {
+    "id": "A2_11",
+    "type": "A",
+    "num": "A2-11",
+    "q": "1型糖尿病和2型糖尿病的主要区别在于",
+    "options": {
+      "A": "体重",
+      "B": "产生胰岛素的能力",
+      "C": "血浆低密度脂蛋白水平",
+      "D": "血糖水平",
+      "E": "血清甘油三酯水平"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "糖尿病分型",
+      "1型与2型糖尿病"
+    ],
+    "explanations": {
+      "A": "错误，虽然1型多偏瘦、2型多偏胖，但存在瘦型2型糖尿病和超重1型糖尿病，体重只是临床常见特点，不是两者的本质区别。",
+      "B": "正确！最根本的病理生理区别在于“胰岛β细胞产生胰岛素的能力”：1型糖尿病是胰岛β细胞被自身免疫破坏，导致胰岛素“绝对缺乏”（几乎造不出来，必须终身打胰岛素）；2型糖尿病早期主要是身体对胰岛素不敏感（胰岛素抵抗），胰岛还能产生胰岛素（甚至代偿性偏高），只是相对不足！",
+      "C": "错误，血浆LDL水平在两型糖尿病中都可能异常，不能作为区分两型的主要依据。",
+      "D": "错误，两型糖尿病的核心表现都是血糖升高，单看血糖高低无法区分1型还是2型。",
+      "E": "错误，血清甘油三酯升高在控制不佳的1型和2型糖尿病中均可出现，不是主要分型依据。"
+    }
+  },
+  {
+    "id": "A2_12",
+    "type": "A",
+    "num": "A2-12",
+    "q": "2型糖尿病患者，其空腹血糖和糖化血红蛋白（HbA1c）水平控制良好但午餐和晚餐餐后1h血糖水平升高明显。他的日常饮食为肉类、土豆、西兰花、牛奶和减肥饮料。这些食物中，哪种对他餐后1h血糖水平升高明显负主要责任",
+    "options": {
+      "A": "肉",
+      "B": "土豆",
+      "C": "西兰花",
+      "D": "牛奶",
+      "E": "减肥饮料"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "糖代谢与饮食",
+      "餐后血糖"
+    ],
+    "explanations": {
+      "A": "错误，肉类主要含蛋白质和脂肪，几乎不含碳水化合物，对餐后1小时血糖快速飙升影响很小。",
+      "B": "正确！土豆富含大量“淀粉”（多糖），煮熟后淀粉极易被消化道淀粉酶迅速水解成海量葡萄糖并快速吸收入血（高升糖指数食物），因此是导致餐后1小时血糖明显冲高的头号元凶！",
+      "C": "错误，西兰花富含膳食纤维，可消化碳水化合物极少，反而有助于延缓餐后血糖上升。",
+      "D": "错误，牛奶虽然含有少量乳糖，但同时富含蛋白质和脂肪，升糖指数很低，不会引起餐后1小时血糖骤升。",
+      "E": "错误，减肥饮料（无糖饮料）通常使用人工甜味剂，不含或几乎不含可吸收的葡萄糖/蔗糖，不会明显推高餐后血糖。"
+    }
+  },
+  {
+    "id": "B1",
+    "type": "A",
+    "subType": "B",
+    "num": "B1",
+    "groupLabel": "B型题（1～3题共用备选答案：A. 酮体生成  B. 尿素合成  C. 糖原合成  D. 糖异生  E. 脂肪酸的利用）",
+    "q": "下列哪种代谢途径只在线粒体进行",
+    "options": {
+      "A": "酮体生成",
+      "B": "尿素合成",
+      "C": "糖原合成",
+      "D": "糖异生",
+      "E": "脂肪酸的利用"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "代谢途径亚细胞定位",
+      "酮体生成"
+    ],
+    "explanations": {
+      "A": "正确！酮体生成（把脂肪酸β氧化产生的乙酰CoA组装成乙酰乙酸、β-羟丁酸和丙酮）的全部关键酶都在肝细胞的“线粒体”内，因此只在线粒体进行。",
+      "B": "错误，尿素合成（鸟氨酸循环）跨越线粒体和细胞质溶胶两个场所共同完成。",
+      "C": "错误，糖原合成全部在细胞质溶胶中进行。",
+      "D": "错误，糖异生（如丙酮酸先入线粒体变草酰乙酸，再出到胞质合成葡萄糖）由线粒体和细胞质溶胶共同完成，且可在肝和肾进行。",
+      "E": "错误，脂肪酸的利用（氧化分解）需先在细胞质溶胶中活化成脂酰CoA，再运进线粒体进行β氧化，并非只在线粒体。"
+    }
+  },
+  {
+    "id": "B2",
+    "type": "A",
+    "subType": "B",
+    "num": "B2",
+    "groupLabel": "B型题（1～3题共用备选答案：A. 酮体生成  B. 尿素合成  C. 糖原合成  D. 糖异生  E. 脂肪酸的利用）",
+    "q": "下列哪种代谢途径只在细胞质溶胶进行",
+    "options": {
+      "A": "酮体生成",
+      "B": "尿素合成",
+      "C": "糖原合成",
+      "D": "糖异生",
+      "E": "脂肪酸的利用"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "代谢途径亚细胞定位",
+      "糖原合成"
+    ],
+    "explanations": {
+      "A": "错误，酮体生成只在线粒体进行。",
+      "B": "错误，尿素合成在线粒体和细胞质溶胶共同完成。",
+      "C": "正确！糖原合成（把葡萄糖一步步串成糖原大树储存起来）以及糖酵解、磷酸戊糖途径、脂肪酸合成等，都是完全在“细胞质溶胶”中进行的。",
+      "D": "错误，糖异生需要线粒体和细胞质溶胶共同配合完成。",
+      "E": "错误，脂肪酸利用的β氧化核心阶段发生在线粒体中。"
+    }
+  },
+  {
+    "id": "B3",
+    "type": "A",
+    "subType": "B",
+    "num": "B3",
+    "groupLabel": "B型题（1～3题共用备选答案：A. 酮体生成  B. 尿素合成  C. 糖原合成  D. 糖异生  E. 脂肪酸的利用）",
+    "q": "下列哪种代谢途径只在肝细胞的细胞质溶胶和线粒体共同完成",
+    "options": {
+      "A": "酮体生成",
+      "B": "尿素合成",
+      "C": "糖原合成",
+      "D": "糖异生",
+      "E": "脂肪酸的利用"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "代谢途径亚细胞定位",
+      "尿素合成"
+    ],
+    "explanations": {
+      "A": "错误，酮体生成虽然也只在肝细胞发生，但它“只在线粒体”内进行，不涉及细胞质溶胶。",
+      "B": "正确！注意题干的两个限定词：“只在肝细胞”+“细胞质溶胶和线粒体共同完成”！尿素合成（鸟氨酸循环）前两步（合成氨甲酰磷酸和瓜氨酸）在肝线粒体，后几步在肝细胞质溶胶，且几乎只在肝细胞中进行，完美匹配！",
+      "C": "错误，糖原合成只在细胞质溶胶进行，且肝和肌肉都能进行。",
+      "D": "错误，糖异生虽然也是胞质和线粒体共同完成，但它不仅在肝细胞，在“肾”细胞也能进行，不符合“只在肝细胞”的限定！",
+      "E": "错误，脂肪酸的利用在心肌、骨骼肌、肝、肾等多种组织细胞均可进行，不只在肝细胞。"
+    }
+  },
+  {
+    "id": "B4",
+    "type": "A",
+    "subType": "B",
+    "num": "B4",
+    "groupLabel": "B型题（4～6题共用备选答案：A. 肝糖原  B. 酮体  C. 氨基酸  D. 甘油  E. 脂肪酸）",
+    "q": "空腹初期，血糖主要来自",
+    "options": {
+      "A": "肝糖原",
+      "B": "酮体",
+      "C": "氨基酸",
+      "D": "甘油",
+      "E": "脂肪酸"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "空腹代谢",
+      "肝糖原分解"
+    ],
+    "explanations": {
+      "A": "正确！刚吃完饭消化完进入空腹初期时，肝脏这个“应急粮仓”里存满的“肝糖原”会率先分解，直接释放葡萄糖入血来维持血糖稳定（通常可撑12～24小时）。",
+      "B": "错误，酮体不能转化为葡萄糖，只能作为替代燃料帮大脑和肌肉省糖。",
+      "C": "错误，氨基酸是肝糖原快耗尽后（短期饥饿时）糖异生的主要原料，不是空腹初期血糖的最主要来源。",
+      "D": "错误，甘油是长期饥饿时肝糖异生的主要原料，空腹初期占比很小。",
+      "E": "错误，人体内绝大多数偶数碳脂肪酸分解产生的乙酰CoA不能净转化为葡萄糖。"
+    }
+  },
+  {
+    "id": "B5",
+    "type": "A",
+    "subType": "B",
+    "num": "B5",
+    "groupLabel": "B型题（4～6题共用备选答案：A. 肝糖原  B. 酮体  C. 氨基酸  D. 甘油  E. 脂肪酸）",
+    "q": "短期饥饿时，糖异生的主要原料",
+    "options": {
+      "A": "肝糖原",
+      "B": "酮体",
+      "C": "氨基酸",
+      "D": "甘油",
+      "E": "脂肪酸"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "短期饥饿",
+      "糖异生原料"
+    ],
+    "explanations": {
+      "A": "错误，肝糖原分解直接生成葡萄糖，不属于糖异生，且短期饥饿时肝糖原已基本耗竭。",
+      "B": "错误，酮体不能用来进行糖异生。",
+      "C": "正确！短期饥饿（约1～3天）时，肝糖原已耗空，为了维持血糖，肌肉蛋白质分解加强，释放大量生糖氨基酸（尤其是丙氨酸）运到肝脏，成为此时糖异生的最主要原料！（对比：到了长期饥饿时，为了保住肌肉，蛋白质分解减少，肝糖异生的主要原料会切换为脂肪动员释放的甘油。）",
+      "D": "错误，甘油也是糖异生原料，但它在“长期饥饿”时才成为肝糖异生的主要原料。",
+      "E": "错误，脂肪酸（偶数碳）不能在人体内净转化为葡萄糖。"
+    }
+  },
+  {
+    "id": "B6",
+    "type": "A",
+    "subType": "B",
+    "num": "B6",
+    "groupLabel": "B型题（4～6题共用备选答案：A. 肝糖原  B. 酮体  C. 氨基酸  D. 甘油  E. 脂肪酸）",
+    "q": "长期饥饿时，肌组织的主要能源物质",
+    "options": {
+      "A": "肝糖原",
+      "B": "酮体",
+      "C": "氨基酸",
+      "D": "甘油",
+      "E": "脂肪酸"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "长期饥饿",
+      "肌组织能源"
+    ],
+    "explanations": {
+      "A": "错误，肝糖原在长期饥饿时早就耗光了，且肝糖原是维持血糖的，不是肌组织长期燃料。",
+      "B": "错误，长期饥饿时酮体主要省给不能烧脂肪酸的“大脑”用，肌肉则主要直接烧脂肪酸。",
+      "C": "错误，长期饥饿时身体会尽量减少肌肉蛋白质和氨基酸的分解以保命，不会拿氨基酸当肌肉主要燃料。",
+      "D": "错误，甘油主要运往肝脏用于糖异生，不是肌组织的主要能源。",
+      "E": "正确！长期饥饿时，脂肪动员释放大量游离“脂肪酸”，肌组织拥有丰富的线粒体，可以直接高效地氧化脂肪酸来供能，从而把宝贵的葡萄糖让给红细胞、把酮体让给大脑！"
+    }
+  },
+  {
+    "id": "X1",
+    "type": "X",
+    "num": "X1",
+    "q": "作用于膜受体的激素有",
+    "options": {
+      "A": "肾上腺素",
+      "B": "甲状腺素",
+      "C": "生长激素",
+      "D": "胰岛素",
+      "E": "胰高血糖素"
+    },
+    "ans": [
+      "A",
+      "C",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "激素受体",
+      "膜受体激素"
+    ],
+    "explanations": {
+      "A": "正确！肾上腺素属于儿茶酚胺类水溶性激素，不能自由穿过细胞膜，作用于细胞膜上的肾上腺素能受体（G蛋白偶联受体）。",
+      "B": "错误，甲状腺素是氨基酸衍生物中的特例，脂溶性较强，可以进入细胞内，直接与“细胞核内受体”结合调控基因转录（记忆口诀：胞内受体找“类固醇 + 甲状腺素”）。",
+      "C": "正确！生长激素是蛋白质类大分子激素，作用于细胞膜表面的细胞因子类受体。",
+      "D": "正确！胰岛素是蛋白质类激素，作用于细胞膜表面的受体酪氨酸激酶（胰岛素受体）。",
+      "E": "正确！胰高血糖素是多肽类激素，作用于细胞膜表面的G蛋白偶联受体，通过cAMP-PKA通路发挥作用。"
+    }
+  }
+];
+
+const BLANKS = [];
+
+const TERMS = [
+  {
+    "t": "快速调节",
+    "a": "通过改变酶的分子结构，进而改变细胞已有酶的活性来调节酶促反应速度，该类调节较快，故称为快速调节，包括别构调节、化学修饰以及酶原激活。"
+  },
+  {
+    "t": "迟缓调节",
+    "a": "通过调节细胞内酶蛋白分子的合成或降解以改变细胞内酶的含量来调节酶促反应速度，一般需数小时或数天才能实现，因此称为迟缓调节或慢速调节。"
+  },
+  {
+    "t": "应激",
+    "a": "指人们受到一些特殊的刺激，如创伤、中毒、感染以及情绪剧烈变化等所作出的一系列反应的“紧张状态”。"
+  },
+  {
+    "t": "代谢综合征",
+    "a": "是多种代谢成分异常积聚发生在某一个机体的异常病理生理现象，这些异常现象包括：糖尿病或糖调节异常、高血压、血脂紊乱、全身或腹部肥胖、脂肪肝、高胰岛素血症伴胰岛素抵抗、微量白蛋白尿、高纤溶酶原激活抑制物、高尿酸血症等。"
+  }
+];
+
+const ESSAYS = [
+  {
+    "q": "简述物质代谢的特点。",
+    "a": "①整体性：体内各种物质的代谢不是彼此孤立的，而是同时进行的，彼此相互联系、相互转变、相互依存，构成统一的整体；\n②代谢调节：机体通过调节机制调节物质代谢的强度、方向和速度以适应内外环境的改变；\n③各组织、器官物质代谢各具特色；\n④各种代谢物均具有各自共同的代谢池；\n⑤ATP是机体能量利用的共同形式；\n⑥NADPH是合成代谢所需的还原当量；\n⑦代谢途径存在多样性。"
+  },
+  {
+    "q": "举例说明代谢调节中的反馈抑制及其意义。",
+    "a": "反馈抑制调节：指在某一代谢途径中，过量生成的终产物通过对该途径关键酶的活性或表达的抑制达到抑制该代谢途径的调节机制。反馈抑制调节是一种经济有效的代谢调节方式，能有效避免中间产物和终产物的堆积，节省营养物及能量的消耗。\n例如：①HMG-CoA还原酶是胆固醇合成的关键酶，当胆固醇在细胞内浓度升高时，胆固醇会反馈抑制HMG-CoA还原酶活性，使胆固醇合成减少；当胆固醇水平降低时，这种抑制作用减弱，从而维持胆固醇水平的动态平衡，这种反馈抑制作用，可以防止中间产物及终产物的堆积，以维持机体的正常代谢。\n②在嘌呤核苷酸合成过程中，其起始阶段的酶PRPP合成酶和PRPP酰胺转移酶均可被AMP和GMP反馈抑制。通过对合成速度的精确调节，既满足了机体合成核酸所需的原料，又不会供过于求，以节省营养物及能量的消耗。"
+  },
+  {
+    "q": "试述体内草酰乙酸在物质代谢中的作用。",
+    "a": "①草酰乙酸在三羧酸循环中起着催化剂一样的作用，其量决定细胞内三羧酸循环的速度。草酰乙酸主要来源于糖代谢丙酮酸羧化，故糖代谢障碍时，三羧酸循环及脂肪酸的分解代谢将不能顺利进行；\n②草酰乙酸是糖异生的重要代谢物；\n③草酰乙酸与氨基酸代谢及核苷酸代谢有关；\n④草酰乙酸参与了乙酰CoA从线粒体转运至细胞质的过程，这与糖转变为脂的过程密切相关；\n⑤草酰乙酸参与了细胞质内NADH转运到线粒体的过程（苹果酸-天冬氨酸穿梭）；\n⑥草酰乙酸可通过转氨基作用生成天冬氨酸；\n⑦草酰乙酸还可以在细胞质中转化生成丙酮酸，然后进入线粒体彻底氧化分解。"
+  },
+  {
+    "q": "【分析论述题】应激状态下机体的典型特征是血糖迅速升高。用物质代谢的三级调节模式说明其血糖升高的生化机制。",
+    "a": "（1）物质代谢的三级调节模式是神经水平（整体水平）、激素水平和细胞水平，通常的调节方式是神经水平通过调节激素、激素通过作用于物质代谢途径的关键酶进而发挥调节作用。\n（2）在应激状态下，首先是交感神经兴奋，引起相关激素的分泌。主要有肾上腺素等升高血糖激素的分泌增加，而降低血糖激素——胰岛素则分泌减少。\n（3）上述激素通过cAMP-蛋白激酶A信号转导途径作用于多种组织细胞，特别是肝中糖原合成和分解途径的关键酶，抑制糖原合酶活性抑制肝糖原合成，提高糖原磷酸化酶活性促使肝糖原分解，使血糖升高。\n（4）cAMP-蛋白激酶A信号转导途径也可抑制葡萄糖分解过程的关键酶减少葡萄糖分解，增强糖异生途径关键酶活性增加葡萄糖合成及提高脂肪动员的关键酶活性加速脂肪动员。"
+  },
+  {
+    "q": "【分析论述题】有一种氨基酸的α-酮酸分别参与了糖、尿素、氨基酸、核苷酸代谢。\n（1）写出该氨基酸及其α-酮酸的名称。\n（2）如果膳食中长期缺乏该氨基酸，是否会引起机体蛋白质合成障碍？为什么？\n（3）简述该氨基酸的α-酮酸分别在糖、尿素、氨基酸、核苷酸代谢中的作用。",
+    "a": "（1）天冬氨酸，草酰乙酸。\n（2）不会，因为天冬氨酸是非必需氨基酸。\n（3）①糖代谢：为三羧酸循环（或有氧氧化）提供草酰乙酸；\n②尿素代谢中：作为氨基载体，为尿素分子提供另一个氮元素；\n③氨基酸代谢中：为天冬氨酸合成提供α-酮酸；\n④核苷酸代谢中：为核苷酸从头合成提供氮元素或碳元素。"
+  }
+];
+
+const ERR_TAG_OPTIONS = ["概念混淆", "审题失误", "漏选", "记忆模糊", "口径差异"];
+
+// =========================================================================
+// 2. 容错本地持久化与多轮次状态
+// =========================================================================
+function makeRound(id, name, poolIds) {
+  return {
+    id, name,
+    createdAt: Date.now(),
+    updatedAt: Date.now(),
+    poolIds: poolIds || QUESTIONS.map(q => q.id),
+    drafts: {},     // { qId: ["A"] }
+    elims: {},      // { qId: ["C"] }
+    results: {}     // { qId: { sel, status: 'ok'|'miss'|'err', ts } }
+  };
+}
+
+function emptyState() {
+  const r1 = makeRound("r1", "第 1 轮");
+  return {
+    version: 1,
+    theme: "light",
+    updatedAt: 0,
+    activeRoundId: r1.id,
+    rounds: [r1],
+    stars: [],
+    notes: {},        // { qId: "note text" }
+    errTags: {},      // { qId: ["概念混淆"] }
+    ansOverrides: {}  // { qId: ["B"] }
+  };
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return emptyState();
+    const p = JSON.parse(raw);
+    if (!p || !Array.isArray(p.rounds) || p.rounds.length === 0) return emptyState();
+    p.stars = Array.isArray(p.stars) ? p.stars : [];
+    p.notes = p.notes || {};
+    p.errTags = p.errTags || {};
+    p.ansOverrides = p.ansOverrides || {};
+    p.theme = p.theme === "dark" ? "dark" : "light";
+    p.rounds.forEach(r => {
+      r.drafts = r.drafts || {};
+      r.elims = r.elims || {};
+      r.results = r.results || {};
+      if (!Array.isArray(r.poolIds) || r.poolIds.length === 0) r.poolIds = QUESTIONS.map(q => q.id);
+    });
+    return p;
+  } catch (e) {
+    return emptyState();
+  }
+}
+
+function saveLocal() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {}
+}
+
+let state = loadState();
+let studyMode = "quiz";   // 'quiz' | 'review' | 'focus' | 'terms' | 'essay'
+let viewMode = "list";    // 'list' | 'single'
+let gridFilter = "all";
+let topicFilter = null;
+let focusQId = QUESTIONS[0].id;
+let editTargetQId = null;
+
+document.documentElement.setAttribute("data-theme", state.theme);
+
+function getRound() {
+  let r = state.rounds.find(x => x.id === state.activeRoundId);
+  if (!r) { r = state.rounds[0]; state.activeRoundId = r.id; }
+  return r;
+}
+
+function getAns(q) {
+  return (state.ansOverrides && state.ansOverrides[q.id]) ? state.ansOverrides[q.id] : q.ans;
+}
+
+function gradeQuestion(q, selected) {
+  const ans = getAns(q);
+  const selSet = new Set(selected || []);
+  const ansSet = new Set(ans);
+  if (q.type === "A") {
+    return (selSet.size === 1 && ansSet.has([...selSet][0])) ? "ok" : "err";
+  }
+  // X type strict grading: ok / miss / err
+  if (selSet.size === 0) return "err";
+  let hasWrong = false;
+  for (const k of selSet) if (!ansSet.has(k)) hasWrong = true;
+  if (hasWrong) return "err";
+  if (selSet.size === ansSet.size) return "ok";
+  return "miss";
+}
+
+function regradeAll() {
+  state.rounds.forEach(r => {
+    for (const [qid, res] of Object.entries(r.results || {})) {
+      const q = QUESTIONS.find(x => x.id === qid);
+      if (q) res.status = gradeQuestion(q, res.sel);
+    }
+  });
+}
+
+function getHistoryStats(qid) {
+  const seq = [];
+  let wrongCnt = 0;
+  let consecOk = 0;
+  state.rounds.forEach((r, idx) => {
+    const res = r.results[qid];
+    if (res) {
+      const label = res.status === "ok" ? "全对" : (res.status === "miss" ? "漏选" : "错选");
+      seq.push(`R${idx+1}${label}`);
+      if (res.status !== "ok") { wrongCnt++; consecOk = 0; }
+      else consecOk++;
+    }
+  });
+  return { seq, wrongCnt, consecOk };
+}
+
+function getVisibleQuestions() {
+  const r = getRound();
+  let list = QUESTIONS.filter(q => r.poolIds.includes(q.id));
+  if (studyMode === "focus") {
+    list = QUESTIONS.filter(q => {
+      const h = getHistoryStats(q.id);
+      return state.stars.includes(q.id) || h.wrongCnt > 0;
+    });
+  } else if (studyMode === "review") {
+    list = QUESTIONS;
+  }
+  if (topicFilter) {
+    list = list.filter(q => q.topics.includes(topicFilter));
+  }
+  return list;
+}
+
+// =========================================================================
+// 3. 同步状态与后台非阻塞云端连接（4秒超时，失败静默降级纯本地）
+// =========================================================================
+let fb = { ready: false, user: null, auth: null, db: null, fns: null };
+let syncTimer = null;
+
+function setSyncPill(kind, txt) {
+  const el = document.getElementById("syncPill");
+  el.className = "sync-pill" + (kind ? " " + kind : "");
+  el.textContent = txt;
+}
+
+function touchState() {
+  state.updatedAt = Date.now();
+  saveLocal();
+  if (fb.user && fb.db) {
+    setSyncPill("syncing", "🔄 同步中...");
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(() => pushCloud(), 700);
+  } else {
+    setSyncPill("", "📱 已暂存本地");
+  }
+}
+
+function totalAnsweredCount(st) {
+  return (st.rounds || []).reduce((s, r) => s + Object.keys(r.results || {}).length, 0);
+}
+
+function mergeStates(local, remote) {
+  const lc = totalAnsweredCount(local), rc = totalAnsweredCount(remote);
+  if (rc === 0 && lc > 0) return { merged: local, needPush: true };
+  if (lc === 0 && rc > 0) return { merged: remote, needPush: false };
+  const rMap = new Map();
+  (remote.rounds || []).forEach(r => rMap.set(r.id, JSON.parse(JSON.stringify(r))));
+  let needPush = false;
+  (local.rounds || []).forEach(lr => {
+    if (!rMap.has(lr.id)) {
+      rMap.set(lr.id, JSON.parse(JSON.stringify(lr)));
+      needPush = true;
+    } else {
+      const mr = rMap.get(lr.id);
+      mr.results = mr.results || {};
+      mr.drafts = mr.drafts || {};
+      mr.elims = mr.elims || {};
+      for (const [k, v] of Object.entries(lr.results || {})) {
+        if (!mr.results[k] || (v.ts || 0) > (mr.results[k].ts || 0)) {
+          mr.results[k] = v; needPush = true;
+        }
+      }
+      for (const [k, v] of Object.entries(lr.elims || {})) {
+        if (!mr.elims[k]) { mr.elims[k] = v; needPush = true; }
+      }
+    }
+  });
+  const stars = Array.from(new Set([...(remote.stars || []), ...(local.stars || [])]));
+  if (stars.length !== (remote.stars || []).length) needPush = true;
+  const notes = Object.assign({}, remote.notes || {}, local.notes || {});
+  const errTags = Object.assign({}, remote.errTags || {}, local.errTags || {});
+  const ansOverrides = Object.assign({}, remote.ansOverrides || {}, local.ansOverrides || {});
+  const rounds = Array.from(rMap.values()).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+  const useLocal = (local.updatedAt || 0) >= (remote.updatedAt || 0);
+  return {
+    merged: {
+      version: 1,
+      theme: local.theme,
+      updatedAt: Math.max(local.updatedAt || 0, remote.updatedAt || 0),
+      activeRoundId: useLocal ? local.activeRoundId : (remote.activeRoundId || rounds[0].id),
+      rounds, stars, notes, errTags, ansOverrides
+    },
+    needPush
+  };
+}
+
+async function pullCloud() {
+  if (!fb.user || !fb.db) return;
+  setSyncPill("syncing", "🔄 同步中...");
+  try {
+    const ref = fb.fns.doc(fb.db, "artifacts", APP_ID, "users", fb.user.uid, "progress", "state");
+    const snap = await Promise.race([
+      fb.fns.getDoc(ref),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 4000))
+    ]);
+    if (snap && snap.exists()) {
+      const remote = snap.data().payload;
+      if (remote) {
+        const { merged, needPush } = mergeStates(state, remote);
+        state = merged;
+        saveLocal();
+        renderAll();
+        if (needPush) await pushCloud();
+        else setSyncPill("ok", "☁️ 云端已保存");
+      }
+    } else {
+      await pushCloud();
+    }
+  } catch (e) {
+    setSyncPill("err", "⚠️ 同步失败·重试");
+  }
+}
+
+async function pushCloud() {
+  if (!fb.user || !fb.db) return;
+  try {
+    const ref = fb.fns.doc(fb.db, "artifacts", APP_ID, "users", fb.user.uid, "progress", "state");
+    await Promise.race([
+      fb.fns.setDoc(ref, {
+        payload: state,
+        totalAnswered: totalAnsweredCount(state),
+        updatedAt: fb.fns.serverTimestamp()
+      }, { merge: true }),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 4000))
+    ]);
+    setSyncPill("ok", "☁️ 云端已保存");
+  } catch (e) {
+    setSyncPill("err", "⚠️ 同步失败·重试");
+  }
+}
+
+async function initFirebaseBackground() {
+  try {
+    const loadWithTimeout = (url) => Promise.race([
+      import(url),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("cdn timeout")), 4000))
+    ]);
+    const [appMod, authMod, fsMod] = await Promise.all([
+      loadWithTimeout("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"),
+      loadWithTimeout("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js"),
+      loadWithTimeout("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js")
+    ]);
+    const app = appMod.initializeApp(FIREBASE_CONFIG);
+    fb.auth = authMod.getAuth(app);
+    fb.db = fsMod.getFirestore(app);
+    fb.fns = {
+      signInWithEmailAndPassword: authMod.signInWithEmailAndPassword,
+      createUserWithEmailAndPassword: authMod.createUserWithEmailAndPassword,
+      sendPasswordResetEmail: authMod.sendPasswordResetEmail,
+      signOut: authMod.signOut,
+      onAuthStateChanged: authMod.onAuthStateChanged,
+      doc: fsMod.doc,
+      getDoc: fsMod.getDoc,
+      setDoc: fsMod.setDoc,
+      serverTimestamp: fsMod.serverTimestamp
+    };
+    fb.ready = true;
+    fb.fns.onAuthStateChanged(fb.auth, async (u) => {
+      fb.user = u;
+      document.getElementById("btnAuth").textContent = u ? "已登录云端" : "云端登录";
+      if (u) await pullCloud();
+      else setSyncPill("", "📱 已暂存本地");
+    });
+  } catch (e) {
+    // Offline or blocked CDN: silently remain in pure localStorage mode
+    fb.ready = false;
+    setSyncPill("", "📱 已暂存本地");
+  }
+}
+
+// =========================================================================
+// 4. 渲染逻辑（首屏同步快渲染，零阻塞）
+// =========================================================================
+function escapeHtml(s) {
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+
+function renderTopStats() {
+  const r = getRound();
+  const total = r.poolIds.length;
+  const doneIds = r.poolIds.filter(id => r.results[id]);
+  const okCnt = doneIds.filter(id => r.results[id].status === "ok").length;
+  const missCnt = doneIds.filter(id => r.results[id].status === "miss").length;
+  const errCnt = doneIds.filter(id => r.results[id].status === "err").length;
+  const pct = total ? Math.round((doneIds.length / total) * 100) : 0;
+
+  document.getElementById("roundBadge").textContent = `${r.name} · ${doneIds.length}/${total}`;
+  document.getElementById("progFill").style.width = pct + "%";
+  document.getElementById("stDone").textContent = `${doneIds.length}/${total}`;
+  document.getElementById("stAcc").textContent = doneIds.length ? Math.round((okCnt / doneIds.length) * 100) + "%" : "-";
+  document.getElementById("stMiss").textContent = String(missCnt);
+  document.getElementById("stErr").textContent = String(errCnt);
+
+  // Rounds bar
+  const rb = document.getElementById("roundsBar");
+  rb.innerHTML = "";
+  state.rounds.forEach(rd => {
+    const d = rd.poolIds.filter(id => rd.results[id]);
+    const ok = d.filter(id => rd.results[id].status === "ok").length;
+    const acc = d.length ? Math.round((ok / d.length) * 100) + "%" : "未做";
+    const chip = document.createElement("button");
+    chip.className = "round-chip" + (rd.id === r.id ? " active" : "");
+    chip.textContent = `${rd.name} (${d.length}/${rd.poolIds.length} · ${acc})`;
+    chip.onclick = () => {
+      state.activeRoundId = rd.id;
+      touchState(); renderAll();
+    };
+    rb.appendChild(chip);
+  });
+
+  // Nav grid
+  const gn = document.getElementById("gridNav");
+  gn.innerHTML = "";
+  const poolQs = QUESTIONS.filter(q => r.poolIds.includes(q.id));
+  const filtered = poolQs.filter(q => {
+    const res = r.results[q.id];
+    if (gridFilter === "A") return q.type === "A";
+    if (gridFilter === "X") return q.type === "X";
+    if (gridFilter === "unanswered") return !res;
+    if (gridFilter === "wrong") return res && res.status !== "ok";
+    if (gridFilter === "star") return state.stars.includes(q.id);
+    return true;
+  });
+  filtered.forEach(q => {
+    const cell = document.createElement("button");
+    cell.className = "cell";
+    const res = r.results[q.id];
+    if (res) cell.classList.add(res.status);
+    if (state.stars.includes(q.id)) cell.classList.add("star");
+    if (q.id === focusQId) cell.classList.add("cur");
+    cell.textContent = q.id;
+    cell.onclick = () => {
+      focusQId = q.id;
+      if (studyMode === "terms" || studyMode === "essay" || studyMode === "blanks") setMode("quiz");
+      renderAll();
+      setTimeout(() => {
+        const el = document.getElementById("qc_" + q.id);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 30);
+    };
+    gn.appendChild(cell);
+  });
+
+  // Topic stats
+  const tMap = {};
+  QUESTIONS.forEach(q => {
+    const h = getHistoryStats(q.id);
+    q.topics.forEach(t => {
+      if (!tMap[t]) tMap[t] = { total: 0, attempts: 0, errors: 0 };
+      tMap[t].total++;
+      state.rounds.forEach(rd => {
+        const rs = rd.results[q.id];
+        if (rs) {
+          tMap[t].attempts++;
+          if (rs.status !== "ok") tMap[t].errors++;
+        }
+      });
+    });
+  });
+  const ts = document.getElementById("topicStats");
+  ts.innerHTML = "";
+  Object.entries(tMap)
+    .sort((a, b) => b[1].errors - a[1].errors)
+    .forEach(([t, v]) => {
+      const row = document.createElement("div");
+      row.className = "topic-row";
+      const acc = v.attempts ? Math.round(((v.attempts - v.errors) / v.attempts) * 100) + "%" : "未测";
+      row.innerHTML = `<span><strong>${escapeHtml(t)}</strong> (${v.total}题)</span><span class="muted">错${v.errors} · ${acc}</span>`;
+      row.onclick = () => {
+        topicFilter = (topicFilter === t) ? null : t;
+        renderAll();
+      };
+      ts.appendChild(row);
+    });
+
+  // Filter banner
+  const fbEl = document.getElementById("filterBanner");
+  if (topicFilter) {
+    fbEl.classList.remove("hidden");
+    document.getElementById("filterBannerText").textContent = `当前筛选考点：${topicFilter}`;
+  } else {
+    fbEl.classList.add("hidden");
+  }
+}
+
+function buildQuestionCard(q) {
+  const r = getRound();
+  const res = r.results[q.id];
+  const ans = getAns(q);
+  const isReview = (studyMode === "review");
+  const showExp = !!res || isReview;
+  const sel = res ? res.sel : (r.drafts[q.id] || []);
+  const elims = r.elims[q.id] || [];
+  const isStar = state.stars.includes(q.id);
+  const hist = getHistoryStats(q.id);
+  const isOverride = !!state.ansOverrides[q.id];
+
+  const card = document.createElement("article");
+  card.className = "card q-card";
+  card.id = "qc_" + q.id;
+  if (q.id === focusQId) card.style.borderColor = "var(--primary)";
+
+  let statusBadge = "";
+  if (res) {
+    if (res.status === "ok") statusBadge = `<span class="badge b-ok">全对</span>`;
+    else if (res.status === "miss") statusBadge = `<span class="badge b-miss">漏选</span>`;
+    else if (res.giveup) statusBadge = `<span class="badge b-err">不会/未答</span>`;
+    else statusBadge = `<span class="badge b-err">错选</span>`;
+  }
+  let histBadge = "";
+  if (hist.consecOk >= 2) histBadge = `<span class="badge b-ok">连对${hist.consecOk}次已掌握</span>`;
+  else if (hist.seq.length) histBadge = `<span class="badge">${hist.seq.join(" → ")}</span>`;
+  if (hist.wrongCnt >= 2) histBadge += `<span class="badge b-err">累计错${hist.wrongCnt}次</span>`;
+
+  const topicHtml = q.topics.map(t => `<span class="badge b-topic" data-topic="${escapeHtml(t)}">#${escapeHtml(t)}</span>`).join("");
+
+  let optsHtml = "";
+  ["A","B","C","D","E"].forEach(k => {
+    if (!q.options[k]) return;
+    const isSel = sel.includes(k);
+    const isAns = ans.includes(k);
+    const isElim = elims.includes(k);
+    let cls = "opt-btn";
+    if (showExp) {
+      if (isAns && (isSel || isReview)) cls += " c-ok";
+      else if (isAns && !isSel) cls += " c-miss";
+      else if (!isAns && isSel) cls += " c-err";
+    } else {
+      if (isSel) cls += " sel";
+    }
+    if (isElim && !showExp) cls += " elim";
+    optsHtml += `
+      <div class="opt-row">
+        <button class="${cls}" data-opt="${k}" ${showExp && !isReview ? "disabled" : ""}>
+          <span class="opt-k">${k}</span>
+          <span class="opt-txt">${escapeHtml(q.options[k])}</span>
+        </button>
+        ${!showExp ? `<button class="elim-btn ${isElim ? "on" : ""}" data-elim="${k}" title="排除选项 (Shift+${k})">✕</button>` : ""}
+      </div>
+    `;
+  });
+
+  let expHtml = "";
+  if (showExp) {
+    const sumCls = res ? res.status : "";
+    const sumTxt = res
+      ? (res.status === "ok" ? "✓ 全对" : (res.status === "miss" ? "△ 漏选（未选全正确答案）" : (res.giveup ? "✗ 不会/直接看答案（已记入错题与重点）" : "✗ 错选（含多选或错项）")))
+      : "背题复盘模式";
+    const cards = ["A","B","C","D","E"].filter(k => q.options[k]).map(k => {
+      const isAns = ans.includes(k);
+      const isSel = sel.includes(k);
+      let badge = "";
+      let cardCls = "exp-card";
+      if (res) {
+        if (isAns && isSel) { badge = `<span class="tag-mini b-ok">已选且正确</span>`; cardCls += " is-ok"; }
+        else if (isAns && !isSel) { badge = `<span class="tag-mini b-miss">你漏选了</span>`; cardCls += " is-miss"; }
+        else if (!isAns && isSel) { badge = `<span class="tag-mini b-err">你误选了</span>`; cardCls += " is-err"; }
+        else { badge = `<span class="tag-mini badge">未选且非答案</span>`; }
+      } else {
+        if (isAns) { badge = `<span class="tag-mini b-ok">标准答案</span>`; cardCls += " is-ok"; }
+      }
+      return `
+        <div class="${cardCls}">
+          <div class="exp-card-head">
+            <span>${k}.</span>
+            ${badge}
+          </div>
+          <div>${escapeHtml(q.explanations[k] || "暂无解析")}</div>
+        </div>
+      `;
+    }).join("");
+
+    const vNote = q.verifyNote ? `<div class="note-box">${escapeHtml(q.verifyNote)}</div>` : "";
+    const tNote = q.textbookNote ? `<div class="tb-box">📘 教材口径提示：${escapeHtml(q.textbookNote)}</div>` : "";
+
+    const curTags = state.errTags[q.id] || [];
+    const tagsHtml = ERR_TAG_OPTIONS.map(tg => `<button class="err-tag ${curTags.includes(tg) ? "on" : ""}" data-etag="${tg}">${tg}</button>`).join("");
+    const noteVal = state.notes[q.id] || "";
+
+    expHtml = `
+      <div class="exp-wrap">
+        <div class="exp-summary ${sumCls}">
+          <span>${sumTxt}</span>
+          <span>标答：<strong>${ans.join("、")}</strong>${isOverride ? "（已手动修改）" : ""} ${res ? `｜ 你的选择：${sel.join("、") || "未选"}` : ""}</span>
+        </div>
+        ${vNote}${tNote}
+        <div class="exp-list">${cards}</div>
+        <div class="meta-editor">
+          <div class="err-tags"><span class="muted">错因标签：</span>${tagsHtml}</div>
+          <textarea data-note="${q.id}" placeholder="跨轮次个人笔记（自动保存）...">${escapeHtml(noteVal)}</textarea>
+        </div>
+      </div>
+    `;
+  }
+
+  card.innerHTML = `
+    <div class="q-head">
+      <div class="badges">
+        <span class="badge">${q.id}</span>
+        <span class="badge ${q.subType === "B" ? "b-b" : (q.subType === "TF" ? "b-tf" : (q.type === "A" ? "b-a" : "b-x"))}">${q.subType === "B" ? "B型单选" : (q.subType === "TF" ? "判断题" : (q.type === "A" ? "A型单选" : "X型多选"))}</span>
+        ${statusBadge}
+        ${histBadge}
+        ${topicHtml}
+      </div>
+      <div class="row-wrap">
+        <button class="btn" data-edit-ans="${q.id}" title="手动修改本题标答">改标答</button>
+        <button class="btn ${isStar ? "b-star" : ""}" data-star="${q.id}" title="收藏为重点 (F)">${isStar ? "★ 重点" : "☆ 重点"}</button>
+      </div>
+    </div>
+    <div class="q-stem">${q.num}. ${escapeHtml(q.q)}</div>
+    <div class="opts">${optsHtml}</div>
+    ${!showExp ? `
+      <div class="q-foot">
+        <span class="muted">已选：<strong>${sel.length ? [...sel].sort().join("、") : "未选"}</strong></span>
+        <div class="row-wrap">
+          ${studyMode === "quiz" ? `<button class="btn" data-giveup="${q.id}" title="不会做，直接记为错题并查看答案与解析">不会/看答案</button>` : ""}
+          <button class="btn btn-p" data-submit="${q.id}" ${sel.length === 0 ? "disabled" : ""}>提交本题</button>
+        </div>
+      </div>
+    ` : (res ? `
+      <div class="q-foot" style="justify-content:flex-end;">
+        <button class="btn" data-redo="${q.id}">重做本题（本轮）</button>
+      </div>
+    ` : "")}
+    ${expHtml}
+  `;
+
+  // Bind events
+  card.addEventListener("click", () => { focusQId = q.id; });
+  card.querySelectorAll("[data-topic]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const t = b.dataset.topic;
+      topicFilter = (topicFilter === t) ? null : t;
+      renderAll();
+    };
+  });
+  card.querySelectorAll("[data-opt]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      if (res || isReview) return;
+      const k = b.dataset.opt;
+      r.drafts[q.id] = r.drafts[q.id] || [];
+      if (q.type === "A") {
+        r.drafts[q.id] = [k];
+      } else {
+        const s = new Set(r.drafts[q.id]);
+        if (s.has(k)) s.delete(k); else s.add(k);
+        r.drafts[q.id] = Array.from(s).sort();
+      }
+      touchState(); renderAll();
+    };
+  });
+  card.querySelectorAll("[data-elim]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const k = b.dataset.elim;
+      const s = new Set(r.elims[q.id] || []);
+      if (s.has(k)) s.delete(k); else s.add(k);
+      r.elims[q.id] = Array.from(s);
+      touchState(); renderAll();
+    };
+  });
+  const giveupBtn = card.querySelector("[data-giveup]");
+  if (giveupBtn) giveupBtn.onclick = (e) => {
+    e.stopPropagation();
+    giveUpQuestion(q.id);
+  };
+  const subBtn = card.querySelector("[data-submit]");
+  if (subBtn) subBtn.onclick = (e) => {
+    e.stopPropagation();
+    submitQuestion(q.id);
+  };
+  const redoBtn = card.querySelector("[data-redo]");
+  if (redoBtn) redoBtn.onclick = (e) => {
+    e.stopPropagation();
+    delete r.results[q.id];
+    touchState(); renderAll();
+  };
+  card.querySelector("[data-star]").onclick = (e) => {
+    e.stopPropagation();
+    const idx = state.stars.indexOf(q.id);
+    if (idx >= 0) state.stars.splice(idx, 1); else state.stars.push(q.id);
+    touchState(); renderAll();
+  };
+  card.querySelector("[data-edit-ans]").onclick = (e) => {
+    e.stopPropagation();
+    openEditAnsModal(q);
+  };
+  card.querySelectorAll("[data-etag]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const tg = b.dataset.etag;
+      const s = new Set(state.errTags[q.id] || []);
+      if (s.has(tg)) s.delete(tg); else s.add(tg);
+      state.errTags[q.id] = Array.from(s);
+      touchState(); renderAll();
+    };
+  });
+  const ta = card.querySelector("[data-note]");
+  if (ta) {
+    ta.oninput = () => {
+      state.notes[q.id] = ta.value;
+      touchState();
+    };
+  }
+  return card;
+}
+
+function giveUpQuestion(qid) {
+  const r = getRound();
+  const q = QUESTIONS.find(x => x.id === qid);
+  if (!q || r.results[qid]) return;
+  r.results[qid] = {
+    sel: [],
+    status: "err",
+    giveup: true,
+    ts: Date.now()
+  };
+  delete r.drafts[qid];
+  r.updatedAt = Date.now();
+  touchState();
+  renderAll();
+}
+
+function submitQuestion(qid) {
+  const r = getRound();
+  const q = QUESTIONS.find(x => x.id === qid);
+  if (!q) return;
+  const picked = r.drafts[qid] || [];
+  if (picked.length === 0) return;
+  r.results[qid] = {
+    sel: [...picked].sort(),
+    status: gradeQuestion(q, picked),
+    ts: Date.now()
+  };
+  delete r.drafts[qid];
+  r.updatedAt = Date.now();
+  touchState();
+  renderAll();
+}
+
+function renderMainArea() {
+  const qa = document.getElementById("quizArea");
+  const sa = document.getElementById("studyArea");
+  const sn = document.getElementById("singleNav");
+
+  if (studyMode === "blanks") {
+    qa.classList.add("hidden"); sn.classList.add("hidden");
+    sa.classList.remove("hidden");
+    const formatBlank = (str) => escapeHtml(str).replace(/\{\{([\s\S]*?)\}\}/g, (_, ans) => `<span class="blank-ans${window._maskBlanks ? " masked" : ""}">${ans}</span>`);
+    sa.innerHTML = `<div class="study-head-bar"><strong>填空题完整版（${BLANKS.length} 题 · 蓝色为填空答案）</strong><button class="btn" id="btnToggleBlanks">${window._maskBlanks ? "显示蓝色答案" : "隐藏答案自测"}</button></div>` +
+      BLANKS.map((line, idx) => `<div class="study-item"><div class="study-a" style="font-size:14.5px;line-height:1.75;"><strong>${idx + 1}. </strong>${formatBlank(line)}</div></div>`).join("");
+    const tb = document.getElementById("btnToggleBlanks");
+    if (tb) tb.onclick = () => { window._maskBlanks = !window._maskBlanks; renderMainArea(); };
+    return;
+  }
+
+  if (studyMode === "terms" || studyMode === "essay") {
+    qa.classList.add("hidden"); sn.classList.add("hidden");
+    sa.classList.remove("hidden");
+    const items = studyMode === "terms" ? TERMS : ESSAYS;
+    sa.innerHTML = `<strong style="display:block;margin-bottom:10px;">${studyMode === "terms" ? "一、名词解释（4 题）" : "三、问答题（5 题）"}</strong>` +
+      items.map((it, idx) => `<div class="study-item"><div class="study-q">${idx + 1}. ${escapeHtml(it.t || it.term || it.q || "")}</div><div class="study-a">${escapeHtml(it.a || it.answer || "")}</div></div>`).join("");
+    return;
+  }
+
+  sa.classList.add("hidden");
+  qa.classList.remove("hidden");
+  qa.innerHTML = "";
+  const list = getVisibleQuestions();
+
+  if (list.length === 0) {
+    qa.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);padding:32px;">当前筛选/模式下暂无题目</div>`;
+    sn.classList.add("hidden");
+    return;
+  }
+
+  if (viewMode === "single") {
+    sn.classList.remove("hidden");
+    let idx = list.findIndex(q => q.id === focusQId);
+    if (idx < 0) { idx = 0; focusQId = list[0].id; }
+    qa.appendChild(buildQuestionCard(list[idx]));
+    document.getElementById("singlePos").textContent = `${idx + 1} / ${list.length}`;
+    document.getElementById("btnPrev").disabled = idx === 0;
+    document.getElementById("btnNext").disabled = idx === list.length - 1;
+  } else {
+    sn.classList.add("hidden");
+    list.forEach(q => qa.appendChild(buildQuestionCard(q)));
+  }
+}
+
+function renderAll() {
+  document.querySelectorAll("#modeSeg [data-mode]").forEach(b => {
+    b.classList.toggle("btn-active", b.dataset.mode === studyMode);
+  });
+  document.getElementById("btnViewToggle").textContent = viewMode === "list" ? "切换单题专注" : "切换整卷列表";
+  renderTopStats();
+  renderMainArea();
+}
+
+function setMode(m) {
+  studyMode = m;
+  renderAll();
+}
+
+// =========================================================================
+// 5. 交互事件与弹窗逻辑
+// =========================================================================
+document.getElementById("btnTheme").onclick = () => {
+  state.theme = state.theme === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", state.theme);
+  touchState();
+};
+
+document.getElementById("modeSeg").onclick = (e) => {
+  const b = e.target.closest("[data-mode]");
+  if (b) setMode(b.dataset.mode);
+};
+
+document.getElementById("btnViewToggle").onclick = () => {
+  viewMode = viewMode === "list" ? "single" : "list";
+  renderAll();
+};
+
+document.getElementById("btnPanelStats").onclick = () => {
+  document.getElementById("statsPanel").classList.toggle("hidden");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
+document.getElementById("btnCloseStats").onclick = () => {
+  document.getElementById("statsPanel").classList.add("hidden");
+};
+document.getElementById("btnClearFilter").onclick = () => {
+  topicFilter = null; renderAll();
+};
+
+document.getElementById("gridFilter").onclick = (e) => {
+  const b = e.target.closest("[data-gf]");
+  if (!b) return;
+  gridFilter = b.dataset.gf;
+  document.querySelectorAll("#gridFilter [data-gf]").forEach(x => x.classList.toggle("btn-active", x === b));
+  renderTopStats();
+};
+
+document.getElementById("btnSubmitAll").onclick = () => {
+  const r = getRound();
+  let count = 0;
+  r.poolIds.forEach(id => {
+    if (!r.results[id] && r.drafts[id] && r.drafts[id].length > 0) {
+      const q = QUESTIONS.find(x => x.id === id);
+      r.results[id] = { sel: [...r.drafts[id]].sort(), status: gradeQuestion(q, r.drafts[id]), ts: Date.now() };
+      delete r.drafts[id];
+      count++;
+    }
+  });
+  if (count > 0) { touchState(); renderAll(); }
+  else alert("当前没有已勾选但未提交的题目。");
+};
+
+document.getElementById("btnPrev").onclick = () => {
+  const list = getVisibleQuestions();
+  const idx = list.findIndex(q => q.id === focusQId);
+  if (idx > 0) { focusQId = list[idx - 1].id; renderAll(); window.scrollTo(0, 0); }
+};
+document.getElementById("btnNext").onclick = () => {
+  const list = getVisibleQuestions();
+  const idx = list.findIndex(q => q.id === focusQId);
+  if (idx < list.length - 1) { focusQId = list[idx + 1].id; renderAll(); window.scrollTo(0, 0); }
+};
+
+// Modals open/close
+document.querySelectorAll("[data-close]").forEach(b => {
+  b.onclick = () => document.getElementById(b.dataset.close).classList.remove("open");
+});
+document.querySelectorAll(".modal-bg").forEach(bg => {
+  bg.addEventListener("click", (e) => { if (e.target === bg) bg.classList.remove("open"); });
+});
+
+// New Round
+document.getElementById("btnNewRound").onclick = () => {
+  document.getElementById("newRoundModal").classList.add("open");
+};
+document.getElementById("btnConfirmNewRound").onclick = () => {
+  const scope = document.querySelector('input[name="rscope"]:checked').value;
+  let ids = QUESTIONS.map(q => q.id);
+  if (scope === "wrong") {
+    ids = QUESTIONS.filter(q => getHistoryStats(q.id).wrongCnt > 0).map(q => q.id);
+  } else if (scope === "x_miss_err") {
+    ids = QUESTIONS.filter(q => q.type === "X" && getHistoryStats(q.id).wrongCnt > 0).map(q => q.id);
+  } else if (scope === "star") {
+    ids = QUESTIONS.filter(q => state.stars.includes(q.id)).map(q => q.id);
+  } else if (scope === "smart") {
+    ids = QUESTIONS.filter(q => {
+      const h = getHistoryStats(q.id);
+      return h.wrongCnt > 0 || state.stars.includes(q.id) || h.consecOk < 2;
+    }).map(q => q.id);
+  }
+  if (ids.length === 0) {
+    alert("该筛选范围内暂时没有符合条件的题目，请换个范围。");
+    return;
+  }
+  const n = state.rounds.length + 1;
+  const nr = makeRound("r" + Date.now(), `第 ${n} 轮`, ids);
+  state.rounds.push(nr);
+  state.activeRoundId = nr.id;
+  focusQId = ids[0];
+  studyMode = "quiz";
+  document.getElementById("newRoundModal").classList.remove("open");
+  touchState(); renderAll(); window.scrollTo(0, 0);
+};
+
+// Edit Single Answer
+function openEditAnsModal(q) {
+  editTargetQId = q.id;
+  document.getElementById("editAnsTitle").textContent = `修改 ${q.id} 标答（${q.type === "A" ? "单选" : "多选"}）`;
+  const cur = getAns(q);
+  const box = document.getElementById("editAnsChecks");
+  box.innerHTML = ["A","B","C","D","E"].filter(k => q.options[k]).map(k => `
+    <label class="round-chip"><input type="${q.type === "A" ? "radio" : "checkbox"}" name="edans" value="${k}" ${cur.includes(k) ? "checked" : ""}> ${k}</label>
+  `).join("");
+  document.getElementById("editAnsModal").classList.add("open");
+}
+document.getElementById("btnSaveSingleAns").onclick = () => {
+  const picked = Array.from(document.querySelectorAll('input[name="edans"]:checked')).map(x => x.value).sort();
+  if (!picked.length) return alert("请至少勾选 1 个正确选项。");
+  state.ansOverrides[editTargetQId] = picked;
+  regradeAll();
+  document.getElementById("editAnsModal").classList.remove("open");
+  touchState(); renderAll();
+};
+
+// Backup / Bulk Answers / Markdown / Clear
+document.getElementById("btnPanelBackup").onclick = () => {
+  document.getElementById("backupModal").classList.add("open");
+};
+document.getElementById("btnExportJson").onclick = () => {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `${STORAGE_KEY}_backup.json`;
+  a.click();
+};
+document.getElementById("importJsonFile").onchange = (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    try {
+      const p = JSON.parse(rd.result);
+      if (!p || !Array.isArray(p.rounds)) throw new Error("格式无效");
+      state = p;
+      regradeAll();
+      touchState(); renderAll();
+      alert("导入成功！");
+    } catch (err) {
+      alert("导入失败：" + err.message);
+    }
+  };
+  rd.readAsText(file);
+};
+document.getElementById("btnApplyBulkAns").onclick = () => {
+  const raw = document.getElementById("bulkAnsInput").value.trim();
+  const tokens = raw.split(/\s+/).filter(Boolean);
+  let ok = 0;
+  tokens.forEach(tok => {
+    const m = tok.match(/^([AX]\d+)[:=：]([A-E]+)$/i);
+    if (m) {
+      const id = m[1].toUpperCase();
+      const q = QUESTIONS.find(x => x.id === id);
+      if (q) {
+        state.ansOverrides[id] = Array.from(new Set(m[2].toUpperCase().split(""))).sort();
+        ok++;
+      }
+    }
+  });
+  regradeAll();
+  touchState(); renderAll();
+  document.getElementById("bulkAnsMsg").textContent = `已更新 ${ok} 题标答`;
+};
+document.getElementById("btnResetAnsOverrides").onclick = () => {
+  state.ansOverrides = {};
+  regradeAll();
+  touchState(); renderAll();
+  document.getElementById("bulkAnsMsg").textContent = "已恢复默认标答";
+};
+
+document.getElementById("btnGenMd").onclick = () => {
+  const lines = [`# 分细一-9章-物质代谢的联系与调节 · 复盘报告`, ""];
+  lines.push("## 各轮战绩");
+  state.rounds.forEach(r => {
+    const d = r.poolIds.filter(id => r.results[id]);
+    const ok = d.filter(id => r.results[id].status === "ok").length;
+    lines.push(`- ${r.name}：${d.length}/${r.poolIds.length} 题，全对 ${ok}（${d.length ? Math.round(ok/d.length*100) : 0}%）`);
+  });
+  lines.push("", "## 错题 / 漏选 / 重点题汇总");
+  QUESTIONS.forEach(q => {
+    const h = getHistoryStats(q.id);
+    const st = state.stars.includes(q.id);
+    const note = state.notes[q.id] || "";
+    const tags = (state.errTags[q.id] || []).join("、");
+    if (h.wrongCnt > 0 || st || note) {
+      lines.push(`- **${q.id}** ${q.q}｜标答：**${getAns(q).join("")}**｜${h.seq.join(" → ") || "未做"}${st ? " ★重点" : ""}${tags ? `｜错因：${tags}` : ""}${note ? `\n  笔记：${note}` : ""}`);
+    }
+  });
+  const md = lines.join("\n");
+  const ta = document.getElementById("mdPreview");
+  ta.value = md; ta.classList.remove("hidden");
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(md).then(() => alert("已复制 Markdown 复盘报告到剪贴板！")).catch(() => { ta.select(); });
+  } else {
+    ta.select();
+  }
+};
+
+document.getElementById("btnAskClear").onclick = () => {
+  document.getElementById("clearConfirmModal").classList.add("open");
+};
+document.getElementById("btnDoClear").onclick = () => {
+  state = emptyState();
+  touchState();
+  document.getElementById("clearConfirmModal").classList.remove("open");
+  document.getElementById("backupModal").classList.remove("open");
+  focusQId = QUESTIONS[0].id;
+  renderAll();
+};
+
+// Sync Pill & Auth Modal
+document.getElementById("syncPill").onclick = () => {
+  if (fb.user) pullCloud();
+  else openAuthModal();
+};
+document.getElementById("btnAuth").onclick = openAuthModal;
+let authMode = "login";
+function setAuthMode(mode) {
+  authMode = mode;
+  document.getElementById("authErr").classList.add("hidden");
+  document.getElementById("authOk").classList.add("hidden");
+  document.getElementById("tabLogin").classList.toggle("btn-active", mode === "login");
+  document.getElementById("tabSignup").classList.toggle("btn-active", mode === "signup");
+  document.getElementById("authResetRow").classList.toggle("hidden", mode !== "login");
+  document.getElementById("btnLoginSubmit").textContent = mode === "login" ? "登录同步" : "注册并登录";
+  document.getElementById("authPass").setAttribute("autocomplete", mode === "login" ? "current-password" : "new-password");
+}
+function formatAuthErr(err) {
+  const map = {
+    "auth/invalid-credential": "邮箱或密码不正确，请检查后再试。",
+    "auth/user-not-found": "该邮箱尚未注册，请切换到「注册新账号」。",
+    "auth/wrong-password": "密码不正确，如忘记可点下方重置密码。",
+    "auth/email-already-in-use": "该邮箱已经注册过，请直接切换到「登录」。",
+    "auth/weak-password": "密码至少需要 6 位。",
+    "auth/invalid-email": "邮箱格式不正确。",
+    "auth/too-many-requests": "操作太频繁，请稍后再试。"
+  };
+  return map[err && err.code] || (err && (err.message || err.code)) || "未知错误";
+}
+document.getElementById("tabLogin").onclick = () => setAuthMode("login");
+document.getElementById("tabSignup").onclick = () => setAuthMode("signup");
+document.getElementById("btnResetPass").onclick = async () => {
+  const errEl = document.getElementById("authErr");
+  const okEl = document.getElementById("authOk");
+  errEl.classList.add("hidden"); okEl.classList.add("hidden");
+  if (!fb.ready) {
+    errEl.textContent = "当前环境无法连接云端，请检查网络后再试。";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  const email = document.getElementById("authEmail").value.trim();
+  if (!email) {
+    errEl.textContent = "请先在上方填写你的邮箱地址。";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  try {
+    await fb.fns.sendPasswordResetEmail(fb.auth, email);
+    okEl.textContent = "重置密码邮件已发送至 " + email + "（请留意垃圾箱）。";
+    okEl.classList.remove("hidden");
+  } catch (err) {
+    errEl.textContent = "发送失败：" + formatAuthErr(err);
+    errEl.classList.remove("hidden");
+  }
+};
+function openAuthModal() {
+  document.getElementById("authErr").classList.add("hidden");
+  document.getElementById("authOk").classList.add("hidden");
+  if (fb.user) {
+    document.getElementById("authTabs").classList.add("hidden");
+    document.getElementById("authForm").classList.add("hidden");
+    document.getElementById("authSignedIn").classList.remove("hidden");
+    document.getElementById("authUserLabel").textContent = fb.user.email || fb.user.uid;
+  } else {
+    setAuthMode("login");
+    document.getElementById("authTabs").classList.remove("hidden");
+    document.getElementById("authForm").classList.remove("hidden");
+    document.getElementById("authSignedIn").classList.add("hidden");
+  }
+  document.getElementById("authModal").classList.add("open");
+}
+document.getElementById("authForm").onsubmit = async (e) => {
+  e.preventDefault();
+  const errEl = document.getElementById("authErr");
+  const okEl = document.getElementById("authOk");
+  errEl.classList.add("hidden"); okEl.classList.add("hidden");
+  if (!fb.ready) {
+    errEl.textContent = "当前环境无法连接 Firebase 云端（离线或网络受限），已自动使用本地存储模式。";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  const email = document.getElementById("authEmail").value.trim();
+  const pass = document.getElementById("authPass").value;
+  const btn = document.getElementById("btnLoginSubmit");
+  btn.disabled = true; btn.textContent = authMode === "login" ? "登录中..." : "注册中...";
+  try {
+    if (authMode === "login") {
+      await fb.fns.signInWithEmailAndPassword(fb.auth, email, pass);
+    } else {
+      await fb.fns.createUserWithEmailAndPassword(fb.auth, email, pass);
+    }
+    document.getElementById("authPass").value = "";
+    document.getElementById("authModal").classList.remove("open");
+  } catch (err) {
+    errEl.textContent = (authMode === "login" ? "登录失败：" : "注册失败：") + formatAuthErr(err);
+    errEl.classList.remove("hidden");
+  } finally {
+    btn.disabled = false; btn.textContent = authMode === "login" ? "登录同步" : "注册并登录";
+  }
+};
+document.getElementById("btnLogout").onclick = async () => {
+  if (fb.ready) await fb.fns.signOut(fb.auth);
+  document.getElementById("authModal").classList.remove("open");
+};
+
+// Desktop Shortcuts
+window.addEventListener("keydown", (e) => {
+  if (document.querySelector(".modal-bg.open")) return;
+  if (["INPUT","TEXTAREA","SELECT"].includes(e.target.tagName)) return;
+  if (studyMode === "terms" || studyMode === "essay") return;
+  const q = QUESTIONS.find(x => x.id === focusQId);
+  if (!q) return;
+  const r = getRound();
+  const k = e.key.toUpperCase();
+  if (["A","B","C","D","E"].includes(k) && q.options[k]) {
+    if (e.shiftKey) {
+      if (!r.results[q.id]) {
+        const s = new Set(r.elims[q.id] || []);
+        if (s.has(k)) s.delete(k); else s.add(k);
+        r.elims[q.id] = Array.from(s);
+        touchState(); renderAll();
+      }
+    } else if (!r.results[q.id] && studyMode !== "review") {
+      r.drafts[q.id] = r.drafts[q.id] || [];
+      if (q.type === "A") r.drafts[q.id] = [k];
+      else {
+        const s = new Set(r.drafts[q.id]);
+        if (s.has(k)) s.delete(k); else s.add(k);
+        r.drafts[q.id] = Array.from(s).sort();
+      }
+      touchState(); renderAll();
+    }
+  } else if (k === "F") {
+    const idx = state.stars.indexOf(q.id);
+    if (idx >= 0) state.stars.splice(idx, 1); else state.stars.push(q.id);
+    touchState(); renderAll();
+  } else if (e.key === "Enter") {
+    if (!r.results[q.id] && (r.drafts[q.id] || []).length) submitQuestion(q.id);
+    else if (viewMode === "single") document.getElementById("btnNext").click();
+  } else if (e.key === "ArrowLeft") {
+    const list = getVisibleQuestions();
+    const idx = list.findIndex(x => x.id === focusQId);
+    if (idx > 0) { focusQId = list[idx-1].id; renderAll(); }
+  } else if (e.key === "ArrowRight") {
+    const list = getVisibleQuestions();
+    const idx = list.findIndex(x => x.id === focusQId);
+    if (idx < list.length - 1) { focusQId = list[idx+1].id; renderAll(); }
+  }
+});
+
+// =========================================================================
+// 6. 首屏立即同步渲染 + 后台非阻塞启动云端同步
+// =========================================================================
+renderAll();
+setTimeout(initFirebaseBackground, 50);
+</script>
+</body>
+</html>

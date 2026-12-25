@@ -1,0 +1,5106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="分细一-10章-DNA的生物合成">
+<title>分细一-10章-DNA的生物合成</title>
+<style>
+:root {
+  --bg: #f3f5f9;
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+  --surface-3: #eef2f7;
+  --border: #dfe5ee;
+  --text: #16202e;
+  --muted: #64748b;
+  --primary: #2563eb;
+  --primary-h: #1d4ed8;
+  --primary-soft: #eff6ff;
+  --ok: #15803d;
+  --ok-bg: #dcfce7;
+  --ok-bd: #86efac;
+  --miss: #b45309;
+  --miss-bg: #fef3c7;
+  --miss-bd: #fcd34d;
+  --err: #b91c1c;
+  --err-bg: #fee2e2;
+  --err-bd: #fca5a5;
+  --star: #ca8a04;
+  --star-bg: #fef9c3;
+  --info: #1d4ed8;
+  --info-bg: #dbeafe;
+  --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+  --r: 12px;
+  --rs: 8px;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+}
+[data-theme="dark"] {
+  --bg: #0f141c;
+  --surface: #171f2b;
+  --surface-2: #1c2635;
+  --surface-3: #222e40;
+  --border: #2c3a4f;
+  --text: #e6ecf5;
+  --muted: #93a4bc;
+  --primary: #3b82f6;
+  --primary-h: #60a5fa;
+  --primary-soft: #172a4a;
+  --ok: #4ade80;
+  --ok-bg: #112e1d;
+  --ok-bd: #1f5c37;
+  --miss: #fbbf24;
+  --miss-bg: #31250c;
+  --miss-bd: #6b4e16;
+  --err: #f87171;
+  --err-bg: #36171a;
+  --err-bd: #70292f;
+  --star: #facc15;
+  --star-bg: #332a0c;
+  --info: #60a5fa;
+  --info-bg: #162b4d;
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  font-size: 14px;
+  padding-bottom: calc(36px + env(safe-area-inset-bottom));
+}
+.topbar {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding-top: env(safe-area-inset-top);
+}
+.topbar-in {
+  max-width: 1020px; margin: 0 auto;
+  padding: 8px 14px 6px;
+}
+.top-row1 {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+}
+.brand-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+.title { font-size: 15px; font-weight: 700; white-space: nowrap; }
+.sync-pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 11px; color: var(--muted);
+  background: var(--surface-3); border: 1px solid var(--border);
+  padding: 2px 9px; border-radius: 999px; cursor: pointer;
+  white-space: nowrap;
+}
+.sync-pill.ok { color: var(--ok); border-color: var(--ok-bd); background: var(--ok-bg); }
+.sync-pill.err { color: var(--err); border-color: var(--err-bd); background: var(--err-bg); }
+.sync-pill.syncing { color: var(--miss); border-color: var(--miss-bd); background: var(--miss-bg); }
+.top-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.prog-track {
+  height: 4px; background: var(--surface-3); border-radius: 99px;
+  overflow: hidden; margin: 7px 0 6px;
+}
+.prog-fill {
+  height: 100%; background: var(--primary); width: 0%; transition: width .2s;
+}
+.top-row2 {
+  display: flex; flex-direction: column; align-items: stretch; gap: 6px;
+}
+.top-subrow {
+  display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
+}
+.seg { display: contents; }
+.top-row2 .btn { padding: 4px 8px; font-size: 12px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  padding: 5px 10px; border-radius: var(--rs);
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--text); font-size: 12px; font-weight: 600;
+  cursor: pointer; font-family: inherit; white-space: nowrap;
+  transition: background .12s, border-color .12s;
+}
+.btn:hover:not(:disabled) { background: var(--surface-3); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn-p { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn-p:hover:not(:disabled) { background: var(--primary-h); }
+.btn-d { color: var(--err); border-color: var(--err-bd); background: var(--err-bg); }
+.btn-active { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn-icon { padding: 5px 7px; }
+.container { max-width: 1020px; margin: 0 auto; padding: 14px; display: flex; flex-direction: column; gap: 14px; }
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); box-shadow: var(--shadow); padding: 16px;
+}
+.q-card { padding: 16px; }
+.q-head {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 8px; margin-bottom: 8px; flex-wrap: wrap;
+}
+.badges { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.badge {
+  font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+  background: var(--surface-3); color: var(--muted); border: 1px solid var(--border);
+}
+.b-a { background: var(--info-bg); color: var(--info); border-color: transparent; }
+.b-b { background: #e0f2fe; color: #0369a1; border-color: transparent; }
+[data-theme="dark"] .b-b { background: #0c2d48; color: #38bdf8; }
+.b-tf { background: #fef3c7; color: #b45309; border-color: transparent; }
+[data-theme="dark"] .b-tf { background: #451a03; color: #fbbf24; }
+.blank-ans { color: var(--primary); font-weight: 700; padding: 0 3px; border-bottom: 1.5px solid var(--primary); }
+.blank-ans.masked { background: var(--primary-soft); color: transparent; border-radius: 4px; user-select: none; }
+.study-head-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.b-x { background: #ede9fe; color: #6d28d9; border-color: transparent; }
+[data-theme="dark"] .b-x { background: #2e1d52; color: #c4b5fd; }
+.b-ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+.b-miss { background: var(--miss-bg); color: var(--miss); border-color: var(--miss-bd); }
+.b-err { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); }
+.b-star { background: var(--star-bg); color: var(--star); border-color: var(--miss-bd); }
+.b-topic { font-weight: 500; cursor: pointer; }
+.b-topic:hover { border-color: var(--primary); color: var(--primary); }
+.q-stem { font-size: 16px; font-weight: 600; margin: 4px 0 12px; line-height: 1.5; }
+.opts { display: flex; flex-direction: column; gap: 8px; }
+.opt-row { display: flex; align-items: stretch; gap: 6px; }
+.opt-btn {
+  flex: 1; text-align: left; display: flex; align-items: flex-start; gap: 10px;
+  padding: 10px 12px; border-radius: var(--rs);
+  border: 1.5px solid var(--border); background: var(--surface);
+  color: var(--text); font-size: 14px; line-height: 1.45;
+  cursor: pointer; font-family: inherit;
+}
+.opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--surface-2); }
+.opt-btn.sel { border-color: var(--primary); background: var(--primary-soft); }
+.opt-btn.elim .opt-txt { text-decoration: line-through; opacity: .45; }
+.opt-btn.c-ok { border-color: var(--ok-bd); background: var(--ok-bg); }
+.opt-btn.c-err { border-color: var(--err-bd); background: var(--err-bg); }
+.opt-btn.c-miss { border-color: var(--miss-bd); background: var(--miss-bg); border-style: dashed; }
+.opt-k {
+  width: 24px; height: 24px; border-radius: 6px; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700;
+  background: var(--surface-3); border: 1px solid var(--border); color: var(--text);
+}
+.opt-btn.sel .opt-k { background: var(--primary); color: #fff; border-color: var(--primary); }
+.opt-btn.c-ok .opt-k { background: var(--ok); color: #fff; border-color: var(--ok); }
+.opt-btn.c-err .opt-k { background: var(--err); color: #fff; border-color: var(--err); }
+.opt-btn.c-miss .opt-k { background: var(--miss); color: #fff; border-color: var(--miss); }
+.elim-btn {
+  width: 34px; border-radius: var(--rs); border: 1px solid var(--border);
+  background: var(--surface-2); color: var(--muted); cursor: pointer;
+  font-size: 12px; font-weight: 700; flex-shrink: 0;
+}
+.elim-btn.on { background: var(--surface-3); color: var(--text); border-color: var(--muted); }
+.q-foot {
+  margin-top: 12px; display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; flex-wrap: wrap;
+}
+.exp-wrap {
+  margin-top: 14px; border-top: 1px dashed var(--border); padding-top: 12px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.exp-summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  padding: 8px 12px; border-radius: var(--rs); font-size: 13px; font-weight: 600;
+  background: var(--surface-2); border: 1px solid var(--border);
+}
+.exp-summary.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+.exp-summary.miss { background: var(--miss-bg); color: var(--miss); border-color: var(--miss-bd); }
+.exp-summary.err { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); }
+.note-box {
+  font-size: 12px; padding: 8px 10px; border-radius: var(--rs);
+  background: var(--miss-bg); color: var(--miss); border: 1px solid var(--miss-bd);
+}
+.tb-box {
+  font-size: 12px; padding: 8px 10px; border-radius: var(--rs);
+  background: var(--info-bg); color: var(--info); border: 1px solid var(--border);
+}
+.exp-list { display: flex; flex-direction: column; gap: 6px; }
+.exp-card {
+  padding: 9px 11px; border-radius: var(--rs);
+  border: 1px solid var(--border); background: var(--surface-2);
+  font-size: 13px; line-height: 1.5;
+}
+.exp-card.is-ok { border-left: 4px solid var(--ok); }
+.exp-card.is-err { border-left: 4px solid var(--err); }
+.exp-card.is-miss { border-left: 4px solid var(--miss); }
+.exp-card-head {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 3px; font-weight: 700;
+}
+.tag-mini {
+  font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 99px;
+}
+.meta-editor {
+  margin-top: 8px; padding: 10px; border-radius: var(--rs);
+  background: var(--surface-2); border: 1px solid var(--border);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.err-tags { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.err-tag {
+  font-size: 11px; padding: 3px 8px; border-radius: 99px;
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--muted); cursor: pointer;
+}
+.err-tag.on { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); font-weight: 700; }
+textarea, input[type="text"], input[type="email"], input[type="password"], select {
+  font-family: inherit; font-size: 13px; color: var(--text);
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--rs); padding: 7px 10px;
+}
+textarea { width: 100%; resize: vertical; min-height: 54px; }
+.grid-nav {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 6px;
+}
+.cell {
+  height: 36px; border-radius: 7px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); font-size: 11px; font-weight: 700;
+  cursor: pointer; position: relative; display: flex; align-items: center; justify-content: center;
+}
+.cell.cur { outline: 2px solid var(--primary); outline-offset: 1px; }
+.cell.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+.cell.miss { background: var(--miss-bg); color: var(--miss); border-color: var(--miss-bd); }
+.cell.err { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); }
+.cell.star::after {
+  content: "★"; position: absolute; top: -4px; right: 1px; font-size: 9px; color: var(--star);
+}
+.stats-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px;
+}
+.stat-box {
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: var(--rs); padding: 8px 10px; text-align: center;
+}
+.stat-v { font-size: 18px; font-weight: 700; }
+.stat-l { font-size: 11px; color: var(--muted); }
+.topic-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 6px 8px; border-radius: var(--rs); border: 1px solid var(--border);
+  background: var(--surface-2); font-size: 12px; cursor: pointer;
+}
+.topic-row:hover { border-color: var(--primary); }
+.round-chip {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px;
+  border-radius: var(--rs); border: 1px solid var(--border); background: var(--surface-2);
+  font-size: 12px; cursor: pointer;
+}
+.round-chip.active { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); font-weight: 700; }
+.single-nav {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 14px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r);
+}
+.study-item {
+  border: 1px solid var(--border); border-radius: var(--rs);
+  padding: 12px; background: var(--surface-2); margin-bottom: 8px;
+}
+.study-q { font-weight: 700; font-size: 14px; margin-bottom: 6px; }
+.study-a { font-size: 13px; white-space: pre-line; color: var(--text); }
+.modal-bg {
+  position: fixed; inset: 0; background: rgba(0, 0, 0, 0.5);
+  display: none; align-items: center; justify-content: center; padding: 14px; z-index: 100;
+}
+.modal-bg.open { display: flex; }
+.modal {
+  width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 18px; box-shadow: 0 20px 50px rgba(0,0,0,0.28);
+}
+.modal h3 { margin: 0 0 8px; font-size: 16px; }
+.modal-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+.hidden { display: none !important; }
+.muted { color: var(--muted); font-size: 12px; }
+.row-wrap { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+@media (max-width: 640px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .q-stem { font-size: 15px; }
+  .opt-btn { font-size: 13.5px; padding: 9px 10px; }
+  .card, .q-card { padding: 12px; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="top-row1">
+      <div class="brand-wrap">
+        <a class="btn" href="./index.html" style="text-decoration:none;padding:4px 9px;font-size:12px;" title="返回刷题总目录">← 目录</a>
+        <span class="title">分细一-10章-DNA的生物合成</span>
+        <span class="sync-pill" id="syncPill" title="点击重试同步或查看状态">📱 已暂存本地</span>
+        <span class="badge" id="roundBadge">第 1 轮 · 0/119</span>
+      </div>
+      <div class="top-actions">
+        <button class="btn btn-icon" id="btnTheme" title="切换浅色/深色模式" aria-label="切换主题">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <button class="btn" id="btnAuth">云端登录</button>
+      </div>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+    <div class="top-row2">
+      <div class="top-subrow">
+        <button class="btn" id="btnPanelStats" style="border-color:var(--primary);color:var(--primary);">题卡</button>
+        <div class="seg" id="modeSeg">
+          <button class="btn btn-active" data-mode="quiz">刷题</button>
+          <button class="btn" data-mode="review">背题复盘</button>
+          <button class="btn" data-mode="focus">错题与重点</button>
+          <button class="btn" data-mode="terms">名解(12)</button>
+          <button class="btn" data-mode="essay">问答(13)</button>
+        </div>
+      </div>
+      <div class="top-subrow">
+        <button class="btn btn-p" id="btnNewRound">+ 新一轮</button>
+        <button class="btn" id="btnSubmitAll">整卷交卷</button>
+        <button class="btn" id="btnViewToggle">切换单题专注</button>
+        <button class="btn" id="btnPanelBackup">备份/数据</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- Collapsible Filter Banner -->
+  <div class="card hidden" id="filterBanner" style="padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+    <span id="filterBannerText" style="font-size:13px;font-weight:600;"></span>
+    <button class="btn" id="btnClearFilter">清除筛选</button>
+  </div>
+
+  <!-- Stats & Navigation Grid Panel -->
+  <section class="card" id="statsPanel">
+    <div class="row-wrap" style="justify-content:space-between;margin-bottom:10px;">
+      <strong>轮次对比与历史快照</strong>
+      <button class="btn" id="btnCloseStats">收起</button>
+    </div>
+    <div class="row-wrap" id="roundsBar" style="margin-bottom:12px;"></div>
+    <div class="stats-grid">
+      <div class="stat-box"><div class="stat-v" id="stDone">0/119</div><div class="stat-l">本轮已交</div></div>
+      <div class="stat-box"><div class="stat-v" id="stAcc">-</div><div class="stat-l">本轮全对率</div></div>
+      <div class="stat-box"><div class="stat-v" id="stMiss" style="color:var(--miss);">0</div><div class="stat-l">漏选(X型)</div></div>
+      <div class="stat-box"><div class="stat-v" id="stErr" style="color:var(--err);">0</div><div class="stat-l">错选/多选</div></div>
+    </div>
+    <div style="margin-bottom:10px;">
+      <div class="row-wrap" style="justify-content:space-between;margin-bottom:6px;">
+        <strong style="font-size:13px;">题卡导航宫格（点击跳题）</strong>
+        <div class="row-wrap" id="gridFilter">
+          <button class="btn btn-active" data-gf="all">全部</button>
+          <button class="btn" data-gf="A">A型</button>
+          <button class="btn" data-gf="X">X型</button>
+          <button class="btn" data-gf="unanswered">未做</button>
+          <button class="btn" data-gf="wrong">错/漏</button>
+          <button class="btn" data-gf="star">重点</button>
+        </div>
+      </div>
+      <div class="grid-nav" id="gridNav"></div>
+    </div>
+    <div>
+      <strong style="font-size:13px;display:block;margin-bottom:6px;">考点薄弱分析（点击筛选该考点题目）</strong>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px;" id="topicStats"></div>
+    </div>
+  </section>
+
+  <!-- Quiz / Review Container -->
+  <div id="quizArea" style="display:flex;flex-direction:column;gap:12px;"></div>
+
+  <!-- Single View Footer Nav -->
+  <div class="single-nav hidden" id="singleNav">
+    <button class="btn" id="btnPrev">← 上一题</button>
+    <span class="muted" id="singlePos" style="font-weight:700;">1 / 119</span>
+    <button class="btn btn-p" id="btnNext">下一题 →</button>
+  </div>
+
+  <!-- Study Area (名词解释 & 问答题) -->
+  <section class="card hidden" id="studyArea"></section>
+
+  <div class="muted" style="text-align:center;padding:6px 0;">
+    快捷键：<code>A–E</code> 选择 · <code>Shift+A–E</code> 排除 · <code>Enter</code> 提交/下一题 · <code>←/→</code> 切题 · <code>F</code> 标为重点
+  </div>
+</main>
+
+<!-- Modal: Start New Round -->
+<div class="modal-bg" id="newRoundModal">
+  <div class="modal">
+    <h3>开启新一轮复习（保留全部历史记录）</h3>
+    <p class="muted">之前各轮的作答、正确率快照、错因与笔记都会完整保留。请选择本轮刷题范围：</p>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;" id="scopeOpts">
+      <label class="round-chip"><input type="radio" name="rscope" value="all" checked> 全卷重刷（119 题）</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="wrong"> 仅刷错题（历史错过或上一轮未全对）</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="x_miss_err"> 仅刷 X 型漏选或错选题</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="star"> 仅刷重点收藏题</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="smart"> 智能复盘池（错题 + 重点 + 尚未连对2次）</label>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" data-close="newRoundModal">取消</button>
+      <button class="btn btn-p" id="btnConfirmNewRound">开始新轮次</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Backup / Data / Bulk Answer / Clear -->
+<div class="modal-bg" id="backupModal">
+  <div class="modal">
+    <h3>备份、标答校对与数据管理</h3>
+    <div style="display:flex;flex-direction:column;gap:12px;margin-top:10px;">
+      <div style="padding:10px;border:1px solid var(--border);border-radius:var(--rs);background:var(--surface-2);">
+        <strong style="font-size:13px;">进度备份（JSON）</strong>
+        <div class="row-wrap" style="margin-top:8px;">
+          <button class="btn" id="btnExportJson">导出 JSON 备份</button>
+          <label class="btn" style="margin:0;">导入 JSON 备份<input type="file" id="importJsonFile" accept=".json" class="hidden"></label>
+        </div>
+      </div>
+
+      <div style="padding:10px;border:1px solid var(--border);border-radius:var(--rs);background:var(--surface-2);">
+        <strong style="font-size:13px;">Markdown 复盘报告</strong>
+        <div class="row-wrap" style="margin-top:8px;">
+          <button class="btn btn-p" id="btnGenMd">一键复制复盘报告</button>
+        </div>
+        <textarea id="mdPreview" class="hidden" style="margin-top:8px;min-height:110px;" readonly></textarea>
+      </div>
+
+      <div style="padding:10px;border:1px solid var(--border);border-radius:var(--rs);background:var(--surface-2);">
+        <strong style="font-size:13px;">批量粘贴标答（校对书后答案）</strong>
+        <div class="muted" style="margin:4px 0;">格式示例：<code>A1:B A2:D X3:ABDE</code>（空格或换行分隔，留空不改）</div>
+        <textarea id="bulkAnsInput" placeholder="例如：&#10;A26:E&#10;X3:ABDE&#10;X18:ABCD"></textarea>
+        <div class="row-wrap" style="margin-top:6px;">
+          <button class="btn" id="btnApplyBulkAns">应用批量标答</button>
+          <button class="btn" id="btnResetAnsOverrides">恢复默认标答</button>
+          <span class="muted" id="bulkAnsMsg"></span>
+        </div>
+      </div>
+
+      <div style="padding:10px;border:1px solid var(--err-bd);border-radius:var(--rs);background:var(--err-bg);">
+        <strong style="font-size:13px;color:var(--err);">危险区域（彻底抹除，与「开启新一轮」不同）</strong>
+        <div class="muted" style="margin:4px 0 8px;">仅当你确定要删除全部轮次、错题、笔记与收藏时使用。</div>
+        <button class="btn btn-d" id="btnAskClear">清空作答记录</button>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" data-close="backupModal">关闭</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Double-Confirm Clear -->
+<div class="modal-bg" id="clearConfirmModal">
+  <div class="modal">
+    <h3 style="color:var(--err);">二次确认：清空全部作答记录</h3>
+    <p class="muted">此操作会永久清空本套题所有轮次的历史快照、作答、错因标签与个人笔记，无法撤销。如只是想重刷，请点取消并改用「+ 新一轮」。</p>
+    <div class="modal-foot">
+      <button class="btn" data-close="clearConfirmModal">取消</button>
+      <button class="btn btn-d" id="btnDoClear">确定彻底清空</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Manual Edit Answer for Single Question -->
+<div class="modal-bg" id="editAnsModal">
+  <div class="modal">
+    <h3 id="editAnsTitle">修改标答</h3>
+    <p class="muted">对照书后参考答案勾选本题正确选项，保存后将立即按新标答重新判分。</p>
+    <div class="row-wrap" id="editAnsChecks" style="margin:10px 0;"></div>
+    <div class="modal-foot">
+      <button class="btn" data-close="editAnsModal">取消</button>
+      <button class="btn btn-p" id="btnSaveSingleAns">保存标答</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Cloud Auth (Login / Register / Password Reset) -->
+<div class="modal-bg" id="authModal">
+  <div class="modal">
+    <h3 id="authTitle">云端同步账号</h3>
+    <p class="muted" id="authDesc">登录或免费注册邮箱账号，实现手机与电脑跨设备云端同步（每人进度完全独立、互不可见）。未登录也可离线完整使用。</p>
+    <div id="authErr" class="note-box hidden" style="margin-bottom:10px;background:var(--err-bg);color:var(--err);border-color:var(--err-bd);"></div>
+    <div id="authOk" class="note-box hidden" style="margin-bottom:10px;background:var(--ok-bg);color:var(--ok);border-color:var(--ok-bd);"></div>
+    <div id="authTabs" class="seg" style="margin-bottom:12px;">
+      <button type="button" class="btn btn-active" id="tabLogin">登录</button>
+      <button type="button" class="btn" id="tabSignup">注册新账号</button>
+    </div>
+    <form id="authForm">
+      <div style="margin-bottom:8px;">
+        <div class="muted" style="margin-bottom:3px;">邮箱</div>
+        <input type="email" id="authEmail" required style="width:100%;" placeholder="your@email.com" autocomplete="email">
+      </div>
+      <div style="margin-bottom:6px;">
+        <div class="muted" style="margin-bottom:3px;">密码</div>
+        <input type="password" id="authPass" required minlength="6" style="width:100%;" placeholder="至少 6 位" autocomplete="current-password">
+      </div>
+      <div id="authResetRow" style="text-align:right;margin-bottom:10px;">
+        <button type="button" id="btnResetPass" style="background:none;border:none;color:var(--pri);font-size:12px;cursor:pointer;padding:2px 0;">忘记密码？发送重置邮件</button>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" data-close="authModal">取消</button>
+        <button type="submit" class="btn btn-p" id="btnLoginSubmit">登录同步</button>
+      </div>
+    </form>
+    <div id="authSignedIn" class="hidden">
+      <div class="tb-box" style="margin-bottom:10px;">当前已登录：<strong id="authUserLabel"></strong></div>
+      <div class="modal-foot">
+        <button class="btn" data-close="authModal">关闭</button>
+        <button class="btn btn-d" id="btnLogout">退出登录</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// =========================================================================
+// 1. 独立题库区（QUESTIONS）— 方便后续核对、勘误或追加
+// =========================================================================
+const STORAGE_KEY = "quiz_molcell1_ch10_ax_v1";
+const APP_ID = "med-quiz-molcell1-ch10";
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyB-cPNJswjxIxMDrpO90zhWvgZi35LtHH0",
+  authDomain: "homework-1ed6a.firebaseapp.com",
+  projectId: "homework-1ed6a",
+  storageBucket: "homework-1ed6a.firebasestorage.app",
+  messagingSenderId: "30011273248",
+  appId: "1:30011273248:web:e80a38bb0e2bf5006fcc45",
+  measurementId: "G-1MVZ40WLJB"
+};
+
+const QUESTIONS = [
+  {
+    "id": "A1",
+    "type": "A",
+    "num": "1",
+    "q": "合成 DNA 的原料是",
+    "options": {
+      "A": "dAMP/dGMP/dCMP/dTMP",
+      "B": "dATP/dGTP/dCTP/dTTP",
+      "C": "dADP/dGDP/dCDP/dTGP",
+      "D": "ATP/GTP/CTP/UTP",
+      "E": "AMP/GMP/CMP/UMP"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "DNA复制",
+      "复制原料",
+      "dNTP"
+    ],
+    "explanations": {
+      "A": "错误。dAMP 等是一磷酸脱氧核苷，没有高能磷酸键，无法直接提供 DNA 链延长所需的能量。",
+      "B": "正确。DNA 合成的直接原料是 4 种三磷酸脱氧核苷（dNTP），即 dATP、dGTP、dCTP、dTTP；字母 d 表示脱氧核糖，T 表示胸腺嘧啶，三磷酸水解可释放能量驱动聚合。",
+      "C": "错误。二磷酸脱氧核苷（且原题印作 dTGP）不能直接作为 DNA 聚合酶的底物。",
+      "D": "错误。ATP、GTP、CTP、UTP 含的是核糖且含尿嘧啶 U，它们是合成 RNA（而非 DNA）的原料。",
+      "E": "错误。AMP、GMP、CMP、UMP 是一磷酸核苷，既不含脱氧核糖也缺乏高能磷酸键，不能作为 DNA 合成原料。"
+    }
+  },
+  {
+    "id": "A2",
+    "type": "A",
+    "num": "2",
+    "q": "DNA 复制时，序列 5'-TAGA-3' 将合成下列哪种互补结构",
+    "options": {
+      "A": "5'-TCTA-3'",
+      "B": "5'-ATCT-3'",
+      "C": "5'-UCUA-3'",
+      "D": "5'-GCGA-3'",
+      "E": "5'-AUCU-3'"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "DNA复制",
+      "碱基互补配对",
+      "反向平行"
+    ],
+    "explanations": {
+      "A": "正确。DNA 双链遵循反向平行和碱基互补配对（A-T、G-C）：模板 5'-TAGA-3' 对应的互补链为 3'-ATCT-5'，按惯例从 5' 到 3' 写就是 5'-TCTA-3'。",
+      "B": "错误。这是把互补碱基顺着写成了 5'→3'，忘记了 DNA 两条链必须反向平行（3' 对 5'）。",
+      "C": "错误。含有尿嘧啶 U，这是转录生成 RNA 时的互补序列，不是 DNA 复制的产物。",
+      "D": "错误。不符合 A 与 T、G 与 C 的碱基互补配对规则。",
+      "E": "错误。既错误地使用了 RNA 的碱基 U，又没有将互补链反向书写。"
+    }
+  },
+  {
+    "id": "A3",
+    "type": "A",
+    "num": "3",
+    "q": "关于大肠埃希菌 DNA 聚合酶Ⅰ的叙述正确的是",
+    "options": {
+      "A": "具有 3'→5' 外切核酸酶活性",
+      "B": "具有 5'→3' 内切核酸酶活性",
+      "C": "是唯一参与大肠埃希菌 DNA 复制的聚合酶",
+      "D": "dUTP 是它的一种作用物",
+      "E": "以双股 DNA 为模板"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "原核DNA聚合酶",
+      "DNA聚合酶Ⅰ",
+      "外切酶活性"
+    ],
+    "explanations": {
+      "A": "正确。大肠埃希菌 DNA 聚合酶Ⅰ具有 5'→3' 聚合酶活性、3'→5' 外切酶活性（即时校读纠错）以及 5'→3' 外切酶活性（切除 RNA 引物和损伤片段）。",
+      "B": "错误。它具有的是 5'→3' 外切核酸酶活性（从链末端逐个切），而不是内切酶活性。",
+      "C": "错误。大肠埃希菌至少有 DNA 聚合酶Ⅰ、Ⅱ、Ⅲ等多种聚合酶，真正负责主力延长的是 DNA 聚合酶Ⅲ。",
+      "D": "错误。DNA 合成的底物是 dATP、dGTP、dCTP、dTTP，正常情况下不含含尿嘧啶的 dUTP。",
+      "E": "错误。DNA 聚合酶必须以解开后的单链 DNA 为模板才能读取碱基序列进行配对。"
+    }
+  },
+  {
+    "id": "A4",
+    "type": "A",
+    "num": "4",
+    "q": "下列对于 DNA 聚合酶Ⅲ描述错误的是",
+    "options": {
+      "A": "催化脱氧核糖核苷酸连接到早期 DNA 的 5' 端",
+      "B": "催化脱氧核苷酸连接到引物链上",
+      "C": "需 4 种不同的 5'-三磷酸脱氧核苷",
+      "D": "可以单链 DNA 为模板",
+      "E": "焦磷酸是反应的产物"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "原核DNA聚合酶",
+      "DNA聚合酶Ⅲ",
+      "合成方向"
+    ],
+    "explanations": {
+      "A": "错误（符合题意）。所有已知 DNA 聚合酶都只能把新的脱氧核苷酸加到已有链的 3'-OH 末端（即 5'→3' 方向延长），绝不能加到 5' 端。",
+      "B": "正确。DNA 聚合酶不能从零开始合成新链，必须把脱氧核苷酸接到引物链的 3'-OH 上。",
+      "C": "正确。需要 dATP、dGTP、dCTP、dTTP 这 4 种 5'-三磷酸脱氧核苷（dNTP）作为底物。",
+      "D": "正确。复制时双链解开，DNA 聚合酶Ⅲ以单链 DNA 为模板合成互补子链。",
+      "E": "正确。每个 dNTP 接入 DNA 链时会脱去两个磷酸基团，释放一分子焦磷酸（PPi）。"
+    }
+  },
+  {
+    "id": "A5",
+    "type": "A",
+    "num": "5",
+    "q": "下列关于原核和真核生物 DNA 复制的描述错误的是",
+    "options": {
+      "A": "以复制叉定点复制，为双向复制",
+      "B": "复制方向为 5'→3'",
+      "C": "前导链和后随链都是不连续复制",
+      "D": "必有冈崎片段，必须切去引物",
+      "E": "最后由 DNA 连接酶连接"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "DNA复制特点",
+      "半不连续复制",
+      "原核与真核比较"
+    ],
+    "explanations": {
+      "A": "正确。原核和真核生物均从特定复制起始点开始，向两侧形成复制叉进行双向复制。",
+      "B": "正确。无论原核还是真核，新合成的 DNA 子链延长方向一律是 5'→3'。",
+      "C": "错误（符合题意）。DNA 复制是半不连续复制：前导链是连续合成的，只有后随链是不连续合成的。",
+      "D": "正确。后随链分段合成形成冈崎片段，且复制起始依赖 RNA 引物，最终都必须切除引物并补齐 DNA。",
+      "E": "正确。引物切除并填补空缺后，相邻 DNA 片段之间的切口必须由 DNA 连接酶封闭连接。"
+    }
+  },
+  {
+    "id": "A6",
+    "type": "A",
+    "num": "6",
+    "q": "DNA 连接酶的作用是",
+    "options": {
+      "A": "使 DNA 形成超螺旋结构",
+      "B": "使 DNA 链内缺口的两个末端连接",
+      "C": "合成 RNA 引物",
+      "D": "将双螺旋解旋",
+      "E": "去除引物，填补空缺"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "DNA连接酶",
+      "DNA复制酶系"
+    ],
+    "explanations": {
+      "A": "错误。调节 DNA 超螺旋结构（松弛或引入超螺旋）是拓扑异构酶的功能。",
+      "B": "正确。DNA 连接酶能催化双链 DNA 中相邻片段的 3'-OH 与 5'-磷酸基之间形成 3',5'-磷酸二酯键，把链内缺口（切口）连接起来。",
+      "C": "错误。合成 RNA 引物是引物酶（一种特殊的 RNA 聚合酶）的作用。",
+      "D": "错误。解开 DNA 双螺旋氢键是解链酶（解旋酶）的作用。",
+      "E": "错误。在原核生物中，去除引物并填补空缺主要是 DNA 聚合酶Ⅰ的功能。"
+    }
+  },
+  {
+    "id": "A7",
+    "type": "A",
+    "num": "7",
+    "q": "DNA 连接酶在下列哪一个过程中是不需要的",
+    "options": {
+      "A": "DNA 复制",
+      "B": "DNA 修复",
+      "C": "DNA 断裂和修饰",
+      "D": "制备重组 DNA",
+      "E": "DNA 复制、修复及重组"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "DNA连接酶",
+      "DNA代谢"
+    ],
+    "explanations": {
+      "A": "错误。DNA 复制中连接冈崎片段必须用到 DNA 连接酶。",
+      "B": "错误。DNA 损伤切除修复在补齐新片段后，必须由 DNA 连接酶封闭最后切口。",
+      "C": "正确。DNA 断裂是由核酸酶或物理化学损伤引起的，修饰（如甲基化）是由甲基转移酶等完成的，都不需要 DNA 连接酶。",
+      "D": "错误。基因工程制备重组 DNA 时，需要用 DNA 连接酶把外源目的基因与载体连接起来。",
+      "E": "错误。DNA 复制、修复和重组这三个过程都需要 DNA 连接酶来封闭磷酸二酯键切口。"
+    }
+  },
+  {
+    "id": "A8",
+    "type": "A",
+    "num": "8",
+    "q": "DNA 以半保留方式进行复制，若一完全被标记的 DNA 分子，置于无放射标记的溶液中复制两代，所产生的 4 个 DNA 分子的放射性状况如何",
+    "options": {
+      "A": "2 个分子有放射性，2 个分子无放射性",
+      "B": "均有放射性",
+      "C": "两条链中的半条具有放射性",
+      "D": "两条链中的一条具有放射性",
+      "E": "均无放射性"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "半保留复制",
+      "同位素标记"
+    ],
+    "explanations": {
+      "A": "正确。原来有 2 条带放射性的亲代单链；半保留复制时这两条老链始终各自保留在 2 个子代 DNA 分子中。复制 1 代得 2 个全带放射性（各含 1 条老链）；再复制 1 代得 4 个 DNA 分子，其中 2 个各含 1 条老链（有放射性），另 2 个两条链全是新合成的（无放射性）。",
+      "B": "错误。那是复制 1 代后的结果（2 个 DNA 分子均有放射性），复制 2 代后只有一半有放射性。",
+      "C": "错误。半保留复制不会把一条单链切碎平分，老链始终保持完整。",
+      "D": "错误。这是描述复制 1 代后每个 DNA 分子的状态，而不是复制 2 代后 4 个分子的总体情况。",
+      "E": "错误。原来的 2 条放射性母链不会消失，因此不可能全部没有放射性。"
+    }
+  },
+  {
+    "id": "A9",
+    "type": "A",
+    "num": "9",
+    "q": "下列生物体系信息传递方式中哪一种目前还没有确实证据",
+    "options": {
+      "A": "DNA→DNA",
+      "B": "DNA→RNA",
+      "C": "RNA→蛋白质",
+      "D": "蛋白质→RNA",
+      "E": "RNA→DNA"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "中心法则",
+      "遗传信息传递"
+    ],
+    "explanations": {
+      "A": "错误。DNA→DNA 即 DNA 复制，是生物界最基本的遗传信息传递方式。",
+      "B": "错误。DNA→RNA 即转录，是将 DNA 信息抄录到 RNA 上的经典过程。",
+      "C": "错误。RNA→蛋白质即翻译，是在核糖体上按 mRNA 密码子合成蛋白质的过程。",
+      "D": "正确。中心法则指出遗传信息一旦流向蛋白质就不能逆向传回核酸，目前没有确实证据表明存在“蛋白质→RNA”的信息传递。",
+      "E": "错误。RNA→DNA 即逆转录，已在 HIV 等逆转录病毒及真核端粒酶中被确证。"
+    }
+  },
+  {
+    "id": "A10",
+    "type": "A",
+    "num": "10",
+    "q": "与冈崎片段的生成有关的代谢是",
+    "options": {
+      "A": "逆转录",
+      "B": "半不连续复制",
+      "C": "不对称转录",
+      "D": "RNA 的剪接",
+      "E": "蛋白质的修饰"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "半不连续复制",
+      "冈崎片段"
+    ],
+    "explanations": {
+      "A": "错误。逆转录是以 RNA 为模板合成 cDNA，不涉及复制叉上的冈崎片段。",
+      "B": "正确。DNA 半不连续复制中，后随链合成方向与解链方向相反，只能一段一段地合成，这些短 DNA 片段就叫冈崎片段。",
+      "C": "错误。不对称转录是 RNA 合成（转录）的特点，指同一基因只以 DNA 双链中的一条链为模板。",
+      "D": "错误。RNA 剪接是真核 mRNA 前体切除内含子、连接外显子的加工过程，与冈崎片段无关。",
+      "E": "错误。蛋白质修饰是翻译后对多肽链的加工，与 DNA 复制中的冈崎片段无关。"
+    }
+  },
+  {
+    "id": "A11",
+    "type": "A",
+    "num": "11",
+    "q": "在 DNA 复制中 RNA 引物的作用是",
+    "options": {
+      "A": "使 DNA 聚合酶Ⅲ活化",
+      "B": "使 DNA 双链解开",
+      "C": "提供 5' 端作合成新 DNA 链起点",
+      "D": "提供 3'-OH 作合成新 DNA 链起点",
+      "E": "提供 3'-OH 作合成新 RNA 链起点"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "RNA引物",
+      "DNA复制起始"
+    ],
+    "explanations": {
+      "A": "错误。RNA 引物不是用来激活 DNA 聚合酶Ⅲ的，而是为其提供可延伸的末端。",
+      "B": "错误。解开 DNA 双链是由解链酶（解旋酶）完成的，不是 RNA 引物的功能。",
+      "C": "错误。DNA 聚合酶无法在 5' 端添加核苷酸，所以不是提供 5' 端。",
+      "D": "正确。DNA 聚合酶不能从头合成新链，必须先由引物酶合成一小段 RNA 引物，提供一个游离的 3'-OH 末端，DNA 聚合酶才能在此基础上不断延长新 DNA 链。",
+      "E": "错误。DNA 复制是要合成新的 DNA 链，不是合成新的 RNA 链。"
+    }
+  },
+  {
+    "id": "A12",
+    "type": "A",
+    "num": "12",
+    "q": "端粒酶的性质是一种",
+    "options": {
+      "A": "DNA 聚合酶",
+      "B": "RNA 聚合酶",
+      "C": "DNA 水解酶",
+      "D": "逆转录酶",
+      "E": "连接酶"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "端粒酶",
+      "逆转录酶",
+      "真核DNA复制"
+    ],
+    "explanations": {
+      "A": "错误。普通 DNA 聚合酶以 DNA 为模板，而端粒酶是以自身携带的 RNA 为模板合成 DNA。",
+      "B": "错误。RNA 聚合酶是合成 RNA 的酶，而端粒酶合成的是染色体末端的 DNA 重复序列。",
+      "C": "错误。端粒酶用于延长而非水解染色体末端的 DNA。",
+      "D": "正确。端粒酶由 RNA 和蛋白质组成，它以自身携带的 RNA 为模板催化合成端粒 DNA，本质上是一种特殊的逆转录酶（依赖 RNA 的 DNA 聚合酶）。",
+      "E": "错误。端粒酶是通过聚合反应延长端粒，而不是单纯连接切口的连接酶。"
+    }
+  },
+  {
+    "id": "A13",
+    "type": "A",
+    "num": "13",
+    "q": "关于 DNA 复制中 DNA 聚合酶的描述，错误的是",
+    "options": {
+      "A": "底物是 dNTP",
+      "B": "必须有 DNA 模板",
+      "C": "合成方向只能是 5'→3'",
+      "D": "需要 ATP 和 Mg2+ 参与",
+      "E": "使 DNA 双链解开"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "DNA聚合酶",
+      "DNA复制酶系"
+    ],
+    "explanations": {
+      "A": "正确。DNA 聚合酶以 4 种 dNTP（dATP、dGTP、dCTP、dTTP）为底物。",
+      "B": "正确。DNA 聚合酶属于模板依赖性酶，必须按 DNA 模板链的碱基序列进行互补配对合成。",
+      "C": "正确。所有 DNA 聚合酶催化子链延长的方向都只能是 5'→3'。",
+      "D": "正确。DNA 复制体系（如滑动夹加载等）需要 ATP 供能，且 DNA 聚合酶催化磷酸二酯键形成必须有 Mg2+ 作为辅助因子。",
+      "E": "错误（符合题意）。使 DNA 双链解开是解链酶（解旋酶）的功能，DNA 聚合酶本身不负责解开双螺旋。"
+    }
+  },
+  {
+    "id": "A14",
+    "type": "A",
+    "num": "14",
+    "q": "关于大肠埃希菌 DNA 聚合酶Ⅲ的说法，错误的是",
+    "options": {
+      "A": "催化 dNTP 连接到 DNA 片段的 5' 羟基末端",
+      "B": "催化 dNTP 连接到引物链上",
+      "C": "需要 4 种不同的 dNTP 为作用物",
+      "D": "是由多种亚基组成的不对称二聚体",
+      "E": "在 DNA 复制中链的延长起主要作用"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "原核DNA聚合酶",
+      "DNA聚合酶Ⅲ"
+    ],
+    "explanations": {
+      "A": "错误（符合题意）。DNA 链的 5' 端通常是磷酸基团而不是羟基，而且 DNA 聚合酶只能把 dNTP 连接到已有链的 3'-OH（3' 羟基）末端。",
+      "B": "正确。复制延长时，DNA 聚合酶Ⅲ将 dNTP 依次连接到 RNA 引物链的 3'-OH 上。",
+      "C": "正确。合成 DNA 需要 dATP、dGTP、dCTP、dTTP 这 4 种 dNTP 底物。",
+      "D": "正确。大肠埃希菌 DNA 聚合酶Ⅲ全酶是由 10 种亚基组成的不对称二聚体，可同时协调合成前导链和后随链。",
+      "E": "正确。DNA 聚合酶Ⅲ聚合速度最快、持续合成能力最强，是原核生物 DNA 复制延长的主力酶。"
+    }
+  },
+  {
+    "id": "A15",
+    "type": "A",
+    "num": "15",
+    "q": "DNA 复制时下列哪一种酶是不需要的",
+    "options": {
+      "A": "DNA 指导的 DNA 聚合酶",
+      "B": "DNA 指导的 RNA 聚合酶",
+      "C": "连接酶",
+      "D": "RNA 指导的 DNA 聚合酶",
+      "E": "解旋酶、拓扑异构酶"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "DNA复制酶系",
+      "逆转录酶"
+    ],
+    "explanations": {
+      "A": "错误。DNA 指导的 DNA 聚合酶就是以 DNA 为模板合成 DNA 的酶，是复制的核心酶。",
+      "B": "错误。引物酶本质上就是一种特殊的 DNA 指导的 RNA 聚合酶，负责以 DNA 为模板合成 RNA 引物，复制中需要它。",
+      "C": "错误。DNA 连接酶负责把冈崎片段连接成完整 DNA 链，是必需的。",
+      "D": "正确。RNA 指导的 DNA 聚合酶是逆转录酶，用于以 RNA 为模板合成 DNA（逆转录），正常 DNA 复制不需要它。",
+      "E": "错误。解旋酶负责打开双链，拓扑异构酶负责消除超螺旋张力，两者都是 DNA 复制必需的。"
+    }
+  },
+  {
+    "id": "A16",
+    "type": "A",
+    "num": "16",
+    "q": "冈崎片段是指",
+    "options": {
+      "A": "DNA 模板上的 DNA 片段",
+      "B": "后随链上合成的 DNA 片段",
+      "C": "前导链上合成的 DNA 片段",
+      "D": "引物酶催化合成的 RNA 片段",
+      "E": "由 DNA 连接酶合成的 DNA"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "冈崎片段",
+      "半不连续复制"
+    ],
+    "explanations": {
+      "A": "错误。冈崎片段是新合成的子链片段，不是亲代 DNA 模板本身。",
+      "B": "正确。后随链因为延伸方向与解链方向相反，只能随着双链逐步解开而分段反向合成，这些不连续合成的短 DNA 片段称为冈崎片段。",
+      "C": "错误。前导链的合成方向与解链方向一致，是连续合成的，不产生冈崎片段。",
+      "D": "错误。引物酶合成的是 RNA 引物，虽然每个冈崎片段前端带有一段 RNA 引物，但冈崎片段主体是指后随链上合成的短 DNA 片段。",
+      "E": "错误。DNA 连接酶只负责把已合成好的冈崎片段连接起来，并不从头合成 DNA。"
+    }
+  },
+  {
+    "id": "A17",
+    "type": "A",
+    "num": "17",
+    "q": "DNA 复制时，不需要下列何种酶的参与",
+    "options": {
+      "A": "DNA 指导的 DNA 聚合酶",
+      "B": "DNA 连接酶",
+      "C": "拓扑异构酶",
+      "D": "解链酶",
+      "E": "限制性内切酶"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "DNA复制酶系",
+      "限制性内切酶"
+    ],
+    "explanations": {
+      "A": "错误。DNA 指导的 DNA 聚合酶负责以 DNA 为模板合成新链，是复制的核心酶。",
+      "B": "错误。DNA 连接酶负责封闭冈崎片段之间的切口，复制中必需。",
+      "C": "错误。拓扑异构酶负责缓解解链产生的超螺旋张力，防止 DNA 打结。",
+      "D": "错误。解链酶负责破坏碱基间的氢键，解开 DNA 双链。",
+      "E": "正确。限制性内切酶是细菌用来切割外来病毒 DNA 的“分子剪刀”（也常用于基因工程），不参与正常 DNA 复制。"
+    }
+  },
+  {
+    "id": "A18",
+    "type": "A",
+    "num": "18",
+    "q": "DNA 复制时，子代 DNA 的合成方式是",
+    "options": {
+      "A": "两条链均为不连续合成",
+      "B": "两条链均为连续合成",
+      "C": "两条链均为不对称转录合成",
+      "D": "两条链均为 5'→3' 合成",
+      "E": "一条链 5'→3'、另一条链 3'→5' 合成"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "DNA复制特点",
+      "合成方向"
+    ],
+    "explanations": {
+      "A": "错误。前导链是连续合成的，只有后随链是不连续合成的。",
+      "B": "错误。由于双链反向平行而聚合酶只能 5'→3' 延伸，后随链无法连续合成。",
+      "C": "错误。不对称转录是 RNA 合成的特点，不是 DNA 复制的方式。",
+      "D": "正确。无论是连续合成的前导链，还是分段合成的后随链，DNA 聚合酶催化合成的方向一律是 5'→3'。",
+      "E": "错误。自然界中不存在 3'→5' 方向合成 DNA 的聚合酶，两条子链都必须是 5'→3' 方向合成。"
+    }
+  },
+  {
+    "id": "A19",
+    "type": "A",
+    "num": "19",
+    "q": "辨认 DNA 复制起始点主要依靠",
+    "options": {
+      "A": "DNA 聚合酶",
+      "B": "解链酶",
+      "C": "引物酶",
+      "D": "拓扑异构酶",
+      "E": "DnaA"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "原核DNA复制起始",
+      "DnaA",
+      "oriC"
+    ],
+    "explanations": {
+      "A": "错误。DNA 聚合酶负责在引物之后延长 DNA 链，不能自主辨认复制起始点。",
+      "B": "错误。解链酶（DnaB）是在 DnaA 识别起始点并局部解链后，由 DnaC 协助招募到位的。",
+      "C": "错误。引物酶（DnaG）负责在解开的模板上合成 RNA 引物，不负责辨认起始点。",
+      "D": "错误。拓扑异构酶负责消除超螺旋张力，不负责识别复制起始点。",
+      "E": "正确。在大肠埃希菌中，DnaA 蛋白专门识别并结合复制起始点 oriC 上的特定序列，使邻近富含 AT 的区域局部解链，启动复制。"
+    }
+  },
+  {
+    "id": "A20",
+    "type": "A",
+    "num": "20",
+    "q": "关于 DNA 的半不连续合成，错误的说法是",
+    "options": {
+      "A": "前导链是连续合成的",
+      "B": "后随链是不连续合成的",
+      "C": "不连续合成的片段是冈崎片段",
+      "D": "前导链和后随链合成中各有一半是不连续合成的",
+      "E": "后随链的合成迟于前导链的合成"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "半不连续复制",
+      "前导链",
+      "后随链"
+    ],
+    "explanations": {
+      "A": "正确。前导链合成方向与解链方向一致，顺着复制叉前进即可连续合成。",
+      "B": "正确。后随链合成方向与解链方向相反，必须分段不连续合成。",
+      "C": "正确。后随链上不连续合成的短片段称为冈崎片段。",
+      "D": "错误（符合题意）。“半不连续”是指两条子链中有一条（前导链）连续、另一条（后随链）不连续，并不是每条链各有一半不连续。",
+      "E": "正确。后随链需要等复制叉解开足够长的一段单链模板后才能开始反向合成，因此启动和完成略迟于前导链。"
+    }
+  },
+  {
+    "id": "A21",
+    "type": "A",
+    "num": "21",
+    "q": "前导链为连续合成，后随链为不连续合成，生命科学家习惯称这种 DNA 复制方式为",
+    "options": {
+      "A": "全不连续复制",
+      "B": "全连续复制",
+      "C": "全保留复制",
+      "D": "半不连续复制",
+      "E": "以上都不是"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "半不连续复制",
+      "DNA复制特点"
+    ],
+    "explanations": {
+      "A": "错误。前导链是连续合成的，所以不是全不连续。",
+      "B": "错误。后随链是分段合成的，所以不是全连续。",
+      "C": "错误。全保留复制是历史上关于亲代与子代链分配的错误假说，实际是半保留复制，且该术语与连续性无关。",
+      "D": "正确。两条子链中一条连续合成（前导链）、一条不连续合成（后随链），这种复制方式称为半不连续复制。",
+      "E": "错误。D 选项准确给出了该复制方式的名称。"
+    }
+  },
+  {
+    "id": "A22",
+    "type": "A",
+    "num": "22",
+    "q": "比较真核生物与原核生物的 DNA 复制，二者的相同之处是",
+    "options": {
+      "A": "引物长度较短",
+      "B": "合成方向是 5'→3'",
+      "C": "冈崎片段长度短",
+      "D": "有多个复制起始点",
+      "E": "DNA 复制的速度较慢"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "原核与真核DNA复制比较",
+      "合成方向"
+    ],
+    "explanations": {
+      "A": "错误。引物长度较短（约 10 nt）是真核生物的特点，原核生物引物相对较长（可达数十个核苷酸）。",
+      "B": "正确。无论是原核生物还是真核生物，DNA 聚合酶都只能沿 5'→3' 方向合成新链，这是二者共同的基本规律。",
+      "C": "错误。冈崎片段较短（约 100–200 nt）是真核生物的特点，原核生物冈崎片段较长（约 1000–2000 nt）。",
+      "D": "错误。有多个复制起始点是真核生物的特点，原核生物环状染色体通常只有 1 个复制起始点。",
+      "E": "错误。单个复制叉移动速度较慢是真核生物的特点，原核生物复制速度远快于真核生物。"
+    }
+  },
+  {
+    "id": "A23",
+    "type": "A",
+    "num": "23",
+    "q": "参与原核 DNA 复制的主要酶是",
+    "options": {
+      "A": "DNA 聚合酶 α",
+      "B": "DNA 聚合酶Ⅱ",
+      "C": "DNA 聚合酶 γ",
+      "D": "DNA 聚合酶 δ",
+      "E": "DNA 聚合酶Ⅲ"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "原核DNA聚合酶",
+      "DNA聚合酶Ⅲ"
+    ],
+    "explanations": {
+      "A": "错误。DNA 聚合酶 α 是真核生物的聚合酶（用希腊字母命名），负责合成引物和起始延长。",
+      "B": "错误。原核 DNA 聚合酶Ⅱ主要参与 DNA 损伤的应急修复，不是正常复制的主力酶。",
+      "C": "错误。DNA 聚合酶 γ 是真核生物线粒体 DNA 复制的专用酶。",
+      "D": "错误。DNA 聚合酶 δ 是真核生物核 DNA 复制的主力酶之一。",
+      "E": "正确。原核生物用罗马数字命名聚合酶，其中 DNA 聚合酶Ⅲ催化效率最高，是原核 DNA 复制延长的主要酶。"
+    }
+  },
+  {
+    "id": "A24",
+    "type": "A",
+    "num": "24",
+    "q": "参与原核 DNA 修复合成的 DNA-pol 是",
+    "options": {
+      "A": "DNA 聚合酶 α",
+      "B": "DNA 聚合酶Ⅰ",
+      "C": "DNA 聚合酶 γ",
+      "D": "DNA 聚合酶 δ",
+      "E": "DNA 聚合酶Ⅲ"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "原核DNA聚合酶",
+      "DNA聚合酶Ⅰ",
+      "DNA修复"
+    ],
+    "explanations": {
+      "A": "错误。DNA 聚合酶 α 属于真核生物，不参与原核 DNA 修复。",
+      "B": "正确。原核生物的 DNA 聚合酶Ⅰ既能切除 RNA 引物并填补空隙，又在 DNA 损伤切除修复中负责填补切除后的空缺。",
+      "C": "错误。DNA 聚合酶 γ 是真核生物线粒体的 DNA 聚合酶。",
+      "D": "错误。DNA 聚合酶 δ 属于真核生物。",
+      "E": "错误。DNA 聚合酶Ⅲ是原核生物正常复制延长的主力酶，而非主要负责切口修复填补的酶。"
+    }
+  },
+  {
+    "id": "A25",
+    "type": "A",
+    "num": "25",
+    "q": "大肠埃希菌对紫外照射形成的损伤所进行的修复是",
+    "options": {
+      "A": "重组修复",
+      "B": "UvrABC",
+      "C": "SOS 修复",
+      "D": "DNA 甲基化修饰",
+      "E": "端粒酶"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "DNA损伤修复",
+      "核苷酸切除修复",
+      "UvrABC"
+    ],
+    "explanations": {
+      "A": "错误。重组修复主要用于损伤大范围存在、复制叉跨越损伤后留下的缺口修复，不是紫外线嘧啶二聚体最经典的切除修复系统。",
+      "B": "正确。紫外线照射会使相邻嘧啶形成二聚体（如 TT 二聚体），大肠埃希菌最主要的修复途径是由 UvrA、UvrB、UvrC 蛋白复合体介导的核苷酸切除修复（NER）。",
+      "C": "错误。SOS 修复是 DNA 严重广泛损伤时启动的应急、易错修复途径。",
+      "D": "错误。DNA 甲基化修饰用于区分亲代母链与子代新链（参与错配修复识别），不能直接切除紫外线损伤。",
+      "E": "错误。端粒酶存在于真核生物中，用于维持染色体末端长度，大肠埃希菌环状 DNA 无端粒。"
+    }
+  },
+  {
+    "id": "A26",
+    "type": "A",
+    "num": "26",
+    "q": "减少染色体 DNA 末端区降解和缩短的方式是",
+    "options": {
+      "A": "重组修复",
+      "B": "UvrABC",
+      "C": "SOS 修复",
+      "D": "DNA 甲基化修饰",
+      "E": "端粒酶"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "端粒",
+      "端粒酶",
+      "真核DNA复制"
+    ],
+    "explanations": {
+      "A": "错误。重组修复用于修复 DNA 损伤或双链断裂，不是专门解决线性染色体末端缩短问题的机制。",
+      "B": "错误。UvrABC 是原核生物的核苷酸切除修复酶系，不解决真核染色体末端缩短。",
+      "C": "错误。SOS 修复是细菌应对严重 DNA 损伤的应急机制。",
+      "D": "错误。DNA 甲基化主要涉及表观遗传调控及错配修复的链识别，不能延长染色体末端。",
+      "E": "正确。真核生物线状染色体每次复制后，后随链最末端的 RNA 引物切除后无法填补，会导致染色体变短；端粒酶能以自身 RNA 为模板延长端粒 DNA，防止末端降解和缩短。"
+    }
+  },
+  {
+    "id": "A27",
+    "type": "A",
+    "num": "27",
+    "q": "在 DNA 复制中，催化去除引物、补充空隙的酶是",
+    "options": {
+      "A": "甲基转移酶",
+      "B": "连接酶",
+      "C": "引物酶",
+      "D": "DNA 聚合酶Ⅰ",
+      "E": "末端转移酶"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "DNA聚合酶Ⅰ",
+      "切除引物",
+      "原核DNA复制"
+    ],
+    "explanations": {
+      "A": "错误。甲基转移酶负责给 DNA 加上甲基标记，不能切除引物或合成 DNA。",
+      "B": "错误。DNA 连接酶只能连接紧挨着的 3'-OH 和 5'-磷酸基，不能去除引物或填补缺失的碱基空隙。",
+      "C": "错误。引物酶的作用是合成 RNA 引物，而不是去除引物。",
+      "D": "正确。原核 DNA 聚合酶Ⅰ同时具有 5'→3' 外切酶活性（切除前方 RNA 引物）和 5'→3' 聚合酶活性（边切边用脱氧核苷酸填补空隙）。",
+      "E": "错误。末端转移酶是在 DNA 3' 端无模板添加核苷酸的工具酶，不参与正常复制中去除引物。"
+    }
+  },
+  {
+    "id": "A28",
+    "type": "A",
+    "num": "28",
+    "q": "催化 DNA 中相邻的 5' 磷酸基和 3' 羟基形成磷酸二酯键的酶是",
+    "options": {
+      "A": "甲基转移酶",
+      "B": "连接酶",
+      "C": "引物酶",
+      "D": "DNA 聚合酶Ⅰ",
+      "E": "末端转移酶"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "DNA连接酶",
+      "磷酸二酯键"
+    ],
+    "explanations": {
+      "A": "错误。甲基转移酶催化甲基化修饰，不形成磷酸二酯键。",
+      "B": "正确。DNA 连接酶的专职工作就是消耗能量（ATP 或 NAD+），催化双链 DNA 切口处相邻的 5'-磷酸基和 3'-羟基连接形成磷酸二酯键。",
+      "C": "错误。引物酶是以游离 NTP 为原料合成 RNA 引物，不能连接已有 DNA 链的切口。",
+      "D": "错误。DNA 聚合酶Ⅰ只能利用三磷酸脱氧核苷（dNTP）逐个延长链，无法把已有片段的单磷酸 5' 端与 3'-OH 直接连起来。",
+      "E": "错误。末端转移酶是往 3' 端加游离 dNTP，不负责封闭相邻 5'-磷酸基与 3'-羟基之间的切口。"
+    }
+  },
+  {
+    "id": "A29",
+    "type": "A",
+    "num": "29",
+    "q": "在 DNA 复制中，催化合成引物的酶是",
+    "options": {
+      "A": "甲基转移酶",
+      "B": "连接酶",
+      "C": "引物酶",
+      "D": "DNA 聚合酶Ⅰ",
+      "E": "末端转移酶"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "引物酶",
+      "RNA引物",
+      "DNA复制酶系"
+    ],
+    "explanations": {
+      "A": "错误。甲基转移酶负责 DNA 甲基化，不合成引物。",
+      "B": "错误。连接酶负责在复制后期封闭 DNA 片段切口，不合成引物。",
+      "C": "正确。引物酶（原核中为 DnaG）是一种特殊的 RNA 聚合酶，能以 DNA 为模板直接从头合成一小段 RNA 引物。",
+      "D": "错误。DNA 聚合酶Ⅰ负责切除引物和填补空隙，不能从头合成引物。",
+      "E": "错误。末端转移酶不参与细胞内正常 DNA 复制的引物合成。"
+    }
+  },
+  {
+    "id": "A30",
+    "type": "A",
+    "num": "30",
+    "q": "复制许可因子（replication licensing factor）在细胞周期的哪一期被激活",
+    "options": {
+      "A": "G1 期",
+      "B": "S 期",
+      "C": "G2 期",
+      "D": "M 期",
+      "E": "G2/M 期"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "真核DNA复制调控",
+      "复制许可因子",
+      "细胞周期"
+    ],
+    "explanations": {
+      "A": "错误。G1 期是复制许可因子（如 MCM 等前复制复合体成分）组装到复制起点上“获得许可”的时期，但此时尚未激活启动复制。",
+      "B": "正确。细胞进入 S 期（DNA 合成期）时，在蛋白激酶（如 CDK2、DDK）作用下，复制许可因子被激活，启动 DNA 复制，且激活后立即失活以保证每个周期 DNA 只复制一次。",
+      "C": "错误。G2 期 DNA 复制已经完成，正在为细胞分裂做准备，不再激活复制许可因子。",
+      "D": "错误。M 期是细胞有丝分裂期，染色体高度浓缩，不进行 DNA 复制。",
+      "E": "错误。G2/M 期是准备进入分裂期的转换节点，不激活 DNA 复制。"
+    }
+  },
+  {
+    "id": "A31",
+    "type": "A",
+    "num": "31",
+    "q": "着色性干皮病是人类的一种遗传性皮肤病，该病的分子基础是",
+    "options": {
+      "A": "细胞膜通透性缺陷引起迅速失水",
+      "B": "在阳光下使温度敏感性转移酶类失活",
+      "C": "受紫外线照射诱导了有毒力的前病毒",
+      "D": "细胞不能合成类胡萝卜素型化合物",
+      "E": "DNA 上胸腺嘧啶二聚体的切除修复系统有缺陷"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "着色性干皮病",
+      "核苷酸切除修复",
+      "DNA损伤与疾病"
+    ],
+    "explanations": {
+      "A": "错误。该病并非细胞膜失水所致，而是皮肤细胞对紫外线造成的 DNA 损伤无法修复。",
+      "B": "错误。并非温度敏感酶失活，而是基因突变导致修复酶本身缺失或无功能。",
+      "C": "错误。与前病毒无关，是人类自身的 DNA 修复基因（XP 基因家族）发生遗传突变。",
+      "D": "错误。人类本来就不能自己合成类胡萝卜素，且这与着色性干皮病无关。",
+      "E": "正确。阳光中的紫外线会诱导皮肤细胞 DNA 形成胸腺嘧啶（TT）二聚体；着色性干皮病患者因核苷酸切除修复（NER）系统有先天缺陷，无法切除这些二聚体，导致极易发生皮肤癌变。"
+    }
+  },
+  {
+    "id": "A32",
+    "type": "A",
+    "num": "32",
+    "q": "与 DNA 修复过程缺陷有关的疾病是",
+    "options": {
+      "A": "着色性干皮病",
+      "B": "卟啉病",
+      "C": "黄疸",
+      "D": "黄嘌呤尿症",
+      "E": "痛风"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "着色性干皮病",
+      "DNA修复缺陷疾病"
+    ],
+    "explanations": {
+      "A": "正确。着色性干皮病是最经典的 DNA 核苷酸切除修复（NER）缺陷引起的遗传病。",
+      "B": "错误。卟啉病是血红素合成途径中相关酶缺陷引起的代谢病，与 DNA 修复无关。",
+      "C": "错误。黄疸是体内胆红素代谢障碍导致皮肤和巩膜发黄的临床表现，与 DNA 修复无关。",
+      "D": "错误。黄嘌呤尿症是黄嘌呤氧化酶缺乏引起的嘌呤分解代谢病。",
+      "E": "错误。痛风是尿酸生成过多或排泄减少导致血尿酸升高、尿酸盐结晶沉积引起的代谢病。"
+    }
+  },
+  {
+    "id": "A33",
+    "type": "A",
+    "num": "33",
+    "q": "下列关于哺乳动物 DNA 复制特点的描述错误的是",
+    "options": {
+      "A": "RNA 引物较小",
+      "B": "冈崎片段较小",
+      "C": "DNA 聚合酶 α、β、γ 参与",
+      "D": "仅有一个复制起点",
+      "E": "片段连接时，由 ATP 供给能量"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "真核DNA复制特点",
+      "多复制起点"
+    ],
+    "explanations": {
+      "A": "正确。真核（哺乳动物）DNA 复制的 RNA 引物较短，通常仅约 10 个核苷酸。",
+      "B": "正确。真核生物的冈崎片段较短，约 100–200 个核苷酸（大致相当于一个核小体的长度）。",
+      "C": "正确。哺乳动物有 α、β、γ、δ、ε 等多种 DNA 聚合酶分别参与核 DNA 复制、修复及线粒体 DNA 复制。",
+      "D": "错误（符合题意）。哺乳动物基因组庞大且复制速度较慢，因此一条染色体上有成千上万个复制起点同时进行双向复制；“仅有一个复制起点”是原核生物的特点。",
+      "E": "正确。真核生物的 DNA 连接酶在连接片段时由 ATP 提供能量（大肠埃希菌则利用 NAD+）。"
+    }
+  },
+  {
+    "id": "A34",
+    "type": "A",
+    "num": "34",
+    "q": "DNA 复制需要：（1）DNA 聚合酶Ⅲ，（2）解链酶，（3）DNA 聚合酶Ⅰ，（4）引物酶，（5）DNA 连接酶参加，其作用的顺序是：",
+    "options": {
+      "A": "4, 3, 1, 2, 5",
+      "B": "2, 3, 4, 1, 5",
+      "C": "4, 2, 1, 5, 3",
+      "D": "4, 2, 1, 3, 5",
+      "E": "2, 4, 1, 3, 5"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "原核DNA复制过程",
+      "DNA复制酶系"
+    ],
+    "explanations": {
+      "A": "错误。还没解开双链就无法合成引物，且 DNA 聚合酶Ⅰ应在聚合酶Ⅲ之后才去切除引物。",
+      "B": "错误。解链后应先由引物酶合成引物，再由聚合酶Ⅲ延长，最后才由聚合酶Ⅰ切引物。",
+      "C": "错误。顺序混乱，未先解链，且在切引物补空缺之前无法连接。",
+      "D": "错误。必须先由解链酶打开 DNA 双链，引物酶才能结合单链模板合成引物。",
+      "E": "正确。原核 DNA 复制的标准步骤为：（2）解链酶解开双链 →（4）引物酶合成 RNA 引物 →（1）DNA 聚合酶Ⅲ延长子链 →（3）DNA 聚合酶Ⅰ切除引物并填补空缺 →（5）DNA 连接酶封闭切口。"
+    }
+  },
+  {
+    "id": "A35",
+    "type": "A",
+    "num": "35",
+    "q": "下列哪种酶具有引物酶和聚合酶的作用",
+    "options": {
+      "A": "DNA 聚合酶 α",
+      "B": "DNA 聚合酶 β",
+      "C": "DNA 聚合酶 γ",
+      "D": "DNA 聚合酶 δ",
+      "E": "DNA 聚合酶 ε"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "真核DNA聚合酶",
+      "DNA聚合酶α"
+    ],
+    "explanations": {
+      "A": "正确。真核生物的 DNA 聚合酶 α 复合体自身含有引物酶亚基，既能合成 RNA 引物，又能接着延长一小段 DNA（引物延伸）。",
+      "B": "错误。DNA 聚合酶 β 主要负责真核细胞核 DNA 的碱基切除修复（低保真短补丁修复），无引物酶活性。",
+      "C": "错误。DNA 聚合酶 γ 专门负责线粒体 DNA 的复制，没有引物酶活性。",
+      "D": "错误。DNA 聚合酶 δ 负责后随链（及部分前导链）的主要延长，需要从聚合酶 α 手中接棒，自身无引物酶活性。",
+      "E": "错误。DNA 聚合酶 ε 主要负责前导链的连续延长及修复，没有引物酶活性。"
+    }
+  },
+  {
+    "id": "A36",
+    "type": "A",
+    "num": "36",
+    "q": "关于真核生物 DNA 聚合酶的说法，错误的是",
+    "options": {
+      "A": "DNA 聚合酶 α 有引物酶作用",
+      "B": "DNA 聚合酶 δ 催化子链的生成",
+      "C": "DNA 聚合酶 β 催化线粒体 DNA 的生成",
+      "D": "PCNA 参与 DNA 聚合酶 δ 的催化作用",
+      "E": "真核生物 DNA 聚合酶常见有 α、β、γ、δ 和 ε 5 种"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "真核DNA聚合酶",
+      "线粒体DNA复制"
+    ],
+    "explanations": {
+      "A": "正确。DNA 聚合酶 α 与引物酶紧密结合，负责合成 RNA 引物及起始延长。",
+      "B": "正确。DNA 聚合酶 δ 是真核核 DNA 延长的主要催化酶之一。",
+      "C": "错误（符合题意）。催化线粒体 DNA 复制的是 DNA 聚合酶 γ（记忆技巧：γ 像线粒体的“线”/高能），而 DNA 聚合酶 β 主要负责细胞核 DNA 损伤修复。",
+      "D": "正确。PCNA（增殖细胞核抗原）形成环形滑动夹，把 DNA 聚合酶 δ 牢牢套在模板上，大幅提高其持续合成能力。",
+      "E": "正确。教材重点介绍的真核生物经典 DNA 聚合酶就是 α、β、γ、δ、ε 这 5 种。"
+    }
+  },
+  {
+    "id": "A37",
+    "type": "A",
+    "num": "37",
+    "q": "在原核 DNA 复制中，可与单股 DNA 链结合的是",
+    "options": {
+      "A": "PCNA",
+      "B": "SSB",
+      "C": "DnaA 蛋白",
+      "D": "CDK2",
+      "E": "CDK1"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "SSB",
+      "单链DNA结合蛋白",
+      "原核DNA复制"
+    ],
+    "explanations": {
+      "A": "错误。PCNA 是真核生物的滑动夹蛋白，不是原核的单链结合蛋白。",
+      "B": "正确。SSB 即单链 DNA 结合蛋白（single-stranded DNA-binding protein），它紧密结合在解开的单链 DNA 上，防止单链重新互补配对成双链，也保护单链不被核酸酶降解。",
+      "C": "错误。DnaA 蛋白识别并结合双链 DNA 上的复制起始点 oriC，不是广泛保护解开后单链的蛋白。",
+      "D": "错误。CDK2 是真核细胞周期依赖性蛋白激酶，调控真核 G1/S 期转换。",
+      "E": "错误。CDK1 是调控真核细胞进入有丝分裂（G2/M 期）的蛋白激酶。"
+    }
+  },
+  {
+    "id": "A38",
+    "type": "A",
+    "num": "38",
+    "q": "下列哪种突变最可能是致死的",
+    "options": {
+      "A": "腺嘌呤替换胸腺嘧啶",
+      "B": "胞嘧啶替换鸟嘌呤",
+      "C": "甲基胞嘧啶替换胞嘧啶",
+      "D": "缺失 3 个核苷酸",
+      "E": "插入 1 个核苷酸"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "基因突变",
+      "框移突变",
+      "点突变"
+    ],
+    "explanations": {
+      "A": "错误。单个碱基替换（点突变）最多只改变 1 个氨基酸，甚至可能是同义突变（氨基酸不变），危害通常较小。",
+      "B": "错误。同样是单个碱基替换（颠换），通常只影响单个密码子。",
+      "C": "错误。甲基化属于表观修饰，不改变碱基配对序列本身。",
+      "D": "错误。遗传密码是每 3 个碱基读 1 个氨基酸，缺失 3 个核苷酸只是少了 1 个氨基酸，后面的阅读框不受影响。",
+      "E": "正确。插入 1 个（非 3 的倍数个）核苷酸会导致框移突变（移码突变），从插入点之后的所有三联体密码子全部错位，整段蛋白质氨基酸序列面目全非或提前终止，因此最可能致死。"
+    }
+  },
+  {
+    "id": "A39",
+    "type": "A",
+    "num": "39",
+    "q": "DNA 复制过程中产生半不连续复制的原因之一是",
+    "options": {
+      "A": "2 条子链由不同的 DNA 聚合酶催化合成",
+      "B": "2 条子链的合成速度不同",
+      "C": "DNA 双螺旋结构由两条反向平行的链构成",
+      "D": "DNA 的两条链间有碱基互补关系",
+      "E": "2 条子链由不同的引物酶催化合成引物"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "半不连续复制",
+      "反向平行",
+      "DNA复制特点"
+    ],
+    "explanations": {
+      "A": "错误。原核生物两条子链均由同一个 DNA 聚合酶Ⅲ二聚体合成，这并非半不连续的根本原因。",
+      "B": "错误。细胞内前导链与后随链的整体推进速度是协调同步的。",
+      "C": "正确。半不连续复制的两个根本原因：一是 DNA 双链反向平行（一条 5'→3'，一条 3'→5'），二是所有 DNA 聚合酶只能沿 5'→3' 方向合成，因此只有一条链能顺着解链方向连续合成，另一条必须分段反向合成。",
+      "D": "错误。碱基互补配对保证了复制的准确性，但不是导致半不连续复制的原因。",
+      "E": "错误。两条链使用的是同一种引物酶，并非引物酶不同。"
+    }
+  },
+  {
+    "id": "A40",
+    "type": "A",
+    "num": "40",
+    "q": "拓扑异构酶具有",
+    "options": {
+      "A": "催化 DNA 新链合成",
+      "B": "催化 3',5'-磷酸二酯键合成",
+      "C": "催化复制过程中引物的合成",
+      "D": "催化逆转录过程中 RNA 链的水解",
+      "E": "催化复制过程中 RNA 引物的水解"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "拓扑异构酶",
+      "磷酸二酯键",
+      "DNA复制酶系"
+    ],
+    "explanations": {
+      "A": "错误。催化 DNA 新链合成是 DNA 聚合酶的功能。",
+      "B": "正确。拓扑异构酶兼具核酸内切酶和连接酶样活性：它先切断 DNA 链的磷酸二酯键让双螺旋旋转松弛超螺旋，随后再重新催化形成 3',5'-磷酸二酯键将切口封好。",
+      "C": "错误。催化引物合成是引物酶的功能。",
+      "D": "错误。水解逆转录中杂合双链的 RNA 是逆转录酶的 RNase H 活性。",
+      "E": "错误。水解去除 RNA 引物是原核 DNA 聚合酶Ⅰ（或真核 RNase H/FEN1）的功能。"
+    }
+  },
+  {
+    "id": "A41",
+    "type": "A",
+    "num": "41",
+    "q": "引发体中不包括的成分是",
+    "options": {
+      "A": "DnaA",
+      "B": "DnaB",
+      "C": "DnaC",
+      "D": "oriC",
+      "E": "解旋酶"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "引发体",
+      "原核DNA复制起始",
+      "DnaA"
+    ],
+    "explanations": {
+      "A": "正确。DnaA 是复制起始点识别蛋白，负责结合 oriC 使局部解链并协助装载 DnaB-DnaC；随后它不构成引发体（primosome）核心组分，因此按教材口径引发体中不包括 DnaA。",
+      "B": "错误。DnaB 即原核解链酶（解旋酶），是引发体的核心成分。",
+      "C": "错误。DnaC 协助将 DnaB 装载到单链模板上，参与引发体的组装。",
+      "D": "错误。本题按教材习惯将 oriC 视为引发体组装定位的起始位点环境，而将先行作用的起始识别蛋白 DnaA 排除在引发体之外。",
+      "E": "错误。解旋酶（即 DnaB）是引发体中负责解链的关键酶。"
+    }
+  },
+  {
+    "id": "A42",
+    "type": "A",
+    "num": "42",
+    "q": "在 DNA 生物合成过程中，PCNA 的作用与哪种原核细胞 DNA 聚合酶或其亚基的作用相当",
+    "options": {
+      "A": "DNA 聚合酶Ⅰ",
+      "B": "DNA 聚合酶Ⅱ",
+      "C": "DNA 聚合酶Ⅲ的 ε 亚基",
+      "D": "DNA 聚合酶Ⅲ的 β 亚基",
+      "E": "DNA 聚合酶Ⅲ的 α 亚基"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "PCNA",
+      "DNA聚合酶Ⅲ亚基",
+      "滑动夹"
+    ],
+    "explanations": {
+      "A": "错误。DNA 聚合酶Ⅰ负责切除引物和修复填补，不是滑动夹。",
+      "B": "错误。DNA 聚合酶Ⅱ主要参与 DNA 损伤修复，与 PCNA 功能不同。",
+      "C": "错误。DNA 聚合酶Ⅲ的 ε 亚基负责 3'→5' 外切酶校读纠错功能。",
+      "D": "正确。真核的 PCNA（增殖细胞核抗原）和原核 DNA 聚合酶Ⅲ的 β 亚基都形成环状“滑动夹”，把 DNA 聚合酶牢牢固定在模板上滑行而不脱落。",
+      "E": "错误。DNA 聚合酶Ⅲ的 α 亚基负责 5'→3' 聚合催化活性。"
+    }
+  },
+  {
+    "id": "A43",
+    "type": "A",
+    "num": "43",
+    "q": "下列关于端粒酶与 DNA 聚合酶 α 的描述，错误的是",
+    "options": {
+      "A": "端粒酶以 RNA 为模板，DNA 聚合酶 α 以 DNA 为模板",
+      "B": "二者均以 dNTP 为原料",
+      "C": "二者均以 RNA 为引物",
+      "D": "二者均催化 3',5'-磷酸二酯键合成",
+      "E": "二者均存在于真核细胞"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "端粒酶",
+      "DNA聚合酶α",
+      "真核DNA复制"
+    ],
+    "explanations": {
+      "A": "正确。端粒酶自带 RNA 作为模板（逆转录酶特性），而 DNA 聚合酶 α 以细胞核内的 DNA 为模板。",
+      "B": "正确。两者合成的产物都是 DNA 链，因此原料都是 4 种 dNTP。",
+      "C": "错误（符合题意）。端粒酶直接以染色体末端原有的 DNA 3'-OH 为引物进行延长，不需要 RNA 引物；只有 DNA 聚合酶 α 依赖 RNA 引物。",
+      "D": "正确。两者都在延长 DNA 链，催化相邻核苷酸间形成 3',5'-磷酸二酯键。",
+      "E": "正确。端粒酶和 DNA 聚合酶 α 都是真核生物特有的酶。"
+    }
+  },
+  {
+    "id": "A44",
+    "type": "A",
+    "num": "44",
+    "q": "下列不能催化 3',5'-磷酸二酯键合成的酶是",
+    "options": {
+      "A": "端粒酶",
+      "B": "DNA 聚合酶 α",
+      "C": "DNA 连接酶",
+      "D": "氨酰-tRNA 合成酶",
+      "E": "腺苷酸环化酶"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "磷酸二酯键",
+      "DNA复制酶系",
+      "氨酰-tRNA合成酶"
+    ],
+    "explanations": {
+      "A": "错误。端粒酶合成端粒 DNA 重复序列，催化形成 3',5'-磷酸二酯键。",
+      "B": "错误。DNA 聚合酶 α 催化脱氧核苷酸聚合，形成 3',5'-磷酸二酯键。",
+      "C": "错误。DNA 连接酶封闭 DNA 切口，直接催化形成 3',5'-磷酸二酯键。",
+      "D": "正确。氨酰-tRNA 合成酶参与蛋白质翻译，它把氨基酸的羧基与 tRNA 3' 端羟基连成高能酯键（氨酰酯键），不是磷酸二酯键。",
+      "E": "错误。腺苷酸环化酶将 ATP 转化为 cAMP（环腺苷酸），在核糖 3' 和 5' 位之间形成分子内 3',5'-环磷酸二酯键。"
+    }
+  },
+  {
+    "id": "A45",
+    "type": "A",
+    "num": "45",
+    "q": "关于 DNA 聚合酶Ⅲ的叙述错误的是",
+    "options": {
+      "A": "有 5'→3' 聚合酶活性",
+      "B": "有 5'→3' 外切酶活性",
+      "C": "有 3'→5' 外切酶活性",
+      "D": "复制延长中催化核苷酸的聚合",
+      "E": "由 10 种亚基组成的不对称异源二聚体"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "DNA聚合酶Ⅲ",
+      "外切酶活性",
+      "原核DNA聚合酶"
+    ],
+    "explanations": {
+      "A": "正确。其 α 亚基具有高效的 5'→3' 聚合酶活性。",
+      "B": "错误（符合题意）。大肠埃希菌中只有 DNA 聚合酶Ⅰ具有 5'→3' 外切酶活性（用来切除 RNA 引物），DNA 聚合酶Ⅲ没有 5'→3' 外切酶活性。",
+      "C": "正确。其 ε 亚基具有 3'→5' 外切酶活性，可在复制时即时校读并切除错配碱基。",
+      "D": "正确。DNA 聚合酶Ⅲ是原核生物 DNA 复制延长阶段的主力催化酶。",
+      "E": "正确。DNA 聚合酶Ⅲ全酶由 α、ε、θ、β、τ、γ、δ、δ'、χ、ψ 共 10 种亚基组成不对称异源二聚体。"
+    }
+  },
+  {
+    "id": "A46",
+    "type": "A",
+    "num": "46",
+    "q": "大肠埃希菌复制起始点的序列特征是",
+    "options": {
+      "A": "串联重复序列 GC 含量多",
+      "B": "串联重复序列 AT 含量多",
+      "C": "反向重复序列 GC 含量多",
+      "D": "反向重复序列 AT 含量多",
+      "E": "碱基组成无明显特征"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "复制起始点",
+      "oriC",
+      "原核DNA复制起始"
+    ],
+    "explanations": {
+      "A": "错误。G-C 之间有 3 个氢键，结合紧密难解链，复制起始点需要富含 A-T 而不是 G-C。",
+      "B": "错误。虽然 oriC 富含 AT 且含有 13 bp 串联重复序列，但本题参考答案依据教材强调其含反向重复/回文特征且富含 AT，故不选 B。",
+      "C": "错误。GC 含量高会使双链过于稳定，不利于复制起始时的局部解链。",
+      "D": "正确。大肠埃希菌复制起始点 oriC 的核心特点是富含 AT（A-T 间只有 2 个氢键，容易解开双链），并含反向重复序列供起始蛋白识别。",
+      "E": "错误。复制起始点有非常保守的特定碱基序列，并非没有特征。"
+    }
+  },
+  {
+    "id": "A47",
+    "type": "A",
+    "num": "47",
+    "q": "不参与大肠埃希菌 DNA 损伤切除修复的成分是",
+    "options": {
+      "A": "UvrA",
+      "B": "DNA 连接酶",
+      "C": "dGTP",
+      "D": "DNA 聚合酶Ⅰ",
+      "E": "XPA"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "核苷酸切除修复",
+      "UvrABC",
+      "XPA"
+    ],
+    "explanations": {
+      "A": "错误。UvrA 是大肠埃希菌核苷酸切除修复（NER）中负责扫描并识别 DNA 损伤的蛋白。",
+      "B": "错误。DNA 连接酶负责在切除修复的最后一步封闭 DNA 切口。",
+      "C": "错误。dGTP 是 DNA 聚合酶Ⅰ在填补切除空缺时必需的 4 种 dNTP 原料之一。",
+      "D": "错误。DNA 聚合酶Ⅰ负责以完整互补链为模板填补切除损伤片段后留下的空隙。",
+      "E": "正确。XPA（着色性干皮病 A 组蛋白）是人类等真核生物的核苷酸切除修复蛋白，不存在于大肠埃希菌中。"
+    }
+  },
+  {
+    "id": "A48",
+    "type": "A",
+    "num": "48",
+    "q": "大肠埃希菌 DNA 损伤切除修复中，辨认并结合 DNA 受损部位的是",
+    "options": {
+      "A": "UvrA",
+      "B": "UvrC",
+      "C": "XPC",
+      "D": "特定内切核酸酶",
+      "E": "DNA-聚合酶"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "核苷酸切除修复",
+      "UvrA",
+      "DNA修复"
+    ],
+    "explanations": {
+      "A": "正确。在大肠埃希菌的 UvrABC 修复系统中，UvrA 与 UvrB 形成复合物，由 UvrA 率先辨认并结合 DNA 受损扭曲部位。",
+      "B": "错误。UvrC 是在 UvrA 离开后结合到 UvrB-DNA 上，负责在损伤两侧切开磷酸二酯键。",
+      "C": "错误。XPC 是人类（真核生物）NER 中识别损伤的蛋白，不属于大肠埃希菌。",
+      "D": "错误。识别步骤由 UvrA 完成，切割步骤才由具有内切活性的 UvrBC 复合体执行。",
+      "E": "错误。DNA 聚合酶负责在损伤片段被切除后填补新的正常序列，不负责识别损伤。"
+    }
+  },
+  {
+    "id": "A49",
+    "type": "A",
+    "num": "49",
+    "q": "下列疾病中，目前已明确主要由基因点突变引起的是",
+    "options": {
+      "A": "珠蛋白生成障碍性",
+      "B": "镰状细胞贫血",
+      "C": "着色性干皮病",
+      "D": "糖尿病",
+      "E": "痛风"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "点突变",
+      "镰状细胞贫血",
+      "基因突变与疾病"
+    ],
+    "explanations": {
+      "A": "错误。珠蛋白生成障碍性贫血（地中海贫血）常由珠蛋白基因大片段缺失或重排等多种机制引起（教材中作为重排举例）。",
+      "B": "正确。镰状细胞贫血是最经典的单碱基点突变（错义突变）疾病：β-珠蛋白基因第 6 位密码子由 GAG 突变为 GTG，使谷氨酸变成缬氨酸，导致红细胞呈镰刀状。",
+      "C": "错误。着色性干皮病是 DNA 切除修复基因缺陷引起，并非教材用来代表“单一经典点突变”的疾病。",
+      "D": "错误。糖尿病大多是遗传易感性与环境因素共同作用的多基因复杂疾病。",
+      "E": "错误。痛风主要与嘌呤代谢紊乱及饮食、遗传等多因素有关，不是单一基因点突变所致。"
+    }
+  },
+  {
+    "id": "A50",
+    "type": "A",
+    "num": "50",
+    "q": "哪种酶同时具有这 3 种酶活性：RNA 指导的 DNA 聚合酶活性，DNA 指导的 DNA 聚合酶活性和 RNase H 活性",
+    "options": {
+      "A": "DNA 连接酶",
+      "B": "拓扑异构酶",
+      "C": "DNA 聚合酶Ⅲ",
+      "D": "DNA 聚合酶 δ",
+      "E": "逆转录酶"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "逆转录酶",
+      "逆转录",
+      "RNase H"
+    ],
+    "explanations": {
+      "A": "错误。DNA 连接酶只有连接 DNA 切口的活性，没有聚合酶和 RNase H 活性。",
+      "B": "错误。拓扑异构酶只负责切断并重连 DNA 以调节超螺旋。",
+      "C": "错误。DNA 聚合酶Ⅲ只有依赖 DNA 的 DNA 聚合酶活性和 3'→5' 外切酶活性。",
+      "D": "错误。DNA 聚合酶 δ 是真核依赖 DNA 的 DNA 聚合酶，不能以 RNA 为模板，也无 RNase H 活性。",
+      "E": "正确。逆转录酶一酶三能：①以病毒 RNA 为模板合成第一条 DNA 链（依赖 RNA 的 DNA 聚合酶）；②水解 RNA-DNA 杂合双链中的 RNA（RNase H 活性）；③以剩下的单链 DNA 为模板合成第二条 DNA 链（依赖 DNA 的 DNA 聚合酶）。"
+    }
+  },
+  {
+    "id": "A51",
+    "type": "A",
+    "num": "51",
+    "q": "DNA 复制的主要方式是",
+    "options": {
+      "A": "半保留复制",
+      "B": "全保留复制",
+      "C": "混合式复制",
+      "D": "不均一复制",
+      "E": "以上都不是"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "半保留复制",
+      "DNA复制特点"
+    ],
+    "explanations": {
+      "A": "正确。DNA 复制时亲代双链解开，各自作为模板合成一条新子链，得到的每个子代 DNA 都保留了一半（一条）亲代链，称为半保留复制。",
+      "B": "错误。全保留复制假说已被 Meselson-Stahl 同位素密度梯度离心实验否定。",
+      "C": "错误。混合式（弥散式）复制假说同样已被实验否定。",
+      "D": "错误。DNA 复制不存在“不均一复制”这一基本方式。",
+      "E": "错误。A 选项半保留复制正是 DNA 复制的核心方式。"
+    }
+  },
+  {
+    "id": "A52",
+    "type": "A",
+    "num": "52",
+    "q": "关于 DNA 复制保真性的叙述错误的是",
+    "options": {
+      "A": "DNA 聚合酶对碱基的选择性",
+      "B": "DNA 聚合酶Ⅰ的即时校读功能",
+      "C": "严格的碱基配对原则",
+      "D": "DNA 聚合酶对模板的依赖性",
+      "E": "DNA 聚合酶对模板的高亲和性"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "DNA复制保真性",
+      "即时校读"
+    ],
+    "explanations": {
+      "A": "正确。DNA 聚合酶的活性中心能严格筛选与模板匹配的正确 dNTP 碱基。",
+      "B": "正确。DNA 聚合酶的 3'→5' 外切酶活性能够及时发现并切除错配碱基，即即时校读功能。",
+      "C": "正确。A-T、G-C 之间严格的氢键互补配对原则是保真性的化学基础。",
+      "D": "正确。DNA 聚合酶必须严格依赖模板链的指令才能合成子链，保证信息忠实传递。",
+      "E": "错误（符合题意）。对模板的高亲和性（如滑动夹协助）主要提高复制的连续性和速度，而不是保证碱基配对准确（保真性）的机制。"
+    }
+  },
+  {
+    "id": "A53",
+    "type": "A",
+    "num": "53",
+    "q": "下列关于 DNA 连接酶的叙述正确的是",
+    "options": {
+      "A": "促进 DNA 形成超螺旋结构",
+      "B": "除去引物，补空缺",
+      "C": "合成 RNA 引物",
+      "D": "使 DNA 分子内相邻的两个片段连接起来",
+      "E": "可直接连接两个断裂的 DNA 片断"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "DNA连接酶",
+      "DNA复制酶系"
+    ],
+    "explanations": {
+      "A": "错误。促进 DNA 形成或松弛超螺旋是拓扑异构酶的作用。",
+      "B": "错误。除去引物并填补空缺是原核 DNA 聚合酶Ⅰ的作用。",
+      "C": "错误。合成 RNA 引物是引物酶的作用。",
+      "D": "正确。DNA 连接酶能在双链 DNA 上，催化相邻两个片段的 3'-OH 和 5'-磷酸基之间形成磷酸二酯键，将它们连接起来。",
+      "E": "错误。细胞内复制时的 DNA 连接酶（如大肠埃希菌连接酶）要求两片段紧邻在同一条完整互补链上，不能随意直接连接两条完全游离断裂的单链 DNA。"
+    }
+  },
+  {
+    "id": "A54",
+    "type": "A",
+    "num": "54",
+    "q": "DNA 连接酶催化的反应需要哪种核苷酸",
+    "options": {
+      "A": "ATP",
+      "B": "GTP",
+      "C": "CTP",
+      "D": "TTP",
+      "E": "UTP"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "DNA连接酶",
+      "ATP供能"
+    ],
+    "explanations": {
+      "A": "正确。真核生物（及 T4 噬菌体）的 DNA 连接酶在催化形成磷酸二酯键时，需要消耗 ATP 提供能量（大肠埃希菌则使用 NAD+）。",
+      "B": "错误。GTP 主要用于蛋白质合成、信号转导等过程，不作为 DNA 连接酶的供能核苷酸。",
+      "C": "错误。CTP 主要参与磷脂合成和 RNA 合成，不用于 DNA 连接酶供能。",
+      "D": "错误。TTP（实为 dTTP）是 DNA 合成的碱基原料，不给 DNA 连接酶供能。",
+      "E": "错误。UTP 主要参与糖原合成和 RNA 合成，不给 DNA 连接酶供能。"
+    }
+  },
+  {
+    "id": "A55",
+    "type": "A",
+    "num": "55",
+    "q": "引起 DNA 损伤的物理因素中属于非电离辐射的是",
+    "options": {
+      "A": "α 粒子",
+      "B": "β 粒子",
+      "C": "x 射线",
+      "D": "γ 射线",
+      "E": "紫外线"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "DNA损伤因素",
+      "紫外线",
+      "物理因素"
+    ],
+    "explanations": {
+      "A": "错误。α 粒子能量高，能使物质电离，属于电离辐射。",
+      "B": "错误。β 粒子是高速电子流，属于电离辐射。",
+      "C": "错误。X 射线穿透力强、能量高，属于典型的电离辐射。",
+      "D": "错误。γ 射线是高能电磁波，属于强电离辐射，可引起 DNA 双链断裂。",
+      "E": "正确。紫外线能量不足以直接电离水分子，属于非电离辐射，但它能被 DNA 碱基吸收并诱发相邻嘧啶形成二聚体。"
+    }
+  },
+  {
+    "id": "A56",
+    "type": "A",
+    "num": "56",
+    "q": "下列参与大肠埃希菌 NER 过程的蛋白质是",
+    "options": {
+      "A": "UvrA",
+      "B": "MutS",
+      "C": "RecA",
+      "D": "Ku",
+      "E": "LexA"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "核苷酸切除修复",
+      "NER",
+      "UvrA"
+    ],
+    "explanations": {
+      "A": "正确。NER 即核苷酸切除修复（nucleotide excision repair），大肠埃希菌的 NER 由 UvrA、UvrB、UvrC 等蛋白共同完成。",
+      "B": "错误。MutS 参与的是大肠埃希菌的错配修复（MMR），不是 NER。",
+      "C": "错误。RecA 主要参与同源重组修复和 SOS 应急修复的启动。",
+      "D": "错误。Ku 蛋白（Ku70/Ku80）是真核生物非同源末端连接（NHEJ）修复双链断裂的关键蛋白。",
+      "E": "错误。LexA 是大肠埃希菌 SOS 修复系统的阻遏蛋白，不参与 NER。"
+    }
+  },
+  {
+    "id": "A57",
+    "type": "A",
+    "num": "57",
+    "q": "下列能引起移码突变的是",
+    "options": {
+      "A": "转换同型碱基",
+      "B": "颠换异型碱基",
+      "C": "点突变",
+      "D": "碱基缺失",
+      "E": "插入 3 个或 3 的倍数个核苷酸"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "框移突变",
+      "碱基缺失",
+      "基因突变类型"
+    ],
+    "explanations": {
+      "A": "错误。转换（如 A↔G、C↔T）属于碱基替换，不改变碱基总数，不会引起阅读框移位。",
+      "B": "错误。颠换（嘌呤与嘧啶互换）同样只是碱基替换，不引起移码突变。",
+      "C": "错误。点突变指单个碱基被另一个碱基替换，不增减碱基数，不会造成移码。",
+      "D": "正确。碱基缺失（尤其是非 3 的倍数个碱基缺失）会打乱后续每 3 个碱基一组的三联体密码阅读方式，引起移码突变（框移突变）。",
+      "E": "错误。插入 3 个或 3 的倍数个核苷酸正好对应整数个密码子，只会多出对应数量的氨基酸，不会打乱后面的阅读框。"
+    }
+  },
+  {
+    "id": "A58",
+    "type": "A",
+    "num": "58",
+    "q": "DNA 损伤后切除修复的说法中不正确的是",
+    "options": {
+      "A": "切除修复包括重组修复及 SOS 修复",
+      "B": "修复机制中以切除修复最为重要",
+      "C": "切除修复包括糖基化酶起始作用的修复进行正确的合成",
+      "D": "切除修复中有 UvrABC 进行的修复",
+      "E": "是对 DNA 损伤部位进行切除，随后进行正确的合成"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "切除修复",
+      "BER",
+      "NER",
+      "DNA损伤修复"
+    ],
+    "explanations": {
+      "A": "错误（符合题意）。切除修复只包括碱基切除修复（BER）和核苷酸切除修复（NER）；重组修复与 SOS 修复属于损伤跨越修复，不属于切除修复。",
+      "B": "正确。切除修复适用范围最广、准确度高，是细胞内最重要和最有效的 DNA 修复机制。",
+      "C": "正确。碱基切除修复（BER）正是由 DNA 糖基化酶识别并切除受损碱基起始，再经合成和连接恢复正常。",
+      "D": "正确。原核生物的核苷酸切除修复（NER）即由 UvrABC 核酸内切酶系统完成。",
+      "E": "正确。切除修复的共同原理都是先切除受损部位，再以完整互补链为模板重新合成正确序列。"
+    }
+  },
+  {
+    "id": "A59",
+    "type": "A",
+    "num": "59",
+    "q": "关于紫外线照射引起 DNA 分子形成的 TT 二聚体，下列叙述正确的是",
+    "options": {
+      "A": "并不终止复制",
+      "B": "由 DNA 光裂合酶打开 TT 二聚体，恢复 DNA 正常结构",
+      "C": "由胸腺嘧啶二聚体酶所催化",
+      "D": "由两股互补核苷酸链上胸腺嘧啶之间形成共价键",
+      "E": "接移码突变阅读"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "光修复",
+      "TT二聚体",
+      "紫外线损伤"
+    ],
+    "explanations": {
+      "A": "错误。TT 二聚体会使 DNA 双链结构局部扭曲变形，阻碍 DNA 聚合酶前进，从而使复制停滞或终止。",
+      "B": "正确。在细菌等生物中，DNA 光裂合酶（光复活酶）在可见光存在时，可以直接吸收光能将 TT 二聚体的共价键打断，使其直接恢复正常结构。",
+      "C": "错误。TT 二聚体是紫外线光子直接诱发形成的化学损伤，不需要什么“胸腺嘧啶二聚体酶”催化。",
+      "D": "错误。TT 二聚体是在同一条 DNA 链上相邻的两个胸腺嘧啶（T）之间形成共价键，不是两条互补链之间。",
+      "E": "错误。TT 二聚体是结构性大块损伤，会导致复制受阻或错配，并非简单按移码突变继续阅读。"
+    }
+  },
+  {
+    "id": "A60",
+    "type": "A",
+    "num": "60",
+    "q": "真核生物 DNA 复制过程中，下列哪项是复制因子 C 的作用",
+    "options": {
+      "A": "合成 RNA 引物",
+      "B": "水解 RNA 引物",
+      "C": "解开 DNA 双链",
+      "D": "促进 DNA 聚合酶 α/δ 转换",
+      "E": "抑制 DNA 聚合酶 α/δ 转换"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "复制因子C",
+      "RFC",
+      "真核DNA复制"
+    ],
+    "explanations": {
+      "A": "错误。真核生物合成 RNA 引物是由 DNA 聚合酶 α-引物酶复合体完成的。",
+      "B": "错误。水解去除 RNA 引物是由 RNase H 和 FEN1 等酶完成的。",
+      "C": "错误。解开 DNA 双链是由解旋酶（如 MCM 复合体）完成的。",
+      "D": "正确。复制因子 C（RFC）是滑动夹装载蛋白，它识别引物-模板连接处并把 PCNA 装到 DNA 上，从而置换下 DNA 聚合酶 α、招募 DNA 聚合酶 δ，促进 α/δ 聚合酶转换。",
+      "E": "错误。RFC 是促进而非抑制 DNA 聚合酶 α 向 δ 的转换。"
+    }
+  },
+  {
+    "id": "A61",
+    "type": "A",
+    "num": "61",
+    "q": "冈崎片段的生成是由于",
+    "options": {
+      "A": "真核生物有多个复制起始点",
+      "B": "拓扑异构酶的作用",
+      "C": "RNA 引物合成不足",
+      "D": "后随链的复制与解链方向相反",
+      "E": "DNA 连接酶缺失"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "冈崎片段",
+      "半不连续复制"
+    ],
+    "explanations": {
+      "A": "错误。原核生物只有 1 个复制起始点，同样会产生冈崎片段。",
+      "B": "错误。拓扑异构酶只是消除超螺旋，与冈崎片段的产生无关。",
+      "C": "错误。恰恰相反，后随链为了生成多个冈崎片段，需要反复合成很多段 RNA 引物。",
+      "D": "正确。因为 DNA 聚合酶只能 5'→3' 合成，而后随链的 5'→3' 合成方向与复制叉解链方向相反，只能等双链解开一段就回头合成一段，从而形成冈崎片段。",
+      "E": "错误。冈崎片段是正常复制必然产生的中间产物，并非因为连接酶缺失。"
+    }
+  },
+  {
+    "id": "A62",
+    "type": "A",
+    "num": "62",
+    "q": "关于 RNA 引物，错误的是",
+    "options": {
+      "A": "以游离 NTP 为原料聚合而成",
+      "B": "以 DNA 为模板合成",
+      "C": "在复制结束前被切除",
+      "D": "由 DNA 聚合酶催化生成",
+      "E": "为 DNA 复制提供 3'-OH"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "RNA引物",
+      "引物酶"
+    ],
+    "explanations": {
+      "A": "正确。RNA 引物本质上是短链 RNA，因此以游离的 4 种核糖核苷三磷酸（NTP）为原料。",
+      "B": "正确。引物酶以解开的单链 DNA 为模板，按碱基互补原则合成 RNA 引物。",
+      "C": "正确。RNA 引物只是临时“起跑器”，复制完成前会被切除并替换成 DNA。",
+      "D": "错误（符合题意）。RNA 引物是由引物酶（一种特殊的 RNA 聚合酶）催化生成的，不是 DNA 聚合酶催化生成的。",
+      "E": "正确。RNA 引物最核心的作用就是给不能从头合成的 DNA 聚合酶提供一个游离的 3'-OH 末端。"
+    }
+  },
+  {
+    "id": "A63",
+    "type": "A",
+    "num": "63",
+    "q": "真核生物染色体 DNA 复制特点，错误的是",
+    "options": {
+      "A": "冈崎片段较短",
+      "B": "复制呈半不连续性",
+      "C": "需 DNA 聚合酶Ⅲ参与",
+      "D": "可有多个复制起始点",
+      "E": "为半保留复制"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "真核DNA复制特点",
+      "DNA聚合酶"
+    ],
+    "explanations": {
+      "A": "正确。真核生物冈崎片段较短，约 100–200 nt。",
+      "B": "正确。前导链连续合成、后随链不连续合成，呈半不连续性。",
+      "C": "错误（符合题意）。DNA 聚合酶Ⅲ是原核生物（如大肠埃希菌）的酶；真核生物的 DNA 聚合酶用希腊字母命名（α、β、γ、δ、ε）。",
+      "D": "正确。真核生物线状染色体长，具有多个复制起始点同时双向复制以缩短时间。",
+      "E": "正确。所有细胞生物的 DNA 复制均为半保留复制。"
+    }
+  },
+  {
+    "id": "A64",
+    "type": "A",
+    "num": "64",
+    "q": "参与 DNA 复制的物质不包括",
+    "options": {
+      "A": "DNA 聚合酶",
+      "B": "解链酶、拓扑酶",
+      "C": "模板、引物",
+      "D": "光修复酶",
+      "E": "SSB"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "DNA复制体系",
+      "光修复酶"
+    ],
+    "explanations": {
+      "A": "错误。DNA 聚合酶是催化新链合成的核心酶，必须参与复制。",
+      "B": "错误。解链酶负责解开双链，拓扑异构酶负责理顺超螺旋，都是复制必需的。",
+      "C": "错误。DNA 单链模板和 RNA 引物是 DNA 复制启动和进行的必备条件。",
+      "D": "正确。光修复酶（光裂合酶）是专门用来修复紫外线引起的嘧啶二聚体损伤的修复酶，不参与正常 DNA 复制。",
+      "E": "错误。SSB（单链 DNA 结合蛋白）用于稳定解开的单链模板，是复制必需的。"
+    }
+  },
+  {
+    "id": "A65",
+    "type": "A",
+    "num": "65",
+    "q": "进行 DNA 复制实验时，保留全部 DNA 复制体系成分，但以 DNA 聚合酶Ⅱ代替 DNA 连接酶，试分析可能会出现什么后果",
+    "options": {
+      "A": "DNA 高度缠绕，无法作为模板",
+      "B": "DNA 被分解成无数片段",
+      "C": "无 RNA 引物，复制无法进行",
+      "D": "后随链的复制无法完成",
+      "E": "冈崎片段生成过量"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "DNA连接酶",
+      "后随链",
+      "DNA复制实验"
+    ],
+    "explanations": {
+      "A": "错误。防止 DNA 高度缠绕是拓扑异构酶的功能，体系中仍保留了拓扑异构酶。",
+      "B": "错误。DNA 聚合酶Ⅱ不会把 DNA 分解成无数片段。",
+      "C": "错误。体系中仍保留了引物酶，RNA 引物可以正常合成。",
+      "D": "正确。后随链分段合成的冈崎片段在切除引物、填补空缺后，必须由 DNA 连接酶封闭相邻片段间的磷酸二酯键切口；DNA 聚合酶Ⅱ没有连接酶活性，无法封闭切口，导致后随链无法连接完成。",
+      "E": "错误。冈崎片段的数量由模板长度和引物起始决定，缺少连接酶只是无法把它们连成完整长链，不会使其生成过量。"
+    }
+  },
+  {
+    "id": "A66",
+    "type": "A",
+    "num": "66",
+    "q": "真核生物的 DNA 生物合成在细胞周期的哪一期进行",
+    "options": {
+      "A": "S 期",
+      "B": "M 期",
+      "C": "G1 期",
+      "D": "G2 期",
+      "E": "G2/M 期"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "细胞周期",
+      "S期",
+      "真核DNA复制"
+    ],
+    "explanations": {
+      "A": "正确。真核细胞周期分为 G1、S、G2、M 期，其中 S 期（Synthesis phase，DNA 合成期）专门进行核染色体 DNA 的复制。",
+      "B": "错误。M 期是有丝分裂期，主要任务是将已复制好的两套染色体平均分配到两个子细胞中。",
+      "C": "错误。G1 期是 DNA 合成前期，主要合成复制所需的蛋白质和 RNA，为复制做准备。",
+      "D": "错误。G2 期是 DNA 合成后期，DNA 复制已经结束，主要检查复制质量并为分裂做准备。",
+      "E": "错误。G2/M 期是进入细胞分裂的检验与转换期，不进行核 DNA 复制。"
+    }
+  },
+  {
+    "id": "A2_1",
+    "type": "A",
+    "num": "A2-1",
+    "q": "患者，男，10岁，8年前因面部出现褐色斑点，并伴有皮肤干燥而前来医院就诊。皮肤组织病理检查结果显示：表皮过度角化，棘层不规则增厚，基底层色素增加，血管周边有淋巴细胞浸润。结合临床表现及皮肤组织病理检查结果，诊断为着色性干皮病（xeroderma pigmentosum），有关该病发病的分子基础叙述正确的是",
+    "options": {
+      "A": "Lex A类蛋白质缺乏",
+      "B": "MSH2和MLH1基因缺陷",
+      "C": "Uvr类蛋白质缺乏",
+      "D": "光复活酶缺陷",
+      "E": "XP类基因缺陷"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "DNA损伤修复",
+      "核苷酸切除修复",
+      "着色性干皮病"
+    ],
+    "explanations": {
+      "A": "错误。LexA是原核生物（如大肠埃希菌）SOS应急修复系统中的阻遏蛋白，并非人类着色性干皮病的致病蛋白。",
+      "B": "错误。MSH2和MLH1属于错配修复（MMR）基因，它们的缺陷主要导致遗传性非息肉性结肠癌（林奇综合征），而不是着色性干皮病。",
+      "C": "错误。UvrA、UvrB、UvrC是原核生物（细菌）进行核苷酸切除修复（NER）的蛋白质；人类对应的同源修复蛋白家族称为XP蛋白。",
+      "D": "错误。光复活酶（DNA光裂合酶）主要存在于细菌和部分低等真核生物中，人类等胎盘哺乳动物本身缺乏典型的光复活酶，因此该病不是光复活酶缺陷引起的。",
+      "E": "正确。着色性干皮病是一种常染色体隐性遗传病，由人类核苷酸切除修复（NER）通路中的XP类基因（如XPA～XPG等）突变缺陷所致，导致皮肤细胞无法有效修复紫外线引起的嘧啶二聚体损伤，极易发生皮肤癌。"
+    }
+  },
+  {
+    "id": "A2_2",
+    "type": "A",
+    "num": "A2-2",
+    "q": "遗传性非息肉性结肠癌（hereditary non-polyposis colorectal cancer，HNPCC又称林奇综合征，Lynch syndrome），是一种常染色体显性遗传性疾病，占大肠癌总数的15%～18%。其遗传学基础为错配修复基因（mismatch repair，MMR）突变。下面哪两种MMR基因突变在HNPCC的发病中起主要作用",
+    "options": {
+      "A": "hMSH2、hMLH1",
+      "B": "hMSH3、hMSH5",
+      "C": "hMSH3、hMSH6",
+      "D": "hPMS1、hPMS2",
+      "E": "hMSH2、hPMS2"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "DNA损伤修复",
+      "错配修复",
+      "HNPCC"
+    ],
+    "explanations": {
+      "A": "正确。在遗传性非息肉性结肠癌（HNPCC/林奇综合征）患者中，绝大多数致病突变发生在hMSH2（负责识别DNA错配）和hMLH1（负责协调后续切除修复）这两个核心错配修复基因上。",
+      "B": "错误。hMSH3和hMSH5不是HNPCC发病中的主要致病基因（hMSH5主要参与减数分裂同源重组）。",
+      "C": "错误。虽然hMSH6突变也可引起少数HNPCC，但hMSH3与hMSH6的组合并不是HNPCC最主要的两种致病基因。",
+      "D": "错误。hPMS1和hPMS2突变仅占HNPCC病例的极少数，不如hMSH2和hMLH1常见。",
+      "E": "错误。虽然hMSH2是主要致病基因之一，但hPMS2所占比例远低于hMLH1，最主要的组合是hMSH2和hMLH1。"
+    }
+  },
+  {
+    "id": "A2_3",
+    "type": "A",
+    "num": "A2-3",
+    "q": "DNA分子中的胞嘧啶碱基（C）以一定的速率自发脱氨基而变成尿嘧啶（U），这样就会造成潜在的碱基突变。因为U与A配对，子代DNA链中有一条链是U-A配对，而不是C-G配对。但实际上因为体内存在一种DNA损伤修复系统可以阻止这种突变的发生。请问这种修复系统的修复酶是哪种",
+    "options": {
+      "A": "腺嘌呤DNA糖苷酶",
+      "B": "鸟嘌呤DNA糖苷酶",
+      "C": "胞嘧啶DNA糖苷酶",
+      "D": "尿嘧啶DNA糖苷酶",
+      "E": "胸腺嘧啶DNA糖苷酶"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "DNA损伤修复",
+      "碱基切除修复",
+      "脱氨基"
+    ],
+    "explanations": {
+      "A": "错误。腺嘌呤DNA糖苷酶用于识别和切除错误配对或受损的腺嘌呤（A），不针对尿嘧啶（U）。",
+      "B": "错误。鸟嘌呤DNA糖苷酶识别异常或受损的鸟嘌呤（G），不能切除由C脱氨基形成的U。",
+      "C": "错误。胞嘧啶（C）是DNA中原本正常的碱基，脱氨基后已经变成了尿嘧啶（U），需要切除的是异常出现的U而非C。",
+      "D": "正确。DNA中正常情况下只含A、T、C、G四种碱基而不含U；当C自发脱氨基变成U时，碱基切除修复（BER）系统中的尿嘧啶DNA糖苷酶（UDG/UNG）能特异性识别并将U从脱氧核糖上切下，再由后续酶补回正确的C。",
+      "E": "错误。胸腺嘧啶DNA糖苷酶主要识别特定错配（如T-G错配）中的胸腺嘧啶（T），而本题中需要直接清除的是C脱氨基产生的尿嘧啶（U）。"
+    }
+  },
+  {
+    "id": "A2_4",
+    "type": "A",
+    "num": "A2-4",
+    "q": "下图是DNA分子的超螺旋和松弛状态电子显微图（图示左侧上方为紧密缠绕扭曲的超螺旋环状DNA，右侧下方为舒展的松弛环状DNA），主要说明了DNA分子具有下列哪种特性",
+    "options": {
+      "A": "拓扑",
+      "B": "电离",
+      "C": "大分子",
+      "D": "紫外吸收",
+      "E": "酸碱性"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "DNA高级结构",
+      "DNA拓扑学",
+      "超螺旋"
+    ],
+    "explanations": {
+      "A": "正确。环状闭合DNA可以在不切断共价键的情况下通过盘绕形成紧密的超螺旋结构，也可以在拓扑异构酶作用下转变为松弛态，这种空间缠绕与构象变化称为DNA的拓扑特性。",
+      "B": "错误。电离特性是指DNA分子中的磷酸基团在水溶液中解离带负电的性质，无法通过超螺旋和松弛态的电镜图直接体现。",
+      "C": "错误。大分子特性指DNA分子量巨大、链很长，但图中特意对比“超螺旋”与“松弛”两种状态，核心展示的是空间拓扑构象而非单纯的分子大小。",
+      "D": "错误。紫外吸收特性是指DNA碱基中的共轭双键在260nm波长处有最大紫外光吸收，属于光谱学性质，与电镜形态无关。",
+      "E": "错误。酸碱性指DNA因含大量磷酸基团而呈酸性，属于化学性质，并非该电镜图所展示的结构特性。"
+    }
+  },
+  {
+    "id": "A2_5",
+    "type": "A",
+    "num": "A2-5",
+    "q": "下面示意图说明了哪种酶对DNA的作用（图示该酶切开双链DNA中的一条单链，使另一条完整链穿过切口后再重新连接缺口，从而使DNA的超螺旋圈数减少1圈）",
+    "options": {
+      "A": "拓扑异构酶Ⅰ",
+      "B": "拓扑异构酶Ⅱ",
+      "C": "DNA聚合酶Ⅰ",
+      "D": "DNA聚合酶Ⅱ",
+      "E": "DNA聚合酶Ⅲ"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "DNA复制酶类",
+      "拓扑异构酶"
+    ],
+    "explanations": {
+      "A": "正确。拓扑异构酶Ⅰ的作用机制正是切开DNA双链中的一条单链，让另一条链穿过缺口旋转松弛后再连接，每次使DNA的连环数（超螺旋圈数）改变±1，且不需要消耗ATP。",
+      "B": "错误。拓扑异构酶Ⅱ是同时切断DNA的两条链，让另一段双链DNA穿过后再连接，每次使连环数改变±2，并需要消耗ATP，与图中仅切开单链的过程不符。",
+      "C": "错误。DNA聚合酶Ⅰ主要负责原核生物DNA复制中切除RNA引物并填补缺口，以及DNA损伤修复，不负责调节超螺旋拓扑构象。",
+      "D": "错误。DNA聚合酶Ⅱ主要参与原核生物的DNA损伤修复，不具备切断并重连以松弛超螺旋的功能。",
+      "E": "错误。DNA聚合酶Ⅲ是原核生物DNA复制时延长子链的主力聚合酶，不能松弛DNA超螺旋。"
+    }
+  },
+  {
+    "id": "A2_6",
+    "type": "A",
+    "num": "A2-6",
+    "q": "携带有BRCA1基因突变的女性在50岁时会有60%的概率患有乳腺癌。BRCA1基因产物在DNA双链断裂的损伤修复过程中发挥着重要的作用，如果BRCA1蛋白有缺陷或不足，下列哪个过程会受到严重影响",
+    "options": {
+      "A": "胸腺嘧啶二聚体的去除",
+      "B": "RNA引物的去除",
+      "C": "同源重组",
+      "D": "错配修复",
+      "E": "致癌性DNA加合物的移除"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "DNA损伤修复",
+      "双链断裂修复",
+      "同源重组"
+    ],
+    "explanations": {
+      "A": "错误。胸腺嘧啶二聚体主要由紫外线引起，在人类中主要通过核苷酸切除修复（NER，依赖XP蛋白家族）去除，而非BRCA1主导。",
+      "B": "错误。RNA引物的去除属于正常DNA复制过程中的常规步骤（真核生物由RNase H和FEN1等完成），与BRCA1无关。",
+      "C": "正确。DNA双链断裂（DSB）最精确的修复方式是同源重组修复（HR），BRCA1蛋白正是同源重组修复通路中的关键调控与招募因子；其缺陷会导致同源重组修复严重受阻、基因组不稳定，从而大幅增加乳腺癌和卵巢癌风险。",
+      "D": "错误。错配修复（MMR）主要纠正DNA复制时碱基配对错误（由MSH、MLH等蛋白负责），不是BRCA1的主要作用通路。",
+      "E": "错误。致癌性DNA大分子加合物主要通过核苷酸切除修复（NER）移除，而非BRCA1介导的双链断裂同源重组修复。"
+    }
+  },
+  {
+    "id": "A2_7",
+    "type": "A",
+    "num": "A2-7",
+    "q": "在某大型公司行政部门工作的一位38岁女性收到1个包裹后，发现有可疑白色粉末。经分析白色粉末中含有炭疽杆菌。她接受了环丙沙星（ciprofloxacin，一种喹诺酮类抗生素）的治疗。请问环丙沙星是抑制下面哪种酶的活性而发挥抗菌作用",
+    "options": {
+      "A": "DNA聚合酶Ⅲ",
+      "B": "DNA促超螺旋酶（DNA gyrase）",
+      "C": "细菌RNA聚合酶（bacterial RNA polymerase）",
+      "D": "细菌二氢叶酸还原酶（bacterial dihydrofolate reductase）",
+      "E": "细菌肽酰转移酶（bacterial peptidyl transferase activity）"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "DNA复制抑制剂",
+      "拓扑异构酶",
+      "喹诺酮类抗生素"
+    ],
+    "explanations": {
+      "A": "错误。环丙沙星并不直接抑制细菌的DNA聚合酶Ⅲ。",
+      "B": "正确。环丙沙星属于氟喹诺酮类抗生素，其核心靶点是细菌的DNA促超螺旋酶（DNA gyrase，即原核生物的拓扑异构酶Ⅱ），抑制该酶可阻断细菌DNA复制过程中的超螺旋解旋与重连，导致细菌死亡。",
+      "C": "错误。抑制细菌RNA聚合酶（阻断转录）的典型药物是利福平，而不是环丙沙星。",
+      "D": "错误。抑制细菌二氢叶酸还原酶（阻断叶酸和核苷酸合成）的典型药物是甲氧苄啶（TMP），不是环丙沙星。",
+      "E": "错误。抑制细菌核糖体肽酰转移酶（阻断蛋白质合成）的典型药物是氯霉素，不是环丙沙星。"
+    }
+  },
+  {
+    "id": "A2_8",
+    "type": "A",
+    "num": "A2-8",
+    "q": "组蛋白中赖氨酸残基的乙酰化或去乙酰化可以激活或抑制基因的转录。下列哪种组蛋白最不可能参与这一过程",
+    "options": {
+      "A": "H₁",
+      "B": "H₂A",
+      "C": "H₂B",
+      "D": "H₃",
+      "E": "H₄"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "染色质结构",
+      "组蛋白修饰",
+      "核小体"
+    ],
+    "explanations": {
+      "A": "正确。真核生物的核小体核心由H₂A、H₂B、H₃、H₄各两分子组成的八聚体构成，组蛋白乙酰化/去乙酰化主要发生在这些核心组蛋白的N端赖氨酸尾部；而H₁是连接组蛋白（位于核小体之间的连接DNA上，负责进一步压缩染色质），最不可能参与核心组蛋白尾部的乙酰化转录调控。",
+      "B": "错误。H₂A是核小体核心组蛋白之一，其赖氨酸残基可发生乙酰化/去乙酰化修饰以调节染色质松紧度和基因转录。",
+      "C": "错误。H₂B是核小体核心组蛋白之一，积极参与赖氨酸乙酰化调控。",
+      "D": "错误。H₃是核小体核心组蛋白中最常发生乙酰化（如H3K9ac、H3K27ac）和甲基化修饰的蛋白之一。",
+      "E": "错误。H₄也是核小体核心组蛋白之一，其N端尾部富含可被乙酰化的赖氨酸残基。"
+    }
+  },
+  {
+    "id": "A2_9",
+    "type": "A",
+    "num": "A2-9",
+    "q": "患者，男性，48岁，有长期皮肤癌的病史。在过去的6年中，已经从皮肤裸露部位手术切除30多个肿物，并被确诊为着色性干皮病，下列哪项是关于该病酶缺陷的最好描述",
+    "options": {
+      "A": "DNA聚合酶α",
+      "B": "DNA聚合酶γ",
+      "C": "RNA聚合酶Ⅲ",
+      "D": "切除修复酶（Excision repair enzymes）",
+      "E": "DNA链接酶"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "DNA损伤修复",
+      "核苷酸切除修复",
+      "着色性干皮病"
+    ],
+    "explanations": {
+      "A": "错误。DNA聚合酶α主要负责真核生物DNA复制起始阶段的引物合成及短片段延伸，其缺陷并非着色性干皮病的病因。",
+      "B": "错误。DNA聚合酶γ专门负责线粒体DNA的复制，与皮肤紫外线损伤导致的着色性干皮病无关。",
+      "C": "错误。RNA聚合酶Ⅲ负责转录tRNA、5S rRNA等小分子RNA，不参与DNA紫外线损伤的修复。",
+      "D": "正确。着色性干皮病是由于核苷酸切除修复（NER）系统中的切除修复酶（如XP蛋白复合物中的核酸内切酶等）发生遗传性缺陷，导致紫外线照射产生的胸腺嘧啶二聚体无法被切除修复，从而在日晒裸露部位反复发生皮肤癌。",
+      "E": "错误。虽然DNA连接酶参与修复的最后封口步骤，但着色性干皮病最经典、最主要的分子缺陷在于核苷酸切除修复酶（切除受损片段的特异性酶类）。"
+    }
+  },
+  {
+    "id": "A2_10",
+    "type": "A",
+    "num": "A2-10",
+    "q": "一双链DNA分子在体外含有DNA复制所需的酶和有磷-32标记物（³²P labeled compound）的dNTP体系中经过连续两次复制，下列关于复制后所得4个DNA分子放射性分布的描述，正确的是",
+    "options": {
+      "A": "只有1个DNA分子没有放射性",
+      "B": "只有1个DNA分子中的1股链有放射性",
+      "C": "2个DNA分子中的每股链都有放射性",
+      "D": "3个DNA分子中的每股链都有放射性",
+      "E": "4个DNA分子都有放射性，但每个分子中只有1股链有放射性"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "DNA半保留复制",
+      "同位素标记"
+    ],
+    "explanations": {
+      "A": "错误。因为原料dNTP全部带有³²P标记，所有新合成的链都有放射性，所以经过复制后得到的4个DNA分子全都有放射性，不存在没有放射性的分子。",
+      "B": "错误。第1次复制后2个DNA分子各有1条旧链（无标记）和1条新链（有标记）；第2次复制后4个DNA分子全部带放射性，并非只有1个分子的1条链有放射性。",
+      "C": "正确。根据半保留复制原则：原始亲代DNA的两条链都没有标记（记为旧-旧）。第1次复制产生2个DNA分子，都是“旧-新”；第2次复制时，这4条链各自作为模板合成新链，结果得到2个“旧-新”DNA分子（1条链有放射性）和2个“新-新”DNA分子（每股链都有放射性）。",
+      "D": "错误。原始亲代DNA有2条无放射性的旧链，它们在每次复制中都会保留在子代DNA中，因此4个子代DNA中最多只有2个是两条链都带放射性的，不可能是3个。",
+      "E": "错误。4个DNA分子确实都有放射性，但其中有2个是“旧-新”（1股链有放射性），另外2个是“新-新”（2股链都有放射性）。"
+    }
+  },
+  {
+    "id": "A2_11",
+    "type": "A",
+    "num": "A2-11",
+    "q": "流感病毒是一类Ⅴb病毒，也就是说这类病毒的基因组只含有负链RNA。当流感病毒进入宿主细胞后，下列哪项是关于负链RNA直接参与的活动的最好描述",
+    "options": {
+      "A": "直接用于编码病毒蛋白",
+      "B": "作为模版合成正链病毒mRNA",
+      "C": "作为模版合成病毒DNA",
+      "D": "转变成前病毒",
+      "E": "整合到宿主细胞基因组"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "病毒核酸复制",
+      "负链RNA病毒"
+    ],
+    "explanations": {
+      "A": "错误。负链RNA的碱基序列与能被核糖体直接翻译的mRNA（正链）正好互补相反，因此不能直接作为模板翻译出病毒蛋白质。",
+      "B": "正确。负链RNA病毒（如流感病毒）自带依赖RNA的RNA聚合酶，进入宿主细胞后，必须先以自身的负链RNA为模板，转录合成互补的正链病毒mRNA，随后才能由宿主核糖体翻译出病毒蛋白。",
+      "C": "错误。以RNA为模板合成DNA（逆转录）是逆转录病毒（如HIV）的特征，流感病毒不是逆转录病毒，不会合成病毒DNA。",
+      "D": "错误。前病毒是指逆转录病毒合成的病毒双链DNA整合进宿主基因组后的状态，流感病毒不经历这一过程。",
+      "E": "错误。流感病毒的负链RNA不会整合到宿主细胞的DNA基因组中。"
+    }
+  },
+  {
+    "id": "A2_12",
+    "type": "A",
+    "num": "A2-12",
+    "q": "镰状细胞贫血是一种常染色体隐性基因遗传病，主要症状是贫血。患者血液血红蛋白含量及红细胞含量均减少，血液红细胞表现为镰刀状。关于该病的主要原因叙述正确的是",
+    "options": {
+      "A": "珠蛋白的β基因的第6位密码子GAG（编码谷氨酸）突变为GTG（编码缬氨酸）",
+      "B": "珠蛋白的β基因的第6位密码子GTG（编码缬氨酸）突变为GAG（编码谷氨酸）",
+      "C": "珠蛋白的α基因的第6位密码子GAG（编码谷氨酸）突变为GTG（编码缬氨酸）",
+      "D": "珠蛋白的α基因的第6位密码子GTG（编码缬氨酸）突变为GAG（编码谷氨酸）",
+      "E": "珠蛋白的β基因的突变属于移码突变"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "基因突变",
+      "错义突变",
+      "镰状细胞贫血"
+    ],
+    "explanations": {
+      "A": "正确。镰状细胞贫血是最经典的单碱基错义突变疾病：编码血红蛋白β珠蛋白链的基因第6位密码子由GAG（对应mRNA的GAG，编码亲水性的谷氨酸）突变为GTG（对应mRNA的GUG，编码疏水性的缬氨酸），导致血红蛋白在缺氧时聚合成纤维状，使红细胞扭曲成镰刀状。",
+      "B": "错误。把正常序列和突变序列说反了：正常第6位是谷氨酸（GAG），突变后才变成缬氨酸（GTG）。",
+      "C": "错误。突变发生在血红蛋白的β珠蛋白基因上，而不是α珠蛋白基因上。",
+      "D": "错误。既弄错了基因（应为β基因而非α基因），又把突变方向说反了。",
+      "E": "错误。该突变只是单个碱基A被替换成了T（点突变中的错义突变），没有碱基的插入或缺失，因此不属于移码突变。"
+    }
+  },
+  {
+    "id": "A2_13",
+    "type": "A",
+    "num": "A2-13",
+    "q": "利用遗传密码表回答：某DNA编码链序列及翻译的肽链原本为 TTT(Phe)-ACA(Thr)-GTT(Val)-TAT(Tyr)-CTC(Leu)-GGG(Gly)-ATG(Met)，发生突变后翻译产物变为 Phe-Thr-Val-STOP。该突变属于",
+    "options": {
+      "A": "错义突变",
+      "B": "无义突变",
+      "C": "同义突变",
+      "D": "没有突变",
+      "E": "移码突变"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "基因突变",
+      "无义突变",
+      "遗传密码"
+    ],
+    "explanations": {
+      "A": "错误。错义突变是指密码子改变后编码了另一种不同的氨基酸，而本题中第4个密码子原本编码酪氨酸（Tyr），突变后变成了终止信号（STOP）。",
+      "B": "正确。原本编码酪氨酸（Tyr）的第4个密码子TAT发生单碱基替换（变为TAA或TAG，均为终止密码子STOP），使蛋白质翻译提前终止，这种由编码氨基酸的密码子变成终止密码子的突变称为无义突变。",
+      "C": "错误。同义突变是指碱基改变了，但新密码子仍然编码原来的同一种氨基酸（蛋白质序列不变），与本题提前终止明显不符。",
+      "D": "错误。翻译产物从7个氨基酸截短为3个氨基酸，明显发生了突变。",
+      "E": "错误。移码突变是由插入或缺失非3倍数个碱基引起的，通常会导致突变点之后的一连串氨基酸全部改变；而本题前3个氨基酸完全正常，第4位直接变为终止密码子（TAT只需改最后一个碱基即可变成TAA/TAG），属于典型的点突变中的无义突变。"
+    }
+  },
+  {
+    "id": "A2_14",
+    "type": "A",
+    "num": "A2-14",
+    "q": "利用遗传密码表回答：某DNA编码链序列及翻译的肽链原本为 TTT(Phe)-ACA(Thr)-GTT(Val)-TAT(Tyr)-CTC(Leu)-GGG(Gly)-ATG(Met)，发生突变后翻译产物变为 Phe-Thr-Phe-Ile-STOP。关于该突变叙述正确的是",
+    "options": {
+      "A": "第3个密码子的G删除突变",
+      "B": "第2个密码子的A删除突变",
+      "C": "在第2个与第3个密码子之间插入碱基T的突变",
+      "D": "在第2个密码子的AC与C之间插入GT的突变",
+      "E": "第6个密码子可以继续翻译"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "基因突变",
+      "移码突变",
+      "遗传密码"
+    ],
+    "explanations": {
+      "A": "正确。原序列为 TTT | ACA | GTT | TAT | CTC | GGG | ATG。若删除第3个密码子（GTT）中的G，阅读框整体左移1位，新密码子依次变为 TTT(Phe) | ACA(Thr) | TTT(Phe) | ATC(Ile) | ...，与突变后前4位氨基酸 Phe-Thr-Phe-Ile 完全吻合（属于缺失导致的移码突变）。",
+      "B": "错误。若删除第2个密码子（ACA）中的A，第2个密码子本身就会变成CAG（编码Gln）或CAT（编码His），第2位氨基酸不再是Thr，与题意不符。",
+      "C": "错误。若在第2与第3个密码子之间插入T，则从第3位起密码子变为 TGT(Cys) | TTA(Leu) | TCT(Ser)...，与突变后的 Phe-Ile 不符。",
+      "D": "错误。原第2个密码子是ACA而非ACC，且在其中插入GT会改变第2位氨基酸（不再是Thr），与题意不符。",
+      "E": "错误。突变后第5位已经出现了终止密码子（STOP），核糖体遇到终止密码子就会停止翻译并释放肽链，第6个密码子不可能继续翻译。"
+    }
+  },
+  {
+    "id": "A2_15",
+    "type": "A",
+    "num": "A2-15",
+    "q": "一个氨基末端为亮氨酸的25肽，其开放阅读框至少应该由多少个核苷酸残基组成",
+    "options": {
+      "A": "75",
+      "B": "78",
+      "C": "81",
+      "D": "84",
+      "E": "69"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "开放阅读框",
+      "遗传密码",
+      "翻译起始与终止"
+    ],
+    "explanations": {
+      "A": "错误。75个核苷酸仅够组成25个密码子（25×3=75），既漏算了终止密码子，也漏算了起始密码子。",
+      "B": "错误。78个核苷酸对应26个密码子（26×3=78），只多算了1个密码子；但因为成熟25肽的N端是亮氨酸（而非起始密码子编码的甲硫氨酸），说明翻译时最前面的起始甲硫氨酸后来被切除了，因此起始密码子和终止密码子都要额外计入。",
+      "C": "正确。开放阅读框（ORF）必须以起始密码子（AUG，编码甲硫氨酸Met）开头、以终止密码子（不编码氨基酸）结尾。由于成熟25肽的N端是亮氨酸（Leu）而不是甲硫氨酸，说明初始合成的肽链至少含1个起始甲硫氨酸+25个氨基酸=26个氨基酸，再加上1个终止密码子，共需27个密码子，即 27 × 3 = 81 个核苷酸残基。",
+      "D": "错误。84个核苷酸对应28个密码子，比“至少”所需的27个密码子多出1个。",
+      "E": "错误。69个核苷酸仅对应23个密码子，连25个氨基酸都无法编码。"
+    }
+  },
+  {
+    "id": "A2_16",
+    "type": "A",
+    "num": "A2-16",
+    "q": "5-溴尿嘧啶（5-BrU）进入细胞后最终会产生什么结果",
+    "options": {
+      "A": "代替T参与正在合成的DNA中，被NER系统识别并修复",
+      "B": "代替T参与正在合成的DNA中，不影响DNA序列",
+      "C": "代替T参与正在合成的DNA中，并最终导致AT碱基对转换为GC碱基对",
+      "D": "代替U参与正在合成的DNA中，被尿嘧啶-DNA糖苷酶系统识别并",
+      "E": "作为碱基类似物插入DNA碱基对之间，造成移码突变"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "化学诱变剂",
+      "碱基类似物",
+      "基因突变"
+    ],
+    "explanations": {
+      "A": "错误。5-溴尿嘧啶（5-BrU）结构与胸腺嘧啶（T）高度相似，掺入DNA后不会造成明显DNA双螺旋大段畸变，通常不被核苷酸切除修复（NER）系统直接清除。",
+      "B": "错误。5-BrU容易发生互变异构（在酮式和烯醇式之间转换），会引起碱基错配，从而改变DNA序列，并非毫无影响。",
+      "C": "正确。5-BrU是胸腺嘧啶（T）的碱基类似物，其常见的酮式结构像T一样与A配对并掺入新合成的DNA链；但5-BrU很容易转变为烯醇式，在下一轮复制时错误地与G配对，再经复制后最终导致原本的A-T碱基对转换为G-C碱基对（转换突变）。",
+      "D": "错误。正常DNA中不含U，5-BrU是代替T（而非U）掺入DNA的，也不会被尿嘧啶-DNA糖苷酶有效切除。",
+      "E": "错误。5-BrU是“碱基类似物”，通过替代正常碱基掺入DNA引起碱基替换（点突变），而不是像溴化乙锭（EB）那样“嵌入”碱基对之间造成移码突变。"
+    }
+  },
+  {
+    "id": "A2_17",
+    "type": "A",
+    "num": "A2-17",
+    "q": "将下列DNA模板加入含有DNA聚合酶、Mg²⁺和4种dNTP的溶液体系中，哪种模版可引发DNA的合成反应",
+    "options": {
+      "A": "单链闭合环状DNA，包含1000个核苷酸",
+      "B": "双链闭合环状DNA，包含1000个核苷酸对",
+      "C": "单链闭合环状DNA，包含1000个核苷酸，并互补结合一段包含300个核苷酸并具有游离的3′-OH的单链DNA",
+      "D": "双链线性DNA，包含1000个核苷酸对，两端均有游离的3′-OH",
+      "E": "双链线性DNA，包含1000个核苷酸对，其中一端有游离的3′-OH"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "DNA复制条件",
+      "引物与模板",
+      "DNA聚合酶"
+    ],
+    "explanations": {
+      "A": "错误。DNA聚合酶不能从头合成DNA，必须同时具备“单链模板”和“带游离3′-OH的引物”。单纯的单链环状DNA没有引物，无法启动合成。",
+      "B": "错误。完整的双链闭合环状DNA既没有暴露的单链模板，也没有游离的3′-OH末端，无法引发DNA聚合反应。",
+      "C": "正确。单链闭合环状DNA提供了未配对的单链区域作为模板，而与之互补结合的300核苷酸单链DNA且带有游离的3′-OH正好充当了引物，完全满足DNA聚合酶催化延伸的条件。",
+      "D": "错误。完整的双链线性DNA虽然两端有游离的3′-OH，但两条链已经完全配对，3′-OH前方没有突出的单链DNA作为模板，因此DNA聚合酶无法继续向前延伸。",
+      "E": "错误。同样因为是完整配对的双链DNA，缺乏单链模板延伸区，无法引发DNA合成。"
+    }
+  },
+  {
+    "id": "A2_18",
+    "type": "A",
+    "num": "A2-18",
+    "q": "自然环境中，DNA分子中的胞嘧啶以很低的频率进行着自发的脱氨基化，导致基因突变。如果母代DNA分子发生了这种突变，经过1次和2次复制后，则子代中错配碱基的比例分别是",
+    "options": {
+      "A": "25%  25%",
+      "B": "25%  50%",
+      "C": "50%  25%",
+      "D": "50%  50%",
+      "E": "100%  50%"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "DNA半保留复制",
+      "脱氨基突变"
+    ],
+    "explanations": {
+      "A": "错误。第1次复制后，母代含U的那条链会产生1个含U-A异常配对的子代DNA，另一条正常G链产生1个正常G-C子代DNA，因此第1次复制后的比例应为1/2（50%），不是25%。",
+      "B": "错误。随着复制次数增加，含异常碱基U的那条单链在总DNA分子数中所占比例会逐渐稀释减半（50%→25%），而不是从25%上升到50%。",
+      "C": "正确。母代DNA一条链上的C脱氨基变为U（与对侧的G形成错配）。第1次复制得到2个DNA：1个为正常G-C，1个为含异常碱基U的U-A，占1/2（50%）；第2次复制得到4个DNA：原G-C复制出2个正常G-C，原U-A复制出1个T-A（正常碱基对，已固定为突变）和1个仍含异常碱基U的U-A，故仍含错配/异常碱基U的DNA分子占1/4（25%）。",
+      "D": "错误。第2次复制后虽然50%的DNA序列发生了突变（1个U-A和1个T-A），但其中T-A已是正常沃森-克里克配对，只有1/4（25%）仍含U-A异常错配碱基。",
+      "E": "错误。第1次复制时母代正常的G链会合成正常的G-C子代DNA，不可能100%都错配。"
+    }
+  },
+  {
+    "id": "A2_19",
+    "type": "A",
+    "num": "A2-19",
+    "q": "AZT是一种胸苷类似物，在体内可以转变成相应的NTP：AZTPP。AZT目前是治疗HIV感染者和AIDS患者联合用药的基准药物，下面哪项是该药作用机制的最好描述",
+    "options": {
+      "A": "抑制病毒蛋白的合成",
+      "B": "直接结合HIV逆转录酶",
+      "C": "阻止病毒多肽链的水解",
+      "D": "抑制HIV逆转录酶催化DNA的合成，造成HIV DNA合成的末端终止",
+      "E": "抑制病毒整合酶的活性"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "逆转录",
+      "抗HIV药物",
+      "链终止剂"
+    ],
+    "explanations": {
+      "A": "错误。AZT（齐多夫定）针对的是病毒DNA的逆转录合成过程，而非直接抑制核糖体合成病毒蛋白。",
+      "B": "错误。仅说“直接结合逆转录酶”不够准确，AZT属于核苷类逆转录酶抑制剂（NRTI），关键在于它作为底物掺入新合成的DNA链后导致链终止（而非像非核苷类抑制剂那样单纯变构结合酶）。",
+      "C": "错误。阻止病毒多肽链水解的是HIV蛋白酶抑制剂（如利托那韦），不是AZT。",
+      "D": "正确。AZT（叠氮胸苷）的3′位羟基（-OH）被叠氮基（-N₃）取代。它在细胞内磷酸化为AZTPP后，会被HIV逆转录酶当作dTTP掺入正在合成的病毒DNA链中；由于缺乏游离的3′-OH，无法继续与下一个核苷酸形成磷酸二酯键，从而造成HIV DNA合成的末端终止。",
+      "E": "错误。抑制病毒整合酶的药物是整合酶抑制剂（如拉替拉韦），不是AZT。"
+    }
+  },
+  {
+    "id": "A2_20",
+    "type": "A",
+    "num": "A2-20",
+    "q": "EB是一种常用的DNA染料，可引起DNA突变而致癌，其致癌的原因是",
+    "options": {
+      "A": "作为DNA嵌入试剂插入DNA碱基对之间，造成移码突变",
+      "B": "作为碱基类似物掺入正在复制的DNA中，造成突变",
+      "C": "与DNA紧密结合，影响DNA的正常复制",
+      "D": "具有很强的细胞毒性、抑制细胞增殖",
+      "E": "是DNA聚合酶的强抑制剂"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "化学诱变剂",
+      "移码突变",
+      "嵌入剂"
+    ],
+    "explanations": {
+      "A": "正确。EB（溴化乙锭）是一种平面多环芳香族分子，能够像插片一样嵌入DNA双螺旋相邻的碱基对之间，使双螺旋局部扭曲变形；在DNA复制时容易引起单个或多个碱基的插入或缺失，从而造成移码突变，因此具有强诱变性和致癌性。",
+      "B": "错误。EB不是碱基类似物（碱基类似物如5-BrU是替代正常碱基掺入链中），而是嵌在碱基对平面之间的嵌入剂。",
+      "C": "错误。虽然EB能与DNA结合，但这并没有准确点出它导致“基因突变而致癌”的核心机制——即嵌入碱基对之间引起移码突变。",
+      "D": "错误。单纯的细胞毒性和抑制细胞增殖会导致细胞死亡，而不是引起DNA突变并致癌的直接原因。",
+      "E": "错误。EB的作用靶点是DNA双螺旋结构本身，而非直接作为DNA聚合酶的抑制剂。"
+    }
+  },
+  {
+    "id": "A2_21",
+    "type": "A",
+    "num": "A2-21",
+    "q": "一种大肠埃希菌突变株的Dam甲基化酶发生突变，导致GATC序列不能甲基化，该突变株的错配修复系统将会发生下列哪种情况",
+    "options": {
+      "A": "能够发生，但不能减少突变频率",
+      "B": "能够发生，并将纠正在母链上的碱基",
+      "C": "能够发生，并将纠正在子链上的碱基",
+      "D": "不能发生，因为错配的碱基不能被识别",
+      "E": "与野生型（即没有突变）没有差别"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "DNA损伤修复",
+      "错配修复",
+      "Dam甲基化"
+    ],
+    "explanations": {
+      "A": "正确。在大肠埃希菌中，错配修复（MMR）系统依靠Dam甲基化酶对母链GATC序列的腺嘌呤（A）进行甲基化标记，从而区分“旧母链（有甲基化，正确）”和“新子链（尚未甲基化，可能出错）”。如果Dam甲基化酶突变导致两条链均未甲基化，错配修复系统仍能识别错配并启动切除修复，但无法分辨哪条是母链、哪条是子链，只能随机切除其中一条链，因此有一半概率把正确的母链改成了错误序列，无法有效降低突变频率。",
+      "B": "错误。由于两条链都没有甲基化，修复系统并非“固定只纠正母链”，而是随机选择母链或子链。",
+      "C": "错误。同样，系统失去识别新旧链的依据后，无法保证专门纠正子链上的错误碱基。",
+      "D": "错误。错配碱基的识别是由MutS蛋白完成的，并不依赖GATC的甲基化，因此错配仍能被识别且修复仍会发生。",
+      "E": "错误。与野生型相比，Dam⁻突变株因无法区分母链与子链，其自发突变频率会显著升高，差别很大。"
+    }
+  },
+  {
+    "id": "A2_22",
+    "type": "A",
+    "num": "A2-22",
+    "q": "大肠埃希菌中的腺嘌呤脱氨基造成的DNA损伤可以由下列哪种修复机制修复",
+    "options": {
+      "A": "直接修复",
+      "B": "BER",
+      "C": "NER",
+      "D": "重组修复",
+      "E": "易错修复"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "DNA损伤修复",
+      "碱基切除修复",
+      "脱氨基"
+    ],
+    "explanations": {
+      "A": "错误。直接修复（如光复活酶修复嘧啶二聚体、MGMT去除甲基）不切除碱基，而腺嘌呤脱氨基变成次黄嘌呤（H）无法直接还原回腺嘌呤，必须切除替换。",
+      "B": "正确。碱基脱氨基（如C→U、A→次黄嘌呤）属于单个碱基的小损伤，不会引起DNA双螺旋的大段扭曲，主要通过碱基切除修复（BER）机制修复：先由特异性的DNA糖苷酶（如次黄嘌呤DNA糖苷酶）切掉异常碱基，再由AP内切酶、DNA聚合酶Ⅰ和DNA连接酶补齐。",
+      "C": "错误。核苷酸切除修复（NER）主要修复造成DNA双螺旋明显扭曲的大片段或大体积损伤（如紫外线引起的嘧啶二聚体、化学加合物），而非单个脱氨基碱基。",
+      "D": "错误。重组修复主要用于修复DNA双链断裂或跨越复制叉处的严重损伤，不用于常规单个碱基脱氨基的修复。",
+      "E": "错误。易错修复（如SOS修复）是DNA严重受损、无法正常复制时的应急保命机制，容易引入突变，不是修复腺嘌呤脱氨基的常规机制。"
+    }
+  },
+  {
+    "id": "A2_23",
+    "type": "A",
+    "num": "A2-23",
+    "q": "由于碱基突变使编码半胱氨酸的密码子TGC突变为TGA，这种突变称为",
+    "options": {
+      "A": "无义突变",
+      "B": "错义突变",
+      "C": "同义突变",
+      "D": "移码突变",
+      "E": "沉默突变"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "基因突变",
+      "无义突变",
+      "终止密码子"
+    ],
+    "explanations": {
+      "A": "正确。TGC（对应mRNA的UGC）编码半胱氨酸，而TGA（对应mRNA的UGA）是三大终止密码子之一（UAA、UAG、UGA）。编码氨基酸的密码子突变为终止密码子，导致蛋白质翻译提前终止，称为无义突变。",
+      "B": "错误。错义突变是指突变后变成了编码“另一种氨基酸”的密码子，而TGA不编码任何氨基酸，是终止信号。",
+      "C": "错误。同义突变是指密码子改变但仍然编码同一种氨基酸（半胱氨酸），显然不符合题意。",
+      "D": "错误。本题只是第3位碱基C被替换为A（碱基替换），总碱基数未增减，没有引起阅读框移位，不是移码突变。",
+      "E": "错误。沉默突变通常指碱基突变后没有引起蛋白质氨基酸序列或表型的改变，而无义突变会导致肽链截短，往往严重破坏蛋白质功能。"
+    }
+  },
+  {
+    "id": "A2_24",
+    "type": "A",
+    "num": "A2-24",
+    "q": "同源重组是产生遗传多样性的一种重要途径。下列关于同源重组的机制哪一个是错误的",
+    "options": {
+      "A": "分支点的迁移决定交叉的范围",
+      "B": "DNA链的断裂并非同源重组所必需",
+      "C": "链的侵入需要序列的同源性",
+      "D": "霍利迪（Holliday）连接的分离需要180度的旋转",
+      "E": "重新连接是同源重组的最后一步反应"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "同源重组",
+      "霍利迪连接体"
+    ],
+    "explanations": {
+      "A": "错误（该叙述正确）。在霍利迪（Holliday）模型中，交叉的分支点沿着DNA双链滑动（分支迁移），迁移的距离越长，两条DNA之间交换形成的异源双链范围就越大。",
+      "B": "正确（该叙述错误，符合题意）。DNA链的断裂（无论是单链切口还是双链断裂）是启动同源重组的必需步骤，只有先产生游离末端，DNA链才能发生互换和侵入。",
+      "C": "错误（该叙述正确）。链侵入是指一条DNA单链插入到另一条同源双链DNA中与其互补配对，这高度依赖于两者碱基序列的同源性（相似性）。",
+      "D": "错误（该叙述正确）。霍利迪连接体（十字交叉结构）在空间上需要经过180度异构化旋转形成平面展开构象，再由解离酶切开分离，从而产生重组型或非重组型产物。",
+      "E": "错误（该叙述正确）。切开霍利迪连接体后，由DNA连接酶将剩余的磷酸二酯键缺口重新连接封口，是同源重组的最后一步。"
+    }
+  },
+  {
+    "id": "A2_25",
+    "type": "A",
+    "num": "A2-25",
+    "q": "下列哪种DNA聚合酶在PCNA存在时进行性（即正在催化的反应）会大大提高",
+    "options": {
+      "A": "DNA聚合酶α",
+      "B": "DNA聚合酶β",
+      "C": "DNA聚合酶γ",
+      "D": "DNA聚合酶δ",
+      "E": "DNA聚合酶ε"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "真核DNA复制",
+      "DNA聚合酶δ",
+      "PCNA"
+    ],
+    "explanations": {
+      "A": "错误。DNA聚合酶α主要负责起始引物合成及短距离延伸，本身持续合成能力（进行性）很低，且不受PCNA显著增强。",
+      "B": "错误。DNA聚合酶β主要参与真核生物的碱基切除修复（BER），只需要填补极短的缺口，不需要PCNA来提高长距离进行性。",
+      "C": "错误。DNA聚合酶γ位于线粒体中，专门负责线粒体DNA复制，与细胞核内的滑动夹PCNA无关。",
+      "D": "正确。PCNA（增殖细胞核抗原）是真核生物DNA复制中的环形“滑动夹”（功能相当于原核生物DNA聚合酶Ⅲ的β亚基），它套在DNA双链上并牢牢拉住DNA聚合酶δ，使DNA聚合酶δ不易从模板上脱落，从而大大提高其持续合成能力（进行性）。",
+      "E": "错误。虽然DNA聚合酶ε也参与真核生物前导链的持续合成，但它自身就具有较高的固有进行性；教材经典考点中，PCNA最显著增强进行性（并与之形成典型复合体）的是DNA聚合酶δ。"
+    }
+  },
+  {
+    "id": "A2_26",
+    "type": "A",
+    "num": "A2-26",
+    "q": "大肠埃希菌E. coli的DNA聚合酶Ⅲ是DNA复制过程中链延长的重要的酶，DNA聚合酶Ⅲ全酶中包含几个β亚基",
+    "options": {
+      "A": "1",
+      "B": "2",
+      "C": "3",
+      "D": "4",
+      "E": "5"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "原核DNA复制",
+      "DNA聚合酶Ⅲ",
+      "β滑动夹"
+    ],
+    "explanations": {
+      "A": "错误。单个β亚基是半环形结构，无法单独围成套住DNA双链的闭合环。",
+      "B": "错误。2个β亚基首尾相连刚好组成1个环形的“β滑动夹”（负责拉住1个核心酶）；但DNA聚合酶Ⅲ全酶是同时负责前导链和后随链复制的不对称二聚体，含有2套核心酶和2个β滑动夹，因此不止2个β亚基。",
+      "C": "错误。β滑动夹以二聚体形式存在，因此全酶中β亚基的数量必定是偶数，不可能是3个。",
+      "D": "正确。大肠埃希菌DNA聚合酶Ⅲ全酶是一个不对称二聚体，包含2个核心酶（分别催化前导链和后随链的合成），每个核心酶配对1个由2个β亚基组成的环形β滑动夹（β₂），因此全酶中总共包含 2 × 2 = 4 个β亚基。",
+      "E": "错误。全酶中β亚基成对构成2个环形二聚体，共4个，不是5个。"
+    }
+  },
+  {
+    "id": "A2_27",
+    "type": "A",
+    "num": "A2-27",
+    "q": "2009年，凭借“发现端粒和端粒酶是如何保护染色体的”这一成果，伊丽莎白·布莱克本（Elizabeth Blackburn）、卡罗尔·格雷德（Carol Greider）和杰克·邵斯塔克（Jack Szostak）共同获得了当年的诺贝尔生理学或医学奖。下列有关端粒和端粒酶的说法正确的是",
+    "options": {
+      "A": "端粒是真核生物所特有的富含GC碱基对的非种属特异性重复序列",
+      "B": "端粒酶负责在真核生物DNA的两端（即5′-端和3′-端）添加端粒序列",
+      "C": "端粒酶是一种核糖核蛋白复合物，由RNA和蛋白质两部分组成",
+      "D": "端粒酶中的RNA部分负责催化端粒的合成，具有逆转录酶的活性",
+      "E": "端粒酶中的蛋白质部分主要起结构和支撑的作用"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "端粒",
+      "端粒酶",
+      "真核DNA复制"
+    ],
+    "explanations": {
+      "A": "错误。端粒序列具有种属特异性（不同物种重复单元不同，如人类是5′-TTAGGG-3′，四膜虫是5′-TTGGGG-3′），且通常描述为富含T、G碱基（而不是非种属特异性富含GC碱基对）。",
+      "B": "错误。端粒酶只能沿着5′→3′方向，专门延长真核生物染色体DNA的3′-端（富G链），不能直接在5′-端添加端粒序列。",
+      "C": "正确。端粒酶本质上是一种核糖核蛋白复合物（RNP），由端粒酶RNA（TERC，作为合成端粒DNA的自带模板）和端粒酶逆转录酶蛋白（TERT，负责催化合成）两部分共同组成。",
+      "D": "错误。把RNA和蛋白质的功能说反了：端粒酶中的RNA部分是作为“模板”，而真正具有逆转录酶催化活性的是蛋白质部分（TERT）。",
+      "E": "错误。端粒酶中的蛋白质部分（TERT）是核心催化亚基，具有逆转录酶活性，并非仅仅起结构和支撑作用。"
+    }
+  },
+  {
+    "id": "A2_28",
+    "type": "A",
+    "num": "A2-28",
+    "q": "顺铂（cisplatin）是临床上用于治疗卵巢癌、前列腺癌、肺癌、食道癌等多种实体肿瘤的化疗药物，下列关于顺铂的说法正确的是",
+    "options": {
+      "A": "特异性地抑制肿瘤细胞的DNA合成",
+      "B": "可以导致DNA的异常断裂",
+      "C": "可以导致DNA链的交联",
+      "D": "不干扰DNA的复制",
+      "E": "是细胞周期特异性的药物"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "DNA损伤",
+      "化学交联剂",
+      "化疗药物"
+    ],
+    "explanations": {
+      "A": "错误。顺铂对所有快速分裂的细胞（包括正常骨髓造血细胞、胃肠黏膜细胞等）的DNA都有破坏作用，并不具备只针对肿瘤细胞的绝对特异性，这也是其化疗副作用的原因。",
+      "B": "错误。顺铂最直接、最核心的分子作用机制不是直接切断DNA，而是与DNA上的鸟嘌呤（G）结合形成链内或链间交联。",
+      "C": "正确。顺铂进入细胞后水解，其铂原子可与DNA链上相邻或互补链上的鸟嘌呤（G）共价结合，形成DNA链内交联和链间交联，从而阻碍DNA解旋、复制和转录，诱导肿瘤细胞凋亡。",
+      "D": "错误。顺铂引起的DNA交联会严重阻碍复制叉前进，强烈干扰DNA的复制。",
+      "E": "错误。顺铂属于细胞周期非特异性药物，在细胞周期的各个时期均可与DNA结合形成交联损伤。"
+    }
+  },
+  {
+    "id": "A2_29",
+    "type": "A",
+    "num": "A2-29",
+    "q": "假如大肠埃希菌DNA聚合酶Ⅰ发生突变，失去5′→3′外切酶活性，推测对大肠埃希菌会产生什么影响",
+    "options": {
+      "A": "不影响DNA的复制，细菌正常生长",
+      "B": "后随链上冈崎片段中RNA引物无法切除，但细菌可以正常生长",
+      "C": "后随链上冈崎片段中RNA引物无法切除，最终导致细菌死亡",
+      "D": "前导链上冈崎片段中RNA引物无法切除，但细菌可以正常生长",
+      "E": "前导链上冈崎片段中RNA引物无法切除，最终导致细菌死亡"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "原核DNA复制",
+      "DNA聚合酶Ⅰ",
+      "冈崎片段"
+    ],
+    "explanations": {
+      "A": "错误。DNA聚合酶Ⅰ的5′→3′外切酶活性是细菌切除RNA引物所必需的，失去该活性会严重阻断DNA复制的完成，细菌无法正常生长。",
+      "B": "错误。如果大量RNA引物残留无法被切除和替换为DNA，后随链上的冈崎片段就无法连接成完整的DNA链，细菌无法正常存活和增殖。",
+      "C": "正确。在大肠埃希菌中，DNA聚合酶Ⅰ依靠其独特的5′→3′外切酶活性切除后随链冈崎片段上的RNA引物，并同时用聚合酶活性填补DNA缺口。若该外切酶活性丧失，RNA引物无法切除，染色体DNA无法完整复制，最终导致细菌死亡。",
+      "D": "错误。前导链是连续合成的，并不产生冈崎片段；冈崎片段位于不连续合成的后随链上，且引物无法切除会导致细菌死亡。",
+      "E": "错误。冈崎片段出现在后随链上，而不是前导链上。"
+    }
+  },
+  {
+    "id": "A2_30",
+    "type": "A",
+    "num": "A2-30",
+    "q": "在体外无细胞复制的体系中，如果用3′-脱氧dATP取代dATP，对DNA复制的影响是",
+    "options": {
+      "A": "3′-脱氧dATP将添加在RNA引物的3′端，DNA复制受阻不受影响",
+      "B": "3′-脱氧dATP将添加在RNA引物的3′端，导致末端终止，使DNA复制受阻",
+      "C": "3′-脱氧dATP抑制DNA聚合酶的活性",
+      "D": "3′-脱氧dATP抑制DNA连接酶的活性",
+      "E": "3′-脱氧dATP添加在引物的3′端后，不影响前导链的合成"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "DNA复制",
+      "双脱氧核苷酸",
+      "链终止"
+    ],
+    "explanations": {
+      "A": "错误。选项前后矛盾，3′-脱氧dATP掺入后因缺少3′-OH，必然会阻断DNA继续延伸，不可能“不受影响”。",
+      "B": "正确。正常的dATP在脱氧核糖的3′位有游离的羟基（-OH），用于连接下一个核苷酸。3′-脱氧dATP（即双脱氧ATP，ddATP）的3′位没有-OH，当它被DNA聚合酶添加到RNA引物或正在延伸的DNA链3′端后，后续核苷酸无法再形成磷酸二酯键，从而导致DNA合成末端终止、复制受阻。",
+      "C": "错误。3′-脱氧dATP本身可以被DNA聚合酶正常识别并作为底物掺入链中，它不是通过直接破坏或抑制聚合酶本身来阻断复制的，而是通过造成“链末端终止”。",
+      "D": "错误。DNA连接酶负责封闭双链DNA上的单链缺口，3′-脱氧dATP阻断的是聚合延伸步骤，而非直接抑制DNA连接酶。",
+      "E": "错误。前导链和后随链的合成都需要dATP，只要掺入3′-脱氧dATP，两条链的延伸都会立即终止。"
+    }
+  },
+  {
+    "id": "A2_31",
+    "type": "A",
+    "num": "A2-31",
+    "q": "下列细胞中具有较高端粒酶活性的是",
+    "options": {
+      "A": "神经细胞",
+      "B": "心肌细胞",
+      "C": "红细胞",
+      "D": "肿瘤细胞",
+      "E": "衰老的细胞"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "端粒酶",
+      "肿瘤细胞",
+      "细胞衰老"
+    ],
+    "explanations": {
+      "A": "错误。神经细胞是高度分化的终末细胞，基本不再分裂，几乎不表达端粒酶活性。",
+      "B": "错误。心肌细胞同样属于高度分化的体细胞，缺乏明显的端粒酶活性。",
+      "C": "错误。成熟哺乳动物红细胞甚至没有细胞核和染色体，更不存在端粒酶活性。",
+      "D": "正确。正常体细胞大多缺乏端粒酶，每次分裂端粒都会缩短，最终走向衰老死亡；而绝大多数肿瘤细胞（以及生殖细胞、干细胞）重新激活了高水平的端粒酶活性，能不断修复和维持端粒长度，从而获得“无限增殖（永生化）”的能力。",
+      "E": "错误。衰老的细胞正是因为缺乏端粒酶活性、端粒不断缩短到临界长度而停止分裂进入衰老状态的。"
+    }
+  },
+  {
+    "id": "A2_32",
+    "type": "A",
+    "num": "A2-32",
+    "q": "原核生物中与DNA甲基化修饰无关的过程是",
+    "options": {
+      "A": "SOS修复",
+      "B": "错配修复",
+      "C": "DNA复制起始的调控",
+      "D": "限制与修饰系统",
+      "E": "都相关"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "DNA甲基化",
+      "SOS修复",
+      "错配修复",
+      "限制修饰系统"
+    ],
+    "explanations": {
+      "A": "正确。SOS修复是原核生物在DNA遭受严重损伤时由RecA蛋白激活、降解LexA阻遏蛋白从而诱导的一系列应急修复反应，该过程不依赖DNA甲基化修饰。",
+      "B": "错误。原核生物的错配修复（MMR）高度依赖Dam甲基化酶对母链GATC序列的甲基化修饰，以此来区分母链和子链。",
+      "C": "错误。大肠埃希菌复制起始点oriC富含GATC序列，复制后处于半甲基化状态的oriC会被SeqA蛋白结合而暂时阻止再次启动复制，待Dam甲基化酶完成全甲基化后才允许新一轮复制，因此与DNA甲基化密切相关。",
+      "D": "错误。细菌的限制与修饰系统正是通过甲基化酶修饰自身DNA来保护自身不被限制性内切酶切割，而未甲基化的外来噬菌体DNA会被迅速切碎，与DNA甲基化直接相关。",
+      "E": "错误。因为SOS修复与DNA甲基化修饰无关，所以不能选“都相关”。"
+    }
+  },
+  {
+    "id": "B1",
+    "type": "A",
+    "subType": "B",
+    "num": "B1",
+    "groupLabel": "B型题（1～5题共用备选答案）",
+    "q": "原核生物DNA复制中子链合成的主要酶是",
+    "options": {
+      "A": "DNA聚合酶Ⅰ",
+      "B": "DNA聚合酶Ⅲ",
+      "C": "DNA聚合酶α",
+      "D": "DNA聚合酶γ",
+      "E": "DNA聚合酶δ"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "DNA聚合酶",
+      "原核生物DNA复制"
+    ],
+    "explanations": {
+      "A": "DNA聚合酶Ⅰ属于原核生物的酶，但它的主要工作是切除RNA引物、填补留下的小空隙以及参与DNA损伤修复，并非合成绝大部分子链的主力酶。",
+      "B": "正确。原核生物（如大肠埃希菌）体内有DNA聚合酶Ⅰ、Ⅱ、Ⅲ三种酶，其中DNA聚合酶Ⅲ催化效率极高、持续合成能力强，是真正负责延长DNA子链的主要复制酶。",
+      "C": "DNA聚合酶α是真核生物（如人体细胞）的酶，负责复制起始引发，不是原核生物的酶。",
+      "D": "DNA聚合酶γ是真核生物细胞内线粒体专用的DNA复制酶，不属于原核生物。",
+      "E": "DNA聚合酶δ是真核生物细胞核内延长DNA子链的主要酶，不属于原核生物。"
+    }
+  },
+  {
+    "id": "B2",
+    "type": "A",
+    "subType": "B",
+    "num": "B2",
+    "groupLabel": "B型题（1～5题共用备选答案）",
+    "q": "大肠埃希菌切除修复中合成DNA的酶是",
+    "options": {
+      "A": "DNA聚合酶Ⅰ",
+      "B": "DNA聚合酶Ⅲ",
+      "C": "DNA聚合酶α",
+      "D": "DNA聚合酶γ",
+      "E": "DNA聚合酶δ"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "DNA聚合酶Ⅰ",
+      "切除修复"
+    ],
+    "explanations": {
+      "A": "正确。大肠埃希菌（一种常见的原核细菌）在发生DNA损伤并切除受损片段后，由DNA聚合酶Ⅰ以完整互补链为模板，重新合成新的DNA来填补空隙。",
+      "B": "DNA聚合酶Ⅲ主要负责原核生物正常DNA复制时的大段子链延长，而非切除修复后的空隙填补。",
+      "C": "DNA聚合酶α存在于真核生物中，用于真核DNA复制的起始引发，不参与大肠埃希菌的修复。",
+      "D": "DNA聚合酶γ存在于真核生物的线粒体中，负责线粒体DNA复制，与大肠埃希菌无关。",
+      "E": "DNA聚合酶δ是真核生物核DNA复制的主要延长酶，不存在于原核的大肠埃希菌中。"
+    }
+  },
+  {
+    "id": "B3",
+    "type": "A",
+    "subType": "B",
+    "num": "B3",
+    "groupLabel": "B型题（1～5题共用备选答案）",
+    "q": "真核生物DNA合成中延长子链的主要酶是",
+    "options": {
+      "A": "DNA聚合酶Ⅰ",
+      "B": "DNA聚合酶Ⅲ",
+      "C": "DNA聚合酶α",
+      "D": "DNA聚合酶γ",
+      "E": "DNA聚合酶δ"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "DNA聚合酶δ",
+      "真核生物DNA复制"
+    ],
+    "explanations": {
+      "A": "DNA聚合酶Ⅰ是原核生物的酶，主要负责切除引物和填补空隙，不是真核生物的酶。",
+      "B": "DNA聚合酶Ⅲ是原核生物延长子链的主要酶，真核生物中与之功能对应的是DNA聚合酶δ。",
+      "C": "DNA聚合酶α虽属真核生物，但它的任务只是起始引发和合成引物及极短DNA片段，随后就会把接力棒交给延长主力酶。",
+      "D": "DNA聚合酶γ专门在线粒体中复制线粒体DNA，不负责细胞核内基因组DNA的主链延长。",
+      "E": "正确。真核生物DNA复制中，DNA聚合酶δ在滑动钳蛋白PCNA的帮助下持续高效合成新链，是延长子链的主要酶（相当于原核的DNA聚合酶Ⅲ）。"
+    }
+  },
+  {
+    "id": "B4",
+    "type": "A",
+    "subType": "B",
+    "num": "B4",
+    "groupLabel": "B型题（1～5题共用备选答案）",
+    "q": "真核生物中具有起始引发作用并具有引物酶活性的是",
+    "options": {
+      "A": "DNA聚合酶Ⅰ",
+      "B": "DNA聚合酶Ⅲ",
+      "C": "DNA聚合酶α",
+      "D": "DNA聚合酶γ",
+      "E": "DNA聚合酶δ"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "DNA聚合酶α",
+      "真核生物DNA复制"
+    ],
+    "explanations": {
+      "A": "DNA聚合酶Ⅰ属于原核生物，没有引物酶活性，反而负责切除RNA引物。",
+      "B": "DNA聚合酶Ⅲ属于原核生物，只负责在已有引物后延长DNA，不能自己合成引物。",
+      "C": "正确。DNA合成必须先有一小段RNA作为“引子”（引物）；真核生物的DNA聚合酶α自带引物酶活性，能先合成RNA引物再接上一小段DNA，起起始引发作用。",
+      "D": "DNA聚合酶γ只负责真核细胞线粒体内的DNA复制，不具有核DNA复制起始的引物酶功能。",
+      "E": "DNA聚合酶δ是真核生物延长DNA子链的主要酶，它需要借助DNA聚合酶α合成的引物才能开始工作，自身没有引物酶活性。"
+    }
+  },
+  {
+    "id": "B5",
+    "type": "A",
+    "subType": "B",
+    "num": "B5",
+    "groupLabel": "B型题（1～5题共用备选答案）",
+    "q": "线粒体DNA复制的酶是",
+    "options": {
+      "A": "DNA聚合酶Ⅰ",
+      "B": "DNA聚合酶Ⅲ",
+      "C": "DNA聚合酶α",
+      "D": "DNA聚合酶γ",
+      "E": "DNA聚合酶δ"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "DNA聚合酶γ",
+      "线粒体DNA复制"
+    ],
+    "explanations": {
+      "A": "DNA聚合酶Ⅰ是原核生物的酶，原核生物没有线粒体这一细胞器。",
+      "B": "DNA聚合酶Ⅲ是原核生物的主要复制酶，与真核细胞的线粒体无关。",
+      "C": "DNA聚合酶α位于真核细胞核内，负责核DNA复制的起始引发，不负责线粒体DNA复制。",
+      "D": "正确。线粒体是真核细胞的“能量工厂”，内部含有自己独立的环状DNA，专门由DNA聚合酶γ负责复制。",
+      "E": "DNA聚合酶δ位于真核细胞核内，负责核染色体DNA子链的延长，不参与线粒体DNA复制。"
+    }
+  },
+  {
+    "id": "B6",
+    "type": "A",
+    "subType": "B",
+    "num": "B6",
+    "groupLabel": "B型题（6～10题共用备选答案）",
+    "q": "以RNA为模板合成DNA的过程是",
+    "options": {
+      "A": "DNA的半保留复制",
+      "B": "DNA的半不连续复制",
+      "C": "逆转录",
+      "D": "端粒",
+      "E": "切除修复机制"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "逆转录"
+    ],
+    "explanations": {
+      "A": "半保留复制是以DNA为模板合成DNA，子代DNA各保留一条亲代链和一条新链，不是以RNA为模板。",
+      "B": "半不连续复制描述的是DNA复制时两条新链一条连续、一条分段合成的特点，模板仍是DNA。",
+      "C": "正确。正常转录是“DNA→RNA”，而逆转录（又称反转录）方向相反，是在逆转录酶催化下以RNA为模板合成DNA的过程（如HIV等逆转录病毒）。",
+      "D": "端粒是真核生物染色体末端的一段特殊重复DNA序列，用于保护染色体末端，不是一种合成过程的名称。",
+      "E": "切除修复机制是细胞把受损DNA片段切掉并重新补齐的修复过程，仍以完整DNA互补链为模板。"
+    }
+  },
+  {
+    "id": "B7",
+    "type": "A",
+    "subType": "B",
+    "num": "B7",
+    "groupLabel": "B型题（6～10题共用备选答案）",
+    "q": "¹⁵N及¹⁴N标记大肠埃希菌繁殖传代的实验证明了",
+    "options": {
+      "A": "DNA的半保留复制",
+      "B": "DNA的半不连续复制",
+      "C": "逆转录",
+      "D": "端粒",
+      "E": "切除修复机制"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "半保留复制",
+      "同位素示踪实验"
+    ],
+    "explanations": {
+      "A": "正确。1958年Meselson和Stahl先用重氮（¹⁵N）养大肠埃希菌使其DNA全变“重”，再换到轻氮（¹⁴N）中繁殖，结果第一代DNA全处于“中等密度”（一条旧重链+一条新轻链），直接证实了DNA的半保留复制。",
+      "B": "半不连续复制是通过脉冲标记并发现短的冈崎片段而证实的，不是由¹⁵N/¹⁴N密度梯度离心实验证明的。",
+      "C": "逆转录是在研究致癌RNA病毒（如劳斯肉瘤病毒）时发现的，与大肠埃希菌¹⁵N/¹⁴N传代实验无关。",
+      "D": "大肠埃希菌是原核生物，其DNA是闭环状的，根本没有真核生物线性染色体才有的端粒结构。",
+      "E": "该实验研究的是正常DNA如何传代复制，而非DNA受损后的切除修复。"
+    }
+  },
+  {
+    "id": "B8",
+    "type": "A",
+    "subType": "B",
+    "num": "B8",
+    "groupLabel": "B型题（6～10题共用备选答案）",
+    "q": "前导链与后随链的合成说明DNA的复制方式是",
+    "options": {
+      "A": "DNA的半保留复制",
+      "B": "DNA的半不连续复制",
+      "C": "逆转录",
+      "D": "端粒",
+      "E": "切除修复机制"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "半不连续复制",
+      "前导链",
+      "后随链"
+    ],
+    "explanations": {
+      "A": "半保留复制强调的是子代DNA分子中“一条老链配一条新链”的组成来源，不涉及合成过程是否连续。",
+      "B": "正确。因为DNA两条母链方向相反，而DNA聚合酶只能朝5'→3'方向合成，所以在同一个解链方向上，一条子链可以一路连续合成（前导链），另一条只能分段倒着合成（后随链），这就是半不连续复制。",
+      "C": "逆转录是以RNA为模板合成DNA的过程，与DNA复制中的前导链和后随链概念不同。",
+      "D": "端粒是真核染色体末端的保护性重复序列，用来解决线性DNA末端缩短问题。",
+      "E": "切除修复机制针对的是DNA损伤修复，并非描述正常复制时前导链与后随链的合成方式。"
+    }
+  },
+  {
+    "id": "B9",
+    "type": "A",
+    "subType": "B",
+    "num": "B9",
+    "groupLabel": "B型题（6～10题共用备选答案）",
+    "q": "减少染色体DNA末端区降解和缩短的方式是",
+    "options": {
+      "A": "DNA的半保留复制",
+      "B": "DNA的半不连续复制",
+      "C": "逆转录",
+      "D": "端粒",
+      "E": "切除修复机制"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "端粒",
+      "染色体稳定性"
+    ],
+    "explanations": {
+      "A": "半保留复制是DNA复制的基本遗传分配方式，本身不能防止线性染色体末端因引物切除而逐代缩短。",
+      "B": "半不连续复制恰恰是导致线性DNA末端（后随链最末端引物切除后无法填补）逐渐缩短的原因之一。",
+      "C": "逆转录是RNA指导合成DNA的过程，虽然端粒酶具有逆转录酶活性，但直接位于染色体末端起保护缓冲作用的结构是端粒。",
+      "D": "正确。端粒是真核线性染色体两端的富含T、G短重复序列结构（类似鞋带两头的塑料套），配合端粒酶作用，能防止染色体末端被降解、融合及在复制中不断缩短。",
+      "E": "切除修复机制用于修复DNA链内部的碱基或核苷酸损伤，并不负责保护染色体末端防缩短。"
+    }
+  },
+  {
+    "id": "B10",
+    "type": "A",
+    "subType": "B",
+    "num": "B10",
+    "groupLabel": "B型题（6～10题共用备选答案）",
+    "q": "发生着色性干皮病相关的缺陷是",
+    "options": {
+      "A": "DNA的半保留复制",
+      "B": "DNA的半不连续复制",
+      "C": "逆转录",
+      "D": "端粒",
+      "E": "切除修复机制"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "着色性干皮病",
+      "切除修复"
+    ],
+    "explanations": {
+      "A": "半保留复制是正常的DNA复制方式，着色性干皮病不是半保留复制机制缺失引起的。",
+      "B": "半不连续复制是所有细胞DNA复制的普遍特征，与着色性干皮病的发病机制无关。",
+      "C": "逆转录主要见于逆转录病毒和端粒延伸过程，与日光紫外线诱发的着色性干皮病无关。",
+      "D": "端粒异常主要与细胞衰老、端粒综合征或肿瘤永生化有关，而非着色性干皮病的直接病因。",
+      "E": "正确。着色性干皮病（XP）是一种常染色体隐性遗传病，患者体内负责修复紫外线所致胸腺嘧啶二聚体的核苷酸切除修复（NER）系统存在缺陷，因此晒太阳极易引发皮肤损伤和皮肤癌。"
+    }
+  },
+  {
+    "id": "B11",
+    "type": "A",
+    "subType": "B",
+    "num": "B11",
+    "groupLabel": "B型题（11～14题共用备选答案）",
+    "q": "发现DNA聚合酶Ⅰ的是",
+    "options": {
+      "A": "R. D. Kornberg",
+      "B": "A. Kornberg",
+      "C": "Matthew Messelson和Franklin Stahl",
+      "D": "Reji Okazaki",
+      "E": "T. B. Kornberg"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "DNA聚合酶Ⅰ",
+      "科学史"
+    ],
+    "explanations": {
+      "A": "R. D. Kornberg（罗杰·科恩伯格，A. Kornberg的长子）因阐明真核生物RNA转录的分子机制获得2006年诺贝尔化学奖，不是DNA聚合酶Ⅰ的发现者。",
+      "B": "正确。A. Kornberg（阿瑟·科恩伯格）于1956年从大肠埃希菌中首次分离纯化出历史上第一种DNA聚合酶——DNA聚合酶Ⅰ（又称Kornberg酶），并因此获得1959年诺贝尔生理学或医学奖。",
+      "C": "Meselson和Stahl（题干原印Messelson）的贡献是用¹⁵N/¹⁴N同位素实验证实了DNA半保留复制。",
+      "D": "Okazaki（冈崎令治）的贡献是发现了DNA后随链复制时的不连续小片段——冈崎片段。",
+      "E": "T. B. Kornberg（托马斯·科恩伯格，A. Kornberg的次子）的贡献是发现了DNA聚合酶Ⅱ和DNA聚合酶Ⅲ。"
+    }
+  },
+  {
+    "id": "B12",
+    "type": "A",
+    "subType": "B",
+    "num": "B12",
+    "groupLabel": "B型题（11～14题共用备选答案）",
+    "q": "证实DNA半保留复制假说的是",
+    "options": {
+      "A": "R. D. Kornberg",
+      "B": "A. Kornberg",
+      "C": "Matthew Messelson和Franklin Stahl",
+      "D": "Reji Okazaki",
+      "E": "T. B. Kornberg"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "半保留复制",
+      "科学史"
+    ],
+    "explanations": {
+      "A": "R. D. Kornberg主要研究真核生物RNA聚合酶Ⅱ的转录机制，并非半保留复制假说的证实者。",
+      "B": "A. Kornberg发现了DNA聚合酶Ⅰ，而不是设计同位素密度梯度实验证实半保留复制的人。",
+      "C": "正确。1958年Matthew Meselson（题干原印Messelson）和Franklin Stahl利用¹⁵N和¹⁴N标记大肠埃希菌配合氯化铯密度梯度离心，以极其经典优雅的实验证实了DNA的半保留复制假说。",
+      "D": "冈崎令治发现的是冈崎片段，证实了DNA复制的半不连续性而非半保留性。",
+      "E": "T. B. Kornberg发现的是大肠埃希菌DNA聚合酶Ⅱ和Ⅲ。"
+    }
+  },
+  {
+    "id": "B13",
+    "type": "A",
+    "subType": "B",
+    "num": "B13",
+    "groupLabel": "B型题（11～14题共用备选答案）",
+    "q": "发现冈崎片段的是",
+    "options": {
+      "A": "R. D. Kornberg",
+      "B": "A. Kornberg",
+      "C": "Matthew Messelson和Franklin Stahl",
+      "D": "Reji Okazaki",
+      "E": "T. B. Kornberg"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "冈崎片段",
+      "科学史"
+    ],
+    "explanations": {
+      "A": "R. D. Kornberg因真核转录研究获诺贝尔奖，与冈崎片段的发现无关。",
+      "B": "A. Kornberg发现的是DNA聚合酶Ⅰ，并非冈崎片段。",
+      "C": "Meselson和Stahl证实的是DNA半保留复制假说。",
+      "D": "正确。日本科学家冈崎令治（Reiji Okazaki，题干原印Reji Okazaki）夫妇于1968年发现DNA复制时会先合成许多短的DNA片段再连接成长链，这些片段遂以他的姓氏命名为“冈崎片段”。",
+      "E": "T. B. Kornberg发现的是DNA聚合酶Ⅱ和Ⅲ。"
+    }
+  },
+  {
+    "id": "B14",
+    "type": "A",
+    "subType": "B",
+    "num": "B14",
+    "groupLabel": "B型题（11～14题共用备选答案）",
+    "q": "发现DNA聚合酶Ⅲ的是",
+    "options": {
+      "A": "R. D. Kornberg",
+      "B": "A. Kornberg",
+      "C": "Matthew Messelson和Franklin Stahl",
+      "D": "Reji Okazaki",
+      "E": "T. B. Kornberg"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "DNA聚合酶Ⅲ",
+      "科学史"
+    ],
+    "explanations": {
+      "A": "R. D. Kornberg（长子）以研究真核转录机制闻名，不是发现DNA聚合酶Ⅲ的儿子。",
+      "B": "A. Kornberg（父亲）发现的是最早的DNA聚合酶Ⅰ，而不是DNA聚合酶Ⅲ。",
+      "C": "Meselson和Stahl证实的是DNA半保留复制，未发现DNA聚合酶Ⅲ。",
+      "D": "冈崎令治发现的是冈崎片段，与DNA聚合酶Ⅲ的发现无关。",
+      "E": "正确。T. B. Kornberg（托马斯·科恩伯格，A. Kornberg的儿子）在缺乏DNA聚合酶Ⅰ的大肠埃希菌突变株中继续研究，于1970年左右成功发现了真正承担主力复制任务的DNA聚合酶Ⅲ（以及Ⅱ）。"
+    }
+  },
+  {
+    "id": "B15",
+    "type": "A",
+    "subType": "B",
+    "num": "B15",
+    "groupLabel": "B型题（15～18题共用备选答案）",
+    "q": "参与BER的是",
+    "options": {
+      "A": "RecA蛋白",
+      "B": "光复活酶",
+      "C": "MLH1",
+      "D": "UvrA",
+      "E": "DNA糖基化酶"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "碱基切除修复",
+      "BER"
+    ],
+    "explanations": {
+      "A": "RecA蛋白主要参与DNA同源重组修复和SOS损伤跨越修复，不参与碱基切除修复（BER）。",
+      "B": "光复活酶属于直接修复系统，在可见光下直接拆开紫外线引起的嘧啶二聚体，不切除碱基。",
+      "C": "MLH1是真核生物错配修复（MMR）系统的核心蛋白，缺陷可引起遗传性非息肉病性结直肠癌（HNPCC）。",
+      "D": "UvrA是大肠埃希菌核苷酸切除修复（NER）系统中负责识别较大DNA损伤的蛋白。",
+      "E": "正确。BER即“碱基切除修复”（Base Excision Repair），专门修复单个受损碱基（如脱氨基产生的尿嘧啶）；第一步就是由DNA糖基化酶识别并切掉这个坏碱基。"
+    }
+  },
+  {
+    "id": "B16",
+    "type": "A",
+    "subType": "B",
+    "num": "B16",
+    "groupLabel": "B型题（15～18题共用备选答案）",
+    "q": "在NER过程中发挥重要作用的是",
+    "options": {
+      "A": "RecA蛋白",
+      "B": "光复活酶",
+      "C": "MLH1",
+      "D": "UvrA",
+      "E": "DNA糖基化酶"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "核苷酸切除修复",
+      "NER"
+    ],
+    "explanations": {
+      "A": "RecA蛋白参与重组修复和SOS损伤跨越修复，不属于NER切除酶系。",
+      "B": "光复活酶通过直接修复解开胸腺嘧啶二聚体，不需要像NER那样切下一整段寡核苷酸。",
+      "C": "MLH1参与的是复制后的错配修复（MMR），而不是核苷酸切除修复（NER）。",
+      "D": "正确。NER即“核苷酸切除修复”（Nucleotide Excision Repair），用于修复引起DNA双螺旋明显扭曲的大损伤（如嘧啶二聚体）；在大肠埃希菌中由UvrABC系统完成，其中UvrA负责扫描并识别受损部位。",
+      "E": "DNA糖基化酶是碱基切除修复（BER）的起始酶，只切单个碱基，不参与NER。"
+    }
+  },
+  {
+    "id": "B17",
+    "type": "A",
+    "subType": "B",
+    "num": "B17",
+    "groupLabel": "B型题（15～18题共用备选答案）",
+    "q": "参与DNA损伤错配修复的是",
+    "options": {
+      "A": "RecA蛋白",
+      "B": "光复活酶",
+      "C": "MLH1",
+      "D": "UvrA",
+      "E": "DNA糖基化酶"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "错配修复",
+      "MMR"
+    ],
+    "explanations": {
+      "A": "RecA蛋白参与重组修复与损伤跨越修复，不负责纠正复制后的单碱基错配。",
+      "B": "光复活酶专门负责可见光下的嘧啶二聚体直接修复，与错配修复无关。",
+      "C": "正确。错配修复（MMR）专门纠正DNA复制时漏网的碱基配对错误；在人类细胞中，MLH1（相当于细菌的MutL）和MSH2等蛋白共同构成错配修复系统的关键成员。",
+      "D": "UvrA是大肠埃希菌核苷酸切除修复（NER）系统的损伤识别蛋白，不参与错配修复。",
+      "E": "DNA糖基化酶参与碱基切除修复（BER），识别化学修饰受损的碱基而非普通复制错配。"
+    }
+  },
+  {
+    "id": "B18",
+    "type": "A",
+    "subType": "B",
+    "num": "B18",
+    "groupLabel": "B型题（15～18题共用备选答案）",
+    "q": "同时参与重组修复与损伤跨越修复的是",
+    "options": {
+      "A": "RecA蛋白",
+      "B": "光复活酶",
+      "C": "MLH1",
+      "D": "UvrA",
+      "E": "DNA糖基化酶"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "RecA蛋白",
+      "重组修复",
+      "损伤跨越修复"
+    ],
+    "explanations": {
+      "A": "正确。RecA蛋白是细菌DNA修复中的“多面手”：在同源重组修复中它包被单链DNA并介导同源链配对交换；在DNA广泛受损时它又被激活，促使阻遏蛋白LexA自我切割，从而启动SOS应急反应（损伤跨越修复）。",
+      "B": "光复活酶只参与紫外线损伤的直接光修复，不涉及重组修复或损伤跨越修复。",
+      "C": "MLH1专司真核生物的DNA错配修复（MMR）。",
+      "D": "UvrA专司大肠埃希菌的核苷酸切除修复（NER）。",
+      "E": "DNA糖基化酶专司碱基切除修复（BER）。"
+    }
+  },
+  {
+    "id": "X1",
+    "type": "X",
+    "num": "X1",
+    "q": "DNA复制时参与起始的相关蛋白质有",
+    "options": {
+      "A": "DnaA",
+      "B": "DnaB",
+      "C": "DnaC",
+      "D": "SSB",
+      "E": "LexA"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "topics": [
+      "DNA复制起始",
+      "原核生物DNA复制"
+    ],
+    "explanations": {
+      "A": "正确。DnaA蛋白能特异识别并结合大肠埃希菌的复制起始点（oriC），使富含A-T的局部双链解开，拉开复制序幕。",
+      "B": "正确。DnaB即大肠埃希菌的解旋酶，负责沿着DNA双链向前解开氢键，把双链拆成两条单链模板。",
+      "C": "正确。DnaC是解旋酶装载蛋白，负责协助并把DnaB（解旋酶）准确运送到复制起始点的单链区域。",
+      "D": "正确。SSB是单链DNA结合蛋白，解链后立刻结合到单链上，防止两条单链重新缠回去或被核酸酶降解。",
+      "E": "错误。LexA是细菌SOS损伤修复系统的转录阻遏蛋白，平时用来“锁住”应急修复基因，不参与正常DNA复制的起始。"
+    }
+  },
+  {
+    "id": "X2",
+    "type": "X",
+    "num": "X2",
+    "q": "DNA模板可用于",
+    "options": {
+      "A": "复制",
+      "B": "转录",
+      "C": "翻译",
+      "D": "逆转录",
+      "E": "PCR"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C",
+      "E"
+    ],
+    "topics": [
+      "中心法则",
+      "DNA模板",
+      "PCR"
+    ],
+    "explanations": {
+      "A": "正确。DNA复制就是以亲代DNA单链为模板，按照碱基互补配对原则合成新的子代DNA链。",
+      "B": "正确。转录是以DNA双链中的模板链为模板，由RNA聚合酶催化合成RNA（如mRNA）的过程。",
+      "C": "按教材参考答案选入（原书答案印为ABCE，可能按DNA是遗传信息源头、间接指导蛋白质合成理解；需特别注意：严格从分子生物学机制讲，翻译的直接模板是mRNA而非DNA，本题考试时请留意原题答案并牢记核心原理）。",
+      "D": "错误。逆转录是“RNA→DNA”，使用的是RNA模板，而不是DNA模板。",
+      "E": "正确。PCR（聚合酶链式反应）是在试管中模拟DNA复制的体外扩增技术，必须以目标DNA作为模板来大量扩增特定片段。"
+    }
+  },
+  {
+    "id": "X3",
+    "type": "X",
+    "num": "X3",
+    "q": "人类NER过程中，具有解旋酶活性的是",
+    "options": {
+      "A": "XPA",
+      "B": "XPB",
+      "C": "XPC",
+      "D": "XPD",
+      "E": "XPG"
+    },
+    "ans": [
+      "B",
+      "D"
+    ],
+    "topics": [
+      "核苷酸切除修复",
+      "NER",
+      "着色性干皮病"
+    ],
+    "explanations": {
+      "A": "错误。XPA蛋白主要负责结合受损DNA并校验损伤位点，起支架和招募其他修复因子的作用，没有解旋酶活性。",
+      "B": "正确。XPB是转录因子TFⅡH复合物的亚基之一，具有3'→5'方向的DNA解旋酶活性，负责在人类核苷酸切除修复（NER）中解开损伤部位周围的DNA双链。",
+      "C": "错误。XPC（常与HR23B结合）主要负责在全基因组范围内率先发现并识别引起双螺旋扭曲的DNA损伤，本身没有解旋酶活性。",
+      "D": "正确。XPD同样是TFⅡH复合物的亚基，具有5'→3'方向的DNA解旋酶活性，与XPB协同把受损处双链拉开形成“气泡”以便后续切除。",
+      "E": "错误。XPG是一种结构特异性核酸内切酶，负责在损伤位点的3'端切开DNA链，而不是解旋酶。"
+    }
+  }
+];
+
+const BLANKS = [];
+
+const TERMS = [
+  {
+    "t": "半保留复制",
+    "a": "在DNA复制过程中，DNA双螺旋结构的两条多核苷酸链彼此分开，然后，每条链各自作为模板，在其上分别合成出一条互补链，这样，新形成的两个DNA分子（子代DNA）与原来DNA分子（亲代DNA）的核苷酸序列完全相同。在此过程中，每个子代DNA的两条链，一条来自亲代DNA，另一条链则是新合成的，这种方式称为DNA的半保留复制。"
+  },
+  {
+    "t": "半不连续复制",
+    "a": "由于在同一复制叉上只有一个解链方向。因此，在子链的形成过程中，一条链的合成是连续进行的（前导链），而另一条子链的合成必须待模板解开至足够的长度后才能开始合成，且合成方向与解链方向相反（后随链）。随着解链的不断进行，当有足够长度的模板后，又可开始另一新链的合成。因此，后随链的合成是不能连续的，这种合成方式称为半不连续复制。"
+  },
+  {
+    "t": "前导链",
+    "a": "在DNA复制过程中，以连续方式合成的子链称为前导链，其合成方向与解链方向（或复制方向）相同。"
+  },
+  {
+    "t": "后随链",
+    "a": "在DNA复制过程中，以不连续方式合成的子链称为后随链，其合成方向与解链方向（或复制方向）相反。"
+  },
+  {
+    "t": "冈崎片段",
+    "a": "复制中的不连续片段，称为冈崎片段。"
+  },
+  {
+    "t": "逆转录",
+    "a": "以RNA为模板合成DNA的过程，称为逆转录。"
+  },
+  {
+    "t": "端粒",
+    "a": "是真核生物染色体线性DNA分子末端的结构，其序列特征是富含T、G短序列的多次重复序列。"
+  },
+  {
+    "t": "点突变",
+    "a": "是指DNA分子中单个碱基的改变，为最常见的突变形式。"
+  },
+  {
+    "t": "框移突变",
+    "a": "是指三联体密码的阅读方式改变，造成蛋白质氨基酸排列顺序发生改变。"
+  },
+  {
+    "t": "切除修复",
+    "a": "是细胞内最重要和有效的修复方式。其基本过程包括去除损伤的DNA、填补空隙和连接，使受损DNA完全恢复正常结构。"
+  },
+  {
+    "t": "DNA损伤",
+    "a": "各种内外因素所导致的DNA组成和结构的变化称为DNA损伤。"
+  },
+  {
+    "t": "重组修复",
+    "a": "是指依靠重组酶系，将一段未受损的DNA移到损伤部位，提供正确的模板，进行修复的过程。"
+  }
+];
+
+const ESSAYS = [
+  {
+    "q": "1. DNA复制的主要特征有哪些？",
+    "a": "①半保留复制；\n②半不连续复制；\n③双向复制；\n④复制的高保真性。"
+  },
+  {
+    "q": "2. 参与大肠埃希菌DNA复制的酶及蛋白质有哪些？各有什么作用？",
+    "a": "①DNA聚合酶：催化新链DNA合成或催化脱氧核苷酸之间的聚合；\n②引物酶：催化RNA引物合成；\n③解旋酶：解开DNA双链；\n④拓扑异构酶：理顺DNA链（使超螺旋DNA松弛）；\n⑤单链DNA结合蛋白（SSB）：维持DNA处于单链状态；\n⑥DNA连接酶：连接DNA链内缺口。"
+  },
+  {
+    "q": "3. 写出几种DNA生物合成方式的名称及其生物学意义。",
+    "a": "①DNA半保留复制：使亲代遗传信息能完整传递给子代；\n②端粒（端粒酶催化合成）：维持染色体的稳定性和复制的完整性；\n③逆转录：说明某些生物的RNA兼有遗传物质的作用；\n④DNA损伤修复：恢复遗传物质（DNA）的正常结构，对于保证生物遗传物质（DNA）的稳定性有重要意义。"
+  },
+  {
+    "q": "4. 在DNA复制过程中，子代的两条链为何一条是连续合成而另一条是不连续合成？",
+    "a": "①体内催化DNA合成的酶仅有5'→3'方向的DNA聚合酶；\n②DNA为两条反向平行的多核苷酸链构成，且复制过程中会保留亲代的一条DNA链作为模板；\n③在同一复制叉上只有一个解链方向。因此，一条子链的5'→3'合成方向与解链方向相同，可连续合成（前导链）；另一条子链的5'→3'合成方向与解链方向相反，必须待模板解开至足够长度后分段合成（后随链），从而表现为半不连续复制。"
+  },
+  {
+    "q": "5. 有哪些机制保证DNA复制的忠实性？",
+    "a": "至少依赖3种机制：\n①遵守严格的碱基配对规律（A-T、G-C互补配对）；\n②DNA聚合酶在复制延长中对碱基的选择功能；\n③复制出错时有即时的校读功能（DNA聚合酶具有3'→5'外切酶活性，可切除错配碱基）。"
+  },
+  {
+    "q": "6. 何谓逆转录？有何生物学意义？",
+    "a": "【概念】逆转录（又称反转录）是RNA指导下的DNA合成，即以RNA为模板、以dNTP为原料，由逆转录酶催化合成DNA分子的过程。\n\n【生物学意义】\n①拓展了中心法则的内容：逆转录现象说明在某些生物中，RNA同样具有遗传信息传代和表达的功能；\n②拓展了病毒致癌的理论：如HIV属RNA病毒，具有逆转录功能，是艾滋病（AIDS）的病原体，某些逆转录病毒（如劳斯肉瘤病毒RSV）还可致癌；\n③在分子生物学研究中的应用：可利用逆转录酶将真核生物的mRNA逆转录为cDNA，用于基因克隆与表达研究。"
+  },
+  {
+    "q": "7. 简述逆转录的基本过程。",
+    "a": "逆转录反应由逆转录酶催化（同时具有依赖RNA的DNA聚合酶活性、RNase H活性和依赖DNA的DNA聚合酶活性），主要包括以下3步：\n①以病毒基因组RNA为模板，以dNTP为底物，在依赖RNA的DNA聚合酶活性催化下合成一条互补DNA（cDNA）链，构成RNA-DNA杂合分子；\n②利用RNase H活性将杂化双链中的RNA模板链水解去除，剩下单链DNA；\n③以剩下的单链DNA为模板，在依赖DNA的DNA聚合酶活性催化下合成第二条DNA互补链，最终形成双链DNA。"
+  },
+  {
+    "q": "8. 引起DNA损伤的因素有哪些？",
+    "a": "引起DNA损伤的因素可分为内源性因素和外源性因素两大类：\n①内源性因素：细胞自身代谢产生的活性氧/自由基、DNA复制过程中的自发错误以及碱基自发脱氨基或脱嘌呤等；\n②外源性因素：\n  • 物理性因素：紫外线（可引起DNA链上相邻两个嘧啶形成二聚体）、电离辐射（如X射线、γ射线）；\n  • 化学性因素：稠环芳香烃（如苯并芘、二甲苯并蒽）、变质食物中的毒素（如黄曲霉素B₁）、无机盐及矿物质（如亚硝酸盐、砷、石棉）、烷化剂（如氮芥、环磷酰胺）；\n  • 生物因素：病毒和真菌代谢产生的毒素或产物。"
+  },
+  {
+    "q": "9. 简述DNA损伤的类型。",
+    "a": "常见的DNA损伤类型主要包括两大类（碱基损伤与DNA链损伤），具体形式有：\n①DNA中碱基的损伤：如碱基氧化、烷基化、脱氨基、碱基丢失（产生无嘌呤/无嘧啶位点）及紫外线引起的相邻嘧啶二聚体；\n②DNA链骨架的损伤：如DNA单链断裂或双链断裂（双链断裂致死性最强）；\n③DNA交联：如DNA链内交联、链间交联或DNA与蛋白质的交联；\n④碱基错配：如DNA复制过程中发生的碱基配对错误。"
+  },
+  {
+    "q": "10. 简述DNA双链断裂的修复机制。",
+    "a": "DNA分子的双链断裂（DSB）是致死性最强的损伤，生物体进化出两种主要修复机制：\n①非同源末端连接（NHEJ）：不需要同源DNA序列作为模板，直接由修复蛋白识别断裂两端并加工连接。该方式在细胞周期各阶段均可进行、效率高，但在末端修剪连接过程中容易丢失或插入少量碱基，属于易错修复；\n②同源重组修复（HR）：主要发生在细胞周期S期和G₂期，利用未受损的姐妹染色单体（同源DNA序列）作为准确模板，通过链侵入、同源配对、DNA合成和重组连接完整恢复断裂序列，属于高保真（精确）修复。"
+  },
+  {
+    "q": "11. DNA损伤的切除修复有哪几种类型？",
+    "a": "切除修复是细胞内最重要和有效的修复方式，依据识别损伤机制的不同，主要分为以下类型：\n①碱基切除修复（BER）：由DNA糖基化酶识别并切除单个受损碱基，再经AP内切酶切割、DNA聚合酶填补及DNA连接酶连接；\n②核苷酸切除修复（NER）：识别引起DNA双螺旋明显扭曲的较大损伤（如嘧啶二聚体），切下包含损伤部位的一段寡核苷酸，再由DNA聚合酶合成新片段并连接（如细菌的UvrABC系统和人类的XP系统）；\n③错配修复（MMR）：专门识别并切除DNA复制后残留的错配碱基所在的新生子链片段，再以母链为模板重新合成并连接（教材纲要图将BER、NER、MMR同列于切除修复项下）。"
+  },
+  {
+    "q": "12. 何谓突变？突变有哪些类型？",
+    "a": "【概念】DNA突变是指DNA碱基序列的改变或异常；遗传学上广义的突变概念还包括细胞或个体遗传性状的改变。\n\n【突变的类型】\n①碱基替换与点突变（最常见，单个碱基替换称点突变，分为同类碱基互换的“转换”和异类碱基互换的“颠换”）；若发生在编码区，按后果可分为：\n  • 同义突变（沉默突变）：密码子改变但不引起氨基酸种类改变；\n  • 错义突变：密码子改变导致编码的氨基酸种类改变；\n  • 无义突变：编码氨基酸的密码子突变为终止密码子，引起肽链合成提前终止；\n②插入和缺失（含框移突变）：DNA链中增加（插入）或丢失（缺失）一个或多个核苷酸；若发生在编码区且数量非3的整数倍，会引起三联体密码阅读框整体错位，称为框移突变（移码突变），导致后续氨基酸序列全面改变；\n③重组或重排：DNA分子内较大片段的交换、倒位或易位等，常引起遗传病（如Hb基因家族重排致地中海贫血）或肿瘤。"
+  },
+  {
+    "q": "【分析论述题】比较原核生物与真核生物中DNA复制相关酶的种类及其生物学作用。",
+    "a": "原核生物与真核生物DNA复制相关酶的种类及生物学作用对照如下：\n\n1. DNA聚合酶种类：\n  • 原核生物：DNA聚合酶Ⅰ、DNA聚合酶Ⅱ、DNA聚合酶Ⅲ；\n  • 真核生物：DNA聚合酶α、DNA聚合酶β、DNA聚合酶γ、DNA聚合酶δ、DNA聚合酶ε。\n\n2. 具有引物酶活性（合成RNA引物）：\n  • 原核生物：DnaG（引物酶）；\n  • 真核生物：DNA聚合酶α。\n\n3. 具有解旋酶活性（解开DNA双链）：\n  • 原核生物：DnaB；\n  • 真核生物：DNA聚合酶δ（注：按教材对照表表述；现代分子生物学中真核核心解旋酶另含MCM复合物）。\n\n4. 延长子链（主要复制酶）：\n  • 原核生物：DNA聚合酶Ⅲ；\n  • 真核生物：DNA聚合酶δ。\n\n5. 切除引物：\n  • 原核生物：DNA聚合酶Ⅰ（5'→3'外切酶活性）；\n  • 真核生物：外切核酸酶等（如RNase H、FEN1）。\n\n6. 延长冈崎片段、填补空隙：\n  • 原核生物：DNA聚合酶Ⅰ；\n  • 真核生物：DNA聚合酶ε。\n\n7. DNA损伤的切除修复：\n  • 原核生物：DNA聚合酶Ⅰ；\n  • 真核生物：DNA聚合酶ε（及DNA聚合酶β等）。\n\n8. 线粒体DNA复制：\n  • 原核生物：无（原核生物无线粒体）；\n  • 真核生物：DNA聚合酶γ。\n\n9. 理顺DNA链（消除超螺旋张力）：\n  • 原核生物：拓扑异构酶；\n  • 真核生物：拓扑异构酶。\n\n10. 连接DNA链内缺口：\n  • 原核生物：DNA连接酶；\n  • 真核生物：DNA连接酶。"
+  }
+];
+
+const ERR_TAG_OPTIONS = ["概念混淆", "审题失误", "漏选", "记忆模糊", "口径差异"];
+
+// =========================================================================
+// 2. 容错本地持久化与多轮次状态
+// =========================================================================
+function makeRound(id, name, poolIds) {
+  return {
+    id, name,
+    createdAt: Date.now(),
+    updatedAt: Date.now(),
+    poolIds: poolIds || QUESTIONS.map(q => q.id),
+    drafts: {},     // { qId: ["A"] }
+    elims: {},      // { qId: ["C"] }
+    results: {}     // { qId: { sel, status: 'ok'|'miss'|'err', ts } }
+  };
+}
+
+function emptyState() {
+  const r1 = makeRound("r1", "第 1 轮");
+  return {
+    version: 1,
+    theme: "light",
+    updatedAt: 0,
+    activeRoundId: r1.id,
+    rounds: [r1],
+    stars: [],
+    notes: {},        // { qId: "note text" }
+    errTags: {},      // { qId: ["概念混淆"] }
+    ansOverrides: {}  // { qId: ["B"] }
+  };
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return emptyState();
+    const p = JSON.parse(raw);
+    if (!p || !Array.isArray(p.rounds) || p.rounds.length === 0) return emptyState();
+    p.stars = Array.isArray(p.stars) ? p.stars : [];
+    p.notes = p.notes || {};
+    p.errTags = p.errTags || {};
+    p.ansOverrides = p.ansOverrides || {};
+    p.theme = p.theme === "dark" ? "dark" : "light";
+    p.rounds.forEach(r => {
+      r.drafts = r.drafts || {};
+      r.elims = r.elims || {};
+      r.results = r.results || {};
+      if (!Array.isArray(r.poolIds) || r.poolIds.length === 0) r.poolIds = QUESTIONS.map(q => q.id);
+    });
+    return p;
+  } catch (e) {
+    return emptyState();
+  }
+}
+
+function saveLocal() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {}
+}
+
+let state = loadState();
+let studyMode = "quiz";   // 'quiz' | 'review' | 'focus' | 'terms' | 'essay'
+let viewMode = "list";    // 'list' | 'single'
+let gridFilter = "all";
+let topicFilter = null;
+let focusQId = QUESTIONS[0].id;
+let editTargetQId = null;
+
+document.documentElement.setAttribute("data-theme", state.theme);
+
+function getRound() {
+  let r = state.rounds.find(x => x.id === state.activeRoundId);
+  if (!r) { r = state.rounds[0]; state.activeRoundId = r.id; }
+  return r;
+}
+
+function getAns(q) {
+  return (state.ansOverrides && state.ansOverrides[q.id]) ? state.ansOverrides[q.id] : q.ans;
+}
+
+function gradeQuestion(q, selected) {
+  const ans = getAns(q);
+  const selSet = new Set(selected || []);
+  const ansSet = new Set(ans);
+  if (q.type === "A") {
+    return (selSet.size === 1 && ansSet.has([...selSet][0])) ? "ok" : "err";
+  }
+  // X type strict grading: ok / miss / err
+  if (selSet.size === 0) return "err";
+  let hasWrong = false;
+  for (const k of selSet) if (!ansSet.has(k)) hasWrong = true;
+  if (hasWrong) return "err";
+  if (selSet.size === ansSet.size) return "ok";
+  return "miss";
+}
+
+function regradeAll() {
+  state.rounds.forEach(r => {
+    for (const [qid, res] of Object.entries(r.results || {})) {
+      const q = QUESTIONS.find(x => x.id === qid);
+      if (q) res.status = gradeQuestion(q, res.sel);
+    }
+  });
+}
+
+function getHistoryStats(qid) {
+  const seq = [];
+  let wrongCnt = 0;
+  let consecOk = 0;
+  state.rounds.forEach((r, idx) => {
+    const res = r.results[qid];
+    if (res) {
+      const label = res.status === "ok" ? "全对" : (res.status === "miss" ? "漏选" : "错选");
+      seq.push(`R${idx+1}${label}`);
+      if (res.status !== "ok") { wrongCnt++; consecOk = 0; }
+      else consecOk++;
+    }
+  });
+  return { seq, wrongCnt, consecOk };
+}
+
+function getVisibleQuestions() {
+  const r = getRound();
+  let list = QUESTIONS.filter(q => r.poolIds.includes(q.id));
+  if (studyMode === "focus") {
+    list = QUESTIONS.filter(q => {
+      const h = getHistoryStats(q.id);
+      return state.stars.includes(q.id) || h.wrongCnt > 0;
+    });
+  } else if (studyMode === "review") {
+    list = QUESTIONS;
+  }
+  if (topicFilter) {
+    list = list.filter(q => q.topics.includes(topicFilter));
+  }
+  return list;
+}
+
+// =========================================================================
+// 3. 同步状态与后台非阻塞云端连接（4秒超时，失败静默降级纯本地）
+// =========================================================================
+let fb = { ready: false, user: null, auth: null, db: null, fns: null };
+let syncTimer = null;
+
+function setSyncPill(kind, txt) {
+  const el = document.getElementById("syncPill");
+  el.className = "sync-pill" + (kind ? " " + kind : "");
+  el.textContent = txt;
+}
+
+function touchState() {
+  state.updatedAt = Date.now();
+  saveLocal();
+  if (fb.user && fb.db) {
+    setSyncPill("syncing", "🔄 同步中...");
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(() => pushCloud(), 700);
+  } else {
+    setSyncPill("", "📱 已暂存本地");
+  }
+}
+
+function totalAnsweredCount(st) {
+  return (st.rounds || []).reduce((s, r) => s + Object.keys(r.results || {}).length, 0);
+}
+
+function mergeStates(local, remote) {
+  const lc = totalAnsweredCount(local), rc = totalAnsweredCount(remote);
+  if (rc === 0 && lc > 0) return { merged: local, needPush: true };
+  if (lc === 0 && rc > 0) return { merged: remote, needPush: false };
+  const rMap = new Map();
+  (remote.rounds || []).forEach(r => rMap.set(r.id, JSON.parse(JSON.stringify(r))));
+  let needPush = false;
+  (local.rounds || []).forEach(lr => {
+    if (!rMap.has(lr.id)) {
+      rMap.set(lr.id, JSON.parse(JSON.stringify(lr)));
+      needPush = true;
+    } else {
+      const mr = rMap.get(lr.id);
+      mr.results = mr.results || {};
+      mr.drafts = mr.drafts || {};
+      mr.elims = mr.elims || {};
+      for (const [k, v] of Object.entries(lr.results || {})) {
+        if (!mr.results[k] || (v.ts || 0) > (mr.results[k].ts || 0)) {
+          mr.results[k] = v; needPush = true;
+        }
+      }
+      for (const [k, v] of Object.entries(lr.elims || {})) {
+        if (!mr.elims[k]) { mr.elims[k] = v; needPush = true; }
+      }
+    }
+  });
+  const stars = Array.from(new Set([...(remote.stars || []), ...(local.stars || [])]));
+  if (stars.length !== (remote.stars || []).length) needPush = true;
+  const notes = Object.assign({}, remote.notes || {}, local.notes || {});
+  const errTags = Object.assign({}, remote.errTags || {}, local.errTags || {});
+  const ansOverrides = Object.assign({}, remote.ansOverrides || {}, local.ansOverrides || {});
+  const rounds = Array.from(rMap.values()).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+  const useLocal = (local.updatedAt || 0) >= (remote.updatedAt || 0);
+  return {
+    merged: {
+      version: 1,
+      theme: local.theme,
+      updatedAt: Math.max(local.updatedAt || 0, remote.updatedAt || 0),
+      activeRoundId: useLocal ? local.activeRoundId : (remote.activeRoundId || rounds[0].id),
+      rounds, stars, notes, errTags, ansOverrides
+    },
+    needPush
+  };
+}
+
+async function pullCloud() {
+  if (!fb.user || !fb.db) return;
+  setSyncPill("syncing", "🔄 同步中...");
+  try {
+    const ref = fb.fns.doc(fb.db, "artifacts", APP_ID, "users", fb.user.uid, "progress", "state");
+    const snap = await Promise.race([
+      fb.fns.getDoc(ref),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 4000))
+    ]);
+    if (snap && snap.exists()) {
+      const remote = snap.data().payload;
+      if (remote) {
+        const { merged, needPush } = mergeStates(state, remote);
+        state = merged;
+        saveLocal();
+        renderAll();
+        if (needPush) await pushCloud();
+        else setSyncPill("ok", "☁️ 云端已保存");
+      }
+    } else {
+      await pushCloud();
+    }
+  } catch (e) {
+    setSyncPill("err", "⚠️ 同步失败·重试");
+  }
+}
+
+async function pushCloud() {
+  if (!fb.user || !fb.db) return;
+  try {
+    const ref = fb.fns.doc(fb.db, "artifacts", APP_ID, "users", fb.user.uid, "progress", "state");
+    await Promise.race([
+      fb.fns.setDoc(ref, {
+        payload: state,
+        totalAnswered: totalAnsweredCount(state),
+        updatedAt: fb.fns.serverTimestamp()
+      }, { merge: true }),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 4000))
+    ]);
+    setSyncPill("ok", "☁️ 云端已保存");
+  } catch (e) {
+    setSyncPill("err", "⚠️ 同步失败·重试");
+  }
+}
+
+async function initFirebaseBackground() {
+  try {
+    const loadWithTimeout = (url) => Promise.race([
+      import(url),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("cdn timeout")), 4000))
+    ]);
+    const [appMod, authMod, fsMod] = await Promise.all([
+      loadWithTimeout("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"),
+      loadWithTimeout("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js"),
+      loadWithTimeout("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js")
+    ]);
+    const app = appMod.initializeApp(FIREBASE_CONFIG);
+    fb.auth = authMod.getAuth(app);
+    fb.db = fsMod.getFirestore(app);
+    fb.fns = {
+      signInWithEmailAndPassword: authMod.signInWithEmailAndPassword,
+      createUserWithEmailAndPassword: authMod.createUserWithEmailAndPassword,
+      sendPasswordResetEmail: authMod.sendPasswordResetEmail,
+      signOut: authMod.signOut,
+      onAuthStateChanged: authMod.onAuthStateChanged,
+      doc: fsMod.doc,
+      getDoc: fsMod.getDoc,
+      setDoc: fsMod.setDoc,
+      serverTimestamp: fsMod.serverTimestamp
+    };
+    fb.ready = true;
+    fb.fns.onAuthStateChanged(fb.auth, async (u) => {
+      fb.user = u;
+      document.getElementById("btnAuth").textContent = u ? "已登录云端" : "云端登录";
+      if (u) await pullCloud();
+      else setSyncPill("", "📱 已暂存本地");
+    });
+  } catch (e) {
+    // Offline or blocked CDN: silently remain in pure localStorage mode
+    fb.ready = false;
+    setSyncPill("", "📱 已暂存本地");
+  }
+}
+
+// =========================================================================
+// 4. 渲染逻辑（首屏同步快渲染，零阻塞）
+// =========================================================================
+function escapeHtml(s) {
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+
+function renderTopStats() {
+  const r = getRound();
+  const total = r.poolIds.length;
+  const doneIds = r.poolIds.filter(id => r.results[id]);
+  const okCnt = doneIds.filter(id => r.results[id].status === "ok").length;
+  const missCnt = doneIds.filter(id => r.results[id].status === "miss").length;
+  const errCnt = doneIds.filter(id => r.results[id].status === "err").length;
+  const pct = total ? Math.round((doneIds.length / total) * 100) : 0;
+
+  document.getElementById("roundBadge").textContent = `${r.name} · ${doneIds.length}/${total}`;
+  document.getElementById("progFill").style.width = pct + "%";
+  document.getElementById("stDone").textContent = `${doneIds.length}/${total}`;
+  document.getElementById("stAcc").textContent = doneIds.length ? Math.round((okCnt / doneIds.length) * 100) + "%" : "-";
+  document.getElementById("stMiss").textContent = String(missCnt);
+  document.getElementById("stErr").textContent = String(errCnt);
+
+  // Rounds bar
+  const rb = document.getElementById("roundsBar");
+  rb.innerHTML = "";
+  state.rounds.forEach(rd => {
+    const d = rd.poolIds.filter(id => rd.results[id]);
+    const ok = d.filter(id => rd.results[id].status === "ok").length;
+    const acc = d.length ? Math.round((ok / d.length) * 100) + "%" : "未做";
+    const chip = document.createElement("button");
+    chip.className = "round-chip" + (rd.id === r.id ? " active" : "");
+    chip.textContent = `${rd.name} (${d.length}/${rd.poolIds.length} · ${acc})`;
+    chip.onclick = () => {
+      state.activeRoundId = rd.id;
+      touchState(); renderAll();
+    };
+    rb.appendChild(chip);
+  });
+
+  // Nav grid
+  const gn = document.getElementById("gridNav");
+  gn.innerHTML = "";
+  const poolQs = QUESTIONS.filter(q => r.poolIds.includes(q.id));
+  const filtered = poolQs.filter(q => {
+    const res = r.results[q.id];
+    if (gridFilter === "A") return q.type === "A";
+    if (gridFilter === "X") return q.type === "X";
+    if (gridFilter === "unanswered") return !res;
+    if (gridFilter === "wrong") return res && res.status !== "ok";
+    if (gridFilter === "star") return state.stars.includes(q.id);
+    return true;
+  });
+  filtered.forEach(q => {
+    const cell = document.createElement("button");
+    cell.className = "cell";
+    const res = r.results[q.id];
+    if (res) cell.classList.add(res.status);
+    if (state.stars.includes(q.id)) cell.classList.add("star");
+    if (q.id === focusQId) cell.classList.add("cur");
+    cell.textContent = q.id;
+    cell.onclick = () => {
+      focusQId = q.id;
+      if (studyMode === "terms" || studyMode === "essay" || studyMode === "blanks") setMode("quiz");
+      renderAll();
+      setTimeout(() => {
+        const el = document.getElementById("qc_" + q.id);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 30);
+    };
+    gn.appendChild(cell);
+  });
+
+  // Topic stats
+  const tMap = {};
+  QUESTIONS.forEach(q => {
+    const h = getHistoryStats(q.id);
+    q.topics.forEach(t => {
+      if (!tMap[t]) tMap[t] = { total: 0, attempts: 0, errors: 0 };
+      tMap[t].total++;
+      state.rounds.forEach(rd => {
+        const rs = rd.results[q.id];
+        if (rs) {
+          tMap[t].attempts++;
+          if (rs.status !== "ok") tMap[t].errors++;
+        }
+      });
+    });
+  });
+  const ts = document.getElementById("topicStats");
+  ts.innerHTML = "";
+  Object.entries(tMap)
+    .sort((a, b) => b[1].errors - a[1].errors)
+    .forEach(([t, v]) => {
+      const row = document.createElement("div");
+      row.className = "topic-row";
+      const acc = v.attempts ? Math.round(((v.attempts - v.errors) / v.attempts) * 100) + "%" : "未测";
+      row.innerHTML = `<span><strong>${escapeHtml(t)}</strong> (${v.total}题)</span><span class="muted">错${v.errors} · ${acc}</span>`;
+      row.onclick = () => {
+        topicFilter = (topicFilter === t) ? null : t;
+        renderAll();
+      };
+      ts.appendChild(row);
+    });
+
+  // Filter banner
+  const fbEl = document.getElementById("filterBanner");
+  if (topicFilter) {
+    fbEl.classList.remove("hidden");
+    document.getElementById("filterBannerText").textContent = `当前筛选考点：${topicFilter}`;
+  } else {
+    fbEl.classList.add("hidden");
+  }
+}
+
+function buildQuestionCard(q) {
+  const r = getRound();
+  const res = r.results[q.id];
+  const ans = getAns(q);
+  const isReview = (studyMode === "review");
+  const showExp = !!res || isReview;
+  const sel = res ? res.sel : (r.drafts[q.id] || []);
+  const elims = r.elims[q.id] || [];
+  const isStar = state.stars.includes(q.id);
+  const hist = getHistoryStats(q.id);
+  const isOverride = !!state.ansOverrides[q.id];
+
+  const card = document.createElement("article");
+  card.className = "card q-card";
+  card.id = "qc_" + q.id;
+  if (q.id === focusQId) card.style.borderColor = "var(--primary)";
+
+  let statusBadge = "";
+  if (res) {
+    if (res.status === "ok") statusBadge = `<span class="badge b-ok">全对</span>`;
+    else if (res.status === "miss") statusBadge = `<span class="badge b-miss">漏选</span>`;
+    else if (res.giveup) statusBadge = `<span class="badge b-err">不会/未答</span>`;
+    else statusBadge = `<span class="badge b-err">错选</span>`;
+  }
+  let histBadge = "";
+  if (hist.consecOk >= 2) histBadge = `<span class="badge b-ok">连对${hist.consecOk}次已掌握</span>`;
+  else if (hist.seq.length) histBadge = `<span class="badge">${hist.seq.join(" → ")}</span>`;
+  if (hist.wrongCnt >= 2) histBadge += `<span class="badge b-err">累计错${hist.wrongCnt}次</span>`;
+
+  const topicHtml = q.topics.map(t => `<span class="badge b-topic" data-topic="${escapeHtml(t)}">#${escapeHtml(t)}</span>`).join("");
+
+  let optsHtml = "";
+  ["A","B","C","D","E"].forEach(k => {
+    if (!q.options[k]) return;
+    const isSel = sel.includes(k);
+    const isAns = ans.includes(k);
+    const isElim = elims.includes(k);
+    let cls = "opt-btn";
+    if (showExp) {
+      if (isAns && (isSel || isReview)) cls += " c-ok";
+      else if (isAns && !isSel) cls += " c-miss";
+      else if (!isAns && isSel) cls += " c-err";
+    } else {
+      if (isSel) cls += " sel";
+    }
+    if (isElim && !showExp) cls += " elim";
+    optsHtml += `
+      <div class="opt-row">
+        <button class="${cls}" data-opt="${k}" ${showExp && !isReview ? "disabled" : ""}>
+          <span class="opt-k">${k}</span>
+          <span class="opt-txt">${escapeHtml(q.options[k])}</span>
+        </button>
+        ${!showExp ? `<button class="elim-btn ${isElim ? "on" : ""}" data-elim="${k}" title="排除选项 (Shift+${k})">✕</button>` : ""}
+      </div>
+    `;
+  });
+
+  let expHtml = "";
+  if (showExp) {
+    const sumCls = res ? res.status : "";
+    const sumTxt = res
+      ? (res.status === "ok" ? "✓ 全对" : (res.status === "miss" ? "△ 漏选（未选全正确答案）" : (res.giveup ? "✗ 不会/直接看答案（已记入错题与重点）" : "✗ 错选（含多选或错项）")))
+      : "背题复盘模式";
+    const cards = ["A","B","C","D","E"].filter(k => q.options[k]).map(k => {
+      const isAns = ans.includes(k);
+      const isSel = sel.includes(k);
+      let badge = "";
+      let cardCls = "exp-card";
+      if (res) {
+        if (isAns && isSel) { badge = `<span class="tag-mini b-ok">已选且正确</span>`; cardCls += " is-ok"; }
+        else if (isAns && !isSel) { badge = `<span class="tag-mini b-miss">你漏选了</span>`; cardCls += " is-miss"; }
+        else if (!isAns && isSel) { badge = `<span class="tag-mini b-err">你误选了</span>`; cardCls += " is-err"; }
+        else { badge = `<span class="tag-mini badge">未选且非答案</span>`; }
+      } else {
+        if (isAns) { badge = `<span class="tag-mini b-ok">标准答案</span>`; cardCls += " is-ok"; }
+      }
+      return `
+        <div class="${cardCls}">
+          <div class="exp-card-head">
+            <span>${k}.</span>
+            ${badge}
+          </div>
+          <div>${escapeHtml(q.explanations[k] || "暂无解析")}</div>
+        </div>
+      `;
+    }).join("");
+
+    const vNote = q.verifyNote ? `<div class="note-box">${escapeHtml(q.verifyNote)}</div>` : "";
+    const tNote = q.textbookNote ? `<div class="tb-box">📘 教材口径提示：${escapeHtml(q.textbookNote)}</div>` : "";
+
+    const curTags = state.errTags[q.id] || [];
+    const tagsHtml = ERR_TAG_OPTIONS.map(tg => `<button class="err-tag ${curTags.includes(tg) ? "on" : ""}" data-etag="${tg}">${tg}</button>`).join("");
+    const noteVal = state.notes[q.id] || "";
+
+    expHtml = `
+      <div class="exp-wrap">
+        <div class="exp-summary ${sumCls}">
+          <span>${sumTxt}</span>
+          <span>标答：<strong>${ans.join("、")}</strong>${isOverride ? "（已手动修改）" : ""} ${res ? `｜ 你的选择：${sel.join("、") || "未选"}` : ""}</span>
+        </div>
+        ${vNote}${tNote}
+        <div class="exp-list">${cards}</div>
+        <div class="meta-editor">
+          <div class="err-tags"><span class="muted">错因标签：</span>${tagsHtml}</div>
+          <textarea data-note="${q.id}" placeholder="跨轮次个人笔记（自动保存）...">${escapeHtml(noteVal)}</textarea>
+        </div>
+      </div>
+    `;
+  }
+
+  card.innerHTML = `
+    <div class="q-head">
+      <div class="badges">
+        <span class="badge">${q.id}</span>
+        <span class="badge ${q.subType === "B" ? "b-b" : (q.subType === "TF" ? "b-tf" : (q.type === "A" ? "b-a" : "b-x"))}">${q.subType === "B" ? "B型单选" : (q.subType === "TF" ? "判断题" : (q.type === "A" ? "A型单选" : "X型多选"))}</span>
+        ${statusBadge}
+        ${histBadge}
+        ${topicHtml}
+      </div>
+      <div class="row-wrap">
+        <button class="btn" data-edit-ans="${q.id}" title="手动修改本题标答">改标答</button>
+        <button class="btn ${isStar ? "b-star" : ""}" data-star="${q.id}" title="收藏为重点 (F)">${isStar ? "★ 重点" : "☆ 重点"}</button>
+      </div>
+    </div>
+    <div class="q-stem">${q.num}. ${escapeHtml(q.q)}</div>
+    <div class="opts">${optsHtml}</div>
+    ${!showExp ? `
+      <div class="q-foot">
+        <span class="muted">已选：<strong>${sel.length ? [...sel].sort().join("、") : "未选"}</strong></span>
+        <div class="row-wrap">
+          ${studyMode === "quiz" ? `<button class="btn" data-giveup="${q.id}" title="不会做，直接记为错题并查看答案与解析">不会/看答案</button>` : ""}
+          <button class="btn btn-p" data-submit="${q.id}" ${sel.length === 0 ? "disabled" : ""}>提交本题</button>
+        </div>
+      </div>
+    ` : (res ? `
+      <div class="q-foot" style="justify-content:flex-end;">
+        <button class="btn" data-redo="${q.id}">重做本题（本轮）</button>
+      </div>
+    ` : "")}
+    ${expHtml}
+  `;
+
+  // Bind events
+  card.addEventListener("click", () => { focusQId = q.id; });
+  card.querySelectorAll("[data-topic]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const t = b.dataset.topic;
+      topicFilter = (topicFilter === t) ? null : t;
+      renderAll();
+    };
+  });
+  card.querySelectorAll("[data-opt]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      if (res || isReview) return;
+      const k = b.dataset.opt;
+      r.drafts[q.id] = r.drafts[q.id] || [];
+      if (q.type === "A") {
+        r.drafts[q.id] = [k];
+      } else {
+        const s = new Set(r.drafts[q.id]);
+        if (s.has(k)) s.delete(k); else s.add(k);
+        r.drafts[q.id] = Array.from(s).sort();
+      }
+      touchState(); renderAll();
+    };
+  });
+  card.querySelectorAll("[data-elim]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const k = b.dataset.elim;
+      const s = new Set(r.elims[q.id] || []);
+      if (s.has(k)) s.delete(k); else s.add(k);
+      r.elims[q.id] = Array.from(s);
+      touchState(); renderAll();
+    };
+  });
+  const giveupBtn = card.querySelector("[data-giveup]");
+  if (giveupBtn) giveupBtn.onclick = (e) => {
+    e.stopPropagation();
+    giveUpQuestion(q.id);
+  };
+  const subBtn = card.querySelector("[data-submit]");
+  if (subBtn) subBtn.onclick = (e) => {
+    e.stopPropagation();
+    submitQuestion(q.id);
+  };
+  const redoBtn = card.querySelector("[data-redo]");
+  if (redoBtn) redoBtn.onclick = (e) => {
+    e.stopPropagation();
+    delete r.results[q.id];
+    touchState(); renderAll();
+  };
+  card.querySelector("[data-star]").onclick = (e) => {
+    e.stopPropagation();
+    const idx = state.stars.indexOf(q.id);
+    if (idx >= 0) state.stars.splice(idx, 1); else state.stars.push(q.id);
+    touchState(); renderAll();
+  };
+  card.querySelector("[data-edit-ans]").onclick = (e) => {
+    e.stopPropagation();
+    openEditAnsModal(q);
+  };
+  card.querySelectorAll("[data-etag]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const tg = b.dataset.etag;
+      const s = new Set(state.errTags[q.id] || []);
+      if (s.has(tg)) s.delete(tg); else s.add(tg);
+      state.errTags[q.id] = Array.from(s);
+      touchState(); renderAll();
+    };
+  });
+  const ta = card.querySelector("[data-note]");
+  if (ta) {
+    ta.oninput = () => {
+      state.notes[q.id] = ta.value;
+      touchState();
+    };
+  }
+  return card;
+}
+
+function giveUpQuestion(qid) {
+  const r = getRound();
+  const q = QUESTIONS.find(x => x.id === qid);
+  if (!q || r.results[qid]) return;
+  r.results[qid] = {
+    sel: [],
+    status: "err",
+    giveup: true,
+    ts: Date.now()
+  };
+  delete r.drafts[qid];
+  r.updatedAt = Date.now();
+  touchState();
+  renderAll();
+}
+
+function submitQuestion(qid) {
+  const r = getRound();
+  const q = QUESTIONS.find(x => x.id === qid);
+  if (!q) return;
+  const picked = r.drafts[qid] || [];
+  if (picked.length === 0) return;
+  r.results[qid] = {
+    sel: [...picked].sort(),
+    status: gradeQuestion(q, picked),
+    ts: Date.now()
+  };
+  delete r.drafts[qid];
+  r.updatedAt = Date.now();
+  touchState();
+  renderAll();
+}
+
+function renderMainArea() {
+  const qa = document.getElementById("quizArea");
+  const sa = document.getElementById("studyArea");
+  const sn = document.getElementById("singleNav");
+
+  if (studyMode === "blanks") {
+    qa.classList.add("hidden"); sn.classList.add("hidden");
+    sa.classList.remove("hidden");
+    const formatBlank = (str) => escapeHtml(str).replace(/\{\{([\s\S]*?)\}\}/g, (_, ans) => `<span class="blank-ans${window._maskBlanks ? " masked" : ""}">${ans}</span>`);
+    sa.innerHTML = `<div class="study-head-bar"><strong>填空题完整版（${BLANKS.length} 题 · 蓝色为填空答案）</strong><button class="btn" id="btnToggleBlanks">${window._maskBlanks ? "显示蓝色答案" : "隐藏答案自测"}</button></div>` +
+      BLANKS.map((line, idx) => `<div class="study-item"><div class="study-a" style="font-size:14.5px;line-height:1.75;"><strong>${idx + 1}. </strong>${formatBlank(line)}</div></div>`).join("");
+    const tb = document.getElementById("btnToggleBlanks");
+    if (tb) tb.onclick = () => { window._maskBlanks = !window._maskBlanks; renderMainArea(); };
+    return;
+  }
+
+  if (studyMode === "terms" || studyMode === "essay") {
+    qa.classList.add("hidden"); sn.classList.add("hidden");
+    sa.classList.remove("hidden");
+    const items = studyMode === "terms" ? TERMS : ESSAYS;
+    sa.innerHTML = `<strong style="display:block;margin-bottom:10px;">${studyMode === "terms" ? "一、名词解释（12 题）" : "三、问答题（13 题）"}</strong>` +
+      items.map((it, idx) => `<div class="study-item"><div class="study-q">${idx + 1}. ${escapeHtml(it.t || it.term || it.q || "")}</div><div class="study-a">${escapeHtml(it.a || it.answer || "")}</div></div>`).join("");
+    return;
+  }
+
+  sa.classList.add("hidden");
+  qa.classList.remove("hidden");
+  qa.innerHTML = "";
+  const list = getVisibleQuestions();
+
+  if (list.length === 0) {
+    qa.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);padding:32px;">当前筛选/模式下暂无题目</div>`;
+    sn.classList.add("hidden");
+    return;
+  }
+
+  if (viewMode === "single") {
+    sn.classList.remove("hidden");
+    let idx = list.findIndex(q => q.id === focusQId);
+    if (idx < 0) { idx = 0; focusQId = list[0].id; }
+    qa.appendChild(buildQuestionCard(list[idx]));
+    document.getElementById("singlePos").textContent = `${idx + 1} / ${list.length}`;
+    document.getElementById("btnPrev").disabled = idx === 0;
+    document.getElementById("btnNext").disabled = idx === list.length - 1;
+  } else {
+    sn.classList.add("hidden");
+    list.forEach(q => qa.appendChild(buildQuestionCard(q)));
+  }
+}
+
+function renderAll() {
+  document.querySelectorAll("#modeSeg [data-mode]").forEach(b => {
+    b.classList.toggle("btn-active", b.dataset.mode === studyMode);
+  });
+  document.getElementById("btnViewToggle").textContent = viewMode === "list" ? "切换单题专注" : "切换整卷列表";
+  renderTopStats();
+  renderMainArea();
+}
+
+function setMode(m) {
+  studyMode = m;
+  renderAll();
+}
+
+// =========================================================================
+// 5. 交互事件与弹窗逻辑
+// =========================================================================
+document.getElementById("btnTheme").onclick = () => {
+  state.theme = state.theme === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", state.theme);
+  touchState();
+};
+
+document.getElementById("modeSeg").onclick = (e) => {
+  const b = e.target.closest("[data-mode]");
+  if (b) setMode(b.dataset.mode);
+};
+
+document.getElementById("btnViewToggle").onclick = () => {
+  viewMode = viewMode === "list" ? "single" : "list";
+  renderAll();
+};
+
+document.getElementById("btnPanelStats").onclick = () => {
+  document.getElementById("statsPanel").classList.toggle("hidden");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
+document.getElementById("btnCloseStats").onclick = () => {
+  document.getElementById("statsPanel").classList.add("hidden");
+};
+document.getElementById("btnClearFilter").onclick = () => {
+  topicFilter = null; renderAll();
+};
+
+document.getElementById("gridFilter").onclick = (e) => {
+  const b = e.target.closest("[data-gf]");
+  if (!b) return;
+  gridFilter = b.dataset.gf;
+  document.querySelectorAll("#gridFilter [data-gf]").forEach(x => x.classList.toggle("btn-active", x === b));
+  renderTopStats();
+};
+
+document.getElementById("btnSubmitAll").onclick = () => {
+  const r = getRound();
+  let count = 0;
+  r.poolIds.forEach(id => {
+    if (!r.results[id] && r.drafts[id] && r.drafts[id].length > 0) {
+      const q = QUESTIONS.find(x => x.id === id);
+      r.results[id] = { sel: [...r.drafts[id]].sort(), status: gradeQuestion(q, r.drafts[id]), ts: Date.now() };
+      delete r.drafts[id];
+      count++;
+    }
+  });
+  if (count > 0) { touchState(); renderAll(); }
+  else alert("当前没有已勾选但未提交的题目。");
+};
+
+document.getElementById("btnPrev").onclick = () => {
+  const list = getVisibleQuestions();
+  const idx = list.findIndex(q => q.id === focusQId);
+  if (idx > 0) { focusQId = list[idx - 1].id; renderAll(); window.scrollTo(0, 0); }
+};
+document.getElementById("btnNext").onclick = () => {
+  const list = getVisibleQuestions();
+  const idx = list.findIndex(q => q.id === focusQId);
+  if (idx < list.length - 1) { focusQId = list[idx + 1].id; renderAll(); window.scrollTo(0, 0); }
+};
+
+// Modals open/close
+document.querySelectorAll("[data-close]").forEach(b => {
+  b.onclick = () => document.getElementById(b.dataset.close).classList.remove("open");
+});
+document.querySelectorAll(".modal-bg").forEach(bg => {
+  bg.addEventListener("click", (e) => { if (e.target === bg) bg.classList.remove("open"); });
+});
+
+// New Round
+document.getElementById("btnNewRound").onclick = () => {
+  document.getElementById("newRoundModal").classList.add("open");
+};
+document.getElementById("btnConfirmNewRound").onclick = () => {
+  const scope = document.querySelector('input[name="rscope"]:checked').value;
+  let ids = QUESTIONS.map(q => q.id);
+  if (scope === "wrong") {
+    ids = QUESTIONS.filter(q => getHistoryStats(q.id).wrongCnt > 0).map(q => q.id);
+  } else if (scope === "x_miss_err") {
+    ids = QUESTIONS.filter(q => q.type === "X" && getHistoryStats(q.id).wrongCnt > 0).map(q => q.id);
+  } else if (scope === "star") {
+    ids = QUESTIONS.filter(q => state.stars.includes(q.id)).map(q => q.id);
+  } else if (scope === "smart") {
+    ids = QUESTIONS.filter(q => {
+      const h = getHistoryStats(q.id);
+      return h.wrongCnt > 0 || state.stars.includes(q.id) || h.consecOk < 2;
+    }).map(q => q.id);
+  }
+  if (ids.length === 0) {
+    alert("该筛选范围内暂时没有符合条件的题目，请换个范围。");
+    return;
+  }
+  const n = state.rounds.length + 1;
+  const nr = makeRound("r" + Date.now(), `第 ${n} 轮`, ids);
+  state.rounds.push(nr);
+  state.activeRoundId = nr.id;
+  focusQId = ids[0];
+  studyMode = "quiz";
+  document.getElementById("newRoundModal").classList.remove("open");
+  touchState(); renderAll(); window.scrollTo(0, 0);
+};
+
+// Edit Single Answer
+function openEditAnsModal(q) {
+  editTargetQId = q.id;
+  document.getElementById("editAnsTitle").textContent = `修改 ${q.id} 标答（${q.type === "A" ? "单选" : "多选"}）`;
+  const cur = getAns(q);
+  const box = document.getElementById("editAnsChecks");
+  box.innerHTML = ["A","B","C","D","E"].filter(k => q.options[k]).map(k => `
+    <label class="round-chip"><input type="${q.type === "A" ? "radio" : "checkbox"}" name="edans" value="${k}" ${cur.includes(k) ? "checked" : ""}> ${k}</label>
+  `).join("");
+  document.getElementById("editAnsModal").classList.add("open");
+}
+document.getElementById("btnSaveSingleAns").onclick = () => {
+  const picked = Array.from(document.querySelectorAll('input[name="edans"]:checked')).map(x => x.value).sort();
+  if (!picked.length) return alert("请至少勾选 1 个正确选项。");
+  state.ansOverrides[editTargetQId] = picked;
+  regradeAll();
+  document.getElementById("editAnsModal").classList.remove("open");
+  touchState(); renderAll();
+};
+
+// Backup / Bulk Answers / Markdown / Clear
+document.getElementById("btnPanelBackup").onclick = () => {
+  document.getElementById("backupModal").classList.add("open");
+};
+document.getElementById("btnExportJson").onclick = () => {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `${STORAGE_KEY}_backup.json`;
+  a.click();
+};
+document.getElementById("importJsonFile").onchange = (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    try {
+      const p = JSON.parse(rd.result);
+      if (!p || !Array.isArray(p.rounds)) throw new Error("格式无效");
+      state = p;
+      regradeAll();
+      touchState(); renderAll();
+      alert("导入成功！");
+    } catch (err) {
+      alert("导入失败：" + err.message);
+    }
+  };
+  rd.readAsText(file);
+};
+document.getElementById("btnApplyBulkAns").onclick = () => {
+  const raw = document.getElementById("bulkAnsInput").value.trim();
+  const tokens = raw.split(/\s+/).filter(Boolean);
+  let ok = 0;
+  tokens.forEach(tok => {
+    const m = tok.match(/^([AX]\d+)[:=：]([A-E]+)$/i);
+    if (m) {
+      const id = m[1].toUpperCase();
+      const q = QUESTIONS.find(x => x.id === id);
+      if (q) {
+        state.ansOverrides[id] = Array.from(new Set(m[2].toUpperCase().split(""))).sort();
+        ok++;
+      }
+    }
+  });
+  regradeAll();
+  touchState(); renderAll();
+  document.getElementById("bulkAnsMsg").textContent = `已更新 ${ok} 题标答`;
+};
+document.getElementById("btnResetAnsOverrides").onclick = () => {
+  state.ansOverrides = {};
+  regradeAll();
+  touchState(); renderAll();
+  document.getElementById("bulkAnsMsg").textContent = "已恢复默认标答";
+};
+
+document.getElementById("btnGenMd").onclick = () => {
+  const lines = [`# 分细一-10章-DNA的生物合成 · 复盘报告`, ""];
+  lines.push("## 各轮战绩");
+  state.rounds.forEach(r => {
+    const d = r.poolIds.filter(id => r.results[id]);
+    const ok = d.filter(id => r.results[id].status === "ok").length;
+    lines.push(`- ${r.name}：${d.length}/${r.poolIds.length} 题，全对 ${ok}（${d.length ? Math.round(ok/d.length*100) : 0}%）`);
+  });
+  lines.push("", "## 错题 / 漏选 / 重点题汇总");
+  QUESTIONS.forEach(q => {
+    const h = getHistoryStats(q.id);
+    const st = state.stars.includes(q.id);
+    const note = state.notes[q.id] || "";
+    const tags = (state.errTags[q.id] || []).join("、");
+    if (h.wrongCnt > 0 || st || note) {
+      lines.push(`- **${q.id}** ${q.q}｜标答：**${getAns(q).join("")}**｜${h.seq.join(" → ") || "未做"}${st ? " ★重点" : ""}${tags ? `｜错因：${tags}` : ""}${note ? `\n  笔记：${note}` : ""}`);
+    }
+  });
+  const md = lines.join("\n");
+  const ta = document.getElementById("mdPreview");
+  ta.value = md; ta.classList.remove("hidden");
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(md).then(() => alert("已复制 Markdown 复盘报告到剪贴板！")).catch(() => { ta.select(); });
+  } else {
+    ta.select();
+  }
+};
+
+document.getElementById("btnAskClear").onclick = () => {
+  document.getElementById("clearConfirmModal").classList.add("open");
+};
+document.getElementById("btnDoClear").onclick = () => {
+  state = emptyState();
+  touchState();
+  document.getElementById("clearConfirmModal").classList.remove("open");
+  document.getElementById("backupModal").classList.remove("open");
+  focusQId = QUESTIONS[0].id;
+  renderAll();
+};
+
+// Sync Pill & Auth Modal
+document.getElementById("syncPill").onclick = () => {
+  if (fb.user) pullCloud();
+  else openAuthModal();
+};
+document.getElementById("btnAuth").onclick = openAuthModal;
+let authMode = "login";
+function setAuthMode(mode) {
+  authMode = mode;
+  document.getElementById("authErr").classList.add("hidden");
+  document.getElementById("authOk").classList.add("hidden");
+  document.getElementById("tabLogin").classList.toggle("btn-active", mode === "login");
+  document.getElementById("tabSignup").classList.toggle("btn-active", mode === "signup");
+  document.getElementById("authResetRow").classList.toggle("hidden", mode !== "login");
+  document.getElementById("btnLoginSubmit").textContent = mode === "login" ? "登录同步" : "注册并登录";
+  document.getElementById("authPass").setAttribute("autocomplete", mode === "login" ? "current-password" : "new-password");
+}
+function formatAuthErr(err) {
+  const map = {
+    "auth/invalid-credential": "邮箱或密码不正确，请检查后再试。",
+    "auth/user-not-found": "该邮箱尚未注册，请切换到「注册新账号」。",
+    "auth/wrong-password": "密码不正确，如忘记可点下方重置密码。",
+    "auth/email-already-in-use": "该邮箱已经注册过，请直接切换到「登录」。",
+    "auth/weak-password": "密码至少需要 6 位。",
+    "auth/invalid-email": "邮箱格式不正确。",
+    "auth/too-many-requests": "操作太频繁，请稍后再试。"
+  };
+  return map[err && err.code] || (err && (err.message || err.code)) || "未知错误";
+}
+document.getElementById("tabLogin").onclick = () => setAuthMode("login");
+document.getElementById("tabSignup").onclick = () => setAuthMode("signup");
+document.getElementById("btnResetPass").onclick = async () => {
+  const errEl = document.getElementById("authErr");
+  const okEl = document.getElementById("authOk");
+  errEl.classList.add("hidden"); okEl.classList.add("hidden");
+  if (!fb.ready) {
+    errEl.textContent = "当前环境无法连接云端，请检查网络后再试。";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  const email = document.getElementById("authEmail").value.trim();
+  if (!email) {
+    errEl.textContent = "请先在上方填写你的邮箱地址。";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  try {
+    await fb.fns.sendPasswordResetEmail(fb.auth, email);
+    okEl.textContent = "重置密码邮件已发送至 " + email + "（请留意垃圾箱）。";
+    okEl.classList.remove("hidden");
+  } catch (err) {
+    errEl.textContent = "发送失败：" + formatAuthErr(err);
+    errEl.classList.remove("hidden");
+  }
+};
+function openAuthModal() {
+  document.getElementById("authErr").classList.add("hidden");
+  document.getElementById("authOk").classList.add("hidden");
+  if (fb.user) {
+    document.getElementById("authTabs").classList.add("hidden");
+    document.getElementById("authForm").classList.add("hidden");
+    document.getElementById("authSignedIn").classList.remove("hidden");
+    document.getElementById("authUserLabel").textContent = fb.user.email || fb.user.uid;
+  } else {
+    setAuthMode("login");
+    document.getElementById("authTabs").classList.remove("hidden");
+    document.getElementById("authForm").classList.remove("hidden");
+    document.getElementById("authSignedIn").classList.add("hidden");
+  }
+  document.getElementById("authModal").classList.add("open");
+}
+document.getElementById("authForm").onsubmit = async (e) => {
+  e.preventDefault();
+  const errEl = document.getElementById("authErr");
+  const okEl = document.getElementById("authOk");
+  errEl.classList.add("hidden"); okEl.classList.add("hidden");
+  if (!fb.ready) {
+    errEl.textContent = "当前环境无法连接 Firebase 云端（离线或网络受限），已自动使用本地存储模式。";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  const email = document.getElementById("authEmail").value.trim();
+  const pass = document.getElementById("authPass").value;
+  const btn = document.getElementById("btnLoginSubmit");
+  btn.disabled = true; btn.textContent = authMode === "login" ? "登录中..." : "注册中...";
+  try {
+    if (authMode === "login") {
+      await fb.fns.signInWithEmailAndPassword(fb.auth, email, pass);
+    } else {
+      await fb.fns.createUserWithEmailAndPassword(fb.auth, email, pass);
+    }
+    document.getElementById("authPass").value = "";
+    document.getElementById("authModal").classList.remove("open");
+  } catch (err) {
+    errEl.textContent = (authMode === "login" ? "登录失败：" : "注册失败：") + formatAuthErr(err);
+    errEl.classList.remove("hidden");
+  } finally {
+    btn.disabled = false; btn.textContent = authMode === "login" ? "登录同步" : "注册并登录";
+  }
+};
+document.getElementById("btnLogout").onclick = async () => {
+  if (fb.ready) await fb.fns.signOut(fb.auth);
+  document.getElementById("authModal").classList.remove("open");
+};
+
+// Desktop Shortcuts
+window.addEventListener("keydown", (e) => {
+  if (document.querySelector(".modal-bg.open")) return;
+  if (["INPUT","TEXTAREA","SELECT"].includes(e.target.tagName)) return;
+  if (studyMode === "terms" || studyMode === "essay") return;
+  const q = QUESTIONS.find(x => x.id === focusQId);
+  if (!q) return;
+  const r = getRound();
+  const k = e.key.toUpperCase();
+  if (["A","B","C","D","E"].includes(k) && q.options[k]) {
+    if (e.shiftKey) {
+      if (!r.results[q.id]) {
+        const s = new Set(r.elims[q.id] || []);
+        if (s.has(k)) s.delete(k); else s.add(k);
+        r.elims[q.id] = Array.from(s);
+        touchState(); renderAll();
+      }
+    } else if (!r.results[q.id] && studyMode !== "review") {
+      r.drafts[q.id] = r.drafts[q.id] || [];
+      if (q.type === "A") r.drafts[q.id] = [k];
+      else {
+        const s = new Set(r.drafts[q.id]);
+        if (s.has(k)) s.delete(k); else s.add(k);
+        r.drafts[q.id] = Array.from(s).sort();
+      }
+      touchState(); renderAll();
+    }
+  } else if (k === "F") {
+    const idx = state.stars.indexOf(q.id);
+    if (idx >= 0) state.stars.splice(idx, 1); else state.stars.push(q.id);
+    touchState(); renderAll();
+  } else if (e.key === "Enter") {
+    if (!r.results[q.id] && (r.drafts[q.id] || []).length) submitQuestion(q.id);
+    else if (viewMode === "single") document.getElementById("btnNext").click();
+  } else if (e.key === "ArrowLeft") {
+    const list = getVisibleQuestions();
+    const idx = list.findIndex(x => x.id === focusQId);
+    if (idx > 0) { focusQId = list[idx-1].id; renderAll(); }
+  } else if (e.key === "ArrowRight") {
+    const list = getVisibleQuestions();
+    const idx = list.findIndex(x => x.id === focusQId);
+    if (idx < list.length - 1) { focusQId = list[idx+1].id; renderAll(); }
+  }
+});
+
+// =========================================================================
+// 6. 首屏立即同步渲染 + 后台非阻塞启动云端同步
+// =========================================================================
+renderAll();
+setTimeout(initFirebaseBackground, 50);
+</script>
+</body>
+</html>
