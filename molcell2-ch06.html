@@ -1,0 +1,3746 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="分细二-6章-分子病与先天代谢缺陷">
+<title>分细二-6章-分子病与先天代谢缺陷</title>
+<style>
+:root {
+  --bg: #f3f5f9;
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+  --surface-3: #eef2f7;
+  --border: #dfe5ee;
+  --text: #16202e;
+  --muted: #64748b;
+  --primary: #2563eb;
+  --primary-h: #1d4ed8;
+  --primary-soft: #eff6ff;
+  --ok: #15803d;
+  --ok-bg: #dcfce7;
+  --ok-bd: #86efac;
+  --miss: #b45309;
+  --miss-bg: #fef3c7;
+  --miss-bd: #fcd34d;
+  --err: #b91c1c;
+  --err-bg: #fee2e2;
+  --err-bd: #fca5a5;
+  --star: #ca8a04;
+  --star-bg: #fef9c3;
+  --info: #1d4ed8;
+  --info-bg: #dbeafe;
+  --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+  --r: 12px;
+  --rs: 8px;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+}
+[data-theme="dark"] {
+  --bg: #0f141c;
+  --surface: #171f2b;
+  --surface-2: #1c2635;
+  --surface-3: #222e40;
+  --border: #2c3a4f;
+  --text: #e6ecf5;
+  --muted: #93a4bc;
+  --primary: #3b82f6;
+  --primary-h: #60a5fa;
+  --primary-soft: #172a4a;
+  --ok: #4ade80;
+  --ok-bg: #112e1d;
+  --ok-bd: #1f5c37;
+  --miss: #fbbf24;
+  --miss-bg: #31250c;
+  --miss-bd: #6b4e16;
+  --err: #f87171;
+  --err-bg: #36171a;
+  --err-bd: #70292f;
+  --star: #facc15;
+  --star-bg: #332a0c;
+  --info: #60a5fa;
+  --info-bg: #162b4d;
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  font-size: 14px;
+  padding-bottom: calc(36px + env(safe-area-inset-bottom));
+}
+.topbar {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding-top: env(safe-area-inset-top);
+}
+.topbar-in {
+  max-width: 1020px; margin: 0 auto;
+  padding: 8px 14px 6px;
+}
+.top-row1 {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+}
+.brand-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+.title { font-size: 15px; font-weight: 700; white-space: nowrap; }
+.sync-pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 11px; color: var(--muted);
+  background: var(--surface-3); border: 1px solid var(--border);
+  padding: 2px 9px; border-radius: 999px; cursor: pointer;
+  white-space: nowrap;
+}
+.sync-pill.ok { color: var(--ok); border-color: var(--ok-bd); background: var(--ok-bg); }
+.sync-pill.err { color: var(--err); border-color: var(--err-bd); background: var(--err-bg); }
+.sync-pill.syncing { color: var(--miss); border-color: var(--miss-bd); background: var(--miss-bg); }
+.top-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.prog-track {
+  height: 4px; background: var(--surface-3); border-radius: 99px;
+  overflow: hidden; margin: 7px 0 6px;
+}
+.prog-fill {
+  height: 100%; background: var(--primary); width: 0%; transition: width .2s;
+}
+.top-row2 {
+  display: flex; flex-direction: column; align-items: stretch; gap: 6px;
+}
+.top-subrow {
+  display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
+}
+.seg { display: contents; }
+.top-row2 .btn { padding: 4px 8px; font-size: 12px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  padding: 5px 10px; border-radius: var(--rs);
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--text); font-size: 12px; font-weight: 600;
+  cursor: pointer; font-family: inherit; white-space: nowrap;
+  transition: background .12s, border-color .12s;
+}
+.btn:hover:not(:disabled) { background: var(--surface-3); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn-p { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn-p:hover:not(:disabled) { background: var(--primary-h); }
+.btn-d { color: var(--err); border-color: var(--err-bd); background: var(--err-bg); }
+.btn-active { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn-icon { padding: 5px 7px; }
+.container { max-width: 1020px; margin: 0 auto; padding: 14px; display: flex; flex-direction: column; gap: 14px; }
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); box-shadow: var(--shadow); padding: 16px;
+}
+.q-card { padding: 16px; }
+.q-head {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 8px; margin-bottom: 8px; flex-wrap: wrap;
+}
+.badges { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.badge {
+  font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+  background: var(--surface-3); color: var(--muted); border: 1px solid var(--border);
+}
+.b-a { background: var(--info-bg); color: var(--info); border-color: transparent; }
+.b-b { background: #e0f2fe; color: #0369a1; border-color: transparent; }
+[data-theme="dark"] .b-b { background: #0c2d48; color: #38bdf8; }
+.b-tf { background: #fef3c7; color: #b45309; border-color: transparent; }
+[data-theme="dark"] .b-tf { background: #451a03; color: #fbbf24; }
+.blank-ans { color: var(--primary); font-weight: 700; padding: 0 3px; border-bottom: 1.5px solid var(--primary); }
+.blank-ans.masked { background: var(--primary-soft); color: transparent; border-radius: 4px; user-select: none; }
+.study-head-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.b-x { background: #ede9fe; color: #6d28d9; border-color: transparent; }
+[data-theme="dark"] .b-x { background: #2e1d52; color: #c4b5fd; }
+.b-ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+.b-miss { background: var(--miss-bg); color: var(--miss); border-color: var(--miss-bd); }
+.b-err { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); }
+.b-star { background: var(--star-bg); color: var(--star); border-color: var(--miss-bd); }
+.b-topic { font-weight: 500; cursor: pointer; }
+.b-topic:hover { border-color: var(--primary); color: var(--primary); }
+.q-stem { font-size: 16px; font-weight: 600; margin: 4px 0 12px; line-height: 1.5; }
+.opts { display: flex; flex-direction: column; gap: 8px; }
+.opt-row { display: flex; align-items: stretch; gap: 6px; }
+.opt-btn {
+  flex: 1; text-align: left; display: flex; align-items: flex-start; gap: 10px;
+  padding: 10px 12px; border-radius: var(--rs);
+  border: 1.5px solid var(--border); background: var(--surface);
+  color: var(--text); font-size: 14px; line-height: 1.45;
+  cursor: pointer; font-family: inherit;
+}
+.opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--surface-2); }
+.opt-btn.sel { border-color: var(--primary); background: var(--primary-soft); }
+.opt-btn.elim .opt-txt { text-decoration: line-through; opacity: .45; }
+.opt-btn.c-ok { border-color: var(--ok-bd); background: var(--ok-bg); }
+.opt-btn.c-err { border-color: var(--err-bd); background: var(--err-bg); }
+.opt-btn.c-miss { border-color: var(--miss-bd); background: var(--miss-bg); border-style: dashed; }
+.opt-k {
+  width: 24px; height: 24px; border-radius: 6px; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700;
+  background: var(--surface-3); border: 1px solid var(--border); color: var(--text);
+}
+.opt-btn.sel .opt-k { background: var(--primary); color: #fff; border-color: var(--primary); }
+.opt-btn.c-ok .opt-k { background: var(--ok); color: #fff; border-color: var(--ok); }
+.opt-btn.c-err .opt-k { background: var(--err); color: #fff; border-color: var(--err); }
+.opt-btn.c-miss .opt-k { background: var(--miss); color: #fff; border-color: var(--miss); }
+.elim-btn {
+  width: 34px; border-radius: var(--rs); border: 1px solid var(--border);
+  background: var(--surface-2); color: var(--muted); cursor: pointer;
+  font-size: 12px; font-weight: 700; flex-shrink: 0;
+}
+.elim-btn.on { background: var(--surface-3); color: var(--text); border-color: var(--muted); }
+.q-foot {
+  margin-top: 12px; display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; flex-wrap: wrap;
+}
+.exp-wrap {
+  margin-top: 14px; border-top: 1px dashed var(--border); padding-top: 12px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.exp-summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  padding: 8px 12px; border-radius: var(--rs); font-size: 13px; font-weight: 600;
+  background: var(--surface-2); border: 1px solid var(--border);
+}
+.exp-summary.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+.exp-summary.miss { background: var(--miss-bg); color: var(--miss); border-color: var(--miss-bd); }
+.exp-summary.err { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); }
+.note-box {
+  font-size: 12px; padding: 8px 10px; border-radius: var(--rs);
+  background: var(--miss-bg); color: var(--miss); border: 1px solid var(--miss-bd);
+}
+.tb-box {
+  font-size: 12px; padding: 8px 10px; border-radius: var(--rs);
+  background: var(--info-bg); color: var(--info); border: 1px solid var(--border);
+}
+.exp-list { display: flex; flex-direction: column; gap: 6px; }
+.exp-card {
+  padding: 9px 11px; border-radius: var(--rs);
+  border: 1px solid var(--border); background: var(--surface-2);
+  font-size: 13px; line-height: 1.5;
+}
+.exp-card.is-ok { border-left: 4px solid var(--ok); }
+.exp-card.is-err { border-left: 4px solid var(--err); }
+.exp-card.is-miss { border-left: 4px solid var(--miss); }
+.exp-card-head {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 3px; font-weight: 700;
+}
+.tag-mini {
+  font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 99px;
+}
+.meta-editor {
+  margin-top: 8px; padding: 10px; border-radius: var(--rs);
+  background: var(--surface-2); border: 1px solid var(--border);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.err-tags { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.err-tag {
+  font-size: 11px; padding: 3px 8px; border-radius: 99px;
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--muted); cursor: pointer;
+}
+.err-tag.on { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); font-weight: 700; }
+textarea, input[type="text"], input[type="email"], input[type="password"], select {
+  font-family: inherit; font-size: 13px; color: var(--text);
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--rs); padding: 7px 10px;
+}
+textarea { width: 100%; resize: vertical; min-height: 54px; }
+.grid-nav {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 6px;
+}
+.cell {
+  height: 36px; border-radius: 7px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); font-size: 11px; font-weight: 700;
+  cursor: pointer; position: relative; display: flex; align-items: center; justify-content: center;
+}
+.cell.cur { outline: 2px solid var(--primary); outline-offset: 1px; }
+.cell.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+.cell.miss { background: var(--miss-bg); color: var(--miss); border-color: var(--miss-bd); }
+.cell.err { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); }
+.cell.star::after {
+  content: "★"; position: absolute; top: -4px; right: 1px; font-size: 9px; color: var(--star);
+}
+.stats-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px;
+}
+.stat-box {
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: var(--rs); padding: 8px 10px; text-align: center;
+}
+.stat-v { font-size: 18px; font-weight: 700; }
+.stat-l { font-size: 11px; color: var(--muted); }
+.topic-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 6px 8px; border-radius: var(--rs); border: 1px solid var(--border);
+  background: var(--surface-2); font-size: 12px; cursor: pointer;
+}
+.topic-row:hover { border-color: var(--primary); }
+.round-chip {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px;
+  border-radius: var(--rs); border: 1px solid var(--border); background: var(--surface-2);
+  font-size: 12px; cursor: pointer;
+}
+.round-chip.active { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); font-weight: 700; }
+.single-nav {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 14px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r);
+}
+.study-item {
+  border: 1px solid var(--border); border-radius: var(--rs);
+  padding: 12px; background: var(--surface-2); margin-bottom: 8px;
+}
+.study-q { font-weight: 700; font-size: 14px; margin-bottom: 6px; }
+.study-a { font-size: 13px; white-space: pre-line; color: var(--text); }
+.modal-bg {
+  position: fixed; inset: 0; background: rgba(0, 0, 0, 0.5);
+  display: none; align-items: center; justify-content: center; padding: 14px; z-index: 100;
+}
+.modal-bg.open { display: flex; }
+.modal {
+  width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 18px; box-shadow: 0 20px 50px rgba(0,0,0,0.28);
+}
+.modal h3 { margin: 0 0 8px; font-size: 16px; }
+.modal-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+.hidden { display: none !important; }
+.muted { color: var(--muted); font-size: 12px; }
+.row-wrap { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+@media (max-width: 640px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .q-stem { font-size: 15px; }
+  .opt-btn { font-size: 13.5px; padding: 9px 10px; }
+  .card, .q-card { padding: 12px; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="top-row1">
+      <div class="brand-wrap">
+        <a class="btn" href="./index.html" style="text-decoration:none;padding:4px 9px;font-size:12px;" title="返回刷题总目录">← 目录</a>
+        <span class="title">分细二-6章-分子病与先天代谢缺陷</span>
+        <span class="sync-pill" id="syncPill" title="点击重试同步或查看状态">📱 已暂存本地</span>
+        <span class="badge" id="roundBadge">第 1 轮 · 0/76</span>
+      </div>
+      <div class="top-actions">
+        <button class="btn btn-icon" id="btnTheme" title="切换浅色/深色模式" aria-label="切换主题">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <button class="btn" id="btnAuth">云端登录</button>
+      </div>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+    <div class="top-row2">
+      <div class="top-subrow">
+        <button class="btn" id="btnPanelStats" style="border-color:var(--primary);color:var(--primary);">题卡</button>
+        <div class="seg" id="modeSeg">
+          <button class="btn btn-active" data-mode="quiz">刷题</button>
+          <button class="btn" data-mode="review">背题复盘</button>
+          <button class="btn" data-mode="focus">错题与重点</button>
+          <button class="btn" data-mode="terms">名解(7)</button>
+          <button class="btn" data-mode="essay">问答(9)</button>
+        </div>
+      </div>
+      <div class="top-subrow">
+        <button class="btn btn-p" id="btnNewRound">+ 新一轮</button>
+        <button class="btn" id="btnSubmitAll">整卷交卷</button>
+        <button class="btn" id="btnViewToggle">切换单题专注</button>
+        <button class="btn" id="btnPanelBackup">备份/数据</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- Collapsible Filter Banner -->
+  <div class="card hidden" id="filterBanner" style="padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+    <span id="filterBannerText" style="font-size:13px;font-weight:600;"></span>
+    <button class="btn" id="btnClearFilter">清除筛选</button>
+  </div>
+
+  <!-- Stats & Navigation Grid Panel -->
+  <section class="card" id="statsPanel">
+    <div class="row-wrap" style="justify-content:space-between;margin-bottom:10px;">
+      <strong>轮次对比与历史快照</strong>
+      <button class="btn" id="btnCloseStats">收起</button>
+    </div>
+    <div class="row-wrap" id="roundsBar" style="margin-bottom:12px;"></div>
+    <div class="stats-grid">
+      <div class="stat-box"><div class="stat-v" id="stDone">0/76</div><div class="stat-l">本轮已交</div></div>
+      <div class="stat-box"><div class="stat-v" id="stAcc">-</div><div class="stat-l">本轮全对率</div></div>
+      <div class="stat-box"><div class="stat-v" id="stMiss" style="color:var(--miss);">0</div><div class="stat-l">漏选(X型)</div></div>
+      <div class="stat-box"><div class="stat-v" id="stErr" style="color:var(--err);">0</div><div class="stat-l">错选/多选</div></div>
+    </div>
+    <div style="margin-bottom:10px;">
+      <div class="row-wrap" style="justify-content:space-between;margin-bottom:6px;">
+        <strong style="font-size:13px;">题卡导航宫格（点击跳题）</strong>
+        <div class="row-wrap" id="gridFilter">
+          <button class="btn btn-active" data-gf="all">全部</button>
+          <button class="btn" data-gf="A">A型</button>
+          <button class="btn" data-gf="X">X型</button>
+          <button class="btn" data-gf="unanswered">未做</button>
+          <button class="btn" data-gf="wrong">错/漏</button>
+          <button class="btn" data-gf="star">重点</button>
+        </div>
+      </div>
+      <div class="grid-nav" id="gridNav"></div>
+    </div>
+    <div>
+      <strong style="font-size:13px;display:block;margin-bottom:6px;">考点薄弱分析（点击筛选该考点题目）</strong>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px;" id="topicStats"></div>
+    </div>
+  </section>
+
+  <!-- Quiz / Review Container -->
+  <div id="quizArea" style="display:flex;flex-direction:column;gap:12px;"></div>
+
+  <!-- Single View Footer Nav -->
+  <div class="single-nav hidden" id="singleNav">
+    <button class="btn" id="btnPrev">← 上一题</button>
+    <span class="muted" id="singlePos" style="font-weight:700;">1 / 76</span>
+    <button class="btn btn-p" id="btnNext">下一题 →</button>
+  </div>
+
+  <!-- Study Area (名词解释 & 问答题) -->
+  <section class="card hidden" id="studyArea"></section>
+
+  <div class="muted" style="text-align:center;padding:6px 0;">
+    快捷键：<code>A–E</code> 选择 · <code>Shift+A–E</code> 排除 · <code>Enter</code> 提交/下一题 · <code>←/→</code> 切题 · <code>F</code> 标为重点
+  </div>
+</main>
+
+<!-- Modal: Start New Round -->
+<div class="modal-bg" id="newRoundModal">
+  <div class="modal">
+    <h3>开启新一轮复习（保留全部历史记录）</h3>
+    <p class="muted">之前各轮的作答、正确率快照、错因与笔记都会完整保留。请选择本轮刷题范围：</p>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;" id="scopeOpts">
+      <label class="round-chip"><input type="radio" name="rscope" value="all" checked> 全卷重刷（76 题）</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="wrong"> 仅刷错题（历史错过或上一轮未全对）</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="x_miss_err"> 仅刷 X 型漏选或错选题</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="star"> 仅刷重点收藏题</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="smart"> 智能复盘池（错题 + 重点 + 尚未连对2次）</label>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" data-close="newRoundModal">取消</button>
+      <button class="btn btn-p" id="btnConfirmNewRound">开始新轮次</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Backup / Data / Bulk Answer / Clear -->
+<div class="modal-bg" id="backupModal">
+  <div class="modal">
+    <h3>备份、标答校对与数据管理</h3>
+    <div style="display:flex;flex-direction:column;gap:12px;margin-top:10px;">
+      <div style="padding:10px;border:1px solid var(--border);border-radius:var(--rs);background:var(--surface-2);">
+        <strong style="font-size:13px;">进度备份（JSON）</strong>
+        <div class="row-wrap" style="margin-top:8px;">
+          <button class="btn" id="btnExportJson">导出 JSON 备份</button>
+          <label class="btn" style="margin:0;">导入 JSON 备份<input type="file" id="importJsonFile" accept=".json" class="hidden"></label>
+        </div>
+      </div>
+
+      <div style="padding:10px;border:1px solid var(--border);border-radius:var(--rs);background:var(--surface-2);">
+        <strong style="font-size:13px;">Markdown 复盘报告</strong>
+        <div class="row-wrap" style="margin-top:8px;">
+          <button class="btn btn-p" id="btnGenMd">一键复制复盘报告</button>
+        </div>
+        <textarea id="mdPreview" class="hidden" style="margin-top:8px;min-height:110px;" readonly></textarea>
+      </div>
+
+      <div style="padding:10px;border:1px solid var(--border);border-radius:var(--rs);background:var(--surface-2);">
+        <strong style="font-size:13px;">批量粘贴标答（校对书后答案）</strong>
+        <div class="muted" style="margin:4px 0;">格式示例：<code>A1:B A2:D X3:ABDE</code>（空格或换行分隔，留空不改）</div>
+        <textarea id="bulkAnsInput" placeholder="例如：&#10;A26:E&#10;X3:ABDE&#10;X18:ABCD"></textarea>
+        <div class="row-wrap" style="margin-top:6px;">
+          <button class="btn" id="btnApplyBulkAns">应用批量标答</button>
+          <button class="btn" id="btnResetAnsOverrides">恢复默认标答</button>
+          <span class="muted" id="bulkAnsMsg"></span>
+        </div>
+      </div>
+
+      <div style="padding:10px;border:1px solid var(--err-bd);border-radius:var(--rs);background:var(--err-bg);">
+        <strong style="font-size:13px;color:var(--err);">危险区域（彻底抹除，与「开启新一轮」不同）</strong>
+        <div class="muted" style="margin:4px 0 8px;">仅当你确定要删除全部轮次、错题、笔记与收藏时使用。</div>
+        <button class="btn btn-d" id="btnAskClear">清空作答记录</button>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" data-close="backupModal">关闭</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Double-Confirm Clear -->
+<div class="modal-bg" id="clearConfirmModal">
+  <div class="modal">
+    <h3 style="color:var(--err);">二次确认：清空全部作答记录</h3>
+    <p class="muted">此操作会永久清空本套题所有轮次的历史快照、作答、错因标签与个人笔记，无法撤销。如只是想重刷，请点取消并改用「+ 新一轮」。</p>
+    <div class="modal-foot">
+      <button class="btn" data-close="clearConfirmModal">取消</button>
+      <button class="btn btn-d" id="btnDoClear">确定彻底清空</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Manual Edit Answer for Single Question -->
+<div class="modal-bg" id="editAnsModal">
+  <div class="modal">
+    <h3 id="editAnsTitle">修改标答</h3>
+    <p class="muted">对照书后参考答案勾选本题正确选项，保存后将立即按新标答重新判分。</p>
+    <div class="row-wrap" id="editAnsChecks" style="margin:10px 0;"></div>
+    <div class="modal-foot">
+      <button class="btn" data-close="editAnsModal">取消</button>
+      <button class="btn btn-p" id="btnSaveSingleAns">保存标答</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Cloud Auth (Login / Register / Password Reset) -->
+<div class="modal-bg" id="authModal">
+  <div class="modal">
+    <h3 id="authTitle">云端同步账号</h3>
+    <p class="muted" id="authDesc">登录或免费注册邮箱账号，实现手机与电脑跨设备云端同步（每人进度完全独立、互不可见）。未登录也可离线完整使用。</p>
+    <div id="authErr" class="note-box hidden" style="margin-bottom:10px;background:var(--err-bg);color:var(--err);border-color:var(--err-bd);"></div>
+    <div id="authOk" class="note-box hidden" style="margin-bottom:10px;background:var(--ok-bg);color:var(--ok);border-color:var(--ok-bd);"></div>
+    <div id="authTabs" class="seg" style="margin-bottom:12px;">
+      <button type="button" class="btn btn-active" id="tabLogin">登录</button>
+      <button type="button" class="btn" id="tabSignup">注册新账号</button>
+    </div>
+    <form id="authForm">
+      <div style="margin-bottom:8px;">
+        <div class="muted" style="margin-bottom:3px;">邮箱</div>
+        <input type="email" id="authEmail" required style="width:100%;" placeholder="your@email.com" autocomplete="email">
+      </div>
+      <div style="margin-bottom:6px;">
+        <div class="muted" style="margin-bottom:3px;">密码</div>
+        <input type="password" id="authPass" required minlength="6" style="width:100%;" placeholder="至少 6 位" autocomplete="current-password">
+      </div>
+      <div id="authResetRow" style="text-align:right;margin-bottom:10px;">
+        <button type="button" id="btnResetPass" style="background:none;border:none;color:var(--pri);font-size:12px;cursor:pointer;padding:2px 0;">忘记密码？发送重置邮件</button>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" data-close="authModal">取消</button>
+        <button type="submit" class="btn btn-p" id="btnLoginSubmit">登录同步</button>
+      </div>
+    </form>
+    <div id="authSignedIn" class="hidden">
+      <div class="tb-box" style="margin-bottom:10px;">当前已登录：<strong id="authUserLabel"></strong></div>
+      <div class="modal-foot">
+        <button class="btn" data-close="authModal">关闭</button>
+        <button class="btn btn-d" id="btnLogout">退出登录</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// =========================================================================
+// 1. 独立题库区（QUESTIONS）— 方便后续核对、勘误或追加
+// =========================================================================
+const STORAGE_KEY = "quiz_molcell2_ch06_ax_v1";
+const APP_ID = "med-quiz-molcell2-ch06";
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyB-cPNJswjxIxMDrpO90zhWvgZi35LtHH0",
+  authDomain: "homework-1ed6a.firebaseapp.com",
+  projectId: "homework-1ed6a",
+  storageBucket: "homework-1ed6a.firebasestorage.app",
+  messagingSenderId: "30011273248",
+  appId: "1:30011273248:web:e80a38bb0e2bf5006fcc45",
+  measurementId: "G-1MVZ40WLJB"
+};
+
+const QUESTIONS = [
+  {
+    "id": "A1",
+    "num": 1,
+    "type": "A",
+    "q": "α珠蛋白位于人类第（）号染色体上",
+    "options": {
+      "A": "6",
+      "B": "11",
+      "C": "14",
+      "D": "16",
+      "E": "22"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "珠蛋白基因定位"
+    ],
+    "explanations": {
+      "A": "6号染色体含HLA（MHC）基因簇，非珠蛋白基因。",
+      "B": "11号染色体短臂（11p15）上是「β类珠蛋白基因簇」（ε、γ、δ、β），注意区分！",
+      "C": "14号染色体含免疫球蛋白重链基因等。",
+      "D": "正确。α类珠蛋白基因簇（ζ、α₂、α₁等）位于人类16号染色体短臂（16p13）。",
+      "E": "22号染色体与珠蛋白基因簇定位无关。"
+    }
+  },
+  {
+    "id": "A2",
+    "num": 2,
+    "type": "A",
+    "q": "β珠蛋白位于人类第（）号染色体上",
+    "options": {
+      "A": "6",
+      "B": "11",
+      "C": "14",
+      "D": "16",
+      "E": "22"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "珠蛋白基因定位"
+    ],
+    "explanations": {
+      "A": "6号染色体非珠蛋白基因簇所在。",
+      "B": "正确。β类珠蛋白基因簇（5'-ε-Gγ-Aγ-ψβ-δ-β-3'）位于11号染色体短臂（11p15）。",
+      "C": "非14号染色体。",
+      "D": "16号染色体上是α类珠蛋白基因簇。",
+      "E": "非22号染色体。"
+    }
+  },
+  {
+    "id": "A3",
+    "num": 3,
+    "type": "A",
+    "q": "（）基因不能表达珠蛋白",
+    "options": {
+      "A": "α",
+      "B": "β",
+      "C": "δ",
+      "D": "γ",
+      "E": "ψβ"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "假基因"
+    ],
+    "explanations": {
+      "A": "α基因正常表达α珠蛋白链（成人HbA主要成分）。",
+      "B": "β基因正常表达β珠蛋白链（成人HbA主要成分）。",
+      "C": "δ基因表达δ链（组成微量HbA₂ = α₂δ₂）。",
+      "D": "γ基因表达γ链（组成胎儿HbF = α₂γ₂）。",
+      "E": "正确。带希腊字母「ψ」前缀的ψβ是假基因（pseudogene），在进化中丧失了编码功能，不能表达珠蛋白。"
+    }
+  },
+  {
+    "id": "A4",
+    "num": 4,
+    "type": "A",
+    "q": "镰状细胞贫血的突变方式是",
+    "options": {
+      "A": "GAG→GGG",
+      "B": "GAG→GCG",
+      "C": "GAG→GTG",
+      "D": "GAG→GAT",
+      "E": "GAG→TAG"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "镰状细胞贫血分子机制"
+    ],
+    "explanations": {
+      "A": "GGG编码甘氨酸，不是HbS突变。",
+      "B": "GCG编码丙氨酸，不是HbS突变。",
+      "C": "正确。β珠蛋白基因第6位密码子发生点突变（DNA链由GAG变为GTG，mRNA为GAG→GUG），使第6位亲水谷氨酸（Glu）替换为疏水缬氨酸（Val），形成异常血红蛋白HbS。",
+      "D": "GAT编码天冬氨酸，非HbS突变。",
+      "E": "TAG是终止密码子（无义突变），导致β⁰地贫而非镰状细胞贫血。"
+    }
+  },
+  {
+    "id": "A5",
+    "num": 5,
+    "type": "A",
+    "q": "血红蛋白Bart's胎儿水肿综合征的基因型为",
+    "options": {
+      "A": "--/--",
+      "B": "--/α-",
+      "C": "--/αα或-α/-α",
+      "D": "-α/αα",
+      "E": "αα/αα"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "α地中海贫血分型"
+    ],
+    "explanations": {
+      "A": "正确。正常人两条16号染色体共有4个α基因（αα/αα）；4个α基因全部缺失（--/--）完全不能合成α链，过剩γ链聚合成γ₄（Hb Bart's），引起致命的胎儿水肿综合征。",
+      "B": "缺失3个α基因（--/-α）引起血红蛋白H病（HbH = β₄）。",
+      "C": "缺失2个α基因（--/αα或-α/-α）为标准型（轻型）α地中海贫血。",
+      "D": "缺失1个α基因（-α/αα）为静止型α地中海贫血。",
+      "E": "4个α基因完整，为正常基因型。"
+    }
+  },
+  {
+    "id": "A6",
+    "num": 6,
+    "type": "A",
+    "q": "Hb H病的基因型为",
+    "options": {
+      "A": "--/--",
+      "B": "--/α-",
+      "C": "--/αα或-α/-α",
+      "D": "-α/αα",
+      "E": "αα/αα"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "α地中海贫血",
+      "Hb H病"
+    ],
+    "explanations": {
+      "A": "缺失4个α基因：Hb Bart's胎儿水肿综合征。",
+      "B": "正确。缺失3个α基因（--/-α或--/α-），α链严重不足，过剩的β链聚合成四聚体β₄（即Hb H），引起中重度溶血性贫血。",
+      "C": "缺失2个α基因：标准型（轻型）α地贫。",
+      "D": "缺失1个α基因：静止型α地贫。",
+      "E": "正常基因型。"
+    }
+  },
+  {
+    "id": "A7",
+    "num": 7,
+    "type": "A",
+    "q": "标准型α地中海贫血的基因型为",
+    "options": {
+      "A": "--/--",
+      "B": "--/α-",
+      "C": "--/αα或-α/-α",
+      "D": "-α/αα",
+      "E": "αα/αα"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "标准型α地中海贫血"
+    ],
+    "explanations": {
+      "A": "缺失4个：Hb Bart's胎儿水肿。",
+      "B": "缺失3个：Hb H病。",
+      "C": "正确。缺失2个α基因（顺式缺失--/αα或反式缺失-α/-α）表现为标准型（轻型）α地中海贫血。",
+      "D": "缺失1个：静止型α地贫。",
+      "E": "正常基因型。"
+    }
+  },
+  {
+    "id": "A8",
+    "num": 8,
+    "type": "A",
+    "q": "静止型α地中海贫血的基因型为",
+    "options": {
+      "A": "--/--",
+      "B": "--/α-",
+      "C": "--/αα或-α/-α",
+      "D": "-α/αα",
+      "E": "αα/αα"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "静止型α地中海贫血"
+    ],
+    "explanations": {
+      "A": "缺失4个：Hb Bart's胎儿水肿。",
+      "B": "缺失3个：Hb H病。",
+      "C": "缺失2个：标准型α地贫。",
+      "D": "正确。仅缺失1个α基因（-α/αα），仍有3个正常α基因，临床无症状，称静止型α地中海贫血。",
+      "E": "正常基因型。"
+    }
+  },
+  {
+    "id": "A9",
+    "num": 9,
+    "type": "A",
+    "q": "引起镰状细胞贫血的β珠蛋白基因突变的方式属于",
+    "options": {
+      "A": "移码突变",
+      "B": "错义突变",
+      "C": "无义突变",
+      "D": "终止密码突变",
+      "E": "同义突变"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "基因突变类型",
+      "错义突变"
+    ],
+    "explanations": {
+      "A": "移码突变是插入或缺失非3倍数碱基导致后续密码子全部错位，HbS仅单个碱基替换。",
+      "B": "正确。GAG→GTG使第6位谷氨酸变为缬氨酸（改变了一个氨基酸种类），属于典型的错义突变。",
+      "C": "无义突变指变成终止密码子使肽链提前终止。",
+      "D": "终止密码突变指终止密码子变为编码氨基酸的密码子导致肽链异常延长（如Hb Constant Spring）。",
+      "E": "同义突变不改变编码的氨基酸种类。"
+    }
+  },
+  {
+    "id": "A10",
+    "num": 10,
+    "type": "A",
+    "q": "Hb Lepore δβ基因的形成机制是",
+    "options": {
+      "A": "碱基替换",
+      "B": "移码突变",
+      "C": "重排",
+      "D": "缺失",
+      "E": "错配引起不等交换"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "融合基因",
+      "Hb Lepore"
+    ],
+    "explanations": {
+      "A": "点突变不会产生两条基因拼接的融合链。",
+      "B": "移码突变不产生δβ融合基因。",
+      "C": "表述不如E精确。",
+      "D": "单纯缺失不能解释δ基因5'端与β基因3'端的融合。",
+      "E": "正确。δ与β珠蛋白基因高度同源且相邻，减数分裂时发生错配和不等交换，产生一条含δ基因N端与β基因C端的δβ融合基因（编码Hb Lepore）。"
+    }
+  },
+  {
+    "id": "A11",
+    "num": 11,
+    "type": "A",
+    "q": "（）属于受体病的分子病",
+    "options": {
+      "A": "镰状细胞贫血",
+      "B": "Hb Lepore",
+      "C": "血友病A",
+      "D": "家族性高胆固醇血症",
+      "E": "β地中海贫血"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "受体病",
+      "家族性高胆固醇血症"
+    ],
+    "explanations": {
+      "A": "属于血红蛋白病（异常血红蛋白）。",
+      "B": "属于血红蛋白病（融合基因）。",
+      "C": "属于凝血因子缺乏所致血浆蛋白病。",
+      "D": "正确。家族性高胆固醇血症（AD）是由于细胞膜低密度脂蛋白（LDL）受体基因缺陷所致，是受体病的经典代表。",
+      "E": "属于血红蛋白病（珠蛋白生成障碍性贫血）。"
+    }
+  },
+  {
+    "id": "A12",
+    "num": 12,
+    "type": "A",
+    "q": "（）属于凝血障碍的分子病",
+    "options": {
+      "A": "镰状细胞贫血",
+      "B": "Hb Lepore",
+      "C": "血友病A",
+      "D": "家族性高胆固醇血症",
+      "E": "β地中海贫血"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "血浆蛋白病",
+      "血友病A"
+    ],
+    "explanations": {
+      "A": "血红蛋白病。",
+      "B": "血红蛋白病。",
+      "C": "正确。血友病A因F8基因缺陷致凝血因子Ⅷ缺乏，是最典型的凝血障碍分子病。",
+      "D": "LDL受体病。",
+      "E": "血红蛋白病。"
+    }
+  },
+  {
+    "id": "A13",
+    "num": 13,
+    "type": "A",
+    "q": "（）是由于基因融合引起的分子病",
+    "options": {
+      "A": "镰状细胞贫血",
+      "B": "Hb Lepore",
+      "C": "血友病A",
+      "D": "家族性高胆固醇血症",
+      "E": "先天性葡萄糖、半乳糖吸收不良症"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "融合基因",
+      "Hb Lepore"
+    ],
+    "explanations": {
+      "A": "单碱基错义突变所致。",
+      "B": "正确。Hb Lepore由δ和β珠蛋白基因不等交换形成δβ融合基因所致。",
+      "C": "凝血因子Ⅷ基因倒位/点突变/缺失所致。",
+      "D": "LDL受体基因缺陷所致。",
+      "E": "小肠钠-葡萄糖协同转运蛋白（SGLT1）膜转运蛋白缺陷所致。"
+    }
+  },
+  {
+    "id": "A14",
+    "num": 14,
+    "type": "A",
+    "q": "血友病A缺乏的凝血因子为（）因子",
+    "options": {
+      "A": "Ⅷ",
+      "B": "Ⅸ",
+      "C": "Ⅴ",
+      "D": "vWF",
+      "E": "Ⅹ"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "血友病分型"
+    ],
+    "explanations": {
+      "A": "正确。血友病A（甲型血友病，最常见）缺乏凝血因子Ⅷ（FⅧ）。",
+      "B": "凝血因子Ⅸ缺乏引起的是血友病B（乙型血友病）。",
+      "C": "凝血因子Ⅴ缺乏非血友病A。",
+      "D": "vWF（血管性血友病因子）缺乏引起血管性血友病（vWD）。",
+      "E": "凝血因子Ⅹ缺乏非血友病A。"
+    }
+  },
+  {
+    "id": "A15",
+    "num": 15,
+    "type": "A",
+    "q": "血友病B缺乏的凝血因子为（）因子",
+    "options": {
+      "A": "Ⅷ",
+      "B": "Ⅸ",
+      "C": "Ⅺ",
+      "D": "vWF",
+      "E": "Ⅹ"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "血友病B"
+    ],
+    "explanations": {
+      "A": "因子Ⅷ缺乏为血友病A。",
+      "B": "正确。血友病B（乙型血友病，XR）缺乏凝血因子Ⅸ（FⅨ）。",
+      "C": "因子Ⅺ缺乏为血友病C（AR）。",
+      "D": "vWF缺乏为血管性血友病。",
+      "E": "非因子Ⅹ。"
+    }
+  },
+  {
+    "id": "A16",
+    "num": 16,
+    "type": "A",
+    "q": "（）属于膜转运蛋白缺陷的分子病",
+    "options": {
+      "A": "镰状细胞贫血",
+      "B": "Hb Lepore",
+      "C": "血友病A",
+      "D": "家族性高胆固醇血症",
+      "E": "囊性纤维化病"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "膜转运蛋白病",
+      "囊性纤维化"
+    ],
+    "explanations": {
+      "A": "血红蛋白病。",
+      "B": "血红蛋白病。",
+      "C": "血浆凝血蛋白病。",
+      "D": "膜受体病（LDL受体缺陷）。",
+      "E": "正确。囊性纤维化（CF，AR）是由于细胞膜氯离子通道转运蛋白（CFTR）基因突变所致，是典型的膜转运蛋白病。"
+    }
+  },
+  {
+    "id": "A17",
+    "num": 17,
+    "type": "A",
+    "q": "（）是由于DNA修复系统缺陷而引起的疾病",
+    "options": {
+      "A": "白化病",
+      "B": "半乳糖血症",
+      "C": "黏多糖贮积症",
+      "D": "苯丙酮尿症",
+      "E": "着色性干皮病"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "DNA修复缺陷",
+      "着色性干皮病"
+    ],
+    "explanations": {
+      "A": "酪氨酸酶缺乏所致黑色素合成障碍。",
+      "B": "半乳糖-1-磷酸尿苷酸转移酶缺乏所致糖代谢病。",
+      "C": "溶酶体水解酶缺乏所致贮积病。",
+      "D": "苯丙氨酸羟化酶缺乏所致氨基酸代谢病。",
+      "E": "正确。着色性干皮病（XP，AR）因核苷酸切除修复酶系统缺陷，不能修复紫外线造成的嘧啶二聚体，皮肤对日光极度敏感并极易发生皮肤癌。"
+    }
+  },
+  {
+    "id": "A18",
+    "num": 18,
+    "type": "A",
+    "q": "（）是由于溶酶体酶缺乏而引起的疾病",
+    "options": {
+      "A": "白化病",
+      "B": "半乳糖血症",
+      "C": "黏多糖贮积症",
+      "D": "苯丙酮尿症",
+      "E": "着色性干皮病"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "溶酶体贮积病"
+    ],
+    "explanations": {
+      "A": "黑素细胞内酪氨酸酶缺乏。",
+      "B": "细胞质半乳糖代谢酶缺乏。",
+      "C": "正确。黏多糖贮积症（MPS）因溶酶体内降解糖胺聚糖（黏多糖）的水解酶缺乏，导致黏多糖在溶酶体内大量贮积。",
+      "D": "肝细胞苯丙氨酸羟化酶缺乏。",
+      "E": "细胞核DNA切除修复酶缺乏。"
+    }
+  },
+  {
+    "id": "A19",
+    "num": 19,
+    "type": "A",
+    "q": "（）是由于酪氨酸酶缺乏而引起的疾病",
+    "options": {
+      "A": "白化病",
+      "B": "半乳糖血症",
+      "C": "黏多糖贮积症",
+      "D": "苯丙酮尿症",
+      "E": "着色性干皮病"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "白化病",
+      "酪氨酸酶"
+    ],
+    "explanations": {
+      "A": "正确。白化病（AR）因酪氨酸酶缺乏，酪氨酸无法转化为黑色素（产物缺乏型代谢病）。",
+      "B": "缺乏半乳糖-1-磷酸尿苷酸转移酶。",
+      "C": "缺乏溶酶体黏多糖水解酶。",
+      "D": "缺乏苯丙氨酸羟化酶。",
+      "E": "缺乏DNA修复酶。"
+    }
+  },
+  {
+    "id": "A20",
+    "num": 20,
+    "type": "A",
+    "q": "（）是由于半乳糖-1-磷酸尿苷酸转移酶缺乏而引起的疾病",
+    "options": {
+      "A": "白化病",
+      "B": "半乳糖血症",
+      "C": "黏多糖贮积症",
+      "D": "苯丙酮尿症",
+      "E": "着色性干皮病"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "半乳糖血症"
+    ],
+    "explanations": {
+      "A": "缺酪氨酸酶。",
+      "B": "正确。半乳糖血症（AR）缺乏半乳糖-1-磷酸尿苷酸转移酶（GALT），使有毒底物半乳糖-1-磷酸堆积引起肝硬化、白内障和智力障碍。",
+      "C": "缺溶酶体酶。",
+      "D": "缺苯丙氨酸羟化酶。",
+      "E": "缺DNA修复酶。"
+    }
+  },
+  {
+    "id": "A21",
+    "num": 21,
+    "type": "A",
+    "q": "Archibald Garrod曾深入研究和报道的黑尿酸尿症疾病，患者缺乏",
+    "options": {
+      "A": "苯丙氨酸羟化酶",
+      "B": "酪氨酸酶",
+      "C": "溶酶体酶",
+      "D": "黑尿酸氧化酶",
+      "E": "半乳糖激酶"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "尿黑酸尿症"
+    ],
+    "explanations": {
+      "A": "缺乏引起苯丙酮尿症（PKU）。",
+      "B": "缺乏引起白化病。",
+      "C": "缺乏引起溶酶体贮积病。",
+      "D": "正确。尿黑酸尿症（黑尿酸尿症，AR）患者缺乏尿黑酸氧化酶（黑尿酸氧化酶），大量尿黑酸随尿排出，遇空气氧化变黑。",
+      "E": "缺乏引起轻型半乳糖血症。"
+    }
+  },
+  {
+    "id": "A22",
+    "num": 22,
+    "type": "A",
+    "q": "下列（）为先天性代谢缺陷常见的症状",
+    "options": {
+      "A": "肥大",
+      "B": "黄疸/胆红素水平高",
+      "C": "肿瘤形成",
+      "D": "肌肉增大",
+      "E": "智力较高"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "先天性代谢缺陷临床表现"
+    ],
+    "explanations": {
+      "A": "非先天代谢缺陷普遍表现。",
+      "B": "正确。许多先天性代谢缺陷（如半乳糖血症、G6PD溶血、糖原贮积症、高胆红素血症等）常累及肝脏或红细胞，表现为黄疸及胆红素水平升高。",
+      "C": "除个别DNA修复缺陷外，肿瘤不是先天代谢病普遍症状。",
+      "D": "DMD为假性肥大，非代谢病普遍症状。",
+      "E": "先天代谢缺陷常引起智力低下（发育迟缓），而非智力较高。"
+    }
+  },
+  {
+    "id": "A23",
+    "num": 23,
+    "type": "A",
+    "q": "有关先天性代谢缺陷的正确描述是",
+    "options": {
+      "A": "先天性代谢缺陷可能造成先天性的结构畸形",
+      "B": "先天性代谢缺陷自16世纪便被描述报道",
+      "C": "先天性代谢缺陷属于罕见病，且无有效的治疗措施，故不被临床所重视",
+      "D": "先天性代谢缺陷可得到早期治疗和预防，故在临床上不属于大问题",
+      "E": "先天性代谢缺陷的鉴别诊断较为容易"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "先天性代谢缺陷概述"
+    ],
+    "explanations": {
+      "A": "正确。代谢产物堆积或必需产物缺乏（如黏多糖贮积症骨骼畸形、胆固醇合成缺陷等）可引起胚胎及发育期先天性结构畸形。",
+      "B": "错误。先天性代谢缺陷（Inborn Errors of Metabolism）是20世纪初（1902—1908年）由Garrod首次提出。",
+      "C": "错误。很多代谢病（如PKU、半乳糖血症）通过新生儿筛查和饮食控制可有效防治，临床极其重视。",
+      "D": "错误。种类繁多、危害严重，仍是围产儿和儿科临床重大难题。",
+      "E": "错误。症状多样且缺乏特异性，鉴别诊断往往较困难。"
+    }
+  },
+  {
+    "id": "A24",
+    "num": 24,
+    "type": "A",
+    "q": "苯丙酮尿症属于（）遗传方式",
+    "options": {
+      "A": "AR",
+      "B": "AD",
+      "C": "XR",
+      "D": "XD",
+      "E": "Y连锁遗传病"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "苯丙酮尿症遗传方式"
+    ],
+    "explanations": {
+      "A": "正确。绝大多数先天性代谢缺陷病（酶蛋白病）如苯丙酮尿症均属于常染色体隐性遗传（AR）。",
+      "B": "不属于常染色体显性遗传。",
+      "C": "不属于X连锁隐性遗传。",
+      "D": "不属于X连锁显性遗传。",
+      "E": "非Y连锁。"
+    }
+  },
+  {
+    "id": "A25",
+    "num": 25,
+    "type": "A",
+    "q": "血友病B属于（）遗传方式",
+    "options": {
+      "A": "AR",
+      "B": "AD",
+      "C": "XR",
+      "D": "XD",
+      "E": "Y连锁遗传病"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "血友病B遗传方式"
+    ],
+    "explanations": {
+      "A": "血友病C才是AR。",
+      "B": "不属于常染色体显性遗传。",
+      "C": "正确。血友病A（缺FⅧ）和血友病B（缺FⅨ）均属于X连锁隐性遗传（XR）。",
+      "D": "不属于X连锁显性遗传。",
+      "E": "非Y连锁。"
+    }
+  },
+  {
+    "id": "A26",
+    "num": 26,
+    "type": "A",
+    "q": "家族性高胆固醇血症属于",
+    "options": {
+      "A": "AR",
+      "B": "AD",
+      "C": "XR",
+      "D": "XD",
+      "E": "Y连锁遗传病"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "家族性高胆固醇血症"
+    ],
+    "explanations": {
+      "A": "不属于常染色体隐性遗传。",
+      "B": "正确。家族性高胆固醇血症（LDL受体基因突变）属于常染色体显性遗传（AD，不完全显性：纯合子儿童期即死于冠心病，杂合子中年发病）。",
+      "C": "不属于X连锁隐性遗传。",
+      "D": "不属于X连锁显性遗传。",
+      "E": "非Y连锁。"
+    }
+  },
+  {
+    "id": "A27",
+    "num": 27,
+    "type": "A",
+    "q": "（）是由于反馈抑制丧失引起疾病的分子病",
+    "options": {
+      "A": "自毁容貌综合征",
+      "B": "卟啉病",
+      "C": "肝豆状核变性",
+      "D": "胱氨酸血症",
+      "E": "GM2神经节苷脂贮积病变异型B"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "先天性代谢缺陷机制",
+      "反馈抑制丧失"
+    ],
+    "explanations": {
+      "A": "正确。自毁容貌综合征（Lesch-Nyhan综合征，HGPRT缺乏）使IMP/GMP生成减少，解除对PRPP合成酶的负反馈抑制，导致嘌呤从头合成亢进、尿酸大量堆积。",
+      "B": "急性间歇性卟啉病主要涉及血红素合成酶缺陷。",
+      "C": "肝豆状核变性（Wilson病）是铜转运ATP酶（ATP7B）缺陷致铜沉积。",
+      "D": "胱氨酸尿症是肾小管氨基酸转运蛋白缺陷。",
+      "E": "Tay-Sachs病是溶酶体氨基己糖苷酶A（HEXA）缺乏所致底物贮积。"
+    }
+  },
+  {
+    "id": "A28",
+    "num": 28,
+    "type": "A",
+    "q": "静止型α地中海贫血患者之间婚配，生出轻型α地中海贫血患者的可能性是",
+    "options": {
+      "A": "0",
+      "B": "1/8",
+      "C": "1/4",
+      "D": "1/2",
+      "E": "1"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "α地贫婚配风险"
+    ],
+    "explanations": {
+      "A": "可以生出轻型（-α/-α）。",
+      "B": "计算错误。",
+      "C": "正确。静止型α地贫基因型为 -α/αα，双方婚配（-α/αα × -α/αα），子代基因型比例为：1/4 αα/αα（正常）、1/2 -α/αα（静止型）、1/4 -α/-α（轻型/标准型α地贫），故概率为1/4。",
+      "D": "1/2是生出静止型α地贫的概率。",
+      "E": "不可能100%。"
+    }
+  },
+  {
+    "id": "A29",
+    "num": 29,
+    "type": "A",
+    "q": "正常个体与重型β地中海贫血患者结婚，其子女患轻型β地中海贫血的可能性为",
+    "options": {
+      "A": "0",
+      "B": "1/8",
+      "C": "1/4",
+      "D": "1/2",
+      "E": "1"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "β地贫婚配风险"
+    ],
+    "explanations": {
+      "A": "错误，与题意不符。",
+      "B": "错误，与题意不符。",
+      "C": "错误，与题意不符。",
+      "D": "错误，与题意不符。",
+      "E": "正确。正常个体基因型为 βᴬ/βᴬ，重型β地贫为纯合子 β⁰/β⁰（或β⁺/β⁺），两者婚配所生子女100%为杂合子 βᴬ/β⁰（或βᴬ/β⁺），临床表现为轻型β地中海贫血，概率为1。"
+    }
+  },
+  {
+    "id": "A30",
+    "num": 30,
+    "type": "A",
+    "q": "Duchenne型肌营养不良为（）遗传方式",
+    "options": {
+      "A": "AR",
+      "B": "AD",
+      "C": "XR",
+      "D": "XD",
+      "E": "Y连锁遗传病"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "DMD遗传方式"
+    ],
+    "explanations": {
+      "A": "不属于常染色体隐性遗传。",
+      "B": "不属于常染色体显性遗传。",
+      "C": "正确。Duchenne型肌营养不良（DMD，抗肌萎缩蛋白基因dystrophin突变）为典型的X连锁隐性遗传病（XR）。",
+      "D": "不属于X连锁显性遗传。",
+      "E": "非Y连锁。"
+    }
+  },
+  {
+    "id": "A31",
+    "num": 31,
+    "type": "A",
+    "q": "（）是具有缓慢渗血症状的遗传病",
+    "options": {
+      "A": "苯丙酮尿症",
+      "B": "白化病",
+      "C": "自毁容貌综合征",
+      "D": "血友病",
+      "E": "血红蛋白病"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "血友病临床表现"
+    ],
+    "explanations": {
+      "A": "主要为智力障碍、鼠尿臭、皮肤毛发浅色。",
+      "B": "主要为全身色素缺乏、畏光。",
+      "C": "主要为高尿酸血症、自残行为、神经发育障碍。",
+      "D": "正确。血友病因凝血因子缺乏，典型表现为轻微外伤或手术后持续缓慢渗血、深部肌肉血肿和关节腔出血。",
+      "E": "主要表现为溶血性贫血。"
+    }
+  },
+  {
+    "id": "A32",
+    "num": 32,
+    "type": "A",
+    "q": "（）是与G-6-PD缺陷有关的疾病",
+    "options": {
+      "A": "胱氨酸尿症",
+      "B": "白化病",
+      "C": "高胆红素血症",
+      "D": "血友病",
+      "E": "血红蛋白病"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "G6PD缺乏症"
+    ],
+    "explanations": {
+      "A": "肾小管氨基酸转运缺陷。",
+      "B": "酪氨酸酶缺乏。",
+      "C": "正确。G-6-PD缺乏引起急性溶血，大量红细胞破坏释放血红蛋白代谢产生胆红素，导致新生儿高胆红素血症（核黄疸）和急性黄疸。",
+      "D": "凝血因子缺乏。",
+      "E": "珠蛋白基因缺陷。"
+    }
+  },
+  {
+    "id": "A33",
+    "num": 33,
+    "type": "A",
+    "q": "血红蛋白H病患者的体内会形成（）珠蛋白肽链的四聚体",
+    "options": {
+      "A": "α₄",
+      "B": "β₄",
+      "C": "ε₄",
+      "D": "γ₄",
+      "E": "δ₄"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "Hb H病",
+      "β₄四聚体"
+    ],
+    "explanations": {
+      "A": "β地贫过剩的是α链，但α链不稳定易沉淀在红细胞膜上而非形成HbH。",
+      "B": "正确。Hb H病（缺失3个α基因）时α链极度不足，相对过剩的β链自身聚合成四聚体 β₄（即Hb H）。",
+      "C": "非ε₄。",
+      "D": "γ₄是Hb Bart's（见于4个α基因全缺的胎儿水肿综合征）。",
+      "E": "非δ₄。"
+    }
+  },
+  {
+    "id": "A34",
+    "num": 34,
+    "type": "A",
+    "q": "一个男孩是血友病A（XR）患者，其父母和祖父母的表型均正常。若没有新突变产生，其亲属中（）不可能罹患本病",
+    "options": {
+      "A": "外祖父",
+      "B": "姨表兄弟",
+      "C": "姑姑",
+      "D": "同胞兄弟",
+      "E": "舅父"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "XR系谱推断"
+    ],
+    "explanations": {
+      "A": "母亲为携带者，其致病Xᵃ可能来自患病的外祖父。",
+      "B": "若致病Xᵃ来自外祖母或外祖父，姨母可能为携带者，故姨表兄弟可能患病。",
+      "C": "正确（不可能）。男孩致病基因来自母亲，与父系无关；其祖父母及父亲表型均正常，说明父系（祖父XᴬY）不含致病基因，姑姑必得祖父正常Xᴬ，不可能患XR病。",
+      "D": "母亲为携带者，同胞兄弟有1/2概率患病。",
+      "E": "外祖母若为携带者，舅父有1/2概率患病。"
+    }
+  },
+  {
+    "id": "A35",
+    "num": 35,
+    "type": "A",
+    "q": "黏多糖贮积症Ⅰ型是缺乏（）导致的病症",
+    "options": {
+      "A": "酪氨酸酶",
+      "B": "艾杜糖-2-硫酸酯酶",
+      "C": "α-L-艾杜糖苷酸酶",
+      "D": "苯丙氨酸羟化酶",
+      "E": "次黄嘌呤鸟嘌呤磷酸核糖转移酶"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "黏多糖贮积症Ⅰ型"
+    ],
+    "explanations": {
+      "A": "缺乏致白化病。",
+      "B": "缺乏致黏多糖贮积症Ⅱ型（Hunter综合征，XR）。",
+      "C": "正确。黏多糖贮积症Ⅰ型（Hurler综合征，AR）是由于溶酶体α-L-艾杜糖苷酸酶缺乏所致。",
+      "D": "缺乏致苯丙酮尿症。",
+      "E": "HGPRT缺乏致自毁容貌综合征。"
+    }
+  },
+  {
+    "id": "A36",
+    "num": 36,
+    "type": "A",
+    "q": "（）为核酸代谢异常的疾病/综合征",
+    "options": {
+      "A": "G-6-PD缺陷",
+      "B": "着色性干皮病",
+      "C": "基底细胞痣综合征",
+      "D": "尿黑酸尿症",
+      "E": "自毁容貌综合征"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "嘌呤核酸代谢病",
+      "自毁容貌综合征"
+    ],
+    "explanations": {
+      "A": "磷酸戊糖途径（糖代谢）酶缺陷。",
+      "B": "DNA切除修复系统缺陷。",
+      "C": "PTCH1抑癌基因突变所致遗传性肿瘤综合征。",
+      "D": "酪氨酸（氨基酸）代谢异常。",
+      "E": "正确。自毁容貌综合征（Lesch-Nyhan综合征）因HGPRT缺乏引起嘌呤（核酸）补救合成代谢障碍，尿酸急剧升高。"
+    }
+  },
+  {
+    "id": "A37",
+    "num": 37,
+    "type": "A",
+    "q": "具有精神发育迟缓、白内障、肝硬化症候群的遗传病是",
+    "options": {
+      "A": "PKU",
+      "B": "G-6-PD缺乏症",
+      "C": "半乳糖血症",
+      "D": "尿黑酸尿症",
+      "E": "白化病"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "半乳糖血症临床三联征"
+    ],
+    "explanations": {
+      "A": "PKU表现为智力低下、鼠尿臭、毛发浅色，无典型白内障与肝硬化。",
+      "B": "G-6-PD缺乏表现为急性血管内溶血与黄疸。",
+      "C": "正确。半乳糖血症（AR）因半乳糖-1-磷酸及半乳糖醇堆积在肝、晶状体和脑，典型表现为哺乳后呕吐腹泻、肝硬化、白内障及精神发育迟缓。",
+      "D": "尿黑酸尿症表现为黑尿及中老年褐黄病性关节炎。",
+      "E": "白化病无肝硬化与智力低下。"
+    }
+  },
+  {
+    "id": "A38",
+    "num": 38,
+    "type": "A",
+    "q": "一个表型正常的男性，其父亲为白化病患者，该男子与一个基因型和表型均正常的女子结婚，婚后如生育，其子女中有",
+    "options": {
+      "A": "1/4概率为白化病患者",
+      "B": "1/4概率为白化病携带者",
+      "C": "1/2概率为白化病携带者",
+      "D": "1/2概率为白化病患者",
+      "E": "全部子女的基因型及表型都正常"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "白化病AR传递计算"
+    ],
+    "explanations": {
+      "A": "女子基因型为AA，子女不可能出现aa患者（患病概率为0）。",
+      "B": "计算错误。",
+      "C": "正确。男子父亲为白化病（aa），故男子必为携带者（Aa）；与基因型正常女子（AA）婚配，子代1/2为AA（完全正常）、1/2为Aa（携带者）。",
+      "D": "不可能患病。",
+      "E": "有一半子女基因型为Aa（携带者），并非全部基因型正常。"
+    }
+  },
+  {
+    "id": "A39",
+    "num": 39,
+    "type": "A",
+    "q": "白化病根据致病突变基因可以分（）型",
+    "options": {
+      "A": "2",
+      "B": "3",
+      "C": "4",
+      "D": "5",
+      "E": "6"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "白化病分型"
+    ],
+    "explanations": {
+      "A": "不完整。",
+      "B": "不完整。",
+      "C": "正确。按教材分类，眼皮肤白化病（OCA）根据不同致病基因（TYR、OCA2/P、TYRP1、SLC45A2）主要分为Ⅰ、Ⅱ、Ⅲ、Ⅳ共4型。",
+      "D": "非教材经典4型分类。",
+      "E": "非教材经典4型分类。"
+    }
+  },
+  {
+    "id": "A40",
+    "num": 40,
+    "type": "A",
+    "q": "HGPRT缺陷症的遗传方式是",
+    "options": {
+      "A": "常染色体显性遗传",
+      "B": "常染色体隐性遗传",
+      "C": "X连锁显性遗传",
+      "D": "X连锁隐性遗传",
+      "E": "Y染色体遗传"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "自毁容貌综合征",
+      "HGPRT缺陷"
+    ],
+    "explanations": {
+      "A": "不属于常染色体显性遗传。",
+      "B": "注意：虽然大多数代谢病是AR，但HGPRT缺陷症（自毁容貌综合征）和G-6-PD缺乏症、黏多糖Ⅱ型是著名的X连锁遗传代谢病！",
+      "C": "不属于X连锁显性遗传。",
+      "D": "正确。HGPRT基因位于Xq26，HGPRT缺陷症（Lesch-Nyhan自毁容貌综合征）为X连锁隐性遗传（XR），几乎全为男性患儿。",
+      "E": "非Y连锁。"
+    }
+  },
+  {
+    "id": "A41",
+    "num": 41,
+    "type": "A",
+    "q": "Gaucher病的遗传方式是",
+    "options": {
+      "A": "常染色体显性遗传",
+      "B": "常染色体隐性遗传",
+      "C": "X连锁显性遗传",
+      "D": "X连锁隐性遗传",
+      "E": "Y染色体遗传"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "戈谢病",
+      "Gaucher病"
+    ],
+    "explanations": {
+      "A": "不属于常染色体显性遗传。",
+      "B": "正确。Gaucher病（戈谢病）因1号染色体GBA基因突变致葡糖脑苷脂酶缺乏，属于常染色体隐性遗传（AR）溶酶体贮积病。",
+      "C": "不属于X连锁显性遗传。",
+      "D": "不属于X连锁隐性遗传。",
+      "E": "非Y连锁。"
+    }
+  },
+  {
+    "id": "A42",
+    "num": 42,
+    "type": "A",
+    "q": "引起Duchenne型肌营养不良症的主要突变类型是",
+    "options": {
+      "A": "碱基置换突变",
+      "B": "移码突变",
+      "C": "缺失突变",
+      "D": "插入突变",
+      "E": "同一突变"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "DMD分子机制"
+    ],
+    "explanations": {
+      "A": "点突变仅占DMD病例的小部分。",
+      "B": "缺失常进一步造成移码，但最主要的原始DNA突变类型是基因内大片段外显子缺失。",
+      "C": "正确。约60%~65%的DMD患者是由巨大dystrophin基因发生一个或多个外显子的「缺失突变」引起。",
+      "D": "插入/重复突变仅占约5%~10%。",
+      "E": "无此术语。"
+    }
+  },
+  {
+    "id": "A43",
+    "num": 43,
+    "type": "A",
+    "q": "成骨不全中常见的围生致死型是指",
+    "options": {
+      "A": "Ⅰ型",
+      "B": "Ⅱ型",
+      "C": "Ⅲ型",
+      "D": "Ⅳ型",
+      "E": "Ⅴ型"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "成骨不全分型"
+    ],
+    "explanations": {
+      "A": "Ⅰ型为最轻、最常见非致死型（蓝色巩膜、轻度骨折）。",
+      "B": "正确。成骨不全Ⅱ型是最严重的围生期致死型，患儿多为死胎或出生后不久因多发肋骨/长骨骨折及呼吸衰竭死亡。",
+      "C": "Ⅲ型为进行性畸形型（非围生期即刻致死）。",
+      "D": "Ⅳ型为中度变形型，巩膜多正常。",
+      "E": "Ⅴ型为骨间膜钙化伴肥厚性骨痂型。"
+    }
+  },
+  {
+    "id": "A44",
+    "num": 44,
+    "type": "A",
+    "q": "绝大多数先天性代谢缺陷为",
+    "options": {
+      "A": "常染色体显性遗传",
+      "B": "常染色体隐性遗传",
+      "C": "X连锁显性遗传",
+      "D": "X连锁隐性遗传",
+      "E": "Y染色体遗传"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "先天性代谢缺陷遗传规律"
+    ],
+    "explanations": {
+      "A": "极少数（如急性间歇性卟啉病）为AD。",
+      "B": "正确。因正常酶量远超代谢需要，杂合子保留约50%酶活性即可维持正常代谢，只有纯合突变才发病，故绝大多数先天性代谢缺陷为常染色体隐性遗传（AR）。",
+      "C": "极罕见。",
+      "D": "仅少数（如HGPRT缺乏、G-6-PD缺乏、黏多糖Ⅱ型）为XR。",
+      "E": "人类Y连锁代谢病罕见。"
+    }
+  },
+  {
+    "id": "A45",
+    "num": 45,
+    "type": "A",
+    "q": "在机体内，酶的正常数量大大超过维持机体新陈代谢所必需的数量，因而能保证杂合子的正常代谢的酶活性一般为",
+    "options": {
+      "A": "100%",
+      "B": "75%",
+      "C": "50%",
+      "D": "5%",
+      "E": "1%"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "AR酶病杂合子不发病原理"
+    ],
+    "explanations": {
+      "A": "100%是正常纯合子（AA）的酶活性。",
+      "B": "错误，与题意不符。",
+      "C": "正确。AR杂合子（Aa）有一条正常等位基因和一条突变等位基因，故其酶活性一般为正常人的50%，足以维持正常生理代谢而不发病。",
+      "D": "5%酶活性过低，往往已出现临床症状。",
+      "E": "1%属于严重缺乏，必发病。"
+    }
+  },
+  {
+    "id": "A46",
+    "num": 46,
+    "type": "A",
+    "q": "酶缺陷所引起的病理改变一般因为",
+    "options": {
+      "A": "底物堆积",
+      "B": "中间代谢产物堆积",
+      "C": "产物缺乏",
+      "D": "以上全部",
+      "E": "以上都不是"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "先天性代谢缺陷致病途径"
+    ],
+    "explanations": {
+      "A": "如半乳糖血症（底物半乳糖-1-磷酸堆积）。",
+      "B": "如苯丙酮尿症（次要途径产物苯丙酮酸堆积）。",
+      "C": "如白化病（终产物黑色素缺乏）。",
+      "D": "正确。底物堆积、旁路中间代谢产物堆积、终产物缺乏（以及反馈抑制减弱）均是酶缺陷致病的基本途径。",
+      "E": "A、B、C均正确。"
+    }
+  },
+  {
+    "id": "A47",
+    "num": 47,
+    "type": "A",
+    "q": "G-6-PD缺乏的红细胞将出现",
+    "options": {
+      "A": "NADPH（原书漏印「减少」）",
+      "B": "GSH增加",
+      "C": "H₂O₂增加",
+      "D": "O₂增加",
+      "E": "H₂O增加"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "G6PD缺乏生化机制"
+    ],
+    "textbookNote": "原书A项仅印作「NADPH」（漏印了「减少」二字）且参考答案选 A。注：G-6-PD缺乏直接导致红细胞内 NADPH 减少 → 还原型谷胱甘肽（GSH）减少 → 无法清除过氧化物而使 H₂O₂ 增加（C项学理上也成立），复习请把完整链条记住！",
+    "explanations": {
+      "A": "正确（原书标答，原意为NADPH减少）。G-6-PD催化磷酸戊糖途径生成NADPH，酶缺乏时红细胞内NADPH生成减少。",
+      "B": "错误。NADPH减少导致还原型谷胱甘肽（GSH）减少而非增加。",
+      "C": "GSH减少使过氧化氢（H₂O₂）不能及时还原清除而在红细胞内积聚引起溶血，但原书单选标答为A。",
+      "D": "错误，与题意不符。",
+      "E": "错误，与题意不符。"
+    }
+  },
+  {
+    "id": "A48",
+    "num": 48,
+    "type": "A",
+    "q": "胎儿期（妊娠8周至出生）血红蛋白合成的场所是",
+    "options": {
+      "A": "卵黄囊",
+      "B": "肝脾",
+      "C": "骨髓",
+      "D": "肾",
+      "E": "肺"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "血红蛋白发育演化"
+    ],
+    "textbookNote": "【原书标答存疑】按胚胎造血及血红蛋白发育演化规律：胚胎早期（<8周）造血场所在「卵黄囊」，胎儿期（妊娠8周至出生）主要在「肝脾」（B），出生后才转为「骨髓」（C）。原书参考答案印为 C，疑似笔误，复习请特别留意！",
+    "explanations": {
+      "A": "卵黄囊是妊娠8周以前的胚胎早期造血场所（合成胚胎Hb）。",
+      "B": "按标准教材，妊娠8周至出生（胎儿期）主要造血及合成HbF的场所是肝脾（后期逐渐向骨髓过渡）。",
+      "C": "原书参考答案印为 C（出生后成人期主要造血场所为骨髓，详见下方教材口径提示）。",
+      "D": "肾脏分泌促红细胞生成素，非造血场所。",
+      "E": "肺非造血场所。"
+    }
+  },
+  {
+    "id": "A49",
+    "num": 49,
+    "type": "A",
+    "q": "特殊的“地中海贫血面容”不包括",
+    "options": {
+      "A": "鼻塌眼肿",
+      "B": "上颌前突",
+      "C": "头大额隆",
+      "D": "骨质疏松",
+      "E": "水肿"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "重型β地贫临床表现"
+    ],
+    "explanations": {
+      "A": "属于地中海贫血面容特征（鼻梁塌陷、眼距宽/眼肿）。",
+      "B": "属于地中海贫血面容特征（上颌骨增生前突）。",
+      "C": "属于地中海贫血面容特征（颅骨增厚、头大额隆）。",
+      "D": "属于骨髓极度代偿增生所致的骨骼改变。",
+      "E": "正确（不包括）。全身水肿是Hb Bart's胎儿水肿综合征（重型α地贫）的特征，不属于重型β地贫的「地中海贫血面容」。"
+    }
+  },
+  {
+    "id": "A50",
+    "num": 50,
+    "type": "A",
+    "q": "某些HPFH发生的分子基础是（）高表达",
+    "options": {
+      "A": "γ基因",
+      "B": "α基因",
+      "C": "β基因",
+      "D": "ε基因",
+      "E": "δ基因"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "遗传性胎儿血红蛋白持续存在症"
+    ],
+    "explanations": {
+      "A": "正确。HPFH即「遗传性胎儿血红蛋白（HbF = α₂γ₂）持续存在症」，分子基础是γ基因启动子突变或δβ基因缺失导致出生后γ基因持续高表达，临床多无明显贫血症状。",
+      "B": "非α基因高表达。",
+      "C": "非β基因高表达。",
+      "D": "ε基因仅在胚胎早期表达。",
+      "E": "非δ基因高表达。"
+    }
+  },
+  {
+    "id": "A51",
+    "num": 51,
+    "type": "A",
+    "q": "（）属于血友病确诊试验",
+    "options": {
+      "A": "凝血时间、激活部分凝血活酶时间、凝血因子Ⅷ:C测定",
+      "B": "凝血酶原时间、凝血因子Ⅸ、凝血因子Ⅺ测定",
+      "C": "凝血时间、激活部分凝血活酶时间、凝血酶原时间测定",
+      "D": "凝血因子Ⅷ、凝血因子Ⅸ、凝血因子Ⅺ测定",
+      "E": "激活部分凝血活酶时间、凝血因子Ⅷ:C、凝血因子Ⅺ测定"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "血友病实验室诊断"
+    ],
+    "explanations": {
+      "A": "凝血时间和APTT属于筛查试验，且缺因子Ⅸ、Ⅺ。",
+      "B": "凝血酶原时间（PT）是外源性凝血筛查指标，血友病PT正常。",
+      "C": "三项均为筛查试验而非确诊试验。",
+      "D": "正确。直接定量测定凝血因子Ⅷ（血友病A）、凝血因子Ⅸ（血友病B）和凝血因子Ⅺ（血友病C）的活性，是血友病分型确诊的金标准试验。",
+      "E": "APTT为筛查试验，且缺少因子Ⅸ。"
+    }
+  },
+  {
+    "id": "A52",
+    "num": 52,
+    "type": "A",
+    "q": "血管壁功能异常所致的出血性疾病是",
+    "options": {
+      "A": "特发性血小板减少性紫癜",
+      "B": "弥散性血管内凝血",
+      "C": "过敏性紫癜",
+      "D": "血小板增多",
+      "E": "血友病"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "出血性疾病鉴别"
+    ],
+    "explanations": {
+      "A": "属于血小板数量减少所致出血性疾病。",
+      "B": "属于凝血因子与血小板广泛消耗性出血。",
+      "C": "正确。过敏性紫癜是毛细血管变态反应性炎症导致血管壁通透性和脆性增加所致的出血性疾病。",
+      "D": "属于血小板异常疾病。",
+      "E": "属于遗传性凝血因子缺乏性疾病。"
+    }
+  },
+  {
+    "id": "A53",
+    "num": 53,
+    "type": "A",
+    "q": "地中海贫血是与（）有关的病理变化",
+    "options": {
+      "A": "大细胞性贫血",
+      "B": "正常细胞性贫血",
+      "C": "小细胞低色素性贫血",
+      "D": "单纯小细胞性贫血",
+      "E": "球形细胞性贫血"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "地中海贫血血象特征"
+    ],
+    "explanations": {
+      "A": "大细胞性贫血见于叶酸/维生素B₁₂缺乏所致巨幼细胞贫血。",
+      "B": "正常细胞性贫血见于再生障碍性贫血、急性失血等。",
+      "C": "正确。地中海贫血因珠蛋白合成不足导致血红蛋白含量降低，红细胞体积变小、中心淡染区扩大，呈典型的「小细胞低色素性贫血」（需与缺铁性贫血鉴别）。",
+      "D": "单纯小细胞性贫血见于慢性感染性贫血。",
+      "E": "球形细胞性贫血见于遗传性球形红细胞增多症（红细胞膜骨架蛋白缺陷）。"
+    }
+  },
+  {
+    "id": "A54",
+    "num": 54,
+    "type": "A",
+    "q": "患者，男性，8岁。精神发育迟缓，皮肤、毛发和虹膜色素减退，头发呈赤褐色，有癫痫发作、湿疹和特殊的鼠样臭味尿。最可能的诊断是",
+    "options": {
+      "A": "眼皮肤白化病Ⅲ型",
+      "B": "典型的苯丙酮尿症",
+      "C": "Duchenne型肌营养不良",
+      "D": "家族性高胆固醇血症",
+      "E": "尿黑酸血症"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "苯丙酮尿症病例"
+    ],
+    "explanations": {
+      "A": "白化病无智力障碍、癫痫和鼠尿臭。",
+      "B": "正确。智力发育迟缓 + 毛发皮肤色素浅 + 湿疹 + 癫痫 + 特征性「鼠样臭味尿」（苯乙酸排出）是典型苯丙酮尿症（PKU）的标志表现。",
+      "C": "DMD主要为进行性肌无力与鸭步。",
+      "D": "主要为黄色瘤和早发冠心病。",
+      "E": "主要为尿液静置变黑及关节褐黄病。"
+    }
+  },
+  {
+    "id": "A55",
+    "num": 55,
+    "type": "A",
+    "q": "患者，男性，24岁。全身皮肤、毛发、眼睛缺乏黑色素，全身白化，终身不变。患者的视网膜无色素，虹膜和瞳孔呈淡红色，畏光，眼球震颤。最可能的诊断是",
+    "options": {
+      "A": "白化病",
+      "B": "典型的苯丙酮尿症",
+      "C": "非典型的苯丙酮尿症",
+      "D": "尿黑酸症",
+      "E": "家族性高胆固醇血症"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "白化病病例"
+    ],
+    "explanations": {
+      "A": "正确。全身皮肤毛发眼睛完全缺乏黑色素、虹膜淡红、畏光及眼球震颤是经典眼皮肤白化病的典型表现。",
+      "B": "PKU有智力低下和鼠尿臭，并非完全无色素和淡红虹膜。",
+      "C": "非典型PKU（BH₄缺乏）以严重神经症状为主。",
+      "D": "无白化表现。",
+      "E": "无白化表现。"
+    }
+  },
+  {
+    "id": "A56",
+    "num": 56,
+    "type": "A",
+    "q": "出生婴儿哺乳后呕吐、腹泻，继而出现白内障、肝硬化、黄疸、腹水、智力发育不全、皮肤多处出血或有出血点。其可能的诊断是",
+    "options": {
+      "A": "G-6-PD缺乏症",
+      "B": "黏多糖贮积症",
+      "C": "糖原贮积症",
+      "D": "半乳糖血症",
+      "E": "白血病"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "半乳糖血症病例"
+    ],
+    "explanations": {
+      "A": "主要表现为氧化诱因后的急性血管内溶血。",
+      "B": "主要表现为面容粗陋、骨骼畸形、肝脾大。",
+      "C": "主要表现为严重空腹低血糖、肝大。",
+      "D": "正确。哺乳（摄入乳糖→半乳糖）后诱发呕吐腹泻，并出现「肝硬化+白内障+智力障碍」三联征，是半乳糖血症的典型临床过程。",
+      "E": "非哺乳诱发且无典型白内障。"
+    }
+  },
+  {
+    "id": "A57",
+    "num": 57,
+    "type": "A",
+    "q": "患者，男性，17岁。进食蚕豆后1天出现急性血管内溶血，并伴有头晕、厌食、恶心、呕吐、疲乏等症状，继而出现黄疸、血红蛋白尿。其最可能的诊断是",
+    "options": {
+      "A": "G-6-PD缺乏症",
+      "B": "黏多糖贮积症",
+      "C": "糖原贮积症",
+      "D": "半乳糖血症",
+      "E": "白血病"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "G6PD缺乏症病例"
+    ],
+    "explanations": {
+      "A": "正确。男性患者进食蚕豆后突发急性血管内溶血、黄疸、酱油色血红蛋白尿，是G-6-PD缺乏症（蚕豆病，XR）的经典表现。",
+      "B": "无蚕豆诱发急性溶血。",
+      "C": "无蚕豆诱发急性溶血。",
+      "D": "为哺乳诱发肝损与白内障。",
+      "E": "与进食蚕豆无关。"
+    }
+  },
+  {
+    "id": "A58",
+    "num": 58,
+    "type": "A",
+    "q": "某3岁患儿出现肝脾大、骨骼异常、面容粗陋并伴有智力障碍等症状，空腹血糖低下。其可能的诊断是",
+    "options": {
+      "A": "G-6-PD缺乏症",
+      "B": "黏多糖贮积症",
+      "C": "糖原贮积症",
+      "D": "半乳糖血症",
+      "E": "白血病"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "黏多糖贮积症病例"
+    ],
+    "explanations": {
+      "A": "以溶血为主。",
+      "B": "正确（原书标答）。肝脾大、骨骼发育异常、特殊「面容粗陋」及智力障碍是黏多糖贮积症（如Hurler综合征）最具特征性的临床表现。",
+      "C": "糖原贮积症虽有肝大与空腹低血糖，但通常无典型「骨骼异常、面容粗陋与智力障碍」。",
+      "D": "以哺乳后吐泻、肝硬化、白内障为主。",
+      "E": "无面容粗陋和骨骼发育异常。"
+    }
+  },
+  {
+    "id": "A59",
+    "num": 59,
+    "type": "A",
+    "q": "一个并指症女性与一个甲型血友病男性结婚，生育了一个男孩，其并指症状与母亲类同。他们若再生一个女孩，女儿为并指伴甲型血友病携带者的概率是",
+    "options": {
+      "A": "25%",
+      "B": "50%",
+      "C": "75%",
+      "D": "100%",
+      "E": "0"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "双单基因病自由组合计算"
+    ],
+    "explanations": {
+      "A": "25%是未限定女孩性别时的联合概率，题干已说「若再生一个女孩」。",
+      "B": "正确。并指症为AD遗传，母亲杂合子（Aa）× 父亲（aa）→ 女儿患并指概率 = 1/2；甲型血友病为XR遗传，父亲患者（XʰY）必将Xʰ传给全部女儿 → 女儿为血友病携带者概率 = 1。两独立事件相乘 = 1/2 × 1 = 1/2（50%）。",
+      "C": "计算错误。",
+      "D": "女儿患并指概率为50%而非100%。",
+      "E": "错误，与题意不符。"
+    }
+  },
+  {
+    "id": "A60",
+    "num": 60,
+    "type": "A",
+    "q": "患者，男性，18岁。自幼有出血倾向。出血时间延长，凝血时间正常，血小板计数150×10⁹/L，血小板黏附率降低，部分凝血活酶时间延长，凝血酶原时间正常。其父亲也有类似病史。考虑的诊断为",
+    "options": {
+      "A": "血友病",
+      "B": "血管性血友病",
+      "C": "过敏性紫癜",
+      "D": "维生素K缺乏",
+      "E": "遗传性出血性毛细血管扩张症"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "血管性血友病鉴别"
+    ],
+    "explanations": {
+      "A": "血友病A/B为XR遗传（无父传子！），且出血时间正常、血小板黏附率正常。",
+      "B": "正确。父传子提示常染色体显性（AD）遗传；vWF同时参与血小板黏附（故出血时间延长、血小板黏附率降低）和保护FⅧ（故APTT延长），完全符合血管性血友病（vWD）特征。",
+      "C": "过敏性紫癜APTT和血小板黏附率正常。",
+      "D": "维生素K缺乏表现为PT延长，且非遗传病。",
+      "E": "实验室凝血和血小板黏附指标正常。"
+    }
+  },
+  {
+    "id": "A61",
+    "num": 61,
+    "type": "A",
+    "q": "患者，女性，40岁，石油化工厂工人，长期与苯接触。1年来全身乏力，Hb 6g/dL，血小板50 000/dL，网织红细胞低于正常水平，肝脾不大，骨髓增生低下。可能的诊断是",
+    "options": {
+      "A": "缺铁性贫血",
+      "B": "巨幼细胞贫血",
+      "C": "再生障碍性贫血",
+      "D": "溶血性贫血",
+      "E": "地中海贫血"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "再生障碍性贫血鉴别"
+    ],
+    "explanations": {
+      "A": "缺铁性贫血骨髓红系增生活跃，血小板正常。",
+      "B": "巨幼贫骨髓增生活跃、巨幼变。",
+      "C": "正确。长期接触苯 + 全血细胞减少（Hb低、血小板低）+ 网织红细胞减低 + 肝脾不大 + 骨髓增生低下，是典型继发性再生障碍性贫血。",
+      "D": "溶血性贫血网织红细胞明显升高、骨髓增生极度活跃。",
+      "E": "地中海贫血为遗传性溶血贫血，常有肝脾大、骨髓增生活跃。"
+    }
+  },
+  {
+    "id": "A62",
+    "num": 62,
+    "type": "A",
+    "q": "一对表型正常的夫妇，连生了3个苯丙酮尿症患儿。他们生育表型正常孩子的概率为",
+    "options": {
+      "A": "25%",
+      "B": "50%",
+      "C": "75%",
+      "D": "100%",
+      "E": "0"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "AR独立事件概率"
+    ],
+    "explanations": {
+      "A": "25%是再生患儿（aa）的概率，题干问的是「表型正常孩子」。",
+      "B": "50%是生出携带者（Aa）的概率。",
+      "C": "正确。每次生育相互独立！夫妇必为Aa×Aa，每次生育患病（aa）概率为1/4（25%），表型正常（AA或Aa）的概率恒为3/4（75%），不受前面已生3个患儿的影响。",
+      "D": "仍有25%患病风险。",
+      "E": "错误，与题意不符。"
+    }
+  },
+  {
+    "id": "A63",
+    "num": 63,
+    "type": "A",
+    "q": "一个女性将染色体上的某一突变基因传给她孙子的概率为",
+    "options": {
+      "A": "1/2",
+      "B": "1/4",
+      "C": "1/8",
+      "D": "1/16",
+      "E": "0"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "常染色体传递概率"
+    ],
+    "explanations": {
+      "A": "1/2是传给儿子的概率。",
+      "B": "正确。对常染色体基因而言，女性传给儿子概率为1/2，儿子再传给孙子概率为1/2，故总概率 = 1/2 × 1/2 = 1/4。",
+      "C": "1/8是隔三代（曾孙）的概率。",
+      "D": "1/16是隔四代的概率。",
+      "E": "若是X连锁基因传给孙子才是0，常染色体基因可传给孙子。"
+    }
+  },
+  {
+    "id": "A64",
+    "num": 64,
+    "type": "A",
+    "q": "一对表型正常的夫妇生了一个血友病B患儿，他们女儿患血友病的概率为",
+    "options": {
+      "A": "0",
+      "B": "1/2",
+      "C": "1/4",
+      "D": "1/8",
+      "E": "1/16"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "XR遗传"
+    ],
+    "explanations": {
+      "A": "正确。血友病B为XR遗传，父亲表型正常（XᴴY）必将正常Xᴴ传给所有女儿，故女儿一定不患病（概率为0，但有1/2概率为携带者）。",
+      "B": "1/2是女儿成为携带者的概率，不是患病概率。",
+      "C": "错误，与题意不符。",
+      "D": "错误，与题意不符。",
+      "E": "错误，与题意不符。"
+    }
+  },
+  {
+    "id": "A65",
+    "num": 65,
+    "type": "A",
+    "q": "患者，男性，3岁，表现为智力发育障碍、共济失调，具有敌对性和侵占性，常自毁容貌。其最可能的诊断是",
+    "options": {
+      "A": "HGPRT缺陷症",
+      "B": "着色性干皮病",
+      "C": "Gaucher病",
+      "D": "Tay-Sachs病",
+      "E": "苯丙酮尿症"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "自毁容貌综合征病例"
+    ],
+    "explanations": {
+      "A": "正确。男童出现智力障碍、共济失调及强迫性咬伤嘴唇手指等「自毁容貌」行为，是Lesch-Nyhan综合征（HGPRT缺陷症，XR）的典型特征。",
+      "B": "表现为皮肤光敏和皮肤肿瘤。",
+      "C": "表现为肝脾大、骨痛、血细胞减少。",
+      "D": "表现为视网膜樱桃红斑、进行性神经退化。",
+      "E": "表现为智力低下、鼠尿臭。"
+    }
+  },
+  {
+    "id": "A66",
+    "num": 66,
+    "type": "A",
+    "q": "患者为2岁女童，从海边回来后皮肤出现红斑、水肿，继而有色素沉着、皮肤干燥的表现。其父母为近亲结婚。患者最有可能罹患",
+    "options": {
+      "A": "HGPRT缺陷症",
+      "B": "着色性干皮病",
+      "C": "Gaucher病",
+      "D": "Tay-Sachs病",
+      "E": "苯丙酮尿症"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "着色性干皮病病例"
+    ],
+    "explanations": {
+      "A": "为XR男童自残行为。",
+      "B": "正确。父母近亲结婚（提示AR遗传）+ 海边强紫外线日晒后即出现皮肤红斑水肿、色素沉着与皮肤干燥，是DNA切除修复缺陷病「着色性干皮病（XP）」的经典表现。",
+      "C": "无日光诱发皮肤病变。",
+      "D": "无日光皮肤病变。",
+      "E": "无海边日晒诱发皮肤水肿干燥特征。"
+    }
+  },
+  {
+    "id": "A67",
+    "num": 67,
+    "type": "A",
+    "q": "患者为1岁半男童，表现出生长发育迟缓，肝脾大，结膜黄斑，面部及下肢有棕黄色色素沉着。已经诊断为Ⅰ型Gaucher病。与本病相关的基因是",
+    "options": {
+      "A": "BCL-1",
+      "B": "BCL-2",
+      "C": "GBA",
+      "D": "C-myc",
+      "E": "erb-B2"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "Gaucher病致病基因"
+    ],
+    "explanations": {
+      "A": "BCL-1为细胞周期蛋白D1相关癌基因。",
+      "B": "BCL-2为抗凋亡癌基因。",
+      "C": "正确。Gaucher病（戈谢病）由编码酸性β-葡糖脑苷脂酶的「GBA」基因突变引起。",
+      "D": "C-myc为核内转录因子类原癌基因。",
+      "E": "erb-B2（HER2）为生长因子受体类原癌基因。"
+    }
+  },
+  {
+    "id": "A68",
+    "num": 68,
+    "type": "A",
+    "q": "患者为9个月女童，对声、光及触觉敏感，有激惹现象。视网膜中心凹周围有灰白色区域，检眼镜检查可见樱桃红色斑点。为了明确诊断，应进一步检查",
+    "options": {
+      "A": "HEXA",
+      "B": "G-6-PD",
+      "C": "SOD",
+      "D": "GLB",
+      "E": "HA"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "Tay-Sachs病",
+      "HEXA基因"
+    ],
+    "explanations": {
+      "A": "正确。婴儿期声光惊跳激惹 + 眼底视网膜「樱桃红斑」是Tay-Sachs病（GM₂神经节苷脂贮积症）的特征表现，由编码β-氨基己糖苷酶A α亚基的「HEXA」基因突变引起。",
+      "B": "G-6-PD缺乏致溶血性贫血。",
+      "C": "SOD（超氧化物歧化酶）与家族性肌萎缩侧索硬化等有关。",
+      "D": "GLB1缺陷引起GM₁神经节苷脂贮积症。",
+      "E": "HA非本病相关酶基因。"
+    }
+  },
+  {
+    "id": "A69",
+    "num": 69,
+    "type": "A",
+    "q": "患者，男性，4岁，行走呈典型鸭步，不能正常跑步，容易跌倒。其最可能的诊断是",
+    "options": {
+      "A": "风湿性关节炎",
+      "B": "系统性红斑狼疮",
+      "C": "骨关节炎",
+      "D": "Duchenne型肌营养不良",
+      "E": "强直性肌营养不良"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "DMD临床表现"
+    ],
+    "explanations": {
+      "A": "表现为游走性大关节红肿热痛，非典型鸭步。",
+      "B": "多见于育龄女性，表现为蝶形红斑及多系统自身免疫损伤。",
+      "C": "多见于中老年人关节退行性变。",
+      "D": "正确。学龄前男童近端骨盆带肌无力、典型「鸭步」、易跌倒、Gower征阳性及腓肠肌假性肥大，是Duchenne型肌营养不良（DMD）的经典表现。",
+      "E": "强直性肌营养不良多在青春期或成年发病，表现为肌强直和远端肌无力。"
+    }
+  },
+  {
+    "id": "A70",
+    "num": 70,
+    "type": "A",
+    "q": "某男性患儿，死胎。检查发现长骨短宽，四肢、肋骨多发性骨折，蓝色巩膜，身材发育矮小。其最可能的诊断是",
+    "options": {
+      "A": "Ⅰ型成骨不全",
+      "B": "Ⅱ型成骨不全",
+      "C": "Ⅲ型成骨不全",
+      "D": "Ⅳ型成骨不全",
+      "E": "Ⅴ型成骨不全"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "成骨不全Ⅱ型"
+    ],
+    "explanations": {
+      "A": "Ⅰ型为轻型，一般不致死胎。",
+      "B": "正确。宫内多发性长骨及肋骨骨折、蓝色巩膜并导致死胎（围生期致死），为Ⅱ型成骨不全的典型表现。",
+      "C": "Ⅲ型为进行性严重畸形型，多可存活至儿童/成人期。",
+      "D": "Ⅳ型较轻且巩膜常正常。",
+      "E": "Ⅴ型非围生致死型。"
+    }
+  },
+  {
+    "id": "B71",
+    "num": 71,
+    "type": "A",
+    "subType": "B",
+    "q": "（71~72题共用备选答案）成年人血红蛋白分子的主要组成是",
+    "options": {
+      "A": "α₂ε₂",
+      "B": "α₂γ₂",
+      "C": "α₂δ₂",
+      "D": "ζ₂ε₂",
+      "E": "α₂β₂"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "血红蛋白组成"
+    ],
+    "explanations": {
+      "A": "Hb Gower 2（胚胎期血红蛋白）。",
+      "B": "Hb F（胎儿期主要血红蛋白）。",
+      "C": "Hb A₂（成人微量血红蛋白，仅占2%~3%）。",
+      "D": "Hb Gower 1（胚胎早期血红蛋白）。",
+      "E": "正确。成人主要血红蛋白是Hb A，由2条α链和2条β链组成（α₂β₂），约占成人血红蛋白的95%~97%。"
+    }
+  },
+  {
+    "id": "B72",
+    "num": 72,
+    "type": "A",
+    "subType": "B",
+    "q": "（71~72题共用备选答案）属于胎儿血红蛋白的分子组成的是",
+    "options": {
+      "A": "α₂ε₂",
+      "B": "α₂γ₂",
+      "C": "α₂δ₂",
+      "D": "ζ₂ε₂",
+      "E": "α₂β₂"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "胎儿血红蛋白HbF"
+    ],
+    "explanations": {
+      "A": "胚胎期Hb Gower 2。",
+      "B": "正确。胎儿血红蛋白（Hb F）的分子组成为 α₂γ₂，对氧亲和力高于成人Hb A，利于胎儿从母体获取氧气。",
+      "C": "成人微量Hb A₂。",
+      "D": "胚胎早期Hb Gower 1。",
+      "E": "成人主要Hb A。"
+    }
+  },
+  {
+    "id": "B73",
+    "num": 73,
+    "type": "A",
+    "subType": "B",
+    "q": "（73~74题共用备选答案）α地中海贫血产生的突变类型不包括",
+    "options": {
+      "A": "移码突变",
+      "B": "密码子插入",
+      "C": "密码子缺失",
+      "D": "基因重排",
+      "E": "碱基置换"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "α地贫与β地贫突变机制"
+    ],
+    "explanations": {
+      "A": "非缺失型α地贫可含移码突变。",
+      "B": "可见于部分非缺失型α地贫。",
+      "C": "缺失（包括基因缺失及密码子缺失）是α地贫最主要机制。",
+      "D": "正确（原书标答）。教材此组配伍题中将基因重排作为α地贫不包括的选项（注：α地贫以基因大片段缺失为主，少数为点突变/移码）。",
+      "E": "如Hb Constant Spring即终止密码子碱基置换所致非缺失型α地贫。"
+    }
+  },
+  {
+    "id": "B74",
+    "num": 74,
+    "type": "A",
+    "subType": "B",
+    "q": "（73~74题共用备选答案）β地中海贫血产生的突变类型不包括",
+    "options": {
+      "A": "移码突变",
+      "B": "密码子插入",
+      "C": "密码子缺失",
+      "D": "基因重排",
+      "E": "碱基置换"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "β地贫突变机制"
+    ],
+    "textbookNote": "【原书标答存疑】原书参考答案 74 题印为 E（碱基置换），但实际上「点突变（碱基置换）」恰恰是 β 地中海贫血最常见、最主要的突变类型（占90%以上，包括剪接位点突变、无义突变、启动子突变等）！此处保留原书标答 E 以防与题库判分冲突，复习时请务必牢记：α地贫以「缺失」为主，β地贫以「点突变（碱基置换）」为主！",
+    "explanations": {
+      "A": "移码突变是β地贫常见突变类型之一（如CD41/42缺失4bp）。",
+      "B": "密码子插入可见于β地贫。",
+      "C": "缺失可见于少数β地贫。",
+      "D": "如δβ融合等基因重排可引起部分β地贫。",
+      "E": "原书标答印为 E（与现代教材口径相反：实际上碱基置换/点突变正是β地贫最主要的分子机制，详见下方教材口径提示）。"
+    }
+  },
+  {
+    "id": "B75",
+    "num": 75,
+    "type": "A",
+    "subType": "B",
+    "q": "（75~76题共用备选答案）引起红细胞破坏的分子病是",
+    "options": {
+      "A": "镰状细胞贫血",
+      "B": "GM2神经节苷脂贮积病变异型B",
+      "C": "白化病",
+      "D": "肝豆状核变性",
+      "E": "Ehlers-Danlos综合征"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "镰状细胞贫血"
+    ],
+    "explanations": {
+      "A": "正确。镰状细胞贫血因异常HbS在低氧下聚合成棒状使红细胞镰变、变形能力下降而在微血管中易破裂溶血。",
+      "B": "属于中枢神经系统溶酶体贮积病（Tay-Sachs病）。",
+      "C": "属于黑色素合成障碍。",
+      "D": "属于铜代谢障碍（肝及基底节铜沉积）。",
+      "E": "属于胶原蛋白结构异常所致结缔组织病。"
+    }
+  },
+  {
+    "id": "B76",
+    "num": 76,
+    "type": "A",
+    "subType": "B",
+    "q": "（75~76题共用备选答案）与溶酶体酶缺陷有关的先天性代谢病是",
+    "options": {
+      "A": "镰状细胞贫血",
+      "B": "GM2神经节苷脂贮积病变异型B",
+      "C": "白化病",
+      "D": "肝豆状核变性",
+      "E": "Ehlers-Danlos综合征"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "溶酶体贮积病",
+      "Tay-Sachs病"
+    ],
+    "explanations": {
+      "A": "血红蛋白结构分子病。",
+      "B": "正确。GM₂神经节苷脂贮积病变异型B（Tay-Sachs病）是溶酶体β-氨基己糖苷酶A缺乏所致的典型溶酶体贮积病。",
+      "C": "黑素小体酪氨酸酶缺乏。",
+      "D": "铜转运蛋白ATP7B缺陷。",
+      "E": "胶原蛋白分子病。"
+    }
+  }
+];
+
+const BLANKS = [];
+
+const TERMS = [
+  {
+    "t": "分子病（molecular disease）",
+    "a": "指由于遗传改变造成蛋白质分子结构或合成量异常所引起的一种疾病。"
+  },
+  {
+    "t": "罕见病（rare disease）",
+    "a": "又称“孤儿病”（orphan disease），是指那些发病率极低的疾病。罕见病多为先天性疾病，病种繁多、症状严重，约80%的罕见病是由基因缺陷导致。"
+  },
+  {
+    "t": "融合基因（fusion gene）",
+    "a": "是指2个基因或其各自的一部分组合成一个新的能表达的基因。"
+  },
+  {
+    "t": "α₁-抗胰蛋白酶缺乏症（α₁-antitrypsin deficiency）",
+    "a": "是血中抗蛋白酶成分α₁-抗胰蛋白酶（α₁-AT）缺乏引起的一种常染色体遗传先天性代谢病，临床常导致新生儿肝炎、婴幼儿和成人肝硬化、肝癌和肺气肿等。"
+  },
+  {
+    "t": "假基因（pseudogene）",
+    "a": "指存在于真核生物的多基因家族中不产生有功能产物的基因。它是基因家族在进化过程中形成的无功能的残留物，与正常基因相似但丧失正常功能，常用ψ表示。"
+  },
+  {
+    "t": "基因家族（gene family）",
+    "a": "指同一物种中结构与功能相似、进化起源上密切相关的一组基因（包含相关的外显子）。"
+  },
+  {
+    "t": "基因簇（gene cluster）",
+    "a": "指基因家族中来源相同、结构相似和功能相关的在染色体上彼此紧密连锁的一组基因，如α珠蛋白基因簇、β珠蛋白基因簇。"
+  }
+];
+
+const ESSAYS = [
+  {
+    "q": "何谓血红蛋白病？它可分为几类？",
+    "a": "珠蛋白分子结构异常或合成量异常导致的血红蛋白分子合成异常所引起的疾病称血红蛋白病。\n可分为两大类：异常血红蛋白病（珠蛋白结构异常，如镰状细胞贫血）和地中海贫血（珠蛋白合成量减少或缺失，又称珠蛋白生成障碍性贫血）。"
+  },
+  {
+    "q": "异常血红蛋白病和地中海贫血病发生的分子机制分别是什么？",
+    "a": "血红蛋白病的分子基础是珠蛋白基因的突变或缺失。\n1. 异常血红蛋白病：珠蛋白基因点突变（错义突变等）导致珠蛋白肽链结构（氨基酸序列）异常，影响血红蛋白溶解度、稳定性或携氧功能（如HbS）；\n2. 地中海贫血：珠蛋白基因缺失或突变导致相应α类链或β类链合成量减少甚至缺如，造成α/β链比例严重失衡、过剩链沉积破坏红细胞而引起溶血性贫血。"
+  },
+  {
+    "q": "简述Hb Bart's胎儿水肿综合征的分子机制。",
+    "a": "Hb Bart's胎儿水肿综合征发病于胎儿期。患儿为α⁰纯合子（--/--），两条16号染色体上的4个α基因全部缺失，机体完全不能合成α链，无法形成胎儿正常血红蛋白Hb F（α₂γ₂），相对过量的γ链自身聚合成四聚体γ₄（即Hb Bart's）。Hb Bart's对氧亲和力极高，在低氧组织中不易释放氧，导致胎儿严重组织缺氧、全身水肿，多为死胎或出生后很快死亡。"
+  },
+  {
+    "q": "以镰状细胞贫血为例，简述血红蛋白病的分子机制。",
+    "a": "镰状细胞贫血由β珠蛋白基因点突变（GAG→GTG，错义突变）引起，使β链N端第6位亲水谷氨酸变为疏水缬氨酸，形成异常血红蛋白HbS。\nHbS表面出现疏水区、溶解度降低，在低氧毛细血管中聚合成长棒状结构，使红细胞变成镰刀状：一方面增加血黏度、阻塞微血管引起局部缺氧坏死和剧痛（镰状红细胞危象）；另一方面红细胞变硬易破裂导致溶血性贫血。"
+  },
+  {
+    "q": "简述重型β地中海贫血的分子机制和主要临床症状。",
+    "a": "1. 分子机制：β珠蛋白基因严重缺陷或缺失（β⁰/β⁰、β⁰/β⁺或β⁺/β⁺），导致完全不能合成或极少合成β链，过剩α链沉积于红细胞膜使脆性增加、引发严重溶血，同时γ链代偿高表达使HbF显著升高（50%~90%）。\n2. 临床症状：出生后几个月即出现严重进行性溶血性贫血、肝脾大；因骨髓极度增生、骨质疏松，出现鼻塌眼肿、上颌前突、头大额隆等特殊「地中海贫血面容」。"
+  },
+  {
+    "q": "先天性代谢缺陷引起疾病的途径有哪些？举例说明。",
+    "a": "1. 产物缺乏：如白化病（缺乏酪氨酸酶致黑色素缺乏）；\n2. 底物堆积：如半乳糖血症（有毒底物半乳糖-1-磷酸堆积）；\n3. 旁路次要代谢途径开放、中间代谢产物堆积：如苯丙酮尿症（苯丙酮酸堆积毒害神经）；\n4. 酶缺陷导致反馈抑制减弱/丧失：如先天性肾上腺皮质增生症、自毁容貌综合征。"
+  },
+  {
+    "q": "为何部分G-6-PD缺陷女性杂合子的酶活性是正常的？",
+    "a": "G-6-PD缺乏症属X连锁遗传，女性杂合子体细胞内同时带有一条野生型等位基因和一条突变型等位基因。由于女性胚胎早期存在一条X染色体的随机失活（Lyon假说），其体内成为两种细胞群的嵌合体：若保留活性野生型X染色体的细胞群比例较高，则该女性杂合子可表现为G-6-PD酶活性轻度降低甚至完全正常。"
+  },
+  {
+    "q": "试述血友病A的基因诊断方法。",
+    "a": "分为直接诊断和间接诊断：\n1. 直接诊断：①F8基因第22内含子倒位突变（Inv22），用长片段PCR（LD-PCR）检测；②Inv22阴性者检测第1内含子倒位（Inv1），用双管多重PCR；③其余点突变/插入/缺失采用DNA直接测序（金标准）。\n2. 间接诊断：利用F8基因内外的RFLP、VNTR、STR、SNP等遗传标志物进行家系连锁分析。"
+  },
+  {
+    "q": "试述几种Gaucher病亚型的临床表现。",
+    "a": "1. Ⅰ型（非神经病变型）：无原发中枢神经症状，可从婴儿至成人发病，表现为生长发育迟缓、肝脾大、全血细胞减少、骨骼浸润/骨痛及病理性骨折、结膜黄斑及棕黄色色素沉着。\n2. Ⅱ型（急性神经病变型）：婴儿期发病、2岁前夭折，除肝脾肺受累外，迅速出现吞咽困难、斜视、颈强直、角弓反张、进行性痉挛等严重中枢症状。\n3. Ⅲ型（亚急性神经病变型）：进展较Ⅱ型慢，先肝脾大，随后出现共济失调、惊厥、肌阵挛、核上水平凝视麻痹等神经症状。"
+  }
+];
+
+const ERR_TAG_OPTIONS = ["概念混淆", "审题失误", "漏选", "记忆模糊", "口径差异"];
+
+// =========================================================================
+// 2. 容错本地持久化与多轮次状态
+// =========================================================================
+function makeRound(id, name, poolIds) {
+  return {
+    id, name,
+    createdAt: Date.now(),
+    updatedAt: Date.now(),
+    poolIds: poolIds || QUESTIONS.map(q => q.id),
+    drafts: {},     // { qId: ["A"] }
+    elims: {},      // { qId: ["C"] }
+    results: {}     // { qId: { sel, status: 'ok'|'miss'|'err', ts } }
+  };
+}
+
+function emptyState() {
+  const r1 = makeRound("r1", "第 1 轮");
+  return {
+    version: 1,
+    theme: "light",
+    updatedAt: 0,
+    activeRoundId: r1.id,
+    rounds: [r1],
+    stars: [],
+    notes: {},        // { qId: "note text" }
+    errTags: {},      // { qId: ["概念混淆"] }
+    ansOverrides: {}  // { qId: ["B"] }
+  };
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return emptyState();
+    const p = JSON.parse(raw);
+    if (!p || !Array.isArray(p.rounds) || p.rounds.length === 0) return emptyState();
+    p.stars = Array.isArray(p.stars) ? p.stars : [];
+    p.notes = p.notes || {};
+    p.errTags = p.errTags || {};
+    p.ansOverrides = p.ansOverrides || {};
+    p.theme = p.theme === "dark" ? "dark" : "light";
+    p.rounds.forEach(r => {
+      r.drafts = r.drafts || {};
+      r.elims = r.elims || {};
+      r.results = r.results || {};
+      if (!Array.isArray(r.poolIds) || r.poolIds.length === 0) r.poolIds = QUESTIONS.map(q => q.id);
+    });
+    return p;
+  } catch (e) {
+    return emptyState();
+  }
+}
+
+function saveLocal() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {}
+}
+
+let state = loadState();
+let studyMode = "quiz";   // 'quiz' | 'review' | 'focus' | 'terms' | 'essay'
+let viewMode = "list";    // 'list' | 'single'
+let gridFilter = "all";
+let topicFilter = null;
+let focusQId = QUESTIONS[0].id;
+let editTargetQId = null;
+
+document.documentElement.setAttribute("data-theme", state.theme);
+
+function getRound() {
+  let r = state.rounds.find(x => x.id === state.activeRoundId);
+  if (!r) { r = state.rounds[0]; state.activeRoundId = r.id; }
+  return r;
+}
+
+function getAns(q) {
+  return (state.ansOverrides && state.ansOverrides[q.id]) ? state.ansOverrides[q.id] : q.ans;
+}
+
+function gradeQuestion(q, selected) {
+  const ans = getAns(q);
+  const selSet = new Set(selected || []);
+  const ansSet = new Set(ans);
+  if (q.type === "A") {
+    return (selSet.size === 1 && ansSet.has([...selSet][0])) ? "ok" : "err";
+  }
+  // X type strict grading: ok / miss / err
+  if (selSet.size === 0) return "err";
+  let hasWrong = false;
+  for (const k of selSet) if (!ansSet.has(k)) hasWrong = true;
+  if (hasWrong) return "err";
+  if (selSet.size === ansSet.size) return "ok";
+  return "miss";
+}
+
+function regradeAll() {
+  state.rounds.forEach(r => {
+    for (const [qid, res] of Object.entries(r.results || {})) {
+      const q = QUESTIONS.find(x => x.id === qid);
+      if (q) res.status = gradeQuestion(q, res.sel);
+    }
+  });
+}
+
+function getHistoryStats(qid) {
+  const seq = [];
+  let wrongCnt = 0;
+  let consecOk = 0;
+  state.rounds.forEach((r, idx) => {
+    const res = r.results[qid];
+    if (res) {
+      const label = res.status === "ok" ? "全对" : (res.status === "miss" ? "漏选" : "错选");
+      seq.push(`R${idx+1}${label}`);
+      if (res.status !== "ok") { wrongCnt++; consecOk = 0; }
+      else consecOk++;
+    }
+  });
+  return { seq, wrongCnt, consecOk };
+}
+
+function getVisibleQuestions() {
+  const r = getRound();
+  let list = QUESTIONS.filter(q => r.poolIds.includes(q.id));
+  if (studyMode === "focus") {
+    list = QUESTIONS.filter(q => {
+      const h = getHistoryStats(q.id);
+      return state.stars.includes(q.id) || h.wrongCnt > 0;
+    });
+  } else if (studyMode === "review") {
+    list = QUESTIONS;
+  }
+  if (topicFilter) {
+    list = list.filter(q => q.topics.includes(topicFilter));
+  }
+  return list;
+}
+
+// =========================================================================
+// 3. 同步状态与后台非阻塞云端连接（4秒超时，失败静默降级纯本地）
+// =========================================================================
+let fb = { ready: false, user: null, auth: null, db: null, fns: null };
+let syncTimer = null;
+
+function setSyncPill(kind, txt) {
+  const el = document.getElementById("syncPill");
+  el.className = "sync-pill" + (kind ? " " + kind : "");
+  el.textContent = txt;
+}
+
+function touchState() {
+  state.updatedAt = Date.now();
+  saveLocal();
+  if (fb.user && fb.db) {
+    setSyncPill("syncing", "🔄 同步中...");
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(() => pushCloud(), 700);
+  } else {
+    setSyncPill("", "📱 已暂存本地");
+  }
+}
+
+function totalAnsweredCount(st) {
+  return (st.rounds || []).reduce((s, r) => s + Object.keys(r.results || {}).length, 0);
+}
+
+function mergeStates(local, remote) {
+  const lc = totalAnsweredCount(local), rc = totalAnsweredCount(remote);
+  if (rc === 0 && lc > 0) return { merged: local, needPush: true };
+  if (lc === 0 && rc > 0) return { merged: remote, needPush: false };
+  const rMap = new Map();
+  (remote.rounds || []).forEach(r => rMap.set(r.id, JSON.parse(JSON.stringify(r))));
+  let needPush = false;
+  (local.rounds || []).forEach(lr => {
+    if (!rMap.has(lr.id)) {
+      rMap.set(lr.id, JSON.parse(JSON.stringify(lr)));
+      needPush = true;
+    } else {
+      const mr = rMap.get(lr.id);
+      mr.results = mr.results || {};
+      mr.drafts = mr.drafts || {};
+      mr.elims = mr.elims || {};
+      for (const [k, v] of Object.entries(lr.results || {})) {
+        if (!mr.results[k] || (v.ts || 0) > (mr.results[k].ts || 0)) {
+          mr.results[k] = v; needPush = true;
+        }
+      }
+      for (const [k, v] of Object.entries(lr.elims || {})) {
+        if (!mr.elims[k]) { mr.elims[k] = v; needPush = true; }
+      }
+    }
+  });
+  const stars = Array.from(new Set([...(remote.stars || []), ...(local.stars || [])]));
+  if (stars.length !== (remote.stars || []).length) needPush = true;
+  const notes = Object.assign({}, remote.notes || {}, local.notes || {});
+  const errTags = Object.assign({}, remote.errTags || {}, local.errTags || {});
+  const ansOverrides = Object.assign({}, remote.ansOverrides || {}, local.ansOverrides || {});
+  const rounds = Array.from(rMap.values()).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+  const useLocal = (local.updatedAt || 0) >= (remote.updatedAt || 0);
+  return {
+    merged: {
+      version: 1,
+      theme: local.theme,
+      updatedAt: Math.max(local.updatedAt || 0, remote.updatedAt || 0),
+      activeRoundId: useLocal ? local.activeRoundId : (remote.activeRoundId || rounds[0].id),
+      rounds, stars, notes, errTags, ansOverrides
+    },
+    needPush
+  };
+}
+
+async function pullCloud() {
+  if (!fb.user || !fb.db) return;
+  setSyncPill("syncing", "🔄 同步中...");
+  try {
+    const ref = fb.fns.doc(fb.db, "artifacts", APP_ID, "users", fb.user.uid, "progress", "state");
+    const snap = await Promise.race([
+      fb.fns.getDoc(ref),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 4000))
+    ]);
+    if (snap && snap.exists()) {
+      const remote = snap.data().payload;
+      if (remote) {
+        const { merged, needPush } = mergeStates(state, remote);
+        state = merged;
+        saveLocal();
+        renderAll();
+        if (needPush) await pushCloud();
+        else setSyncPill("ok", "☁️ 云端已保存");
+      }
+    } else {
+      await pushCloud();
+    }
+  } catch (e) {
+    setSyncPill("err", "⚠️ 同步失败·重试");
+  }
+}
+
+async function pushCloud() {
+  if (!fb.user || !fb.db) return;
+  try {
+    const ref = fb.fns.doc(fb.db, "artifacts", APP_ID, "users", fb.user.uid, "progress", "state");
+    await Promise.race([
+      fb.fns.setDoc(ref, {
+        payload: state,
+        totalAnswered: totalAnsweredCount(state),
+        updatedAt: fb.fns.serverTimestamp()
+      }, { merge: true }),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 4000))
+    ]);
+    setSyncPill("ok", "☁️ 云端已保存");
+  } catch (e) {
+    setSyncPill("err", "⚠️ 同步失败·重试");
+  }
+}
+
+async function initFirebaseBackground() {
+  try {
+    const loadWithTimeout = (url) => Promise.race([
+      import(url),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("cdn timeout")), 4000))
+    ]);
+    const [appMod, authMod, fsMod] = await Promise.all([
+      loadWithTimeout("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"),
+      loadWithTimeout("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js"),
+      loadWithTimeout("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js")
+    ]);
+    const app = appMod.initializeApp(FIREBASE_CONFIG);
+    fb.auth = authMod.getAuth(app);
+    fb.db = fsMod.getFirestore(app);
+    fb.fns = {
+      signInWithEmailAndPassword: authMod.signInWithEmailAndPassword,
+      createUserWithEmailAndPassword: authMod.createUserWithEmailAndPassword,
+      sendPasswordResetEmail: authMod.sendPasswordResetEmail,
+      signOut: authMod.signOut,
+      onAuthStateChanged: authMod.onAuthStateChanged,
+      doc: fsMod.doc,
+      getDoc: fsMod.getDoc,
+      setDoc: fsMod.setDoc,
+      serverTimestamp: fsMod.serverTimestamp
+    };
+    fb.ready = true;
+    fb.fns.onAuthStateChanged(fb.auth, async (u) => {
+      fb.user = u;
+      document.getElementById("btnAuth").textContent = u ? "已登录云端" : "云端登录";
+      if (u) await pullCloud();
+      else setSyncPill("", "📱 已暂存本地");
+    });
+  } catch (e) {
+    // Offline or blocked CDN: silently remain in pure localStorage mode
+    fb.ready = false;
+    setSyncPill("", "📱 已暂存本地");
+  }
+}
+
+// =========================================================================
+// 4. 渲染逻辑（首屏同步快渲染，零阻塞）
+// =========================================================================
+function escapeHtml(s) {
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+
+function renderTopStats() {
+  const r = getRound();
+  const total = r.poolIds.length;
+  const doneIds = r.poolIds.filter(id => r.results[id]);
+  const okCnt = doneIds.filter(id => r.results[id].status === "ok").length;
+  const missCnt = doneIds.filter(id => r.results[id].status === "miss").length;
+  const errCnt = doneIds.filter(id => r.results[id].status === "err").length;
+  const pct = total ? Math.round((doneIds.length / total) * 100) : 0;
+
+  document.getElementById("roundBadge").textContent = `${r.name} · ${doneIds.length}/${total}`;
+  document.getElementById("progFill").style.width = pct + "%";
+  document.getElementById("stDone").textContent = `${doneIds.length}/${total}`;
+  document.getElementById("stAcc").textContent = doneIds.length ? Math.round((okCnt / doneIds.length) * 100) + "%" : "-";
+  document.getElementById("stMiss").textContent = String(missCnt);
+  document.getElementById("stErr").textContent = String(errCnt);
+
+  // Rounds bar
+  const rb = document.getElementById("roundsBar");
+  rb.innerHTML = "";
+  state.rounds.forEach(rd => {
+    const d = rd.poolIds.filter(id => rd.results[id]);
+    const ok = d.filter(id => rd.results[id].status === "ok").length;
+    const acc = d.length ? Math.round((ok / d.length) * 100) + "%" : "未做";
+    const chip = document.createElement("button");
+    chip.className = "round-chip" + (rd.id === r.id ? " active" : "");
+    chip.textContent = `${rd.name} (${d.length}/${rd.poolIds.length} · ${acc})`;
+    chip.onclick = () => {
+      state.activeRoundId = rd.id;
+      touchState(); renderAll();
+    };
+    rb.appendChild(chip);
+  });
+
+  // Nav grid
+  const gn = document.getElementById("gridNav");
+  gn.innerHTML = "";
+  const poolQs = QUESTIONS.filter(q => r.poolIds.includes(q.id));
+  const filtered = poolQs.filter(q => {
+    const res = r.results[q.id];
+    if (gridFilter === "A") return q.type === "A";
+    if (gridFilter === "X") return q.type === "X";
+    if (gridFilter === "unanswered") return !res;
+    if (gridFilter === "wrong") return res && res.status !== "ok";
+    if (gridFilter === "star") return state.stars.includes(q.id);
+    return true;
+  });
+  filtered.forEach(q => {
+    const cell = document.createElement("button");
+    cell.className = "cell";
+    const res = r.results[q.id];
+    if (res) cell.classList.add(res.status);
+    if (state.stars.includes(q.id)) cell.classList.add("star");
+    if (q.id === focusQId) cell.classList.add("cur");
+    cell.textContent = q.id;
+    cell.onclick = () => {
+      focusQId = q.id;
+      if (studyMode === "terms" || studyMode === "essay" || studyMode === "blanks") setMode("quiz");
+      renderAll();
+      setTimeout(() => {
+        const el = document.getElementById("qc_" + q.id);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 30);
+    };
+    gn.appendChild(cell);
+  });
+
+  // Topic stats
+  const tMap = {};
+  QUESTIONS.forEach(q => {
+    const h = getHistoryStats(q.id);
+    q.topics.forEach(t => {
+      if (!tMap[t]) tMap[t] = { total: 0, attempts: 0, errors: 0 };
+      tMap[t].total++;
+      state.rounds.forEach(rd => {
+        const rs = rd.results[q.id];
+        if (rs) {
+          tMap[t].attempts++;
+          if (rs.status !== "ok") tMap[t].errors++;
+        }
+      });
+    });
+  });
+  const ts = document.getElementById("topicStats");
+  ts.innerHTML = "";
+  Object.entries(tMap)
+    .sort((a, b) => b[1].errors - a[1].errors)
+    .forEach(([t, v]) => {
+      const row = document.createElement("div");
+      row.className = "topic-row";
+      const acc = v.attempts ? Math.round(((v.attempts - v.errors) / v.attempts) * 100) + "%" : "未测";
+      row.innerHTML = `<span><strong>${escapeHtml(t)}</strong> (${v.total}题)</span><span class="muted">错${v.errors} · ${acc}</span>`;
+      row.onclick = () => {
+        topicFilter = (topicFilter === t) ? null : t;
+        renderAll();
+      };
+      ts.appendChild(row);
+    });
+
+  // Filter banner
+  const fbEl = document.getElementById("filterBanner");
+  if (topicFilter) {
+    fbEl.classList.remove("hidden");
+    document.getElementById("filterBannerText").textContent = `当前筛选考点：${topicFilter}`;
+  } else {
+    fbEl.classList.add("hidden");
+  }
+}
+
+function buildQuestionCard(q) {
+  const r = getRound();
+  const res = r.results[q.id];
+  const ans = getAns(q);
+  const isReview = (studyMode === "review");
+  const showExp = !!res || isReview;
+  const sel = res ? res.sel : (r.drafts[q.id] || []);
+  const elims = r.elims[q.id] || [];
+  const isStar = state.stars.includes(q.id);
+  const hist = getHistoryStats(q.id);
+  const isOverride = !!state.ansOverrides[q.id];
+
+  const card = document.createElement("article");
+  card.className = "card q-card";
+  card.id = "qc_" + q.id;
+  if (q.id === focusQId) card.style.borderColor = "var(--primary)";
+
+  let statusBadge = "";
+  if (res) {
+    if (res.status === "ok") statusBadge = `<span class="badge b-ok">全对</span>`;
+    else if (res.status === "miss") statusBadge = `<span class="badge b-miss">漏选</span>`;
+    else if (res.giveup) statusBadge = `<span class="badge b-err">不会/未答</span>`;
+    else statusBadge = `<span class="badge b-err">错选</span>`;
+  }
+  let histBadge = "";
+  if (hist.consecOk >= 2) histBadge = `<span class="badge b-ok">连对${hist.consecOk}次已掌握</span>`;
+  else if (hist.seq.length) histBadge = `<span class="badge">${hist.seq.join(" → ")}</span>`;
+  if (hist.wrongCnt >= 2) histBadge += `<span class="badge b-err">累计错${hist.wrongCnt}次</span>`;
+
+  const topicHtml = q.topics.map(t => `<span class="badge b-topic" data-topic="${escapeHtml(t)}">#${escapeHtml(t)}</span>`).join("");
+
+  let optsHtml = "";
+  ["A","B","C","D","E"].forEach(k => {
+    if (!q.options[k]) return;
+    const isSel = sel.includes(k);
+    const isAns = ans.includes(k);
+    const isElim = elims.includes(k);
+    let cls = "opt-btn";
+    if (showExp) {
+      if (isAns && (isSel || isReview)) cls += " c-ok";
+      else if (isAns && !isSel) cls += " c-miss";
+      else if (!isAns && isSel) cls += " c-err";
+    } else {
+      if (isSel) cls += " sel";
+    }
+    if (isElim && !showExp) cls += " elim";
+    optsHtml += `
+      <div class="opt-row">
+        <button class="${cls}" data-opt="${k}" ${showExp && !isReview ? "disabled" : ""}>
+          <span class="opt-k">${k}</span>
+          <span class="opt-txt">${escapeHtml(q.options[k])}</span>
+        </button>
+        ${!showExp ? `<button class="elim-btn ${isElim ? "on" : ""}" data-elim="${k}" title="排除选项 (Shift+${k})">✕</button>` : ""}
+      </div>
+    `;
+  });
+
+  let expHtml = "";
+  if (showExp) {
+    const sumCls = res ? res.status : "";
+    const sumTxt = res
+      ? (res.status === "ok" ? "✓ 全对" : (res.status === "miss" ? "△ 漏选（未选全正确答案）" : (res.giveup ? "✗ 不会/直接看答案（已记入错题与重点）" : "✗ 错选（含多选或错项）")))
+      : "背题复盘模式";
+    const cards = ["A","B","C","D","E"].filter(k => q.options[k]).map(k => {
+      const isAns = ans.includes(k);
+      const isSel = sel.includes(k);
+      let badge = "";
+      let cardCls = "exp-card";
+      if (res) {
+        if (isAns && isSel) { badge = `<span class="tag-mini b-ok">已选且正确</span>`; cardCls += " is-ok"; }
+        else if (isAns && !isSel) { badge = `<span class="tag-mini b-miss">你漏选了</span>`; cardCls += " is-miss"; }
+        else if (!isAns && isSel) { badge = `<span class="tag-mini b-err">你误选了</span>`; cardCls += " is-err"; }
+        else { badge = `<span class="tag-mini badge">未选且非答案</span>`; }
+      } else {
+        if (isAns) { badge = `<span class="tag-mini b-ok">标准答案</span>`; cardCls += " is-ok"; }
+      }
+      return `
+        <div class="${cardCls}">
+          <div class="exp-card-head">
+            <span>${k}.</span>
+            ${badge}
+          </div>
+          <div>${escapeHtml(q.explanations[k] || "暂无解析")}</div>
+        </div>
+      `;
+    }).join("");
+
+    const vNote = q.verifyNote ? `<div class="note-box">${escapeHtml(q.verifyNote)}</div>` : "";
+    const tNote = q.textbookNote ? `<div class="tb-box">📘 教材口径提示：${escapeHtml(q.textbookNote)}</div>` : "";
+
+    const curTags = state.errTags[q.id] || [];
+    const tagsHtml = ERR_TAG_OPTIONS.map(tg => `<button class="err-tag ${curTags.includes(tg) ? "on" : ""}" data-etag="${tg}">${tg}</button>`).join("");
+    const noteVal = state.notes[q.id] || "";
+
+    expHtml = `
+      <div class="exp-wrap">
+        <div class="exp-summary ${sumCls}">
+          <span>${sumTxt}</span>
+          <span>标答：<strong>${ans.join("、")}</strong>${isOverride ? "（已手动修改）" : ""} ${res ? `｜ 你的选择：${sel.join("、") || "未选"}` : ""}</span>
+        </div>
+        ${vNote}${tNote}
+        <div class="exp-list">${cards}</div>
+        <div class="meta-editor">
+          <div class="err-tags"><span class="muted">错因标签：</span>${tagsHtml}</div>
+          <textarea data-note="${q.id}" placeholder="跨轮次个人笔记（自动保存）...">${escapeHtml(noteVal)}</textarea>
+        </div>
+      </div>
+    `;
+  }
+
+  card.innerHTML = `
+    <div class="q-head">
+      <div class="badges">
+        <span class="badge">${q.id}</span>
+        <span class="badge ${q.subType === "B" ? "b-b" : (q.subType === "TF" ? "b-tf" : (q.type === "A" ? "b-a" : "b-x"))}">${q.subType === "B" ? "B型单选" : (q.subType === "TF" ? "判断题" : (q.type === "A" ? "A型单选" : "X型多选"))}</span>
+        ${statusBadge}
+        ${histBadge}
+        ${topicHtml}
+      </div>
+      <div class="row-wrap">
+        <button class="btn" data-edit-ans="${q.id}" title="手动修改本题标答">改标答</button>
+        <button class="btn ${isStar ? "b-star" : ""}" data-star="${q.id}" title="收藏为重点 (F)">${isStar ? "★ 重点" : "☆ 重点"}</button>
+      </div>
+    </div>
+    <div class="q-stem">${q.num}. ${escapeHtml(q.q)}</div>
+    <div class="opts">${optsHtml}</div>
+    ${!showExp ? `
+      <div class="q-foot">
+        <span class="muted">已选：<strong>${sel.length ? [...sel].sort().join("、") : "未选"}</strong></span>
+        <div class="row-wrap">
+          ${studyMode === "quiz" ? `<button class="btn" data-giveup="${q.id}" title="不会做，直接记为错题并查看答案与解析">不会/看答案</button>` : ""}
+          <button class="btn btn-p" data-submit="${q.id}" ${sel.length === 0 ? "disabled" : ""}>提交本题</button>
+        </div>
+      </div>
+    ` : (res ? `
+      <div class="q-foot" style="justify-content:flex-end;">
+        <button class="btn" data-redo="${q.id}">重做本题（本轮）</button>
+      </div>
+    ` : "")}
+    ${expHtml}
+  `;
+
+  // Bind events
+  card.addEventListener("click", () => { focusQId = q.id; });
+  card.querySelectorAll("[data-topic]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const t = b.dataset.topic;
+      topicFilter = (topicFilter === t) ? null : t;
+      renderAll();
+    };
+  });
+  card.querySelectorAll("[data-opt]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      if (res || isReview) return;
+      const k = b.dataset.opt;
+      r.drafts[q.id] = r.drafts[q.id] || [];
+      if (q.type === "A") {
+        r.drafts[q.id] = [k];
+      } else {
+        const s = new Set(r.drafts[q.id]);
+        if (s.has(k)) s.delete(k); else s.add(k);
+        r.drafts[q.id] = Array.from(s).sort();
+      }
+      touchState(); renderAll();
+    };
+  });
+  card.querySelectorAll("[data-elim]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const k = b.dataset.elim;
+      const s = new Set(r.elims[q.id] || []);
+      if (s.has(k)) s.delete(k); else s.add(k);
+      r.elims[q.id] = Array.from(s);
+      touchState(); renderAll();
+    };
+  });
+  const giveupBtn = card.querySelector("[data-giveup]");
+  if (giveupBtn) giveupBtn.onclick = (e) => {
+    e.stopPropagation();
+    giveUpQuestion(q.id);
+  };
+  const subBtn = card.querySelector("[data-submit]");
+  if (subBtn) subBtn.onclick = (e) => {
+    e.stopPropagation();
+    submitQuestion(q.id);
+  };
+  const redoBtn = card.querySelector("[data-redo]");
+  if (redoBtn) redoBtn.onclick = (e) => {
+    e.stopPropagation();
+    delete r.results[q.id];
+    touchState(); renderAll();
+  };
+  card.querySelector("[data-star]").onclick = (e) => {
+    e.stopPropagation();
+    const idx = state.stars.indexOf(q.id);
+    if (idx >= 0) state.stars.splice(idx, 1); else state.stars.push(q.id);
+    touchState(); renderAll();
+  };
+  card.querySelector("[data-edit-ans]").onclick = (e) => {
+    e.stopPropagation();
+    openEditAnsModal(q);
+  };
+  card.querySelectorAll("[data-etag]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const tg = b.dataset.etag;
+      const s = new Set(state.errTags[q.id] || []);
+      if (s.has(tg)) s.delete(tg); else s.add(tg);
+      state.errTags[q.id] = Array.from(s);
+      touchState(); renderAll();
+    };
+  });
+  const ta = card.querySelector("[data-note]");
+  if (ta) {
+    ta.oninput = () => {
+      state.notes[q.id] = ta.value;
+      touchState();
+    };
+  }
+  return card;
+}
+
+function giveUpQuestion(qid) {
+  const r = getRound();
+  const q = QUESTIONS.find(x => x.id === qid);
+  if (!q || r.results[qid]) return;
+  r.results[qid] = {
+    sel: [],
+    status: "err",
+    giveup: true,
+    ts: Date.now()
+  };
+  delete r.drafts[qid];
+  r.updatedAt = Date.now();
+  touchState();
+  renderAll();
+}
+
+function submitQuestion(qid) {
+  const r = getRound();
+  const q = QUESTIONS.find(x => x.id === qid);
+  if (!q) return;
+  const picked = r.drafts[qid] || [];
+  if (picked.length === 0) return;
+  r.results[qid] = {
+    sel: [...picked].sort(),
+    status: gradeQuestion(q, picked),
+    ts: Date.now()
+  };
+  delete r.drafts[qid];
+  r.updatedAt = Date.now();
+  touchState();
+  renderAll();
+}
+
+function renderMainArea() {
+  const qa = document.getElementById("quizArea");
+  const sa = document.getElementById("studyArea");
+  const sn = document.getElementById("singleNav");
+
+  if (studyMode === "blanks") {
+    qa.classList.add("hidden"); sn.classList.add("hidden");
+    sa.classList.remove("hidden");
+    const formatBlank = (str) => escapeHtml(str).replace(/\{\{([\s\S]*?)\}\}/g, (_, ans) => `<span class="blank-ans${window._maskBlanks ? " masked" : ""}">${ans}</span>`);
+    sa.innerHTML = `<div class="study-head-bar"><strong>填空题完整版（${BLANKS.length} 题 · 蓝色为填空答案）</strong><button class="btn" id="btnToggleBlanks">${window._maskBlanks ? "显示蓝色答案" : "隐藏答案自测"}</button></div>` +
+      BLANKS.map((line, idx) => `<div class="study-item"><div class="study-a" style="font-size:14.5px;line-height:1.75;"><strong>${idx + 1}. </strong>${formatBlank(line)}</div></div>`).join("");
+    const tb = document.getElementById("btnToggleBlanks");
+    if (tb) tb.onclick = () => { window._maskBlanks = !window._maskBlanks; renderMainArea(); };
+    return;
+  }
+
+  if (studyMode === "terms" || studyMode === "essay") {
+    qa.classList.add("hidden"); sn.classList.add("hidden");
+    sa.classList.remove("hidden");
+    const items = studyMode === "terms" ? TERMS : ESSAYS;
+    sa.innerHTML = `<strong style="display:block;margin-bottom:10px;">${studyMode === "terms" ? "一、名词解释（7 题）" : "三、问答题（9 题）"}</strong>` +
+      items.map((it, idx) => `<div class="study-item"><div class="study-q">${idx + 1}. ${escapeHtml(it.t || it.term || it.q || "")}</div><div class="study-a">${escapeHtml(it.a || it.answer || "")}</div></div>`).join("");
+    return;
+  }
+
+  sa.classList.add("hidden");
+  qa.classList.remove("hidden");
+  qa.innerHTML = "";
+  const list = getVisibleQuestions();
+
+  if (list.length === 0) {
+    qa.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);padding:32px;">当前筛选/模式下暂无题目</div>`;
+    sn.classList.add("hidden");
+    return;
+  }
+
+  if (viewMode === "single") {
+    sn.classList.remove("hidden");
+    let idx = list.findIndex(q => q.id === focusQId);
+    if (idx < 0) { idx = 0; focusQId = list[0].id; }
+    qa.appendChild(buildQuestionCard(list[idx]));
+    document.getElementById("singlePos").textContent = `${idx + 1} / ${list.length}`;
+    document.getElementById("btnPrev").disabled = idx === 0;
+    document.getElementById("btnNext").disabled = idx === list.length - 1;
+  } else {
+    sn.classList.add("hidden");
+    list.forEach(q => qa.appendChild(buildQuestionCard(q)));
+  }
+}
+
+function renderAll() {
+  document.querySelectorAll("#modeSeg [data-mode]").forEach(b => {
+    b.classList.toggle("btn-active", b.dataset.mode === studyMode);
+  });
+  document.getElementById("btnViewToggle").textContent = viewMode === "list" ? "切换单题专注" : "切换整卷列表";
+  renderTopStats();
+  renderMainArea();
+}
+
+function setMode(m) {
+  studyMode = m;
+  renderAll();
+}
+
+// =========================================================================
+// 5. 交互事件与弹窗逻辑
+// =========================================================================
+document.getElementById("btnTheme").onclick = () => {
+  state.theme = state.theme === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", state.theme);
+  touchState();
+};
+
+document.getElementById("modeSeg").onclick = (e) => {
+  const b = e.target.closest("[data-mode]");
+  if (b) setMode(b.dataset.mode);
+};
+
+document.getElementById("btnViewToggle").onclick = () => {
+  viewMode = viewMode === "list" ? "single" : "list";
+  renderAll();
+};
+
+document.getElementById("btnPanelStats").onclick = () => {
+  document.getElementById("statsPanel").classList.toggle("hidden");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
+document.getElementById("btnCloseStats").onclick = () => {
+  document.getElementById("statsPanel").classList.add("hidden");
+};
+document.getElementById("btnClearFilter").onclick = () => {
+  topicFilter = null; renderAll();
+};
+
+document.getElementById("gridFilter").onclick = (e) => {
+  const b = e.target.closest("[data-gf]");
+  if (!b) return;
+  gridFilter = b.dataset.gf;
+  document.querySelectorAll("#gridFilter [data-gf]").forEach(x => x.classList.toggle("btn-active", x === b));
+  renderTopStats();
+};
+
+document.getElementById("btnSubmitAll").onclick = () => {
+  const r = getRound();
+  let count = 0;
+  r.poolIds.forEach(id => {
+    if (!r.results[id] && r.drafts[id] && r.drafts[id].length > 0) {
+      const q = QUESTIONS.find(x => x.id === id);
+      r.results[id] = { sel: [...r.drafts[id]].sort(), status: gradeQuestion(q, r.drafts[id]), ts: Date.now() };
+      delete r.drafts[id];
+      count++;
+    }
+  });
+  if (count > 0) { touchState(); renderAll(); }
+  else alert("当前没有已勾选但未提交的题目。");
+};
+
+document.getElementById("btnPrev").onclick = () => {
+  const list = getVisibleQuestions();
+  const idx = list.findIndex(q => q.id === focusQId);
+  if (idx > 0) { focusQId = list[idx - 1].id; renderAll(); window.scrollTo(0, 0); }
+};
+document.getElementById("btnNext").onclick = () => {
+  const list = getVisibleQuestions();
+  const idx = list.findIndex(q => q.id === focusQId);
+  if (idx < list.length - 1) { focusQId = list[idx + 1].id; renderAll(); window.scrollTo(0, 0); }
+};
+
+// Modals open/close
+document.querySelectorAll("[data-close]").forEach(b => {
+  b.onclick = () => document.getElementById(b.dataset.close).classList.remove("open");
+});
+document.querySelectorAll(".modal-bg").forEach(bg => {
+  bg.addEventListener("click", (e) => { if (e.target === bg) bg.classList.remove("open"); });
+});
+
+// New Round
+document.getElementById("btnNewRound").onclick = () => {
+  document.getElementById("newRoundModal").classList.add("open");
+};
+document.getElementById("btnConfirmNewRound").onclick = () => {
+  const scope = document.querySelector('input[name="rscope"]:checked').value;
+  let ids = QUESTIONS.map(q => q.id);
+  if (scope === "wrong") {
+    ids = QUESTIONS.filter(q => getHistoryStats(q.id).wrongCnt > 0).map(q => q.id);
+  } else if (scope === "x_miss_err") {
+    ids = QUESTIONS.filter(q => q.type === "X" && getHistoryStats(q.id).wrongCnt > 0).map(q => q.id);
+  } else if (scope === "star") {
+    ids = QUESTIONS.filter(q => state.stars.includes(q.id)).map(q => q.id);
+  } else if (scope === "smart") {
+    ids = QUESTIONS.filter(q => {
+      const h = getHistoryStats(q.id);
+      return h.wrongCnt > 0 || state.stars.includes(q.id) || h.consecOk < 2;
+    }).map(q => q.id);
+  }
+  if (ids.length === 0) {
+    alert("该筛选范围内暂时没有符合条件的题目，请换个范围。");
+    return;
+  }
+  const n = state.rounds.length + 1;
+  const nr = makeRound("r" + Date.now(), `第 ${n} 轮`, ids);
+  state.rounds.push(nr);
+  state.activeRoundId = nr.id;
+  focusQId = ids[0];
+  studyMode = "quiz";
+  document.getElementById("newRoundModal").classList.remove("open");
+  touchState(); renderAll(); window.scrollTo(0, 0);
+};
+
+// Edit Single Answer
+function openEditAnsModal(q) {
+  editTargetQId = q.id;
+  document.getElementById("editAnsTitle").textContent = `修改 ${q.id} 标答（${q.type === "A" ? "单选" : "多选"}）`;
+  const cur = getAns(q);
+  const box = document.getElementById("editAnsChecks");
+  box.innerHTML = ["A","B","C","D","E"].filter(k => q.options[k]).map(k => `
+    <label class="round-chip"><input type="${q.type === "A" ? "radio" : "checkbox"}" name="edans" value="${k}" ${cur.includes(k) ? "checked" : ""}> ${k}</label>
+  `).join("");
+  document.getElementById("editAnsModal").classList.add("open");
+}
+document.getElementById("btnSaveSingleAns").onclick = () => {
+  const picked = Array.from(document.querySelectorAll('input[name="edans"]:checked')).map(x => x.value).sort();
+  if (!picked.length) return alert("请至少勾选 1 个正确选项。");
+  state.ansOverrides[editTargetQId] = picked;
+  regradeAll();
+  document.getElementById("editAnsModal").classList.remove("open");
+  touchState(); renderAll();
+};
+
+// Backup / Bulk Answers / Markdown / Clear
+document.getElementById("btnPanelBackup").onclick = () => {
+  document.getElementById("backupModal").classList.add("open");
+};
+document.getElementById("btnExportJson").onclick = () => {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `${STORAGE_KEY}_backup.json`;
+  a.click();
+};
+document.getElementById("importJsonFile").onchange = (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    try {
+      const p = JSON.parse(rd.result);
+      if (!p || !Array.isArray(p.rounds)) throw new Error("格式无效");
+      state = p;
+      regradeAll();
+      touchState(); renderAll();
+      alert("导入成功！");
+    } catch (err) {
+      alert("导入失败：" + err.message);
+    }
+  };
+  rd.readAsText(file);
+};
+document.getElementById("btnApplyBulkAns").onclick = () => {
+  const raw = document.getElementById("bulkAnsInput").value.trim();
+  const tokens = raw.split(/\s+/).filter(Boolean);
+  let ok = 0;
+  tokens.forEach(tok => {
+    const m = tok.match(/^([AX]\d+)[:=：]([A-E]+)$/i);
+    if (m) {
+      const id = m[1].toUpperCase();
+      const q = QUESTIONS.find(x => x.id === id);
+      if (q) {
+        state.ansOverrides[id] = Array.from(new Set(m[2].toUpperCase().split(""))).sort();
+        ok++;
+      }
+    }
+  });
+  regradeAll();
+  touchState(); renderAll();
+  document.getElementById("bulkAnsMsg").textContent = `已更新 ${ok} 题标答`;
+};
+document.getElementById("btnResetAnsOverrides").onclick = () => {
+  state.ansOverrides = {};
+  regradeAll();
+  touchState(); renderAll();
+  document.getElementById("bulkAnsMsg").textContent = "已恢复默认标答";
+};
+
+document.getElementById("btnGenMd").onclick = () => {
+  const lines = [`# 分细二-6章-分子病与先天代谢缺陷 · 复盘报告`, ""];
+  lines.push("## 各轮战绩");
+  state.rounds.forEach(r => {
+    const d = r.poolIds.filter(id => r.results[id]);
+    const ok = d.filter(id => r.results[id].status === "ok").length;
+    lines.push(`- ${r.name}：${d.length}/${r.poolIds.length} 题，全对 ${ok}（${d.length ? Math.round(ok/d.length*100) : 0}%）`);
+  });
+  lines.push("", "## 错题 / 漏选 / 重点题汇总");
+  QUESTIONS.forEach(q => {
+    const h = getHistoryStats(q.id);
+    const st = state.stars.includes(q.id);
+    const note = state.notes[q.id] || "";
+    const tags = (state.errTags[q.id] || []).join("、");
+    if (h.wrongCnt > 0 || st || note) {
+      lines.push(`- **${q.id}** ${q.q}｜标答：**${getAns(q).join("")}**｜${h.seq.join(" → ") || "未做"}${st ? " ★重点" : ""}${tags ? `｜错因：${tags}` : ""}${note ? `\n  笔记：${note}` : ""}`);
+    }
+  });
+  const md = lines.join("\n");
+  const ta = document.getElementById("mdPreview");
+  ta.value = md; ta.classList.remove("hidden");
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(md).then(() => alert("已复制 Markdown 复盘报告到剪贴板！")).catch(() => { ta.select(); });
+  } else {
+    ta.select();
+  }
+};
+
+document.getElementById("btnAskClear").onclick = () => {
+  document.getElementById("clearConfirmModal").classList.add("open");
+};
+document.getElementById("btnDoClear").onclick = () => {
+  state = emptyState();
+  touchState();
+  document.getElementById("clearConfirmModal").classList.remove("open");
+  document.getElementById("backupModal").classList.remove("open");
+  focusQId = QUESTIONS[0].id;
+  renderAll();
+};
+
+// Sync Pill & Auth Modal
+document.getElementById("syncPill").onclick = () => {
+  if (fb.user) pullCloud();
+  else openAuthModal();
+};
+document.getElementById("btnAuth").onclick = openAuthModal;
+let authMode = "login";
+function setAuthMode(mode) {
+  authMode = mode;
+  document.getElementById("authErr").classList.add("hidden");
+  document.getElementById("authOk").classList.add("hidden");
+  document.getElementById("tabLogin").classList.toggle("btn-active", mode === "login");
+  document.getElementById("tabSignup").classList.toggle("btn-active", mode === "signup");
+  document.getElementById("authResetRow").classList.toggle("hidden", mode !== "login");
+  document.getElementById("btnLoginSubmit").textContent = mode === "login" ? "登录同步" : "注册并登录";
+  document.getElementById("authPass").setAttribute("autocomplete", mode === "login" ? "current-password" : "new-password");
+}
+function formatAuthErr(err) {
+  const map = {
+    "auth/invalid-credential": "邮箱或密码不正确，请检查后再试。",
+    "auth/user-not-found": "该邮箱尚未注册，请切换到「注册新账号」。",
+    "auth/wrong-password": "密码不正确，如忘记可点下方重置密码。",
+    "auth/email-already-in-use": "该邮箱已经注册过，请直接切换到「登录」。",
+    "auth/weak-password": "密码至少需要 6 位。",
+    "auth/invalid-email": "邮箱格式不正确。",
+    "auth/too-many-requests": "操作太频繁，请稍后再试。"
+  };
+  return map[err && err.code] || (err && (err.message || err.code)) || "未知错误";
+}
+document.getElementById("tabLogin").onclick = () => setAuthMode("login");
+document.getElementById("tabSignup").onclick = () => setAuthMode("signup");
+document.getElementById("btnResetPass").onclick = async () => {
+  const errEl = document.getElementById("authErr");
+  const okEl = document.getElementById("authOk");
+  errEl.classList.add("hidden"); okEl.classList.add("hidden");
+  if (!fb.ready) {
+    errEl.textContent = "当前环境无法连接云端，请检查网络后再试。";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  const email = document.getElementById("authEmail").value.trim();
+  if (!email) {
+    errEl.textContent = "请先在上方填写你的邮箱地址。";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  try {
+    await fb.fns.sendPasswordResetEmail(fb.auth, email);
+    okEl.textContent = "重置密码邮件已发送至 " + email + "（请留意垃圾箱）。";
+    okEl.classList.remove("hidden");
+  } catch (err) {
+    errEl.textContent = "发送失败：" + formatAuthErr(err);
+    errEl.classList.remove("hidden");
+  }
+};
+function openAuthModal() {
+  document.getElementById("authErr").classList.add("hidden");
+  document.getElementById("authOk").classList.add("hidden");
+  if (fb.user) {
+    document.getElementById("authTabs").classList.add("hidden");
+    document.getElementById("authForm").classList.add("hidden");
+    document.getElementById("authSignedIn").classList.remove("hidden");
+    document.getElementById("authUserLabel").textContent = fb.user.email || fb.user.uid;
+  } else {
+    setAuthMode("login");
+    document.getElementById("authTabs").classList.remove("hidden");
+    document.getElementById("authForm").classList.remove("hidden");
+    document.getElementById("authSignedIn").classList.add("hidden");
+  }
+  document.getElementById("authModal").classList.add("open");
+}
+document.getElementById("authForm").onsubmit = async (e) => {
+  e.preventDefault();
+  const errEl = document.getElementById("authErr");
+  const okEl = document.getElementById("authOk");
+  errEl.classList.add("hidden"); okEl.classList.add("hidden");
+  if (!fb.ready) {
+    errEl.textContent = "当前环境无法连接 Firebase 云端（离线或网络受限），已自动使用本地存储模式。";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  const email = document.getElementById("authEmail").value.trim();
+  const pass = document.getElementById("authPass").value;
+  const btn = document.getElementById("btnLoginSubmit");
+  btn.disabled = true; btn.textContent = authMode === "login" ? "登录中..." : "注册中...";
+  try {
+    if (authMode === "login") {
+      await fb.fns.signInWithEmailAndPassword(fb.auth, email, pass);
+    } else {
+      await fb.fns.createUserWithEmailAndPassword(fb.auth, email, pass);
+    }
+    document.getElementById("authPass").value = "";
+    document.getElementById("authModal").classList.remove("open");
+  } catch (err) {
+    errEl.textContent = (authMode === "login" ? "登录失败：" : "注册失败：") + formatAuthErr(err);
+    errEl.classList.remove("hidden");
+  } finally {
+    btn.disabled = false; btn.textContent = authMode === "login" ? "登录同步" : "注册并登录";
+  }
+};
+document.getElementById("btnLogout").onclick = async () => {
+  if (fb.ready) await fb.fns.signOut(fb.auth);
+  document.getElementById("authModal").classList.remove("open");
+};
+
+// Desktop Shortcuts
+window.addEventListener("keydown", (e) => {
+  if (document.querySelector(".modal-bg.open")) return;
+  if (["INPUT","TEXTAREA","SELECT"].includes(e.target.tagName)) return;
+  if (studyMode === "terms" || studyMode === "essay") return;
+  const q = QUESTIONS.find(x => x.id === focusQId);
+  if (!q) return;
+  const r = getRound();
+  const k = e.key.toUpperCase();
+  if (["A","B","C","D","E"].includes(k) && q.options[k]) {
+    if (e.shiftKey) {
+      if (!r.results[q.id]) {
+        const s = new Set(r.elims[q.id] || []);
+        if (s.has(k)) s.delete(k); else s.add(k);
+        r.elims[q.id] = Array.from(s);
+        touchState(); renderAll();
+      }
+    } else if (!r.results[q.id] && studyMode !== "review") {
+      r.drafts[q.id] = r.drafts[q.id] || [];
+      if (q.type === "A") r.drafts[q.id] = [k];
+      else {
+        const s = new Set(r.drafts[q.id]);
+        if (s.has(k)) s.delete(k); else s.add(k);
+        r.drafts[q.id] = Array.from(s).sort();
+      }
+      touchState(); renderAll();
+    }
+  } else if (k === "F") {
+    const idx = state.stars.indexOf(q.id);
+    if (idx >= 0) state.stars.splice(idx, 1); else state.stars.push(q.id);
+    touchState(); renderAll();
+  } else if (e.key === "Enter") {
+    if (!r.results[q.id] && (r.drafts[q.id] || []).length) submitQuestion(q.id);
+    else if (viewMode === "single") document.getElementById("btnNext").click();
+  } else if (e.key === "ArrowLeft") {
+    const list = getVisibleQuestions();
+    const idx = list.findIndex(x => x.id === focusQId);
+    if (idx > 0) { focusQId = list[idx-1].id; renderAll(); }
+  } else if (e.key === "ArrowRight") {
+    const list = getVisibleQuestions();
+    const idx = list.findIndex(x => x.id === focusQId);
+    if (idx < list.length - 1) { focusQId = list[idx+1].id; renderAll(); }
+  }
+});
+
+// =========================================================================
+// 6. 首屏立即同步渲染 + 后台非阻塞启动云端同步
+// =========================================================================
+renderAll();
+setTimeout(initFirebaseBackground, 50);
+</script>
+</body>
+</html>
