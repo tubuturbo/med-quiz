@@ -300,7 +300,7 @@ const SUBJECTS = [
   { id: "imm",      name: "医学免疫学",     abbr: "免疫",  desc: "按课本章节顺序" },
   { id: "micro",    name: "微生物学",       abbr: "微生",  desc: "按课本章节顺序" },
   { id: "para",     name: "寄生虫学",       abbr: "寄生",  desc: "按课本章节顺序" },
-  { id: "molcell1", name: "分子与细胞（一）", abbr: "分细一", desc: "按课本章节顺序（生化1-13、16章）" },
+  { id: "molcell1", name: "分子与细胞（一）", abbr: "分细一", desc: "按课本章节顺序（生化1-13、14节选、16章）" },
   { id: "molcell2", name: "分子与细胞（二）", abbr: "分细二", desc: "按课程章节顺序（遗传+分子）" }
 ];
 
@@ -886,6 +886,16 @@ const CHAPTERS = [
     storageKey: "quiz_molcell1_ch02_ax_v1",
     totalMcq: 100,
     tags: ["A型78", "B型16", "X型6", "名解7", "问答3"]
+  },
+  {
+    subjectId: "molcell1",
+    chapterNo: 14,
+    title: "非营养物质代谢（生物转化节选）",
+    slug: "molcell1-14-biotransformation",
+    file: "./molcell1-ch14.html",
+    storageKey: "quiz_molcell1_ch14_ax_v1",
+    totalMcq: 24,
+    tags: ["A型10", "B型9", "X型5", "名解1", "问答1"]
   }
 ];
 
