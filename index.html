@@ -296,10 +296,11 @@ details[open] .guide-chevron { transform: rotate(90deg); }
 <script>
 // 1. 学科列表（有已录入章节的学科自动显示在首页）
 const SUBJECTS = [
-  { id: "biochem", name: "生物化学", abbr: "生化", desc: "待录入章节" },
-  { id: "imm",     name: "医学免疫学", abbr: "免疫", desc: "按课本章节顺序" },
-  { id: "micro",   name: "微生物学", abbr: "微生", desc: "按课本章节顺序" },
-  { id: "para",    name: "寄生虫学", abbr: "寄生", desc: "按课本章节顺序" }
+  { id: "biochem",  name: "生物化学",       abbr: "生化",  desc: "待录入章节" },
+  { id: "imm",      name: "医学免疫学",     abbr: "免疫",  desc: "按课本章节顺序" },
+  { id: "micro",    name: "微生物学",       abbr: "微生",  desc: "按课本章节顺序" },
+  { id: "para",     name: "寄生虫学",       abbr: "寄生",  desc: "按课本章节顺序" },
+  { id: "molcell2", name: "分子与细胞（二）", abbr: "分细二", desc: "按课程章节顺序（遗传+分子）" }
 ];
 
 // 2. 章节列表（点进学科后，严格按 chapterNo 课本顺序升序排列）
@@ -754,6 +755,26 @@ const CHAPTERS = [
     storageKey: "quiz_microbiology_ch21_ax_v1",
     totalMcq: 11,
     tags: ["A型5", "B型3", "X型3", "填空3", "名解1", "问答1"]
+  },
+  {
+    subjectId: "molcell2",
+    chapterNo: 1,
+    title: "医学遗传学绪论",
+    slug: "molcell2-01-genetics-intro",
+    file: "./molcell2-ch01.html",
+    storageKey: "quiz_molcell2_ch01_ax_v1",
+    totalMcq: 25,
+    tags: ["A型20", "判断5", "填空9", "名解5", "问答2"]
+  },
+  {
+    subjectId: "molcell2",
+    chapterNo: 2,
+    title: "单基因遗传",
+    slug: "molcell2-02-monogenic",
+    file: "./molcell2-ch02.html",
+    storageKey: "quiz_molcell2_ch02_ax_v1",
+    totalMcq: 56,
+    tags: ["A型39", "X型11", "判断6", "填空6", "名解30", "问答5"]
   }
 ];
 
