@@ -1,0 +1,4064 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="分细一-1章-蛋白质的结构与功能">
+<title>分细一-1章-蛋白质的结构与功能</title>
+<style>
+:root {
+  --bg: #f3f5f9;
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+  --surface-3: #eef2f7;
+  --border: #dfe5ee;
+  --text: #16202e;
+  --muted: #64748b;
+  --primary: #2563eb;
+  --primary-h: #1d4ed8;
+  --primary-soft: #eff6ff;
+  --ok: #15803d;
+  --ok-bg: #dcfce7;
+  --ok-bd: #86efac;
+  --miss: #b45309;
+  --miss-bg: #fef3c7;
+  --miss-bd: #fcd34d;
+  --err: #b91c1c;
+  --err-bg: #fee2e2;
+  --err-bd: #fca5a5;
+  --star: #ca8a04;
+  --star-bg: #fef9c3;
+  --info: #1d4ed8;
+  --info-bg: #dbeafe;
+  --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+  --r: 12px;
+  --rs: 8px;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+}
+[data-theme="dark"] {
+  --bg: #0f141c;
+  --surface: #171f2b;
+  --surface-2: #1c2635;
+  --surface-3: #222e40;
+  --border: #2c3a4f;
+  --text: #e6ecf5;
+  --muted: #93a4bc;
+  --primary: #3b82f6;
+  --primary-h: #60a5fa;
+  --primary-soft: #172a4a;
+  --ok: #4ade80;
+  --ok-bg: #112e1d;
+  --ok-bd: #1f5c37;
+  --miss: #fbbf24;
+  --miss-bg: #31250c;
+  --miss-bd: #6b4e16;
+  --err: #f87171;
+  --err-bg: #36171a;
+  --err-bd: #70292f;
+  --star: #facc15;
+  --star-bg: #332a0c;
+  --info: #60a5fa;
+  --info-bg: #162b4d;
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  font-size: 14px;
+  padding-bottom: calc(36px + env(safe-area-inset-bottom));
+}
+.topbar {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding-top: env(safe-area-inset-top);
+}
+.topbar-in {
+  max-width: 1020px; margin: 0 auto;
+  padding: 8px 14px 6px;
+}
+.top-row1 {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+}
+.brand-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+.title { font-size: 15px; font-weight: 700; white-space: nowrap; }
+.sync-pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 11px; color: var(--muted);
+  background: var(--surface-3); border: 1px solid var(--border);
+  padding: 2px 9px; border-radius: 999px; cursor: pointer;
+  white-space: nowrap;
+}
+.sync-pill.ok { color: var(--ok); border-color: var(--ok-bd); background: var(--ok-bg); }
+.sync-pill.err { color: var(--err); border-color: var(--err-bd); background: var(--err-bg); }
+.sync-pill.syncing { color: var(--miss); border-color: var(--miss-bd); background: var(--miss-bg); }
+.top-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.prog-track {
+  height: 4px; background: var(--surface-3); border-radius: 99px;
+  overflow: hidden; margin: 7px 0 6px;
+}
+.prog-fill {
+  height: 100%; background: var(--primary); width: 0%; transition: width .2s;
+}
+.top-row2 {
+  display: flex; flex-direction: column; align-items: stretch; gap: 6px;
+}
+.top-subrow {
+  display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
+}
+.seg { display: contents; }
+.top-row2 .btn { padding: 4px 8px; font-size: 12px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  padding: 5px 10px; border-radius: var(--rs);
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--text); font-size: 12px; font-weight: 600;
+  cursor: pointer; font-family: inherit; white-space: nowrap;
+  transition: background .12s, border-color .12s;
+}
+.btn:hover:not(:disabled) { background: var(--surface-3); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn-p { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn-p:hover:not(:disabled) { background: var(--primary-h); }
+.btn-d { color: var(--err); border-color: var(--err-bd); background: var(--err-bg); }
+.btn-active { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn-icon { padding: 5px 7px; }
+.container { max-width: 1020px; margin: 0 auto; padding: 14px; display: flex; flex-direction: column; gap: 14px; }
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); box-shadow: var(--shadow); padding: 16px;
+}
+.q-card { padding: 16px; }
+.q-head {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 8px; margin-bottom: 8px; flex-wrap: wrap;
+}
+.badges { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.badge {
+  font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+  background: var(--surface-3); color: var(--muted); border: 1px solid var(--border);
+}
+.b-a { background: var(--info-bg); color: var(--info); border-color: transparent; }
+.b-b { background: #e0f2fe; color: #0369a1; border-color: transparent; }
+[data-theme="dark"] .b-b { background: #0c2d48; color: #38bdf8; }
+.b-tf { background: #fef3c7; color: #b45309; border-color: transparent; }
+[data-theme="dark"] .b-tf { background: #451a03; color: #fbbf24; }
+.blank-ans { color: var(--primary); font-weight: 700; padding: 0 3px; border-bottom: 1.5px solid var(--primary); }
+.blank-ans.masked { background: var(--primary-soft); color: transparent; border-radius: 4px; user-select: none; }
+.study-head-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.b-x { background: #ede9fe; color: #6d28d9; border-color: transparent; }
+[data-theme="dark"] .b-x { background: #2e1d52; color: #c4b5fd; }
+.b-ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+.b-miss { background: var(--miss-bg); color: var(--miss); border-color: var(--miss-bd); }
+.b-err { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); }
+.b-star { background: var(--star-bg); color: var(--star); border-color: var(--miss-bd); }
+.b-topic { font-weight: 500; cursor: pointer; }
+.b-topic:hover { border-color: var(--primary); color: var(--primary); }
+.q-stem { font-size: 16px; font-weight: 600; margin: 4px 0 12px; line-height: 1.5; }
+.opts { display: flex; flex-direction: column; gap: 8px; }
+.opt-row { display: flex; align-items: stretch; gap: 6px; }
+.opt-btn {
+  flex: 1; text-align: left; display: flex; align-items: flex-start; gap: 10px;
+  padding: 10px 12px; border-radius: var(--rs);
+  border: 1.5px solid var(--border); background: var(--surface);
+  color: var(--text); font-size: 14px; line-height: 1.45;
+  cursor: pointer; font-family: inherit;
+}
+.opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--surface-2); }
+.opt-btn.sel { border-color: var(--primary); background: var(--primary-soft); }
+.opt-btn.elim .opt-txt { text-decoration: line-through; opacity: .45; }
+.opt-btn.c-ok { border-color: var(--ok-bd); background: var(--ok-bg); }
+.opt-btn.c-err { border-color: var(--err-bd); background: var(--err-bg); }
+.opt-btn.c-miss { border-color: var(--miss-bd); background: var(--miss-bg); border-style: dashed; }
+.opt-k {
+  width: 24px; height: 24px; border-radius: 6px; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700;
+  background: var(--surface-3); border: 1px solid var(--border); color: var(--text);
+}
+.opt-btn.sel .opt-k { background: var(--primary); color: #fff; border-color: var(--primary); }
+.opt-btn.c-ok .opt-k { background: var(--ok); color: #fff; border-color: var(--ok); }
+.opt-btn.c-err .opt-k { background: var(--err); color: #fff; border-color: var(--err); }
+.opt-btn.c-miss .opt-k { background: var(--miss); color: #fff; border-color: var(--miss); }
+.elim-btn {
+  width: 34px; border-radius: var(--rs); border: 1px solid var(--border);
+  background: var(--surface-2); color: var(--muted); cursor: pointer;
+  font-size: 12px; font-weight: 700; flex-shrink: 0;
+}
+.elim-btn.on { background: var(--surface-3); color: var(--text); border-color: var(--muted); }
+.q-foot {
+  margin-top: 12px; display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; flex-wrap: wrap;
+}
+.exp-wrap {
+  margin-top: 14px; border-top: 1px dashed var(--border); padding-top: 12px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.exp-summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  padding: 8px 12px; border-radius: var(--rs); font-size: 13px; font-weight: 600;
+  background: var(--surface-2); border: 1px solid var(--border);
+}
+.exp-summary.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+.exp-summary.miss { background: var(--miss-bg); color: var(--miss); border-color: var(--miss-bd); }
+.exp-summary.err { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); }
+.note-box {
+  font-size: 12px; padding: 8px 10px; border-radius: var(--rs);
+  background: var(--miss-bg); color: var(--miss); border: 1px solid var(--miss-bd);
+}
+.tb-box {
+  font-size: 12px; padding: 8px 10px; border-radius: var(--rs);
+  background: var(--info-bg); color: var(--info); border: 1px solid var(--border);
+}
+.exp-list { display: flex; flex-direction: column; gap: 6px; }
+.exp-card {
+  padding: 9px 11px; border-radius: var(--rs);
+  border: 1px solid var(--border); background: var(--surface-2);
+  font-size: 13px; line-height: 1.5;
+}
+.exp-card.is-ok { border-left: 4px solid var(--ok); }
+.exp-card.is-err { border-left: 4px solid var(--err); }
+.exp-card.is-miss { border-left: 4px solid var(--miss); }
+.exp-card-head {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 3px; font-weight: 700;
+}
+.tag-mini {
+  font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 99px;
+}
+.meta-editor {
+  margin-top: 8px; padding: 10px; border-radius: var(--rs);
+  background: var(--surface-2); border: 1px solid var(--border);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.err-tags { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.err-tag {
+  font-size: 11px; padding: 3px 8px; border-radius: 99px;
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--muted); cursor: pointer;
+}
+.err-tag.on { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); font-weight: 700; }
+textarea, input[type="text"], input[type="email"], input[type="password"], select {
+  font-family: inherit; font-size: 13px; color: var(--text);
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--rs); padding: 7px 10px;
+}
+textarea { width: 100%; resize: vertical; min-height: 54px; }
+.grid-nav {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 6px;
+}
+.cell {
+  height: 36px; border-radius: 7px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); font-size: 11px; font-weight: 700;
+  cursor: pointer; position: relative; display: flex; align-items: center; justify-content: center;
+}
+.cell.cur { outline: 2px solid var(--primary); outline-offset: 1px; }
+.cell.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+.cell.miss { background: var(--miss-bg); color: var(--miss); border-color: var(--miss-bd); }
+.cell.err { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); }
+.cell.star::after {
+  content: "★"; position: absolute; top: -4px; right: 1px; font-size: 9px; color: var(--star);
+}
+.stats-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px;
+}
+.stat-box {
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: var(--rs); padding: 8px 10px; text-align: center;
+}
+.stat-v { font-size: 18px; font-weight: 700; }
+.stat-l { font-size: 11px; color: var(--muted); }
+.topic-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 6px 8px; border-radius: var(--rs); border: 1px solid var(--border);
+  background: var(--surface-2); font-size: 12px; cursor: pointer;
+}
+.topic-row:hover { border-color: var(--primary); }
+.round-chip {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px;
+  border-radius: var(--rs); border: 1px solid var(--border); background: var(--surface-2);
+  font-size: 12px; cursor: pointer;
+}
+.round-chip.active { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); font-weight: 700; }
+.single-nav {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 14px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r);
+}
+.study-item {
+  border: 1px solid var(--border); border-radius: var(--rs);
+  padding: 12px; background: var(--surface-2); margin-bottom: 8px;
+}
+.study-q { font-weight: 700; font-size: 14px; margin-bottom: 6px; }
+.study-a { font-size: 13px; white-space: pre-line; color: var(--text); }
+.modal-bg {
+  position: fixed; inset: 0; background: rgba(0, 0, 0, 0.5);
+  display: none; align-items: center; justify-content: center; padding: 14px; z-index: 100;
+}
+.modal-bg.open { display: flex; }
+.modal {
+  width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 18px; box-shadow: 0 20px 50px rgba(0,0,0,0.28);
+}
+.modal h3 { margin: 0 0 8px; font-size: 16px; }
+.modal-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+.hidden { display: none !important; }
+.muted { color: var(--muted); font-size: 12px; }
+.row-wrap { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+@media (max-width: 640px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .q-stem { font-size: 15px; }
+  .opt-btn { font-size: 13.5px; padding: 9px 10px; }
+  .card, .q-card { padding: 12px; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="top-row1">
+      <div class="brand-wrap">
+        <a class="btn" href="./index.html" style="text-decoration:none;padding:4px 9px;font-size:12px;" title="返回刷题总目录">← 目录</a>
+        <span class="title">分细一-1章-蛋白质的结构与功能</span>
+        <span class="sync-pill" id="syncPill" title="点击重试同步或查看状态">📱 已暂存本地</span>
+        <span class="badge" id="roundBadge">第 1 轮 · 0/86</span>
+      </div>
+      <div class="top-actions">
+        <button class="btn btn-icon" id="btnTheme" title="切换浅色/深色模式" aria-label="切换主题">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <button class="btn" id="btnAuth">云端登录</button>
+      </div>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+    <div class="top-row2">
+      <div class="top-subrow">
+        <button class="btn" id="btnPanelStats" style="border-color:var(--primary);color:var(--primary);">题卡</button>
+        <div class="seg" id="modeSeg">
+          <button class="btn btn-active" data-mode="quiz">刷题</button>
+          <button class="btn" data-mode="review">背题复盘</button>
+          <button class="btn" data-mode="focus">错题与重点</button>
+          <button class="btn" data-mode="terms">名解(10)</button>
+          <button class="btn" data-mode="essay">问答(7)</button>
+        </div>
+      </div>
+      <div class="top-subrow">
+        <button class="btn btn-p" id="btnNewRound">+ 新一轮</button>
+        <button class="btn" id="btnSubmitAll">整卷交卷</button>
+        <button class="btn" id="btnViewToggle">切换单题专注</button>
+        <button class="btn" id="btnPanelBackup">备份/数据</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- Collapsible Filter Banner -->
+  <div class="card hidden" id="filterBanner" style="padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+    <span id="filterBannerText" style="font-size:13px;font-weight:600;"></span>
+    <button class="btn" id="btnClearFilter">清除筛选</button>
+  </div>
+
+  <!-- Stats & Navigation Grid Panel -->
+  <section class="card" id="statsPanel">
+    <div class="row-wrap" style="justify-content:space-between;margin-bottom:10px;">
+      <strong>轮次对比与历史快照</strong>
+      <button class="btn" id="btnCloseStats">收起</button>
+    </div>
+    <div class="row-wrap" id="roundsBar" style="margin-bottom:12px;"></div>
+    <div class="stats-grid">
+      <div class="stat-box"><div class="stat-v" id="stDone">0/86</div><div class="stat-l">本轮已交</div></div>
+      <div class="stat-box"><div class="stat-v" id="stAcc">-</div><div class="stat-l">本轮全对率</div></div>
+      <div class="stat-box"><div class="stat-v" id="stMiss" style="color:var(--miss);">0</div><div class="stat-l">漏选(X型)</div></div>
+      <div class="stat-box"><div class="stat-v" id="stErr" style="color:var(--err);">0</div><div class="stat-l">错选/多选</div></div>
+    </div>
+    <div style="margin-bottom:10px;">
+      <div class="row-wrap" style="justify-content:space-between;margin-bottom:6px;">
+        <strong style="font-size:13px;">题卡导航宫格（点击跳题）</strong>
+        <div class="row-wrap" id="gridFilter">
+          <button class="btn btn-active" data-gf="all">全部</button>
+          <button class="btn" data-gf="A">A型</button>
+          <button class="btn" data-gf="X">X型</button>
+          <button class="btn" data-gf="unanswered">未做</button>
+          <button class="btn" data-gf="wrong">错/漏</button>
+          <button class="btn" data-gf="star">重点</button>
+        </div>
+      </div>
+      <div class="grid-nav" id="gridNav"></div>
+    </div>
+    <div>
+      <strong style="font-size:13px;display:block;margin-bottom:6px;">考点薄弱分析（点击筛选该考点题目）</strong>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px;" id="topicStats"></div>
+    </div>
+  </section>
+
+  <!-- Quiz / Review Container -->
+  <div id="quizArea" style="display:flex;flex-direction:column;gap:12px;"></div>
+
+  <!-- Single View Footer Nav -->
+  <div class="single-nav hidden" id="singleNav">
+    <button class="btn" id="btnPrev">← 上一题</button>
+    <span class="muted" id="singlePos" style="font-weight:700;">1 / 86</span>
+    <button class="btn btn-p" id="btnNext">下一题 →</button>
+  </div>
+
+  <!-- Study Area (名词解释 & 问答题) -->
+  <section class="card hidden" id="studyArea"></section>
+
+  <div class="muted" style="text-align:center;padding:6px 0;">
+    快捷键：<code>A–E</code> 选择 · <code>Shift+A–E</code> 排除 · <code>Enter</code> 提交/下一题 · <code>←/→</code> 切题 · <code>F</code> 标为重点
+  </div>
+</main>
+
+<!-- Modal: Start New Round -->
+<div class="modal-bg" id="newRoundModal">
+  <div class="modal">
+    <h3>开启新一轮复习（保留全部历史记录）</h3>
+    <p class="muted">之前各轮的作答、正确率快照、错因与笔记都会完整保留。请选择本轮刷题范围：</p>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;" id="scopeOpts">
+      <label class="round-chip"><input type="radio" name="rscope" value="all" checked> 全卷重刷（86 题）</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="wrong"> 仅刷错题（历史错过或上一轮未全对）</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="x_miss_err"> 仅刷 X 型漏选或错选题</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="star"> 仅刷重点收藏题</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="smart"> 智能复盘池（错题 + 重点 + 尚未连对2次）</label>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" data-close="newRoundModal">取消</button>
+      <button class="btn btn-p" id="btnConfirmNewRound">开始新轮次</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Backup / Data / Bulk Answer / Clear -->
+<div class="modal-bg" id="backupModal">
+  <div class="modal">
+    <h3>备份、标答校对与数据管理</h3>
+    <div style="display:flex;flex-direction:column;gap:12px;margin-top:10px;">
+      <div style="padding:10px;border:1px solid var(--border);border-radius:var(--rs);background:var(--surface-2);">
+        <strong style="font-size:13px;">进度备份（JSON）</strong>
+        <div class="row-wrap" style="margin-top:8px;">
+          <button class="btn" id="btnExportJson">导出 JSON 备份</button>
+          <label class="btn" style="margin:0;">导入 JSON 备份<input type="file" id="importJsonFile" accept=".json" class="hidden"></label>
+        </div>
+      </div>
+
+      <div style="padding:10px;border:1px solid var(--border);border-radius:var(--rs);background:var(--surface-2);">
+        <strong style="font-size:13px;">Markdown 复盘报告</strong>
+        <div class="row-wrap" style="margin-top:8px;">
+          <button class="btn btn-p" id="btnGenMd">一键复制复盘报告</button>
+        </div>
+        <textarea id="mdPreview" class="hidden" style="margin-top:8px;min-height:110px;" readonly></textarea>
+      </div>
+
+      <div style="padding:10px;border:1px solid var(--border);border-radius:var(--rs);background:var(--surface-2);">
+        <strong style="font-size:13px;">批量粘贴标答（校对书后答案）</strong>
+        <div class="muted" style="margin:4px 0;">格式示例：<code>A1:B A2:D X3:ABDE</code>（空格或换行分隔，留空不改）</div>
+        <textarea id="bulkAnsInput" placeholder="例如：&#10;A26:E&#10;X3:ABDE&#10;X18:ABCD"></textarea>
+        <div class="row-wrap" style="margin-top:6px;">
+          <button class="btn" id="btnApplyBulkAns">应用批量标答</button>
+          <button class="btn" id="btnResetAnsOverrides">恢复默认标答</button>
+          <span class="muted" id="bulkAnsMsg"></span>
+        </div>
+      </div>
+
+      <div style="padding:10px;border:1px solid var(--err-bd);border-radius:var(--rs);background:var(--err-bg);">
+        <strong style="font-size:13px;color:var(--err);">危险区域（彻底抹除，与「开启新一轮」不同）</strong>
+        <div class="muted" style="margin:4px 0 8px;">仅当你确定要删除全部轮次、错题、笔记与收藏时使用。</div>
+        <button class="btn btn-d" id="btnAskClear">清空作答记录</button>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" data-close="backupModal">关闭</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Double-Confirm Clear -->
+<div class="modal-bg" id="clearConfirmModal">
+  <div class="modal">
+    <h3 style="color:var(--err);">二次确认：清空全部作答记录</h3>
+    <p class="muted">此操作会永久清空本套题所有轮次的历史快照、作答、错因标签与个人笔记，无法撤销。如只是想重刷，请点取消并改用「+ 新一轮」。</p>
+    <div class="modal-foot">
+      <button class="btn" data-close="clearConfirmModal">取消</button>
+      <button class="btn btn-d" id="btnDoClear">确定彻底清空</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Manual Edit Answer for Single Question -->
+<div class="modal-bg" id="editAnsModal">
+  <div class="modal">
+    <h3 id="editAnsTitle">修改标答</h3>
+    <p class="muted">对照书后参考答案勾选本题正确选项，保存后将立即按新标答重新判分。</p>
+    <div class="row-wrap" id="editAnsChecks" style="margin:10px 0;"></div>
+    <div class="modal-foot">
+      <button class="btn" data-close="editAnsModal">取消</button>
+      <button class="btn btn-p" id="btnSaveSingleAns">保存标答</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Cloud Auth (Login / Register / Password Reset) -->
+<div class="modal-bg" id="authModal">
+  <div class="modal">
+    <h3 id="authTitle">云端同步账号</h3>
+    <p class="muted" id="authDesc">登录或免费注册邮箱账号，实现手机与电脑跨设备云端同步（每人进度完全独立、互不可见）。未登录也可离线完整使用。</p>
+    <div id="authErr" class="note-box hidden" style="margin-bottom:10px;background:var(--err-bg);color:var(--err);border-color:var(--err-bd);"></div>
+    <div id="authOk" class="note-box hidden" style="margin-bottom:10px;background:var(--ok-bg);color:var(--ok);border-color:var(--ok-bd);"></div>
+    <div id="authTabs" class="seg" style="margin-bottom:12px;">
+      <button type="button" class="btn btn-active" id="tabLogin">登录</button>
+      <button type="button" class="btn" id="tabSignup">注册新账号</button>
+    </div>
+    <form id="authForm">
+      <div style="margin-bottom:8px;">
+        <div class="muted" style="margin-bottom:3px;">邮箱</div>
+        <input type="email" id="authEmail" required style="width:100%;" placeholder="your@email.com" autocomplete="email">
+      </div>
+      <div style="margin-bottom:6px;">
+        <div class="muted" style="margin-bottom:3px;">密码</div>
+        <input type="password" id="authPass" required minlength="6" style="width:100%;" placeholder="至少 6 位" autocomplete="current-password">
+      </div>
+      <div id="authResetRow" style="text-align:right;margin-bottom:10px;">
+        <button type="button" id="btnResetPass" style="background:none;border:none;color:var(--pri);font-size:12px;cursor:pointer;padding:2px 0;">忘记密码？发送重置邮件</button>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" data-close="authModal">取消</button>
+        <button type="submit" class="btn btn-p" id="btnLoginSubmit">登录同步</button>
+      </div>
+    </form>
+    <div id="authSignedIn" class="hidden">
+      <div class="tb-box" style="margin-bottom:10px;">当前已登录：<strong id="authUserLabel"></strong></div>
+      <div class="modal-foot">
+        <button class="btn" data-close="authModal">关闭</button>
+        <button class="btn btn-d" id="btnLogout">退出登录</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// =========================================================================
+// 1. 独立题库区（QUESTIONS）— 方便后续核对、勘误或追加
+// =========================================================================
+const STORAGE_KEY = "quiz_molcell1_ch01_ax_v1";
+const APP_ID = "med-quiz-molcell1-ch01";
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyB-cPNJswjxIxMDrpO90zhWvgZi35LtHH0",
+  authDomain: "homework-1ed6a.firebaseapp.com",
+  projectId: "homework-1ed6a",
+  storageBucket: "homework-1ed6a.firebasestorage.app",
+  messagingSenderId: "30011273248",
+  appId: "1:30011273248:web:e80a38bb0e2bf5006fcc45",
+  measurementId: "G-1MVZ40WLJB"
+};
+
+const QUESTIONS = [
+  {
+    "id": "A1",
+    "type": "A",
+    "num": "1",
+    "q": "脯氨酸的最典型结构特点是属于",
+    "options": {
+      "A": "亚氨基酸",
+      "B": "带正电荷氨基酸",
+      "C": "带负电荷氨基酸",
+      "D": "带电荷的极性氨基酸",
+      "E": "不带电荷的极性氨基酸"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "氨基酸分类",
+      "脯氨酸"
+    ],
+    "explanations": {
+      "A": "正确！20种基本氨基酸里唯一的「亚氨基酸」就是脯氨酸（Pro）：它的α-氨基被侧链卷回来闭合成五元环（-NH-），导致肽链到这儿一定会拐弯，是著名的「α-螺旋破坏者」！",
+      "B": "错误，带正电荷（碱性）氨基酸是赖氨酸、精氨酸、组氨酸。",
+      "C": "错误，带负电荷（酸性）氨基酸是天冬氨酸、谷氨酸。",
+      "D": "错误，脯氨酸属于非极性疏水氨基酸，不带侧链电荷。",
+      "E": "错误，脯氨酸侧链为非极性环状烃基，不属于极性氨基酸。"
+    }
+  },
+  {
+    "id": "A2",
+    "type": "A",
+    "num": "2",
+    "q": "能出现在蛋白质分子中，但没有对应遗传密码的氨基酸是",
+    "options": {
+      "A": "赖氨酸",
+      "B": "苯丙氨酸",
+      "C": "羟脯氨酸",
+      "D": "精氨酸",
+      "E": "谷氨酸"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "修饰氨基酸",
+      "羟脯氨酸"
+    ],
+    "explanations": {
+      "A": "错误，赖氨酸属于20种标准编码氨基酸，有遗传密码（AAA、AAG）。",
+      "B": "错误，苯丙氨酸属于20种标准编码氨基酸，有遗传密码。",
+      "C": "正确！羟脯氨酸（和羟赖氨酸）没有自己的遗传密码：它是脯氨酸先合成进胶原蛋白肽链之后，再由维生素C参与的羟化酶「翻译后修饰」加上羟基变来的！",
+      "D": "错误，精氨酸属于20种标准编码氨基酸。",
+      "E": "错误，谷氨酸属于20种标准编码氨基酸。"
+    }
+  },
+  {
+    "id": "A3",
+    "type": "A",
+    "num": "3",
+    "q": "当溶液的pH小于某氨基酸的pI时，该氨基酸在此溶液中的存在形式是",
+    "options": {
+      "A": "兼性离子",
+      "B": "带正电荷的阳离子",
+      "C": "带负电荷的阴离子",
+      "D": "呈电中性",
+      "E": "疏水分子"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "两性电离",
+      "等电点"
+    ],
+    "explanations": {
+      "A": "错误，只有当溶液pH「等于」等电点pI时才主要以电中性的兼性离子形式存在。",
+      "B": "正确！万能口诀「酸正碱负」：溶液pH < pI（相对偏酸，周围H⁺多），氨基酸抢了H⁺就变成「带正电荷的阳离子」！",
+      "C": "错误，溶液pH > pI（偏碱）时才失去H⁺带负电荷。",
+      "D": "错误，呈电中性是指pH = pI时的状态。",
+      "E": "错误，带电离子亲水性强，不是疏水分子。"
+    }
+  },
+  {
+    "id": "A4",
+    "type": "A",
+    "num": "4",
+    "q": "蛋白质多肽链的方向是",
+    "options": {
+      "A": "C端→N端",
+      "B": "N端→C端",
+      "C": "3'端→5'端",
+      "D": "5'端→3'端",
+      "E": "还原末端→非还原末端"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "多肽链方向"
+    ],
+    "explanations": {
+      "A": "错误，方向写反了，读法和核糖体合成方向都是从N端到C端。",
+      "B": "正确。多肽链一头带游离氨基（N端），另一头带游离羧基（C端），规定书写和合成方向均为「N端→C端」。",
+      "C": "错误，3'端和5'端是核酸链（DNA/RNA）的方向标志。",
+      "D": "错误，5'端→3'端是DNA和RNA的合成及书写方向。",
+      "E": "错误，还原末端与非还原末端是糖原等多糖链的方向标志。"
+    }
+  },
+  {
+    "id": "A5",
+    "type": "A",
+    "num": "5",
+    "q": "组成肽平面的原子有",
+    "options": {
+      "A": "肽键的C、O原子及与之相连的α-碳原子",
+      "B": "肽键的C、O原子及与之相连的侧链R基团",
+      "C": "肽键的N、H原子及与之相连的α-碳原子",
+      "D": "肽键的N、H原子及与之相连的侧链R基团",
+      "E": "组成肽键的所有原子及与之相连的所有α-碳原子"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "肽单元",
+      "肽平面"
+    ],
+    "explanations": {
+      "A": "片面，漏掉了肽键的N、H原子及另一侧的α-碳原子。",
+      "B": "错误，侧链R基团不参与构成肽平面，且漏掉了N、H原子。",
+      "C": "片面，漏掉了肽键的C、O原子及另一侧的α-碳原子。",
+      "D": "错误，侧链R基团不在肽平面内。",
+      "E": "正确！肽键（-CO-NH-）具有部分双键性质不能自由旋转，因此构成肽键的4个原子（C、O、N、H）加上两边紧连的2个α-碳原子，一共「6个原子」死死固定在同一平面上，称为「肽单元（肽平面）」！"
+    }
+  },
+  {
+    "id": "A6",
+    "type": "A",
+    "num": "6",
+    "q": "▲维系蛋白质一级结构的化学键是",
+    "options": {
+      "A": "氢键",
+      "B": "离子键",
+      "C": "疏水作用",
+      "D": "二硫键",
+      "E": "肽键"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "蛋白质一级结构",
+      "肽键"
+    ],
+    "explanations": {
+      "A": "错误，氢键是维系「二级结构」的主要作用力。",
+      "B": "错误，离子键（盐键）参与维系三级和四级结构。",
+      "C": "错误，疏水作用是维系球状蛋白「三级结构」最主要的作用力。",
+      "D": "错误，二硫键虽属共价键且归入一级结构范畴（定位半胱氨酸连接），但最主要、最基本的维系键是肽键。",
+      "E": "正确。蛋白质一级结构就是氨基酸的排列顺序，靠相邻氨基酸脱水缩合形成的「肽键」串成一条链！"
+    }
+  },
+  {
+    "id": "A7",
+    "type": "A",
+    "num": "7",
+    "q": "蛋白质的一级结构是指",
+    "options": {
+      "A": "多肽链上氨基酸残基的相互作用",
+      "B": "多肽链上氨基酸的排列顺序",
+      "C": "多肽链上氨基酸的数目",
+      "D": "多肽链上氨基酸的比例",
+      "E": "多肽链上肽键的数目"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "蛋白质一级结构"
+    ],
+    "explanations": {
+      "A": "错误，氨基酸残基侧链间的空间相互作用决定的是三级结构。",
+      "B": "正确。蛋白质一级结构就是从N端到C端的「氨基酸组成及排列顺序」。",
+      "C": "错误，仅有数目不知顺序，无法决定一级结构。",
+      "D": "错误，比例相同但顺序不同，是完全不同的蛋白质。",
+      "E": "错误，肽键数目只反映链长，不代表一级结构。"
+    }
+  },
+  {
+    "id": "A8",
+    "type": "A",
+    "num": "8",
+    "q": "蛋白质二级结构的维持主要依靠",
+    "options": {
+      "A": "氢键",
+      "B": "离子键",
+      "C": "范德瓦耳斯力",
+      "D": "酰胺键",
+      "E": "疏水作用"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "蛋白质二级结构",
+      "氢键"
+    ],
+    "explanations": {
+      "A": "正确。无论是α-螺旋、β-折叠还是β-转角，都是靠主链肽键上的羰基氧（C=O）与氨基氢（N-H）之间形成的「氢键」来维持稳定的！",
+      "B": "错误，离子键主要参与维系三级、四级结构。",
+      "C": "错误，范德瓦耳斯力主要参与维系三级、四级结构。",
+      "D": "错误，酰胺键（肽键）维系的是蛋白质一级结构。",
+      "E": "错误，疏水作用主要维系球状蛋白的三级结构。"
+    }
+  },
+  {
+    "id": "A9",
+    "type": "A",
+    "num": "9",
+    "q": "▲关于蛋白质二级结构的叙述，正确的是",
+    "options": {
+      "A": "多肽链的氨基酸排列顺序",
+      "B": "多肽链上氨基酸侧链的空间构象",
+      "C": "多肽链局部主链的空间构象",
+      "D": "亚基间相对的空间位置",
+      "E": "多肽链上每一原子的相对空间位置"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "蛋白质二级结构"
+    ],
+    "explanations": {
+      "A": "错误，这是一级结构的定义。",
+      "B": "错误，二级结构「不涉及」氨基酸侧链的构象，只看主链骨架！",
+      "C": "正确。蛋白质二级结构指某一段肽链「局部主链骨架原子」的相对空间位置（如α-螺旋、β-折叠、β-转角、无规卷曲）。",
+      "D": "错误，亚基间空间排布是「四级结构」的定义。",
+      "E": "错误，整条肽链全部原子（主链+侧链）的空间排布是「三级结构」的定义。"
+    }
+  },
+  {
+    "id": "A10",
+    "type": "A",
+    "num": "10",
+    "q": "▲蛋白质的二级结构中通常不存在的构象是",
+    "options": {
+      "A": "α螺旋",
+      "B": "α转角",
+      "C": "β转角",
+      "D": "β折叠",
+      "E": "无规卷曲"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "蛋白质二级结构形式"
+    ],
+    "explanations": {
+      "A": "错误（存在），α-螺旋是最常见的二级结构。",
+      "B": "正确（通常不存在）。常见的4种二级结构是：α-螺旋、β-折叠、β-转角、无规卷曲，没有常规「α-转角」一说！",
+      "C": "错误（存在），β-转角是肽链180°回折处的常见二级结构。",
+      "D": "错误（存在），β-折叠是最常见的二级结构之一。",
+      "E": "错误（存在），无规卷曲是没有确定规律的局部主链构象，常位于活性中心附近。"
+    }
+  },
+  {
+    "id": "A11",
+    "type": "A",
+    "num": "11",
+    "q": "蛋白质分子α螺旋构象的特点是",
+    "options": {
+      "A": "多肽呈左手螺旋",
+      "B": "多肽呈右手双螺旋",
+      "C": "氨基酸侧链伸向螺旋内侧",
+      "D": "氢键平行于长轴",
+      "E": "氢键垂直于长轴"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "α-螺旋特点"
+    ],
+    "explanations": {
+      "A": "错误，天然蛋白质中的α-螺旋绝大多数是「右手螺旋」。",
+      "B": "错误，α-螺旋是单条肽链盘绕成的「单螺旋」（双螺旋是DNA！）。",
+      "C": "错误，氨基酸侧链R基团全部伸向螺旋「外侧」以减少空间位阻。",
+      "D": "正确！α-螺旋每圈3.6个残基、螺距0.54 nm，链内氢键（第n个残基的C=O与第n+4个的N-H）方向与螺旋长轴「基本平行」！（对比：β-折叠的氢键与长轴垂直）。",
+      "E": "错误，氢键垂直于长轴是β-折叠的特点。"
+    }
+  },
+  {
+    "id": "A12",
+    "type": "A",
+    "num": "12",
+    "q": "蛋白质分子β折叠构象的特点是",
+    "options": {
+      "A": "多肽链充分伸展，肽平面折叠成锯齿状",
+      "B": "侧链平行于长轴",
+      "C": "氨基酸侧链伸向内侧",
+      "D": "氢键平行于长轴",
+      "E": "靠离子键维持结构的稳定"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "β-折叠特点"
+    ],
+    "explanations": {
+      "A": "正确。β-折叠像手风琴/折纸一样，多肽链充分伸展，相邻肽平面交替折成「锯齿状」片层结构。",
+      "B": "错误，侧链R基团交替伸向锯齿状平面的「上方和下方」（垂直于片层）。",
+      "C": "错误，β-折叠是片层结构，侧链伸向片层上下两侧，不是伸向内侧。",
+      "D": "错误，β-折叠两条肽链间的氢键方向与肽链长轴「基本垂直」。",
+      "E": "错误，β-折叠靠肽链之间的「氢键」维持稳定。"
+    }
+  },
+  {
+    "id": "A13",
+    "type": "A",
+    "num": "13",
+    "q": "维持球状蛋白三级结构稳定的主要作用力是",
+    "options": {
+      "A": "肽键",
+      "B": "氢键",
+      "C": "酯键",
+      "D": "二硫键",
+      "E": "疏水作用"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "蛋白质三级结构",
+      "疏水作用"
+    ],
+    "explanations": {
+      "A": "错误，肽键维系的是蛋白质一级结构。",
+      "B": "错误，氢键是二级结构的主要维系键，在三级结构中也参与但不如疏水作用占主导。",
+      "C": "错误，蛋白质空间结构不靠酯键维持。",
+      "D": "错误，二硫键能加固部分分泌蛋白的三级结构，但并非所有球状蛋白的主要折叠驱动力。",
+      "E": "正确！水环境里，球状蛋白自动把怕水的「疏水侧链」往核心里躲、把喜水的「亲水侧链」摆在表面，这种「疏水作用」是驱动并维持球状蛋白三级结构最主要的作用力！"
+    }
+  },
+  {
+    "id": "A14",
+    "type": "A",
+    "num": "14",
+    "q": "下列关于蛋白质分子四级结构特征的描述，正确的是",
+    "options": {
+      "A": "分子中必定含有辅基",
+      "B": "依赖肽键维持四级结构的稳定性",
+      "C": "每一条多肽链都具有独立的生物活性",
+      "D": "由两条或两条以上的多肽链组成",
+      "E": "在三级结构的基础上进一步折叠、盘旋而成"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "蛋白质四级结构"
+    ],
+    "explanations": {
+      "A": "错误，具有四级结构的蛋白质不一定含辅基（如乳酸脱氢酶四聚体不含辅基）。",
+      "B": "错误，亚基之间主要靠氢键、离子键、疏水作用等「非共价键」结合，绝不是肽键。",
+      "C": "错误，单独一个亚基通常「没有」完整生物活性，必须组装成完整四级结构才有活性。",
+      "D": "正确。只有由「两条或两条以上」具有独立三级结构的多肽链（亚基）聚合而成的蛋白质才具有四级结构（单链蛋白如肌红蛋白没有四级结构）！",
+      "E": "错误，单条链折叠盘旋到头就是三级结构；四级结构是多条亚基的「聚合排布」。"
+    }
+  },
+  {
+    "id": "A15",
+    "type": "A",
+    "num": "15",
+    "q": "▲镰状细胞贫血患者，其血红蛋白β链N端第6个氨基酸残基谷氨酸被下列哪种氨基酸代替",
+    "options": {
+      "A": "缬氨酸",
+      "B": "丙氨酸",
+      "C": "丝氨酸",
+      "D": "酪氨酸",
+      "E": "色氨酸"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "镰状细胞贫血",
+      "分子病"
+    ],
+    "explanations": {
+      "A": "正确！超高频必考：HbS的β链第6位原本是亲水带负电的「谷氨酸（Glu）」，点突变（GAA→GUA）换成了疏水中性的「缬氨酸（Val）」，导致去氧血红蛋白靠疏水作用粘成纤维、把红细胞撑成镰刀状！",
+      "B": "错误，不是丙氨酸。",
+      "C": "错误，不是丝氨酸。",
+      "D": "错误，不是酪氨酸。",
+      "E": "错误，不是色氨酸。"
+    }
+  },
+  {
+    "id": "A16",
+    "type": "A",
+    "num": "16",
+    "q": "▲下列有关血红蛋白结构与功能的叙述，错误的是",
+    "options": {
+      "A": "含有血红素",
+      "B": "含有4个亚基",
+      "C": "有储存O₂的作用",
+      "D": "氧解离曲线为S型",
+      "E": "能与O₂可逆结合"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "血红蛋白与肌红蛋白对比"
+    ],
+    "explanations": {
+      "A": "错误（叙述正确），每个珠蛋白亚基都结合1分子含Fe²⁺的血红素辅基。",
+      "B": "错误（叙述正确），成人HbA为 α₂β₂ 四聚体，含4个亚基。",
+      "C": "正确（本题选错误）！记住分工：血液里的「血红蛋白（Hb）」负责「运输O₂」（氧解离曲线S型，有别构协同效应）；肌肉里的「肌红蛋白（Mb）」才负责「储存O₂」（氧解离曲线双曲线型，单亚基无四级结构）！",
+      "D": "错误（叙述正确），因4个亚基间存在正协同别构效应，血红蛋白氧解离曲线呈S型。",
+      "E": "错误（叙述正确），血红素Fe²⁺与O₂结合是可逆氧合（不氧化成Fe³⁺）。"
+    }
+  },
+  {
+    "id": "A17",
+    "type": "A",
+    "num": "17",
+    "q": "大多数成人血红蛋白中珠蛋白组成为",
+    "options": {
+      "A": "α₂γ₂",
+      "B": "α₂ε₂",
+      "C": "α₂κ₂",
+      "D": "α₂β₂",
+      "E": "α₂δ₂"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "血红蛋白组成"
+    ],
+    "explanations": {
+      "A": "错误，α₂γ₂ 是胎儿血红蛋白（HbF）。",
+      "B": "错误，α₂ε₂ 是胚胎期血红蛋白。",
+      "C": "错误，κ是免疫球蛋白轻链，不是血红蛋白珠蛋白链。",
+      "D": "正确。成人血红蛋白97%以上是HbA，由2条α链和2条β链组成四聚体（α₂β₂）。",
+      "E": "错误，α₂δ₂ 是成人极少量的HbA₂（仅占约2%）。"
+    }
+  },
+  {
+    "id": "A18",
+    "type": "A",
+    "num": "18",
+    "q": "▲疯牛病发病的生化机制是",
+    "options": {
+      "A": "α螺旋变成了β螺旋",
+      "B": "α螺旋变成了β转角",
+      "C": "α螺旋变成了β折叠",
+      "D": "β折叠变成了α螺旋",
+      "E": "β转角变成了β折叠"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "蛋白质构象病",
+      "疯牛病"
+    ],
+    "explanations": {
+      "A": "错误，不存在常规“β螺旋”致病转化。",
+      "B": "错误，不是变成β转角。",
+      "C": "正确！疯牛病（朊病毒病）中，正常脑蛋白 PrPᶜ 富含「α-螺旋」，但在异常 PrPˢᶜ 诱导下，一级结构完全没变，空间构象却从「α-螺旋变成了富含β-折叠」的淀粉样纤维沉淀，毒死神经细胞！",
+      "D": "错误，方向正好说反了。",
+      "E": "错误，主要构象转变是由α-螺旋转为β-折叠。"
+    }
+  },
+  {
+    "id": "A19",
+    "type": "A",
+    "num": "19",
+    "q": "▲下列有关蛋白质结构与功能关系的叙述，错误的是",
+    "options": {
+      "A": "变性的RNase若其一级结构不受到破坏，仍可恢复高级结构",
+      "B": "蛋白质中氨基酸的序列可提供重要的生物进化信息",
+      "C": "蛋白质折叠错误可以引起某些疾病",
+      "D": "肌红蛋白与血红蛋白亚基的一级结构相似，故两种蛋白的生理功能也相同",
+      "E": "人血红蛋白β亚基第6个氨基酸的改变，可产生溶血性贫血"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "蛋白质结构与功能关系"
+    ],
+    "explanations": {
+      "A": "错误（叙述正确），经典的Anfinsen核糖核酸酶变性复性实验证明一级结构决定空间构象。",
+      "B": "错误（叙述正确），不同物种细胞色素c等保守蛋白序列差异越小，亲缘关系越近。",
+      "C": "错误（叙述正确），如疯牛病、阿尔茨海默病、帕金森病均属蛋白质构象病。",
+      "D": "正确（本题选错误）。肌红蛋白是单链（无四级结构，专门在肌肉里「储存O₂」），血红蛋白是四聚体（有四级结构和正协同效应，专门在血液里「运输O₂」），两者生理功能「不同」！",
+      "E": "错误（叙述正确），即镰状细胞贫血（遗传性溶血性贫血）。"
+    }
+  },
+  {
+    "id": "A20",
+    "type": "A",
+    "num": "20",
+    "q": "决定蛋白质空间构象的主要因素是",
+    "options": {
+      "A": "多肽链氨基酸的数目",
+      "B": "多肽链氨基酸的序列",
+      "C": "多肽链氨基酸的比例",
+      "D": "多肽链二硫键的形成",
+      "E": "多肽链肽键的数目"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "一级结构决定空间构象"
+    ],
+    "explanations": {
+      "A": "错误，光知道氨基酸数目无法决定怎么折叠。",
+      "B": "正确。蛋白质的「一级结构（多肽链氨基酸的排列序列）」是决定其高级空间构象和生物学功能的最主要基础（虽然还需分子伴侣协助）。",
+      "C": "错误，氨基酸比例相同但顺序不同，折叠出的空间结构完全不同。",
+      "D": "错误，二硫键是在一级序列驱动正确折叠靠近后才形成的加固键。",
+      "E": "错误，肽键数目只代表链长。"
+    }
+  },
+  {
+    "id": "A21",
+    "type": "A",
+    "num": "21",
+    "q": "乙酸纤维薄膜能分离血清蛋白质，其利用的是蛋白质的哪种理化性质",
+    "options": {
+      "A": "蛋白质的胶体性质",
+      "B": "蛋白质的两性电离",
+      "C": "蛋白质的变性",
+      "D": "蛋白质的紫外吸收",
+      "E": "蛋白质的复性"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "两性电离",
+      "电泳"
+    ],
+    "explanations": {
+      "A": "错误，胶体性质（分子大不能过半透膜）用于透析分离。",
+      "B": "正确。乙酸纤维素薄膜电泳在pH 8.6缓冲液中进行，利用蛋白质的「两性电离」性质——各种血清蛋白等电点pI不同，在pH 8.6中带的负电量不同，因此在电场中向正极跑得快慢不同而被分开！",
+      "C": "错误，电泳分离需保持蛋白结构，不靠变性分离。",
+      "D": "错误，紫外吸收（280 nm）用于测定蛋白质溶液浓度。",
+      "E": "错误，复性与电泳分离无关。"
+    }
+  },
+  {
+    "id": "A22",
+    "type": "A",
+    "num": "22",
+    "q": "▲当溶液的pH与某种蛋白质的pI一致时，该蛋白质在此溶液中的存在形式是",
+    "options": {
+      "A": "兼性离子",
+      "B": "非兼性离子",
+      "C": "带单价正电荷",
+      "D": "疏水分子",
+      "E": "带单价负电荷"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "等电点",
+      "兼性离子"
+    ],
+    "explanations": {
+      "A": "正确。当溶液pH = pI时，蛋白质分子上正负电荷数目正好相等、净电荷为零，称为「兼性离子」（此时溶解度最低、最容易沉淀，在电场中不动）。",
+      "B": "错误，恰好是以兼性离子形式存在。",
+      "C": "错误，pH < pI时才带净正电荷。",
+      "D": "错误，蛋白质表面仍有大量极性基团，不是疏水分子。",
+      "E": "错误，pH > pI时才带净负电荷。"
+    }
+  },
+  {
+    "id": "A23",
+    "type": "A",
+    "num": "23",
+    "q": "当蛋白质带正电荷时，其溶液的pH为",
+    "options": {
+      "A": "大于7.4",
+      "B": "小于7.4",
+      "C": "等于等电点",
+      "D": "大于等电点",
+      "E": "小于等电点"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "两性电离",
+      "等电点"
+    ],
+    "explanations": {
+      "A": "错误，不同蛋白质等电点各异，不能以7.4一概而论。",
+      "B": "错误，例如pI=5.0的蛋白在pH=6.0（小于7.4但大于5.0）时带负电而非正电。",
+      "C": "错误，等于等电点时净电荷为零（电中性）。",
+      "D": "错误，溶液pH大于等电点时蛋白质带负电荷。",
+      "E": "正确！「酸正碱负」：当溶液pH「小于等电点（pI）」时，蛋白质结合质子带正电荷。"
+    }
+  },
+  {
+    "id": "A24",
+    "type": "A",
+    "num": "24",
+    "q": "当蛋白质水化膜破坏时易出现",
+    "options": {
+      "A": "蛋白质亚基聚合",
+      "B": "蛋白质肽键断裂",
+      "C": "蛋白质构象改变",
+      "D": "蛋白质消化水解",
+      "E": "蛋白质聚集沉淀"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "蛋白质胶体性质",
+      "沉淀"
+    ],
+    "explanations": {
+      "A": "错误，亚基聚合是形成四级结构，不是失水化膜的直接结果。",
+      "B": "错误，破坏水化膜不会切断共价肽键。",
+      "C": "错误，单靠盐析破坏水化膜不会破坏蛋白质空间构象。",
+      "D": "错误，消化水解需要蛋白酶催化断肽键。",
+      "E": "正确。蛋白质胶体颗粒靠「表面同种电荷」和「水化膜」两层保护伞稳稳溶在水里；一旦水化膜被破坏，蛋白质颗粒互相撞到一起就会「聚集沉淀」析出！"
+    }
+  },
+  {
+    "id": "A25",
+    "type": "A",
+    "num": "25",
+    "q": "★高浓度硫酸铵溶液能使蛋白质沉淀，其原理是",
+    "options": {
+      "A": "破坏水化膜，中和电荷",
+      "B": "改变了蛋白质的等电点",
+      "C": "改变蛋白质分子的大小",
+      "D": "与蛋白质结合成不溶性盐蛋白",
+      "E": "使蛋白质发生变性析出"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "盐析"
+    ],
+    "explanations": {
+      "A": "正确。高浓度中性盐（硫酸铵）盐析沉淀蛋白质的原理就是：盐离子抢走水分子「破坏水化膜」，并「中和表面电荷」，使蛋白温和沉淀且不变性！",
+      "B": "错误，中性盐不改变蛋白质本身的等电点。",
+      "C": "错误，盐析不改变蛋白质的分子量。",
+      "D": "错误，与蛋白质结合形成不溶性盐蛋白的是重金属盐或生物碱试剂。",
+      "E": "错误，盐析属于「沉淀但不发生变性」，加水透析脱盐后仍保持天然活性！"
+    }
+  },
+  {
+    "id": "A26",
+    "type": "A",
+    "num": "26",
+    "q": "▲变性蛋白质的主要特点是",
+    "options": {
+      "A": "不易被蛋白酶水解",
+      "B": "分子量降低",
+      "C": "溶解性增加",
+      "D": "生物活性丧失",
+      "E": "肽键被破坏"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "蛋白质变性"
+    ],
+    "explanations": {
+      "A": "错误，正好相反！变性后肽链松散展开、肽键全暴露出来，反而「更易被蛋白酶水解」（这也是煮熟的肉更好消化的原因！）。",
+      "B": "错误，变性不断肽键，一级结构完整，分子量不变。",
+      "C": "错误，变性后内部疏水基团暴露到表面，溶解度「下降」而非增加。",
+      "D": "正确。蛋白质变性破坏了维持功能的空间构象，最核心、最主要的后果就是「生物学活性丧失」！",
+      "E": "错误，变性不破坏共价肽键（一级结构不变）。"
+    }
+  },
+  {
+    "id": "A27",
+    "type": "A",
+    "num": "27",
+    "q": "▲下列对蛋白质变性的描述中，正确的是",
+    "options": {
+      "A": "变性蛋白质的溶液黏度下降",
+      "B": "变性的蛋白质不易被消化",
+      "C": "蛋白质沉淀不一定发生变性",
+      "D": "蛋白质变性后容易形成结晶",
+      "E": "蛋白质变性不涉及二硫键破坏"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "蛋白质变性",
+      "沉淀与变性关系"
+    ],
+    "explanations": {
+      "A": "错误，变性后球状蛋白展开成松散长链，分子间缠绕阻力变大，溶液黏度「增加」。",
+      "B": "错误，变性后肽键暴露，「更易」被消化酶水解。",
+      "C": "正确！必背金句：「沉淀不一定变性（如盐析、低温乙醇沉淀），变性也不一定沉淀（如强酸/强碱中变性的蛋白因带大量同种电荷互相排斥仍溶在溶液里），凝固的蛋白一定变性」！",
+      "D": "错误，变性后空间构象杂乱无章，「丧失」结晶能力。",
+      "E": "错误，蛋白质变性（如β-巯基乙醇还原）可以涉及二硫键的破坏，只是不破坏肽键。"
+    }
+  },
+  {
+    "id": "A28",
+    "type": "A",
+    "num": "28",
+    "q": "对蛋白质变性的描述正确的是",
+    "options": {
+      "A": "辅基脱落",
+      "B": "一级结构遭到破坏",
+      "C": "空间构象遭到破坏",
+      "D": "变性的蛋白质一定不能再复性",
+      "E": "蛋白质被水解"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "蛋白质变性本质"
+    ],
+    "explanations": {
+      "A": "错误，单纯蛋白质根本没有辅基，辅基脱落不是变性的普遍本质。",
+      "B": "错误，变性不涉及一级结构（肽键）的破坏。",
+      "C": "正确。蛋白质变性的核心本质就是维系二、三、四级结构的次级键被破坏，导致特定「空间构象遭到破坏」。",
+      "D": "错误，变性程度较轻的蛋白质（如尿素变性的RNase）去除变性因素后可以「复性」恢复活性。",
+      "E": "错误，水解会切断肽键变成氨基酸/短肽，而变性不断肽键。"
+    }
+  },
+  {
+    "id": "A29",
+    "type": "A",
+    "num": "29",
+    "q": "★有关蛋白质特性的描述，错误的是",
+    "options": {
+      "A": "溶液的pH调节到蛋白质的等电点时，蛋白质容易聚集",
+      "B": "盐析法分离蛋白质原理是中和蛋白质表面电荷，破坏水化膜使蛋白质沉淀",
+      "C": "蛋白质变性后，由于疏水基团暴露，水化膜被破坏，一定发生沉淀",
+      "D": "蛋白质变性时理化性质发生变化，生物活性降低或丧失",
+      "E": "在同一pH溶液中，由于各种蛋白质pI不同，故可用电泳将其分离纯化"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "蛋白质变性与沉淀"
+    ],
+    "explanations": {
+      "A": "错误（描述正确），等电点时净电荷为零、分子间失去静电排斥，溶解度最低最易聚集。",
+      "B": "错误（描述正确），盐析靠高盐中和电荷并破坏水化膜。",
+      "C": "正确（本题选错误）！变性的蛋白质「不一定」发生沉淀——如果溶液pH远离其等电点（如强酸或强碱环境），变性蛋白表面仍带大量同种电荷互相排斥，可以继续溶解在溶液中不沉淀！",
+      "D": "错误（描述正确），这正是蛋白质变性的典型特征。",
+      "E": "错误（描述正确），利用不同蛋白pI差异带来的带电量差异即可电泳分离。"
+    }
+  },
+  {
+    "id": "A30",
+    "type": "A",
+    "num": "30",
+    "q": "能使蛋白质沉淀但不发生变性的试剂是",
+    "options": {
+      "A": "浓硫酸",
+      "B": "高浓度硫酸铵溶液",
+      "C": "浓氢氧化钠溶液",
+      "D": "生理盐水",
+      "E": "浓盐酸"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "盐析",
+      "沉淀不变性"
+    ],
+    "explanations": {
+      "A": "错误，浓硫酸是强酸，会导致蛋白质剧烈变性甚至碳化。",
+      "B": "正确。高浓度硫酸铵（中性盐）盐析是最经典的「使蛋白质沉淀但不发生变性」的方法。",
+      "C": "错误，浓氢氧化钠是强碱，会使蛋白质变性水解。",
+      "D": "错误，生理盐水（0.9% NaCl）浓度很低，不仅不沉淀蛋白质，反而因「盐溶效应」帮助球蛋白溶解！",
+      "E": "错误，浓盐酸是强酸，会使蛋白质不可逆变性。"
+    }
+  },
+  {
+    "id": "A31",
+    "type": "A",
+    "num": "31",
+    "q": "在下列检测蛋白质的方法中，哪一种取决于完整的肽键",
+    "options": {
+      "A": "凯氏定氮法",
+      "B": "双缩脲反应",
+      "C": "紫外吸收法",
+      "D": "茚三酮反应",
+      "E": "Folin-酚试剂反应"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "蛋白质呈色反应",
+      "双缩脲反应"
+    ],
+    "explanations": {
+      "A": "错误，凯氏定氮法把样品全烧成氨测总含氮量，不取决于肽键。",
+      "B": "正确！凡是含有「两个及以上完整肽键」的化合物（多肽、蛋白质）都能在碱性溶液中与Cu²⁺络合呈紫红色，即「双缩脲反应」；而游离氨基酸没有肽键、无此反应，所以双缩脲反应专门用来检测蛋白质的水解程度！",
+      "C": "错误，280 nm紫外吸收取决于色氨酸、酪氨酸等芳香族氨基酸侧链苯环，与肽键是否完整无关。",
+      "D": "错误，茚三酮反应检测的是游离α-氨基，单个氨基酸反应更强。",
+      "E": "错误，Folin-酚（Lowry法）主要依赖酪氨酸、色氨酸的酚基还原反应。"
+    }
+  },
+  {
+    "id": "A32",
+    "type": "A",
+    "num": "32",
+    "q": "★蛋白质的紫外吸收特性主要取决于",
+    "options": {
+      "A": "含硫氨基酸的含量",
+      "B": "多肽链中的肽键",
+      "C": "支链氨基酸的含量",
+      "D": "芳香族氨基酸的含量",
+      "E": "必需氨基酸的含量"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "蛋白质紫外吸收"
+    ],
+    "explanations": {
+      "A": "错误，半胱氨酸、甲硫氨酸不含共轭苯环，在280 nm无强吸收。",
+      "B": "错误，肽键在210～220 nm远紫外区吸收，不是280 nm特征吸收峰。",
+      "C": "错误，支链氨基酸（亮、异亮、缬）不含苯环，无280 nm紫外吸收。",
+      "D": "正确。蛋白质中的「芳香族氨基酸」（主要是色氨酸、酪氨酸）侧链带有含共轭双键的苯环/吲哚环，使蛋白质溶液在「280 nm」处出现最大紫外吸收峰！（对比：核酸的最大紫外吸收峰在260 nm）。",
+      "E": "错误，多数必需氨基酸不含芳香环。"
+    }
+  },
+  {
+    "id": "A33",
+    "type": "A",
+    "num": "33",
+    "q": "在各种蛋白质中含量相近的元素是",
+    "options": {
+      "A": "碳",
+      "B": "氢",
+      "C": "氧",
+      "D": "氮",
+      "E": "硫"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "蛋白质元素组成",
+      "凯氏定氮"
+    ],
+    "explanations": {
+      "A": "错误，不同蛋白质碳含量波动相对较大，不作定量换算基准。",
+      "B": "错误，氢含量不作为凯氏定氮定量基准。",
+      "C": "错误，氧含量在各蛋白质间有一定差异。",
+      "D": "正确！各种蛋白质中「氮（N）」的含量惊人地恒定，平均约为 **16%**！因此测出样品含氮量乘以 `100/16 = 6.25`，就能换算出蛋白质含量（凯氏定氮法原理）！",
+      "E": "错误，只有含硫氨基酸（Cys、Met）含硫，各蛋白硫含量差异极大。"
+    }
+  },
+  {
+    "id": "A34",
+    "type": "A",
+    "num": "34",
+    "q": "▲蛋白质合成后经化学修饰的氨基酸是",
+    "options": {
+      "A": "半胱氨酸",
+      "B": "羟脯氨酸",
+      "C": "甲硫氨酸",
+      "D": "丝氨酸",
+      "E": "酪氨酸"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "修饰氨基酸",
+      "羟脯氨酸"
+    ],
+    "explanations": {
+      "A": "错误，半胱氨酸是20种直接编码的基本氨基酸。",
+      "B": "正确。羟脯氨酸（和羟赖氨酸）没有遗传密码，是脯氨酸编进胶原蛋白后再经羟化酶化学修饰生成的。",
+      "C": "错误，甲硫氨酸是20种直接编码的基本氨基酸。",
+      "D": "错误，丝氨酸是20种直接编码的基本氨基酸。",
+      "E": "错误，酪氨酸是20种直接编码的基本氨基酸。"
+    }
+  },
+  {
+    "id": "A35",
+    "type": "A",
+    "num": "35",
+    "q": "关于蛋白质亚基的描述正确的是",
+    "options": {
+      "A": "一条多肽链卷曲呈螺旋结构",
+      "B": "每个亚基都有各自的三级结构",
+      "C": "两条以上多肽链与辅基结合成蛋白质",
+      "D": "两条以上多肽链卷曲成二级结构",
+      "E": "单独的亚基有生物学功能"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "亚基",
+      "四级结构"
+    ],
+    "explanations": {
+      "A": "错误，这只是二级结构（α-螺旋）的描述。",
+      "B": "正确。寡聚蛋白质中的每一条独立多肽链叫一个「亚基」，每个亚基都具备自己完整独立的一、二、三级结构！",
+      "C": "错误，并非所有含亚基的寡聚蛋白都必须有辅基。",
+      "D": "错误，二级结构是局部主链构象，不是亚基定义。",
+      "E": "错误，单独存在的亚基一般「没有」完整生物学活性，必须聚合成四级结构才有功能。"
+    }
+  },
+  {
+    "id": "A36",
+    "type": "A",
+    "num": "36",
+    "q": "下列分子中，属于分子伴侣的是",
+    "options": {
+      "A": "DNA结合蛋白",
+      "B": "载脂蛋白",
+      "C": "P物质",
+      "D": "热休克蛋白70",
+      "E": "谷胱甘肽"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "分子伴侣",
+      "热休克蛋白"
+    ],
+    "explanations": {
+      "A": "错误，DNA结合蛋白参与基因复制或转录调控，不是辅助蛋白折叠的分子伴侣。",
+      "B": "错误，载脂蛋白负责在血液中运输脂质。",
+      "C": "错误，P物质是一种神经肽（痛觉传递）。",
+      "D": "正确。分子伴侣专门帮助新生多肽链正确折叠、防止乱粘结块，最经典的代表就是「热休克蛋白家族（HSP70、HSP60/伴侣蛋白等）」！",
+      "E": "错误，谷胱甘肽（GSH）是体内重要抗氧化还原三肽。"
+    }
+  },
+  {
+    "id": "A37",
+    "type": "A",
+    "num": "37",
+    "q": "★下列有关谷胱甘肽的叙述正确的是",
+    "options": {
+      "A": "谷胱甘肽中含有谷氨酸、胱氨酸和甘氨酸",
+      "B": "谷胱甘肽中谷氨酸的α-羧基是游离的",
+      "C": "谷胱甘肽是体内重要的氧化剂",
+      "D": "谷胱甘肽C端羧基是主要的功能基团",
+      "E": "谷胱甘肽所含的肽键均为α-肽键"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "谷胱甘肽",
+      "生物活性肽"
+    ],
+    "explanations": {
+      "A": "错误，高频文字陷阱！还原型谷胱甘肽含的是「半胱氨酸」（不是胱氨酸！两个半胱氨酸氧化成二硫键才叫胱氨酸）。",
+      "B": "正确！谷胱甘肽（γ-谷氨酰-半胱氨酰-甘氨酸）很特殊：第一个谷氨酸是用侧链「γ-羧基」去和半胱氨酸连成肽键的，所以它自己的「α-羧基」是自由游离的！",
+      "C": "错误，谷胱甘肽（GSH）是体内最重要的「还原剂/抗氧化剂」，保护细胞免受氧化损伤。",
+      "D": "错误，谷胱甘肽最核心的功能基团是半胱氨酸上的「巯基（-SH）」。",
+      "E": "错误，第一个肽键是γ-肽键，第二个才是α-肽键，并非均为α-肽键。"
+    }
+  },
+  {
+    "id": "A38",
+    "type": "A",
+    "num": "38",
+    "q": "胰岛素分子A链与B链的交联是靠",
+    "options": {
+      "A": "氢键",
+      "B": "二硫键",
+      "C": "离子键",
+      "D": "疏水作用",
+      "E": "范德瓦耳斯力"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "胰岛素结构",
+      "二硫键"
+    ],
+    "explanations": {
+      "A": "错误，A链与B链之间的共价交联不是靠氢键。",
+      "B": "正确。人胰岛素由A链（21肽）和B链（30肽）组成，共有3对二硫键：A链内1对，A链和B链之间靠「2对链间二硫键」共价交联（注：因为由同一条胰岛素原切出且靠共价二硫键连接，所以胰岛素A/B链不算四级结构亚基！）。",
+      "C": "错误，不是靠离子键交联。",
+      "D": "错误，不是靠疏水作用交联。",
+      "E": "错误，不是靠范德瓦耳斯力交联。"
+    }
+  },
+  {
+    "id": "A39",
+    "type": "A",
+    "num": "39",
+    "q": "▲不直接参与维系蛋白质三级结构的作用力是",
+    "options": {
+      "A": "氢键",
+      "B": "二硫键",
+      "C": "肽键",
+      "D": "疏水作用",
+      "E": "离子键"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "蛋白质三级结构作用力"
+    ],
+    "explanations": {
+      "A": "错误（参与），氢键参与维系二级和三级结构。",
+      "B": "错误（参与），链内二硫键可稳定部分蛋白的三级结构。",
+      "C": "正确（不直接参与）。「肽键」是维系蛋白质「一级结构」的共价键，维系三级结构的是疏水作用、离子键、氢键、范德瓦耳斯力（及部分二硫键）。",
+      "D": "错误（参与），疏水作用是维系三级结构最主要的作用力。",
+      "E": "错误（参与），离子键（盐键）参与维系三级结构。"
+    }
+  },
+  {
+    "id": "A40",
+    "type": "A",
+    "num": "40",
+    "q": "下列关于蛋白质沉淀、变性和凝固关系的叙述正确的是",
+    "options": {
+      "A": "凝固的蛋白质一定变性",
+      "B": "去除变性条件后，变性蛋白质一定能恢复天然活性",
+      "C": "变性的蛋白质一定会沉淀",
+      "D": "沉淀的蛋白质一定是变性蛋白",
+      "E": "变性蛋白一定要凝固"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "沉淀、变性与凝固关系"
+    ],
+    "explanations": {
+      "A": "正确！必背口诀（你笔记里也标了星号！）：「凝固是变性进一步发展的不可逆结果——变性蛋白不一定凝固，凝固蛋白一定变性！」",
+      "B": "错误，只有轻度可逆变性（如尿素处理RNase）才可能复性，重度变性/凝固绝对不可逆。",
+      "C": "错误，在远离等电点的强酸/强碱中，变性蛋白可因带同种电荷而不沉淀。",
+      "D": "错误，盐析沉淀下来的蛋白质就没有变性。",
+      "E": "错误，轻度变性或远离等电点的变性蛋白不会凝固。"
+    }
+  },
+  {
+    "id": "A41",
+    "type": "A",
+    "num": "41",
+    "q": "下列疾病中属于分子病的是",
+    "options": {
+      "A": "疯牛病",
+      "B": "帕金森病",
+      "C": "阿尔茨海默病",
+      "D": "镰状细胞性贫血",
+      "E": "亨廷顿舞蹈症"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "分子病与构象病区分"
+    ],
+    "explanations": {
+      "A": "错误，疯牛病（朊病毒病）一级结构不变、空间折叠错乱，属于「蛋白质构象病」。",
+      "B": "错误，帕金森病属于蛋白质构象病（α-突触核蛋白异常折叠聚集）。",
+      "C": "错误，阿尔茨海默病属于蛋白质构象病（β-淀粉样蛋白聚集）。",
+      "D": "正确！区分「分子病」vs「构象病」：分子病是基因突变导致蛋白质「一级结构（氨基酸序列）」改变（最典型代表：镰状细胞性贫血）；构象病是一级结构不变但「空间折叠」出错（A、B、C、E）！",
+      "E": "错误，亨廷顿舞蹈症在教材中常归入蛋白质错误折叠/构象病（见下一题A42）。"
+    }
+  },
+  {
+    "id": "A42",
+    "type": "A",
+    "num": "42",
+    "q": "由蛋白质折叠错误而引起的疾病是",
+    "options": {
+      "A": "疯牛病",
+      "B": "帕金森病",
+      "C": "阿尔茨海默病",
+      "D": "亨廷顿舞蹈症",
+      "E": "以上均是"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "蛋白质构象病"
+    ],
+    "explanations": {
+      "A": "片面，疯牛病是典型蛋白质构象病。",
+      "B": "片面，帕金森病属于蛋白质构象病。",
+      "C": "片面，阿尔茨海默病属于蛋白质构象病。",
+      "D": "片面，亨廷顿舞蹈症属于蛋白质错误折叠聚集引起的神经退行性疾病。",
+      "E": "正确。疯牛病、帕金森病、阿尔茨海默病、亨廷顿舞蹈症均为教材列举的经典蛋白质构象病（折叠病）！"
+    }
+  },
+  {
+    "id": "A43",
+    "type": "A",
+    "num": "43",
+    "q": "测定100g生物样品中含氮量是2g，该样品中蛋白质含量大约为",
+    "options": {
+      "A": "1g",
+      "B": "2g",
+      "C": "20g",
+      "D": "6.25g",
+      "E": "12.5g"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "凯氏定氮法计算"
+    ],
+    "explanations": {
+      "A": "错误，蛋白质含量一定大于含氮量。",
+      "B": "错误，2g只是含氮量，不是蛋白质含量。",
+      "C": "错误，计算错误（2 × 6.25 = 12.5，不是20）。",
+      "D": "错误，6.25g是含氮1g对应的蛋白质含量，忘了乘以2。",
+      "E": "正确！送分公式：蛋白质含量 = 含氮量 × 6.25 = 2g × 6.25 = 12.5g！"
+    }
+  },
+  {
+    "id": "A44",
+    "type": "A",
+    "num": "44",
+    "q": "某蛋白质的等电点为5.5，在pH 8.6的条件下进行电泳，它的泳动方向是",
+    "options": {
+      "A": "原点不动",
+      "B": "向正极移动",
+      "C": "向负极移动",
+      "D": "向下移动",
+      "E": "无法预测"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "等电点",
+      "电泳方向"
+    ],
+    "explanations": {
+      "A": "错误，只有pH = pI（5.5）时才原地不动。",
+      "B": "正确！「酸正碱负」：pH 8.6 > pI 5.5（偏碱），蛋白质带「负电荷」，异性相吸向「正极」移动！",
+      "C": "错误，pH < pI（带正电）时才向负极移动。",
+      "D": "错误，电泳方向按正负极判断。",
+      "E": "错误，已知pI和pH可确定移动方向。"
+    }
+  },
+  {
+    "id": "A45",
+    "type": "A",
+    "num": "45",
+    "q": "肌红蛋白和血红蛋白二级结构的主要形式是",
+    "options": {
+      "A": "β折叠",
+      "B": "α螺旋",
+      "C": "β转角",
+      "D": "锌指结构",
+      "E": "α折叠"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "肌红蛋白与血红蛋白结构"
+    ],
+    "explanations": {
+      "A": "错误，肌红蛋白和血红蛋白分子中几乎不含β-折叠。",
+      "B": "正确。肌红蛋白和血红蛋白珠蛋白亚基大约75%～80%的肽链都盘绕成8段「α-螺旋」（A～H段），中间围出一个疏水口袋装血红素！",
+      "C": "错误，β-转角只占螺旋之间极少数的拐角部位。",
+      "D": "错误，锌指结构是DNA结合转录因子的模体。",
+      "E": "错误，不存在常规“α折叠”构象。"
+    }
+  },
+  {
+    "id": "A46",
+    "type": "A",
+    "num": "46",
+    "q": "在血红蛋白和肌红蛋白中，与氧发生结合的是",
+    "options": {
+      "A": "血红素辅基中的铁离子",
+      "B": "血红素辅基中的氮原子",
+      "C": "珠蛋白中组氨酸（His）残基",
+      "D": "珠蛋白中赖氨酸残基",
+      "E": "珠蛋白中亮氨酸残基"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "血红素",
+      "氧合机制"
+    ],
+    "explanations": {
+      "A": "正确。血红素中心的「二价铁离子（Fe²⁺）」共有6个配位键：4个连卟啉环氮原子，1个连珠蛋白近端组氨酸，第6个空位专门用来可逆结合「O₂」！",
+      "B": "错误，卟啉环上的4个氮原子是用来固定中心Fe²⁺的，不直接结合O₂。",
+      "C": "错误，近端组氨酸结合Fe²⁺，远端组氨酸防止CO过强结合和保护Fe²⁺不被氧化，不直接与O₂配位。",
+      "D": "错误，赖氨酸残基不结合氧气。",
+      "E": "错误，亮氨酸残基参与疏水口袋构成，不结合氧气。"
+    }
+  },
+  {
+    "id": "A47",
+    "type": "A",
+    "num": "47",
+    "q": "CO₂与血红蛋白的结合导致",
+    "options": {
+      "A": "血红蛋白与氧的亲和力降低，氧解离曲线右移",
+      "B": "血红蛋白与氧的亲和力降低，氧解离曲线左移",
+      "C": "血红蛋白与氧的亲和力增强，氧解离曲线右移",
+      "D": "血红蛋白与氧的亲和力增强，氧解离曲线左移",
+      "E": "不改变血红蛋白与氧的亲和力，氧解离曲线不发生移动"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "波尔效应",
+      "氧解离曲线"
+    ],
+    "explanations": {
+      "A": "正确！这就是著名的「波尔效应（Bohr effect）」：代谢旺盛的外周组织产生大量CO₂和H⁺，它们结合血红蛋白稳定去氧T态，使血红蛋白与O₂亲和力「降低」、氧解离曲线「右移」，正好把O₂痛快地卸给缺氧的组织！",
+      "B": "错误，亲和力降低对应曲线「右移」（需要更高氧分压才能达到一半饱和），左移表示亲和力升高。",
+      "C": "错误，CO₂使亲和力降低而非增强。",
+      "D": "错误，亲和力降低且右移，正好相反。",
+      "E": "错误，CO₂和H⁺是血红蛋白重要的负性别构效应剂。"
+    }
+  },
+  {
+    "id": "A48",
+    "type": "A",
+    "num": "48",
+    "q": "镰状细胞贫血是由于",
+    "options": {
+      "A": "编码血红蛋白β链的基因发生点突变",
+      "B": "编码血红蛋白α链的基因发生点突变",
+      "C": "感染寄生虫",
+      "D": "感染细菌",
+      "E": "感染病毒"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "镰状细胞贫血"
+    ],
+    "explanations": {
+      "A": "正确。编码血红蛋白「β链」的基因第6位密码子发生单碱基点突变（GAG→GTG），使第6位谷氨酸变为缬氨酸。",
+      "B": "错误，突变发生在β链基因，不是α链基因。",
+      "C": "错误，镰状细胞贫血是遗传性分子病，不是寄生虫感染（相反，杂合携带者对疟疾寄生虫还有一定抵抗力！）。",
+      "D": "错误，与细菌感染无关。",
+      "E": "错误，与病毒感染无关。"
+    }
+  },
+  {
+    "id": "A49",
+    "type": "A",
+    "num": "49",
+    "q": "关于血红蛋白的别构效应叙述正确的是",
+    "options": {
+      "A": "只限于人类",
+      "B": "为了保持Fe²⁺的状态",
+      "C": "为了减少向组织输送氧气",
+      "D": "为了最大限度地向组织输送氧气",
+      "E": "为了减少氧的消耗"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "血红蛋白别构效应"
+    ],
+    "explanations": {
+      "A": "错误，几乎所有脊椎动物的四聚体血红蛋白都具有正协同别构效应。",
+      "B": "错误，保持Fe²⁺不被氧化靠的是血红素疏水口袋和远端组氨酸。",
+      "C": "错误，别构效应的生理意义是「增加」而不是减少向组织释氧。",
+      "D": "正确。正协同效应（S型曲线）让血红蛋白在肺泡高氧区能迅速「吃饱」氧气，一到组织低氧区又迅速「松手卸货」，从而最大限度地向组织高效输送氧气！",
+      "E": "错误，与减少氧消耗无关。"
+    }
+  },
+  {
+    "id": "A50",
+    "type": "A",
+    "num": "50",
+    "q": "模体是指",
+    "options": {
+      "A": "多肽的基本功能和三级结构单元",
+      "B": "多肽链中所有氨基酸的三维排列",
+      "C": "多肽链区域的规则折叠",
+      "D": "由相邻的二级结构单元紧密组合形成的超二级结构",
+      "E": "多肽链局部主链的空间结构"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "模体",
+      "超二级结构"
+    ],
+    "explanations": {
+      "A": "错误，这是「结构域（domain）」的定义（三级结构的局部功能区）。",
+      "B": "错误，这是「三级结构」的定义。",
+      "C": "错误，表述过于宽泛，未点出相邻二级结构单元组合。",
+      "D": "正确。模体（motif）是指具有特定功能的「超二级结构」（如锌指结构、亮氨酸拉链、αα、βαβ、ββ），由相邻的几个二级结构单元在空间上紧密组合而成。",
+      "E": "错误，这是「二级结构」的定义。"
+    }
+  },
+  {
+    "id": "A51",
+    "type": "A",
+    "num": "51",
+    "q": "下列氨基酸中哪一个可以甲基化",
+    "options": {
+      "A": "缬氨酸",
+      "B": "赖氨酸",
+      "C": "酪氨酸",
+      "D": "半胱氨酸",
+      "E": "谷氨酰胺"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "翻译后修饰",
+      "甲基化"
+    ],
+    "explanations": {
+      "A": "错误，缬氨酸是非极性支链氨基酸，侧链无活性修饰基团。",
+      "B": "正确！表观遗传里大名鼎鼎的「组蛋白甲基化」（和乙酰化）主要就发生在「赖氨酸（Lys）」（以及精氨酸）的侧链氨基上！",
+      "C": "错误，酪氨酸主要发生「磷酸化」修饰。",
+      "D": "错误，半胱氨酸主要形成二硫键或发生棕榈酰化/亚硝基化。",
+      "E": "错误，谷氨酰胺不作为经典蛋白质甲基化位点。"
+    }
+  },
+  {
+    "id": "A52",
+    "type": "A",
+    "num": "52",
+    "q": "氨基酸的等电点定义为",
+    "options": {
+      "A": "分子呈电中性时溶液的pH",
+      "B": "羧基不发生电离时溶液的pH",
+      "C": "氨基不发生电离时溶液的pH",
+      "D": "最大电泳迁移率时溶液的pH",
+      "E": "成为非兼性离子时溶液的pH"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "等电点定义"
+    ],
+    "explanations": {
+      "A": "正确。当氨基酸解离成阳离子和阴离子的趋势相等、成为电中性的兼性离子时，此时溶液的pH值就是该氨基酸的等电点（pI）。",
+      "B": "错误，等电点时α-羧基是电离带负电（-COO⁻）、α-氨基带正电（-NH₃⁺），正负抵消呈电中性。",
+      "C": "错误，等电点时氨基和羧基均已电离，只是电荷恰好抵消。",
+      "D": "错误，等电点时净电荷为零，电泳迁移率为「零」（最小而非最大）。",
+      "E": "错误，等电点时恰好成为「兼性离子」。"
+    }
+  },
+  {
+    "id": "A53",
+    "type": "A",
+    "num": "53",
+    "q": "下列哪一对氨基酸的最大紫外吸收波长在280nm",
+    "options": {
+      "A": "苏氨酸和组氨酸",
+      "B": "色氨酸和酪氨酸",
+      "C": "半胱氨酸和天冬氨酸",
+      "D": "苯丙氨酸和脯氨酸",
+      "E": "苯丙氨酸和酪氨酸"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "紫外吸收",
+      "芳香族氨基酸"
+    ],
+    "explanations": {
+      "A": "错误，苏氨酸无芳香环。",
+      "B": "正确！虽然芳香族氨基酸有3个（色、酪、苯丙），但苯丙氨酸的吸收峰在257 nm且很弱；真正决定蛋白质在「280 nm」最大紫外吸收峰的是「色氨酸（Trp）」和「酪氨酸（Tyr）」！",
+      "C": "错误，两者均非芳香族氨基酸。",
+      "D": "错误，脯氨酸不是芳香族氨基酸。",
+      "E": "错误，苯丙氨酸最大吸收在257 nm，不是280 nm。"
+    }
+  },
+  {
+    "id": "A54",
+    "type": "A",
+    "num": "54",
+    "q": "下列哪一种氨基酸可以被磷酸化",
+    "options": {
+      "A": "缬氨酸",
+      "B": "赖氨酸",
+      "C": "酪氨酸",
+      "D": "半胱氨酸",
+      "E": "谷氨酰胺"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "翻译后修饰",
+      "磷酸化"
+    ],
+    "explanations": {
+      "A": "错误，缬氨酸不含羟基（-OH），不能被磷酸化。",
+      "B": "错误，赖氨酸主要被甲基化、乙酰化或泛素化。",
+      "C": "正确！必背口诀「丝苏酪，有羟基，磷酸化」：人体蛋白质中能被蛋白激酶磷酸化的3种经典氨基酸就是带羟基的「丝氨酸（Ser）、苏氨酸（Thr）、酪氨酸（Tyr）」！",
+      "D": "错误，半胱氨酸含巯基（-SH），不是常规磷酸化位点。",
+      "E": "错误，谷氨酰胺不含羟基，不被磷酸化。"
+    }
+  },
+  {
+    "id": "A55",
+    "type": "A",
+    "num": "55",
+    "q": "由遗传密码编码的组成人体蛋白质的基本氨基酸有多少种",
+    "options": {
+      "A": "3",
+      "B": "18",
+      "C": "20",
+      "D": "100",
+      "E": "一个无限数"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "基本氨基酸"
+    ],
+    "explanations": {
+      "A": "错误，3是一个密码子包含的碱基数。",
+      "B": "错误，标准基本氨基酸是20种，不是18种。",
+      "C": "正确。组成人体蛋白质、直接由遗传密码编码的基本氨基酸共「20种」（均为L-α-氨基酸，甘氨酸无手性碳除外）。",
+      "D": "错误，自然界游离氨基酸虽有几百种，但直接编码合成人体蛋白的基本氨基酸只有20种。",
+      "E": "错误，数目是固定的20种。"
+    }
+  },
+  {
+    "id": "A2_1",
+    "type": "A",
+    "num": "A2-1",
+    "q": "已知某混合物存在A、B两种分子量相等的蛋白质，A的pI为6.0，B的pI为7.4，用电泳的方法进行分离，如果电泳液的pH为8.6，则",
+    "options": {
+      "A": "蛋白质A和蛋白质B都向负极移动，A移动的速度快",
+      "B": "蛋白质A和蛋白质B都向正极移动，A移动的速度快",
+      "C": "蛋白质A和蛋白质B都向正极移动，B移动的速度快",
+      "D": "蛋白质A向负极移动，B向正极移动",
+      "E": "蛋白质A向正极移动，B向负极移动"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "电泳方向与速度",
+      "等电点"
+    ],
+    "explanations": {
+      "A": "错误，pH 8.6 大于 A(6.0) 和 B(7.4)，两者均带负电，都向「正极」移动。",
+      "B": "正确！两步秒算：①方向：pH 8.6 都大于6.0和7.4→都带负电→都向正极跑；②速度：pH 8.6离A的等电点6.0更远（差2.6 > 差1.2），所以A带的负电荷更多、被正极吸得更猛，A跑得更快！",
+      "C": "错误，B的pI更接近8.6，带负电较少，跑得比A慢。",
+      "D": "错误，A不带正电，不会向负极移动。",
+      "E": "错误，B也带负电，不会向负极移动。"
+    }
+  },
+  {
+    "id": "A2_2",
+    "type": "A",
+    "num": "A2-2",
+    "q": "一个特殊的点突变导致突变蛋白片段的α螺旋结构的破坏。突变蛋白的一级结构最有可能的变化是",
+    "options": {
+      "A": "谷氨酸突变为天冬氨酸",
+      "B": "赖氨酸突变为精氨酸",
+      "C": "丝氨酸突变为脯氨酸",
+      "D": "缬氨酸突变为丙氨酸",
+      "E": "丝氨酸突变为苏氨酸"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "α-螺旋破坏者",
+      "脯氨酸"
+    ],
+    "explanations": {
+      "A": "错误，谷氨酸和天冬氨酸都是酸性氨基酸，性质相近，不易单独破坏α-螺旋。",
+      "B": "错误，赖氨酸和精氨酸都是碱性氨基酸，属于保守替换。",
+      "C": "正确！看到「α-螺旋破坏」无脑找「脯氨酸（Pro）」！脯氨酸是亚氨基酸，既不能旋转又缺少形成链内氢键的氨基氢，一出现就把α-螺旋直接掰断！",
+      "D": "错误，丙氨酸反而是最容易形成稳定α-螺旋的氨基酸之一。",
+      "E": "错误，丝氨酸和苏氨酸都是含羟基极性中性氨基酸，保守替换。"
+    }
+  },
+  {
+    "id": "A2_3",
+    "type": "A",
+    "num": "A2-3",
+    "q": "患者，80岁，表现出智力严重下降，明显的情绪行为改变，逐渐失去方向感和记忆力，否认痴呆家族史，初步诊断为阿尔茨海默病。下列哪一项最好地描述了阿尔茨海默病",
+    "options": {
+      "A": "与β-淀粉样蛋白有关，β-淀粉样蛋白是一种氨基酸序列改变的异常蛋白",
+      "B": "是由随机构象的变性蛋白质的积累引起的",
+      "C": "与淀粉样前体蛋白的积累有关",
+      "D": "与神经毒性淀粉样蛋白β肽聚集体的沉积有关",
+      "E": "是一种不受个体遗传学影响的环境引起的疾病"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "阿尔茨海默病",
+      "蛋白质构象病"
+    ],
+    "explanations": {
+      "A": "错误，散发性阿尔茨海默病中Aβ（β-淀粉样蛋白）的一级氨基酸序列并没有突变改变，而是折叠聚集异常。",
+      "B": "错误，淀粉样斑块是高度有序的「β-折叠纤维」聚集体，不是杂乱随机构象。",
+      "C": "错误，致病的是APP被异常酶切后产生的「Aβ短肽（β-淀粉样肽）」错误折叠沉积，而非完整APP本身单纯堆积。",
+      "D": "正确。阿尔茨海默病脑内特征性病理改变是具有神经毒性的「β-淀粉样蛋白（Aβ）肽聚集体」（老年斑）沉积及Tau蛋白神经纤维缠结。",
+      "E": "错误，遗传因素（如APOE ε4等位基因、APP/PSEN1突变）显著影响发病风险。"
+    }
+  },
+  {
+    "id": "A2_4",
+    "type": "A",
+    "num": "A2-4",
+    "q": "一名病理学家在对一名死于克-雅病（Creutzfeldt-Jakob病）患者的大脑进行尸检时，意外割伤了自己。病理学家非常担心他的健康，主要是由于下列哪种物质有进入他的血液循环的可能性",
+    "options": {
+      "A": "病毒",
+      "B": "蛋白",
+      "C": "脂质",
+      "D": "细菌",
+      "E": "多核苷酸"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "朊病毒",
+      "蛋白质构象病"
+    ],
+    "explanations": {
+      "A": "错误，克-雅病的病原体虽然俗称“朊病毒”，但它「不含任何核酸」，不是真正的病毒！",
+      "B": "正确！克-雅病和疯牛病的致病因子是异常折叠的「朊蛋白（PrPˢᶜ）」，它本质上就是一种具传染性的「蛋白质」，进入人体后会像推多米诺骨牌一样把正常PrPᶜ全诱导成异常β-折叠！",
+      "C": "错误，致病因子不是脂质。",
+      "D": "错误，克-雅病不是细菌感染。",
+      "E": "错误，朊蛋白不含DNA或RNA多核苷酸。"
+    }
+  },
+  {
+    "id": "A2_5",
+    "type": "A",
+    "num": "A2-5",
+    "q": "患儿，7岁，非洲裔，因剧烈腹痛入院。血常规检查显示贫血，血涂片可见大量镰刀状红细胞（镰状细胞贫血）。引发这种疾病的分子事件是下列哪一种",
+    "options": {
+      "A": "血红蛋白分子的四级结构被破坏",
+      "B": "血红蛋白与氧的结合增加",
+      "C": "血红蛋白中离子键作用的增加，稳定了“T”态",
+      "D": "去氧血红蛋白分子之间疏水作用的增加",
+      "E": "血红蛋白二级结构改变，导致失去α螺旋"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "镰状细胞贫血发病机制"
+    ],
+    "explanations": {
+      "A": "错误，HbS仍保留α₂β₂四级结构，问题是多个去氧HbS分子之间互相粘连成丝。",
+      "B": "错误，HbS与氧的结合能力是下降的，不是增加。",
+      "C": "错误，核心驱动力是疏水缬氨酸引起的「疏水作用」，不是离子键。",
+      "D": "正确！β链第6位亲水谷氨酸变成疏水缬氨酸后，在「去氧状态」下暴露出疏水粘性斑块，导致相邻去氧HbS分子之间「疏水作用增强」并聚合成僵硬长纤维，把红细胞撑成镰刀状！",
+      "E": "错误，HbS的α-螺旋二级结构并未消失。"
+    }
+  },
+  {
+    "id": "A2_6",
+    "type": "A",
+    "num": "A2-6",
+    "q": "下列关于蛋白质结构的叙述哪一个是正确的",
+    "options": {
+      "A": "由一条多肽链组成的蛋白质具有四级结构，并通过共价键稳定",
+      "B": "连接蛋白质中氨基酸的肽键通常出现在顺式构型中",
+      "C": "二硫键的形成需要氨基酸序列中相邻的半胱氨酸残基参与",
+      "D": "蛋白质变性会导致二级结构单元不可逆损伤，如α螺旋",
+      "E": "蛋白质折叠的主要驱动力是疏水作用"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "蛋白质结构综合"
+    ],
+    "explanations": {
+      "A": "错误，单条多肽链最多只有三级结构，没有四级结构；且四级结构靠非共价键稳定。",
+      "B": "错误，绝大多数肽键为减少空间位阻呈「反式（trans）」构型（仅脯氨酸前偶尔出现顺式）。",
+      "C": "错误，形成二硫键的两个半胱氨酸在一级序列上通常隔得很远，是折叠后在空间上才靠近的。",
+      "D": "错误，轻度变性可以是可逆的（可复性），并非一定不可逆。",
+      "E": "正确。疏水基团躲避水环境向内部聚集的「疏水作用」是驱动球状蛋白折叠成稳定三级结构的最主要动力！"
+    }
+  },
+  {
+    "id": "A2_7",
+    "type": "A",
+    "num": "A2-7",
+    "q": "导致疯牛病的分子事件是下列哪一项",
+    "options": {
+      "A": "基因表达改变",
+      "B": "大脑感染病毒",
+      "C": "病畜脑内蛋白质被水解",
+      "D": "病畜脑内蛋白质的二、三级结构发生改变",
+      "E": "病畜核膜的损伤"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "疯牛病",
+      "蛋白质构象病"
+    ],
+    "explanations": {
+      "A": "错误，PrP基因本身未突变也非转录表达异常。",
+      "B": "错误，朊蛋白不是真正含核酸的病毒。",
+      "C": "错误，相反，异常PrPˢᶜ极难被蛋白酶水解，因此才在脑内沉积形成空泡和淀粉样斑块。",
+      "D": "正确。疯牛病的本质是正常PrPᶜ的「二、三级空间结构发生改变」（α-螺旋转为β-折叠），一级结构保持不变。",
+      "E": "错误，并非核膜损伤所致。"
+    }
+  },
+  {
+    "id": "A2_8",
+    "type": "A",
+    "num": "A2-8",
+    "q": "质子泵抑制剂奥美拉唑是临床上治疗胃食管反流病的常用药物。奥美拉唑在酸性环境中活化后含有一个活性基团，能与胃质子泵（H⁺/K⁺-ATP酶）上的巯基结合而不可逆抑制胃酸分泌。其作用机制是",
+    "options": {
+      "A": "减少肠道质子泵上现有的巯基",
+      "B": "与胃质子泵上的甲硫氨酸形成二硫键",
+      "C": "与胃质子泵上的半胱氨酸形成二硫键",
+      "D": "减少胃质子泵上现有的巯基",
+      "E": "与肠道质子泵上的半胱氨酸形成二硫键"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "含硫氨基酸",
+      "半胱氨酸",
+      "二硫键"
+    ],
+    "explanations": {
+      "A": "错误，奥美拉唑作用于胃壁细胞质子泵，不是肠道。",
+      "B": "错误，甲硫氨酸的硫原子夹在甲基中间（硫醚），「没有游离巯基」，不能形成二硫键！",
+      "C": "正确！20种氨基酸里唯一带「游离巯基（-SH）」且能形成「二硫键（-S-S-）」的就是「半胱氨酸（Cys）」！奥美拉唑与胃质子泵上的半胱氨酸残基共价形成二硫键从而强效抑酸！",
+      "D": "错误，不是简单“减少现有巯基”，而是共价形成二硫键失活酶。",
+      "E": "错误，靶点是胃壁细胞的质子泵，不是肠道。"
+    }
+  },
+  {
+    "id": "A2_9",
+    "type": "A",
+    "num": "A2-9",
+    "q": "患者为青年黑色人种男性，因全身剧痛急诊入院，贫血，镜下可见大量新月形、香肠形等异形红细胞，未见正常双凹圆盘状红细胞。红细胞形状变化的潜在原因是",
+    "options": {
+      "A": "氧合状态下，血红蛋白分子亚基间离子键增强",
+      "B": "去氧状态下，血红蛋白分子亚基间离子键增强",
+      "C": "氧合状态下，血红蛋白分子亚基间疏水作用增强",
+      "D": "去氧状态下，血红蛋白分子亚基间疏水作用增强",
+      "E": "氧合状态下，血红蛋白分子亚基间磷酸化作用增强"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "镰状细胞贫血"
+    ],
+    "explanations": {
+      "A": "错误，氧合状态下HbS溶解度较高，且不是离子键导致聚集。",
+      "B": "错误，聚集的驱动力是疏水缬氨酸引起的「疏水作用」，不是离子键。",
+      "C": "错误，是在「去氧状态（T态）」下才暴露疏水口袋导致聚集，不是氧合状态。",
+      "D": "正确。缺氧/去氧状态下，HbSβ链第6位疏水缬氨酸与相邻去氧HbS分子的疏水口袋结合，「疏水作用增强」聚集成丝，导致红细胞镰变堵塞微血管引发剧痛！",
+      "E": "错误，与磷酸化无关。"
+    }
+  },
+  {
+    "id": "A2_10",
+    "type": "A",
+    "num": "A2-10",
+    "q": "血红蛋白从T（紧张）态到R（松弛）态的构象变化是因为",
+    "options": {
+      "A": "氧与血红素的结合",
+      "B": "近端组氨酸向血红素的移动",
+      "C": "含有近端组氨酸的F-螺旋发生移动",
+      "D": "各个亚基之间重新形成组合",
+      "E": "各个亚基之间的相互作用被加强"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "血红蛋白别构效应",
+      "T态与R态"
+    ],
+    "explanations": {
+      "A": "正确！最初的“第一推手”就是「O₂与血红素Fe²⁺的结合」：O₂一结合，Fe²⁺半径缩小被拉进卟啉环平面，顺势拽动近端组氨酸和F-螺旋，拉断亚基间的盐键，使整个四聚体从紧绷的T态转为松弛高亲和的R态！",
+      "B": "错误，这是O₂结合血红素之后引发的次级机械连锁动作。",
+      "C": "错误，这是O₂结合后的后续传导步骤。",
+      "D": "错误，亚基间的相对转动重排是构象变化的结果而非起始原因。",
+      "E": "错误，从T态到R态是亚基间盐键「断裂」松弛，不是相互作用加强。"
+    }
+  },
+  {
+    "id": "A2_11",
+    "type": "A",
+    "num": "A2-11",
+    "q": "某寡肽的氨基酸序列如下：缬氨酸-半胱氨酸-谷氨酸-丝氨酸-天冬氨酸-精氨酸-半胱氨酸（共7个残基，原书误写为六个）。下列关于这个寡肽的叙述，哪一个是正确的",
+    "options": {
+      "A": "该寡肽含有天冬酰胺",
+      "B": "该寡肽含有一个亚氨基的侧链",
+      "C": "该寡肽含有一个可以磷酸化的侧链",
+      "D": "该寡肽内部不能形成二硫键",
+      "E": "在pH 5的溶液中电泳，该寡肽会朝着负极移动"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "氨基酸侧链性质综合"
+    ],
+    "explanations": {
+      "A": "错误，序列里是「天冬氨酸（Asp）」，不是天冬酰胺（Asn）。",
+      "B": "错误，含亚氨基的是脯氨酸，该序列里没有脯氨酸。",
+      "C": "正确！序列里含有「丝氨酸（Ser）」，它侧链带羟基（-OH），正好可以被蛋白激酶磷酸化！",
+      "D": "错误，序列里含有「2个半胱氨酸（Cys）」，完全可以在内部氧化形成1对二硫键！",
+      "E": "错误，该肽含2个酸性氨基酸（谷氨酸+天冬氨酸，pH 5时带负电）和仅1个碱性氨基酸（精氨酸，带正电），净电荷为负（-1），应朝「正极」移动！"
+    }
+  },
+  {
+    "id": "A2_12",
+    "type": "A",
+    "num": "A2-12",
+    "q": "血浆白蛋白是保持血液pH（7.2～7.4）的一个主要缓冲剂。下列哪一个氨基酸的侧链参与了白蛋白的这个缓冲作用",
+    "options": {
+      "A": "组氨酸",
+      "B": "天冬氨酸",
+      "C": "谷氨酸",
+      "D": "赖氨酸",
+      "E": "精氨酸"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "组氨酸",
+      "生理pH缓冲"
+    ],
+    "explanations": {
+      "A": "正确！必考知识点：20种氨基酸里，只有「组氨酸（His）」侧链咪唑基的pKₐ（约6.0～6.5）最接近人体血液生理pH（7.35～7.45），因此组氨酸是蛋白质在生理pH下发挥缓冲作用的核心功臣！",
+      "B": "错误，天冬氨酸侧链pKₐ约3.9，在血液pH 7.4时完全解离，几乎无缓冲能力。",
+      "C": "错误，谷氨酸侧链pKₐ约4.1，远离血液pH 7.4。",
+      "D": "错误，赖氨酸侧链pKₐ约10.5，远离血液pH 7.4。",
+      "E": "错误，精氨酸侧链pKₐ约12.5，远离血液pH 7.4。"
+    }
+  },
+  {
+    "id": "A2_13",
+    "type": "A",
+    "num": "A2-13",
+    "q": "一种新型抗生素对具有特定空间构型的氨基酸具有高度亲和力，能够迅速与特定构型氨基酸结合而发挥抗菌作用。为了使它在人体内正常工作而不伤害人体自身蛋白质，抗生素必须对下列哪一种构型氨基酸具有作用",
+    "options": {
+      "A": "R-构型",
+      "B": "L-构型",
+      "C": "芳香环构型",
+      "D": "多肽链构型",
+      "E": "D-构型"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "L-氨基酸与D-氨基酸"
+    ],
+    "explanations": {
+      "A": "错误，R/S系统是有机化学手性命名法，非人体与细菌氨基酸差异靶点。",
+      "B": "错误，人体自身所有蛋白质都是由L-构型氨基酸构成的，若靶向L-构型会严重毒害人体自身！",
+      "C": "错误，芳香环在人体蛋白中也大量存在。",
+      "D": "错误，不是特定氨基酸构型。",
+      "E": "正确！超巧妙的生化临床结合题：人体蛋白质只用「L-氨基酸」，而细菌细胞壁肽聚糖里偏偏含有「D-氨基酸」（如D-丙氨酸、D-谷氨酸，万古霉素就是结合D-Ala-D-Ala杀菌的！）——靶向D-构型就能精准杀菌不伤人！"
+    }
+  },
+  {
+    "id": "B1",
+    "type": "A",
+    "subType": "B",
+    "num": "B1",
+    "groupLabel": "B型题（1～5题共用备选答案：A. 甘氨酸  B. 甲硫氨酸  C. 谷氨酸  D. 赖氨酸  E. 鸟氨酸）",
+    "q": "▲属于酸性氨基酸的是",
+    "options": {
+      "A": "甘氨酸",
+      "B": "甲硫氨酸",
+      "C": "谷氨酸",
+      "D": "赖氨酸",
+      "E": "鸟氨酸"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "氨基酸分类"
+    ],
+    "explanations": {
+      "A": "错误，甘氨酸是非极性中性氨基酸。",
+      "B": "错误，甲硫氨酸是含硫氨基酸。",
+      "C": "正确。酸性氨基酸只有两个：「天冬氨酸」和「谷氨酸」。",
+      "D": "错误，赖氨酸是碱性氨基酸。",
+      "E": "错误，鸟氨酸是尿素循环中间产物，不属于20种编码氨基酸。"
+    }
+  },
+  {
+    "id": "B2",
+    "type": "A",
+    "subType": "B",
+    "num": "B2",
+    "groupLabel": "B型题（1～5题共用备选答案：A. 甘氨酸  B. 甲硫氨酸  C. 谷氨酸  D. 赖氨酸  E. 鸟氨酸）",
+    "q": "▲含硫氨基酸是",
+    "options": {
+      "A": "甘氨酸",
+      "B": "甲硫氨酸",
+      "C": "谷氨酸",
+      "D": "赖氨酸",
+      "E": "鸟氨酸"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "含硫氨基酸"
+    ],
+    "explanations": {
+      "A": "错误，甘氨酸不含硫。",
+      "B": "正确。20种基本氨基酸中含硫的只有两个：「半胱氨酸（游离巯基）」和「甲硫氨酸/蛋氨酸（硫醚）」。",
+      "C": "错误，谷氨酸不含硫。",
+      "D": "错误，赖氨酸不含硫。",
+      "E": "错误，鸟氨酸不含硫。"
+    }
+  },
+  {
+    "id": "B3",
+    "type": "A",
+    "subType": "B",
+    "num": "B3",
+    "groupLabel": "B型题（1～5题共用备选答案：A. 甘氨酸  B. 甲硫氨酸  C. 谷氨酸  D. 赖氨酸  E. 鸟氨酸）",
+    "q": "▲不是L-α-氨基酸的是",
+    "options": {
+      "A": "甘氨酸",
+      "B": "甲硫氨酸",
+      "C": "谷氨酸",
+      "D": "赖氨酸",
+      "E": "鸟氨酸"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "甘氨酸",
+      "手性碳"
+    ],
+    "explanations": {
+      "A": "正确。甘氨酸（Gly）侧链R基团就是1个H原子，α-碳连了两个相同的H，没有不对称手性碳，因此不分L型和D型，是20种基本氨基酸里唯一不是L-α-氨基酸的！",
+      "B": "错误，甲硫氨酸是L-α-氨基酸。",
+      "C": "错误，谷氨酸是L-α-氨基酸。",
+      "D": "错误，赖氨酸是L-α-氨基酸。",
+      "E": "错误，本题特指20种基本氨基酸中无手性的甘氨酸（鸟氨酸对应第5题）。"
+    }
+  },
+  {
+    "id": "B4",
+    "type": "A",
+    "subType": "B",
+    "num": "B4",
+    "groupLabel": "B型题（1～5题共用备选答案：A. 甘氨酸  B. 甲硫氨酸  C. 谷氨酸  D. 赖氨酸  E. 鸟氨酸）",
+    "q": "▲碱性氨基酸是",
+    "options": {
+      "A": "甘氨酸",
+      "B": "甲硫氨酸",
+      "C": "谷氨酸",
+      "D": "赖氨酸",
+      "E": "鸟氨酸"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "碱性氨基酸"
+    ],
+    "explanations": {
+      "A": "错误，甘氨酸是中性氨基酸。",
+      "B": "错误，甲硫氨酸是中性含硫氨基酸。",
+      "C": "错误，谷氨酸是酸性氨基酸。",
+      "D": "正确。碱性氨基酸口诀「赖精组」：赖氨酸、精氨酸、组氨酸。",
+      "E": "错误，鸟氨酸不参与组成天然蛋白质。"
+    }
+  },
+  {
+    "id": "B5",
+    "type": "A",
+    "subType": "B",
+    "num": "B5",
+    "groupLabel": "B型题（1～5题共用备选答案：A. 甘氨酸  B. 甲硫氨酸  C. 谷氨酸  D. 赖氨酸  E. 鸟氨酸）",
+    "q": "▲天然蛋白质中不含有的氨基酸是",
+    "options": {
+      "A": "甘氨酸",
+      "B": "甲硫氨酸",
+      "C": "谷氨酸",
+      "D": "赖氨酸",
+      "E": "鸟氨酸"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "非编码氨基酸",
+      "鸟氨酸"
+    ],
+    "explanations": {
+      "A": "错误，甘氨酸是组成天然蛋白质的基本氨基酸。",
+      "B": "错误，甲硫氨酸是基本氨基酸。",
+      "C": "错误，谷氨酸是基本氨基酸。",
+      "D": "错误，赖氨酸是基本氨基酸。",
+      "E": "正确。鸟氨酸（和瓜氨酸）只参与肝脏尿素循环代谢，不存在于天然蛋白质分子中！"
+    }
+  },
+  {
+    "id": "B6",
+    "type": "A",
+    "subType": "B",
+    "num": "B6",
+    "groupLabel": "B型题（6～10题共用备选答案：A. 亚基聚合  B. 亚基解聚  C. 蛋白质变性  D. 蛋白质水解  E. 肽键形成）",
+    "q": "▲蛋白质一级结构的形成是",
+    "options": {
+      "A": "亚基聚合",
+      "B": "亚基解聚",
+      "C": "蛋白质变性",
+      "D": "蛋白质水解",
+      "E": "肽键形成"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "蛋白质一级结构"
+    ],
+    "explanations": {
+      "A": "错误，亚基聚合形成四级结构。",
+      "B": "错误，亚基解聚破坏四级结构。",
+      "C": "错误，变性破坏空间结构。",
+      "D": "错误，水解破坏一级结构。",
+      "E": "正确。氨基酸脱水缩合「肽键形成」串联成多肽链，即构成一级结构。"
+    }
+  },
+  {
+    "id": "B7",
+    "type": "A",
+    "subType": "B",
+    "num": "B7",
+    "groupLabel": "B型题（6～10题共用备选答案：A. 亚基聚合  B. 亚基解聚  C. 蛋白质变性  D. 蛋白质水解  E. 肽键形成）",
+    "q": "★蛋白质一级结构的破坏是",
+    "options": {
+      "A": "亚基聚合",
+      "B": "亚基解聚",
+      "C": "蛋白质变性",
+      "D": "蛋白质水解",
+      "E": "肽键形成"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "蛋白质水解"
+    ],
+    "explanations": {
+      "A": "错误，亚基聚合是四级结构形成。",
+      "B": "错误，亚基解聚只破坏四级结构。",
+      "C": "错误，蛋白质变性只破坏二、三、四级空间结构，不破坏一级结构。",
+      "D": "正确。切断肽键破坏一级结构的过程叫「蛋白质水解」（如胃蛋白酶/胰蛋白酶消化）。",
+      "E": "错误，肽键形成是构建一级结构。"
+    }
+  },
+  {
+    "id": "B8",
+    "type": "A",
+    "subType": "B",
+    "num": "B8",
+    "groupLabel": "B型题（6～10题共用备选答案：A. 亚基聚合  B. 亚基解聚  C. 蛋白质变性  D. 蛋白质水解  E. 肽键形成）",
+    "q": "★蛋白质二、三、四级结构的破坏是",
+    "options": {
+      "A": "亚基聚合",
+      "B": "亚基解聚",
+      "C": "蛋白质变性",
+      "D": "蛋白质水解",
+      "E": "肽键形成"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "蛋白质变性"
+    ],
+    "explanations": {
+      "A": "错误，亚基聚合是四级结构形成。",
+      "B": "错误，亚基解聚仅破坏四级结构。",
+      "C": "正确。蛋白质空间构象（二、三、四级结构）遭到破坏而一级结构不变，正是「蛋白质变性」。",
+      "D": "错误，水解破坏的是共价肽键（一级结构）。",
+      "E": "错误，肽键形成是构成一级结构。"
+    }
+  },
+  {
+    "id": "B9",
+    "type": "A",
+    "subType": "B",
+    "num": "B9",
+    "groupLabel": "B型题（6～10题共用备选答案：A. 亚基聚合  B. 亚基解聚  C. 蛋白质变性  D. 蛋白质水解  E. 肽键形成）",
+    "q": "▲蛋白质四级结构的破坏是",
+    "options": {
+      "A": "亚基聚合",
+      "B": "亚基解聚",
+      "C": "蛋白质变性",
+      "D": "蛋白质水解",
+      "E": "肽键形成"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "蛋白质四级结构"
+    ],
+    "explanations": {
+      "A": "错误，亚基聚合是四级结构的形成。",
+      "B": "正确。寡聚蛋白拆散成单个独立亚基的过程叫「亚基解聚」，即四级结构破坏。",
+      "C": "错误，变性泛指二、三、四级空间结构破坏（对应第8题）。",
+      "D": "错误，水解破坏一级结构。",
+      "E": "错误，肽键形成是构建一级结构。"
+    }
+  },
+  {
+    "id": "B10",
+    "type": "A",
+    "subType": "B",
+    "num": "B10",
+    "groupLabel": "B型题（6～10题共用备选答案：A. 亚基聚合  B. 亚基解聚  C. 蛋白质变性  D. 蛋白质水解  E. 肽键形成）",
+    "q": "▲蛋白质四级结构形成时出现",
+    "options": {
+      "A": "亚基聚合",
+      "B": "亚基解聚",
+      "C": "蛋白质变性",
+      "D": "蛋白质水解",
+      "E": "肽键形成"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "蛋白质四级结构"
+    ],
+    "explanations": {
+      "A": "正确。两条或以上具有三级结构的独立亚基通过非共价键「亚基聚合」组装在一起，即形成四级结构。",
+      "B": "错误，亚基解聚是四级结构解体。",
+      "C": "错误，变性是空间结构破坏。",
+      "D": "错误，水解是肽键断裂。",
+      "E": "错误，肽键形成是一级结构形成。"
+    }
+  },
+  {
+    "id": "B11",
+    "type": "A",
+    "subType": "B",
+    "num": "B11",
+    "groupLabel": "B型题（11～13题共用备选答案：A. 模体  B. 亚基  C. 结构域  D. β折叠  E. 蛋白质三级结构）",
+    "q": "锌指结构是",
+    "options": {
+      "A": "模体",
+      "B": "亚基",
+      "C": "结构域",
+      "D": "β折叠",
+      "E": "蛋白质三级结构"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "模体",
+      "锌指结构"
+    ],
+    "explanations": {
+      "A": "正确。锌指结构（由α-螺旋和β-折叠围住1个Zn²⁺形成手指状结合DNA）是最经典的「模体（超二级结构）」。",
+      "B": "错误，亚基是整条独立多肽链。",
+      "C": "错误，结构域是较大的三级结构局部功能区（对应第13题）。",
+      "D": "错误，β-折叠是单一二级结构。",
+      "E": "错误，三级结构是整条肽链的整体排布。"
+    }
+  },
+  {
+    "id": "B12",
+    "type": "A",
+    "subType": "B",
+    "num": "B12",
+    "groupLabel": "B型题（11～13题共用备选答案：A. 模体  B. 亚基  C. 结构域  D. β折叠  E. 蛋白质三级结构）",
+    "q": "整条肽链中全部氨基酸残基的相对空间位置即是",
+    "options": {
+      "A": "模体",
+      "B": "亚基",
+      "C": "结构域",
+      "D": "β折叠",
+      "E": "蛋白质三级结构"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "蛋白质三级结构"
+    ],
+    "explanations": {
+      "A": "错误，模体只是相邻几个二级结构的局部组合。",
+      "B": "错误，亚基指寡聚蛋白里的单条肽链个体。",
+      "C": "错误，结构域是大蛋白三级结构里的局部区域。",
+      "D": "错误，β-折叠是局部主链的二级结构。",
+      "E": "正确。整条肽链中全部原子（主链+侧链）的整体三维空间排布，正是「蛋白质三级结构」的定义。"
+    }
+  },
+  {
+    "id": "B13",
+    "type": "A",
+    "subType": "B",
+    "num": "B13",
+    "groupLabel": "B型题（11～13题共用备选答案：A. 模体  B. 亚基  C. 结构域  D. β折叠  E. 蛋白质三级结构）",
+    "q": "在纤连蛋白分子中能与DNA结合的结构是",
+    "options": {
+      "A": "模体",
+      "B": "亚基",
+      "C": "结构域",
+      "D": "β折叠",
+      "E": "蛋白质三级结构"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "结构域"
+    ],
+    "explanations": {
+      "A": "错误，模体对应锌指等超二级结构（第11题）。",
+      "B": "错误，纤连蛋白上的各功能结合区位于同一条肽链上，属于结构域而非独立亚基。",
+      "C": "正确。纤连蛋白是教材举的经典多结构域大蛋白例子，其分子上串着分别结合DNA、胶原、肝素、细胞表面的多个相对独立的「结构域」！",
+      "D": "错误，β-折叠是二级结构。",
+      "E": "错误，三级结构是整条肽链整体排布。"
+    }
+  },
+  {
+    "id": "B14",
+    "type": "A",
+    "subType": "B",
+    "num": "B14",
+    "groupLabel": "B型题（14～15题共用备选答案：A. 0.9% NaCl  B. 常温乙醇  C. 一定量稀酸  D. 加入强酸再加热煮沸  E. 高浓度硫酸铵）",
+    "q": "蛋白质沉淀但不变性是加入了",
+    "options": {
+      "A": "0.9% NaCl",
+      "B": "常温乙醇",
+      "C": "一定量稀酸",
+      "D": "加入强酸再加热煮沸",
+      "E": "高浓度硫酸铵"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "盐析"
+    ],
+    "explanations": {
+      "A": "错误，生理盐水（0.9% NaCl）起盐溶作用，不会使蛋白质沉淀。",
+      "B": "错误，常温乙醇（如75%酒精消毒）会使蛋白质脱水并变性沉淀（低温乙醇才不易变性）。",
+      "C": "错误，酸会改变pH并引起变性。",
+      "D": "错误，强酸加煮沸会导致不可逆变性凝固（对应第15题）。",
+      "E": "正确。高浓度硫酸铵盐析是经典的「沉淀但不变性」。"
+    }
+  },
+  {
+    "id": "B15",
+    "type": "A",
+    "subType": "B",
+    "num": "B15",
+    "groupLabel": "B型题（14～15题共用备选答案：A. 0.9% NaCl  B. 常温乙醇  C. 一定量稀酸  D. 加入强酸再加热煮沸  E. 高浓度硫酸铵）",
+    "q": "蛋白质凝固是",
+    "options": {
+      "A": "0.9% NaCl",
+      "B": "常温乙醇",
+      "C": "一定量稀酸",
+      "D": "加入强酸再加热煮沸",
+      "E": "高浓度硫酸铵"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "蛋白质凝固"
+    ],
+    "explanations": {
+      "A": "错误，0.9% NaCl不会使蛋白凝固。",
+      "B": "错误，常温乙醇使蛋白变性沉淀，不如强酸加煮沸的剧烈不可逆凝固典型。",
+      "C": "错误，稀酸未必引起凝固。",
+      "D": "正确。加入强酸再加热煮沸（类似煮熟鸡蛋清变硬）会使蛋白质发生彻底不可逆的「凝固」。",
+      "E": "错误，高浓度硫酸铵只是可逆盐析沉淀。"
+    }
+  },
+  {
+    "id": "X1",
+    "type": "X",
+    "num": "1",
+    "q": "参与蛋白质空间构象稳定的作用力包括",
+    "options": {
+      "A": "酯键",
+      "B": "氢键",
+      "C": "离子键",
+      "D": "疏水作用",
+      "E": "范德瓦耳斯力"
+    },
+    "ans": [
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "蛋白质空间构象作用力"
+    ],
+    "explanations": {
+      "A": "错误，酯键不参与维系蛋白质空间构象。",
+      "B": "正确。氢键是维系二级结构的主要键，也参与三级、四级结构。",
+      "C": "正确。离子键（盐键）参与维系三级和四级结构。",
+      "D": "正确。疏水作用是维系球状蛋白三级结构最主要的作用力。",
+      "E": "正确。范德瓦耳斯力广泛参与稳定蛋白质内部紧密堆积的三级和四级结构。"
+    }
+  },
+  {
+    "id": "X2",
+    "type": "X",
+    "num": "2",
+    "q": "关于蛋白质分子三级结构的描述正确的是",
+    "options": {
+      "A": "疏水基团多包裹在三级结构的内部",
+      "B": "具有三级结构的多肽链都具有生物活性",
+      "C": "三级结构的稳定主要靠非共价键维系",
+      "D": "亲水基团多聚集在三级结构的表面",
+      "E": "决定盘曲折叠的因素是氨基酸残基间的相互作用"
+    },
+    "ans": [
+      "A",
+      "C",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "蛋白质三级结构"
+    ],
+    "explanations": {
+      "A": "正确。水溶性球状蛋白把疏水侧链埋在分子内部避开水。",
+      "B": "错误，寡聚蛋白质的单个亚基虽然具有完整三级结构，但单独存在时往往「没有」生物活性（必须组装成四级结构才有活性）！",
+      "C": "正确。三级结构主要靠疏水作用、氢键、离子键、范德瓦耳斯力等非共价键维系。",
+      "D": "正确。亲水侧链露在分子表面与水分子形成水化膜保持溶解。",
+      "E": "正确。一级序列中相隔较远的氨基酸残基侧链相互作用驱动肽链盘曲折叠成三级结构。"
+    }
+  },
+  {
+    "id": "X3",
+    "type": "X",
+    "num": "3",
+    "q": "关于血红蛋白和肌红蛋白的叙述，正确的是",
+    "options": {
+      "A": "都可以和氧结合",
+      "B": "氧解离曲线都呈S形",
+      "C": "都具有四级结构",
+      "D": "辅基都含有铁离子",
+      "E": "都属于色素蛋白类"
+    },
+    "ans": [
+      "A",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "血红蛋白与肌红蛋白对比"
+    ],
+    "explanations": {
+      "A": "正确。血红蛋白运输氧，肌红蛋白储存氧，两者都可逆结合O₂。",
+      "B": "错误，只有血红蛋白是S形；肌红蛋白无协同效应，氧解离曲线呈「双曲线形」！",
+      "C": "错误，只有血红蛋白（4个亚基）有四级结构；肌红蛋白只有1条多肽链，没有四级结构！",
+      "D": "正确。两者辅基均为含Fe²⁺的血红素。",
+      "E": "正确。因含有呈红色的血红素辅基，两者均属于色蛋白（色素蛋白）类。"
+    }
+  }
+];
+
+const BLANKS = [];
+
+const TERMS = [
+  {
+    "t": "1. 结构域（domain）",
+    "a": "指一些较大的蛋白质分子，其三级结构中具有两个或多个在空间上可明显区别的局部区域。其特点包括：结构域与分子整体以共价键相连；具有相对独立的空间构象和生物学功能；同一蛋白质中的结构域可以相同或不同，不同蛋白质中的结构域也可以相同或不同。"
+  },
+  {
+    "t": "2. 模体（motif）",
+    "a": "指具有特殊功能的超二级结构，是由多肽链中相邻的几个二级结构单元在空间上相互接近形成的有规律的二级结构集合，有三种基本形式：αα、βαβ、ββ。它是蛋白质发挥特定功能的基础。"
+  },
+  {
+    "t": "3. 等电点（isoelectric point, pI）",
+    "a": "指在某一pH溶液中，氨基酸或蛋白质电离呈阳离子和阴离子的趋势相等，成为兼性离子，呈电中性，这时溶液的pH称为该氨基酸或蛋白质的等电点。"
+  },
+  {
+    "t": "4. 蛋白质一级结构（primary structure）",
+    "a": "指氨基酸在多肽链中的组成及排列顺序，主要维持键是肽键。一级结构是蛋白质空间构象和特异生物学功能的基础，但并不是决定空间构象的唯一因素。"
+  },
+  {
+    "t": "5. 别构效应（allosteric effect）",
+    "a": "指蛋白质分子的特定部位（调节部位）与小分子化合物结合后，引起空间构象发生改变，从而促使生物活性改变的现象称为别构效应。引起空间构象发生改变的小分子化合物称为别构剂，该空间构象发生改变的蛋白质称为别构蛋白。"
+  },
+  {
+    "t": "6. 蛋白质变性（denaturation）",
+    "a": "指在某些理化因素的作用下，蛋白质特定的空间结构被破坏，从而导致其理化性质改变、生物活性丧失的现象。蛋白质变性的本质是空间结构被破坏，不涉及一级结构的改变。"
+  },
+  {
+    "t": "7. 亚基（subunit）",
+    "a": "指寡聚蛋白质中的单条独立的多肽链，有独立完整的一、二、三级结构，单独存在时一般无生物活性。"
+  },
+  {
+    "t": "8. 肽键（peptide bond）",
+    "a": "指一个氨基酸的α-羧基与另一氨基酸的α-氨基脱水缩合形成的酰胺键。肽键具有一定程度的双键性质，参与肽键的6个原子位于同一平面（肽平面）。"
+  },
+  {
+    "t": "9. 蛋白质构象病",
+    "a": "指蛋白质的折叠发生错误，尽管其一级结构不变，但蛋白质的构象发生改变，仍可影响其功能，严重时可导致疾病发生，此类疾病称为蛋白质构象病，如疯牛病、阿尔茨海默病等。"
+  },
+  {
+    "t": "10. 分子病",
+    "a": "由于基因结构改变，引起蛋白质一级结构中的关键氨基酸发生改变，从而导致蛋白质功能障碍，出现相应的临床症状，这类遗传性疾病称为分子病，如镰状细胞贫血。"
+  }
+];
+
+const ESSAYS = [
+  {
+    "q": "1. 什么是蛋白质的二级结构？它主要有哪几种？各有何特征？",
+    "a": "蛋白质的二级结构指蛋白质分子中某一段肽链的局部空间结构，也就是该段肽链主链骨架原子的相对空间位置，并不涉及氨基酸残基侧链的构象。其维持结构稳定的作用力是氢键。常见形式有α-螺旋、β-折叠、β-转角（及无规卷曲）：\n① α-螺旋：右手螺旋，每圈3.6个氨基酸残基，螺距0.54nm；链内氢键方向与螺旋长轴基本平行；氨基酸侧链伸向螺旋外侧。\n② β-折叠：多肽链充分伸展，肽平面折叠呈锯齿状；氨基酸侧链交错位于锯齿状结构的上下方，有顺平行片层和反平行片层；肽链间氢键方向与长轴基本垂直。\n③ β-转角：常发生于肽链进行180°回折时的转角上；通常由4个氨基酸残基组成，一般在第一个和第四个残基之间形成氢键。"
+  },
+  {
+    "q": "2. 试述蛋白质三级结构及其特点。",
+    "a": "蛋白质三级结构是指整条肽链中所有原子的整体排布，包括主链和侧链，即全部氨基酸残基的相对空间位置。\n其特点是：\n① 序列中相隔较远的氨基酸残基侧链相互靠近，使长度缩短，形成球形、杆状等；\n② 多数三级结构同时含有α-螺旋和β-折叠等多个二级结构单元；\n③ 氨基酸残基侧链的极性决定其在三级结构中的位置，疏水基团在内，亲水基团在外；\n④ 维持键包括疏水作用（最主要）、氢键、离子键、范德瓦耳斯力、二硫键；\n⑤ 功能相关的基团在三级结构中相互靠近，组成特定的表面功能区（如酶活性中心）。"
+  },
+  {
+    "q": "3. 什么是蛋白质的变性？有哪些特征？举例说出医学上的应用。",
+    "a": "① 定义：蛋白质变性是指在某些理化因素的作用下，蛋白质特定的空间结构被破坏，从而导致其理化性质改变、生物活性丧失的现象。变性的本质是空间结构被破坏，不涉及一级结构的改变。\n② 特征：溶解度下降、结晶能力消失、黏度增加、生物活性丧失、易被蛋白酶水解。\n③ 医学应用：高温高压灭菌；酒精、碘酒等消毒剂消毒灭菌（使病原体蛋白变性）；血液、血制品、疫苗及蛋白质类药物需低温冷冻保存和运输以防变性失活。"
+  },
+  {
+    "q": "4.【分析论述题1】结合实例论述蛋白质一级结构、高级结构及蛋白质功能三者之间的辩证关系。",
+    "a": "（1）蛋白质的一级结构与其高级结构和功能密切相关：\n① 一级结构是蛋白质空间结构和功能的基础。例如RNase的变性与复性实验：用尿素和β-巯基乙醇破坏非共价键和二硫键使其变性失活（一级结构肽键未破坏），透析除去变性剂后肽链自发重新折叠恢复天然构象与酶活性；\n② 一级结构相似的蛋白质具有相似的高级结构与功能（如细胞色素c在近缘物种间高度保守）；\n③ 重要蛋白质一级结构（氨基酸序列）改变可引起分子病（如镰状细胞贫血仅因β链第6位谷氨酸变为缬氨酸）；\n④ 但一级结构并非决定空间结构的唯一因素，肽链正确折叠常需分子伴侣等参与。\n（2）蛋白质的空间结构与其功能密切相关：\n① 特定空间构象是发挥生物活性的基础和直接体现，构象改变则功能改变（如血红蛋白T态与R态别构转变）；\n② 空间构象错误折叠（即使一级结构不变）可引起蛋白质构象病（如疯牛病PrPᶜ→PrPˢᶜ、阿尔茨海默病、帕金森病、亨廷顿病）。"
+  },
+  {
+    "q": "5.【分析论述题2】人类的远古祖先以生食为主，进化中逐步转变为以熟食为主。请从生化的角度，简述食用熟食的好处。",
+    "a": "① 利于消化吸收：通过加热使食物中蛋白质等大分子发生变性，空间结构破坏展开、更多肽键暴露，有利于消化道中各种蛋白酶将其充分水解消化与吸收；\n② 杀菌防病：加热使食物中细菌、寄生虫等病原微生物蛋白质变性失活而被杀灭，大大减少感染风险、保护健康；\n③ 利于保存：加热灭活微生物及食物自身分解酶，延长食物保存时间。"
+  },
+  {
+    "q": "6.【病例分析1】患者，女，16岁，发热、间歇性四肢关节疼痛3月余，贫血貌、轻度黄疸、肝脾略肿大。Hb 80g/L，RBC 3×10¹²/L，网织红细胞12%，血红蛋白电泳呈一条带且所带正电较HbA多（与HbS同位），镜下红细胞呈镰形，诊断为镰状细胞贫血。\n（1）HbS与HbA的一级结构有什么差别？\n（2）HbS结构变化对其功能有何影响？",
+    "a": "（1）一级结构差别：HbS与HbA的一级结构差别仅在于β链N端第6位氨基酸不同——HbA β链第6位为带负电的亲水「谷氨酸」，突变后被电中性的疏水「缬氨酸」取代即形成HbS（因此HbS负电荷减少、相对带正电增多），根本原因是β-珠蛋白基因点突变（GAG→GTG）。\n（2）对功能的影响：亲水谷氨酸被疏水缬氨酸取代后，HbS表面形成疏水粘性斑块，导致HbS氧结合能力下降、溶解度降低；在去氧状态下，相邻HbS分子通过疏水作用聚集成长纤维丝，使红细胞变形成僵硬的镰刀状。僵硬镰状细胞不易通过毛细血管且使血液黏滞度增大，堵塞微血管引起组织缺血缺氧（导致肝脾肿大及关节疼痛）；同时镰状细胞脆性大、易溶血、寿命缩短，引发溶血性贫血和轻度黄疸。"
+  },
+  {
+    "q": "7.【病例分析2】患者，男，42岁，进行性痴呆、间歇性肌阵挛半年，后昏迷死亡。尸检脑组织见空泡、淀粉样斑块、胶质细胞增生及神经细胞丢失，免疫组化PrPˢᶜ阳性，确诊为克-雅病（朊病毒病/蛋白质折叠病）。\n（1）什么是蛋白质构象病？\n（2）朊病毒病的发病机制是什么？\n（3）蛋白质翻译后加工修饰方式有哪些？",
+    "a": "（1）蛋白质构象病：蛋白质分子的氨基酸序列（一级结构）没有改变，只是其空间结构折叠异常所导致的疾病，又称蛋白质折叠病。\n（2）朊病毒病的发病机制：正常神经细胞内的PrPᶜ富含α-螺旋、易被蛋白酶水解；致病性异常PrPˢᶜ与PrPᶜ一级结构完全相同，但空间构象富含β-折叠。PrPˢᶜ可作为模板在热休克蛋白参与下诱导正常PrPᶜ转变为异常PrPˢᶜ，形成抗蛋白酶水解的淀粉样纤维沉淀，最终导致神经细胞死亡和脑组织海绵状空泡病变。\n（3）翻译后加工修饰方式：① 一级结构加工：肽链末端修饰、个别氨基酸共价修饰（糖基化、羟基化、甲基化、磷酸化等）、多肽链水解切除（如信号肽、酶原激活）、二硫键形成；② 空间结构加工：肽链折叠（分子伴侣、蛋白质二硫键异构酶、肽酰-脯氨酸顺反异构酶参与）、亚基聚合、辅基连接。"
+  }
+];
+
+const ERR_TAG_OPTIONS = ["概念混淆", "审题失误", "漏选", "记忆模糊", "口径差异"];
+
+// =========================================================================
+// 2. 容错本地持久化与多轮次状态
+// =========================================================================
+function makeRound(id, name, poolIds) {
+  return {
+    id, name,
+    createdAt: Date.now(),
+    updatedAt: Date.now(),
+    poolIds: poolIds || QUESTIONS.map(q => q.id),
+    drafts: {},     // { qId: ["A"] }
+    elims: {},      // { qId: ["C"] }
+    results: {}     // { qId: { sel, status: 'ok'|'miss'|'err', ts } }
+  };
+}
+
+function emptyState() {
+  const r1 = makeRound("r1", "第 1 轮");
+  return {
+    version: 1,
+    theme: "light",
+    updatedAt: 0,
+    activeRoundId: r1.id,
+    rounds: [r1],
+    stars: [],
+    notes: {},        // { qId: "note text" }
+    errTags: {},      // { qId: ["概念混淆"] }
+    ansOverrides: {}  // { qId: ["B"] }
+  };
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return emptyState();
+    const p = JSON.parse(raw);
+    if (!p || !Array.isArray(p.rounds) || p.rounds.length === 0) return emptyState();
+    p.stars = Array.isArray(p.stars) ? p.stars : [];
+    p.notes = p.notes || {};
+    p.errTags = p.errTags || {};
+    p.ansOverrides = p.ansOverrides || {};
+    p.theme = p.theme === "dark" ? "dark" : "light";
+    p.rounds.forEach(r => {
+      r.drafts = r.drafts || {};
+      r.elims = r.elims || {};
+      r.results = r.results || {};
+      if (!Array.isArray(r.poolIds) || r.poolIds.length === 0) r.poolIds = QUESTIONS.map(q => q.id);
+    });
+    return p;
+  } catch (e) {
+    return emptyState();
+  }
+}
+
+function saveLocal() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {}
+}
+
+let state = loadState();
+let studyMode = "quiz";   // 'quiz' | 'review' | 'focus' | 'terms' | 'essay'
+let viewMode = "list";    // 'list' | 'single'
+let gridFilter = "all";
+let topicFilter = null;
+let focusQId = QUESTIONS[0].id;
+let editTargetQId = null;
+
+document.documentElement.setAttribute("data-theme", state.theme);
+
+function getRound() {
+  let r = state.rounds.find(x => x.id === state.activeRoundId);
+  if (!r) { r = state.rounds[0]; state.activeRoundId = r.id; }
+  return r;
+}
+
+function getAns(q) {
+  return (state.ansOverrides && state.ansOverrides[q.id]) ? state.ansOverrides[q.id] : q.ans;
+}
+
+function gradeQuestion(q, selected) {
+  const ans = getAns(q);
+  const selSet = new Set(selected || []);
+  const ansSet = new Set(ans);
+  if (q.type === "A") {
+    return (selSet.size === 1 && ansSet.has([...selSet][0])) ? "ok" : "err";
+  }
+  // X type strict grading: ok / miss / err
+  if (selSet.size === 0) return "err";
+  let hasWrong = false;
+  for (const k of selSet) if (!ansSet.has(k)) hasWrong = true;
+  if (hasWrong) return "err";
+  if (selSet.size === ansSet.size) return "ok";
+  return "miss";
+}
+
+function regradeAll() {
+  state.rounds.forEach(r => {
+    for (const [qid, res] of Object.entries(r.results || {})) {
+      const q = QUESTIONS.find(x => x.id === qid);
+      if (q) res.status = gradeQuestion(q, res.sel);
+    }
+  });
+}
+
+function getHistoryStats(qid) {
+  const seq = [];
+  let wrongCnt = 0;
+  let consecOk = 0;
+  state.rounds.forEach((r, idx) => {
+    const res = r.results[qid];
+    if (res) {
+      const label = res.status === "ok" ? "全对" : (res.status === "miss" ? "漏选" : "错选");
+      seq.push(`R${idx+1}${label}`);
+      if (res.status !== "ok") { wrongCnt++; consecOk = 0; }
+      else consecOk++;
+    }
+  });
+  return { seq, wrongCnt, consecOk };
+}
+
+function getVisibleQuestions() {
+  const r = getRound();
+  let list = QUESTIONS.filter(q => r.poolIds.includes(q.id));
+  if (studyMode === "focus") {
+    list = QUESTIONS.filter(q => {
+      const h = getHistoryStats(q.id);
+      return state.stars.includes(q.id) || h.wrongCnt > 0;
+    });
+  } else if (studyMode === "review") {
+    list = QUESTIONS;
+  }
+  if (topicFilter) {
+    list = list.filter(q => q.topics.includes(topicFilter));
+  }
+  return list;
+}
+
+// =========================================================================
+// 3. 同步状态与后台非阻塞云端连接（4秒超时，失败静默降级纯本地）
+// =========================================================================
+let fb = { ready: false, user: null, auth: null, db: null, fns: null };
+let syncTimer = null;
+
+function setSyncPill(kind, txt) {
+  const el = document.getElementById("syncPill");
+  el.className = "sync-pill" + (kind ? " " + kind : "");
+  el.textContent = txt;
+}
+
+function touchState() {
+  state.updatedAt = Date.now();
+  saveLocal();
+  if (fb.user && fb.db) {
+    setSyncPill("syncing", "🔄 同步中...");
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(() => pushCloud(), 700);
+  } else {
+    setSyncPill("", "📱 已暂存本地");
+  }
+}
+
+function totalAnsweredCount(st) {
+  return (st.rounds || []).reduce((s, r) => s + Object.keys(r.results || {}).length, 0);
+}
+
+function mergeStates(local, remote) {
+  const lc = totalAnsweredCount(local), rc = totalAnsweredCount(remote);
+  if (rc === 0 && lc > 0) return { merged: local, needPush: true };
+  if (lc === 0 && rc > 0) return { merged: remote, needPush: false };
+  const rMap = new Map();
+  (remote.rounds || []).forEach(r => rMap.set(r.id, JSON.parse(JSON.stringify(r))));
+  let needPush = false;
+  (local.rounds || []).forEach(lr => {
+    if (!rMap.has(lr.id)) {
+      rMap.set(lr.id, JSON.parse(JSON.stringify(lr)));
+      needPush = true;
+    } else {
+      const mr = rMap.get(lr.id);
+      mr.results = mr.results || {};
+      mr.drafts = mr.drafts || {};
+      mr.elims = mr.elims || {};
+      for (const [k, v] of Object.entries(lr.results || {})) {
+        if (!mr.results[k] || (v.ts || 0) > (mr.results[k].ts || 0)) {
+          mr.results[k] = v; needPush = true;
+        }
+      }
+      for (const [k, v] of Object.entries(lr.elims || {})) {
+        if (!mr.elims[k]) { mr.elims[k] = v; needPush = true; }
+      }
+    }
+  });
+  const stars = Array.from(new Set([...(remote.stars || []), ...(local.stars || [])]));
+  if (stars.length !== (remote.stars || []).length) needPush = true;
+  const notes = Object.assign({}, remote.notes || {}, local.notes || {});
+  const errTags = Object.assign({}, remote.errTags || {}, local.errTags || {});
+  const ansOverrides = Object.assign({}, remote.ansOverrides || {}, local.ansOverrides || {});
+  const rounds = Array.from(rMap.values()).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+  const useLocal = (local.updatedAt || 0) >= (remote.updatedAt || 0);
+  return {
+    merged: {
+      version: 1,
+      theme: local.theme,
+      updatedAt: Math.max(local.updatedAt || 0, remote.updatedAt || 0),
+      activeRoundId: useLocal ? local.activeRoundId : (remote.activeRoundId || rounds[0].id),
+      rounds, stars, notes, errTags, ansOverrides
+    },
+    needPush
+  };
+}
+
+async function pullCloud() {
+  if (!fb.user || !fb.db) return;
+  setSyncPill("syncing", "🔄 同步中...");
+  try {
+    const ref = fb.fns.doc(fb.db, "artifacts", APP_ID, "users", fb.user.uid, "progress", "state");
+    const snap = await Promise.race([
+      fb.fns.getDoc(ref),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 4000))
+    ]);
+    if (snap && snap.exists()) {
+      const remote = snap.data().payload;
+      if (remote) {
+        const { merged, needPush } = mergeStates(state, remote);
+        state = merged;
+        saveLocal();
+        renderAll();
+        if (needPush) await pushCloud();
+        else setSyncPill("ok", "☁️ 云端已保存");
+      }
+    } else {
+      await pushCloud();
+    }
+  } catch (e) {
+    setSyncPill("err", "⚠️ 同步失败·重试");
+  }
+}
+
+async function pushCloud() {
+  if (!fb.user || !fb.db) return;
+  try {
+    const ref = fb.fns.doc(fb.db, "artifacts", APP_ID, "users", fb.user.uid, "progress", "state");
+    await Promise.race([
+      fb.fns.setDoc(ref, {
+        payload: state,
+        totalAnswered: totalAnsweredCount(state),
+        updatedAt: fb.fns.serverTimestamp()
+      }, { merge: true }),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 4000))
+    ]);
+    setSyncPill("ok", "☁️ 云端已保存");
+  } catch (e) {
+    setSyncPill("err", "⚠️ 同步失败·重试");
+  }
+}
+
+async function initFirebaseBackground() {
+  try {
+    const loadWithTimeout = (url) => Promise.race([
+      import(url),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("cdn timeout")), 4000))
+    ]);
+    const [appMod, authMod, fsMod] = await Promise.all([
+      loadWithTimeout("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"),
+      loadWithTimeout("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js"),
+      loadWithTimeout("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js")
+    ]);
+    const app = appMod.initializeApp(FIREBASE_CONFIG);
+    fb.auth = authMod.getAuth(app);
+    fb.db = fsMod.getFirestore(app);
+    fb.fns = {
+      signInWithEmailAndPassword: authMod.signInWithEmailAndPassword,
+      createUserWithEmailAndPassword: authMod.createUserWithEmailAndPassword,
+      sendPasswordResetEmail: authMod.sendPasswordResetEmail,
+      signOut: authMod.signOut,
+      onAuthStateChanged: authMod.onAuthStateChanged,
+      doc: fsMod.doc,
+      getDoc: fsMod.getDoc,
+      setDoc: fsMod.setDoc,
+      serverTimestamp: fsMod.serverTimestamp
+    };
+    fb.ready = true;
+    fb.fns.onAuthStateChanged(fb.auth, async (u) => {
+      fb.user = u;
+      document.getElementById("btnAuth").textContent = u ? "已登录云端" : "云端登录";
+      if (u) await pullCloud();
+      else setSyncPill("", "📱 已暂存本地");
+    });
+  } catch (e) {
+    // Offline or blocked CDN: silently remain in pure localStorage mode
+    fb.ready = false;
+    setSyncPill("", "📱 已暂存本地");
+  }
+}
+
+// =========================================================================
+// 4. 渲染逻辑（首屏同步快渲染，零阻塞）
+// =========================================================================
+function escapeHtml(s) {
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+
+function renderTopStats() {
+  const r = getRound();
+  const total = r.poolIds.length;
+  const doneIds = r.poolIds.filter(id => r.results[id]);
+  const okCnt = doneIds.filter(id => r.results[id].status === "ok").length;
+  const missCnt = doneIds.filter(id => r.results[id].status === "miss").length;
+  const errCnt = doneIds.filter(id => r.results[id].status === "err").length;
+  const pct = total ? Math.round((doneIds.length / total) * 100) : 0;
+
+  document.getElementById("roundBadge").textContent = `${r.name} · ${doneIds.length}/${total}`;
+  document.getElementById("progFill").style.width = pct + "%";
+  document.getElementById("stDone").textContent = `${doneIds.length}/${total}`;
+  document.getElementById("stAcc").textContent = doneIds.length ? Math.round((okCnt / doneIds.length) * 100) + "%" : "-";
+  document.getElementById("stMiss").textContent = String(missCnt);
+  document.getElementById("stErr").textContent = String(errCnt);
+
+  // Rounds bar
+  const rb = document.getElementById("roundsBar");
+  rb.innerHTML = "";
+  state.rounds.forEach(rd => {
+    const d = rd.poolIds.filter(id => rd.results[id]);
+    const ok = d.filter(id => rd.results[id].status === "ok").length;
+    const acc = d.length ? Math.round((ok / d.length) * 100) + "%" : "未做";
+    const chip = document.createElement("button");
+    chip.className = "round-chip" + (rd.id === r.id ? " active" : "");
+    chip.textContent = `${rd.name} (${d.length}/${rd.poolIds.length} · ${acc})`;
+    chip.onclick = () => {
+      state.activeRoundId = rd.id;
+      touchState(); renderAll();
+    };
+    rb.appendChild(chip);
+  });
+
+  // Nav grid
+  const gn = document.getElementById("gridNav");
+  gn.innerHTML = "";
+  const poolQs = QUESTIONS.filter(q => r.poolIds.includes(q.id));
+  const filtered = poolQs.filter(q => {
+    const res = r.results[q.id];
+    if (gridFilter === "A") return q.type === "A";
+    if (gridFilter === "X") return q.type === "X";
+    if (gridFilter === "unanswered") return !res;
+    if (gridFilter === "wrong") return res && res.status !== "ok";
+    if (gridFilter === "star") return state.stars.includes(q.id);
+    return true;
+  });
+  filtered.forEach(q => {
+    const cell = document.createElement("button");
+    cell.className = "cell";
+    const res = r.results[q.id];
+    if (res) cell.classList.add(res.status);
+    if (state.stars.includes(q.id)) cell.classList.add("star");
+    if (q.id === focusQId) cell.classList.add("cur");
+    cell.textContent = q.id;
+    cell.onclick = () => {
+      focusQId = q.id;
+      if (studyMode === "terms" || studyMode === "essay" || studyMode === "blanks") setMode("quiz");
+      renderAll();
+      setTimeout(() => {
+        const el = document.getElementById("qc_" + q.id);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 30);
+    };
+    gn.appendChild(cell);
+  });
+
+  // Topic stats
+  const tMap = {};
+  QUESTIONS.forEach(q => {
+    const h = getHistoryStats(q.id);
+    q.topics.forEach(t => {
+      if (!tMap[t]) tMap[t] = { total: 0, attempts: 0, errors: 0 };
+      tMap[t].total++;
+      state.rounds.forEach(rd => {
+        const rs = rd.results[q.id];
+        if (rs) {
+          tMap[t].attempts++;
+          if (rs.status !== "ok") tMap[t].errors++;
+        }
+      });
+    });
+  });
+  const ts = document.getElementById("topicStats");
+  ts.innerHTML = "";
+  Object.entries(tMap)
+    .sort((a, b) => b[1].errors - a[1].errors)
+    .forEach(([t, v]) => {
+      const row = document.createElement("div");
+      row.className = "topic-row";
+      const acc = v.attempts ? Math.round(((v.attempts - v.errors) / v.attempts) * 100) + "%" : "未测";
+      row.innerHTML = `<span><strong>${escapeHtml(t)}</strong> (${v.total}题)</span><span class="muted">错${v.errors} · ${acc}</span>`;
+      row.onclick = () => {
+        topicFilter = (topicFilter === t) ? null : t;
+        renderAll();
+      };
+      ts.appendChild(row);
+    });
+
+  // Filter banner
+  const fbEl = document.getElementById("filterBanner");
+  if (topicFilter) {
+    fbEl.classList.remove("hidden");
+    document.getElementById("filterBannerText").textContent = `当前筛选考点：${topicFilter}`;
+  } else {
+    fbEl.classList.add("hidden");
+  }
+}
+
+function buildQuestionCard(q) {
+  const r = getRound();
+  const res = r.results[q.id];
+  const ans = getAns(q);
+  const isReview = (studyMode === "review");
+  const showExp = !!res || isReview;
+  const sel = res ? res.sel : (r.drafts[q.id] || []);
+  const elims = r.elims[q.id] || [];
+  const isStar = state.stars.includes(q.id);
+  const hist = getHistoryStats(q.id);
+  const isOverride = !!state.ansOverrides[q.id];
+
+  const card = document.createElement("article");
+  card.className = "card q-card";
+  card.id = "qc_" + q.id;
+  if (q.id === focusQId) card.style.borderColor = "var(--primary)";
+
+  let statusBadge = "";
+  if (res) {
+    if (res.status === "ok") statusBadge = `<span class="badge b-ok">全对</span>`;
+    else if (res.status === "miss") statusBadge = `<span class="badge b-miss">漏选</span>`;
+    else if (res.giveup) statusBadge = `<span class="badge b-err">不会/未答</span>`;
+    else statusBadge = `<span class="badge b-err">错选</span>`;
+  }
+  let histBadge = "";
+  if (hist.consecOk >= 2) histBadge = `<span class="badge b-ok">连对${hist.consecOk}次已掌握</span>`;
+  else if (hist.seq.length) histBadge = `<span class="badge">${hist.seq.join(" → ")}</span>`;
+  if (hist.wrongCnt >= 2) histBadge += `<span class="badge b-err">累计错${hist.wrongCnt}次</span>`;
+
+  const topicHtml = q.topics.map(t => `<span class="badge b-topic" data-topic="${escapeHtml(t)}">#${escapeHtml(t)}</span>`).join("");
+
+  let optsHtml = "";
+  ["A","B","C","D","E"].forEach(k => {
+    if (!q.options[k]) return;
+    const isSel = sel.includes(k);
+    const isAns = ans.includes(k);
+    const isElim = elims.includes(k);
+    let cls = "opt-btn";
+    if (showExp) {
+      if (isAns && (isSel || isReview)) cls += " c-ok";
+      else if (isAns && !isSel) cls += " c-miss";
+      else if (!isAns && isSel) cls += " c-err";
+    } else {
+      if (isSel) cls += " sel";
+    }
+    if (isElim && !showExp) cls += " elim";
+    optsHtml += `
+      <div class="opt-row">
+        <button class="${cls}" data-opt="${k}" ${showExp && !isReview ? "disabled" : ""}>
+          <span class="opt-k">${k}</span>
+          <span class="opt-txt">${escapeHtml(q.options[k])}</span>
+        </button>
+        ${!showExp ? `<button class="elim-btn ${isElim ? "on" : ""}" data-elim="${k}" title="排除选项 (Shift+${k})">✕</button>` : ""}
+      </div>
+    `;
+  });
+
+  let expHtml = "";
+  if (showExp) {
+    const sumCls = res ? res.status : "";
+    const sumTxt = res
+      ? (res.status === "ok" ? "✓ 全对" : (res.status === "miss" ? "△ 漏选（未选全正确答案）" : (res.giveup ? "✗ 不会/直接看答案（已记入错题与重点）" : "✗ 错选（含多选或错项）")))
+      : "背题复盘模式";
+    const cards = ["A","B","C","D","E"].filter(k => q.options[k]).map(k => {
+      const isAns = ans.includes(k);
+      const isSel = sel.includes(k);
+      let badge = "";
+      let cardCls = "exp-card";
+      if (res) {
+        if (isAns && isSel) { badge = `<span class="tag-mini b-ok">已选且正确</span>`; cardCls += " is-ok"; }
+        else if (isAns && !isSel) { badge = `<span class="tag-mini b-miss">你漏选了</span>`; cardCls += " is-miss"; }
+        else if (!isAns && isSel) { badge = `<span class="tag-mini b-err">你误选了</span>`; cardCls += " is-err"; }
+        else { badge = `<span class="tag-mini badge">未选且非答案</span>`; }
+      } else {
+        if (isAns) { badge = `<span class="tag-mini b-ok">标准答案</span>`; cardCls += " is-ok"; }
+      }
+      return `
+        <div class="${cardCls}">
+          <div class="exp-card-head">
+            <span>${k}.</span>
+            ${badge}
+          </div>
+          <div>${escapeHtml(q.explanations[k] || "暂无解析")}</div>
+        </div>
+      `;
+    }).join("");
+
+    const vNote = q.verifyNote ? `<div class="note-box">${escapeHtml(q.verifyNote)}</div>` : "";
+    const tNote = q.textbookNote ? `<div class="tb-box">📘 教材口径提示：${escapeHtml(q.textbookNote)}</div>` : "";
+
+    const curTags = state.errTags[q.id] || [];
+    const tagsHtml = ERR_TAG_OPTIONS.map(tg => `<button class="err-tag ${curTags.includes(tg) ? "on" : ""}" data-etag="${tg}">${tg}</button>`).join("");
+    const noteVal = state.notes[q.id] || "";
+
+    expHtml = `
+      <div class="exp-wrap">
+        <div class="exp-summary ${sumCls}">
+          <span>${sumTxt}</span>
+          <span>标答：<strong>${ans.join("、")}</strong>${isOverride ? "（已手动修改）" : ""} ${res ? `｜ 你的选择：${sel.join("、") || "未选"}` : ""}</span>
+        </div>
+        ${vNote}${tNote}
+        <div class="exp-list">${cards}</div>
+        <div class="meta-editor">
+          <div class="err-tags"><span class="muted">错因标签：</span>${tagsHtml}</div>
+          <textarea data-note="${q.id}" placeholder="跨轮次个人笔记（自动保存）...">${escapeHtml(noteVal)}</textarea>
+        </div>
+      </div>
+    `;
+  }
+
+  card.innerHTML = `
+    <div class="q-head">
+      <div class="badges">
+        <span class="badge">${q.id}</span>
+        <span class="badge ${q.subType === "B" ? "b-b" : (q.subType === "TF" ? "b-tf" : (q.type === "A" ? "b-a" : "b-x"))}">${q.subType === "B" ? "B型单选" : (q.subType === "TF" ? "判断题" : (q.type === "A" ? "A型单选" : "X型多选"))}</span>
+        ${statusBadge}
+        ${histBadge}
+        ${topicHtml}
+      </div>
+      <div class="row-wrap">
+        <button class="btn" data-edit-ans="${q.id}" title="手动修改本题标答">改标答</button>
+        <button class="btn ${isStar ? "b-star" : ""}" data-star="${q.id}" title="收藏为重点 (F)">${isStar ? "★ 重点" : "☆ 重点"}</button>
+      </div>
+    </div>
+    <div class="q-stem">${q.num}. ${escapeHtml(q.q)}</div>
+    <div class="opts">${optsHtml}</div>
+    ${!showExp ? `
+      <div class="q-foot">
+        <span class="muted">已选：<strong>${sel.length ? [...sel].sort().join("、") : "未选"}</strong></span>
+        <div class="row-wrap">
+          ${studyMode === "quiz" ? `<button class="btn" data-giveup="${q.id}" title="不会做，直接记为错题并查看答案与解析">不会/看答案</button>` : ""}
+          <button class="btn btn-p" data-submit="${q.id}" ${sel.length === 0 ? "disabled" : ""}>提交本题</button>
+        </div>
+      </div>
+    ` : (res ? `
+      <div class="q-foot" style="justify-content:flex-end;">
+        <button class="btn" data-redo="${q.id}">重做本题（本轮）</button>
+      </div>
+    ` : "")}
+    ${expHtml}
+  `;
+
+  // Bind events
+  card.addEventListener("click", () => { focusQId = q.id; });
+  card.querySelectorAll("[data-topic]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const t = b.dataset.topic;
+      topicFilter = (topicFilter === t) ? null : t;
+      renderAll();
+    };
+  });
+  card.querySelectorAll("[data-opt]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      if (res || isReview) return;
+      const k = b.dataset.opt;
+      r.drafts[q.id] = r.drafts[q.id] || [];
+      if (q.type === "A") {
+        r.drafts[q.id] = [k];
+      } else {
+        const s = new Set(r.drafts[q.id]);
+        if (s.has(k)) s.delete(k); else s.add(k);
+        r.drafts[q.id] = Array.from(s).sort();
+      }
+      touchState(); renderAll();
+    };
+  });
+  card.querySelectorAll("[data-elim]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const k = b.dataset.elim;
+      const s = new Set(r.elims[q.id] || []);
+      if (s.has(k)) s.delete(k); else s.add(k);
+      r.elims[q.id] = Array.from(s);
+      touchState(); renderAll();
+    };
+  });
+  const giveupBtn = card.querySelector("[data-giveup]");
+  if (giveupBtn) giveupBtn.onclick = (e) => {
+    e.stopPropagation();
+    giveUpQuestion(q.id);
+  };
+  const subBtn = card.querySelector("[data-submit]");
+  if (subBtn) subBtn.onclick = (e) => {
+    e.stopPropagation();
+    submitQuestion(q.id);
+  };
+  const redoBtn = card.querySelector("[data-redo]");
+  if (redoBtn) redoBtn.onclick = (e) => {
+    e.stopPropagation();
+    delete r.results[q.id];
+    touchState(); renderAll();
+  };
+  card.querySelector("[data-star]").onclick = (e) => {
+    e.stopPropagation();
+    const idx = state.stars.indexOf(q.id);
+    if (idx >= 0) state.stars.splice(idx, 1); else state.stars.push(q.id);
+    touchState(); renderAll();
+  };
+  card.querySelector("[data-edit-ans]").onclick = (e) => {
+    e.stopPropagation();
+    openEditAnsModal(q);
+  };
+  card.querySelectorAll("[data-etag]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const tg = b.dataset.etag;
+      const s = new Set(state.errTags[q.id] || []);
+      if (s.has(tg)) s.delete(tg); else s.add(tg);
+      state.errTags[q.id] = Array.from(s);
+      touchState(); renderAll();
+    };
+  });
+  const ta = card.querySelector("[data-note]");
+  if (ta) {
+    ta.oninput = () => {
+      state.notes[q.id] = ta.value;
+      touchState();
+    };
+  }
+  return card;
+}
+
+function giveUpQuestion(qid) {
+  const r = getRound();
+  const q = QUESTIONS.find(x => x.id === qid);
+  if (!q || r.results[qid]) return;
+  r.results[qid] = {
+    sel: [],
+    status: "err",
+    giveup: true,
+    ts: Date.now()
+  };
+  delete r.drafts[qid];
+  r.updatedAt = Date.now();
+  touchState();
+  renderAll();
+}
+
+function submitQuestion(qid) {
+  const r = getRound();
+  const q = QUESTIONS.find(x => x.id === qid);
+  if (!q) return;
+  const picked = r.drafts[qid] || [];
+  if (picked.length === 0) return;
+  r.results[qid] = {
+    sel: [...picked].sort(),
+    status: gradeQuestion(q, picked),
+    ts: Date.now()
+  };
+  delete r.drafts[qid];
+  r.updatedAt = Date.now();
+  touchState();
+  renderAll();
+}
+
+function renderMainArea() {
+  const qa = document.getElementById("quizArea");
+  const sa = document.getElementById("studyArea");
+  const sn = document.getElementById("singleNav");
+
+  if (studyMode === "blanks") {
+    qa.classList.add("hidden"); sn.classList.add("hidden");
+    sa.classList.remove("hidden");
+    const formatBlank = (str) => escapeHtml(str).replace(/\{\{([\s\S]*?)\}\}/g, (_, ans) => `<span class="blank-ans${window._maskBlanks ? " masked" : ""}">${ans}</span>`);
+    sa.innerHTML = `<div class="study-head-bar"><strong>填空题完整版（${BLANKS.length} 题 · 蓝色为填空答案）</strong><button class="btn" id="btnToggleBlanks">${window._maskBlanks ? "显示蓝色答案" : "隐藏答案自测"}</button></div>` +
+      BLANKS.map((line, idx) => `<div class="study-item"><div class="study-a" style="font-size:14.5px;line-height:1.75;"><strong>${idx + 1}. </strong>${formatBlank(line)}</div></div>`).join("");
+    const tb = document.getElementById("btnToggleBlanks");
+    if (tb) tb.onclick = () => { window._maskBlanks = !window._maskBlanks; renderMainArea(); };
+    return;
+  }
+
+  if (studyMode === "terms" || studyMode === "essay") {
+    qa.classList.add("hidden"); sn.classList.add("hidden");
+    sa.classList.remove("hidden");
+    const items = studyMode === "terms" ? TERMS : ESSAYS;
+    sa.innerHTML = `<strong style="display:block;margin-bottom:10px;">${studyMode === "terms" ? "一、名词解释（10 题）" : "三、问答题（7 题）"}</strong>` +
+      items.map((it, idx) => `<div class="study-item"><div class="study-q">${idx + 1}. ${escapeHtml(it.t || it.term || it.q || "")}</div><div class="study-a">${escapeHtml(it.a || it.answer || "")}</div></div>`).join("");
+    return;
+  }
+
+  sa.classList.add("hidden");
+  qa.classList.remove("hidden");
+  qa.innerHTML = "";
+  const list = getVisibleQuestions();
+
+  if (list.length === 0) {
+    qa.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);padding:32px;">当前筛选/模式下暂无题目</div>`;
+    sn.classList.add("hidden");
+    return;
+  }
+
+  if (viewMode === "single") {
+    sn.classList.remove("hidden");
+    let idx = list.findIndex(q => q.id === focusQId);
+    if (idx < 0) { idx = 0; focusQId = list[0].id; }
+    qa.appendChild(buildQuestionCard(list[idx]));
+    document.getElementById("singlePos").textContent = `${idx + 1} / ${list.length}`;
+    document.getElementById("btnPrev").disabled = idx === 0;
+    document.getElementById("btnNext").disabled = idx === list.length - 1;
+  } else {
+    sn.classList.add("hidden");
+    list.forEach(q => qa.appendChild(buildQuestionCard(q)));
+  }
+}
+
+function renderAll() {
+  document.querySelectorAll("#modeSeg [data-mode]").forEach(b => {
+    b.classList.toggle("btn-active", b.dataset.mode === studyMode);
+  });
+  document.getElementById("btnViewToggle").textContent = viewMode === "list" ? "切换单题专注" : "切换整卷列表";
+  renderTopStats();
+  renderMainArea();
+}
+
+function setMode(m) {
+  studyMode = m;
+  renderAll();
+}
+
+// =========================================================================
+// 5. 交互事件与弹窗逻辑
+// =========================================================================
+document.getElementById("btnTheme").onclick = () => {
+  state.theme = state.theme === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", state.theme);
+  touchState();
+};
+
+document.getElementById("modeSeg").onclick = (e) => {
+  const b = e.target.closest("[data-mode]");
+  if (b) setMode(b.dataset.mode);
+};
+
+document.getElementById("btnViewToggle").onclick = () => {
+  viewMode = viewMode === "list" ? "single" : "list";
+  renderAll();
+};
+
+document.getElementById("btnPanelStats").onclick = () => {
+  document.getElementById("statsPanel").classList.toggle("hidden");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
+document.getElementById("btnCloseStats").onclick = () => {
+  document.getElementById("statsPanel").classList.add("hidden");
+};
+document.getElementById("btnClearFilter").onclick = () => {
+  topicFilter = null; renderAll();
+};
+
+document.getElementById("gridFilter").onclick = (e) => {
+  const b = e.target.closest("[data-gf]");
+  if (!b) return;
+  gridFilter = b.dataset.gf;
+  document.querySelectorAll("#gridFilter [data-gf]").forEach(x => x.classList.toggle("btn-active", x === b));
+  renderTopStats();
+};
+
+document.getElementById("btnSubmitAll").onclick = () => {
+  const r = getRound();
+  let count = 0;
+  r.poolIds.forEach(id => {
+    if (!r.results[id] && r.drafts[id] && r.drafts[id].length > 0) {
+      const q = QUESTIONS.find(x => x.id === id);
+      r.results[id] = { sel: [...r.drafts[id]].sort(), status: gradeQuestion(q, r.drafts[id]), ts: Date.now() };
+      delete r.drafts[id];
+      count++;
+    }
+  });
+  if (count > 0) { touchState(); renderAll(); }
+  else alert("当前没有已勾选但未提交的题目。");
+};
+
+document.getElementById("btnPrev").onclick = () => {
+  const list = getVisibleQuestions();
+  const idx = list.findIndex(q => q.id === focusQId);
+  if (idx > 0) { focusQId = list[idx - 1].id; renderAll(); window.scrollTo(0, 0); }
+};
+document.getElementById("btnNext").onclick = () => {
+  const list = getVisibleQuestions();
+  const idx = list.findIndex(q => q.id === focusQId);
+  if (idx < list.length - 1) { focusQId = list[idx + 1].id; renderAll(); window.scrollTo(0, 0); }
+};
+
+// Modals open/close
+document.querySelectorAll("[data-close]").forEach(b => {
+  b.onclick = () => document.getElementById(b.dataset.close).classList.remove("open");
+});
+document.querySelectorAll(".modal-bg").forEach(bg => {
+  bg.addEventListener("click", (e) => { if (e.target === bg) bg.classList.remove("open"); });
+});
+
+// New Round
+document.getElementById("btnNewRound").onclick = () => {
+  document.getElementById("newRoundModal").classList.add("open");
+};
+document.getElementById("btnConfirmNewRound").onclick = () => {
+  const scope = document.querySelector('input[name="rscope"]:checked').value;
+  let ids = QUESTIONS.map(q => q.id);
+  if (scope === "wrong") {
+    ids = QUESTIONS.filter(q => getHistoryStats(q.id).wrongCnt > 0).map(q => q.id);
+  } else if (scope === "x_miss_err") {
+    ids = QUESTIONS.filter(q => q.type === "X" && getHistoryStats(q.id).wrongCnt > 0).map(q => q.id);
+  } else if (scope === "star") {
+    ids = QUESTIONS.filter(q => state.stars.includes(q.id)).map(q => q.id);
+  } else if (scope === "smart") {
+    ids = QUESTIONS.filter(q => {
+      const h = getHistoryStats(q.id);
+      return h.wrongCnt > 0 || state.stars.includes(q.id) || h.consecOk < 2;
+    }).map(q => q.id);
+  }
+  if (ids.length === 0) {
+    alert("该筛选范围内暂时没有符合条件的题目，请换个范围。");
+    return;
+  }
+  const n = state.rounds.length + 1;
+  const nr = makeRound("r" + Date.now(), `第 ${n} 轮`, ids);
+  state.rounds.push(nr);
+  state.activeRoundId = nr.id;
+  focusQId = ids[0];
+  studyMode = "quiz";
+  document.getElementById("newRoundModal").classList.remove("open");
+  touchState(); renderAll(); window.scrollTo(0, 0);
+};
+
+// Edit Single Answer
+function openEditAnsModal(q) {
+  editTargetQId = q.id;
+  document.getElementById("editAnsTitle").textContent = `修改 ${q.id} 标答（${q.type === "A" ? "单选" : "多选"}）`;
+  const cur = getAns(q);
+  const box = document.getElementById("editAnsChecks");
+  box.innerHTML = ["A","B","C","D","E"].filter(k => q.options[k]).map(k => `
+    <label class="round-chip"><input type="${q.type === "A" ? "radio" : "checkbox"}" name="edans" value="${k}" ${cur.includes(k) ? "checked" : ""}> ${k}</label>
+  `).join("");
+  document.getElementById("editAnsModal").classList.add("open");
+}
+document.getElementById("btnSaveSingleAns").onclick = () => {
+  const picked = Array.from(document.querySelectorAll('input[name="edans"]:checked')).map(x => x.value).sort();
+  if (!picked.length) return alert("请至少勾选 1 个正确选项。");
+  state.ansOverrides[editTargetQId] = picked;
+  regradeAll();
+  document.getElementById("editAnsModal").classList.remove("open");
+  touchState(); renderAll();
+};
+
+// Backup / Bulk Answers / Markdown / Clear
+document.getElementById("btnPanelBackup").onclick = () => {
+  document.getElementById("backupModal").classList.add("open");
+};
+document.getElementById("btnExportJson").onclick = () => {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `${STORAGE_KEY}_backup.json`;
+  a.click();
+};
+document.getElementById("importJsonFile").onchange = (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    try {
+      const p = JSON.parse(rd.result);
+      if (!p || !Array.isArray(p.rounds)) throw new Error("格式无效");
+      state = p;
+      regradeAll();
+      touchState(); renderAll();
+      alert("导入成功！");
+    } catch (err) {
+      alert("导入失败：" + err.message);
+    }
+  };
+  rd.readAsText(file);
+};
+document.getElementById("btnApplyBulkAns").onclick = () => {
+  const raw = document.getElementById("bulkAnsInput").value.trim();
+  const tokens = raw.split(/\s+/).filter(Boolean);
+  let ok = 0;
+  tokens.forEach(tok => {
+    const m = tok.match(/^([AX]\d+)[:=：]([A-E]+)$/i);
+    if (m) {
+      const id = m[1].toUpperCase();
+      const q = QUESTIONS.find(x => x.id === id);
+      if (q) {
+        state.ansOverrides[id] = Array.from(new Set(m[2].toUpperCase().split(""))).sort();
+        ok++;
+      }
+    }
+  });
+  regradeAll();
+  touchState(); renderAll();
+  document.getElementById("bulkAnsMsg").textContent = `已更新 ${ok} 题标答`;
+};
+document.getElementById("btnResetAnsOverrides").onclick = () => {
+  state.ansOverrides = {};
+  regradeAll();
+  touchState(); renderAll();
+  document.getElementById("bulkAnsMsg").textContent = "已恢复默认标答";
+};
+
+document.getElementById("btnGenMd").onclick = () => {
+  const lines = [`# 分细一-1章-蛋白质的结构与功能 · 复盘报告`, ""];
+  lines.push("## 各轮战绩");
+  state.rounds.forEach(r => {
+    const d = r.poolIds.filter(id => r.results[id]);
+    const ok = d.filter(id => r.results[id].status === "ok").length;
+    lines.push(`- ${r.name}：${d.length}/${r.poolIds.length} 题，全对 ${ok}（${d.length ? Math.round(ok/d.length*100) : 0}%）`);
+  });
+  lines.push("", "## 错题 / 漏选 / 重点题汇总");
+  QUESTIONS.forEach(q => {
+    const h = getHistoryStats(q.id);
+    const st = state.stars.includes(q.id);
+    const note = state.notes[q.id] || "";
+    const tags = (state.errTags[q.id] || []).join("、");
+    if (h.wrongCnt > 0 || st || note) {
+      lines.push(`- **${q.id}** ${q.q}｜标答：**${getAns(q).join("")}**｜${h.seq.join(" → ") || "未做"}${st ? " ★重点" : ""}${tags ? `｜错因：${tags}` : ""}${note ? `\n  笔记：${note}` : ""}`);
+    }
+  });
+  const md = lines.join("\n");
+  const ta = document.getElementById("mdPreview");
+  ta.value = md; ta.classList.remove("hidden");
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(md).then(() => alert("已复制 Markdown 复盘报告到剪贴板！")).catch(() => { ta.select(); });
+  } else {
+    ta.select();
+  }
+};
+
+document.getElementById("btnAskClear").onclick = () => {
+  document.getElementById("clearConfirmModal").classList.add("open");
+};
+document.getElementById("btnDoClear").onclick = () => {
+  state = emptyState();
+  touchState();
+  document.getElementById("clearConfirmModal").classList.remove("open");
+  document.getElementById("backupModal").classList.remove("open");
+  focusQId = QUESTIONS[0].id;
+  renderAll();
+};
+
+// Sync Pill & Auth Modal
+document.getElementById("syncPill").onclick = () => {
+  if (fb.user) pullCloud();
+  else openAuthModal();
+};
+document.getElementById("btnAuth").onclick = openAuthModal;
+let authMode = "login";
+function setAuthMode(mode) {
+  authMode = mode;
+  document.getElementById("authErr").classList.add("hidden");
+  document.getElementById("authOk").classList.add("hidden");
+  document.getElementById("tabLogin").classList.toggle("btn-active", mode === "login");
+  document.getElementById("tabSignup").classList.toggle("btn-active", mode === "signup");
+  document.getElementById("authResetRow").classList.toggle("hidden", mode !== "login");
+  document.getElementById("btnLoginSubmit").textContent = mode === "login" ? "登录同步" : "注册并登录";
+  document.getElementById("authPass").setAttribute("autocomplete", mode === "login" ? "current-password" : "new-password");
+}
+function formatAuthErr(err) {
+  const map = {
+    "auth/invalid-credential": "邮箱或密码不正确，请检查后再试。",
+    "auth/user-not-found": "该邮箱尚未注册，请切换到「注册新账号」。",
+    "auth/wrong-password": "密码不正确，如忘记可点下方重置密码。",
+    "auth/email-already-in-use": "该邮箱已经注册过，请直接切换到「登录」。",
+    "auth/weak-password": "密码至少需要 6 位。",
+    "auth/invalid-email": "邮箱格式不正确。",
+    "auth/too-many-requests": "操作太频繁，请稍后再试。"
+  };
+  return map[err && err.code] || (err && (err.message || err.code)) || "未知错误";
+}
+document.getElementById("tabLogin").onclick = () => setAuthMode("login");
+document.getElementById("tabSignup").onclick = () => setAuthMode("signup");
+document.getElementById("btnResetPass").onclick = async () => {
+  const errEl = document.getElementById("authErr");
+  const okEl = document.getElementById("authOk");
+  errEl.classList.add("hidden"); okEl.classList.add("hidden");
+  if (!fb.ready) {
+    errEl.textContent = "当前环境无法连接云端，请检查网络后再试。";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  const email = document.getElementById("authEmail").value.trim();
+  if (!email) {
+    errEl.textContent = "请先在上方填写你的邮箱地址。";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  try {
+    await fb.fns.sendPasswordResetEmail(fb.auth, email);
+    okEl.textContent = "重置密码邮件已发送至 " + email + "（请留意垃圾箱）。";
+    okEl.classList.remove("hidden");
+  } catch (err) {
+    errEl.textContent = "发送失败：" + formatAuthErr(err);
+    errEl.classList.remove("hidden");
+  }
+};
+function openAuthModal() {
+  document.getElementById("authErr").classList.add("hidden");
+  document.getElementById("authOk").classList.add("hidden");
+  if (fb.user) {
+    document.getElementById("authTabs").classList.add("hidden");
+    document.getElementById("authForm").classList.add("hidden");
+    document.getElementById("authSignedIn").classList.remove("hidden");
+    document.getElementById("authUserLabel").textContent = fb.user.email || fb.user.uid;
+  } else {
+    setAuthMode("login");
+    document.getElementById("authTabs").classList.remove("hidden");
+    document.getElementById("authForm").classList.remove("hidden");
+    document.getElementById("authSignedIn").classList.add("hidden");
+  }
+  document.getElementById("authModal").classList.add("open");
+}
+document.getElementById("authForm").onsubmit = async (e) => {
+  e.preventDefault();
+  const errEl = document.getElementById("authErr");
+  const okEl = document.getElementById("authOk");
+  errEl.classList.add("hidden"); okEl.classList.add("hidden");
+  if (!fb.ready) {
+    errEl.textContent = "当前环境无法连接 Firebase 云端（离线或网络受限），已自动使用本地存储模式。";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  const email = document.getElementById("authEmail").value.trim();
+  const pass = document.getElementById("authPass").value;
+  const btn = document.getElementById("btnLoginSubmit");
+  btn.disabled = true; btn.textContent = authMode === "login" ? "登录中..." : "注册中...";
+  try {
+    if (authMode === "login") {
+      await fb.fns.signInWithEmailAndPassword(fb.auth, email, pass);
+    } else {
+      await fb.fns.createUserWithEmailAndPassword(fb.auth, email, pass);
+    }
+    document.getElementById("authPass").value = "";
+    document.getElementById("authModal").classList.remove("open");
+  } catch (err) {
+    errEl.textContent = (authMode === "login" ? "登录失败：" : "注册失败：") + formatAuthErr(err);
+    errEl.classList.remove("hidden");
+  } finally {
+    btn.disabled = false; btn.textContent = authMode === "login" ? "登录同步" : "注册并登录";
+  }
+};
+document.getElementById("btnLogout").onclick = async () => {
+  if (fb.ready) await fb.fns.signOut(fb.auth);
+  document.getElementById("authModal").classList.remove("open");
+};
+
+// Desktop Shortcuts
+window.addEventListener("keydown", (e) => {
+  if (document.querySelector(".modal-bg.open")) return;
+  if (["INPUT","TEXTAREA","SELECT"].includes(e.target.tagName)) return;
+  if (studyMode === "terms" || studyMode === "essay") return;
+  const q = QUESTIONS.find(x => x.id === focusQId);
+  if (!q) return;
+  const r = getRound();
+  const k = e.key.toUpperCase();
+  if (["A","B","C","D","E"].includes(k) && q.options[k]) {
+    if (e.shiftKey) {
+      if (!r.results[q.id]) {
+        const s = new Set(r.elims[q.id] || []);
+        if (s.has(k)) s.delete(k); else s.add(k);
+        r.elims[q.id] = Array.from(s);
+        touchState(); renderAll();
+      }
+    } else if (!r.results[q.id] && studyMode !== "review") {
+      r.drafts[q.id] = r.drafts[q.id] || [];
+      if (q.type === "A") r.drafts[q.id] = [k];
+      else {
+        const s = new Set(r.drafts[q.id]);
+        if (s.has(k)) s.delete(k); else s.add(k);
+        r.drafts[q.id] = Array.from(s).sort();
+      }
+      touchState(); renderAll();
+    }
+  } else if (k === "F") {
+    const idx = state.stars.indexOf(q.id);
+    if (idx >= 0) state.stars.splice(idx, 1); else state.stars.push(q.id);
+    touchState(); renderAll();
+  } else if (e.key === "Enter") {
+    if (!r.results[q.id] && (r.drafts[q.id] || []).length) submitQuestion(q.id);
+    else if (viewMode === "single") document.getElementById("btnNext").click();
+  } else if (e.key === "ArrowLeft") {
+    const list = getVisibleQuestions();
+    const idx = list.findIndex(x => x.id === focusQId);
+    if (idx > 0) { focusQId = list[idx-1].id; renderAll(); }
+  } else if (e.key === "ArrowRight") {
+    const list = getVisibleQuestions();
+    const idx = list.findIndex(x => x.id === focusQId);
+    if (idx < list.length - 1) { focusQId = list[idx+1].id; renderAll(); }
+  }
+});
+
+// =========================================================================
+// 6. 首屏立即同步渲染 + 后台非阻塞启动云端同步
+// =========================================================================
+renderAll();
+setTimeout(initFirebaseBackground, 50);
+</script>
+</body>
+</html>

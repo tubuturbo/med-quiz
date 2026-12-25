@@ -1,0 +1,4371 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="分细一-2章-核酸的结构与功能">
+<title>分细一-2章-核酸的结构与功能</title>
+<style>
+:root {
+  --bg: #f3f5f9;
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+  --surface-3: #eef2f7;
+  --border: #dfe5ee;
+  --text: #16202e;
+  --muted: #64748b;
+  --primary: #2563eb;
+  --primary-h: #1d4ed8;
+  --primary-soft: #eff6ff;
+  --ok: #15803d;
+  --ok-bg: #dcfce7;
+  --ok-bd: #86efac;
+  --miss: #b45309;
+  --miss-bg: #fef3c7;
+  --miss-bd: #fcd34d;
+  --err: #b91c1c;
+  --err-bg: #fee2e2;
+  --err-bd: #fca5a5;
+  --star: #ca8a04;
+  --star-bg: #fef9c3;
+  --info: #1d4ed8;
+  --info-bg: #dbeafe;
+  --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+  --r: 12px;
+  --rs: 8px;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+}
+[data-theme="dark"] {
+  --bg: #0f141c;
+  --surface: #171f2b;
+  --surface-2: #1c2635;
+  --surface-3: #222e40;
+  --border: #2c3a4f;
+  --text: #e6ecf5;
+  --muted: #93a4bc;
+  --primary: #3b82f6;
+  --primary-h: #60a5fa;
+  --primary-soft: #172a4a;
+  --ok: #4ade80;
+  --ok-bg: #112e1d;
+  --ok-bd: #1f5c37;
+  --miss: #fbbf24;
+  --miss-bg: #31250c;
+  --miss-bd: #6b4e16;
+  --err: #f87171;
+  --err-bg: #36171a;
+  --err-bd: #70292f;
+  --star: #facc15;
+  --star-bg: #332a0c;
+  --info: #60a5fa;
+  --info-bg: #162b4d;
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  font-size: 14px;
+  padding-bottom: calc(36px + env(safe-area-inset-bottom));
+}
+.topbar {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding-top: env(safe-area-inset-top);
+}
+.topbar-in {
+  max-width: 1020px; margin: 0 auto;
+  padding: 8px 14px 6px;
+}
+.top-row1 {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+}
+.brand-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+.title { font-size: 15px; font-weight: 700; white-space: nowrap; }
+.sync-pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 11px; color: var(--muted);
+  background: var(--surface-3); border: 1px solid var(--border);
+  padding: 2px 9px; border-radius: 999px; cursor: pointer;
+  white-space: nowrap;
+}
+.sync-pill.ok { color: var(--ok); border-color: var(--ok-bd); background: var(--ok-bg); }
+.sync-pill.err { color: var(--err); border-color: var(--err-bd); background: var(--err-bg); }
+.sync-pill.syncing { color: var(--miss); border-color: var(--miss-bd); background: var(--miss-bg); }
+.top-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.prog-track {
+  height: 4px; background: var(--surface-3); border-radius: 99px;
+  overflow: hidden; margin: 7px 0 6px;
+}
+.prog-fill {
+  height: 100%; background: var(--primary); width: 0%; transition: width .2s;
+}
+.top-row2 {
+  display: flex; flex-direction: column; align-items: stretch; gap: 6px;
+}
+.top-subrow {
+  display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
+}
+.seg { display: contents; }
+.top-row2 .btn { padding: 4px 8px; font-size: 12px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  padding: 5px 10px; border-radius: var(--rs);
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--text); font-size: 12px; font-weight: 600;
+  cursor: pointer; font-family: inherit; white-space: nowrap;
+  transition: background .12s, border-color .12s;
+}
+.btn:hover:not(:disabled) { background: var(--surface-3); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn-p { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn-p:hover:not(:disabled) { background: var(--primary-h); }
+.btn-d { color: var(--err); border-color: var(--err-bd); background: var(--err-bg); }
+.btn-active { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn-icon { padding: 5px 7px; }
+.container { max-width: 1020px; margin: 0 auto; padding: 14px; display: flex; flex-direction: column; gap: 14px; }
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); box-shadow: var(--shadow); padding: 16px;
+}
+.q-card { padding: 16px; }
+.q-head {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 8px; margin-bottom: 8px; flex-wrap: wrap;
+}
+.badges { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.badge {
+  font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+  background: var(--surface-3); color: var(--muted); border: 1px solid var(--border);
+}
+.b-a { background: var(--info-bg); color: var(--info); border-color: transparent; }
+.b-b { background: #e0f2fe; color: #0369a1; border-color: transparent; }
+[data-theme="dark"] .b-b { background: #0c2d48; color: #38bdf8; }
+.b-tf { background: #fef3c7; color: #b45309; border-color: transparent; }
+[data-theme="dark"] .b-tf { background: #451a03; color: #fbbf24; }
+.blank-ans { color: var(--primary); font-weight: 700; padding: 0 3px; border-bottom: 1.5px solid var(--primary); }
+.blank-ans.masked { background: var(--primary-soft); color: transparent; border-radius: 4px; user-select: none; }
+.study-head-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.b-x { background: #ede9fe; color: #6d28d9; border-color: transparent; }
+[data-theme="dark"] .b-x { background: #2e1d52; color: #c4b5fd; }
+.b-ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+.b-miss { background: var(--miss-bg); color: var(--miss); border-color: var(--miss-bd); }
+.b-err { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); }
+.b-star { background: var(--star-bg); color: var(--star); border-color: var(--miss-bd); }
+.b-topic { font-weight: 500; cursor: pointer; }
+.b-topic:hover { border-color: var(--primary); color: var(--primary); }
+.q-stem { font-size: 16px; font-weight: 600; margin: 4px 0 12px; line-height: 1.5; }
+.opts { display: flex; flex-direction: column; gap: 8px; }
+.opt-row { display: flex; align-items: stretch; gap: 6px; }
+.opt-btn {
+  flex: 1; text-align: left; display: flex; align-items: flex-start; gap: 10px;
+  padding: 10px 12px; border-radius: var(--rs);
+  border: 1.5px solid var(--border); background: var(--surface);
+  color: var(--text); font-size: 14px; line-height: 1.45;
+  cursor: pointer; font-family: inherit;
+}
+.opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--surface-2); }
+.opt-btn.sel { border-color: var(--primary); background: var(--primary-soft); }
+.opt-btn.elim .opt-txt { text-decoration: line-through; opacity: .45; }
+.opt-btn.c-ok { border-color: var(--ok-bd); background: var(--ok-bg); }
+.opt-btn.c-err { border-color: var(--err-bd); background: var(--err-bg); }
+.opt-btn.c-miss { border-color: var(--miss-bd); background: var(--miss-bg); border-style: dashed; }
+.opt-k {
+  width: 24px; height: 24px; border-radius: 6px; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700;
+  background: var(--surface-3); border: 1px solid var(--border); color: var(--text);
+}
+.opt-btn.sel .opt-k { background: var(--primary); color: #fff; border-color: var(--primary); }
+.opt-btn.c-ok .opt-k { background: var(--ok); color: #fff; border-color: var(--ok); }
+.opt-btn.c-err .opt-k { background: var(--err); color: #fff; border-color: var(--err); }
+.opt-btn.c-miss .opt-k { background: var(--miss); color: #fff; border-color: var(--miss); }
+.elim-btn {
+  width: 34px; border-radius: var(--rs); border: 1px solid var(--border);
+  background: var(--surface-2); color: var(--muted); cursor: pointer;
+  font-size: 12px; font-weight: 700; flex-shrink: 0;
+}
+.elim-btn.on { background: var(--surface-3); color: var(--text); border-color: var(--muted); }
+.q-foot {
+  margin-top: 12px; display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; flex-wrap: wrap;
+}
+.exp-wrap {
+  margin-top: 14px; border-top: 1px dashed var(--border); padding-top: 12px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.exp-summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  padding: 8px 12px; border-radius: var(--rs); font-size: 13px; font-weight: 600;
+  background: var(--surface-2); border: 1px solid var(--border);
+}
+.exp-summary.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+.exp-summary.miss { background: var(--miss-bg); color: var(--miss); border-color: var(--miss-bd); }
+.exp-summary.err { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); }
+.note-box {
+  font-size: 12px; padding: 8px 10px; border-radius: var(--rs);
+  background: var(--miss-bg); color: var(--miss); border: 1px solid var(--miss-bd);
+}
+.tb-box {
+  font-size: 12px; padding: 8px 10px; border-radius: var(--rs);
+  background: var(--info-bg); color: var(--info); border: 1px solid var(--border);
+}
+.exp-list { display: flex; flex-direction: column; gap: 6px; }
+.exp-card {
+  padding: 9px 11px; border-radius: var(--rs);
+  border: 1px solid var(--border); background: var(--surface-2);
+  font-size: 13px; line-height: 1.5;
+}
+.exp-card.is-ok { border-left: 4px solid var(--ok); }
+.exp-card.is-err { border-left: 4px solid var(--err); }
+.exp-card.is-miss { border-left: 4px solid var(--miss); }
+.exp-card-head {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 3px; font-weight: 700;
+}
+.tag-mini {
+  font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 99px;
+}
+.meta-editor {
+  margin-top: 8px; padding: 10px; border-radius: var(--rs);
+  background: var(--surface-2); border: 1px solid var(--border);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.err-tags { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.err-tag {
+  font-size: 11px; padding: 3px 8px; border-radius: 99px;
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--muted); cursor: pointer;
+}
+.err-tag.on { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); font-weight: 700; }
+textarea, input[type="text"], input[type="email"], input[type="password"], select {
+  font-family: inherit; font-size: 13px; color: var(--text);
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--rs); padding: 7px 10px;
+}
+textarea { width: 100%; resize: vertical; min-height: 54px; }
+.grid-nav {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 6px;
+}
+.cell {
+  height: 36px; border-radius: 7px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); font-size: 11px; font-weight: 700;
+  cursor: pointer; position: relative; display: flex; align-items: center; justify-content: center;
+}
+.cell.cur { outline: 2px solid var(--primary); outline-offset: 1px; }
+.cell.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+.cell.miss { background: var(--miss-bg); color: var(--miss); border-color: var(--miss-bd); }
+.cell.err { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); }
+.cell.star::after {
+  content: "★"; position: absolute; top: -4px; right: 1px; font-size: 9px; color: var(--star);
+}
+.stats-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px;
+}
+.stat-box {
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: var(--rs); padding: 8px 10px; text-align: center;
+}
+.stat-v { font-size: 18px; font-weight: 700; }
+.stat-l { font-size: 11px; color: var(--muted); }
+.topic-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 6px 8px; border-radius: var(--rs); border: 1px solid var(--border);
+  background: var(--surface-2); font-size: 12px; cursor: pointer;
+}
+.topic-row:hover { border-color: var(--primary); }
+.round-chip {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px;
+  border-radius: var(--rs); border: 1px solid var(--border); background: var(--surface-2);
+  font-size: 12px; cursor: pointer;
+}
+.round-chip.active { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); font-weight: 700; }
+.single-nav {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 14px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r);
+}
+.study-item {
+  border: 1px solid var(--border); border-radius: var(--rs);
+  padding: 12px; background: var(--surface-2); margin-bottom: 8px;
+}
+.study-q { font-weight: 700; font-size: 14px; margin-bottom: 6px; }
+.study-a { font-size: 13px; white-space: pre-line; color: var(--text); }
+.modal-bg {
+  position: fixed; inset: 0; background: rgba(0, 0, 0, 0.5);
+  display: none; align-items: center; justify-content: center; padding: 14px; z-index: 100;
+}
+.modal-bg.open { display: flex; }
+.modal {
+  width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 18px; box-shadow: 0 20px 50px rgba(0,0,0,0.28);
+}
+.modal h3 { margin: 0 0 8px; font-size: 16px; }
+.modal-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+.hidden { display: none !important; }
+.muted { color: var(--muted); font-size: 12px; }
+.row-wrap { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+@media (max-width: 640px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .q-stem { font-size: 15px; }
+  .opt-btn { font-size: 13.5px; padding: 9px 10px; }
+  .card, .q-card { padding: 12px; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="top-row1">
+      <div class="brand-wrap">
+        <a class="btn" href="./index.html" style="text-decoration:none;padding:4px 9px;font-size:12px;" title="返回刷题总目录">← 目录</a>
+        <span class="title">分细一-2章-核酸的结构与功能</span>
+        <span class="sync-pill" id="syncPill" title="点击重试同步或查看状态">📱 已暂存本地</span>
+        <span class="badge" id="roundBadge">第 1 轮 · 0/100</span>
+      </div>
+      <div class="top-actions">
+        <button class="btn btn-icon" id="btnTheme" title="切换浅色/深色模式" aria-label="切换主题">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <button class="btn" id="btnAuth">云端登录</button>
+      </div>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+    <div class="top-row2">
+      <div class="top-subrow">
+        <button class="btn" id="btnPanelStats" style="border-color:var(--primary);color:var(--primary);">题卡</button>
+        <div class="seg" id="modeSeg">
+          <button class="btn btn-active" data-mode="quiz">刷题</button>
+          <button class="btn" data-mode="review">背题复盘</button>
+          <button class="btn" data-mode="focus">错题与重点</button>
+          <button class="btn" data-mode="terms">名解(7)</button>
+          <button class="btn" data-mode="essay">问答(3)</button>
+        </div>
+      </div>
+      <div class="top-subrow">
+        <button class="btn btn-p" id="btnNewRound">+ 新一轮</button>
+        <button class="btn" id="btnSubmitAll">整卷交卷</button>
+        <button class="btn" id="btnViewToggle">切换单题专注</button>
+        <button class="btn" id="btnPanelBackup">备份/数据</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- Collapsible Filter Banner -->
+  <div class="card hidden" id="filterBanner" style="padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+    <span id="filterBannerText" style="font-size:13px;font-weight:600;"></span>
+    <button class="btn" id="btnClearFilter">清除筛选</button>
+  </div>
+
+  <!-- Stats & Navigation Grid Panel -->
+  <section class="card" id="statsPanel">
+    <div class="row-wrap" style="justify-content:space-between;margin-bottom:10px;">
+      <strong>轮次对比与历史快照</strong>
+      <button class="btn" id="btnCloseStats">收起</button>
+    </div>
+    <div class="row-wrap" id="roundsBar" style="margin-bottom:12px;"></div>
+    <div class="stats-grid">
+      <div class="stat-box"><div class="stat-v" id="stDone">0/100</div><div class="stat-l">本轮已交</div></div>
+      <div class="stat-box"><div class="stat-v" id="stAcc">-</div><div class="stat-l">本轮全对率</div></div>
+      <div class="stat-box"><div class="stat-v" id="stMiss" style="color:var(--miss);">0</div><div class="stat-l">漏选(X型)</div></div>
+      <div class="stat-box"><div class="stat-v" id="stErr" style="color:var(--err);">0</div><div class="stat-l">错选/多选</div></div>
+    </div>
+    <div style="margin-bottom:10px;">
+      <div class="row-wrap" style="justify-content:space-between;margin-bottom:6px;">
+        <strong style="font-size:13px;">题卡导航宫格（点击跳题）</strong>
+        <div class="row-wrap" id="gridFilter">
+          <button class="btn btn-active" data-gf="all">全部</button>
+          <button class="btn" data-gf="A">A型</button>
+          <button class="btn" data-gf="X">X型</button>
+          <button class="btn" data-gf="unanswered">未做</button>
+          <button class="btn" data-gf="wrong">错/漏</button>
+          <button class="btn" data-gf="star">重点</button>
+        </div>
+      </div>
+      <div class="grid-nav" id="gridNav"></div>
+    </div>
+    <div>
+      <strong style="font-size:13px;display:block;margin-bottom:6px;">考点薄弱分析（点击筛选该考点题目）</strong>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px;" id="topicStats"></div>
+    </div>
+  </section>
+
+  <!-- Quiz / Review Container -->
+  <div id="quizArea" style="display:flex;flex-direction:column;gap:12px;"></div>
+
+  <!-- Single View Footer Nav -->
+  <div class="single-nav hidden" id="singleNav">
+    <button class="btn" id="btnPrev">← 上一题</button>
+    <span class="muted" id="singlePos" style="font-weight:700;">1 / 100</span>
+    <button class="btn btn-p" id="btnNext">下一题 →</button>
+  </div>
+
+  <!-- Study Area (名词解释 & 问答题) -->
+  <section class="card hidden" id="studyArea"></section>
+
+  <div class="muted" style="text-align:center;padding:6px 0;">
+    快捷键：<code>A–E</code> 选择 · <code>Shift+A–E</code> 排除 · <code>Enter</code> 提交/下一题 · <code>←/→</code> 切题 · <code>F</code> 标为重点
+  </div>
+</main>
+
+<!-- Modal: Start New Round -->
+<div class="modal-bg" id="newRoundModal">
+  <div class="modal">
+    <h3>开启新一轮复习（保留全部历史记录）</h3>
+    <p class="muted">之前各轮的作答、正确率快照、错因与笔记都会完整保留。请选择本轮刷题范围：</p>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;" id="scopeOpts">
+      <label class="round-chip"><input type="radio" name="rscope" value="all" checked> 全卷重刷（100 题）</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="wrong"> 仅刷错题（历史错过或上一轮未全对）</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="x_miss_err"> 仅刷 X 型漏选或错选题</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="star"> 仅刷重点收藏题</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="smart"> 智能复盘池（错题 + 重点 + 尚未连对2次）</label>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" data-close="newRoundModal">取消</button>
+      <button class="btn btn-p" id="btnConfirmNewRound">开始新轮次</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Backup / Data / Bulk Answer / Clear -->
+<div class="modal-bg" id="backupModal">
+  <div class="modal">
+    <h3>备份、标答校对与数据管理</h3>
+    <div style="display:flex;flex-direction:column;gap:12px;margin-top:10px;">
+      <div style="padding:10px;border:1px solid var(--border);border-radius:var(--rs);background:var(--surface-2);">
+        <strong style="font-size:13px;">进度备份（JSON）</strong>
+        <div class="row-wrap" style="margin-top:8px;">
+          <button class="btn" id="btnExportJson">导出 JSON 备份</button>
+          <label class="btn" style="margin:0;">导入 JSON 备份<input type="file" id="importJsonFile" accept=".json" class="hidden"></label>
+        </div>
+      </div>
+
+      <div style="padding:10px;border:1px solid var(--border);border-radius:var(--rs);background:var(--surface-2);">
+        <strong style="font-size:13px;">Markdown 复盘报告</strong>
+        <div class="row-wrap" style="margin-top:8px;">
+          <button class="btn btn-p" id="btnGenMd">一键复制复盘报告</button>
+        </div>
+        <textarea id="mdPreview" class="hidden" style="margin-top:8px;min-height:110px;" readonly></textarea>
+      </div>
+
+      <div style="padding:10px;border:1px solid var(--border);border-radius:var(--rs);background:var(--surface-2);">
+        <strong style="font-size:13px;">批量粘贴标答（校对书后答案）</strong>
+        <div class="muted" style="margin:4px 0;">格式示例：<code>A1:B A2:D X3:ABDE</code>（空格或换行分隔，留空不改）</div>
+        <textarea id="bulkAnsInput" placeholder="例如：&#10;A26:E&#10;X3:ABDE&#10;X18:ABCD"></textarea>
+        <div class="row-wrap" style="margin-top:6px;">
+          <button class="btn" id="btnApplyBulkAns">应用批量标答</button>
+          <button class="btn" id="btnResetAnsOverrides">恢复默认标答</button>
+          <span class="muted" id="bulkAnsMsg"></span>
+        </div>
+      </div>
+
+      <div style="padding:10px;border:1px solid var(--err-bd);border-radius:var(--rs);background:var(--err-bg);">
+        <strong style="font-size:13px;color:var(--err);">危险区域（彻底抹除，与「开启新一轮」不同）</strong>
+        <div class="muted" style="margin:4px 0 8px;">仅当你确定要删除全部轮次、错题、笔记与收藏时使用。</div>
+        <button class="btn btn-d" id="btnAskClear">清空作答记录</button>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" data-close="backupModal">关闭</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Double-Confirm Clear -->
+<div class="modal-bg" id="clearConfirmModal">
+  <div class="modal">
+    <h3 style="color:var(--err);">二次确认：清空全部作答记录</h3>
+    <p class="muted">此操作会永久清空本套题所有轮次的历史快照、作答、错因标签与个人笔记，无法撤销。如只是想重刷，请点取消并改用「+ 新一轮」。</p>
+    <div class="modal-foot">
+      <button class="btn" data-close="clearConfirmModal">取消</button>
+      <button class="btn btn-d" id="btnDoClear">确定彻底清空</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Manual Edit Answer for Single Question -->
+<div class="modal-bg" id="editAnsModal">
+  <div class="modal">
+    <h3 id="editAnsTitle">修改标答</h3>
+    <p class="muted">对照书后参考答案勾选本题正确选项，保存后将立即按新标答重新判分。</p>
+    <div class="row-wrap" id="editAnsChecks" style="margin:10px 0;"></div>
+    <div class="modal-foot">
+      <button class="btn" data-close="editAnsModal">取消</button>
+      <button class="btn btn-p" id="btnSaveSingleAns">保存标答</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Cloud Auth (Login / Register / Password Reset) -->
+<div class="modal-bg" id="authModal">
+  <div class="modal">
+    <h3 id="authTitle">云端同步账号</h3>
+    <p class="muted" id="authDesc">登录或免费注册邮箱账号，实现手机与电脑跨设备云端同步（每人进度完全独立、互不可见）。未登录也可离线完整使用。</p>
+    <div id="authErr" class="note-box hidden" style="margin-bottom:10px;background:var(--err-bg);color:var(--err);border-color:var(--err-bd);"></div>
+    <div id="authOk" class="note-box hidden" style="margin-bottom:10px;background:var(--ok-bg);color:var(--ok);border-color:var(--ok-bd);"></div>
+    <div id="authTabs" class="seg" style="margin-bottom:12px;">
+      <button type="button" class="btn btn-active" id="tabLogin">登录</button>
+      <button type="button" class="btn" id="tabSignup">注册新账号</button>
+    </div>
+    <form id="authForm">
+      <div style="margin-bottom:8px;">
+        <div class="muted" style="margin-bottom:3px;">邮箱</div>
+        <input type="email" id="authEmail" required style="width:100%;" placeholder="your@email.com" autocomplete="email">
+      </div>
+      <div style="margin-bottom:6px;">
+        <div class="muted" style="margin-bottom:3px;">密码</div>
+        <input type="password" id="authPass" required minlength="6" style="width:100%;" placeholder="至少 6 位" autocomplete="current-password">
+      </div>
+      <div id="authResetRow" style="text-align:right;margin-bottom:10px;">
+        <button type="button" id="btnResetPass" style="background:none;border:none;color:var(--pri);font-size:12px;cursor:pointer;padding:2px 0;">忘记密码？发送重置邮件</button>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" data-close="authModal">取消</button>
+        <button type="submit" class="btn btn-p" id="btnLoginSubmit">登录同步</button>
+      </div>
+    </form>
+    <div id="authSignedIn" class="hidden">
+      <div class="tb-box" style="margin-bottom:10px;">当前已登录：<strong id="authUserLabel"></strong></div>
+      <div class="modal-foot">
+        <button class="btn" data-close="authModal">关闭</button>
+        <button class="btn btn-d" id="btnLogout">退出登录</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// =========================================================================
+// 1. 独立题库区（QUESTIONS）— 方便后续核对、勘误或追加
+// =========================================================================
+const STORAGE_KEY = "quiz_molcell1_ch02_ax_v1";
+const APP_ID = "med-quiz-molcell1-ch02";
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyB-cPNJswjxIxMDrpO90zhWvgZi35LtHH0",
+  authDomain: "homework-1ed6a.firebaseapp.com",
+  projectId: "homework-1ed6a",
+  storageBucket: "homework-1ed6a.firebasestorage.app",
+  messagingSenderId: "30011273248",
+  appId: "1:30011273248:web:e80a38bb0e2bf5006fcc45",
+  measurementId: "G-1MVZ40WLJB"
+};
+
+const QUESTIONS = [
+  {
+    "id": "A1",
+    "type": "A",
+    "num": "1",
+    "q": "组成核酸分子的碱基主要有",
+    "options": {
+      "A": "A、T、C、G",
+      "B": "A、U、C、G",
+      "C": "A、T、C、G、U",
+      "D": "A、U、C、G、I",
+      "E": "A、U、C、G、Ψ"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "核酸碱基组成"
+    ],
+    "explanations": {
+      "A": "错误，A、T、C、G只是DNA的碱基，漏了RNA里的U。",
+      "B": "错误，A、U、C、G只是RNA的碱基，漏了DNA里的T。",
+      "C": "正确！核酸包括DNA（含A、T、C、G）和RNA（含A、U、C、G），合起来主要碱基共5种：A、T、C、G、U！",
+      "D": "错误，I（次黄嘌呤）是稀有碱基，且漏了T。",
+      "E": "错误，Ψ（假尿嘧啶）是tRNA中的稀有碱基，且漏了T。"
+    }
+  },
+  {
+    "id": "A2",
+    "type": "A",
+    "num": "2",
+    "q": "▲核酸中核苷酸之间的连接方式是",
+    "options": {
+      "A": "1',5'-糖苷键",
+      "B": "氢键",
+      "C": "3',5'-磷酸二酯键",
+      "D": "1',3'-磷酸二酯键",
+      "E": "2',5'-磷酸二酯键"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "核酸一级结构",
+      "3',5'-磷酸二酯键"
+    ],
+    "explanations": {
+      "A": "错误，糖苷键连接的是戊糖的1'碳和碱基，不是连接相邻核苷酸。",
+      "B": "错误，氢键是连接DNA两条互补链碱基对的次级键。",
+      "C": "正确。上一个核苷酸的3'-羟基与下一个核苷酸的5'-磷酸脱水缩合形成「3',5'-磷酸二酯键」，像铁链一样把核苷酸串成核酸长链！",
+      "D": "错误，1'碳连的是碱基，不参与形成磷酸二酯键。",
+      "E": "错误，常规DNA和RNA主链是3',5'-磷酸二酯键（2',5'仅见于套索内含子剪接中间体等特殊结构）。"
+    }
+  },
+  {
+    "id": "A3",
+    "type": "A",
+    "num": "3",
+    "q": "▲含有稀有碱基最多的核酸是",
+    "options": {
+      "A": "rRNA",
+      "B": "mRNA",
+      "C": "tRNA",
+      "D": "hnRNA",
+      "E": "线粒体DNA"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "tRNA特点",
+      "稀有碱基"
+    ],
+    "explanations": {
+      "A": "错误，rRNA稀有碱基比例远低于tRNA。",
+      "B": "错误，mRNA主要在5'帽子处有少量甲基化修饰，稀有碱基很少。",
+      "C": "正确！tRNA（转运RNA）虽然个头最小（仅70～90 nt），但大约10%～20%都是稀有碱基（如二氢尿嘧啶D、假尿嘧啶Ψ、次黄嘌呤I等），是含有稀有碱基最多的核酸！",
+      "D": "错误，hnRNA是mRNA前体，稀有碱基很少。",
+      "E": "错误，线粒体DNA几乎不含大量稀有碱基。"
+    }
+  },
+  {
+    "id": "A4",
+    "type": "A",
+    "num": "4",
+    "q": "DNA分子中不包括",
+    "options": {
+      "A": "磷酸二酯键",
+      "B": "糖苷键",
+      "C": "氢键",
+      "D": "二硫键",
+      "E": "范德瓦耳斯力"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "DNA化学键"
+    ],
+    "explanations": {
+      "A": "错误（包括），3',5'-磷酸二酯键连接相邻脱氧核苷酸。",
+      "B": "错误（包括），β-N-糖苷键连接脱氧核糖与碱基。",
+      "C": "错误（包括），氢键连接互补双链的A-T和G-C碱基对。",
+      "D": "正确（不包括）！DNA只含C、H、O、N、P五种元素，根本「不含硫（S）」，所以绝对不可能有「二硫键」（二硫键是蛋白质里半胱氨酸特有的！）",
+      "E": "错误（包括），碱基堆积力中包含范德瓦耳斯力和疏水作用。"
+    }
+  },
+  {
+    "id": "A5",
+    "type": "A",
+    "num": "5",
+    "q": "构成核酸链亲水性骨架的是",
+    "options": {
+      "A": "碱基与戊糖",
+      "B": "碱基与磷酸",
+      "C": "嘌呤与嘧啶",
+      "D": "戊糖与磷酸",
+      "E": "核糖与脱氧核糖"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "DNA双螺旋结构"
+    ],
+    "explanations": {
+      "A": "错误，碱基是疏水性的，藏在双螺旋内部。",
+      "B": "错误，碱基不在外侧亲水骨架上。",
+      "C": "错误，嘌呤与嘧啶都是疏水性碱基，排在螺旋内侧。",
+      "D": "正确。DNA双螺旋就像旋转楼梯：外侧带负电的扶手骨架是亲水性的「戊糖（脱氧核糖）与磷酸」交替相连，内侧台阶是疏水的碱基对！",
+      "E": "错误，核糖在RNA、脱氧核糖在DNA，两者不会交替相连构成同一条骨架。"
+    }
+  },
+  {
+    "id": "A6",
+    "type": "A",
+    "num": "6",
+    "q": "下列DNA分子中，哪一种的Tm最高？",
+    "options": {
+      "A": "A+T含量占15%",
+      "B": "G+C含量占15%",
+      "C": "G+C含量占40%",
+      "D": "A+T含量占70%",
+      "E": "A+T含量占60%"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "Tm",
+      "碱基配对氢键"
+    ],
+    "explanations": {
+      "A": "正确！G-C之间有「3个氢键」，A-T之间只有「2个氢键」，所以G+C比例越高，双链粘得越牢、解链温度Tm越高！A项A+T=15%意味着 G+C = 100%-15% = **85%**（五个选项里最高）！",
+      "B": "错误，G+C仅占15%，Tm最低。",
+      "C": "错误，G+C占40%，远低于A项的85%。",
+      "D": "错误，A+T占70%意味着G+C只有30%。",
+      "E": "错误，A+T占60%意味着G+C只有40%。"
+    }
+  },
+  {
+    "id": "A7",
+    "type": "A",
+    "num": "7",
+    "q": "关于tRNA的结构描述，错误的是",
+    "options": {
+      "A": "分子中除含有A、U、C和G以外，还含有稀有碱基",
+      "B": "是小分子量的RNA",
+      "C": "分子中某些部位的碱基互补配对，可形成局部的双螺旋",
+      "D": "反密码环的中央三个核苷酸的碱基组成反密码子",
+      "E": "5'端末端的三个核苷酸残基的碱基依次为CCA，该端有一个羟基"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "tRNA结构"
+    ],
+    "explanations": {
+      "A": "错误（描述正确），tRNA富含稀有碱基。",
+      "B": "错误（描述正确），tRNA仅70～90个核苷酸，是分子量最小的经典RNA。",
+      "C": "错误（描述正确），单链自身回折配对形成局部双螺旋（茎）和环，构成三叶草形二级结构。",
+      "D": "错误（描述正确），反密码环中央3个碱基即反密码子，用来识别mRNA上的密码子。",
+      "E": "正确（本题选错误）！经典的「-CCA-OH」氨基酸臂位于tRNA的「3'末端」（不是5'末端！5'端多为pG磷酸基）！"
+    }
+  },
+  {
+    "id": "A8",
+    "type": "A",
+    "num": "8",
+    "q": "▲按照夏格夫法则（Chargaff规则），下列关于DNA碱基组成的叙述，正确的是",
+    "options": {
+      "A": "A与C含量相等",
+      "B": "A+T=G+C",
+      "C": "同一生物体，不同组织的DNA碱基组成不同",
+      "D": "不同生物来源的DNA，碱基组成不同"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "Chargaff法则"
+    ],
+    "explanations": {
+      "A": "错误，双链DNA中 [A]=[T]、[G]=[C]，A和C不一定相等。",
+      "B": "错误，是 [A]+[G] = [T]+[C]（嘌呤总数=嘧啶总数），而 (A+T)/(G+C) 具有物种特异性，一般不等于1。",
+      "C": "错误，同一生物体的肝、脑、皮肤等不同组织细胞DNA碱基组成完全「相同」。",
+      "D": "正确。不同生物物种的DNA碱基组成（尤其是G+C比例）不同，具有种属特异性。"
+    }
+  },
+  {
+    "id": "A9",
+    "type": "A",
+    "num": "9",
+    "q": "符合DNA碱基组成规律的浓度关系是",
+    "options": {
+      "A": "[A]=[T]；[C]=[G]",
+      "B": "[A]+[T]=[C]+[G]",
+      "C": "[A]=[C]；[T]=[G]",
+      "D": "([A]+[T])/([C]+[G])=1",
+      "E": "[A]=[T]=[G]=[C]"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "Chargaff法则"
+    ],
+    "explanations": {
+      "A": "正确。因双链DNA严格遵循A与T配对、G与C配对，故必然满足 [A]=[T] 且 [C]=[G]。",
+      "B": "错误，不同物种A+T与C+G比例不等。",
+      "C": "错误，A不与C配对，浓度不一定相等。",
+      "D": "错误，(A+T)/(G+C) 因物种而异，不一定等于1（但(A+G)/(T+C)恒等于1）。",
+      "E": "错误，四种碱基含量一般不全部相等。"
+    }
+  },
+  {
+    "id": "A10",
+    "type": "A",
+    "num": "10",
+    "q": "★核酸的紫外线最大吸收峰是",
+    "options": {
+      "A": "280nm",
+      "B": "260nm",
+      "C": "240nm",
+      "D": "200nm",
+      "E": "220nm"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "核酸紫外吸收"
+    ],
+    "explanations": {
+      "A": "错误，280 nm是「蛋白质」（色氨酸、酪氨酸）的最大紫外吸收峰！",
+      "B": "正确！必背对比：核酸=**260 nm**，蛋白质=**280 nm**（所以测DNA纯度看 A₂₆₀/A₂₈₀ ≈ 1.8，测RNA看 ≈ 2.0）！",
+      "C": "错误，240 nm不是核酸最大吸收峰。",
+      "D": "错误，200 nm不是核酸特征吸收峰。",
+      "E": "错误，220 nm附近是肽键吸收区。"
+    }
+  },
+  {
+    "id": "A11",
+    "type": "A",
+    "num": "11",
+    "q": "核酸具有紫外光吸收特性是因为含有",
+    "options": {
+      "A": "磷酸二酯键",
+      "B": "酯键",
+      "C": "氢键",
+      "D": "共轭双键",
+      "E": "糖苷键"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "核酸紫外吸收"
+    ],
+    "explanations": {
+      "A": "错误，磷酸二酯键在260 nm无特征紫外吸收。",
+      "B": "错误，普通酯键不产生260 nm紫外吸收。",
+      "C": "错误，氢键不产生紫外吸收（相反，双链氢键形成反而使260 nm吸光值降低，即减色效应）。",
+      "D": "正确。嘌呤环和嘧啶环内含有「共轭双键」体系，能强烈吸收260 nm波长的紫外光！",
+      "E": "错误，糖苷键不产生260 nm特征吸收。"
+    }
+  },
+  {
+    "id": "A12",
+    "type": "A",
+    "num": "12",
+    "q": "下列有关核酶的叙述正确的是",
+    "options": {
+      "A": "它是由蛋白质和RNA构成的",
+      "B": "位于细胞核内的蛋白质",
+      "C": "它是由蛋白质和DNA构成的",
+      "D": "它是核酸分子，但具有酶的功能",
+      "E": "它是专门水解核酸的蛋白质"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "核酶",
+      "ribozyme"
+    ],
+    "explanations": {
+      "A": "错误，核酶本质是纯RNA（核酸），不含蛋白质。",
+      "B": "错误，核酶不是蛋白质，打破了“所有酶都是蛋白质”的传统观念。",
+      "C": "错误，核酶不含蛋白质也不含DNA。",
+      "D": "正确！核酶（ribozyme）本质是具有催化活性的「RNA（核酸）分子」（如某些能自我剪接的内含子RNA），注意不要和「核酸酶（水解核酸的蛋白质酶）」搞混！",
+      "E": "错误，专门水解核酸的蛋白质叫「核酸酶（nuclease）」，不是核酶！"
+    }
+  },
+  {
+    "id": "A13",
+    "type": "A",
+    "num": "13",
+    "q": "下列关于DNA与RNA彻底水解后产物的描述正确的是",
+    "options": {
+      "A": "核糖不同，碱基不同",
+      "B": "核糖相同，碱基相同",
+      "C": "核糖不同，碱基相同",
+      "D": "核糖不同，部分碱基不同",
+      "E": "核糖相同，部分碱基不同"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "DNA与RNA组成对比"
+    ],
+    "explanations": {
+      "A": "错误，A、G、C三种碱基是DNA和RNA共有的，并非全部不同。",
+      "B": "错误，戊糖（脱氧核糖 vs 核糖）不同，碱基也有T vs U差异。",
+      "C": "错误，碱基并非完全相同（DNA含T、RNA含U）。",
+      "D": "正确。DNA含脱氧核糖和A/G/C/T，RNA含核糖和A/G/C/U，因此彻底水解后：戊糖（核糖）不同，碱基「部分不同」（A、G、C相同，T和U不同）！",
+      "E": "错误，DNA是脱氧核糖，RNA是核糖，戊糖不同。"
+    }
+  },
+  {
+    "id": "A14",
+    "type": "A",
+    "num": "14",
+    "q": "只存在于细胞核的RNA是",
+    "options": {
+      "A": "tRNA",
+      "B": "rRNA",
+      "C": "mRNA",
+      "D": "miRNA",
+      "E": "hnRNA"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "hnRNA"
+    ],
+    "explanations": {
+      "A": "错误，tRNA在核内转录加工后即输出到细胞质参与翻译。",
+      "B": "错误，rRNA组装成核糖体主要在细胞质发挥功能。",
+      "C": "错误，成熟mRNA穿过核孔进入细胞质指导蛋白质合成。",
+      "D": "错误，成熟miRNA主要在细胞质RISC复合体中调控靶mRNA。",
+      "E": "正确！hnRNA（不均一核RNA）是真核细胞核内刚转录出来的mRNA前体（还带着内含子），必须留在「细胞核」里剪接加工成成熟mRNA才能出核！"
+    }
+  },
+  {
+    "id": "A15",
+    "type": "A",
+    "num": "15",
+    "q": "▲具有左手螺旋的DNA结构是",
+    "options": {
+      "A": "G-四链体DNA",
+      "B": "A型DNA",
+      "C": "B型DNA",
+      "D": "Z型DNA",
+      "E": "端粒DNA"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "Z-DNA",
+      "DNA二级结构多态性"
+    ],
+    "explanations": {
+      "A": "错误，G-四链体是富含G的单链折叠成的四链平面堆积结构，不是左手双螺旋。",
+      "B": "错误，A型DNA是较粗短的右手双螺旋。",
+      "C": "错误，B型DNA是生理条件下最常见的右手双螺旋。",
+      "D": "正确！字母表里最特立独行的「Z型DNA」（锯齿状Zigzag骨架）是「左手双螺旋」，常出现在GC交替重复序列中，可能参与基因表达调控！",
+      "E": "错误，端粒DNA多形成T环或G-四链体结构。"
+    }
+  },
+  {
+    "id": "A16",
+    "type": "A",
+    "num": "16",
+    "q": "▲关于DNA双螺旋结构的叙述，错误的是",
+    "options": {
+      "A": "碱基平面与螺旋轴垂直",
+      "B": "碱基配对发生在嘌呤与嘧啶之间",
+      "C": "疏水作用力和氢键维持结构的稳定",
+      "D": "脱氧核糖和磷酸位于螺旋的内侧"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "DNA双螺旋结构"
+    ],
+    "explanations": {
+      "A": "错误（叙述正确），碱基平面像楼梯台阶一样基本垂直于中心螺旋长轴。",
+      "B": "错误（叙述正确），始终是一个大环嘌呤配一个小环嘧啶（A-T、G-C），才能保证双螺旋直径均匀一致。",
+      "C": "错误（叙述正确），横向靠碱基间氢键、纵向靠碱基堆积力（含疏水作用和范德瓦耳斯力）维持稳定。",
+      "D": "正确（本题选错误）。亲水的脱氧核糖和磷酸骨架位于螺旋「外侧」，疏水的碱基才位于内侧！"
+    }
+  },
+  {
+    "id": "A17",
+    "type": "A",
+    "num": "17",
+    "q": "关于DNA的二级结构，叙述正确的是",
+    "options": {
+      "A": "A和T之间形成三个氢键，G和C之间形成两个氢键",
+      "B": "碱基位于双螺旋结构内侧",
+      "C": "脱氧核糖位于双螺旋结构内侧",
+      "D": "左手螺旋",
+      "E": "每一螺旋有12对碱基"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "B-DNA双螺旋结构"
+    ],
+    "explanations": {
+      "A": "错误，说反了！A-T之间是2个氢键，G-C之间是3个氢键。",
+      "B": "正确。疏水碱基全部朝向双螺旋内部配对堆叠。",
+      "C": "错误，亲水脱氧核糖和磷酸位于螺旋外侧。",
+      "D": "错误，经典B-DNA是「右手螺旋」（仅Z-DNA为左手螺旋）。",
+      "E": "错误，B-DNA每旋转一圈含「10.5对」（传统经典值10对）碱基，12对是Z-DNA的特征。"
+    }
+  },
+  {
+    "id": "A18",
+    "type": "A",
+    "num": "18",
+    "q": "关于mRNA的描述正确的是",
+    "options": {
+      "A": "大多数真核生物的mRNA在5'末端是7-甲基鸟嘌呤结构",
+      "B": "大多数真核生物的mRNA在5'末端是多聚腺苷酸结构",
+      "C": "只有原核生物的mRNA在3'末端有多聚腺苷酸结构",
+      "D": "只有原核生物的mRNA在5'末端是7-甲基鸟嘌呤结构",
+      "E": "所有生物的mRNA分子中都含有稀有碱基"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "真核mRNA结构"
+    ],
+    "explanations": {
+      "A": "正确！真核成熟mRNA经典装扮「戴帽子穿尾巴」：5'端戴着 7-甲基鸟嘌呤三磷酸（m⁷Gppp）帽子，3'端拖着多聚腺苷酸（Poly A）尾巴！",
+      "B": "错误，多聚腺苷酸（Poly A）尾巴在「3'末端」，不是5'末端。",
+      "C": "错误，3'端Poly(A)尾主要是「真核生物」mRNA的特征，原核一般没有。",
+      "D": "错误，5'端m⁷G帽子是「真核生物」mRNA的特征，原核没有。",
+      "E": "错误，富含稀有碱基的是tRNA，不是所有生物的mRNA。"
+    }
+  },
+  {
+    "id": "A19",
+    "type": "A",
+    "num": "19",
+    "q": "下列关于DNA受热变性的描述正确的是",
+    "options": {
+      "A": "A₂₆₀nm下降",
+      "B": "碱基对可形成共价键连接",
+      "C": "快速降温可以复性",
+      "D": "多核苷酸链裂解成寡核苷酸链",
+      "E": "不涉及一级结构的改变"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "DNA热变性"
+    ],
+    "explanations": {
+      "A": "错误，变性解链后碱基暴露，260 nm吸光值「上升」（增色效应），不是下降。",
+      "B": "错误，热变性是破坏碱基间的非共价氢键，不会形成共价键。",
+      "C": "错误，「缓慢降温（退火）」才能复性，急速冷却会让单链来不及配对保持单链状态。",
+      "D": "错误，变性不断裂磷酸二酯键，不会裂解成短寡核苷酸。",
+      "E": "正确。DNA变性只破坏双链间的氢键（空间二级结构），磷酸二酯键完好，「不涉及一级结构的改变」！"
+    }
+  },
+  {
+    "id": "A20",
+    "type": "A",
+    "num": "20",
+    "q": "核小体的核心蛋白质的组成为",
+    "options": {
+      "A": "非组蛋白",
+      "B": "H2A、H2B、H3、H4各一分子",
+      "C": "H2A、H2B、H3、H4各二分子",
+      "D": "H2A、H2B、H3、H4各四分子",
+      "E": "H1组蛋白与140～145碱基对DNA"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "核小体",
+      "组蛋白八聚体"
+    ],
+    "explanations": {
+      "A": "错误，核小体核心由碱性「组蛋白」构成，不是非组蛋白。",
+      "B": "错误，各一分子只有4个，核小体核心是「八聚体」。",
+      "C": "正确！必背数字：组蛋白 **H2A、H2B、H3、H4 各两分子** 组成「八聚体」像线轴一样，外面缠绕约146 bp DNA形成核小体核心颗粒，而 **H1** 像发卡一样别在连接区！",
+      "D": "错误，各四分子就是十六聚体了，不对。",
+      "E": "错误，H1位于核小体之间的连接区DNA上，不属于核心组蛋白八聚体。"
+    }
+  },
+  {
+    "id": "A21",
+    "type": "A",
+    "num": "21",
+    "q": "如果双链DNA的胞嘧啶含量为碱基总含量的30%，则胸腺嘧啶含量应为",
+    "options": {
+      "A": "10%",
+      "B": "20%",
+      "C": "30%",
+      "D": "40%",
+      "E": "50%"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "Chargaff法则计算"
+    ],
+    "explanations": {
+      "A": "错误，计算有误。",
+      "B": "正确！送分心算：C = 30% → G = C = 30% → 剩下 A+T = 100% - 60% = 40% → 因为 A = T，所以 T = 40% ÷ 2 = **20%**！",
+      "C": "错误，30%是G的含量，不是T的含量。",
+      "D": "错误，40%是A+T的总含量，忘了除以2。",
+      "E": "错误，50%是嘌呤总数或嘧啶总数。"
+    }
+  },
+  {
+    "id": "A22",
+    "type": "A",
+    "num": "22",
+    "q": "合成DNA需要的原料是",
+    "options": {
+      "A": "ATP、CTP、GTP、TTP",
+      "B": "ATP、CTP、GTP、UTP",
+      "C": "dATP、dCTP、dGTP、dTTP",
+      "D": "dATP、dCTP、dGTP、dUTP",
+      "E": "dAMP、dCMP、dGMP、dTMP"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "DNA合成原料"
+    ],
+    "explanations": {
+      "A": "错误，缺少表示脱氧的小写字母 d。",
+      "B": "错误，这是合成「RNA」的4种原料（NTP）。",
+      "C": "正确。DNA是脱氧核糖核酸且需三磷酸供能，原料为4种脱氧核糖核苷三磷酸：dATP、dCTP、dGTP、dTTP。",
+      "D": "错误，DNA含T不含U，不以dUTP为正常原料。",
+      "E": "错误，一磷酸脱氧核苷（dNMP）没有高能焦磷酸键，不能直接用于DNA聚合。"
+    }
+  },
+  {
+    "id": "A23",
+    "type": "A",
+    "num": "23",
+    "q": "正确解释核酸具有紫外吸收能力的是",
+    "options": {
+      "A": "嘌呤和嘧啶连接了核糖",
+      "B": "嘌呤和嘧啶环中有共轭双键",
+      "C": "嘌呤和嘧啶含有硫原子",
+      "D": "嘌呤和嘧啶连接了磷酸基团",
+      "E": "嘌呤和嘧啶中含有氮原子"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "核酸紫外吸收"
+    ],
+    "explanations": {
+      "A": "错误，核糖本身无260 nm紫外吸收。",
+      "B": "正确。嘌呤环和嘧啶环的芳香杂环内存在「共轭双键」，是核酸在260 nm强吸收紫外光的根本结构原因。",
+      "C": "错误，正常碱基中不含硫原子。",
+      "D": "错误，磷酸基团不吸收260 nm紫外光。",
+      "E": "错误，单纯含氮原子（如尿素、脂肪胺）并无260 nm特征吸收，关键在环状共轭双键。"
+    }
+  },
+  {
+    "id": "A24",
+    "type": "A",
+    "num": "24",
+    "q": "自然界DNA双螺旋结构存在的主要方式是",
+    "options": {
+      "A": "A-DNA",
+      "B": "B-DNA",
+      "C": "C-DNA",
+      "D": "E-DNA",
+      "E": "Z-DNA"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "B-DNA"
+    ],
+    "explanations": {
+      "A": "错误，A-DNA主要出现在低湿度脱水状态或DNA-RNA杂合双链中。",
+      "B": "正确。在细胞生理水溶液条件下，自然界DNA主要以Watson-Crick经典的右手「B-DNA」双螺旋构象存在。",
+      "C": "错误，C-DNA是特殊低盐脱水条件下的少见构象。",
+      "D": "错误，E-DNA不是自然界主要DNA构象。",
+      "E": "错误，Z-DNA只局部短暂出现在富含CG交替序列的特定调控区。"
+    }
+  },
+  {
+    "id": "A25",
+    "type": "A",
+    "num": "25",
+    "q": "DNA的解链温度（Tm）是指",
+    "options": {
+      "A": "DNA开始解链时所需的温度",
+      "B": "DNA完全解链时所需的温度",
+      "C": "A₂₆₀nm开始升高时的温度",
+      "D": "A₂₆₀nm达到最大值时的温度",
+      "E": "A₂₆₀nm达到最大值的50%时的温度"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "Tm定义"
+    ],
+    "explanations": {
+      "A": "错误，开始解链时解链比例接近0%，不是Tm。",
+      "B": "错误，完全解链时解链比例为100%，不是Tm。",
+      "C": "错误，A₂₆₀nm开始升高对应刚启动解链。",
+      "D": "错误，A₂₆₀nm达到最大值对应100%完全解链。",
+      "E": "正确。Tm（融解温度/解链温度）定义为紫外吸光度增量达到最大值的「50%」（即一半双链打开成单链）时所对应的温度！"
+    }
+  },
+  {
+    "id": "A26",
+    "type": "A",
+    "num": "26",
+    "q": "tRNA的三级结构呈现出",
+    "options": {
+      "A": "三叶草形",
+      "B": "线形",
+      "C": "双螺旋",
+      "D": "倒L形",
+      "E": "正超螺旋"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "tRNA二级与三级结构"
+    ],
+    "explanations": {
+      "A": "错误，高频坑！tRNA的「二级结构」才是三叶草形，问「三级结构」要选倒L形！",
+      "B": "错误，tRNA高度折叠，不是线形。",
+      "C": "错误，双螺旋是DNA二级结构。",
+      "D": "正确！对比秒记：tRNA平面展开的「二级结构」= 三叶草形；在空间里进一步折起来的「三级结构」= 倒L形（一头挂氨基酸CCA臂，另一头露反密码子）！",
+      "E": "错误，正超螺旋属于环状DNA三级结构。"
+    }
+  },
+  {
+    "id": "A27",
+    "type": "A",
+    "num": "27",
+    "q": "几乎只存在于RNA中的碱基是",
+    "options": {
+      "A": "A",
+      "B": "C",
+      "C": "T",
+      "D": "G",
+      "E": "U"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "RNA特有碱基"
+    ],
+    "explanations": {
+      "A": "错误，A（腺嘌呤）同时存在于DNA和RNA。",
+      "B": "错误，C（胞嘧啶）同时存在于DNA和RNA。",
+      "C": "错误，T（胸腺嘧啶）是DNA特有碱基（tRNA的TΨC环有极少量T）。",
+      "D": "错误，G（鸟嘌呤）同时存在于DNA和RNA。",
+      "E": "正确。U（尿嘧啶）几乎只存在于RNA中，替代DNA中的T。"
+    }
+  },
+  {
+    "id": "A28",
+    "type": "A",
+    "num": "28",
+    "q": "★下列有关人体内RNA的错误叙述是",
+    "options": {
+      "A": "rRNA与多种蛋白质共同构成核糖体",
+      "B": "仅有rRNA、tRNA和mRNA这三种RNA",
+      "C": "RNA存在局部双链结构",
+      "D": "rRNA是含量最多的RNA",
+      "E": "tRNA在蛋白质生物合成中作为氨基酸的载体"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "RNA种类与功能"
+    ],
+    "explanations": {
+      "A": "错误（叙述正确），rRNA和核糖体蛋白共同组装成合成蛋白质的工厂——核糖体。",
+      "B": "正确（本题选错误）。除了经典三大RNA（rRNA、tRNA、mRNA），人体细胞内还有大量非编码RNA，如hnRNA、snRNA、snoRNA、miRNA、siRNA、piRNA、lncRNA、circRNA等！",
+      "C": "错误（叙述正确），单链RNA自身局部互补折叠可形成发夹/茎环等局部双链结构。",
+      "D": "错误（叙述正确），rRNA约占细胞总RNA的80%以上，含量最多。",
+      "E": "错误（叙述正确），tRNA专职运载活化氨基酸到核糖体对号入座。"
+    }
+  },
+  {
+    "id": "A29",
+    "type": "A",
+    "num": "29",
+    "q": "原核细胞和真核细胞均有的rRNA是",
+    "options": {
+      "A": "5.8S",
+      "B": "18S",
+      "C": "16S",
+      "D": "5S",
+      "E": "23S"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "原核与真核rRNA对比"
+    ],
+    "explanations": {
+      "A": "错误，5.8S rRNA仅存在于真核生物60S大亚基。",
+      "B": "错误，18S rRNA仅存在于真核生物40S小亚基。",
+      "C": "错误，16S rRNA仅存在于原核生物30S小亚基。",
+      "D": "正确！必背对比：原核核糖体70S（50S含23S+**5S**；30S含16S）；真核核糖体80S（60S含28S+5.8S+**5S**；40S含18S）——唯一共有的是 **5S rRNA**！",
+      "E": "错误，23S rRNA仅存在于原核生物50S大亚基。"
+    }
+  },
+  {
+    "id": "A30",
+    "type": "A",
+    "num": "30",
+    "q": "DNA变性时断裂的是",
+    "options": {
+      "A": "磷酸二酯键",
+      "B": "糖苷键",
+      "C": "戊糖内C—C键",
+      "D": "碱基内C—C键",
+      "E": "碱基间氢键"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "DNA变性本质"
+    ],
+    "explanations": {
+      "A": "错误，磷酸二酯键是共价主链键，变性时不断裂。",
+      "B": "错误，糖苷键是共价键，变性不断裂。",
+      "C": "错误，戊糖环共价键不断裂。",
+      "D": "错误，碱基环共价键不断裂。",
+      "E": "正确。DNA变性只破坏两条互补链之间的「碱基间氢键」，使双链解开为单链。"
+    }
+  },
+  {
+    "id": "A31",
+    "type": "A",
+    "num": "31",
+    "q": "▲核酸变性后，可产生的效应是",
+    "options": {
+      "A": "增色效应",
+      "B": "最大吸收波长发生转移",
+      "C": "失去紫外线的吸收能力",
+      "D": "溶液黏度增加",
+      "E": "磷酸二酯键断裂"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "增色效应",
+      "DNA变性"
+    ],
+    "explanations": {
+      "A": "正确。双链解开成单链后，原本藏在内部堆叠屏蔽的碱基共轭双键全部暴露出来，260 nm紫外吸光值显著升高（增高约30%～40%），称为「增色效应」！",
+      "B": "错误，最大吸收波长仍在260 nm，不发生明显波长转移，只是吸光值变大。",
+      "C": "错误，紫外吸收能力增强而非失去。",
+      "D": "错误，注意区分：蛋白质变性黏度增加，而刚性棒状的双链DNA变性成柔顺卷曲的单链后，溶液黏度「下降」！",
+      "E": "错误，变性不断裂磷酸二酯键。"
+    }
+  },
+  {
+    "id": "A32",
+    "type": "A",
+    "num": "32",
+    "q": "含量增加可提高DNA Tm的碱基组合是",
+    "options": {
+      "A": "G和A",
+      "B": "C和G",
+      "C": "A和T",
+      "D": "C和T",
+      "E": "A和C"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "Tm影响因素"
+    ],
+    "explanations": {
+      "A": "错误，G和A都是嘌呤，不互相配对。",
+      "B": "正确。C和G之间形成3个氢键（比A-T多1个），因此G+C含量越高，DNA双链越耐热、Tm越高。",
+      "C": "错误，A和T之间只有2个氢键，含量越高Tm反而越低。",
+      "D": "错误，C和T都是嘧啶，不互相配对。",
+      "E": "错误，A和C不互补配对。"
+    }
+  },
+  {
+    "id": "A33",
+    "type": "A",
+    "num": "33",
+    "q": "可使热变性DNA解开的两条单链复性的条件是",
+    "options": {
+      "A": "急速冷却",
+      "B": "缓慢降温",
+      "C": "迅速升温",
+      "D": "加核酸酶",
+      "E": "加解链酶"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "DNA复性",
+      "退火"
+    ],
+    "explanations": {
+      "A": "错误，急速冷却（冰浴）会把单链直接“冻住”来不及找对象配对，反而阻止复性！",
+      "B": "正确。将热变性的DNA溶液「缓慢降温」（通常保持在比Tm低25℃左右退火），两条互补单链才有足够时间碰撞配对重新拉上双螺旋（复性）！",
+      "C": "错误，迅速升温只会加剧变性解链。",
+      "D": "错误，核酸酶会把DNA切碎降解。",
+      "E": "错误，解链酶会进一步打开双链，与复性相反。"
+    }
+  },
+  {
+    "id": "A34",
+    "type": "A",
+    "num": "34",
+    "q": "两种分子之间较难发生核酸杂交的是",
+    "options": {
+      "A": "DNA和DNA",
+      "B": "DNA和RNA",
+      "C": "miRNA和mRNA",
+      "D": "siRNA和mRNA",
+      "E": "抗原和抗体"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "核酸分子杂交"
+    ],
+    "explanations": {
+      "A": "错误（可杂交），互补DNA单链间可发生Southern杂交。",
+      "B": "错误（可杂交），互补DNA与RNA间可发生Northern杂交。",
+      "C": "错误（可杂交），miRNA与靶mRNA通过碱基互补结合。",
+      "D": "错误（可杂交），siRNA与靶mRNA精准碱基互补配对。",
+      "E": "正确。抗原和抗体之间是蛋白质空间表位结合（免疫反应），根本不是碱基互补配对的「核酸杂交」！"
+    }
+  },
+  {
+    "id": "A35",
+    "type": "A",
+    "num": "35",
+    "q": "不涉及核酸分子杂交的技术是",
+    "options": {
+      "A": "蛋白质印迹",
+      "B": "RNA印迹",
+      "C": "DNA印迹",
+      "D": "聚合酶链式反应（PCR）",
+      "E": "基因芯片"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "分子杂交技术",
+      "Western印迹"
+    ],
+    "explanations": {
+      "A": "正确。蛋白质印迹（Western blot）靠的是「抗原-抗体免疫结合」，全程不涉及核酸碱基互补杂交！",
+      "B": "错误（涉及），RNA印迹（Northern blot）用核酸探针与膜上RNA杂交。",
+      "C": "错误（涉及），DNA印迹（Southern blot）用核酸探针与膜上DNA杂交。",
+      "D": "错误（涉及），PCR的退火步骤本质就是引物单链与模板单链的核酸杂交配对。",
+      "E": "错误（涉及），基因芯片本质就是高通量核酸分子杂交。"
+    }
+  },
+  {
+    "id": "A36",
+    "type": "A",
+    "num": "36",
+    "q": "通常既不存在于RNA中，也不存在于DNA中的碱基是",
+    "options": {
+      "A": "A",
+      "B": "G",
+      "C": "U",
+      "D": "T",
+      "E": "黄嘌呤"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "核酸碱基",
+      "嘌呤代谢中间体"
+    ],
+    "explanations": {
+      "A": "错误，A同时存在于DNA和RNA。",
+      "B": "错误，G同时存在于DNA和RNA。",
+      "C": "错误，U存在于RNA。",
+      "D": "错误，T存在于DNA。",
+      "E": "正确。黄嘌呤（xanthine）是嘌呤分解代谢生成尿酸途中的中间产物，通常不构成DNA或RNA分子！"
+    }
+  },
+  {
+    "id": "A37",
+    "type": "A",
+    "num": "37",
+    "q": "既有内含子又有外显子的RNA是",
+    "options": {
+      "A": "rRNA",
+      "B": "hnRNA",
+      "C": "snmRNA",
+      "D": "mRNA",
+      "E": "scRNA"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "hnRNA"
+    ],
+    "explanations": {
+      "A": "错误，成熟rRNA不含经典mRNA式内含子与外显子。",
+      "B": "正确。hnRNA（不均一核RNA）是刚从真核基因转录出的未剪接初级转录本（mRNA前体），同时保留着全部「内含子和外显子」；剪掉内含子后才变成成熟mRNA！",
+      "C": "错误，非真核mRNA前体名称。",
+      "D": "错误，成熟mRNA的内含子已经被剪接体全部切掉了，只剩外显子。",
+      "E": "错误，scRNA是胞质小RNA，不是含内含子和外显子的mRNA前体。"
+    }
+  },
+  {
+    "id": "A38",
+    "type": "A",
+    "num": "38",
+    "q": "可与单链DNA 5'-CGGTA-3'发生杂交的RNA序列是",
+    "options": {
+      "A": "5'-TACCG-3'",
+      "B": "5'-GCCUU-3'",
+      "C": "5'-UACCG-3'",
+      "D": "5'-UAGGC-3'",
+      "E": "5'-ATCCG-3'"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "反向互补配对"
+    ],
+    "explanations": {
+      "A": "错误，这是「DNA」互补序列（含T），题目问的是「RNA」序列（应含U）！",
+      "B": "错误，碱基配对和方向均错误。",
+      "C": "正确！两步稳拿分：①先逐碱基写出RNA互补链（A对U、T对A、C对G、G对C）：3'-GCCAU-5'；②倒过来按 5'→3' 方向写：5'-UACCG-3'！",
+      "D": "错误，碱基配对错误。",
+      "E": "错误，既含T（非RNA）又配错碱基。"
+    }
+  },
+  {
+    "id": "A39",
+    "type": "A",
+    "num": "39",
+    "q": "核酸分子中储存、传递遗传信息的关键部分是",
+    "options": {
+      "A": "核苷酸",
+      "B": "戊糖",
+      "C": "磷酸",
+      "D": "碱基序列",
+      "E": "磷酸二酯键"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "核酸一级结构",
+      "遗传信息"
+    ],
+    "explanations": {
+      "A": "错误，所有核苷酸的戊糖和磷酸骨架都千篇一律，真正携带不同遗传密码的是碱基排列顺序。",
+      "B": "错误，戊糖只起骨架支撑作用。",
+      "C": "错误，磷酸只起骨架连接作用。",
+      "D": "正确。不同基因之间的本质区别就在于A、T、G、C（或U）的「碱基排列序列」，就像书本里的文字顺序一样储存和传递遗传信息！",
+      "E": "错误，磷酸二酯键只是连接骨架的化学键。"
+    }
+  },
+  {
+    "id": "A40",
+    "type": "A",
+    "num": "40",
+    "q": "tRNA发挥其“对号入座”功能的两个重要部位是",
+    "options": {
+      "A": "DHU环和反密码环",
+      "B": "DHU环和TΨC环",
+      "C": "氨基酸臂和反密码环",
+      "D": "氨基酸臂和DHU环",
+      "E": "TΨC环和反密码环"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "tRNA功能部位"
+    ],
+    "explanations": {
+      "A": "错误，DHU环主要与氨基酰-tRNA合成酶识别有关，不直接挂氨基酸。",
+      "B": "错误，TΨC环负责与核糖体大亚基结合。",
+      "C": "正确！tRNA像一辆小货车：一头是3'端CCA-OH「氨基酸臂」（背着指定氨基酸），另一头是「反密码环」（读懂mRNA上的密码子），靠这两头实现精准“对号入座”！",
+      "D": "错误，缺少识别mRNA密码子的反密码环。",
+      "E": "错误，缺少携带氨基酸的氨基酸臂。"
+    }
+  },
+  {
+    "id": "A41",
+    "type": "A",
+    "num": "41",
+    "q": "人基因组的碱基对数目约为",
+    "options": {
+      "A": "3×10⁶bp",
+      "B": "4×10⁶bp",
+      "C": "3×10⁹bp",
+      "D": "4×10⁹bp",
+      "E": "3×10⁸bp"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "人类基因组大小"
+    ],
+    "explanations": {
+      "A": "错误，3×10⁶ bp（3 Mb）差不多是大肠杆菌细菌基因组大小。",
+      "B": "错误，约4.6×10⁶ bp是大肠杆菌基因组大小。",
+      "C": "正确！常识必背：人类单倍体基因组共有约 **30亿个碱基对（3×10⁹ bp）**，包含约2～2.5万个蛋白质编码基因！",
+      "D": "错误，约3×10⁹ bp而非4×10⁹ bp。",
+      "E": "错误，少了1个数量级（3亿 bp）。"
+    }
+  },
+  {
+    "id": "A42",
+    "type": "A",
+    "num": "42",
+    "q": "关于DNA和RNA的比较，正确的是",
+    "options": {
+      "A": "DNA和RNA的碱基类型相同",
+      "B": "DNA和RNA都是双螺旋结构",
+      "C": "DNA和RNA的戊糖分子不相同",
+      "D": "DNA和RNA均含有稀有碱基",
+      "E": "DNA和RNA的二级结构都呈现三叶草结构"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "DNA与RNA比较"
+    ],
+    "explanations": {
+      "A": "错误，DNA含T，RNA含U，碱基不完全相同。",
+      "B": "错误，DNA通常为双螺旋，RNA通常为单链（仅局部回折成双链）。",
+      "C": "正确。DNA含β-D-2'-脱氧核糖，RNA含β-D-核糖（2'碳上多一个-OH），戊糖分子不同！",
+      "D": "错误，稀有碱基主要大量存在于tRNA等RNA中，DNA极少含稀有碱基。",
+      "E": "错误，只有tRNA的二级结构呈三叶草形。"
+    }
+  },
+  {
+    "id": "A43",
+    "type": "A",
+    "num": "43",
+    "q": "DNA是携带生物遗传信息的物质基础，这一事实表明",
+    "options": {
+      "A": "同一生物、不同组织的DNA碱基组成相同",
+      "B": "物种不同但碱基组成相同",
+      "C": "DNA的碱基组成随营养状态而改变",
+      "D": "DNA的碱基组成随年龄而改变",
+      "E": "病毒的侵染是由于病毒的蛋白质转移至宿主细胞所造成"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "DNA遗传物质特性",
+      "Chargaff法则"
+    ],
+    "explanations": {
+      "A": "正确。同一个体所有体细胞都由同一个受精卵有丝分裂而来，携带同一套遗传蓝图，因此同一生物不同组织的DNA碱基组成完全相同，且不随年龄、营养状态改变！",
+      "B": "错误，不同物种的DNA碱基组成不同。",
+      "C": "错误，DNA序列高度稳定，不会因为吃胖吃瘦（营养状态）而改变。",
+      "D": "错误，DNA碱基组成不随年龄增长而改变。",
+      "E": "错误，噬菌体侵染细菌实验证明注入宿主细胞的是「核酸（DNA）」而非蛋白质外壳。"
+    }
+  },
+  {
+    "id": "A44",
+    "type": "A",
+    "num": "44",
+    "q": "mRNA的前体是",
+    "options": {
+      "A": "tRNA",
+      "B": "rRNA",
+      "C": "siRNA",
+      "D": "hnRNA",
+      "E": "snRNA"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "hnRNA"
+    ],
+    "explanations": {
+      "A": "错误，tRNA是转运RNA，不是mRNA前体。",
+      "B": "错误，rRNA构成核糖体，不是mRNA前体。",
+      "C": "错误，siRNA是小干扰RNA。",
+      "D": "正确。真核细胞核内RNA聚合酶Ⅱ刚转录出来的初级转录本叫「hnRNA（不均一核RNA）」，经加帽、加尾、剪接后成为成熟mRNA。",
+      "E": "错误，snRNA（核内小RNA）是组成剪接体「帮助剪接hnRNA」的工具，不是mRNA前体本身。"
+    }
+  },
+  {
+    "id": "A45",
+    "type": "A",
+    "num": "45",
+    "q": "两个DNA制品经紫外光检测发现：A制品A₂₆₀/A₂₈₀=1.81；B制品A₂₆₀/A₂₈₀=1.12，对两者纯度的描述正确的是",
+    "options": {
+      "A": "A制品的纯度高于B制品",
+      "B": "B制品的纯度高于A制品",
+      "C": "A、B两制品的纯度均高",
+      "D": "A、B两制品的纯度均不高",
+      "E": "无法判断该两制品的纯度"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "核酸纯度检测",
+      "A260/A280"
+    ],
+    "explanations": {
+      "A": "正确！实验必背指标：纯「DNA」的 A₂₆₀/A₂₈₀ 标准值约为 **1.8**（纯RNA约为2.0）。A制品1.81非常纯净；B制品降到1.12说明混入了大量蛋白质或苯酚（280 nm吸收暴增拉低了比值）！",
+      "B": "错误，B制品比值远低于1.8，蛋白质/酚污染严重，纯度很差。",
+      "C": "错误，B制品纯度低。",
+      "D": "错误，A制品1.81纯度非常高。",
+      "E": "错误，A₂₆₀/A₂₈₀正是评估核酸纯度的经典指标。"
+    }
+  },
+  {
+    "id": "A46",
+    "type": "A",
+    "num": "46",
+    "q": "真核生物mRNA帽子结构中，m⁷G与多核苷酸链通过三个磷酸基连接，其方式是",
+    "options": {
+      "A": "3'→5'",
+      "B": "5'→3'",
+      "C": "3'→3'",
+      "D": "5'→5'",
+      "E": "N→C"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "mRNA帽子结构",
+      "5'-5'三磷酸键"
+    ],
+    "explanations": {
+      "A": "错误，常规核苷酸之间是3'→5'磷酸二酯键，但帽子是倒着扣上去的！",
+      "B": "错误，不是5'→3'连接。",
+      "C": "错误，不是3'→3'连接。",
+      "D": "正确！超级常考细节：7-甲基鸟苷（m⁷G）是「头对头」通过特殊的 **5'→5'三磷酸键** 倒扣在mRNA第一个核苷酸的5'端上，这样常规5'→3'外切酶认不出来，完美保护mRNA不被降解！",
+      "E": "错误，N→C是蛋白质多肽链方向。"
+    }
+  },
+  {
+    "id": "A47",
+    "type": "A",
+    "num": "47",
+    "q": "对双链DNA的一条链分析显示，含有20%的A，25%的T，30%的G和25%的C。互补链的碱基组成为",
+    "options": {
+      "A": "A为25%，T为20%，G为25%，C为30%",
+      "B": "A为30%，T为25%，G为20%，C为25%",
+      "C": "A为25%，U为20%，G为25%，C为30%",
+      "D": "A为25%，T为25%，G为25%，C为25%",
+      "E": "A为20%，U为25%，G为30%，C为25%"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "碱基互补配对计算"
+    ],
+    "explanations": {
+      "A": "正确！A↔T互换，G↔C互换：原链A20%→互补链T20%；原链T25%→互补链A25%；原链G30%→互补链C30%；原链C25%→互补链G25%！",
+      "B": "错误，配对关系全错。",
+      "C": "错误，问的是双链「DNA」的互补链，不含U。",
+      "D": "错误，比例不变为各25%。",
+      "E": "错误，DNA不含U且未互换。"
+    }
+  },
+  {
+    "id": "A48",
+    "type": "A",
+    "num": "48",
+    "q": "▲下列有关真核细胞mRNA的叙述，错误的是",
+    "options": {
+      "A": "是由hnRNA经加工后生成的",
+      "B": "5'端有m⁷Gppp帽子",
+      "C": "3'端有多聚A尾",
+      "D": "该mRNA为多顺反子（多作用子）",
+      "E": "成熟过程中需要进行甲基化修饰"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "真核mRNA特点",
+      "单顺反子"
+    ],
+    "explanations": {
+      "A": "错误（叙述正确），hnRNA剪接加工后形成成熟mRNA。",
+      "B": "错误（叙述正确），真核mRNA 5'端有7-甲基鸟苷帽子。",
+      "C": "错误（叙述正确），真核mRNA 3'端有Poly(A)尾。",
+      "D": "正确（本题选错误）！必背对比：「真核mRNA = 单顺反子」（1条mRNA只编码1条多肽链）；「原核mRNA = 多顺反子」（如乳糖操纵子1条mRNA一口气编码Z、Y、A三种蛋白）！",
+      "E": "错误（叙述正确），5'端帽子形成及内部m⁶A修饰均涉及甲基化。"
+    }
+  },
+  {
+    "id": "A49",
+    "type": "A",
+    "num": "49",
+    "q": "▲下列选项中符合tRNA结构特点的是",
+    "options": {
+      "A": "5'端的帽子",
+      "B": "3'端的多聚A尾",
+      "C": "反密码子",
+      "D": "开放阅读框"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "tRNA结构特点"
+    ],
+    "explanations": {
+      "A": "错误，5'帽子是真核mRNA的特征。",
+      "B": "错误，3'多聚A尾是真核mRNA的特征（tRNA 3'端是-CCA-OH）。",
+      "C": "正确。tRNA反密码环中央含有3个碱基组成的「反密码子」，用来与mRNA密码子互补配对。",
+      "D": "错误，开放阅读框（ORF）是mRNA上从起始密码子到终止密码子的蛋白质编码区。"
+    }
+  },
+  {
+    "id": "A50",
+    "type": "A",
+    "num": "50",
+    "q": "▲下列关于tRNA的叙述，错误的是",
+    "options": {
+      "A": "分子中含有稀有碱基较多",
+      "B": "分子序列中含有遗传密码",
+      "C": "tRNA分子中具有三叶草形二级结构",
+      "D": "所有tRNA的3'端均为-CCA-OH"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "tRNA与mRNA区分"
+    ],
+    "explanations": {
+      "A": "错误（叙述正确），tRNA是含稀有碱基最多的RNA。",
+      "B": "正确（本题选错误）！高频概念陷阱：「遗传密码（密码子）」位于 **mRNA** 上，而 **tRNA** 上携带的是与之配对的「反密码子」！",
+      "C": "错误（叙述正确），tRNA二级结构呈三叶草形，三级结构呈倒L形。",
+      "D": "错误（叙述正确），成熟tRNA 3'端均带有-CCA-OH氨基酸臂。"
+    }
+  },
+  {
+    "id": "A51",
+    "type": "A",
+    "num": "51",
+    "q": "▲下列RNA中参与形成原核生物50S大亚基的是",
+    "options": {
+      "A": "28S rRNA",
+      "B": "23S rRNA",
+      "C": "16S rRNA",
+      "D": "hnRNA"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "核糖体rRNA组成"
+    ],
+    "explanations": {
+      "A": "错误，28S rRNA属于「真核」60S大亚基。",
+      "B": "正确。原核生物50S大亚基由「23S rRNA + 5S rRNA」和核糖体蛋白组成（30S小亚基含16S rRNA）。",
+      "C": "错误，16S rRNA构成原核「30S小亚基」。",
+      "D": "错误，hnRNA是真核mRNA前体，不参与构成核糖体。"
+    }
+  },
+  {
+    "id": "A52",
+    "type": "A",
+    "num": "52",
+    "q": "▲DNA在融解温度（Tm）时的变化是",
+    "options": {
+      "A": "280nm处的吸光度增加",
+      "B": "容易与RNA形成杂化双链",
+      "C": "CG间的氢键全部断裂",
+      "D": "50%的双链被打开"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "Tm概念"
+    ],
+    "explanations": {
+      "A": "错误，核酸紫外吸收监测波长是「260 nm」，不是280 nm。",
+      "B": "错误，杂交复性需降温退火（低于Tm约25℃），在Tm温度时双链正处于半解开状态。",
+      "C": "错误，Tm时只有一半双链打开，G-C氢键尚未全部断裂。",
+      "D": "正确。Tm（融解温度）就是DNA热变性过程中恰好有「50%的双链被打开」为单链时的温度。"
+    }
+  },
+  {
+    "id": "A53",
+    "type": "A",
+    "num": "53",
+    "q": "▲下列DNA分子中，Tm最高的是",
+    "options": {
+      "A": "腺嘌呤和胸腺嘧啶含量占20%",
+      "B": "腺嘌呤和胸腺嘧啶含量占60%",
+      "C": "鸟嘌呤和胞嘧啶含量占30%",
+      "D": "鸟嘌呤和胞嘧啶含量占50%"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "Tm计算"
+    ],
+    "explanations": {
+      "A": "正确！A+T=20% → G+C = **80%**（四个选项里G+C比例最高，氢键最多，Tm最高）！",
+      "B": "错误，A+T=60% → G+C=40%。",
+      "C": "错误，G+C=30%，最低。",
+      "D": "错误，G+C=50%，低于A项的80%。"
+    }
+  },
+  {
+    "id": "A54",
+    "type": "A",
+    "num": "54",
+    "q": "▲不同核酸分子其Tm不同，以下关于Tm的说法正确的是",
+    "options": {
+      "A": "DNA中GC对比例愈高，Tm愈高",
+      "B": "DNA中AT对比例愈高，Tm愈高",
+      "C": "核酸愈纯，Tm范围愈大",
+      "D": "核酸分子愈小，Tm范围愈大",
+      "E": "Tm较高的核酸常常是RNA"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "Tm影响因素"
+    ],
+    "explanations": {
+      "A": "正确。G-C碱基对含3个氢键，GC比例越高，双链越稳定，Tm越高。",
+      "B": "错误，AT比例越高，Tm越低。",
+      "C": "错误，核酸越均一纯净，解链几乎在极窄温度区间内瞬间完成，Tm范围愈「小」（曲线越陡峭）！",
+      "D": "错误，均一的小分子DNA Tm范围同样很窄，不等于范围愈大。",
+      "E": "错误，RNA多为单链，缺乏完整长双螺旋，其Tm往往低于双链DNA。"
+    }
+  },
+  {
+    "id": "A55",
+    "type": "A",
+    "num": "55",
+    "q": "▲下列关于核酶的叙述，正确的是",
+    "options": {
+      "A": "即核酸酶",
+      "B": "本质是蛋白质",
+      "C": "本质是核糖核酸",
+      "D": "其辅酶是辅酶A"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "核酶"
+    ],
+    "explanations": {
+      "A": "错误，核酸酶是催化水解核酸的「蛋白质酶」，核酶是具有催化功能的「RNA」。",
+      "B": "错误，核酶的化学本质是RNA，不是蛋白质。",
+      "C": "正确。核酶（ribozyme）的本质就是具有酶催化活性的「核糖核酸（RNA）」。",
+      "D": "错误，核酶催化常需要Mg²⁺等二价金属离子辅助，不需要辅酶A。"
+    }
+  },
+  {
+    "id": "A2_1",
+    "type": "A",
+    "num": "A2-1",
+    "q": "痛风是由关节和肾脏中尿酸盐晶体的沉积引起的。嘌呤代谢为尿酸，而嘧啶在代谢时不产生尿酸。在痛风患者的饮食中应该限制以下哪一种碱基的摄入",
+    "options": {
+      "A": "C",
+      "B": "G",
+      "C": "T",
+      "D": "U",
+      "E": "脱氧核糖"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "嘌呤与嘧啶分类",
+      "痛风"
+    ],
+    "explanations": {
+      "A": "错误，C（胞嘧啶）是嘧啶，代谢不产尿酸。",
+      "B": "正确！口诀「纯（嘌呤）洁的AG，迷（嘧啶）人的CTU」：A和G是嘌呤，代谢终产物为尿酸，痛风患者应限制含G/A高的高嘌呤食物（如海鲜、内脏、啤酒）！",
+      "C": "错误，T（胸腺嘧啶）是嘧啶，代谢不产尿酸。",
+      "D": "错误，U（尿嘧啶）是嘧啶，代谢不产尿酸。",
+      "E": "错误，脱氧核糖是五碳糖，代谢不产生尿酸。"
+    }
+  },
+  {
+    "id": "A2_2",
+    "type": "A",
+    "num": "A2-2",
+    "q": "2003年我国科学工作者迅速研制出SARS诊断盒，可检测出SARS病毒特有基因序列，通过对疑似感染者血液或痰液检查作为早期诊断依据。其诊断“非典”的机制是",
+    "options": {
+      "A": "抗原抗体反应",
+      "B": "核酸分子杂交原理",
+      "C": "减色效应",
+      "D": "增色效应",
+      "E": "两性电离"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "核酸分子杂交"
+    ],
+    "explanations": {
+      "A": "错误，抗原抗体反应检测的是病毒蛋白或人体抗体，题干明确说检测「病毒特有基因序列」。",
+      "B": "正确。用人工设计的病毒特异性引物/探针去识别并互补结合SARS病毒特有核酸序列，本质依靠的是「核酸分子杂交原理」。",
+      "C": "错误，减色效应是双链复性时吸光度下降的现象，不是检测原理。",
+      "D": "错误，增色效应是双链变性时吸光度升高的现象。",
+      "E": "错误，两性电离是蛋白质/氨基酸电泳的原理。"
+    }
+  },
+  {
+    "id": "A2_3",
+    "type": "A",
+    "num": "A2-3",
+    "q": "已检测发现猪流感病毒含U（尿嘧啶），则其遗传物质是",
+    "options": {
+      "A": "DNA",
+      "B": "RNA",
+      "C": "核苷酸",
+      "D": "氨基酸",
+      "E": "线粒体DNA"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "RNA特有碱基"
+    ],
+    "explanations": {
+      "A": "错误，DNA含有T而不含U。",
+      "B": "正确。U（尿嘧啶）是RNA特有碱基，检出含U说明该流感病毒的遗传物质是RNA。",
+      "C": "错误，核苷酸是单体原料，遗传物质是大分子核酸RNA。",
+      "D": "错误，氨基酸组成蛋白质，不是病毒遗传物质。",
+      "E": "错误，病毒没有线粒体结构。"
+    }
+  },
+  {
+    "id": "A2_4",
+    "type": "A",
+    "num": "A2-4",
+    "q": "研究发现逆转录病毒RNA基因组核心部分包括gag、pol和env 3个基因，两端有长末端重复序列（LTR）。逆转录病毒的遗传信息储存在",
+    "options": {
+      "A": "gag基因",
+      "B": "pol基因",
+      "C": "env基因",
+      "D": "RNA",
+      "E": "染色体DNA"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "RNA病毒",
+      "逆转录病毒"
+    ],
+    "explanations": {
+      "A": "错误，gag只是整个基因组里的其中一个基因，不是全部遗传信息载体。",
+      "B": "错误，pol只是编码逆转录酶的单个基因。",
+      "C": "错误，env只是编码包膜糖蛋白的单个基因。",
+      "D": "正确。逆转录病毒（如HIV）本身是RNA病毒，其全部遗传信息储存在病毒颗粒的「RNA」基因组中。",
+      "E": "错误，病毒本身不含真核染色体DNA（感染宿主后才逆转录整合进宿主染色体）。"
+    }
+  },
+  {
+    "id": "A2_5",
+    "type": "A",
+    "num": "A2-5",
+    "q": "目前可通过基因芯片检测患者强直性脊柱炎相关基因HLA-B27的携带情况：设计HLA-B27基因的特异性寡核苷酸探针固定在芯片上，再与受检者的基因组DNA杂交检测荧光信号。试分析设计的寡核苷酸探针是什么序列",
+    "options": {
+      "A": "DNA序列",
+      "B": "RNA序列",
+      "C": "蛋白质序列",
+      "D": "DNA-DNA杂交序列",
+      "E": "DNA-RNA杂交序列"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "基因芯片",
+      "DNA探针"
+    ],
+    "explanations": {
+      "A": "正确。基因芯片上固定的人工合成寡核苷酸探针稳定不易降解，属于单链「DNA序列」。",
+      "B": "错误，RNA极易被环境RNase降解，常规基因芯片不用RNA作固定探针。",
+      "C": "错误，寡核苷酸是核酸，不是蛋白质。",
+      "D": "错误，探针是单链序列，杂交后才形成双链杂交体。",
+      "E": "错误，探针本身是单链DNA，不是杂交双链。"
+    }
+  },
+  {
+    "id": "A2_6",
+    "type": "A",
+    "num": "A2-6",
+    "q": "1952年Pauling曾错误提出DNA三螺旋结构（三条链、碱基在外、磷酸在内）。试分析该三螺旋结构，下列说法不正确的是",
+    "options": {
+      "A": "三条链的碱基组成不符合夏格夫法则",
+      "B": "三条链与X射线衍射数据不符",
+      "C": "碱基疏水性强，更适合分布在螺旋内部",
+      "D": "磷酸基团亲水，更适合分布在螺旋表面",
+      "E": "三螺旋结构是DNA二级结构的一种形式，具有普遍意义"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "DNA双螺旋结构模型"
+    ],
+    "explanations": {
+      "A": "错误（说法正确），夏格夫法则A=T、G=C正是两两互补双链的铁证，三链不符合。",
+      "B": "错误（说法正确），富兰克林的DNA X射线衍射照片明确提示是双链而非三链。",
+      "C": "错误（说法正确），细胞内是水环境，疏水碱基必须藏在内部躲避水。",
+      "D": "错误（说法正确），带负电的亲水磷酸基团若全挤在内部会强烈静电排斥崩开，必须朝向外侧水环境。",
+      "E": "正确（本题选不正确）。Pauling的碱基在外三螺旋模型已被证实是错误的，不具有普遍生物学意义（真正具有普遍意义的是Watson-Crick双螺旋）。"
+    }
+  },
+  {
+    "id": "A2_7",
+    "type": "A",
+    "num": "A2-7",
+    "q": "2018年科学家破解了含约70%重复序列的鸦片罂粟高质量全基因组序列。下列关于罂粟基因组描述正确的是",
+    "options": {
+      "A": "罂粟中70%的重复序列不包含在全基因组序列中",
+      "B": "罂粟的基因组包含了编码序列和非编码序列在内的全部DNA序列",
+      "C": "罂粟基因序列转录生成的成熟mRNA分子中没有帽子和尾巴结构",
+      "D": "罂粟中70%的重复序列不能通过复制传递给后代",
+      "E": "罂粟基因组中没有内含子序列"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "真核基因组特点"
+    ],
+    "explanations": {
+      "A": "错误，全基因组序列自然包括这70%的重复序列。",
+      "B": "正确。任何真核生物的基因组都包含编码蛋白质的外显子序列以及大量非编码序列（内含子、调控区、重复序列等）在内的全部DNA。",
+      "C": "错误，罂粟是真核植物，其成熟mRNA同样具有5'帽子和3'Poly(A)尾。",
+      "D": "错误，重复序列同样位于染色体上，随DNA复制稳定传给后代。",
+      "E": "错误，真核生物基因普遍含有内含子序列。"
+    }
+  },
+  {
+    "id": "A2_8",
+    "type": "A",
+    "num": "A2-8",
+    "q": "某研究采用三种方法提取绿色巴夫藻总RNA，结果如下：Trizol法（A₂₆₀/A₂₈₀=1.562）；异硫氰酸胍一步法（A₂₆₀/A₂₈₀=1.634）；改良CTAB酸酚法（A₂₆₀/A₂₈₀=1.968）。从总RNA的纯度分析，哪种方法纯度最高",
+    "options": {
+      "A": "均有大量杂蛋白和苯酚污染",
+      "B": "均有大量多糖污染",
+      "C": "改良的CTAB酸酚法",
+      "D": "异硫氰酸胍一步法",
+      "E": "Trizol试剂法"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "RNA纯度检测",
+      "A260/A280"
+    ],
+    "explanations": {
+      "A": "错误，改良CTAB法比值1.968已非常接近纯RNA标准值2.0，无明显蛋白/酚污染。",
+      "B": "错误，多糖污染主要看A₂₆₀/A₂₃₀，且改良CTAB法RNA纯度很高。",
+      "C": "正确！纯RNA的 A₂₆₀/A₂₈₀ 理想值约为 **2.0**（1.9～2.1），改良CTAB酸酚法测得1.968最接近2.0，纯度最高！",
+      "D": "错误，1.634偏低，说明仍有蛋白或苯酚残留。",
+      "E": "错误，1.562最低，污染最多。"
+    }
+  },
+  {
+    "id": "A2_9",
+    "type": "A",
+    "num": "A2-9",
+    "q": "1981年我国科学家首次人工合成整分子酵母丙氨酸tRNA（76个核苷酸）。下列有关描述错误的是",
+    "options": {
+      "A": "酵母丙氨酸tRNA转运丙氨酸参与酵母蛋白质生物合成",
+      "B": "酵母丙氨酸tRNA中含有稀有碱基",
+      "C": "酵母丙氨酸tRNA只能携带丙氨酸",
+      "D": "丙氨酸只能由酵母丙氨酸tRNA携带",
+      "E": "酵母丙氨酸tRNA中有和丙氨酸密码子相互识别的反密码子"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "tRNA特异性",
+      "密码子简并性"
+    ],
+    "explanations": {
+      "A": "错误（描述正确），丙氨酸tRNA负责转运丙氨酸到核糖体。",
+      "B": "错误（描述正确），tRNA富含多种稀有碱基。",
+      "C": "错误（描述正确），一种tRNA只能专一携带「一种」特定氨基酸。",
+      "D": "正确（本题选错误）！由于遗传密码的「简并性」（丙氨酸有GCU、GCC、GCA、GCG 4个密码子），一种氨基酸往往可以由「多种」同功tRNA携带（且其他生物也有各自的丙氨酸tRNA），所以说“只能由这一种tRNA携带”是错的！",
+      "E": "错误（描述正确），反密码环上有与丙氨酸密码子配对的反密码子。"
+    }
+  },
+  {
+    "id": "A2_10",
+    "type": "A",
+    "num": "A2-10",
+    "q": "piRNA是一类非编码小RNA，能与PIWI蛋白结合形成piRNA沉默复合体，主要作用于生殖系统。下列分析正确的是",
+    "options": {
+      "A": "piRNA序列中存在可读框（开放阅读框）",
+      "B": "piRNA一般是单独发挥调控作用",
+      "C": "piRNA一定不含有T，但可能含有U",
+      "D": "piRNA在翻译过程中可作为模板合成蛋白质",
+      "E": "piRNA不可能参与生精过程的调控"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "非编码RNA",
+      "piRNA"
+    ],
+    "explanations": {
+      "A": "错误，piRNA是非编码小RNA（仅24～31 nt），不编码蛋白质，没有开放阅读框。",
+      "B": "错误，题干明说它必须与「PIWI蛋白结合形成复合体」发挥作用，不是单独作用。",
+      "C": "正确！不管名字多新鲜，只要它是RNA，碱基组成就一定不含T、含有U！",
+      "D": "错误，非编码RNA不作为翻译模板合成蛋白质。",
+      "E": "错误，题干明确指出精浆piRNA与精子核DNA完整性及男性不育有关，参与生精调控。"
+    }
+  },
+  {
+    "id": "A2_11",
+    "type": "A",
+    "num": "A2-11",
+    "q": "病毒可引起流感、肝炎、艾滋病及乙脑等人类疾病。以下哪一项是这些病毒的共同特征",
+    "options": {
+      "A": "它们是小的环状DNA分子，进入细菌并在宿主基因组外复制",
+      "B": "它们是单链的RNA分子",
+      "C": "所有病毒都含有DNA和RNA基因组",
+      "D": "需利用被感染细胞的代谢系统合成自身的核酸和蛋白质",
+      "E": "在感染真核细胞后，被称为噬菌体"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "病毒核酸与寄生特性"
+    ],
+    "explanations": {
+      "A": "错误，这是「细菌质粒」的特征，不是病毒。",
+      "B": "错误，乙肝病毒（HBV）是双链DNA病毒，并非所有病毒都是单链RNA。",
+      "C": "错误，一种病毒只含有DNA或RNA其中「一种」核酸，绝不同时含两种！",
+      "D": "正确。病毒没有细胞结构和独立核糖体/酶系，必须专性寄生、劫持「被感染宿主细胞的代谢系统」来合成自身的核酸和蛋白质！",
+      "E": "错误，感染「细菌」的病毒才叫噬菌体。"
+    }
+  },
+  {
+    "id": "A2_12",
+    "type": "A",
+    "num": "A2-12",
+    "q": "2008年诺贝尔医学奖授予研究人乳头状瘤病毒（HPV）和人类免疫缺陷病毒（HIV）的科学家。HPV和HIV的遗传物质分别是DNA和RNA，下列有关描述正确的是",
+    "options": {
+      "A": "HPV是DNA病毒，HIV是RNA病毒",
+      "B": "HIV是DNA病毒，HPV是RNA病毒",
+      "C": "HPV和HIV都是DNA病毒",
+      "D": "HPV和HIV都是RNA病毒",
+      "E": "HPV和HIV都是蛋白质病毒"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "DNA病毒与RNA病毒"
+    ],
+    "explanations": {
+      "A": "正确！题干都直接送分告诉你了：HPV遗传物质是DNA（DNA病毒），HIV遗传物质是RNA（RNA逆转录病毒）。",
+      "B": "错误，正好把两者说反了。",
+      "C": "错误，HIV是RNA病毒。",
+      "D": "错误，HPV是DNA病毒。",
+      "E": "错误，两者均为含核酸的病毒，不是朊蛋白。"
+    }
+  },
+  {
+    "id": "A2_13",
+    "type": "A",
+    "num": "A2-13",
+    "q": "PCR通过热变性—退火（复性）—延伸的循环大量扩增目的DNA片段。关于DNA变性和复性描述正确的是",
+    "options": {
+      "A": "不同长度的DNA分子在合适温度下复性所用的时间基本相同",
+      "B": "PCR中DNA模板热变性后3',5'-磷酸二酯键断裂",
+      "C": "PCR中引物与它的靶序列发生退火（复性）的温度与其G、C含量无关",
+      "D": "热变性后序列互补的DNA分子经缓慢冷却后可复性",
+      "E": "不同DNA分子复性的最佳温度基本相同"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "DNA变性与复性"
+    ],
+    "explanations": {
+      "A": "错误，DNA越长越复杂，两条互补链找到彼此所需复性时间越长。",
+      "B": "错误，热变性只断氢键，不断裂3',5'-磷酸二酯键。",
+      "C": "错误，引物GC含量越高、Tm越高，所需退火温度也就越高。",
+      "D": "正确。热变性解开的两条互补DNA单链经「缓慢冷却（退火）」可重新碱基配对复性。",
+      "E": "错误，最佳复性温度约为 Tm - 25℃，不同GC含量的DNA Tm不同，最佳复性温度也不同。"
+    }
+  },
+  {
+    "id": "A2_14",
+    "type": "A",
+    "num": "A2-14",
+    "q": "某研究测得5种曲霉菌ITS2探针解链温度Tm分别为：土曲霉57℃、黄曲霉59℃、烟曲霉63℃、构巢曲霉66℃、黑曲霉68℃。有关DNA的Tm，下列描述正确的是",
+    "options": {
+      "A": "A+T比例越高，Tm也越高",
+      "B": "G+C比例越低，Tm也越高",
+      "C": "理论上本研究中最适退火温度最低的是土曲霉",
+      "D": "本研究中的黑曲霉Tm最高，最易发生热变性",
+      "E": "本研究中的土曲霉Tm最低，其G+C比例最高"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "Tm与退火温度"
+    ],
+    "explanations": {
+      "A": "错误，A+T比例越高，氢键越少，Tm越「低」。",
+      "B": "错误，G+C比例越「高」，Tm才越高。",
+      "C": "正确！最适退火温度与Tm正相关（一般比Tm低几度到25℃），土曲霉Tm最低（57℃），因此其理论最适退火温度也最低！",
+      "D": "错误，黑曲霉Tm最高（68℃），说明双链最耐热、「最难」发生热变性。",
+      "E": "错误，土曲霉Tm最低，说明其G+C比例最「低」。"
+    }
+  },
+  {
+    "id": "A2_15",
+    "type": "A",
+    "num": "A2-15",
+    "q": "某研究以食管鳞癌新鲜组织提取总RNA，用寡脱氧胸苷酸[oligo(dT)]纤维素层析柱纯化获得mRNA。oligo(dT)柱从总RNA中分离mRNA是利用了mRNA什么结构特征",
+    "options": {
+      "A": "真核生物成熟mRNA 5'端有帽子结构",
+      "B": "真核生物成熟mRNA 3'端有多A尾结构",
+      "C": "真核生物成熟mRNA的5'-UTR和3'-UTR",
+      "D": "真核生物成熟mRNA的前体hnRNA含有内含子和外显子",
+      "E": "真核生物成熟mRNA有可读框"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "真核mRNA",
+      "Poly(A)尾"
+    ],
+    "explanations": {
+      "A": "错误，oligo(dT)是一串T，与5'端m⁷G帽子不配对。",
+      "B": "正确。oligo(dT)（一串胸腺嘧啶T）专门与真核成熟mRNA 3'端的「多聚腺苷酸尾（Poly A尾）」碱基互补配对，从而把mRNA从rRNA和tRNA里单独钓出来！",
+      "C": "错误，UTR序列各不相同，不与通用oligo(dT)配对。",
+      "D": "错误，内含子与oligo(dT)亲和纯化无关。",
+      "E": "错误，可读框序列千差万别，不能靠oligo(dT)统一捕获。"
+    }
+  },
+  {
+    "id": "A2_16",
+    "type": "A",
+    "num": "A2-16",
+    "q": "2006年诺贝尔医学奖授予发现RNA干扰（RNAi）现象的科学家。有关siRNA描述正确的是",
+    "options": {
+      "A": "可以增强目标基因的表达",
+      "B": "由双链RNA诱发的基因沉默现象",
+      "C": "是体内调节性的编码RNA",
+      "D": "siRNA与其靶mRNA间的结合不需要碱基互补配对",
+      "E": "目标分子是任意基因的mRNA"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "RNAi",
+      "siRNA"
+    ],
+    "explanations": {
+      "A": "错误，siRNA诱导靶mRNA降解，是「抑制/沉默」目标基因表达。",
+      "B": "正确。siRNA（小干扰RNA）由长双链RNA（dsRNA）经Dicer切割产生，特异性诱发同源靶基因沉默。",
+      "C": "错误，siRNA属于「非编码」小RNA，不编码蛋白质。",
+      "D": "错误，siRNA必须与靶mRNA「严格碱基互补配对」才能定点切割降解。",
+      "E": "错误，siRNA具有高度序列特异性，只针对序列互补的特定靶mRNA，不是任意基因。"
+    }
+  },
+  {
+    "id": "A2_17",
+    "type": "A",
+    "num": "A2-17",
+    "q": "人们常用DNA进行亲子鉴定：提取DNA酶切电泳后，使用特别的DNA“探针”去寻找特定目的基因并显影成独特条码。请问DNA“探针”是指",
+    "options": {
+      "A": "某一个完整的目的基因序列",
+      "B": "与目的基因来源相同的双链DNA序列",
+      "C": "与目的基因相同的特定双链DNA",
+      "D": "与目的基因互补的特定单链DNA",
+      "E": "与目的基因互补的特定单链RNA"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "DNA探针"
+    ],
+    "explanations": {
+      "A": "错误，探针只需是一段特异标记的短链单链，不必是完整基因。",
+      "B": "错误，双链DNA自身已配对，必须变性成「单链」才能和待测靶DNA杂交！",
+      "C": "错误，探针必须是单链且与靶序列互补。",
+      "D": "正确。DNA探针就是带有标记的、与目的基因序列「互补的特定单链DNA」。",
+      "E": "错误，题干明确问的是「DNA探针」，不是RNA探针。"
+    }
+  },
+  {
+    "id": "A2_18",
+    "type": "A",
+    "num": "A2-18",
+    "q": "某研究生用Trizol法提取结肠癌细胞RNA时，全程戴手套、帽子、口罩，使用DEPC处理的耗材和DEPC水溶解RNA，迅速操作并全程置冰上。他这些做法是为了避免RNA",
+    "options": {
+      "A": "污染环境",
+      "B": "提取不充分",
+      "C": "被RNA酶降解",
+      "D": "被紫外线照射",
+      "E": "污染实验者"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "RNA稳定性",
+      "RNase防护"
+    ],
+    "explanations": {
+      "A": "错误，细胞RNA对环境无害，防的是环境污染RNA。",
+      "B": "错误，DEPC处理和低温不是为了提高裂解提取量。",
+      "C": "正确！RNA因为核糖2'-OH极其活泼，非常容易被无处不在（人手汗液、唾液、灰尘里都有）且极难灭活的「RNA酶（RNase）」降解！戴手套口罩防人体RNase、DEPC灭活水中RNase、冰上低温降低酶活，全都是为了「防止RNA被RNase降解」！",
+      "D": "错误，戴手套和用DEPC水与防紫外线无关。",
+      "E": "错误，防的是实验者手和唾液里的RNase毁掉RNA样本。"
+    }
+  },
+  {
+    "id": "A2_19",
+    "type": "A",
+    "num": "A2-19",
+    "q": "外科医生被HIV阳性患者缝合针刺破手指，检验科应用PCR法对该血样的HIV病毒进行检测时，不会用到的技术是",
+    "options": {
+      "A": "退火",
+      "B": "转印",
+      "C": "DNA变性",
+      "D": "复性",
+      "E": "核酸杂交"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "PCR过程"
+    ],
+    "explanations": {
+      "A": "错误（会用到），PCR循环第二步就是引物与模板退火。",
+      "B": "正确（不会用到）！「转印（印迹/转膜）」是Southern/Northern/Western印迹把胶上条带转到膜上的步骤，PCR全程在反应管内完成，根本不需要转印！",
+      "C": "错误（会用到），PCR循环第一步就是95℃高温DNA变性。",
+      "D": "错误（会用到），退火本质即引物与模板链的局部复性。",
+      "E": "错误（会用到），引物退火及荧光探针结合本质上都属于核酸杂交。"
+    }
+  },
+  {
+    "id": "A2_20",
+    "type": "A",
+    "num": "A2-20",
+    "q": "在Northern blot实验中，需要使用单链DNA探针与膜上RNA杂交。将双链DNA探针加热变性成单链后，为避免其重新复性成双链，应采用的方法是",
+    "options": {
+      "A": "急速冷却",
+      "B": "迅速升温",
+      "C": "缓慢降温",
+      "D": "加入螯合剂",
+      "E": "升高pH"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "DNA变性与复性条件"
+    ],
+    "explanations": {
+      "A": "正确！对比秒记：想要「复性」→缓慢降温；想要「防止复性、保持单链」→煮沸变性后立刻插进冰水里「急速冷却」（单链还没来得及找回原配就被冻住了）！",
+      "B": "错误，探针杂交前需要降温加入杂交液，不能一直高温。",
+      "C": "错误，缓慢降温恰好会「促进」复性成双链，探针就废了！",
+      "D": "错误，常规防探针复性最经典简便的操作就是冰浴急速冷却。",
+      "E": "错误，强碱虽可维持单链但会破坏杂交体系pH甚至水解膜上的RNA！"
+    }
+  },
+  {
+    "id": "A2_21",
+    "type": "A",
+    "num": "A2-21",
+    "q": "溴化乙锭（EB）能嵌入DNA碱基对之间，在紫外光下发橙色荧光，曾广泛用于凝胶电泳核酸染色。若在细胞正常生长的培养基中加入适量EB，下列叙述错误的是",
+    "options": {
+      "A": "随后细胞中的DNA复制、转录可能发生障碍",
+      "B": "可能造成细胞子代染色体损伤或缺失，使细胞发生染色体突变",
+      "C": "可诱发细胞基因突变",
+      "D": "可推测该物质对癌细胞的增殖有抑制作用",
+      "E": "EB对人体无危害"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "溴化乙锭",
+      "DNA嵌入剂"
+    ],
+    "explanations": {
+      "A": "错误（叙述正确），EB插进碱基对之间撑开DNA双螺旋，严重干扰DNA复制和转录。",
+      "B": "错误（叙述正确），复制受阻和断裂易导致染色体损伤和畸变。",
+      "C": "错误（叙述正确），平面嵌入剂极易引起移码突变。",
+      "D": "错误（叙述正确），阻断DNA复制会抑制快速分裂的癌细胞增殖。",
+      "E": "正确（本题选错误）。EB是强效诱变剂和潜在致癌物，对人体有较大危害（实验室操作EB必须戴手套并在专用污染区处理，如今多用更安全的核酸染料替代）！"
+    }
+  },
+  {
+    "id": "A2_22",
+    "type": "A",
+    "num": "A2-22",
+    "q": "有两种古微生物，一种生活在热泉中，另一种生活在南极，关于这两种微生物基因组DNA在碱基组成和三级结构上可能的差别，下列描述错误的是",
+    "options": {
+      "A": "热泉微生物基因组DNA中GC含量会较高",
+      "B": "南极微生物基因组DNA中AT含量会较高",
+      "C": "热泉微生物基因组DNA三级结构可能会是正超螺旋，这有利于维持双螺旋结构的稳定",
+      "D": "南极微生物基因组DNA三级结构可能会是负超螺旋，这有利于在较低温度环境下能够解链，进行正常的复制和转录",
+      "E": "两种微生物基因组DNA高级结构呈现三叶草和倒L形"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "DNA超螺旋",
+      "tRNA鉴别"
+    ],
+    "explanations": {
+      "A": "错误（描述正确），GC含量高氢键多，耐高温防热变性。",
+      "B": "错误（描述正确），AT含量高在低温下更易解链进行复制和转录。",
+      "C": "错误（描述正确），嗜热古菌特有反向旋转酶引入「正超螺旋」（拧得更紧），防止高温开链。",
+      "D": "错误（描述正确），「负超螺旋」（略微解旋松弛）有利于低温下局部解链启动复制转录。",
+      "E": "正确（本题选错误）！三叶草形（二级）和倒L形（三级）是 **tRNA** 的标志性结构，跟基因组DNA完全无关！"
+    }
+  },
+  {
+    "id": "A2_23",
+    "type": "A",
+    "num": "A2-23",
+    "q": "链终止法（Sanger法）用双脱氧核苷三磷酸（ddNTP）随机终止DNA新链合成。为获得以腺苷酸残基（A）为末端的一组大小不同的片段，应该选择下述哪种双脱氧类似物",
+    "options": {
+      "A": "ddATP",
+      "B": "ddGTP",
+      "C": "ddCTP",
+      "D": "ddTTP",
+      "E": "ddUTP"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "Sanger测序",
+      "ddNTP"
+    ],
+    "explanations": {
+      "A": "正确。想让新链每次碰到腺嘌呤（A）就终止，只需加入双脱氧腺苷三磷酸「ddATP」。",
+      "B": "错误，ddGTP产生以鸟苷酸（G）为末端的片段。",
+      "C": "错误，ddCTP产生以胞苷酸（C）为末端的片段。",
+      "D": "错误，ddTTP产生以胸苷酸（T）为末端的片段。",
+      "E": "错误，DNA测序不用ddUTP。"
+    }
+  },
+  {
+    "id": "B1",
+    "type": "A",
+    "subType": "B",
+    "num": "B1",
+    "groupLabel": "B型题（1～3题共用备选答案：A. hnRNA  B. rRNA  C. mRNA  D. tRNA  E. siRNA）",
+    "q": "细胞内含量最多的RNA是",
+    "options": {
+      "A": "hnRNA",
+      "B": "rRNA",
+      "C": "mRNA",
+      "D": "tRNA",
+      "E": "siRNA"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "rRNA"
+    ],
+    "explanations": {
+      "A": "错误，hnRNA在核内很快剪接，含量很少。",
+      "B": "正确。rRNA（核糖体RNA）占细胞总RNA的80%以上，含量最多！",
+      "C": "错误，mRNA仅占总RNA的2%～5%，种类最多但总量最少。",
+      "D": "错误，tRNA约占总RNA的10%～15%。",
+      "E": "错误，siRNA含量极微。"
+    }
+  },
+  {
+    "id": "B2",
+    "type": "A",
+    "subType": "B",
+    "num": "B2",
+    "groupLabel": "B型题（1～3题共用备选答案：A. hnRNA  B. rRNA  C. mRNA  D. tRNA  E. siRNA）",
+    "q": "既含有内含子又含有外显子的RNA是",
+    "options": {
+      "A": "hnRNA",
+      "B": "rRNA",
+      "C": "mRNA",
+      "D": "tRNA",
+      "E": "siRNA"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "hnRNA"
+    ],
+    "explanations": {
+      "A": "正确。hnRNA是未剪接的mRNA前体，同时含有内含子和外显子。",
+      "B": "错误，成熟rRNA不含内含子。",
+      "C": "错误，成熟mRNA已切除内含子。",
+      "D": "错误，成熟tRNA已切除内含子。",
+      "E": "错误，siRNA是21～23 nt短双链，无内含子外显子。"
+    }
+  },
+  {
+    "id": "B3",
+    "type": "A",
+    "subType": "B",
+    "num": "B3",
+    "groupLabel": "B型题（1～3题共用备选答案：A. hnRNA  B. rRNA  C. mRNA  D. tRNA  E. siRNA）",
+    "q": "能组成核糖体大小亚基的RNA是",
+    "options": {
+      "A": "hnRNA",
+      "B": "rRNA",
+      "C": "mRNA",
+      "D": "tRNA",
+      "E": "siRNA"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "rRNA"
+    ],
+    "explanations": {
+      "A": "错误，hnRNA不参与构成核糖体。",
+      "B": "正确。rRNA（ribosomal RNA）与核糖体蛋白质共同组装成核糖体大小亚基。",
+      "C": "错误，mRNA是翻译模板，不是核糖体结构成分。",
+      "D": "错误，tRNA是运载氨基酸的工具。",
+      "E": "错误，siRNA介导RNA干扰。"
+    }
+  },
+  {
+    "id": "B4",
+    "type": "A",
+    "subType": "B",
+    "num": "B4",
+    "groupLabel": "B型题（4～6题共用备选答案：A. 5S rRNA  B. 28S rRNA  C. 16S rRNA  D. snRNA  E. scRNA）",
+    "q": "原核生物和真核生物核糖体都有的是",
+    "options": {
+      "A": "5S rRNA",
+      "B": "28S rRNA",
+      "C": "16S rRNA",
+      "D": "snRNA",
+      "E": "scRNA"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "rRNA对比"
+    ],
+    "explanations": {
+      "A": "正确。原核50S大亚基和真核60S大亚基均含有「5S rRNA」。",
+      "B": "错误，28S rRNA为真核特有。",
+      "C": "错误，16S rRNA为原核特有。",
+      "D": "错误，snRNA参与剪接体，不在核糖体中。",
+      "E": "错误，scRNA不是核糖体rRNA。"
+    }
+  },
+  {
+    "id": "B5",
+    "type": "A",
+    "subType": "B",
+    "num": "B5",
+    "groupLabel": "B型题（4～6题共用备选答案：A. 5S rRNA  B. 28S rRNA  C. 16S rRNA  D. snRNA  E. scRNA）",
+    "q": "原核生物核糖体特有的是",
+    "options": {
+      "A": "5S rRNA",
+      "B": "28S rRNA",
+      "C": "16S rRNA",
+      "D": "snRNA",
+      "E": "scRNA"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "原核rRNA"
+    ],
+    "explanations": {
+      "A": "错误，5S rRNA原核真核共有。",
+      "B": "错误，28S rRNA是真核特有的。",
+      "C": "正确。16S rRNA是原核生物30S小亚基特有（也是细菌种属鉴定的金标准基因！）。",
+      "D": "错误，snRNA存在于真核细胞核。",
+      "E": "错误，scRNA不是原核核糖体特有成分。"
+    }
+  },
+  {
+    "id": "B6",
+    "type": "A",
+    "subType": "B",
+    "num": "B6",
+    "groupLabel": "B型题（4～6题共用备选答案：A. 5S rRNA  B. 28S rRNA  C. 16S rRNA  D. snRNA  E. scRNA）",
+    "q": "真核生物核糖体特有的是",
+    "options": {
+      "A": "5S rRNA",
+      "B": "28S rRNA",
+      "C": "16S rRNA",
+      "D": "snRNA",
+      "E": "scRNA"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "真核rRNA"
+    ],
+    "explanations": {
+      "A": "错误，5S rRNA共有。",
+      "B": "正确。28S rRNA（以及5.8S、18S rRNA）为真核生物核糖体特有。",
+      "C": "错误，16S rRNA为原核特有。",
+      "D": "错误，snRNA不在核糖体中。",
+      "E": "错误，scRNA不是核糖体特有rRNA。"
+    }
+  },
+  {
+    "id": "B7",
+    "type": "A",
+    "subType": "B",
+    "num": "B7",
+    "groupLabel": "B型题（7～10题共用备选答案：A. 三叶草结构  B. 超螺旋结构  C. 双螺旋结构  D. 茎环结构  E. 帽子结构）",
+    "q": "RNA二级结构的基本特点是",
+    "options": {
+      "A": "三叶草结构",
+      "B": "超螺旋结构",
+      "C": "双螺旋结构",
+      "D": "茎环结构",
+      "E": "帽子结构"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "RNA二级结构"
+    ],
+    "explanations": {
+      "A": "错误，三叶草结构特指tRNA的二级结构（对应第8题）。",
+      "B": "错误，超螺旋结构属于DNA三级结构。",
+      "C": "错误，双螺旋结构是DNA二级结构（对应第9题）。",
+      "D": "正确。单链RNA分子内局部碱基互补配对形成双链「茎」和未配对单链「环」，即「茎环结构（发夹结构）」，是RNA二级结构的基本特征。",
+      "E": "错误，帽子结构是真核mRNA 5'端特征（对应第10题）。"
+    }
+  },
+  {
+    "id": "B8",
+    "type": "A",
+    "subType": "B",
+    "num": "B8",
+    "groupLabel": "B型题（7～10题共用备选答案：A. 三叶草结构  B. 超螺旋结构  C. 双螺旋结构  D. 茎环结构  E. 帽子结构）",
+    "q": "tRNA二级结构的基本特点是",
+    "options": {
+      "A": "三叶草结构",
+      "B": "超螺旋结构",
+      "C": "双螺旋结构",
+      "D": "茎环结构",
+      "E": "帽子结构"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "tRNA二级结构"
+    ],
+    "explanations": {
+      "A": "正确。tRNA二级结构呈标志性的「三叶草结构」（三维折叠后三级结构呈倒L形）。",
+      "B": "错误，超螺旋是DNA三级结构。",
+      "C": "错误，双螺旋是DNA二级结构。",
+      "D": "错误，茎环结构泛指一般RNA二级结构基本单元（第7题）。",
+      "E": "错误，帽子结构属于真核mRNA。"
+    }
+  },
+  {
+    "id": "B9",
+    "type": "A",
+    "subType": "B",
+    "num": "B9",
+    "groupLabel": "B型题（7～10题共用备选答案：A. 三叶草结构  B. 超螺旋结构  C. 双螺旋结构  D. 茎环结构  E. 帽子结构）",
+    "q": "DNA二级结构的特点是",
+    "options": {
+      "A": "三叶草结构",
+      "B": "超螺旋结构",
+      "C": "双螺旋结构",
+      "D": "茎环结构",
+      "E": "帽子结构"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "DNA二级结构"
+    ],
+    "explanations": {
+      "A": "错误，三叶草结构属于tRNA。",
+      "B": "错误，超螺旋结构是DNA的「三级」结构。",
+      "C": "正确。反向平行的右手「双螺旋结构」是DNA二级结构的核心特征。",
+      "D": "错误，茎环结构是单链RNA二级结构特点。",
+      "E": "错误，帽子结构是真核mRNA 5'端修饰。"
+    }
+  },
+  {
+    "id": "B10",
+    "type": "A",
+    "subType": "B",
+    "num": "B10",
+    "groupLabel": "B型题（7～10题共用备选答案：A. 三叶草结构  B. 超螺旋结构  C. 双螺旋结构  D. 茎环结构  E. 帽子结构）",
+    "q": "真核mRNA的5'端具有",
+    "options": {
+      "A": "三叶草结构",
+      "B": "超螺旋结构",
+      "C": "双螺旋结构",
+      "D": "茎环结构",
+      "E": "帽子结构"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "真核mRNA"
+    ],
+    "explanations": {
+      "A": "错误，三叶草结构属于tRNA。",
+      "B": "错误，超螺旋属于DNA三级结构。",
+      "C": "错误，双螺旋属于DNA二级结构。",
+      "D": "错误，茎环结构不是5'端特异修饰。",
+      "E": "正确。真核mRNA 5'端带有m⁷Gppp「帽子结构」。"
+    }
+  },
+  {
+    "id": "B11",
+    "type": "A",
+    "subType": "B",
+    "num": "B11",
+    "groupLabel": "B型题（11～13题共用备选答案：A. DNA变性  B. DNA复性  C. 核酸杂交  D. 重组  E. 层析）",
+    "q": "DNA原有的两股单链重新缔合成双链称为",
+    "options": {
+      "A": "DNA变性",
+      "B": "DNA复性",
+      "C": "核酸杂交",
+      "D": "重组",
+      "E": "层析"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "DNA复性"
+    ],
+    "explanations": {
+      "A": "错误，变性是双链解开为单链。",
+      "B": "正确。原本来自同一个DNA分子的两条互补单链破镜重圆重新合体，叫「DNA复性」。",
+      "C": "错误，来源「不同」的互补单链结合才叫核酸杂交（对应第12、13题）。",
+      "D": "错误，重组涉及共价磷酸二酯键的断裂与重接交换。",
+      "E": "错误，层析是分离纯化技术。"
+    }
+  },
+  {
+    "id": "B12",
+    "type": "A",
+    "subType": "B",
+    "num": "B12",
+    "groupLabel": "B型题（11～13题共用备选答案：A. DNA变性  B. DNA复性  C. 核酸杂交  D. 重组  E. 层析）",
+    "q": "单链DNA与RNA形成局部双链称为",
+    "options": {
+      "A": "DNA变性",
+      "B": "DNA复性",
+      "C": "核酸杂交",
+      "D": "重组",
+      "E": "层析"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "核酸分子杂交"
+    ],
+    "explanations": {
+      "A": "错误，变性是解链。",
+      "B": "错误，复性指原配两条DNA单链重新结合。",
+      "C": "正确。不同来源（如DNA和RNA）的互补单链结合形成杂合双链称为「核酸杂交」。",
+      "D": "错误，不涉及共价键交换重组。",
+      "E": "错误，层析是分离技术。"
+    }
+  },
+  {
+    "id": "B13",
+    "type": "A",
+    "subType": "B",
+    "num": "B13",
+    "groupLabel": "B型题（11～13题共用备选答案：A. DNA变性  B. DNA复性  C. 核酸杂交  D. 重组  E. 层析）",
+    "q": "不同DNA单链重新形成局部双链称为",
+    "options": {
+      "A": "DNA变性",
+      "B": "DNA复性",
+      "C": "核酸杂交",
+      "D": "重组",
+      "E": "层析"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "核酸分子杂交"
+    ],
+    "explanations": {
+      "A": "错误，变性是解链。",
+      "B": "错误，复性是原本同一DNA的两条互补链重新结合。",
+      "C": "正确。来源不同的两条DNA单链（如探针DNA与待测DNA）互补结合形成局部双链，称为「核酸杂交」。",
+      "D": "错误，重组涉及DNA片段共价交换。",
+      "E": "错误，层析是分离纯化方法。"
+    }
+  },
+  {
+    "id": "B14",
+    "type": "A",
+    "subType": "B",
+    "num": "B14",
+    "groupLabel": "B型题（14～16题共用备选答案：A. 1  B. 0.75  C. 0.25  D. 1.33  E. 1.25；题干：某双链DNA一条链中([A]+[G])/([T]+[C])=0.75）",
+    "q": "则互补链中([A]+[G])/([T]+[C])为",
+    "options": {
+      "A": "1",
+      "B": "0.75",
+      "C": "0.25",
+      "D": "1.33",
+      "E": "1.25"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "Chargaff法则计算"
+    ],
+    "explanations": {
+      "A": "错误，1是整条双链DNA分子的嘌呤/嘧啶比值（第15题）。",
+      "B": "错误，一条链为0.75，互补链是它的倒数而不是相等。",
+      "C": "错误，计算有误。",
+      "D": "正确！因为A1=T2、G1=C2、T1=A2、C1=G2，所以互补链的 ([A2]+[G2])/([T2]+[C2]) = ([T1]+[C1])/([A1]+[G1]) = 1 / 0.75 = **4/3 ≈ 1.33**！（两条互补链的嘌呤/嘧啶比互为倒数！）",
+      "E": "错误，1/0.75 = 1.333…而非1.25。"
+    }
+  },
+  {
+    "id": "B15",
+    "type": "A",
+    "subType": "B",
+    "num": "B15",
+    "groupLabel": "B型题（14～16题共用备选答案：A. 1  B. 0.75  C. 0.25  D. 1.33  E. 1.25；题干：某双链DNA一条链中([A]+[G])/([T]+[C])=0.75）",
+    "q": "在整个DNA分子中([A]+[G])/([T]+[C])为",
+    "options": {
+      "A": "1",
+      "B": "0.75",
+      "C": "0.25",
+      "D": "1.33",
+      "E": "1.25"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "Chargaff法则计算"
+    ],
+    "explanations": {
+      "A": "正确！任何双链DNA分子整体上都有 [A]=[T]、[G]=[C]，因此 ([A]+[G])/([T]+[C])（嘌呤总数÷嘧啶总数）恒等于 **1**！",
+      "B": "错误，0.75只是其中一条单链的比值。",
+      "C": "错误，双链分子整体嘌呤与嘧啶总数相等。",
+      "D": "错误，1.33是互补单链的比值。",
+      "E": "错误，恒等于1。"
+    }
+  },
+  {
+    "id": "B16",
+    "type": "A",
+    "subType": "B",
+    "num": "B16",
+    "groupLabel": "B型题（14～16题共用备选答案：A. 1  B. 0.75  C. 0.25  D. 1.33  E. 1.25；题干：某双链DNA一条链中([A]+[G])/([T]+[C])=0.75）",
+    "q": "在整个DNA分子中([A]+[T])/([G]+[C])为",
+    "options": {
+      "A": "1",
+      "B": "0.75",
+      "C": "0.25",
+      "D": "1.33",
+      "E": "1.25"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "Chargaff法则计算"
+    ],
+    "textbookNote": "原书参考答案印为 B（0.75）。严谨数学提示：只有当题干给的是单链中 ([A]+[T])/([G]+[C]) = 0.75 时，整条双链的 ([A]+[T])/([G]+[C]) 才一定也等于 0.75；而由单链的 ([A]+[G])/([T]+[C]) = 0.75 实际上无法唯一推算出整条双链的 (A+T)/(G+C)！此处应为原书将两条规律混在同一题干下出题所致。本题保留原书标答 B，记住规律即可：「(A+T)/(G+C) 在单链1、单链2和双链整体中全相等；(A+G)/(T+C) 在两条单链中互为倒数、在双链整体中恒为1」。",
+    "explanations": {
+      "A": "错误，(A+T)/(G+C)具有种属特异性，不一定等于1。",
+      "B": "原书标答（详见上方教材提示：记住单链与双链的 (A+T)/(G+C) 相等规律！）。",
+      "C": "错误，不符合该规律。",
+      "D": "错误，1.33对应第14题互补链的 (A+G)/(T+C)。",
+      "E": "错误，不符合该规律。"
+    }
+  },
+  {
+    "id": "X1",
+    "type": "X",
+    "num": "1",
+    "q": "维持DNA双螺旋结构稳定的主要作用力包括",
+    "options": {
+      "A": "碱基对之间的氢键",
+      "B": "分子中的磷酸二酯键",
+      "C": "碱基平面间的堆积力",
+      "D": "磷酸残基的离子键",
+      "E": "二硫键"
+    },
+    "ans": [
+      "A",
+      "C"
+    ],
+    "topics": [
+      "DNA双螺旋稳定性"
+    ],
+    "explanations": {
+      "A": "正确。互补碱基对间的氢键维持双螺旋「横向」稳定。",
+      "B": "错误，3',5'-磷酸二酯键维系的是「一级结构」，不是维系双螺旋空间构象的次级键。",
+      "C": "正确。相邻碱基平面间的疏水堆积力（碱基堆积力）维持双螺旋「纵向」稳定，是最主要的作用力！",
+      "D": "错误，外侧带负电的磷酸基团之间是互相排斥的（需靠溶液中Mg²⁺等阳离子屏蔽）。",
+      "E": "错误，DNA不含硫，没有二硫键。"
+    }
+  },
+  {
+    "id": "X2",
+    "type": "X",
+    "num": "2",
+    "q": "关于tRNA的叙述错误的是",
+    "options": {
+      "A": "分子中含有稀有碱基",
+      "B": "分子中含有密码环",
+      "C": "是细胞中含量最多的RNA",
+      "D": "主要存在于胞液",
+      "E": "其二级结构为倒L形"
+    },
+    "ans": [
+      "B",
+      "C",
+      "E"
+    ],
+    "topics": [
+      "tRNA特点"
+    ],
+    "explanations": {
+      "A": "错误（叙述正确），tRNA富含稀有碱基。",
+      "B": "正确（叙述错误）。tRNA含的是「反密码环」，不是密码环！",
+      "C": "正确（叙述错误）。细胞中含量最多的RNA是「rRNA」（>80%），不是tRNA！",
+      "D": "错误（叙述正确），tRNA主要存在于细胞质（胞液）中参与蛋白质合成。",
+      "E": "正确（叙述错误）。tRNA的「三级结构」才是倒L形，其二级结构为「三叶草形」！"
+    }
+  },
+  {
+    "id": "X3",
+    "type": "X",
+    "num": "3",
+    "q": "DNA和RNA中都含有的碱基是",
+    "options": {
+      "A": "A",
+      "B": "G",
+      "C": "T",
+      "D": "U",
+      "E": "C"
+    },
+    "ans": [
+      "A",
+      "B",
+      "E"
+    ],
+    "topics": [
+      "DNA与RNA共有碱基"
+    ],
+    "explanations": {
+      "A": "正确。A（腺嘌呤）两者共有。",
+      "B": "正确。G（鸟嘌呤）两者共有。",
+      "C": "错误，T（胸腺嘧啶）主要为DNA特有。",
+      "D": "错误，U（尿嘧啶）为RNA特有。",
+      "E": "正确。C（胞嘧啶）两者共有。"
+    }
+  },
+  {
+    "id": "X4",
+    "type": "X",
+    "num": "4",
+    "q": "能够与单链DNA序列 5'-GTCCAG-3' 进行核酸杂交的序列有",
+    "options": {
+      "A": "CAGGTC",
+      "B": "CAGGUC",
+      "C": "CTGGAC",
+      "D": "CUGGAC",
+      "E": "GTCCAG"
+    },
+    "ans": [
+      "C",
+      "D"
+    ],
+    "topics": [
+      "反向互补配对",
+      "核酸杂交"
+    ],
+    "explanations": {
+      "A": "错误，CAGGTC只是正向互补（3'→5'方向），没倒过来写成5'→3'！",
+      "B": "错误，同样没倒过来写成5'→3'方向。",
+      "C": "正确！原链 5'-GTCCAG-3' → 互补 3'-CAGGTC-5' → 反向写成5'→3'就是DNA链「5'-CTGGAC-3'」！",
+      "D": "正确！把C项中的T换成U，就是与之互补的RNA链「5'-CUGGAC-3'」，DNA和RNA同样可以杂交！",
+      "E": "错误，与原链完全相同的序列不能互补配对杂交。"
+    }
+  },
+  {
+    "id": "X5",
+    "type": "X",
+    "num": "5",
+    "q": "▲下列核酸中，具有降解mRNA功能的有",
+    "options": {
+      "A": "hnRNA",
+      "B": "siRNA",
+      "C": "miRNA",
+      "D": "snoRNA"
+    },
+    "ans": [
+      "B",
+      "C"
+    ],
+    "topics": [
+      "非编码RNA",
+      "siRNA与miRNA"
+    ],
+    "explanations": {
+      "A": "错误，hnRNA是mRNA的前体，不降解mRNA。",
+      "B": "正确。siRNA（小干扰RNA）通过RISC精准切割降解完全互补的靶mRNA。",
+      "C": "正确。miRNA（微RNA）结合靶mRNA 3'-UTR可抑制翻译或促进靶mRNA去腺苷酸化降解。",
+      "D": "错误，snoRNA（核仁小RNA）主要负责指导rRNA的甲基化和假尿苷化修饰。"
+    }
+  },
+  {
+    "id": "X6",
+    "type": "X",
+    "num": "6",
+    "q": "▲能够导致核酸分子Tm升高的因素有",
+    "options": {
+      "A": "GC含量高",
+      "B": "溶液离子强度高",
+      "C": "温度提高",
+      "D": "缓冲液浓度的改变"
+    },
+    "ans": [
+      "A",
+      "B"
+    ],
+    "topics": [
+      "Tm影响因素"
+    ],
+    "explanations": {
+      "A": "正确。GC对含3个氢键，GC含量越高双链越稳定，Tm越高。",
+      "B": "正确。溶液中阳离子（如Na⁺、Mg²⁺）浓度高（离子强度高）可以屏蔽DNA外侧磷酸骨架之间的负电荷排斥，使双链更稳定，从而「升高Tm」！",
+      "C": "错误，Tm是DNA本身在特定溶液中的固有理化常数，外界加热只是让温度去达到Tm，不会改变Tm值本身。",
+      "D": "错误，若缓冲液浓度降低反而会使Tm下降，表述不明确。"
+    }
+  }
+];
+
+const BLANKS = [];
+
+const TERMS = [
+  {
+    "t": "1. 增色效应（hyperchromic effect）",
+    "a": "指DNA双链发生解链过程中，由于更多的共轭双键暴露，DNA溶液在紫外光260nm波长处吸光值增加，并与解链程度有一定的比例关系。"
+  },
+  {
+    "t": "2. 减色效应（hypochromic effect）",
+    "a": "变性DNA复性恢复原来的双螺旋结构后，其DNA溶液在260nm处的紫外吸收会降低。"
+  },
+  {
+    "t": "3. 变性（denaturation）",
+    "a": "主要是指生物大分子空间结构的破坏以及理化性质改变和功能丧失的现象。DNA的变性是指在某些理化因素的作用下，维系DNA双螺旋的次级键（氢键）发生断裂，双螺旋DNA分子被解开成单链的过程，DNA变性只破坏其空间结构，不涉及一级结构的改变。"
+  },
+  {
+    "t": "4. 复性（renaturation）",
+    "a": "主要是指变性的生物大分子在适当条件下恢复其正确构象的现象。DNA复性是指DNA在适当的条件下（如缓慢降温退火），两条解离的互补单链可以按照碱基互补配对原则重新形成双链并恢复原来的双螺旋结构的过程。"
+  },
+  {
+    "t": "5. 核酸分子杂交（hybridization）",
+    "a": "指热变性的DNA在缓慢冷却过程中，具有碱基序列部分或完全互补的不同来源DNA分子之间、DNA与RNA之间或RNA与RNA之间形成杂化双链的现象。"
+  },
+  {
+    "t": "6. 核小体（nucleosome）",
+    "a": "是真核染色体的基本组成单位，由DNA和5种组蛋白共同构成。组蛋白H2A、H2B、H3和H4各两分子共同构成八聚体的核心组蛋白，DNA双螺旋链缠绕其上形成核小体的核心颗粒，再由DNA和组蛋白H1构成的连接区连接起来，形成串珠样的结构。"
+  },
+  {
+    "t": "7. Tm（解链温度/融解温度）",
+    "a": "指DNA热变性过程中，紫外光吸收值（A₂₆₀）增加达到最大值的一半时所对应的温度。在Tm时，核酸分子内50%的双链结构被解开。Tm与DNA分子大小、溶液离子强度以及所含碱基中G+C比例成正比。"
+  }
+];
+
+const ESSAYS = [
+  {
+    "q": "1. 简述RNA和DNA的主要区别。",
+    "a": "【原书要点提示】从结构单元、戊糖、碱基、链形式、链长度、分布及功能方面进行比较：\n① 戊糖不同：DNA含β-D-2'-脱氧核糖，RNA含β-D-核糖；\n② 碱基不同：DNA含A、G、C、T，RNA含A、G、C、U（且tRNA富含稀有碱基）；\n③ 空间链形式不同：DNA通常为双链双螺旋结构（分子量大、长链），RNA通常为单链（局部可形成发夹/茎环，分子量相对较小）；\n④ 细胞分布不同：真核DNA主要分布在细胞核（少量在线粒体），RNA主要分布在细胞质（少量在细胞核、线粒体）；\n⑤ 生物学功能不同：DNA是遗传信息的储存和携带载体；RNA主要参与遗传信息的传递与蛋白质合成（mRNA作模板、tRNA运氨基酸、rRNA构成核糖体），以及基因表达调控和催化（核酶）等。"
+  },
+  {
+    "q": "2. 简述DNA双螺旋结构模型（B-DNA）的要点及其生物学意义。",
+    "a": "（1）双螺旋结构模型要点：\n① 反向平行右手双螺旋：两条多聚核苷酸链反向平行（一条5'→3'，另一条3'→5'）绕同一中心轴盘旋；外侧为亲水性的脱氧核糖-磷酸骨架，内侧为疏水性的碱基对；直径约2.37nm（传统值2.0nm），螺距3.54nm（传统值3.4nm），每圈含10.5对碱基；\n② 碱基互补配对：A与T之间形成2个氢键，G与C之间形成3个氢键；\n③ 大沟与小沟：双螺旋表面形成深宽的大沟和浅窄的小沟，大沟是蛋白质（如转录因子）特异识别DNA碱基序列并结合的结构基础；\n④ 稳定作用力：碱基对之间的氢键维持横向稳定，碱基平面间的堆积力维持纵向稳定。\n（2）生物学意义：阐明了DNA复制时两条链可以分别作为模板、按碱基互补原则半保留复制出完全相同的子代双链，从而揭示了遗传信息代代稳定传递的分子机制。"
+  },
+  {
+    "q": "3. 细胞内有哪几种主要的RNA？其主要的功能是什么？",
+    "a": "① 信使RNA（mRNA）：携带来自DNA的遗传密码，是蛋白质生物合成的直接模板；\n② 转运RNA（tRNA）：分子量小、富含稀有碱基、二级结构三叶草形、三级结构倒L形，负责活化并转运特定氨基酸到核糖体“对号入座”；\n③ 核糖体RNA（rRNA）：含量最多（>80%），与核糖体蛋白共同构成核糖体大小亚基，是蛋白质生物合成的场所并具有肽酰转移酶催化活性；\n④ 其他非编码RNA：如hnRNA（真核mRNA前体）、snRNA（参与剪接体切除内含子）、miRNA与siRNA（转录后基因沉默调控）、lncRNA（长链非编码调控RNA）、核酶（具有催化活性）等。"
+  }
+];
+
+const ERR_TAG_OPTIONS = ["概念混淆", "审题失误", "漏选", "记忆模糊", "口径差异"];
+
+// =========================================================================
+// 2. 容错本地持久化与多轮次状态
+// =========================================================================
+function makeRound(id, name, poolIds) {
+  return {
+    id, name,
+    createdAt: Date.now(),
+    updatedAt: Date.now(),
+    poolIds: poolIds || QUESTIONS.map(q => q.id),
+    drafts: {},     // { qId: ["A"] }
+    elims: {},      // { qId: ["C"] }
+    results: {}     // { qId: { sel, status: 'ok'|'miss'|'err', ts } }
+  };
+}
+
+function emptyState() {
+  const r1 = makeRound("r1", "第 1 轮");
+  return {
+    version: 1,
+    theme: "light",
+    updatedAt: 0,
+    activeRoundId: r1.id,
+    rounds: [r1],
+    stars: [],
+    notes: {},        // { qId: "note text" }
+    errTags: {},      // { qId: ["概念混淆"] }
+    ansOverrides: {}  // { qId: ["B"] }
+  };
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return emptyState();
+    const p = JSON.parse(raw);
+    if (!p || !Array.isArray(p.rounds) || p.rounds.length === 0) return emptyState();
+    p.stars = Array.isArray(p.stars) ? p.stars : [];
+    p.notes = p.notes || {};
+    p.errTags = p.errTags || {};
+    p.ansOverrides = p.ansOverrides || {};
+    p.theme = p.theme === "dark" ? "dark" : "light";
+    p.rounds.forEach(r => {
+      r.drafts = r.drafts || {};
+      r.elims = r.elims || {};
+      r.results = r.results || {};
+      if (!Array.isArray(r.poolIds) || r.poolIds.length === 0) r.poolIds = QUESTIONS.map(q => q.id);
+    });
+    return p;
+  } catch (e) {
+    return emptyState();
+  }
+}
+
+function saveLocal() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {}
+}
+
+let state = loadState();
+let studyMode = "quiz";   // 'quiz' | 'review' | 'focus' | 'terms' | 'essay'
+let viewMode = "list";    // 'list' | 'single'
+let gridFilter = "all";
+let topicFilter = null;
+let focusQId = QUESTIONS[0].id;
+let editTargetQId = null;
+
+document.documentElement.setAttribute("data-theme", state.theme);
+
+function getRound() {
+  let r = state.rounds.find(x => x.id === state.activeRoundId);
+  if (!r) { r = state.rounds[0]; state.activeRoundId = r.id; }
+  return r;
+}
+
+function getAns(q) {
+  return (state.ansOverrides && state.ansOverrides[q.id]) ? state.ansOverrides[q.id] : q.ans;
+}
+
+function gradeQuestion(q, selected) {
+  const ans = getAns(q);
+  const selSet = new Set(selected || []);
+  const ansSet = new Set(ans);
+  if (q.type === "A") {
+    return (selSet.size === 1 && ansSet.has([...selSet][0])) ? "ok" : "err";
+  }
+  // X type strict grading: ok / miss / err
+  if (selSet.size === 0) return "err";
+  let hasWrong = false;
+  for (const k of selSet) if (!ansSet.has(k)) hasWrong = true;
+  if (hasWrong) return "err";
+  if (selSet.size === ansSet.size) return "ok";
+  return "miss";
+}
+
+function regradeAll() {
+  state.rounds.forEach(r => {
+    for (const [qid, res] of Object.entries(r.results || {})) {
+      const q = QUESTIONS.find(x => x.id === qid);
+      if (q) res.status = gradeQuestion(q, res.sel);
+    }
+  });
+}
+
+function getHistoryStats(qid) {
+  const seq = [];
+  let wrongCnt = 0;
+  let consecOk = 0;
+  state.rounds.forEach((r, idx) => {
+    const res = r.results[qid];
+    if (res) {
+      const label = res.status === "ok" ? "全对" : (res.status === "miss" ? "漏选" : "错选");
+      seq.push(`R${idx+1}${label}`);
+      if (res.status !== "ok") { wrongCnt++; consecOk = 0; }
+      else consecOk++;
+    }
+  });
+  return { seq, wrongCnt, consecOk };
+}
+
+function getVisibleQuestions() {
+  const r = getRound();
+  let list = QUESTIONS.filter(q => r.poolIds.includes(q.id));
+  if (studyMode === "focus") {
+    list = QUESTIONS.filter(q => {
+      const h = getHistoryStats(q.id);
+      return state.stars.includes(q.id) || h.wrongCnt > 0;
+    });
+  } else if (studyMode === "review") {
+    list = QUESTIONS;
+  }
+  if (topicFilter) {
+    list = list.filter(q => q.topics.includes(topicFilter));
+  }
+  return list;
+}
+
+// =========================================================================
+// 3. 同步状态与后台非阻塞云端连接（4秒超时，失败静默降级纯本地）
+// =========================================================================
+let fb = { ready: false, user: null, auth: null, db: null, fns: null };
+let syncTimer = null;
+
+function setSyncPill(kind, txt) {
+  const el = document.getElementById("syncPill");
+  el.className = "sync-pill" + (kind ? " " + kind : "");
+  el.textContent = txt;
+}
+
+function touchState() {
+  state.updatedAt = Date.now();
+  saveLocal();
+  if (fb.user && fb.db) {
+    setSyncPill("syncing", "🔄 同步中...");
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(() => pushCloud(), 700);
+  } else {
+    setSyncPill("", "📱 已暂存本地");
+  }
+}
+
+function totalAnsweredCount(st) {
+  return (st.rounds || []).reduce((s, r) => s + Object.keys(r.results || {}).length, 0);
+}
+
+function mergeStates(local, remote) {
+  const lc = totalAnsweredCount(local), rc = totalAnsweredCount(remote);
+  if (rc === 0 && lc > 0) return { merged: local, needPush: true };
+  if (lc === 0 && rc > 0) return { merged: remote, needPush: false };
+  const rMap = new Map();
+  (remote.rounds || []).forEach(r => rMap.set(r.id, JSON.parse(JSON.stringify(r))));
+  let needPush = false;
+  (local.rounds || []).forEach(lr => {
+    if (!rMap.has(lr.id)) {
+      rMap.set(lr.id, JSON.parse(JSON.stringify(lr)));
+      needPush = true;
+    } else {
+      const mr = rMap.get(lr.id);
+      mr.results = mr.results || {};
+      mr.drafts = mr.drafts || {};
+      mr.elims = mr.elims || {};
+      for (const [k, v] of Object.entries(lr.results || {})) {
+        if (!mr.results[k] || (v.ts || 0) > (mr.results[k].ts || 0)) {
+          mr.results[k] = v; needPush = true;
+        }
+      }
+      for (const [k, v] of Object.entries(lr.elims || {})) {
+        if (!mr.elims[k]) { mr.elims[k] = v; needPush = true; }
+      }
+    }
+  });
+  const stars = Array.from(new Set([...(remote.stars || []), ...(local.stars || [])]));
+  if (stars.length !== (remote.stars || []).length) needPush = true;
+  const notes = Object.assign({}, remote.notes || {}, local.notes || {});
+  const errTags = Object.assign({}, remote.errTags || {}, local.errTags || {});
+  const ansOverrides = Object.assign({}, remote.ansOverrides || {}, local.ansOverrides || {});
+  const rounds = Array.from(rMap.values()).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+  const useLocal = (local.updatedAt || 0) >= (remote.updatedAt || 0);
+  return {
+    merged: {
+      version: 1,
+      theme: local.theme,
+      updatedAt: Math.max(local.updatedAt || 0, remote.updatedAt || 0),
+      activeRoundId: useLocal ? local.activeRoundId : (remote.activeRoundId || rounds[0].id),
+      rounds, stars, notes, errTags, ansOverrides
+    },
+    needPush
+  };
+}
+
+async function pullCloud() {
+  if (!fb.user || !fb.db) return;
+  setSyncPill("syncing", "🔄 同步中...");
+  try {
+    const ref = fb.fns.doc(fb.db, "artifacts", APP_ID, "users", fb.user.uid, "progress", "state");
+    const snap = await Promise.race([
+      fb.fns.getDoc(ref),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 4000))
+    ]);
+    if (snap && snap.exists()) {
+      const remote = snap.data().payload;
+      if (remote) {
+        const { merged, needPush } = mergeStates(state, remote);
+        state = merged;
+        saveLocal();
+        renderAll();
+        if (needPush) await pushCloud();
+        else setSyncPill("ok", "☁️ 云端已保存");
+      }
+    } else {
+      await pushCloud();
+    }
+  } catch (e) {
+    setSyncPill("err", "⚠️ 同步失败·重试");
+  }
+}
+
+async function pushCloud() {
+  if (!fb.user || !fb.db) return;
+  try {
+    const ref = fb.fns.doc(fb.db, "artifacts", APP_ID, "users", fb.user.uid, "progress", "state");
+    await Promise.race([
+      fb.fns.setDoc(ref, {
+        payload: state,
+        totalAnswered: totalAnsweredCount(state),
+        updatedAt: fb.fns.serverTimestamp()
+      }, { merge: true }),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 4000))
+    ]);
+    setSyncPill("ok", "☁️ 云端已保存");
+  } catch (e) {
+    setSyncPill("err", "⚠️ 同步失败·重试");
+  }
+}
+
+async function initFirebaseBackground() {
+  try {
+    const loadWithTimeout = (url) => Promise.race([
+      import(url),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("cdn timeout")), 4000))
+    ]);
+    const [appMod, authMod, fsMod] = await Promise.all([
+      loadWithTimeout("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"),
+      loadWithTimeout("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js"),
+      loadWithTimeout("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js")
+    ]);
+    const app = appMod.initializeApp(FIREBASE_CONFIG);
+    fb.auth = authMod.getAuth(app);
+    fb.db = fsMod.getFirestore(app);
+    fb.fns = {
+      signInWithEmailAndPassword: authMod.signInWithEmailAndPassword,
+      createUserWithEmailAndPassword: authMod.createUserWithEmailAndPassword,
+      sendPasswordResetEmail: authMod.sendPasswordResetEmail,
+      signOut: authMod.signOut,
+      onAuthStateChanged: authMod.onAuthStateChanged,
+      doc: fsMod.doc,
+      getDoc: fsMod.getDoc,
+      setDoc: fsMod.setDoc,
+      serverTimestamp: fsMod.serverTimestamp
+    };
+    fb.ready = true;
+    fb.fns.onAuthStateChanged(fb.auth, async (u) => {
+      fb.user = u;
+      document.getElementById("btnAuth").textContent = u ? "已登录云端" : "云端登录";
+      if (u) await pullCloud();
+      else setSyncPill("", "📱 已暂存本地");
+    });
+  } catch (e) {
+    // Offline or blocked CDN: silently remain in pure localStorage mode
+    fb.ready = false;
+    setSyncPill("", "📱 已暂存本地");
+  }
+}
+
+// =========================================================================
+// 4. 渲染逻辑（首屏同步快渲染，零阻塞）
+// =========================================================================
+function escapeHtml(s) {
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+
+function renderTopStats() {
+  const r = getRound();
+  const total = r.poolIds.length;
+  const doneIds = r.poolIds.filter(id => r.results[id]);
+  const okCnt = doneIds.filter(id => r.results[id].status === "ok").length;
+  const missCnt = doneIds.filter(id => r.results[id].status === "miss").length;
+  const errCnt = doneIds.filter(id => r.results[id].status === "err").length;
+  const pct = total ? Math.round((doneIds.length / total) * 100) : 0;
+
+  document.getElementById("roundBadge").textContent = `${r.name} · ${doneIds.length}/${total}`;
+  document.getElementById("progFill").style.width = pct + "%";
+  document.getElementById("stDone").textContent = `${doneIds.length}/${total}`;
+  document.getElementById("stAcc").textContent = doneIds.length ? Math.round((okCnt / doneIds.length) * 100) + "%" : "-";
+  document.getElementById("stMiss").textContent = String(missCnt);
+  document.getElementById("stErr").textContent = String(errCnt);
+
+  // Rounds bar
+  const rb = document.getElementById("roundsBar");
+  rb.innerHTML = "";
+  state.rounds.forEach(rd => {
+    const d = rd.poolIds.filter(id => rd.results[id]);
+    const ok = d.filter(id => rd.results[id].status === "ok").length;
+    const acc = d.length ? Math.round((ok / d.length) * 100) + "%" : "未做";
+    const chip = document.createElement("button");
+    chip.className = "round-chip" + (rd.id === r.id ? " active" : "");
+    chip.textContent = `${rd.name} (${d.length}/${rd.poolIds.length} · ${acc})`;
+    chip.onclick = () => {
+      state.activeRoundId = rd.id;
+      touchState(); renderAll();
+    };
+    rb.appendChild(chip);
+  });
+
+  // Nav grid
+  const gn = document.getElementById("gridNav");
+  gn.innerHTML = "";
+  const poolQs = QUESTIONS.filter(q => r.poolIds.includes(q.id));
+  const filtered = poolQs.filter(q => {
+    const res = r.results[q.id];
+    if (gridFilter === "A") return q.type === "A";
+    if (gridFilter === "X") return q.type === "X";
+    if (gridFilter === "unanswered") return !res;
+    if (gridFilter === "wrong") return res && res.status !== "ok";
+    if (gridFilter === "star") return state.stars.includes(q.id);
+    return true;
+  });
+  filtered.forEach(q => {
+    const cell = document.createElement("button");
+    cell.className = "cell";
+    const res = r.results[q.id];
+    if (res) cell.classList.add(res.status);
+    if (state.stars.includes(q.id)) cell.classList.add("star");
+    if (q.id === focusQId) cell.classList.add("cur");
+    cell.textContent = q.id;
+    cell.onclick = () => {
+      focusQId = q.id;
+      if (studyMode === "terms" || studyMode === "essay" || studyMode === "blanks") setMode("quiz");
+      renderAll();
+      setTimeout(() => {
+        const el = document.getElementById("qc_" + q.id);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 30);
+    };
+    gn.appendChild(cell);
+  });
+
+  // Topic stats
+  const tMap = {};
+  QUESTIONS.forEach(q => {
+    const h = getHistoryStats(q.id);
+    q.topics.forEach(t => {
+      if (!tMap[t]) tMap[t] = { total: 0, attempts: 0, errors: 0 };
+      tMap[t].total++;
+      state.rounds.forEach(rd => {
+        const rs = rd.results[q.id];
+        if (rs) {
+          tMap[t].attempts++;
+          if (rs.status !== "ok") tMap[t].errors++;
+        }
+      });
+    });
+  });
+  const ts = document.getElementById("topicStats");
+  ts.innerHTML = "";
+  Object.entries(tMap)
+    .sort((a, b) => b[1].errors - a[1].errors)
+    .forEach(([t, v]) => {
+      const row = document.createElement("div");
+      row.className = "topic-row";
+      const acc = v.attempts ? Math.round(((v.attempts - v.errors) / v.attempts) * 100) + "%" : "未测";
+      row.innerHTML = `<span><strong>${escapeHtml(t)}</strong> (${v.total}题)</span><span class="muted">错${v.errors} · ${acc}</span>`;
+      row.onclick = () => {
+        topicFilter = (topicFilter === t) ? null : t;
+        renderAll();
+      };
+      ts.appendChild(row);
+    });
+
+  // Filter banner
+  const fbEl = document.getElementById("filterBanner");
+  if (topicFilter) {
+    fbEl.classList.remove("hidden");
+    document.getElementById("filterBannerText").textContent = `当前筛选考点：${topicFilter}`;
+  } else {
+    fbEl.classList.add("hidden");
+  }
+}
+
+function buildQuestionCard(q) {
+  const r = getRound();
+  const res = r.results[q.id];
+  const ans = getAns(q);
+  const isReview = (studyMode === "review");
+  const showExp = !!res || isReview;
+  const sel = res ? res.sel : (r.drafts[q.id] || []);
+  const elims = r.elims[q.id] || [];
+  const isStar = state.stars.includes(q.id);
+  const hist = getHistoryStats(q.id);
+  const isOverride = !!state.ansOverrides[q.id];
+
+  const card = document.createElement("article");
+  card.className = "card q-card";
+  card.id = "qc_" + q.id;
+  if (q.id === focusQId) card.style.borderColor = "var(--primary)";
+
+  let statusBadge = "";
+  if (res) {
+    if (res.status === "ok") statusBadge = `<span class="badge b-ok">全对</span>`;
+    else if (res.status === "miss") statusBadge = `<span class="badge b-miss">漏选</span>`;
+    else if (res.giveup) statusBadge = `<span class="badge b-err">不会/未答</span>`;
+    else statusBadge = `<span class="badge b-err">错选</span>`;
+  }
+  let histBadge = "";
+  if (hist.consecOk >= 2) histBadge = `<span class="badge b-ok">连对${hist.consecOk}次已掌握</span>`;
+  else if (hist.seq.length) histBadge = `<span class="badge">${hist.seq.join(" → ")}</span>`;
+  if (hist.wrongCnt >= 2) histBadge += `<span class="badge b-err">累计错${hist.wrongCnt}次</span>`;
+
+  const topicHtml = q.topics.map(t => `<span class="badge b-topic" data-topic="${escapeHtml(t)}">#${escapeHtml(t)}</span>`).join("");
+
+  let optsHtml = "";
+  ["A","B","C","D","E"].forEach(k => {
+    if (!q.options[k]) return;
+    const isSel = sel.includes(k);
+    const isAns = ans.includes(k);
+    const isElim = elims.includes(k);
+    let cls = "opt-btn";
+    if (showExp) {
+      if (isAns && (isSel || isReview)) cls += " c-ok";
+      else if (isAns && !isSel) cls += " c-miss";
+      else if (!isAns && isSel) cls += " c-err";
+    } else {
+      if (isSel) cls += " sel";
+    }
+    if (isElim && !showExp) cls += " elim";
+    optsHtml += `
+      <div class="opt-row">
+        <button class="${cls}" data-opt="${k}" ${showExp && !isReview ? "disabled" : ""}>
+          <span class="opt-k">${k}</span>
+          <span class="opt-txt">${escapeHtml(q.options[k])}</span>
+        </button>
+        ${!showExp ? `<button class="elim-btn ${isElim ? "on" : ""}" data-elim="${k}" title="排除选项 (Shift+${k})">✕</button>` : ""}
+      </div>
+    `;
+  });
+
+  let expHtml = "";
+  if (showExp) {
+    const sumCls = res ? res.status : "";
+    const sumTxt = res
+      ? (res.status === "ok" ? "✓ 全对" : (res.status === "miss" ? "△ 漏选（未选全正确答案）" : (res.giveup ? "✗ 不会/直接看答案（已记入错题与重点）" : "✗ 错选（含多选或错项）")))
+      : "背题复盘模式";
+    const cards = ["A","B","C","D","E"].filter(k => q.options[k]).map(k => {
+      const isAns = ans.includes(k);
+      const isSel = sel.includes(k);
+      let badge = "";
+      let cardCls = "exp-card";
+      if (res) {
+        if (isAns && isSel) { badge = `<span class="tag-mini b-ok">已选且正确</span>`; cardCls += " is-ok"; }
+        else if (isAns && !isSel) { badge = `<span class="tag-mini b-miss">你漏选了</span>`; cardCls += " is-miss"; }
+        else if (!isAns && isSel) { badge = `<span class="tag-mini b-err">你误选了</span>`; cardCls += " is-err"; }
+        else { badge = `<span class="tag-mini badge">未选且非答案</span>`; }
+      } else {
+        if (isAns) { badge = `<span class="tag-mini b-ok">标准答案</span>`; cardCls += " is-ok"; }
+      }
+      return `
+        <div class="${cardCls}">
+          <div class="exp-card-head">
+            <span>${k}.</span>
+            ${badge}
+          </div>
+          <div>${escapeHtml(q.explanations[k] || "暂无解析")}</div>
+        </div>
+      `;
+    }).join("");
+
+    const vNote = q.verifyNote ? `<div class="note-box">${escapeHtml(q.verifyNote)}</div>` : "";
+    const tNote = q.textbookNote ? `<div class="tb-box">📘 教材口径提示：${escapeHtml(q.textbookNote)}</div>` : "";
+
+    const curTags = state.errTags[q.id] || [];
+    const tagsHtml = ERR_TAG_OPTIONS.map(tg => `<button class="err-tag ${curTags.includes(tg) ? "on" : ""}" data-etag="${tg}">${tg}</button>`).join("");
+    const noteVal = state.notes[q.id] || "";
+
+    expHtml = `
+      <div class="exp-wrap">
+        <div class="exp-summary ${sumCls}">
+          <span>${sumTxt}</span>
+          <span>标答：<strong>${ans.join("、")}</strong>${isOverride ? "（已手动修改）" : ""} ${res ? `｜ 你的选择：${sel.join("、") || "未选"}` : ""}</span>
+        </div>
+        ${vNote}${tNote}
+        <div class="exp-list">${cards}</div>
+        <div class="meta-editor">
+          <div class="err-tags"><span class="muted">错因标签：</span>${tagsHtml}</div>
+          <textarea data-note="${q.id}" placeholder="跨轮次个人笔记（自动保存）...">${escapeHtml(noteVal)}</textarea>
+        </div>
+      </div>
+    `;
+  }
+
+  card.innerHTML = `
+    <div class="q-head">
+      <div class="badges">
+        <span class="badge">${q.id}</span>
+        <span class="badge ${q.subType === "B" ? "b-b" : (q.subType === "TF" ? "b-tf" : (q.type === "A" ? "b-a" : "b-x"))}">${q.subType === "B" ? "B型单选" : (q.subType === "TF" ? "判断题" : (q.type === "A" ? "A型单选" : "X型多选"))}</span>
+        ${statusBadge}
+        ${histBadge}
+        ${topicHtml}
+      </div>
+      <div class="row-wrap">
+        <button class="btn" data-edit-ans="${q.id}" title="手动修改本题标答">改标答</button>
+        <button class="btn ${isStar ? "b-star" : ""}" data-star="${q.id}" title="收藏为重点 (F)">${isStar ? "★ 重点" : "☆ 重点"}</button>
+      </div>
+    </div>
+    <div class="q-stem">${q.num}. ${escapeHtml(q.q)}</div>
+    <div class="opts">${optsHtml}</div>
+    ${!showExp ? `
+      <div class="q-foot">
+        <span class="muted">已选：<strong>${sel.length ? [...sel].sort().join("、") : "未选"}</strong></span>
+        <div class="row-wrap">
+          ${studyMode === "quiz" ? `<button class="btn" data-giveup="${q.id}" title="不会做，直接记为错题并查看答案与解析">不会/看答案</button>` : ""}
+          <button class="btn btn-p" data-submit="${q.id}" ${sel.length === 0 ? "disabled" : ""}>提交本题</button>
+        </div>
+      </div>
+    ` : (res ? `
+      <div class="q-foot" style="justify-content:flex-end;">
+        <button class="btn" data-redo="${q.id}">重做本题（本轮）</button>
+      </div>
+    ` : "")}
+    ${expHtml}
+  `;
+
+  // Bind events
+  card.addEventListener("click", () => { focusQId = q.id; });
+  card.querySelectorAll("[data-topic]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const t = b.dataset.topic;
+      topicFilter = (topicFilter === t) ? null : t;
+      renderAll();
+    };
+  });
+  card.querySelectorAll("[data-opt]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      if (res || isReview) return;
+      const k = b.dataset.opt;
+      r.drafts[q.id] = r.drafts[q.id] || [];
+      if (q.type === "A") {
+        r.drafts[q.id] = [k];
+      } else {
+        const s = new Set(r.drafts[q.id]);
+        if (s.has(k)) s.delete(k); else s.add(k);
+        r.drafts[q.id] = Array.from(s).sort();
+      }
+      touchState(); renderAll();
+    };
+  });
+  card.querySelectorAll("[data-elim]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const k = b.dataset.elim;
+      const s = new Set(r.elims[q.id] || []);
+      if (s.has(k)) s.delete(k); else s.add(k);
+      r.elims[q.id] = Array.from(s);
+      touchState(); renderAll();
+    };
+  });
+  const giveupBtn = card.querySelector("[data-giveup]");
+  if (giveupBtn) giveupBtn.onclick = (e) => {
+    e.stopPropagation();
+    giveUpQuestion(q.id);
+  };
+  const subBtn = card.querySelector("[data-submit]");
+  if (subBtn) subBtn.onclick = (e) => {
+    e.stopPropagation();
+    submitQuestion(q.id);
+  };
+  const redoBtn = card.querySelector("[data-redo]");
+  if (redoBtn) redoBtn.onclick = (e) => {
+    e.stopPropagation();
+    delete r.results[q.id];
+    touchState(); renderAll();
+  };
+  card.querySelector("[data-star]").onclick = (e) => {
+    e.stopPropagation();
+    const idx = state.stars.indexOf(q.id);
+    if (idx >= 0) state.stars.splice(idx, 1); else state.stars.push(q.id);
+    touchState(); renderAll();
+  };
+  card.querySelector("[data-edit-ans]").onclick = (e) => {
+    e.stopPropagation();
+    openEditAnsModal(q);
+  };
+  card.querySelectorAll("[data-etag]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const tg = b.dataset.etag;
+      const s = new Set(state.errTags[q.id] || []);
+      if (s.has(tg)) s.delete(tg); else s.add(tg);
+      state.errTags[q.id] = Array.from(s);
+      touchState(); renderAll();
+    };
+  });
+  const ta = card.querySelector("[data-note]");
+  if (ta) {
+    ta.oninput = () => {
+      state.notes[q.id] = ta.value;
+      touchState();
+    };
+  }
+  return card;
+}
+
+function giveUpQuestion(qid) {
+  const r = getRound();
+  const q = QUESTIONS.find(x => x.id === qid);
+  if (!q || r.results[qid]) return;
+  r.results[qid] = {
+    sel: [],
+    status: "err",
+    giveup: true,
+    ts: Date.now()
+  };
+  delete r.drafts[qid];
+  r.updatedAt = Date.now();
+  touchState();
+  renderAll();
+}
+
+function submitQuestion(qid) {
+  const r = getRound();
+  const q = QUESTIONS.find(x => x.id === qid);
+  if (!q) return;
+  const picked = r.drafts[qid] || [];
+  if (picked.length === 0) return;
+  r.results[qid] = {
+    sel: [...picked].sort(),
+    status: gradeQuestion(q, picked),
+    ts: Date.now()
+  };
+  delete r.drafts[qid];
+  r.updatedAt = Date.now();
+  touchState();
+  renderAll();
+}
+
+function renderMainArea() {
+  const qa = document.getElementById("quizArea");
+  const sa = document.getElementById("studyArea");
+  const sn = document.getElementById("singleNav");
+
+  if (studyMode === "blanks") {
+    qa.classList.add("hidden"); sn.classList.add("hidden");
+    sa.classList.remove("hidden");
+    const formatBlank = (str) => escapeHtml(str).replace(/\{\{([\s\S]*?)\}\}/g, (_, ans) => `<span class="blank-ans${window._maskBlanks ? " masked" : ""}">${ans}</span>`);
+    sa.innerHTML = `<div class="study-head-bar"><strong>填空题完整版（${BLANKS.length} 题 · 蓝色为填空答案）</strong><button class="btn" id="btnToggleBlanks">${window._maskBlanks ? "显示蓝色答案" : "隐藏答案自测"}</button></div>` +
+      BLANKS.map((line, idx) => `<div class="study-item"><div class="study-a" style="font-size:14.5px;line-height:1.75;"><strong>${idx + 1}. </strong>${formatBlank(line)}</div></div>`).join("");
+    const tb = document.getElementById("btnToggleBlanks");
+    if (tb) tb.onclick = () => { window._maskBlanks = !window._maskBlanks; renderMainArea(); };
+    return;
+  }
+
+  if (studyMode === "terms" || studyMode === "essay") {
+    qa.classList.add("hidden"); sn.classList.add("hidden");
+    sa.classList.remove("hidden");
+    const items = studyMode === "terms" ? TERMS : ESSAYS;
+    sa.innerHTML = `<strong style="display:block;margin-bottom:10px;">${studyMode === "terms" ? "一、名词解释（7 题）" : "三、问答题（3 题）"}</strong>` +
+      items.map((it, idx) => `<div class="study-item"><div class="study-q">${idx + 1}. ${escapeHtml(it.t || it.term || it.q || "")}</div><div class="study-a">${escapeHtml(it.a || it.answer || "")}</div></div>`).join("");
+    return;
+  }
+
+  sa.classList.add("hidden");
+  qa.classList.remove("hidden");
+  qa.innerHTML = "";
+  const list = getVisibleQuestions();
+
+  if (list.length === 0) {
+    qa.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);padding:32px;">当前筛选/模式下暂无题目</div>`;
+    sn.classList.add("hidden");
+    return;
+  }
+
+  if (viewMode === "single") {
+    sn.classList.remove("hidden");
+    let idx = list.findIndex(q => q.id === focusQId);
+    if (idx < 0) { idx = 0; focusQId = list[0].id; }
+    qa.appendChild(buildQuestionCard(list[idx]));
+    document.getElementById("singlePos").textContent = `${idx + 1} / ${list.length}`;
+    document.getElementById("btnPrev").disabled = idx === 0;
+    document.getElementById("btnNext").disabled = idx === list.length - 1;
+  } else {
+    sn.classList.add("hidden");
+    list.forEach(q => qa.appendChild(buildQuestionCard(q)));
+  }
+}
+
+function renderAll() {
+  document.querySelectorAll("#modeSeg [data-mode]").forEach(b => {
+    b.classList.toggle("btn-active", b.dataset.mode === studyMode);
+  });
+  document.getElementById("btnViewToggle").textContent = viewMode === "list" ? "切换单题专注" : "切换整卷列表";
+  renderTopStats();
+  renderMainArea();
+}
+
+function setMode(m) {
+  studyMode = m;
+  renderAll();
+}
+
+// =========================================================================
+// 5. 交互事件与弹窗逻辑
+// =========================================================================
+document.getElementById("btnTheme").onclick = () => {
+  state.theme = state.theme === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", state.theme);
+  touchState();
+};
+
+document.getElementById("modeSeg").onclick = (e) => {
+  const b = e.target.closest("[data-mode]");
+  if (b) setMode(b.dataset.mode);
+};
+
+document.getElementById("btnViewToggle").onclick = () => {
+  viewMode = viewMode === "list" ? "single" : "list";
+  renderAll();
+};
+
+document.getElementById("btnPanelStats").onclick = () => {
+  document.getElementById("statsPanel").classList.toggle("hidden");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
+document.getElementById("btnCloseStats").onclick = () => {
+  document.getElementById("statsPanel").classList.add("hidden");
+};
+document.getElementById("btnClearFilter").onclick = () => {
+  topicFilter = null; renderAll();
+};
+
+document.getElementById("gridFilter").onclick = (e) => {
+  const b = e.target.closest("[data-gf]");
+  if (!b) return;
+  gridFilter = b.dataset.gf;
+  document.querySelectorAll("#gridFilter [data-gf]").forEach(x => x.classList.toggle("btn-active", x === b));
+  renderTopStats();
+};
+
+document.getElementById("btnSubmitAll").onclick = () => {
+  const r = getRound();
+  let count = 0;
+  r.poolIds.forEach(id => {
+    if (!r.results[id] && r.drafts[id] && r.drafts[id].length > 0) {
+      const q = QUESTIONS.find(x => x.id === id);
+      r.results[id] = { sel: [...r.drafts[id]].sort(), status: gradeQuestion(q, r.drafts[id]), ts: Date.now() };
+      delete r.drafts[id];
+      count++;
+    }
+  });
+  if (count > 0) { touchState(); renderAll(); }
+  else alert("当前没有已勾选但未提交的题目。");
+};
+
+document.getElementById("btnPrev").onclick = () => {
+  const list = getVisibleQuestions();
+  const idx = list.findIndex(q => q.id === focusQId);
+  if (idx > 0) { focusQId = list[idx - 1].id; renderAll(); window.scrollTo(0, 0); }
+};
+document.getElementById("btnNext").onclick = () => {
+  const list = getVisibleQuestions();
+  const idx = list.findIndex(q => q.id === focusQId);
+  if (idx < list.length - 1) { focusQId = list[idx + 1].id; renderAll(); window.scrollTo(0, 0); }
+};
+
+// Modals open/close
+document.querySelectorAll("[data-close]").forEach(b => {
+  b.onclick = () => document.getElementById(b.dataset.close).classList.remove("open");
+});
+document.querySelectorAll(".modal-bg").forEach(bg => {
+  bg.addEventListener("click", (e) => { if (e.target === bg) bg.classList.remove("open"); });
+});
+
+// New Round
+document.getElementById("btnNewRound").onclick = () => {
+  document.getElementById("newRoundModal").classList.add("open");
+};
+document.getElementById("btnConfirmNewRound").onclick = () => {
+  const scope = document.querySelector('input[name="rscope"]:checked').value;
+  let ids = QUESTIONS.map(q => q.id);
+  if (scope === "wrong") {
+    ids = QUESTIONS.filter(q => getHistoryStats(q.id).wrongCnt > 0).map(q => q.id);
+  } else if (scope === "x_miss_err") {
+    ids = QUESTIONS.filter(q => q.type === "X" && getHistoryStats(q.id).wrongCnt > 0).map(q => q.id);
+  } else if (scope === "star") {
+    ids = QUESTIONS.filter(q => state.stars.includes(q.id)).map(q => q.id);
+  } else if (scope === "smart") {
+    ids = QUESTIONS.filter(q => {
+      const h = getHistoryStats(q.id);
+      return h.wrongCnt > 0 || state.stars.includes(q.id) || h.consecOk < 2;
+    }).map(q => q.id);
+  }
+  if (ids.length === 0) {
+    alert("该筛选范围内暂时没有符合条件的题目，请换个范围。");
+    return;
+  }
+  const n = state.rounds.length + 1;
+  const nr = makeRound("r" + Date.now(), `第 ${n} 轮`, ids);
+  state.rounds.push(nr);
+  state.activeRoundId = nr.id;
+  focusQId = ids[0];
+  studyMode = "quiz";
+  document.getElementById("newRoundModal").classList.remove("open");
+  touchState(); renderAll(); window.scrollTo(0, 0);
+};
+
+// Edit Single Answer
+function openEditAnsModal(q) {
+  editTargetQId = q.id;
+  document.getElementById("editAnsTitle").textContent = `修改 ${q.id} 标答（${q.type === "A" ? "单选" : "多选"}）`;
+  const cur = getAns(q);
+  const box = document.getElementById("editAnsChecks");
+  box.innerHTML = ["A","B","C","D","E"].filter(k => q.options[k]).map(k => `
+    <label class="round-chip"><input type="${q.type === "A" ? "radio" : "checkbox"}" name="edans" value="${k}" ${cur.includes(k) ? "checked" : ""}> ${k}</label>
+  `).join("");
+  document.getElementById("editAnsModal").classList.add("open");
+}
+document.getElementById("btnSaveSingleAns").onclick = () => {
+  const picked = Array.from(document.querySelectorAll('input[name="edans"]:checked')).map(x => x.value).sort();
+  if (!picked.length) return alert("请至少勾选 1 个正确选项。");
+  state.ansOverrides[editTargetQId] = picked;
+  regradeAll();
+  document.getElementById("editAnsModal").classList.remove("open");
+  touchState(); renderAll();
+};
+
+// Backup / Bulk Answers / Markdown / Clear
+document.getElementById("btnPanelBackup").onclick = () => {
+  document.getElementById("backupModal").classList.add("open");
+};
+document.getElementById("btnExportJson").onclick = () => {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `${STORAGE_KEY}_backup.json`;
+  a.click();
+};
+document.getElementById("importJsonFile").onchange = (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    try {
+      const p = JSON.parse(rd.result);
+      if (!p || !Array.isArray(p.rounds)) throw new Error("格式无效");
+      state = p;
+      regradeAll();
+      touchState(); renderAll();
+      alert("导入成功！");
+    } catch (err) {
+      alert("导入失败：" + err.message);
+    }
+  };
+  rd.readAsText(file);
+};
+document.getElementById("btnApplyBulkAns").onclick = () => {
+  const raw = document.getElementById("bulkAnsInput").value.trim();
+  const tokens = raw.split(/\s+/).filter(Boolean);
+  let ok = 0;
+  tokens.forEach(tok => {
+    const m = tok.match(/^([AX]\d+)[:=：]([A-E]+)$/i);
+    if (m) {
+      const id = m[1].toUpperCase();
+      const q = QUESTIONS.find(x => x.id === id);
+      if (q) {
+        state.ansOverrides[id] = Array.from(new Set(m[2].toUpperCase().split(""))).sort();
+        ok++;
+      }
+    }
+  });
+  regradeAll();
+  touchState(); renderAll();
+  document.getElementById("bulkAnsMsg").textContent = `已更新 ${ok} 题标答`;
+};
+document.getElementById("btnResetAnsOverrides").onclick = () => {
+  state.ansOverrides = {};
+  regradeAll();
+  touchState(); renderAll();
+  document.getElementById("bulkAnsMsg").textContent = "已恢复默认标答";
+};
+
+document.getElementById("btnGenMd").onclick = () => {
+  const lines = [`# 分细一-2章-核酸的结构与功能 · 复盘报告`, ""];
+  lines.push("## 各轮战绩");
+  state.rounds.forEach(r => {
+    const d = r.poolIds.filter(id => r.results[id]);
+    const ok = d.filter(id => r.results[id].status === "ok").length;
+    lines.push(`- ${r.name}：${d.length}/${r.poolIds.length} 题，全对 ${ok}（${d.length ? Math.round(ok/d.length*100) : 0}%）`);
+  });
+  lines.push("", "## 错题 / 漏选 / 重点题汇总");
+  QUESTIONS.forEach(q => {
+    const h = getHistoryStats(q.id);
+    const st = state.stars.includes(q.id);
+    const note = state.notes[q.id] || "";
+    const tags = (state.errTags[q.id] || []).join("、");
+    if (h.wrongCnt > 0 || st || note) {
+      lines.push(`- **${q.id}** ${q.q}｜标答：**${getAns(q).join("")}**｜${h.seq.join(" → ") || "未做"}${st ? " ★重点" : ""}${tags ? `｜错因：${tags}` : ""}${note ? `\n  笔记：${note}` : ""}`);
+    }
+  });
+  const md = lines.join("\n");
+  const ta = document.getElementById("mdPreview");
+  ta.value = md; ta.classList.remove("hidden");
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(md).then(() => alert("已复制 Markdown 复盘报告到剪贴板！")).catch(() => { ta.select(); });
+  } else {
+    ta.select();
+  }
+};
+
+document.getElementById("btnAskClear").onclick = () => {
+  document.getElementById("clearConfirmModal").classList.add("open");
+};
+document.getElementById("btnDoClear").onclick = () => {
+  state = emptyState();
+  touchState();
+  document.getElementById("clearConfirmModal").classList.remove("open");
+  document.getElementById("backupModal").classList.remove("open");
+  focusQId = QUESTIONS[0].id;
+  renderAll();
+};
+
+// Sync Pill & Auth Modal
+document.getElementById("syncPill").onclick = () => {
+  if (fb.user) pullCloud();
+  else openAuthModal();
+};
+document.getElementById("btnAuth").onclick = openAuthModal;
+let authMode = "login";
+function setAuthMode(mode) {
+  authMode = mode;
+  document.getElementById("authErr").classList.add("hidden");
+  document.getElementById("authOk").classList.add("hidden");
+  document.getElementById("tabLogin").classList.toggle("btn-active", mode === "login");
+  document.getElementById("tabSignup").classList.toggle("btn-active", mode === "signup");
+  document.getElementById("authResetRow").classList.toggle("hidden", mode !== "login");
+  document.getElementById("btnLoginSubmit").textContent = mode === "login" ? "登录同步" : "注册并登录";
+  document.getElementById("authPass").setAttribute("autocomplete", mode === "login" ? "current-password" : "new-password");
+}
+function formatAuthErr(err) {
+  const map = {
+    "auth/invalid-credential": "邮箱或密码不正确，请检查后再试。",
+    "auth/user-not-found": "该邮箱尚未注册，请切换到「注册新账号」。",
+    "auth/wrong-password": "密码不正确，如忘记可点下方重置密码。",
+    "auth/email-already-in-use": "该邮箱已经注册过，请直接切换到「登录」。",
+    "auth/weak-password": "密码至少需要 6 位。",
+    "auth/invalid-email": "邮箱格式不正确。",
+    "auth/too-many-requests": "操作太频繁，请稍后再试。"
+  };
+  return map[err && err.code] || (err && (err.message || err.code)) || "未知错误";
+}
+document.getElementById("tabLogin").onclick = () => setAuthMode("login");
+document.getElementById("tabSignup").onclick = () => setAuthMode("signup");
+document.getElementById("btnResetPass").onclick = async () => {
+  const errEl = document.getElementById("authErr");
+  const okEl = document.getElementById("authOk");
+  errEl.classList.add("hidden"); okEl.classList.add("hidden");
+  if (!fb.ready) {
+    errEl.textContent = "当前环境无法连接云端，请检查网络后再试。";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  const email = document.getElementById("authEmail").value.trim();
+  if (!email) {
+    errEl.textContent = "请先在上方填写你的邮箱地址。";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  try {
+    await fb.fns.sendPasswordResetEmail(fb.auth, email);
+    okEl.textContent = "重置密码邮件已发送至 " + email + "（请留意垃圾箱）。";
+    okEl.classList.remove("hidden");
+  } catch (err) {
+    errEl.textContent = "发送失败：" + formatAuthErr(err);
+    errEl.classList.remove("hidden");
+  }
+};
+function openAuthModal() {
+  document.getElementById("authErr").classList.add("hidden");
+  document.getElementById("authOk").classList.add("hidden");
+  if (fb.user) {
+    document.getElementById("authTabs").classList.add("hidden");
+    document.getElementById("authForm").classList.add("hidden");
+    document.getElementById("authSignedIn").classList.remove("hidden");
+    document.getElementById("authUserLabel").textContent = fb.user.email || fb.user.uid;
+  } else {
+    setAuthMode("login");
+    document.getElementById("authTabs").classList.remove("hidden");
+    document.getElementById("authForm").classList.remove("hidden");
+    document.getElementById("authSignedIn").classList.add("hidden");
+  }
+  document.getElementById("authModal").classList.add("open");
+}
+document.getElementById("authForm").onsubmit = async (e) => {
+  e.preventDefault();
+  const errEl = document.getElementById("authErr");
+  const okEl = document.getElementById("authOk");
+  errEl.classList.add("hidden"); okEl.classList.add("hidden");
+  if (!fb.ready) {
+    errEl.textContent = "当前环境无法连接 Firebase 云端（离线或网络受限），已自动使用本地存储模式。";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  const email = document.getElementById("authEmail").value.trim();
+  const pass = document.getElementById("authPass").value;
+  const btn = document.getElementById("btnLoginSubmit");
+  btn.disabled = true; btn.textContent = authMode === "login" ? "登录中..." : "注册中...";
+  try {
+    if (authMode === "login") {
+      await fb.fns.signInWithEmailAndPassword(fb.auth, email, pass);
+    } else {
+      await fb.fns.createUserWithEmailAndPassword(fb.auth, email, pass);
+    }
+    document.getElementById("authPass").value = "";
+    document.getElementById("authModal").classList.remove("open");
+  } catch (err) {
+    errEl.textContent = (authMode === "login" ? "登录失败：" : "注册失败：") + formatAuthErr(err);
+    errEl.classList.remove("hidden");
+  } finally {
+    btn.disabled = false; btn.textContent = authMode === "login" ? "登录同步" : "注册并登录";
+  }
+};
+document.getElementById("btnLogout").onclick = async () => {
+  if (fb.ready) await fb.fns.signOut(fb.auth);
+  document.getElementById("authModal").classList.remove("open");
+};
+
+// Desktop Shortcuts
+window.addEventListener("keydown", (e) => {
+  if (document.querySelector(".modal-bg.open")) return;
+  if (["INPUT","TEXTAREA","SELECT"].includes(e.target.tagName)) return;
+  if (studyMode === "terms" || studyMode === "essay") return;
+  const q = QUESTIONS.find(x => x.id === focusQId);
+  if (!q) return;
+  const r = getRound();
+  const k = e.key.toUpperCase();
+  if (["A","B","C","D","E"].includes(k) && q.options[k]) {
+    if (e.shiftKey) {
+      if (!r.results[q.id]) {
+        const s = new Set(r.elims[q.id] || []);
+        if (s.has(k)) s.delete(k); else s.add(k);
+        r.elims[q.id] = Array.from(s);
+        touchState(); renderAll();
+      }
+    } else if (!r.results[q.id] && studyMode !== "review") {
+      r.drafts[q.id] = r.drafts[q.id] || [];
+      if (q.type === "A") r.drafts[q.id] = [k];
+      else {
+        const s = new Set(r.drafts[q.id]);
+        if (s.has(k)) s.delete(k); else s.add(k);
+        r.drafts[q.id] = Array.from(s).sort();
+      }
+      touchState(); renderAll();
+    }
+  } else if (k === "F") {
+    const idx = state.stars.indexOf(q.id);
+    if (idx >= 0) state.stars.splice(idx, 1); else state.stars.push(q.id);
+    touchState(); renderAll();
+  } else if (e.key === "Enter") {
+    if (!r.results[q.id] && (r.drafts[q.id] || []).length) submitQuestion(q.id);
+    else if (viewMode === "single") document.getElementById("btnNext").click();
+  } else if (e.key === "ArrowLeft") {
+    const list = getVisibleQuestions();
+    const idx = list.findIndex(x => x.id === focusQId);
+    if (idx > 0) { focusQId = list[idx-1].id; renderAll(); }
+  } else if (e.key === "ArrowRight") {
+    const list = getVisibleQuestions();
+    const idx = list.findIndex(x => x.id === focusQId);
+    if (idx < list.length - 1) { focusQId = list[idx+1].id; renderAll(); }
+  }
+});
+
+// =========================================================================
+// 6. 首屏立即同步渲染 + 后台非阻塞启动云端同步
+// =========================================================================
+renderAll();
+setTimeout(initFirebaseBackground, 50);
+</script>
+</body>
+</html>
