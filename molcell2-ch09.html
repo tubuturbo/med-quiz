@@ -1,0 +1,6628 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="分细二-9章-DNA重组与基因工程">
+<title>分细二-9章-DNA重组与基因工程</title>
+<style>
+:root {
+  --bg: #f3f5f9;
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+  --surface-3: #eef2f7;
+  --border: #dfe5ee;
+  --text: #16202e;
+  --muted: #64748b;
+  --primary: #2563eb;
+  --primary-h: #1d4ed8;
+  --primary-soft: #eff6ff;
+  --ok: #15803d;
+  --ok-bg: #dcfce7;
+  --ok-bd: #86efac;
+  --miss: #b45309;
+  --miss-bg: #fef3c7;
+  --miss-bd: #fcd34d;
+  --err: #b91c1c;
+  --err-bg: #fee2e2;
+  --err-bd: #fca5a5;
+  --star: #ca8a04;
+  --star-bg: #fef9c3;
+  --info: #1d4ed8;
+  --info-bg: #dbeafe;
+  --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+  --r: 12px;
+  --rs: 8px;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+}
+[data-theme="dark"] {
+  --bg: #0f141c;
+  --surface: #171f2b;
+  --surface-2: #1c2635;
+  --surface-3: #222e40;
+  --border: #2c3a4f;
+  --text: #e6ecf5;
+  --muted: #93a4bc;
+  --primary: #3b82f6;
+  --primary-h: #60a5fa;
+  --primary-soft: #172a4a;
+  --ok: #4ade80;
+  --ok-bg: #112e1d;
+  --ok-bd: #1f5c37;
+  --miss: #fbbf24;
+  --miss-bg: #31250c;
+  --miss-bd: #6b4e16;
+  --err: #f87171;
+  --err-bg: #36171a;
+  --err-bd: #70292f;
+  --star: #facc15;
+  --star-bg: #332a0c;
+  --info: #60a5fa;
+  --info-bg: #162b4d;
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  font-size: 14px;
+  padding-bottom: calc(36px + env(safe-area-inset-bottom));
+}
+.topbar {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding-top: env(safe-area-inset-top);
+}
+.topbar-in {
+  max-width: 1020px; margin: 0 auto;
+  padding: 8px 14px 6px;
+}
+.top-row1 {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+}
+.brand-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+.title { font-size: 15px; font-weight: 700; white-space: nowrap; }
+.sync-pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 11px; color: var(--muted);
+  background: var(--surface-3); border: 1px solid var(--border);
+  padding: 2px 9px; border-radius: 999px; cursor: pointer;
+  white-space: nowrap;
+}
+.sync-pill.ok { color: var(--ok); border-color: var(--ok-bd); background: var(--ok-bg); }
+.sync-pill.err { color: var(--err); border-color: var(--err-bd); background: var(--err-bg); }
+.sync-pill.syncing { color: var(--miss); border-color: var(--miss-bd); background: var(--miss-bg); }
+.top-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.prog-track {
+  height: 4px; background: var(--surface-3); border-radius: 99px;
+  overflow: hidden; margin: 7px 0 6px;
+}
+.prog-fill {
+  height: 100%; background: var(--primary); width: 0%; transition: width .2s;
+}
+.top-row2 {
+  display: flex; flex-direction: column; align-items: stretch; gap: 6px;
+}
+.top-subrow {
+  display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
+}
+.seg { display: contents; }
+.top-row2 .btn { padding: 4px 8px; font-size: 12px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  padding: 5px 10px; border-radius: var(--rs);
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--text); font-size: 12px; font-weight: 600;
+  cursor: pointer; font-family: inherit; white-space: nowrap;
+  transition: background .12s, border-color .12s;
+}
+.btn:hover:not(:disabled) { background: var(--surface-3); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn-p { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn-p:hover:not(:disabled) { background: var(--primary-h); }
+.btn-d { color: var(--err); border-color: var(--err-bd); background: var(--err-bg); }
+.btn-active { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn-icon { padding: 5px 7px; }
+.container { max-width: 1020px; margin: 0 auto; padding: 14px; display: flex; flex-direction: column; gap: 14px; }
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); box-shadow: var(--shadow); padding: 16px;
+}
+.q-card { padding: 16px; }
+.q-head {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 8px; margin-bottom: 8px; flex-wrap: wrap;
+}
+.badges { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.badge {
+  font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+  background: var(--surface-3); color: var(--muted); border: 1px solid var(--border);
+}
+.b-a { background: var(--info-bg); color: var(--info); border-color: transparent; }
+.b-b { background: #e0f2fe; color: #0369a1; border-color: transparent; }
+[data-theme="dark"] .b-b { background: #0c2d48; color: #38bdf8; }
+.b-tf { background: #fef3c7; color: #b45309; border-color: transparent; }
+[data-theme="dark"] .b-tf { background: #451a03; color: #fbbf24; }
+.blank-ans { color: var(--primary); font-weight: 700; padding: 0 3px; border-bottom: 1.5px solid var(--primary); }
+.blank-ans.masked { background: var(--primary-soft); color: transparent; border-radius: 4px; user-select: none; }
+.study-head-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.b-x { background: #ede9fe; color: #6d28d9; border-color: transparent; }
+[data-theme="dark"] .b-x { background: #2e1d52; color: #c4b5fd; }
+.b-ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+.b-miss { background: var(--miss-bg); color: var(--miss); border-color: var(--miss-bd); }
+.b-err { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); }
+.b-star { background: var(--star-bg); color: var(--star); border-color: var(--miss-bd); }
+.b-topic { font-weight: 500; cursor: pointer; }
+.b-topic:hover { border-color: var(--primary); color: var(--primary); }
+.q-stem { font-size: 16px; font-weight: 600; margin: 4px 0 12px; line-height: 1.5; }
+.opts { display: flex; flex-direction: column; gap: 8px; }
+.opt-row { display: flex; align-items: stretch; gap: 6px; }
+.opt-btn {
+  flex: 1; text-align: left; display: flex; align-items: flex-start; gap: 10px;
+  padding: 10px 12px; border-radius: var(--rs);
+  border: 1.5px solid var(--border); background: var(--surface);
+  color: var(--text); font-size: 14px; line-height: 1.45;
+  cursor: pointer; font-family: inherit;
+}
+.opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--surface-2); }
+.opt-btn.sel { border-color: var(--primary); background: var(--primary-soft); }
+.opt-btn.elim .opt-txt { text-decoration: line-through; opacity: .45; }
+.opt-btn.c-ok { border-color: var(--ok-bd); background: var(--ok-bg); }
+.opt-btn.c-err { border-color: var(--err-bd); background: var(--err-bg); }
+.opt-btn.c-miss { border-color: var(--miss-bd); background: var(--miss-bg); border-style: dashed; }
+.opt-k {
+  width: 24px; height: 24px; border-radius: 6px; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700;
+  background: var(--surface-3); border: 1px solid var(--border); color: var(--text);
+}
+.opt-btn.sel .opt-k { background: var(--primary); color: #fff; border-color: var(--primary); }
+.opt-btn.c-ok .opt-k { background: var(--ok); color: #fff; border-color: var(--ok); }
+.opt-btn.c-err .opt-k { background: var(--err); color: #fff; border-color: var(--err); }
+.opt-btn.c-miss .opt-k { background: var(--miss); color: #fff; border-color: var(--miss); }
+.elim-btn {
+  width: 34px; border-radius: var(--rs); border: 1px solid var(--border);
+  background: var(--surface-2); color: var(--muted); cursor: pointer;
+  font-size: 12px; font-weight: 700; flex-shrink: 0;
+}
+.elim-btn.on { background: var(--surface-3); color: var(--text); border-color: var(--muted); }
+.q-foot {
+  margin-top: 12px; display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; flex-wrap: wrap;
+}
+.exp-wrap {
+  margin-top: 14px; border-top: 1px dashed var(--border); padding-top: 12px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.exp-summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  padding: 8px 12px; border-radius: var(--rs); font-size: 13px; font-weight: 600;
+  background: var(--surface-2); border: 1px solid var(--border);
+}
+.exp-summary.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+.exp-summary.miss { background: var(--miss-bg); color: var(--miss); border-color: var(--miss-bd); }
+.exp-summary.err { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); }
+.note-box {
+  font-size: 12px; padding: 8px 10px; border-radius: var(--rs);
+  background: var(--miss-bg); color: var(--miss); border: 1px solid var(--miss-bd);
+}
+.tb-box {
+  font-size: 12px; padding: 8px 10px; border-radius: var(--rs);
+  background: var(--info-bg); color: var(--info); border: 1px solid var(--border);
+}
+.exp-list { display: flex; flex-direction: column; gap: 6px; }
+.exp-card {
+  padding: 9px 11px; border-radius: var(--rs);
+  border: 1px solid var(--border); background: var(--surface-2);
+  font-size: 13px; line-height: 1.5;
+}
+.exp-card.is-ok { border-left: 4px solid var(--ok); }
+.exp-card.is-err { border-left: 4px solid var(--err); }
+.exp-card.is-miss { border-left: 4px solid var(--miss); }
+.exp-card-head {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 3px; font-weight: 700;
+}
+.tag-mini {
+  font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 99px;
+}
+.meta-editor {
+  margin-top: 8px; padding: 10px; border-radius: var(--rs);
+  background: var(--surface-2); border: 1px solid var(--border);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.err-tags { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.err-tag {
+  font-size: 11px; padding: 3px 8px; border-radius: 99px;
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--muted); cursor: pointer;
+}
+.err-tag.on { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); font-weight: 700; }
+textarea, input[type="text"], input[type="email"], input[type="password"], select {
+  font-family: inherit; font-size: 13px; color: var(--text);
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--rs); padding: 7px 10px;
+}
+textarea { width: 100%; resize: vertical; min-height: 54px; }
+.grid-nav {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 6px;
+}
+.cell {
+  height: 36px; border-radius: 7px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); font-size: 11px; font-weight: 700;
+  cursor: pointer; position: relative; display: flex; align-items: center; justify-content: center;
+}
+.cell.cur { outline: 2px solid var(--primary); outline-offset: 1px; }
+.cell.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+.cell.miss { background: var(--miss-bg); color: var(--miss); border-color: var(--miss-bd); }
+.cell.err { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); }
+.cell.star::after {
+  content: "★"; position: absolute; top: -4px; right: 1px; font-size: 9px; color: var(--star);
+}
+.stats-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px;
+}
+.stat-box {
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: var(--rs); padding: 8px 10px; text-align: center;
+}
+.stat-v { font-size: 18px; font-weight: 700; }
+.stat-l { font-size: 11px; color: var(--muted); }
+.topic-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 6px 8px; border-radius: var(--rs); border: 1px solid var(--border);
+  background: var(--surface-2); font-size: 12px; cursor: pointer;
+}
+.topic-row:hover { border-color: var(--primary); }
+.round-chip {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px;
+  border-radius: var(--rs); border: 1px solid var(--border); background: var(--surface-2);
+  font-size: 12px; cursor: pointer;
+}
+.round-chip.active { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); font-weight: 700; }
+.single-nav {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 14px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r);
+}
+.study-item {
+  border: 1px solid var(--border); border-radius: var(--rs);
+  padding: 12px; background: var(--surface-2); margin-bottom: 8px;
+}
+.study-q { font-weight: 700; font-size: 14px; margin-bottom: 6px; }
+.study-a { font-size: 13px; white-space: pre-line; color: var(--text); }
+.modal-bg {
+  position: fixed; inset: 0; background: rgba(0, 0, 0, 0.5);
+  display: none; align-items: center; justify-content: center; padding: 14px; z-index: 100;
+}
+.modal-bg.open { display: flex; }
+.modal {
+  width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 18px; box-shadow: 0 20px 50px rgba(0,0,0,0.28);
+}
+.modal h3 { margin: 0 0 8px; font-size: 16px; }
+.modal-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+.hidden { display: none !important; }
+.muted { color: var(--muted); font-size: 12px; }
+.row-wrap { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+@media (max-width: 640px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .q-stem { font-size: 15px; }
+  .opt-btn { font-size: 13.5px; padding: 9px 10px; }
+  .card, .q-card { padding: 12px; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="top-row1">
+      <div class="brand-wrap">
+        <a class="btn" href="./index.html" style="text-decoration:none;padding:4px 9px;font-size:12px;" title="返回刷题总目录">← 目录</a>
+        <span class="title">分细二-9章-DNA重组与基因工程</span>
+        <span class="sync-pill" id="syncPill" title="点击重试同步或查看状态">📱 已暂存本地</span>
+        <span class="badge" id="roundBadge">第 1 轮 · 0/180</span>
+      </div>
+      <div class="top-actions">
+        <button class="btn btn-icon" id="btnTheme" title="切换浅色/深色模式" aria-label="切换主题">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <button class="btn" id="btnAuth">云端登录</button>
+      </div>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+    <div class="top-row2">
+      <div class="top-subrow">
+        <button class="btn" id="btnPanelStats" style="border-color:var(--primary);color:var(--primary);">题卡</button>
+        <div class="seg" id="modeSeg">
+          <button class="btn btn-active" data-mode="quiz">刷题</button>
+          <button class="btn" data-mode="review">背题复盘</button>
+          <button class="btn" data-mode="focus">错题与重点</button>
+          <button class="btn" data-mode="terms">名解(17)</button>
+          <button class="btn" data-mode="essay">问答(10)</button>
+        </div>
+      </div>
+      <div class="top-subrow">
+        <button class="btn btn-p" id="btnNewRound">+ 新一轮</button>
+        <button class="btn" id="btnSubmitAll">整卷交卷</button>
+        <button class="btn" id="btnViewToggle">切换单题专注</button>
+        <button class="btn" id="btnPanelBackup">备份/数据</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- Collapsible Filter Banner -->
+  <div class="card hidden" id="filterBanner" style="padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+    <span id="filterBannerText" style="font-size:13px;font-weight:600;"></span>
+    <button class="btn" id="btnClearFilter">清除筛选</button>
+  </div>
+
+  <!-- Stats & Navigation Grid Panel -->
+  <section class="card" id="statsPanel">
+    <div class="row-wrap" style="justify-content:space-between;margin-bottom:10px;">
+      <strong>轮次对比与历史快照</strong>
+      <button class="btn" id="btnCloseStats">收起</button>
+    </div>
+    <div class="row-wrap" id="roundsBar" style="margin-bottom:12px;"></div>
+    <div class="stats-grid">
+      <div class="stat-box"><div class="stat-v" id="stDone">0/180</div><div class="stat-l">本轮已交</div></div>
+      <div class="stat-box"><div class="stat-v" id="stAcc">-</div><div class="stat-l">本轮全对率</div></div>
+      <div class="stat-box"><div class="stat-v" id="stMiss" style="color:var(--miss);">0</div><div class="stat-l">漏选(X型)</div></div>
+      <div class="stat-box"><div class="stat-v" id="stErr" style="color:var(--err);">0</div><div class="stat-l">错选/多选</div></div>
+    </div>
+    <div style="margin-bottom:10px;">
+      <div class="row-wrap" style="justify-content:space-between;margin-bottom:6px;">
+        <strong style="font-size:13px;">题卡导航宫格（点击跳题）</strong>
+        <div class="row-wrap" id="gridFilter">
+          <button class="btn btn-active" data-gf="all">全部</button>
+          <button class="btn" data-gf="A">A型</button>
+          <button class="btn" data-gf="X">X型</button>
+          <button class="btn" data-gf="unanswered">未做</button>
+          <button class="btn" data-gf="wrong">错/漏</button>
+          <button class="btn" data-gf="star">重点</button>
+        </div>
+      </div>
+      <div class="grid-nav" id="gridNav"></div>
+    </div>
+    <div>
+      <strong style="font-size:13px;display:block;margin-bottom:6px;">考点薄弱分析（点击筛选该考点题目）</strong>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px;" id="topicStats"></div>
+    </div>
+  </section>
+
+  <!-- Quiz / Review Container -->
+  <div id="quizArea" style="display:flex;flex-direction:column;gap:12px;"></div>
+
+  <!-- Single View Footer Nav -->
+  <div class="single-nav hidden" id="singleNav">
+    <button class="btn" id="btnPrev">← 上一题</button>
+    <span class="muted" id="singlePos" style="font-weight:700;">1 / 180</span>
+    <button class="btn btn-p" id="btnNext">下一题 →</button>
+  </div>
+
+  <!-- Study Area (名词解释 & 问答题) -->
+  <section class="card hidden" id="studyArea"></section>
+
+  <div class="muted" style="text-align:center;padding:6px 0;">
+    快捷键：<code>A–E</code> 选择 · <code>Shift+A–E</code> 排除 · <code>Enter</code> 提交/下一题 · <code>←/→</code> 切题 · <code>F</code> 标为重点
+  </div>
+</main>
+
+<!-- Modal: Start New Round -->
+<div class="modal-bg" id="newRoundModal">
+  <div class="modal">
+    <h3>开启新一轮复习（保留全部历史记录）</h3>
+    <p class="muted">之前各轮的作答、正确率快照、错因与笔记都会完整保留。请选择本轮刷题范围：</p>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;" id="scopeOpts">
+      <label class="round-chip"><input type="radio" name="rscope" value="all" checked> 全卷重刷（180 题）</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="wrong"> 仅刷错题（历史错过或上一轮未全对）</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="x_miss_err"> 仅刷 X 型漏选或错选题</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="star"> 仅刷重点收藏题</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="smart"> 智能复盘池（错题 + 重点 + 尚未连对2次）</label>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" data-close="newRoundModal">取消</button>
+      <button class="btn btn-p" id="btnConfirmNewRound">开始新轮次</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Backup / Data / Bulk Answer / Clear -->
+<div class="modal-bg" id="backupModal">
+  <div class="modal">
+    <h3>备份、标答校对与数据管理</h3>
+    <div style="display:flex;flex-direction:column;gap:12px;margin-top:10px;">
+      <div style="padding:10px;border:1px solid var(--border);border-radius:var(--rs);background:var(--surface-2);">
+        <strong style="font-size:13px;">进度备份（JSON）</strong>
+        <div class="row-wrap" style="margin-top:8px;">
+          <button class="btn" id="btnExportJson">导出 JSON 备份</button>
+          <label class="btn" style="margin:0;">导入 JSON 备份<input type="file" id="importJsonFile" accept=".json" class="hidden"></label>
+        </div>
+      </div>
+
+      <div style="padding:10px;border:1px solid var(--border);border-radius:var(--rs);background:var(--surface-2);">
+        <strong style="font-size:13px;">Markdown 复盘报告</strong>
+        <div class="row-wrap" style="margin-top:8px;">
+          <button class="btn btn-p" id="btnGenMd">一键复制复盘报告</button>
+        </div>
+        <textarea id="mdPreview" class="hidden" style="margin-top:8px;min-height:110px;" readonly></textarea>
+      </div>
+
+      <div style="padding:10px;border:1px solid var(--border);border-radius:var(--rs);background:var(--surface-2);">
+        <strong style="font-size:13px;">批量粘贴标答（校对书后答案）</strong>
+        <div class="muted" style="margin:4px 0;">格式示例：<code>A1:B A2:D X3:ABDE</code>（空格或换行分隔，留空不改）</div>
+        <textarea id="bulkAnsInput" placeholder="例如：&#10;A26:E&#10;X3:ABDE&#10;X18:ABCD"></textarea>
+        <div class="row-wrap" style="margin-top:6px;">
+          <button class="btn" id="btnApplyBulkAns">应用批量标答</button>
+          <button class="btn" id="btnResetAnsOverrides">恢复默认标答</button>
+          <span class="muted" id="bulkAnsMsg"></span>
+        </div>
+      </div>
+
+      <div style="padding:10px;border:1px solid var(--err-bd);border-radius:var(--rs);background:var(--err-bg);">
+        <strong style="font-size:13px;color:var(--err);">危险区域（彻底抹除，与「开启新一轮」不同）</strong>
+        <div class="muted" style="margin:4px 0 8px;">仅当你确定要删除全部轮次、错题、笔记与收藏时使用。</div>
+        <button class="btn btn-d" id="btnAskClear">清空作答记录</button>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" data-close="backupModal">关闭</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Double-Confirm Clear -->
+<div class="modal-bg" id="clearConfirmModal">
+  <div class="modal">
+    <h3 style="color:var(--err);">二次确认：清空全部作答记录</h3>
+    <p class="muted">此操作会永久清空本套题所有轮次的历史快照、作答、错因标签与个人笔记，无法撤销。如只是想重刷，请点取消并改用「+ 新一轮」。</p>
+    <div class="modal-foot">
+      <button class="btn" data-close="clearConfirmModal">取消</button>
+      <button class="btn btn-d" id="btnDoClear">确定彻底清空</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Manual Edit Answer for Single Question -->
+<div class="modal-bg" id="editAnsModal">
+  <div class="modal">
+    <h3 id="editAnsTitle">修改标答</h3>
+    <p class="muted">对照书后参考答案勾选本题正确选项，保存后将立即按新标答重新判分。</p>
+    <div class="row-wrap" id="editAnsChecks" style="margin:10px 0;"></div>
+    <div class="modal-foot">
+      <button class="btn" data-close="editAnsModal">取消</button>
+      <button class="btn btn-p" id="btnSaveSingleAns">保存标答</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Cloud Auth (Login / Register / Password Reset) -->
+<div class="modal-bg" id="authModal">
+  <div class="modal">
+    <h3 id="authTitle">云端同步账号</h3>
+    <p class="muted" id="authDesc">登录或免费注册邮箱账号，实现手机与电脑跨设备云端同步（每人进度完全独立、互不可见）。未登录也可离线完整使用。</p>
+    <div id="authErr" class="note-box hidden" style="margin-bottom:10px;background:var(--err-bg);color:var(--err);border-color:var(--err-bd);"></div>
+    <div id="authOk" class="note-box hidden" style="margin-bottom:10px;background:var(--ok-bg);color:var(--ok);border-color:var(--ok-bd);"></div>
+    <div id="authTabs" class="seg" style="margin-bottom:12px;">
+      <button type="button" class="btn btn-active" id="tabLogin">登录</button>
+      <button type="button" class="btn" id="tabSignup">注册新账号</button>
+    </div>
+    <form id="authForm">
+      <div style="margin-bottom:8px;">
+        <div class="muted" style="margin-bottom:3px;">邮箱</div>
+        <input type="email" id="authEmail" required style="width:100%;" placeholder="your@email.com" autocomplete="email">
+      </div>
+      <div style="margin-bottom:6px;">
+        <div class="muted" style="margin-bottom:3px;">密码</div>
+        <input type="password" id="authPass" required minlength="6" style="width:100%;" placeholder="至少 6 位" autocomplete="current-password">
+      </div>
+      <div id="authResetRow" style="text-align:right;margin-bottom:10px;">
+        <button type="button" id="btnResetPass" style="background:none;border:none;color:var(--pri);font-size:12px;cursor:pointer;padding:2px 0;">忘记密码？发送重置邮件</button>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" data-close="authModal">取消</button>
+        <button type="submit" class="btn btn-p" id="btnLoginSubmit">登录同步</button>
+      </div>
+    </form>
+    <div id="authSignedIn" class="hidden">
+      <div class="tb-box" style="margin-bottom:10px;">当前已登录：<strong id="authUserLabel"></strong></div>
+      <div class="modal-foot">
+        <button class="btn" data-close="authModal">关闭</button>
+        <button class="btn btn-d" id="btnLogout">退出登录</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// =========================================================================
+// 1. 独立题库区（QUESTIONS）— 方便后续核对、勘误或追加
+// =========================================================================
+const STORAGE_KEY = "quiz_molcell2_ch09_ax_v1";
+const APP_ID = "med-quiz-molcell2-ch09";
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyB-cPNJswjxIxMDrpO90zhWvgZi35LtHH0",
+  authDomain: "homework-1ed6a.firebaseapp.com",
+  projectId: "homework-1ed6a",
+  storageBucket: "homework-1ed6a.firebasestorage.app",
+  messagingSenderId: "30011273248",
+  appId: "1:30011273248:web:e80a38bb0e2bf5006fcc45",
+  measurementId: "G-1MVZ40WLJB"
+};
+
+const QUESTIONS = [
+  {
+    "id": "A1",
+    "type": "A",
+    "num": "1",
+    "q": "免疫球蛋白基因重排的分子机制是",
+    "options": {
+      "A": "同源重组",
+      "B": "位点特异性重组",
+      "C": "转座重组",
+      "D": "转导",
+      "E": "接合"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "DNA重组类型",
+      "位点特异性重组"
+    ],
+    "explanations": {
+      "A": "错误，同源重组发生在高度相似的长段同源序列之间（如减数分裂交叉互换）。",
+      "B": "正确。B细胞发育过程中免疫球蛋白V(D)J基因片段靠特异性重组信号序列（RSS）和RAG重组酶定点拼接，是典型的「位点特异性重组」（类似λ噬菌体整合进细菌染色体）。",
+      "C": "错误，转座重组是转座子随机跳到基因组其他位置。",
+      "D": "错误，转导是噬菌体/病毒介导细菌间的基因转移。",
+      "E": "错误，接合是细菌通过性菌毛传递质粒DNA。"
+    }
+  },
+  {
+    "id": "A2",
+    "type": "A",
+    "num": "2",
+    "q": "由整合酶催化，在两个DNA序列的特异位点间发生的整合称",
+    "options": {
+      "A": "位点特异性重组",
+      "B": "同源重组",
+      "C": "随机重组",
+      "D": "基本重组",
+      "E": "基本作用"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "位点特异性重组"
+    ],
+    "explanations": {
+      "A": "正确。整合酶（如λ噬菌体整合酶）识别两个DNA分子上很短的特异位点（attP与attB）并催化其定点整合，正是「位点特异性重组」的定义。",
+      "B": "错误，同源重组依赖大段相似同源序列及RecA等蛋白，不依赖特异整合酶。",
+      "C": "错误，该整合发生在特定识别位点，不是随机重组。",
+      "D": "错误，基本重组即同源重组的别名。",
+      "E": "错误，无此规范遗传学术语。"
+    }
+  },
+  {
+    "id": "A3",
+    "type": "A",
+    "num": "3",
+    "q": "无荚膜肺炎双球菌与有荚膜肺炎双球菌的DNA混合培养，产生有荚膜菌的过程为",
+    "options": {
+      "A": "转导",
+      "B": "同源重组",
+      "C": "转化",
+      "D": "突变",
+      "E": "转座"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "细菌基因转移",
+      "转化"
+    ],
+    "explanations": {
+      "A": "错误，转导必须有噬菌体（病毒）充当快递员来运送DNA。",
+      "B": "错误，同源重组是DNA进细胞后整合到染色体的分子机制，而整个细菌吸收游离DNA获得新性状的过程称为转化。",
+      "C": "正确。这就是著名的格里菲斯/艾弗里肺炎双球菌实验！细菌直接从周围环境中「吃进游离的裸DNA」从而获得新遗传性状的过程，就叫「转化」（transformation）。",
+      "D": "错误，这是吸收了外源有荚膜基因，不是自身随机碱基突变。",
+      "E": "错误，转座是转座子在基因组内跳跃。"
+    }
+  },
+  {
+    "id": "A4",
+    "type": "A",
+    "num": "4",
+    "q": "F因子从一个细胞转移至另一个细胞的基因组中，此转移过程称",
+    "options": {
+      "A": "转化",
+      "B": "接合",
+      "C": "转导",
+      "D": "转座",
+      "E": "转染"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "细菌基因转移",
+      "接合"
+    ],
+    "explanations": {
+      "A": "错误，转化是吸收环境中游离DNA，不需要两个细胞接触。",
+      "B": "正确。F因子（致育因子，一种质粒）让供体细菌（F⁺）长出性菌毛，直接搭桥连到受体细菌（F⁻）把DNA传过去，这种细胞-细胞直接接触传递DNA的方式叫「接合」（conjugation）。",
+      "C": "错误，转导是由噬菌体介导的DNA转移。",
+      "D": "错误，转座是基因片段在染色体位点间跳跃。",
+      "E": "错误，转染通常指人工把外源DNA导入真核细胞。"
+    }
+  },
+  {
+    "id": "A5",
+    "type": "A",
+    "num": "5",
+    "q": "下列不是细菌基因转移与重组方式的是",
+    "options": {
+      "A": "接合",
+      "B": "转化",
+      "C": "转导",
+      "D": "细胞融合",
+      "E": "转换"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "细菌基因转移"
+    ],
+    "explanations": {
+      "A": "错误（属于），接合通过性菌毛传递质粒DNA。",
+      "B": "错误（属于），转化是细菌摄取游离DNA。",
+      "C": "错误（属于），转导通过噬菌体转移细菌DNA。",
+      "D": "错误（属于），细菌原生质体融合（细胞融合）也可实现基因转移与重组（见A57题B项）。",
+      "E": "正确（本题选不是）。「转换」（transition）是指DNA中嘌呤换嘌呤（A↔G）或嘧啶换嘧啶（C↔T）的点突变类型，不是基因转移与重组方式。"
+    }
+  },
+  {
+    "id": "A6",
+    "type": "A",
+    "num": "6",
+    "q": "★可识别并切割DNA分子内特异序列的酶称为",
+    "options": {
+      "A": "限制性外切核酸酶",
+      "B": "限制性内切核酸酶",
+      "C": "非限制性外切核酸酶",
+      "D": "非限制性内切核酸酶",
+      "E": "DNA酶（DNase）"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "限制性内切核酸酶"
+    ],
+    "textbookNote": "原书参考答案误印为 C（非限制性外切核酸酶）！明显是印刷笔误——识别并切割 DNA 分子内特异序列的酶毫无疑问是「限制性内切核酸酶（B）」（可对照本节 A45 题标答 D）。本题暂保留原书标答 C，复习务必以 B 为准！",
+    "explanations": {
+      "A": "错误，限制酶是从DNA内部切割的内切酶，不是从末端切的外切酶。",
+      "B": "标准正确答案：限制性内切核酸酶（基因工程「分子剪刀」）能识别DNA内部特定4～8 bp回文序列并定点切割。",
+      "C": "原书印刷错标答案（见上方教材提示），非限制性外切酶既不识别特异序列也不是内切酶。",
+      "D": "错误，非限制性内切酶不识别特定碱基序列。",
+      "E": "错误，普通DNase随机降解DNA，不识别特异序列。"
+    }
+  },
+  {
+    "id": "A7",
+    "type": "A",
+    "num": "7",
+    "q": "在基因操作中所用的限制性内切核酸酶是指",
+    "options": {
+      "A": "Ⅰ型限制酶",
+      "B": "Ⅱ型限制酶",
+      "C": "Ⅲ型限制酶",
+      "D": "内切核酸酶",
+      "E": "RNase"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "Ⅱ型限制性内切核酸酶"
+    ],
+    "explanations": {
+      "A": "错误，Ⅰ型限制酶虽然识别特异序列，但切割位点在距离识别位点1000 bp以外的随机位置，没法精准剪辑。",
+      "B": "正确。Ⅱ型限制性内切酶最听话：在哪里识别就在哪里（或紧邻固定点）精准切割，且只需要Mg²⁺不需要ATP，是基因工程唯一常用的「分子剪刀」！",
+      "C": "错误，Ⅲ型限制酶在识别位点下游24～26 bp处切割且需ATP，不用于常规基因克隆。",
+      "D": "错误，普通内切核酸酶不具备序列特异性。",
+      "E": "错误，RNase切割的是RNA，不是DNA。"
+    }
+  },
+  {
+    "id": "A8",
+    "type": "A",
+    "num": "8",
+    "q": "Ⅱ型限制酶反应中必需的阳离子是",
+    "options": {
+      "A": "Na⁺",
+      "B": "Ca²⁺",
+      "C": "Mg²⁺",
+      "D": "Zn²⁺",
+      "E": "Mn²⁺"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "Ⅱ型限制性内切核酸酶"
+    ],
+    "explanations": {
+      "A": "错误，Na⁺用来调节缓冲液离子强度，不是催化必需二价阳离子。",
+      "B": "错误，Ca²⁺用于制备大肠杆菌感受态细胞，不是限制酶催化必需离子。",
+      "C": "正确。Ⅱ型限制酶结构简单，不需要ATP和S-腺苷甲硫氨酸，唯一必需的辅助因子就是二价镁离子「Mg²⁺」（与PCR的Taq酶一样！）。",
+      "D": "错误，Zn²⁺是锌指蛋白等结构离子，不是Ⅱ型限制酶必需阳离子。",
+      "E": "错误，Mn²⁺在某些条件下甚至会降低限制酶的特异性（引起星号活性）。"
+    }
+  },
+  {
+    "id": "A9",
+    "type": "A",
+    "num": "9",
+    "q": "需进行DNA部分酶切时，控制下列哪种条件最合适",
+    "options": {
+      "A": "反应时间和pH",
+      "B": "反应体积",
+      "C": "pH和反应温度",
+      "D": "限制酶量和反应时间",
+      "E": "反应温度和反应体积"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "限制性酶切",
+      "部分酶切"
+    ],
+    "explanations": {
+      "A": "错误，随意改变pH容易导致限制酶失活或出现非特异性切割（星号活性）。",
+      "B": "错误，单改反应体积无法精确控制切割程度。",
+      "C": "错误，pH和温度应保持在酶的最适稳定条件，不宜用来控制部分酶切。",
+      "D": "正确。构建基因组文库等需要「部分酶切」（切出大小适中且相互重叠的片段）时，最稳妥可控的方法就是保持最适温度和pH不变，通过「减少限制酶用量」和「缩短反应时间」来精确控制切割比例！",
+      "E": "错误，改变温度和体积不易精准控制酶切程度。"
+    }
+  },
+  {
+    "id": "A10",
+    "type": "A",
+    "num": "10",
+    "q": "★限制性内切酶的作用是",
+    "options": {
+      "A": "特异切开单链DNA",
+      "B": "特异切开双链DNA",
+      "C": "在5'端切开DNA",
+      "D": "切开变性的DNA",
+      "E": "切开错配的DNA"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "限制性内切核酸酶"
+    ],
+    "explanations": {
+      "A": "错误，经典Ⅱ型限制性内切酶识别并切割的是「双链」DNA上的回文序列，一般不切单链。",
+      "B": "正确。限制性内切酶能识别双链DNA上的特异回文序列，并在两条链的特定磷酸二酯键处特异切开双链DNA。",
+      "C": "错误，限制酶在DNA分子内部的特异识别位点切割，不是专在5'端切。",
+      "D": "错误，变性DNA已成为单链，限制酶无法识别切割。",
+      "E": "错误，切开错配DNA是错配修复系统（如MutH/MutL/MutS）的功能。"
+    }
+  },
+  {
+    "id": "A11",
+    "type": "A",
+    "num": "11",
+    "q": "下列有关回文序列的描述错误的是",
+    "options": {
+      "A": "是Ⅱ型限制酶的识别序列",
+      "B": "是某些蛋白的识别序列",
+      "C": "是基因的旁侧序列",
+      "D": "是高度重复序列",
+      "E": "正向反向序列相同"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "回文序列",
+      "Ⅱ型限制酶"
+    ],
+    "explanations": {
+      "A": "错误（描述正确），大多数Ⅱ型限制性内切酶识别的都是4～8 bp的回文序列（如GAATTC）。",
+      "B": "错误（描述正确），许多二聚体转录调控蛋白也识别结合DNA上的回文对称序列。",
+      "C": "错误（描述正确），基因上游启动子/调控区等旁侧序列中常含有功能性回文元件。",
+      "D": "正确（本题选错误）。回文序列是指正反两链5'→3'读起来一模一样的「局部对称序列」（如5'-GAATTC-3'与互补链5'-GAATTC-3'），并不是基因组中成千上万次串联的「高度重复序列」。",
+      "E": "错误（描述正确），双链回文序列两条互补链均按5'→3'方向阅读时碱基序列完全相同。"
+    }
+  },
+  {
+    "id": "A12",
+    "type": "A",
+    "num": "12",
+    "q": "下列关于Ⅱ型限制酶的叙述错误的是",
+    "options": {
+      "A": "它既有内切酶的活性，又有外切酶活性",
+      "B": "在特异位点对DNA进行切割",
+      "C": "同一限制酶切割双链DNA时产生相同的末端序列",
+      "D": "有些限制酶切割双链DNA产生黏性末端",
+      "E": "有些限制酶切割双链DNA产生平末端"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "Ⅱ型限制性内切核酸酶"
+    ],
+    "explanations": {
+      "A": "正确（本题选错误）。Ⅱ型限制酶只有「内切酶」活性，在内部特异位点切开磷酸二酯键，「没有」外切酶活性！",
+      "B": "错误（叙述正确），Ⅱ型限制酶精准在识别位点内部或紧邻处切割。",
+      "C": "错误（叙述正确），同一种酶每次都按固定方式切同一回文序列，产生的末端完全一致。",
+      "D": "错误（叙述正确），错位切割（如EcoRI）产生5'或3'突出的黏性末端。",
+      "E": "错误（叙述正确），沿对称轴居中切割（如SmaI、EcoRV）产生平末端。"
+    }
+  },
+  {
+    "id": "A13",
+    "type": "A",
+    "num": "13",
+    "q": "在双链状态下可能是Ⅱ型限制酶识别序列的是",
+    "options": {
+      "A": "ATATCG",
+      "B": "CCCTGG",
+      "C": "GATATC",
+      "D": "AGCCGA",
+      "E": "GAGTC"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "回文序列判断"
+    ],
+    "explanations": {
+      "A": "错误，5'-ATATCG-3' 的反向互补链是 5'-CGATAT-3'，两者不同，不是回文。",
+      "B": "错误，5'-CCCTGG-3' 的反向互补链是 5'-CCAGGG-3'，不是回文。",
+      "C": "正确！快速判断回文技巧：把序列从中间劈开，左半边(GAT)取反向互补正好等于右半边(ATC)！写全两条链：上链 5'-GATATC-3'，下链 3'-CTATAG-5'，倒着读也是 5'-GATATC-3'（这正是EcoRV的识别序列）！",
+      "D": "错误，5'-AGCCGA-3' 的反向互补链是 5'-TCGGCT-3'，不是回文。",
+      "E": "错误，5'-GAGTC-3' 的反向互补链是 5'-GACTC-3'，不是典型对称回文。"
+    }
+  },
+  {
+    "id": "A14",
+    "type": "A",
+    "num": "14",
+    "q": "用同一种酶切割载体和目的DNA后进行连接，连接产物会含大量自身环化载体，采用下列哪种酶处理，可防止自身环化",
+    "options": {
+      "A": "内切核酸酶",
+      "B": "核苷酸激酶",
+      "C": "外切核酸酶",
+      "D": "末端转移酶",
+      "E": "碱性磷酸酶"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "工具酶",
+      "碱性磷酸酶",
+      "防止载体自连"
+    ],
+    "explanations": {
+      "A": "错误，再切一次还是同样黏性末端，依然会自连。",
+      "B": "错误，核苷酸激酶是给5'端「加上」磷酸基团，反而会促进自连。",
+      "C": "错误，外切核酸酶会把黏性末端啃坏，导致目的DNA也连不上。",
+      "D": "错误，末端转移酶用于在3'端加同聚物尾巴，不是防单酶切载体自连的常规脱磷酶。",
+      "E": "正确！DNA连接酶干活必须有「5'-磷酸」和「3'-羟基」牵手。用「碱性磷酸酶（CIP/SAP）」把线状载体两头的5'-磷酸全都切掉，载体自己两头都没磷酸就绝对连不上（防止自身环化）；而目的DNA保留着5'-磷酸，仍能和载体成功连接！"
+    }
+  },
+  {
+    "id": "A15",
+    "type": "A",
+    "num": "15",
+    "q": "限制性内切核酸酶的工作方式不包括",
+    "options": {
+      "A": "不同酶可形成相同黏性末端",
+      "B": "不同酶可识别相同序列",
+      "C": "对称切割形成平端",
+      "D": "非对称切割形成黏性末端",
+      "E": "识别3-8bp的单链DNA序列"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "限制性内切核酸酶"
+    ],
+    "explanations": {
+      "A": "错误（包括），即「同尾酶」（如BamHI和BglII识别序列不同，但切出相同的GATC黏性末端）。",
+      "B": "错误（包括），即「同裂酶/同切点酶」（来源不同但识别同一序列）。",
+      "C": "错误（包括），沿回文对称轴居中切割即形成平末端。",
+      "D": "错误（包括），偏离对称轴错位切割即形成5'或3'突出黏性末端。",
+      "E": "正确（本题选不包括）。限制性内切核酸酶识别的是「双链」DNA（通常4～8 bp）的回文序列，而不是单链DNA序列！"
+    }
+  },
+  {
+    "id": "A16",
+    "type": "A",
+    "num": "16",
+    "q": "▲限制性内切酶是一种",
+    "options": {
+      "A": "核酸特异的内切酶",
+      "B": "DNA特异的内切酶",
+      "C": "DNA序列特异的内切酶",
+      "D": "RNA特异的内切酶",
+      "E": "RNA序列特异的内切酶"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "限制性内切核酸酶"
+    ],
+    "explanations": {
+      "A": "错误，限制酶只切DNA不切RNA，且具有严格序列特异性。",
+      "B": "错误，DNase I也是DNA特异的内切酶，但它是随机切的；限制酶最核心的特征是「DNA序列特异」。",
+      "C": "正确。限制性内切酶是「DNA序列特异的内切酶」，只认准特定碱基序列才下剪刀。",
+      "D": "错误，限制性内切酶不切割RNA。",
+      "E": "错误，限制性内切酶作用底物是双链DNA而非RNA。"
+    }
+  },
+  {
+    "id": "A17",
+    "type": "A",
+    "num": "17",
+    "q": "不属于噬菌体DNA载体的是",
+    "options": {
+      "A": "黏粒",
+      "B": "慢病毒载体",
+      "C": "λgt载体系列",
+      "D": "EMBL载体系列",
+      "E": "M13mp载体系列"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "基因工程载体",
+      "噬菌体载体"
+    ],
+    "explanations": {
+      "A": "错误（广义含λ噬菌体cos位点，可经噬菌体体外包装感染细菌，教材中常与噬菌体载体一并归类）。",
+      "B": "正确（本题选不属于）。慢病毒载体（Lentivirus，源于HIV等逆转录病毒）属于「真核动物病毒载体」（RNA病毒改造），完全不是感染细菌的噬菌体DNA载体！",
+      "C": "错误（属于），λgt10/λgt11是经典的λ噬菌体插入型载体。",
+      "D": "错误（属于），EMBL3/EMBL4是经典的λ噬菌体替换型载体。",
+      "E": "错误（属于），M13mp系列是经典的丝状单链噬菌体载体（常用于Sanger测序）。"
+    }
+  },
+  {
+    "id": "A18",
+    "type": "A",
+    "num": "18",
+    "q": "大部分Ⅱ型限制性内切酶识别的序列呈",
+    "options": {
+      "A": "长末端重复序列",
+      "B": "短末端重复序列",
+      "C": "共有序列",
+      "D": "回文结构",
+      "E": "镜面对称"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "Ⅱ型限制酶",
+      "回文结构"
+    ],
+    "explanations": {
+      "A": "错误，长末端重复序列（LTR）是逆转录病毒基因组两端的序列。",
+      "B": "错误，短末端重复序列不是限制酶识别位点的特征名称。",
+      "C": "错误，共有序列（consensus sequence）多指启动子TATA盒等保守序列。",
+      "D": "正确。绝大多数Ⅱ型限制性内切酶识别4～8 bp的「回文结构」（旋转180°后双链碱基顺序完全相同）。",
+      "E": "错误，DNA双链是反向平行的，回文结构是「二重旋转对称」而非普通单链镜面对称。"
+    }
+  },
+  {
+    "id": "A19",
+    "type": "A",
+    "num": "19",
+    "q": "下列哪个序列在双链状态下属于完全回文结构",
+    "options": {
+      "A": "AGTCCTGA",
+      "B": "AGTCAGTC",
+      "C": "AGTCGACT",
+      "D": "GACTCTGA",
+      "E": "CTGAGATC"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "回文序列判断"
+    ],
+    "explanations": {
+      "A": "错误，AGTCCTGA的反向互补是 TCAGGACT，不相同。",
+      "B": "错误，AGTCAGTC是正向重复序列，其反向互补是 GACTGACT，不是回文。",
+      "C": "正确！劈成两半：左半 AGTC，取反向互补得 GACT，正好等于右半！写双链：上链 5'-AGTCGACT-3'，下链 3'-TCAGCTGA-5'，两条链从5'到3'一模一样！",
+      "D": "错误，GACTCTGA的反向互补是 TCAGAGTC，不相同。",
+      "E": "错误，CTGAGATC的反向互补是 GATCTCAG，不相同。"
+    }
+  },
+  {
+    "id": "A20",
+    "type": "A",
+    "num": "20",
+    "q": "EcoRⅠ切割DNA双链产生",
+    "options": {
+      "A": "平末端",
+      "B": "5'突出黏性端",
+      "C": "3'突出黏性端",
+      "D": "黏-平末端",
+      "E": "配伍末端"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "EcoRI",
+      "黏性末端"
+    ],
+    "explanations": {
+      "A": "错误，SmaI、EcoRV等对称切割才产生平末端。",
+      "B": "正确。EcoRI识别 5'-G↓AATTC-3'，在G和A之间切开后，留出一条长出来的 5'-AATT 单链尾巴，所以是「5'突出黏性端」！（超高频必背酶切位点）。",
+      "C": "错误，PstI（5'-CTGCA↓G-3'）等切点偏右的酶才产生3'突出黏性端。",
+      "D": "错误，同一限制酶对称作用于双链不会产生一端黏一端平。",
+      "E": "错误，配伍末端指同尾酶切出的可互相配对末端，本题问EcoRI切出的末端类型。"
+    }
+  },
+  {
+    "id": "A21",
+    "type": "A",
+    "num": "21",
+    "q": "关于同切点酶描述正确的是",
+    "options": {
+      "A": "来源不同，识别不同序列，切点相同",
+      "B": "来源不同，识别同一序列，切点相同或不同",
+      "C": "来源相同，识别不同序列，切点相同",
+      "D": "来源相同，识别序列随机，切点相同",
+      "E": "来源不同，识别序列随机，切点相同"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "同裂酶",
+      "同切点酶"
+    ],
+    "explanations": {
+      "A": "错误，识别不同序列但切出相同黏性末端的叫「同尾酶」，不是同切点酶。",
+      "B": "正确。同切点酶（又称同裂酶，isoschizomer）是指从「不同种细菌」中分离出来、但「识别同一段DNA序列」的限制酶，它们的切割位点可以相同也可以不同（例如SmaI和XmaI都识别CCCGGG，前者切平端、后者切黏端）。",
+      "C": "错误，同切点酶来源不同且识别相同序列。",
+      "D": "错误，限制酶识别序列绝对不是随机的。",
+      "E": "错误，限制酶识别特定序列，不是随机序列。"
+    }
+  },
+  {
+    "id": "A22",
+    "type": "A",
+    "num": "22",
+    "q": "在DNA重组技术中，将目的DNA与载体连接起来的酶是",
+    "options": {
+      "A": "Taq聚合酶",
+      "B": "Klenow片段",
+      "C": "限制性内切核酸酶",
+      "D": "DNA连接酶",
+      "E": "逆转录酶"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "DNA连接酶",
+      "工具酶"
+    ],
+    "explanations": {
+      "A": "错误，Taq聚合酶用于PCR体外扩增DNA。",
+      "B": "错误，Klenow片段常用于补平5'突出末端或标记探针。",
+      "C": "错误，限制性内切酶是「分子剪刀」，负责切开DNA。",
+      "D": "正确。DNA连接酶（最常用T4 DNA连接酶）是基因工程的「分子胶水」，负责催化3'-OH与5'-磷酸形成磷酸二酯键，把目的DNA和载体牢牢粘在一起。",
+      "E": "错误，逆转录酶是以RNA为模板合成cDNA。"
+    }
+  },
+  {
+    "id": "A23",
+    "type": "A",
+    "num": "23",
+    "q": "大肠埃希菌出现感受态的生理期是",
+    "options": {
+      "A": "潜伏期",
+      "B": "对数期",
+      "C": "对数后期",
+      "D": "平衡期",
+      "E": "衰亡期"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "感受态细胞"
+    ],
+    "explanations": {
+      "A": "错误，潜伏期（迟缓期）细菌刚适应环境尚未活跃分裂，不适宜制备感受态。",
+      "B": "正确。实验室制备大肠杆菌感受态细胞，必须取处于「对数生长期」（OD₆₀₀约0.4～0.6）活力最旺盛的菌液，用冰冷CaCl₂处理，转化效率最高！",
+      "C": "错误，对数后期细菌开始老化，转化效率明显下降。",
+      "D": "错误，平衡期（稳定期）细菌代谢减缓、细胞壁致密，不易吸收外源DNA。",
+      "E": "错误，衰亡期细菌大量死亡，无法制备高质量感受态。"
+    }
+  },
+  {
+    "id": "A24",
+    "type": "A",
+    "num": "24",
+    "q": "关于感受态细胞的下列说法不正确的是",
+    "options": {
+      "A": "有人工感受态细胞和自然感受态细胞",
+      "B": "具有可诱导性",
+      "C": "感受态细胞（原书印刷漏字）",
+      "D": "不同种细菌出现感受态的生理时期不同",
+      "E": "不同种细菌出现感受态的比例不同"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "感受态细胞"
+    ],
+    "textbookNote": "原书第303页第24题选项 C 排版漏印，仅印出「C. 感受态细胞」五个字（原意疑为「感受态细胞处于分裂停滞/永久状态」等错误表述），参考答案给的是 C。本题按原书保留。",
+    "explanations": {
+      "A": "错误（说法正确），某些细菌（如肺炎链球菌、枯草杆菌）能自然进入感受态，大肠杆菌则常经CaCl₂或电击制成人工感受态。",
+      "B": "错误（说法正确），感受态可通过低温CaCl₂、电击或营养饥饿等条件诱导出现。",
+      "C": "正确（原书标答，选项因原书印刷漏字不完整，见上方教材提示）。",
+      "D": "错误（说法正确），不同菌种自然或人工出现感受态的最佳生长期确有差异。",
+      "E": "错误（说法正确），不同菌种中能转入感受态的细胞比例差异很大。"
+    }
+  },
+  {
+    "id": "A25",
+    "type": "A",
+    "num": "25",
+    "q": "质粒是基因工程最常用的载体，它的主要特点是：①能自主复制 ②不能自主复制 ③结构很小 ④蛋白质 ⑤环状RNA ⑥环状DNA",
+    "options": {
+      "A": "①③⑤",
+      "B": "②④⑥",
+      "C": "①③⑥",
+      "D": "②③⑥",
+      "E": "①④⑤"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "质粒载体"
+    ],
+    "explanations": {
+      "A": "错误，质粒的化学本质是双链DNA，不是RNA（⑤错）。",
+      "B": "错误，质粒能自主复制（②错），且不是蛋白质（④错）。",
+      "C": "正确。质粒是细菌染色体外的独立小圆环：具备「①能自主复制（有复制起点ori）」、「③分子量很小便于操作」、「⑥共价闭合环状双链DNA」三大特点！",
+      "D": "错误，质粒必须能自主复制（②错）。",
+      "E": "错误，质粒既不是蛋白质（④错）也不是RNA（⑤错）。"
+    }
+  },
+  {
+    "id": "A26",
+    "type": "A",
+    "num": "26",
+    "q": "重组DNA技术的操作主要是在什么水平上进行的重组",
+    "options": {
+      "A": "细胞",
+      "B": "细胞器",
+      "C": "分子",
+      "D": "原子",
+      "E": "以上均不对"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "重组DNA技术"
+    ],
+    "explanations": {
+      "A": "错误，细胞水平操作属于细胞工程（如细胞融合、核移植）；重组DNA是「在分子水平上操作，在细胞水平上表达」。",
+      "B": "错误，不是细胞器水平的操作。",
+      "C": "正确。重组DNA技术是在试管中直接对DNA大分子进行酶切、连接和拼接，因此属于「分子水平」上的操作。",
+      "D": "错误，不是原子水平操作。",
+      "E": "错误，C项正确。"
+    }
+  },
+  {
+    "id": "A27",
+    "type": "A",
+    "num": "27",
+    "q": "下列属于基因载体所必须具有的条件是：①具有某些标志基因 ②环状的DNA分子 ③能够在宿主细胞内独立自主复制 ④具有多种单一限制性内切酶位点",
+    "options": {
+      "A": "①②",
+      "B": "①③④",
+      "C": "①③",
+      "D": "②④",
+      "E": "①②③④"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "基因载体的基本条件"
+    ],
+    "explanations": {
+      "A": "错误，基因载体不一定非得是环状DNA（例如λ噬菌体载体就是线状双链DNA！），所以②不是必须条件。",
+      "B": "正确！一个合格的基因工程载体必须具备：①选择标记基因（如抗药基因，方便筛选谁转进去了）、③复制起点（能在宿主细胞里独立自主复制）、④多种单一限制酶切位点（多克隆位点MCS，方便把外源基因切开插进去）。而②环状DNA不是必须的（λ噬菌体是线状的）！",
+      "C": "错误，漏掉了④（多种单一限制酶切位点/多克隆位点）。",
+      "D": "错误，②不是必须条件，且缺少①和③。",
+      "E": "错误，②不是必须条件（如噬菌体、YAC等可为线状DNA）。"
+    }
+  },
+  {
+    "id": "A28",
+    "type": "A",
+    "num": "28",
+    "q": "细菌“核质以外的遗传物质”是指",
+    "options": {
+      "A": "mRNA",
+      "B": "核糖体",
+      "C": "质粒",
+      "D": "异染颗粒",
+      "E": "性菌毛"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "质粒"
+    ],
+    "explanations": {
+      "A": "错误，mRNA是临时转录产物，不是独立自我复制的遗传物质。",
+      "B": "错误，核糖体是合成蛋白质的细胞器，由rRNA和蛋白质构成。",
+      "C": "正确。细菌除了主染色体（核质）外，胞质中独立存在的、能自主复制的小环状双链DNA就是「质粒」。",
+      "D": "错误，异染颗粒是细菌储存营养（如多聚磷酸盐）的颗粒。",
+      "E": "错误，性菌毛是蛋白质构成的管状结构（由F质粒编码），本身不是遗传物质。"
+    }
+  },
+  {
+    "id": "A29",
+    "type": "A",
+    "num": "29",
+    "q": "▲下列DNA中，一般不用作基因工程载体的是",
+    "options": {
+      "A": "大肠埃希菌染色体DNA",
+      "B": "酵母人工染色体",
+      "C": "质粒DNA",
+      "D": "噬菌体DNA",
+      "E": "腺病毒DNA"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "基因工程载体"
+    ],
+    "explanations": {
+      "A": "正确（一般不用作载体）。大肠埃希菌自身染色体DNA极其庞大（约4600 kb）、酶切位点极多且脆弱易断，根本无法提取纯化并在体外当「运载货车」使用！",
+      "B": "错误（常用载体），YAC是装载超大片段（1～2 Mb）的经典载体。",
+      "C": "错误（常用载体），质粒DNA是最常用的小分子载体。",
+      "D": "错误（常用载体），λ噬菌体和M13噬菌体是常用克隆载体。",
+      "E": "错误（常用载体），改造后的腺病毒是常用真核表达和基因治疗载体。"
+    }
+  },
+  {
+    "id": "A30",
+    "type": "A",
+    "num": "30",
+    "q": "重组DNA技术领域常用的质粒DNA是",
+    "options": {
+      "A": "病毒基因组DNA的一部分",
+      "B": "细菌染色体外的独立遗传单位",
+      "C": "细菌染色体DNA的一部分",
+      "D": "真核细胞染色体外的独立遗传单位",
+      "E": "真核细胞染色体DNA的一部分"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "质粒概念"
+    ],
+    "explanations": {
+      "A": "错误，质粒天然存在于细菌中，不属于病毒基因组。",
+      "B": "正确。质粒是「细菌染色体外的独立遗传单位」（共价闭环双链DNA，可自主复制）。",
+      "C": "错误，质粒独立于细菌染色体之外。",
+      "D": "错误，重组DNA最常用的质粒（如pBR322、pUC18）源于细菌而非真核细胞。",
+      "E": "错误，质粒不属于真核细胞染色体DNA。"
+    }
+  },
+  {
+    "id": "A31",
+    "type": "A",
+    "num": "31",
+    "q": "▲作为克隆载体的最基本条件是",
+    "options": {
+      "A": "DNA分子量较小",
+      "B": "环状双链DNA分子",
+      "C": "有自我复制功能",
+      "D": "有一定遗传标志",
+      "E": "带有抗生素抗性基因"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "克隆载体"
+    ],
+    "explanations": {
+      "A": "错误，分子量较小是优点，但不是“最基本”的功能前提（如BAC/YAC分子量就很大）。",
+      "B": "错误，克隆载体不一定都是环状（如λ噬菌体是线状的）。",
+      "C": "正确。「克隆」的本质就是把外源DNA放进宿主细胞里大量拷贝扩增；如果载体连「自我复制功能（复制起点ori）」都没有，插进去的基因一分裂就被稀释丢光了，因此有自我复制功能是最核心、最基本的条件！",
+      "D": "错误，遗传标志用于筛选，是在能自我复制扩增基础上的配套条件。",
+      "E": "错误，抗性基因只是常见筛选标记之一（也可以用营养缺陷互补等）。"
+    }
+  },
+  {
+    "id": "A32",
+    "type": "A",
+    "num": "32",
+    "q": "载体的无性繁殖主要依赖的是",
+    "options": {
+      "A": "卡那霉素抗性",
+      "B": "青霉素抗性",
+      "C": "自我复制能力",
+      "D": "自我表达能力",
+      "E": "自我转录能力"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "克隆载体",
+      "复制起点"
+    ],
+    "explanations": {
+      "A": "错误，卡那霉素抗性基因仅用于筛选含有载体的阳性菌。",
+      "B": "错误，青霉素（氨苄青霉素）抗性基因也只用于筛选。",
+      "C": "正确。载体携带复制起点（ori），借助宿主细胞DNA复制系统进行「自我复制」，从而实现外源DNA的无性繁殖（扩增）。",
+      "D": "错误，普通克隆载体不需要表达蛋白质也能大量无性繁殖。",
+      "E": "错误，DNA的无性繁殖靠DNA复制而非转录。"
+    }
+  },
+  {
+    "id": "A33",
+    "type": "A",
+    "num": "33",
+    "q": "下列哪种元件是真核表达载体所独有的",
+    "options": {
+      "A": "启动子",
+      "B": "多克隆位点",
+      "C": "筛选标志",
+      "D": "Poly(A)加尾信号",
+      "E": "转录终止信号"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "真核表达载体",
+      "原核与真核载体对比"
+    ],
+    "explanations": {
+      "A": "错误，原核和真核表达载体都需要启动子（只是启动子类型不同）。",
+      "B": "错误，多克隆位点（MCS）是原核和真核载体共有的插口。",
+      "C": "错误，两类载体都需要筛选标志（如抗药基因）。",
+      "D": "正确！真核生物成熟mRNA 3'端必须加上一串Poly(A)尾巴才能出核、保持稳定并被翻译，而原核细菌mRNA没有Poly(A)加尾过程，因此「Poly(A)加尾信号（AATAAA）」是真核表达载体独有的！",
+      "E": "错误，原核和真核表达载体都需要转录终止信号。"
+    }
+  },
+  {
+    "id": "A34",
+    "type": "A",
+    "num": "34",
+    "q": "下列哪种元件是原核表达载体上所独有的",
+    "options": {
+      "A": "抗性筛选基因",
+      "B": "启动子",
+      "C": "多克隆位点",
+      "D": "S-D序列",
+      "E": "终止子"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "原核表达载体",
+      "S-D序列"
+    ],
+    "explanations": {
+      "A": "错误，真核表达载体也含有抗性筛选基因（如Neoʳ/G418抗性，且穿梭质粒也带Ampʳ）。",
+      "B": "错误，原核和真核表达载体都有启动子。",
+      "C": "错误，多克隆位点两者共有。",
+      "D": "正确！S-D序列（Shine-Dalgarno序列，又称核糖体结合位点RBS，富含嘌呤AGGAGG）位于原核mRNA起始密码子AUG上游，专门供细菌16S rRNA识别结合以启动翻译；真核生物靠5'帽子和Kozak序列，没有S-D序列！",
+      "E": "错误，原核和真核表达载体都有转录终止子。"
+    }
+  },
+  {
+    "id": "A35",
+    "type": "A",
+    "num": "35",
+    "q": "常用的原核表达体系的是",
+    "options": {
+      "A": "酵母",
+      "B": "昆虫",
+      "C": "哺乳动物细胞",
+      "D": "大肠埃希菌",
+      "E": "真菌"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "原核表达体系"
+    ],
+    "explanations": {
+      "A": "错误，酵母是单细胞「真核」生物。",
+      "B": "错误，昆虫细胞属于真核表达体系。",
+      "C": "错误，哺乳动物细胞（如CHO、HEK293）属于高等真核表达体系。",
+      "D": "正确。大肠埃希菌（E. coli）生长极快、遗传背景透彻、成本极低，是最经典常用的原核表达体系。",
+      "E": "错误，真菌（包括酵母、霉菌等）属于真核生物。"
+    }
+  },
+  {
+    "id": "A36",
+    "type": "A",
+    "num": "36",
+    "q": "常用的真核表达体系是",
+    "options": {
+      "A": "支原体",
+      "B": "大肠埃希菌",
+      "C": "酵母",
+      "D": "噬菌体",
+      "E": "衣原体"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "真核表达体系"
+    ],
+    "explanations": {
+      "A": "错误，支原体是原核微生物，且不作常用表达体系。",
+      "B": "错误，大肠埃希菌是原核表达体系。",
+      "C": "正确。酵母（如酿酒酵母、毕赤酵母）是最简单高效的真核表达体系，既长得快又具备一定的真核折叠与糖基化修饰能力（重组乙肝疫苗就是用酵母生产的！）。",
+      "D": "错误，噬菌体是感染细菌的病毒（载体），不是细胞表达体系。",
+      "E": "错误，衣原体是专性胞内寄生原核微生物，不作表达体系。"
+    }
+  },
+  {
+    "id": "A37",
+    "type": "A",
+    "num": "37",
+    "q": "下列不属于获取目的DNA的方法是",
+    "options": {
+      "A": "化学合成法",
+      "B": "基因芯片",
+      "C": "基因组DNA文库",
+      "D": "cDNA文库",
+      "E": "PCR"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "获取目的DNA的方法"
+    ],
+    "explanations": {
+      "A": "错误（属于），序列已知且较短的DNA可直接用DNA合成仪化学合成。",
+      "B": "正确（本题选不属于）。基因芯片是高通量「检测分析」基因表达或突变的工具，不是用来提取、制备目的DNA片段的方法。",
+      "C": "错误（属于），可从基因组DNA文库中用探针筛选目的基因。",
+      "D": "错误（属于），可从cDNA文库中筛选目的基因编码序列。",
+      "E": "错误（属于），PCR/RT-PCR是目前获取已知序列目的DNA最快捷常用的方法。"
+    }
+  },
+  {
+    "id": "A38",
+    "type": "A",
+    "num": "38",
+    "q": "▲可获得目的DNA的方法是",
+    "options": {
+      "A": "质粒降解",
+      "B": "外切核酸酶水解",
+      "C": "核酸变性",
+      "D": "逆转录合成",
+      "E": "蛋白质降解"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "获取目的DNA的方法",
+      "逆转录"
+    ],
+    "explanations": {
+      "A": "错误，质粒降解会把DNA破坏掉，无法获取目的DNA。",
+      "B": "错误，外切核酸酶会把DNA逐个碱基水解掉。",
+      "C": "错误，核酸变性只是让双链解开为单链，不产生目的DNA。",
+      "D": "正确。以成熟mRNA为模板经「逆转录合成」cDNA（RT-PCR或建cDNA文库），是获取真核目的基因编码序列（不含内含子）的王牌方法。",
+      "E": "错误，蛋白质降解产生氨基酸/多肽，无法得到DNA。"
+    }
+  },
+  {
+    "id": "A39",
+    "type": "A",
+    "num": "39",
+    "q": "有关基因工程的叙述正确的是",
+    "options": {
+      "A": "限制性内切酶只在获得目的DNA时才用",
+      "B": "重组质粒的形成在细胞内完成",
+      "C": "质粒都可以作为运载体",
+      "D": "蛋白质的结构可为合成目的DNA提供资料",
+      "E": "以上均不对"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "基因工程基本概念"
+    ],
+    "explanations": {
+      "A": "错误，切开载体（质粒）以及后续酶切鉴定重组子时也必须用到限制性内切酶。",
+      "B": "错误，重组质粒的切割与连接是在「细胞外（试管中）」完成的，连好之后再转入细胞。",
+      "C": "错误，天然质粒往往太大或缺少多克隆位点与筛选标记，必须经过人工改造才能作为基因工程运载体。",
+      "D": "正确。已知目标蛋白质的氨基酸序列后，可以根据遗传密码表反推出对应的核苷酸序列，进而化学合成目的DNA（或设计简并引物/探针）！",
+      "E": "错误，D项叙述正确。"
+    }
+  },
+  {
+    "id": "A40",
+    "type": "A",
+    "num": "40",
+    "q": "经改造后常作为基因工程中载体的一组结构是",
+    "options": {
+      "A": "质粒、线粒体、噬菌体的DNA",
+      "B": "染色体、叶绿体、线粒体的DNA",
+      "C": "质粒、噬菌体、动植物病毒的DNA",
+      "D": "细菌、噬菌体、动植物病毒的DNA",
+      "E": "以上均不对"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "基因工程载体"
+    ],
+    "explanations": {
+      "A": "错误，线粒体DNA一般不用作常规基因工程载体。",
+      "B": "错误，天然染色体、叶绿体和线粒体DNA均非基因工程常用载体。",
+      "C": "正确。基因工程三大经典载体来源就是：细菌质粒、噬菌体（感染细菌的病毒）、以及动植物病毒（如腺病毒、AAV、慢病毒等）的DNA（或经改造的基因组）。",
+      "D": "错误，细菌主染色体DNA一般不作为载体。",
+      "E": "错误，C项完全正确。"
+    }
+  },
+  {
+    "id": "A41",
+    "type": "A",
+    "num": "41",
+    "q": "关于cDNA描述正确的是",
+    "options": {
+      "A": "同RNA互补的单链DNA",
+      "B": "同mRNA互补的双链DNA",
+      "C": "以mRNA为模板合成的cDNA",
+      "D": "以DNA为模板合成的双链DNA",
+      "E": "以上都不是"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "cDNA"
+    ],
+    "explanations": {
+      "A": "错误，cDNA通常经第二链合成变为双链形式用于克隆，且来源特指mRNA而非所有RNA。",
+      "B": "错误，表述不够准确（双链cDNA中一条链与mRNA互补，另一条链与mRNA同义）。",
+      "C": "正确（原书标答，参见A52题及A95题B项）。cDNA（complementary DNA，互补DNA）的核心定义就是「以mRNA为模板，在逆转录酶催化下合成的DNA」。",
+      "D": "错误，cDNA是以mRNA为模板逆转录合成的，不是以DNA为模板。",
+      "E": "错误，C项为原书标准表述。"
+    }
+  },
+  {
+    "id": "A42",
+    "type": "A",
+    "num": "42",
+    "q": "能催化聚合酶链（PCR）反应的酶是",
+    "options": {
+      "A": "T4-DNA连接酶",
+      "B": "限制性内切核酸酶",
+      "C": "末端转移酶",
+      "D": "Taq DNA聚合酶",
+      "E": "碱性磷酸酶"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "Taq DNA聚合酶",
+      "PCR"
+    ],
+    "explanations": {
+      "A": "错误，T4-DNA连接酶用于连接DNA片段。",
+      "B": "错误，限制性内切酶用于切割DNA。",
+      "C": "错误，末端转移酶用于在3'端加同聚物尾巴。",
+      "D": "正确。Taq DNA聚合酶提取自温泉耐热嗜水栖热菌，经得起PCR中95℃反复高温变性而不失活，是催化PCR扩增的核心酶。",
+      "E": "错误，碱性磷酸酶用于去除DNA 5'端磷酸基团防自连。"
+    }
+  },
+  {
+    "id": "A43",
+    "type": "A",
+    "num": "43",
+    "q": "▲下列选项中，符合Ⅱ型限制性内切核酸酶特点的是",
+    "options": {
+      "A": "识别的序列呈回文结构",
+      "B": "没有特异酶解位点",
+      "C": "同时有连接酶活性",
+      "D": "可切割细菌体内自身DNA",
+      "E": "识别位点之外切割DNA"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "Ⅱ型限制性内切核酸酶"
+    ],
+    "explanations": {
+      "A": "正确。绝大多数Ⅱ型限制性内切酶识别4～8 bp的回文对称序列并在其内部定点切割。",
+      "B": "错误，Ⅱ型限制酶具有高度专一的特异酶解位点。",
+      "C": "错误，限制酶只有切割活性，没有连接酶活性。",
+      "D": "错误，细菌自身DNA对应位点已被甲基化酶修饰保护，不会被自身限制酶切碎（这叫「限制-修饰系统」）。",
+      "E": "错误，在识别位点之外随机远处切割的是Ⅰ型限制酶。"
+    }
+  },
+  {
+    "id": "A44",
+    "type": "A",
+    "num": "44",
+    "q": "▲下列选项中，不属于重组DNA技术常用工具酶的是",
+    "options": {
+      "A": "拓扑异构酶",
+      "B": "DNA连接酶",
+      "C": "逆转录酶",
+      "D": "限制性内切核酸酶",
+      "E": "Taq DNA聚合酶"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "重组DNA工具酶"
+    ],
+    "explanations": {
+      "A": "正确（本题选不属于）。拓扑异构酶是细胞体内DNA复制/转录时解开超螺旋的酶，不是常规体外重组DNA操作的工具酶。",
+      "B": "错误（属于），DNA连接酶是分子胶水，连接载体与目的片段。",
+      "C": "错误（属于），逆转录酶用于从mRNA合成cDNA。",
+      "D": "错误（属于），限制性内切酶是分子剪刀。",
+      "E": "错误（属于），Taq DNA聚合酶用于PCR扩增获取目的DNA。"
+    }
+  },
+  {
+    "id": "A45",
+    "type": "A",
+    "num": "45",
+    "q": "▲能识别DNA特异性序列并在识别位点或其周围切割双链DNA的一类酶是",
+    "options": {
+      "A": "外切核酸酶",
+      "B": "内切核酸酶",
+      "C": "限制性外切核酸酶",
+      "D": "限制性内切核酸酶",
+      "E": "核酸末端转移酶"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "限制性内切核酸酶"
+    ],
+    "explanations": {
+      "A": "错误，外切核酸酶从末端逐个切除核苷酸。",
+      "B": "错误，普通内切核酸酶不识别特异性序列。",
+      "C": "错误，限制酶均为内切核酸酶，无此名称。",
+      "D": "正确。这正是名词解释中「限制性内切核酸酶」的完整原话定义。",
+      "E": "错误，末端转移酶是在3'-OH端添加脱氧核苷酸尾巴，不切割DNA。"
+    }
+  },
+  {
+    "id": "A46",
+    "type": "A",
+    "num": "46",
+    "q": "重组DNA技术操作过程可归纳为",
+    "options": {
+      "A": "分、切、接、转、筛",
+      "B": "接、分、转、切、筛",
+      "C": "切、接、转、分、筛",
+      "D": "转、分、接、切、筛",
+      "E": "以上均不对"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "重组DNA基本流程"
+    ],
+    "explanations": {
+      "A": "正确！超好背五字诀（加表达共六字「分、切、接、转、筛、表」）：①分（分离获取目的基因与载体）→②切（限制酶切割）→③接（DNA连接酶连接）→④转（转化/转染导入宿主细胞）→⑤筛（筛选鉴定阳性重组体）！",
+      "B": "错误，还没分离切割不能先连接。",
+      "C": "错误，应先分离获取目的DNA再切割。",
+      "D": "错误，导入宿主（转）应在连接之后。",
+      "E": "错误，A项顺序完全正确。"
+    }
+  },
+  {
+    "id": "A47",
+    "type": "A",
+    "num": "47",
+    "q": "限制性内切酶切割DNA后产生",
+    "options": {
+      "A": "5'-磷酸基和3'-羟基端",
+      "B": "3'-磷酸基和5'-羟基端",
+      "C": "5'-磷酸基和3'-磷酸基端",
+      "D": "5'-羟基和3'-羟基端",
+      "E": "以上都不是"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "限制性内切核酸酶"
+    ],
+    "explanations": {
+      "A": "正确。限制性内切酶水解DNA骨架上的3',5'-磷酸二酯键时，把磷酸留给5'端、把羟基留给3'端，即产生「5'-磷酸基（5'-P）」和「3'-羟基（3'-OH）」，恰好能被DNA连接酶直接重新接上！",
+      "B": "错误，3'-磷酸基和5'-羟基端无法被常规DNA连接酶直接连接。",
+      "C": "错误，不可能两头都是磷酸基。",
+      "D": "错误，若两头都是羟基则缺少连接酶必需的5'-磷酸。",
+      "E": "错误，A项正确。"
+    }
+  },
+  {
+    "id": "A48",
+    "type": "A",
+    "num": "48",
+    "q": "识别DNA链上不同序列但切割后产生相同黏端的限制性内切酶是",
+    "options": {
+      "A": "同切点酶",
+      "B": "同尾酶",
+      "C": "外切核酸酶",
+      "D": "异源同工酶",
+      "E": "DNA酶"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "同尾酶"
+    ],
+    "explanations": {
+      "A": "错误，同切点酶（同裂酶）是识别「相同」序列的酶。",
+      "B": "正确！顾名思义「同尾」= 切出来的「尾巴（黏性末端）」一模一样，但它们原本识别的序列不同（如BamHI识别G↓GATCC，BglII识别A↓GATCT，切出同样的GATC黏性尾巴，可以互相连接，但连完后原来的两个酶都认不出来切不开了！）。",
+      "C": "错误，外切核酸酶从末端降解DNA。",
+      "D": "错误，这不是限制性内切酶的分类名称。",
+      "E": "错误，DNA酶（DNase）非特异性降解DNA。"
+    }
+  },
+  {
+    "id": "A49",
+    "type": "A",
+    "num": "49",
+    "q": "▲在重组DNA技术中催化目的DNA和载体连接形成重组DNA分子的酶是",
+    "options": {
+      "A": "DNA聚合酶",
+      "B": "解链酶",
+      "C": "DNA连接酶",
+      "D": "拓扑异构酶",
+      "E": "内切核酸酶"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "DNA连接酶"
+    ],
+    "explanations": {
+      "A": "错误，DNA聚合酶负责以模板延伸合成新DNA链，不能把两条独立双链DNA缝合起来。",
+      "B": "错误，解链酶负责解开双链DNA的氢键。",
+      "C": "正确。DNA连接酶（如T4 DNA连接酶）催化相邻3'-OH和5'-P形成磷酸二酯键，把目的DNA和载体共价连接成重组DNA分子。",
+      "D": "错误，拓扑异构酶调节DNA超螺旋。",
+      "E": "错误，内切核酸酶负责切割DNA，与连接相反。"
+    }
+  },
+  {
+    "id": "A50",
+    "type": "A",
+    "num": "50",
+    "q": "下列哪种酶作用时需要引物",
+    "options": {
+      "A": "限制酶",
+      "B": "末端转移酶",
+      "C": "逆转录酶",
+      "D": "DNA连接酶",
+      "E": "解链酶"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "逆转录酶",
+      "工具酶"
+    ],
+    "explanations": {
+      "A": "错误，限制酶直接识别切割双链DNA，不需要引物。",
+      "B": "错误，末端转移酶可以直接在任意DNA的3'-OH端无模板加尾，不需要引物。",
+      "C": "正确。逆转录酶本质上是一种DNA聚合酶（RNA指导的DNA聚合酶），所有DNA聚合酶都不能从零开始合成新链，必须依赖引物（如oligo-dT或随机引物）提供的游离3'-OH才能延伸！",
+      "D": "错误，DNA连接酶直接缝合断口，不需要引物。",
+      "E": "错误，解链酶解开双链不需要引物。"
+    }
+  },
+  {
+    "id": "A51",
+    "type": "A",
+    "num": "51",
+    "q": "与DNA聚合酶Ⅰ相比，Klenow酶没有",
+    "options": {
+      "A": "3'→5'外切酶活性",
+      "B": "5'→3'聚合酶活性",
+      "C": "5'→3'外切酶活性",
+      "D": "5'→3'合成酶活性",
+      "E": "转移酶活性"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "Klenow片段",
+      "工具酶"
+    ],
+    "explanations": {
+      "A": "错误，Klenow酶保留了3'→5'外切酶活性（用于校对和削平3'突出端）。",
+      "B": "错误，Klenow酶保留了5'→3'聚合酶活性（用于补平5'突出端和标记探针）。",
+      "C": "正确。大肠杆菌DNA聚合酶Ⅰ用蛋白酶切掉小片段后剩下的大片段就是「Klenow酶」：它专门去掉了容易把前面新合成的链给啃坏的「5'→3'外切酶活性」，保留了聚合和3'→5'校对活性！",
+      "D": "错误，5'→3'合成（聚合）酶活性是Klenow酶的核心保留功能。",
+      "E": "错误，DNA聚合酶Ⅰ本身就不以转移酶活性为主。"
+    }
+  },
+  {
+    "id": "A52",
+    "type": "A",
+    "num": "52",
+    "q": "关于cDNA的正确提法是",
+    "options": {
+      "A": "编码链DNA",
+      "B": "模板链DNA",
+      "C": "以mRNA为模板合成的cDNA",
+      "D": "以DNA为模板合成的双链DNA",
+      "E": "以上都不是"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "cDNA"
+    ],
+    "explanations": {
+      "A": "错误，编码链DNA指基因组双链中与mRNA同义的那条链，不是cDNA定义。",
+      "B": "错误，模板链DNA指转录时作为模板的基因组DNA链。",
+      "C": "正确。cDNA即互补DNA，是以成熟mRNA为模板经逆转录酶催化合成的DNA（同A41题）。",
+      "D": "错误，以DNA为模板合成DNA属于DNA复制，不是cDNA。",
+      "E": "错误，C项正确。"
+    }
+  },
+  {
+    "id": "A53",
+    "type": "A",
+    "num": "53",
+    "q": "分子克隆中的“克隆”指的是",
+    "options": {
+      "A": "制备单克隆抗体",
+      "B": "制备多克隆抗体",
+      "C": "有性繁殖DNA",
+      "D": "无性繁殖DNA",
+      "E": "构建重组DNA分子"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "克隆概念"
+    ],
+    "explanations": {
+      "A": "错误，单克隆抗体属于细胞克隆（杂交瘤技术），不是分子克隆定义。",
+      "B": "错误，多克隆抗体是由多种B细胞克隆产生的抗体混合物。",
+      "C": "错误，DNA复制扩增不涉及有性生殖减数分裂。",
+      "D": "正确。克隆（clone）本意就是由同一始祖无性繁殖出的完全相同拷贝集合；分子克隆就是将单一目的DNA分子插进载体导入细菌，随细菌分裂实现「无性繁殖DNA」，得到亿万份一模一样的拷贝。",
+      "E": "错误，构建重组DNA只是分子克隆的前期步骤，核心含义是无性繁殖扩增同一DNA。"
+    }
+  },
+  {
+    "id": "A54",
+    "type": "A",
+    "num": "54",
+    "q": "某限制性内切酶按 GGG↓CGCCC 方式切割，产生的末端突出部分含",
+    "options": {
+      "A": "1个核苷酸",
+      "B": "2个核苷酸",
+      "C": "3个核苷酸",
+      "D": "4个核苷酸",
+      "E": "5个核苷酸"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "限制性酶切",
+      "黏性末端计算"
+    ],
+    "explanations": {
+      "A": "错误，切点距对称轴有1个碱基，双链错开共2个碱基。",
+      "B": "正确！手把手画双链你就秒懂：上链 5'-GGG↓CGCCC-3'，下链 3'-CCCGC↑GGG-5'（因为回文对称，下链同样在GGG和CGCCC之间切开），上下两个切口之间正好夹着「CG」共 2 个突出核苷酸！",
+      "C": "错误，突出部分只有CG共2个核苷酸，不是3个。",
+      "D": "错误，切口间距离为2个核苷酸，不是4个。",
+      "E": "错误，突出部分为2个核苷酸。"
+    }
+  },
+  {
+    "id": "A55",
+    "type": "A",
+    "num": "55",
+    "q": "某限制性内切酶切割5'-G↓AATTC-3'序列后产生",
+    "options": {
+      "A": "5'突出端",
+      "B": "3'突出端",
+      "C": "5'及3'突出端",
+      "D": "5'或3'突出端",
+      "E": "平端"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "EcoRI",
+      "黏性末端"
+    ],
+    "explanations": {
+      "A": "正确！看切口方向：上链 5'-G↓AATTC-3' 切点靠左侧（5'端），切开后右半段留出一条 5'-AATT 悬空的单链尾巴，这就是「5'突出端」（该酶正是经典的EcoRI）。",
+      "B": "错误，切点偏右侧（3'端，如CTGCA↓G）才产生3'突出端。",
+      "C": "错误，同一种限制酶切一次只会产生同一类型的突出端，不会同时有5'和3'突出。",
+      "D": "错误，序列和切点已明确固定，确定产生5'突出端。",
+      "E": "错误，切点不在正中间（GAA|TTC才是平端），因此不是平端。"
+    }
+  },
+  {
+    "id": "A56",
+    "type": "A",
+    "num": "56",
+    "q": "可用于筛选重组体的方法是：①抗药性标志筛选 ②酵母杂交法 ③分子杂交法 ④RNAi ⑤免疫学方法 ⑥标志补救法",
+    "options": {
+      "A": "①②④⑤⑥",
+      "B": "①③④⑤⑥",
+      "C": "①②③⑤⑥",
+      "D": "①③⑤⑥",
+      "E": "①②③④⑤⑥"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "重组体筛选方法"
+    ],
+    "explanations": {
+      "A": "错误，②酵母杂交法是研究蛋白/DNA互作的，④RNAi是沉默基因表达的，两者都不是常规基因工程重组体筛选法。",
+      "B": "错误，包含④RNAi（错误项）。",
+      "C": "错误，包含②酵母杂交法（错误项）。",
+      "D": "正确！重组体筛选四大经典法宝：遗传学筛选（①抗药性标志筛选、⑥标志补救如蓝白斑筛选）+ 分子生物学筛选（③核酸分子杂交、PCR/酶切）+ ⑤免疫学方法（用抗体测表达产物）。",
+      "E": "错误，②和④不属于重组体筛选方法。"
+    }
+  },
+  {
+    "id": "A57",
+    "type": "A",
+    "num": "57",
+    "q": "下列叙述中错误的是",
+    "options": {
+      "A": "同源重组是最基本的DNA重组方式",
+      "B": "细菌中可以通过接合、转化、转导和细胞融合等方式进行基因转移",
+      "C": "两个DNA序列的特异位点间可在整合酶的催化下发生整合",
+      "D": "只有转座子介导的基因移位或重排才称为转座",
+      "E": "自然界DNA重组和基因转移现象是经常发生的"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "DNA重组",
+      "转座"
+    ],
+    "explanations": {
+      "A": "错误（叙述正确），同源重组又称基本重组，是最基本的DNA重组方式。",
+      "B": "错误（叙述正确），这四种均为细菌基因转移的方式。",
+      "C": "错误（叙述正确），这是位点特异性重组的典型过程。",
+      "D": "正确（本题选错误）。除了经典转座子（Tn），插入序列（IS）、反转录转座子（如LINE、Alu）及某些噬菌体（如Mu噬菌体）也能介导DNA片段的转座移位，因此说“只有转座子才称为转座”过于绝对。",
+      "E": "错误（叙述正确），减数分裂互换、免疫球蛋白重排、细菌耐药质粒传播等都是自然界高频发生的DNA重组与基因转移。"
+    }
+  },
+  {
+    "id": "A58",
+    "type": "A",
+    "num": "58",
+    "q": "cDNA文库包括该种生物的",
+    "options": {
+      "A": "某些蛋白质的结构基因",
+      "B": "所有蛋白质的结构基因",
+      "C": "所有结构基因",
+      "D": "内含子和调控区",
+      "E": "以上全包括"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "cDNA文库"
+    ],
+    "explanations": {
+      "A": "正确！cDNA文库是用某一种特定组织/细胞在某一特定时期提取的mRNA建的，而任何一种细胞都只打开了全基因组中一部分基因来表达蛋白质，所以cDNA文库只包含该生物「某些蛋白质的结构基因（编码区）」。",
+      "B": "错误，单一组织细胞不会同时表达该生物的所有蛋白质（例如肝细胞不表达血红蛋白）。",
+      "C": "错误，既不包含未表达基因，也不包含rRNA/tRNA等无Poly(A)尾基因。",
+      "D": "错误，cDNA来自成熟mRNA，完全不含内含子和启动子等调控区。",
+      "E": "错误，B、C、D均错。"
+    }
+  },
+  {
+    "id": "A59",
+    "type": "A",
+    "num": "59",
+    "q": "cDNA文库包含",
+    "options": {
+      "A": "一个生物的全部遗传信息",
+      "B": "一个组织或细胞的全部遗传信息",
+      "C": "一个生物的全部RNA信息",
+      "D": "一个组织或细胞的全部RNA信息",
+      "E": "一个生物体组织或细胞所表达的mRNA信息"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "cDNA文库"
+    ],
+    "explanations": {
+      "A": "错误，这是基因组DNA文库包含的内容。",
+      "B": "错误，cDNA不含内含子、启动子和沉默基因，不是全部遗传信息。",
+      "C": "错误，不同组织表达的RNA不同，且cDNA不包含rRNA和tRNA。",
+      "D": "错误，细胞总RNA绝大部分是rRNA和tRNA，建cDNA文库只逆转录带Poly(A)尾的mRNA。",
+      "E": "正确。cDNA文库准确反映的是「某一特定组织或细胞在取材时所表达的mRNA信息」。"
+    }
+  },
+  {
+    "id": "A60",
+    "type": "A",
+    "num": "60",
+    "q": "就分子结构而论，质粒是",
+    "options": {
+      "A": "环状双链DNA分子",
+      "B": "环状单链DNA分子",
+      "C": "环状单链RNA分子",
+      "D": "线状双链DNA分子",
+      "E": "线状单链DNA分子"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "质粒结构"
+    ],
+    "explanations": {
+      "A": "正确。质粒的标准分子结构是「共价闭合环状双链DNA分子」（cccDNA）。",
+      "B": "错误，质粒是双链的，不是单链的（M13噬菌体包装态才是环状单链DNA）。",
+      "C": "错误，质粒是DNA，不是RNA。",
+      "D": "错误，质粒是闭合环状的，不是线状的。",
+      "E": "错误，既不是线状也不是单链。"
+    }
+  },
+  {
+    "id": "A61",
+    "type": "A",
+    "num": "61",
+    "q": "★现在医学科学工作者通过获得大量特异DNA，结合适当的分析技术即可鉴定基因缺陷。目前临床或研究室获得大量特异DNA片段最流行的方法是",
+    "options": {
+      "A": "化学合成",
+      "B": "DNA合成仪合成",
+      "C": "从外周血细胞大量制备",
+      "D": "基因克隆",
+      "E": "聚合酶链反应（PCR）"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "PCR",
+      "获取目的DNA"
+    ],
+    "explanations": {
+      "A": "错误，化学合成只适合很短的寡核苷酸（几十bp），且不能直接从患者样本获取待检基因。",
+      "B": "错误，DNA合成仪本质就是化学合成，无法用来扩增患者体内的基因样本。",
+      "C": "错误，外周血抽出来的是整套人类基因组DNA，单一目的基因含量微乎其微。",
+      "D": "错误，传统基因克隆周期长、步骤繁琐，在临床快速检测中已被PCR取代。",
+      "E": "正确。PCR只需几小时就能把微量临床样本中的特定DNA片段扩增数百万倍，是目前最流行、快捷的方法！"
+    }
+  },
+  {
+    "id": "A62",
+    "type": "A",
+    "num": "62",
+    "q": "在已知序列信息的情况下，获取目的DNA（1500bp）的最方便方法是",
+    "options": {
+      "A": "PCR反应",
+      "B": "化学合成法",
+      "C": "cDNA文库法",
+      "D": "机械破碎法",
+      "E": "基因组文库法"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "获取目的DNA",
+      "PCR"
+    ],
+    "explanations": {
+      "A": "正确。序列已知且长度1500 bp（正好是PCR最拿手的长度范围），只需设计一对上下游引物做一次PCR，两小时就能轻松拿到大量高纯度目的DNA！",
+      "B": "错误，直接化学合成1500 bp长链错误率高且价格较贵，不如PCR方便便宜。",
+      "C": "错误，建库筛选耗时费力，适合序列未知的基因。",
+      "D": "错误，机械破碎是随机打断DNA，无法特异获取目的片段。",
+      "E": "错误，从基因组文库筛选既耗时又可能带入大量内含子。"
+    }
+  },
+  {
+    "id": "A63",
+    "type": "A",
+    "num": "63",
+    "q": "基因工程中对目的DNA的获取，最不常用的方法是",
+    "options": {
+      "A": "化学合成",
+      "B": "cDNA文库",
+      "C": "基因组DNA文库",
+      "D": "聚合酶链式反应（PCR）",
+      "E": "从真核基因染色体直接分离"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "获取目的DNA"
+    ],
+    "explanations": {
+      "A": "错误（常用），常用于短肽基因或密码子优化基因合成。",
+      "B": "错误（常用），获取真核无内含子编码序列的经典方法。",
+      "C": "错误（常用），研究基因启动子、内含子等完整结构时常用。",
+      "D": "错误（最常用），目前实验室最主流的方法。",
+      "E": "正确（最不常用）。真核染色体DNA极其庞大（人类约30亿bp），某一个基因只占百万分之一，直接从染色体里“抠”出单个基因几乎如同大海捞针，最不常用！"
+    }
+  },
+  {
+    "id": "A64",
+    "type": "A",
+    "num": "64",
+    "q": "构建cDNA文库时，首先需分离细胞的",
+    "options": {
+      "A": "染色体DNA",
+      "B": "总mRNA",
+      "C": "线粒体DNA",
+      "D": "叶绿体DNA",
+      "E": "质粒DNA"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "cDNA文库"
+    ],
+    "explanations": {
+      "A": "错误，分离染色体DNA是用来构建「基因组DNA文库」的。",
+      "B": "正确。cDNA是以mRNA为模板逆转录而来的，所以建cDNA文库第一步必须先提取纯化细胞的总mRNA。",
+      "C": "错误，线粒体DNA不用于构建常规细胞cDNA文库。",
+      "D": "错误，叶绿体DNA仅存在于植物细胞器中。",
+      "E": "错误，质粒DNA是克隆载体，不是cDNA文库的起始模板。"
+    }
+  },
+  {
+    "id": "A65",
+    "type": "A",
+    "num": "65",
+    "q": "构建核基因组DNA文库时，首先需分离细胞的",
+    "options": {
+      "A": "染色体DNA",
+      "B": "线粒体DNA",
+      "C": "总mRNA",
+      "D": "总tRNA",
+      "E": "总rRNA"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "基因组DNA文库"
+    ],
+    "explanations": {
+      "A": "正确。核基因组DNA就储存在细胞核的染色体中，因此构建核基因组DNA文库第一步是提取细胞核「染色体DNA」。",
+      "B": "错误，线粒体DNA位于细胞质线粒体中，不属于核基因组。",
+      "C": "错误，提取总mRNA用于构建cDNA文库。",
+      "D": "错误，tRNA不用于构建基因组文库。",
+      "E": "错误，rRNA不用于构建基因组文库。"
+    }
+  },
+  {
+    "id": "A66",
+    "type": "A",
+    "num": "66",
+    "q": "下列叙述中正确的是",
+    "options": {
+      "A": "克隆不同的目的DNA时，载体选择和改建方法是相同的",
+      "B": "只有同一限制酶切点才能进行连接",
+      "C": "不同限制酶切位点也可进行连接",
+      "D": "平末端不能进行连接",
+      "E": "人工接头不能进行连接"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "DNA连接方式"
+    ],
+    "explanations": {
+      "A": "错误，不同长度和用途（克隆/原核表达/真核表达）的目的DNA需要选择不同的载体。",
+      "B": "错误，同尾酶（不同酶切出相同黏端）、平端连接、补平/加接头连接都能把不同酶切位点连起来。",
+      "C": "正确。例如一对「同尾酶」（如BamHI和BglII）虽然识别和切割不同位点，但产生相同的黏性末端，可直接连接；此外平端限制酶切出的不同位点也可直接平端连接！",
+      "D": "错误，T4 DNA连接酶可以催化平末端连接（只是效率比黏性末端低一些）。",
+      "E": "错误，人工接头（linker/adapter）正是专门用来给平端加上黏性末端以方便连接的。"
+    }
+  },
+  {
+    "id": "A67",
+    "type": "A",
+    "num": "67",
+    "q": "下列不能产生相同黏性末端的是",
+    "options": {
+      "A": "同尾酶酶切",
+      "B": "同切点酶（BamHⅠ和BstⅠ）酶切",
+      "C": "同一限制性内切酶酶切",
+      "D": "限制性内切酶（SmaⅠ）在识别序列对称轴上切割DNA",
+      "E": "同聚物加尾"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "黏性末端与平末端"
+    ],
+    "explanations": {
+      "A": "错误（可以），同尾酶的定义就是切出相同黏性末端。",
+      "B": "错误（可以），同切点酶识别并切割同一位点，自然产生相同黏性末端。",
+      "C": "错误（可以），同一种酶切出的黏性末端完全相同。",
+      "D": "正确（本题选不能）。沿识别序列「对称轴正中间」切割（如SmaⅠ切 CCC↓GGG）产生的是齐刷刷的「平末端」，根本没有突出的黏性末端！",
+      "E": "错误（可以），同聚物加尾（如载体加polyG、目的DNA加polyC）人为制造出互补的黏性末端。"
+    }
+  },
+  {
+    "id": "A68",
+    "type": "A",
+    "num": "68",
+    "q": "关于蓝白斑筛选，错误的是",
+    "options": {
+      "A": "属于标志补救的一种",
+      "B": "又称α-互补",
+      "C": "含有重组体的是蓝色菌落",
+      "D": "在lacZ基因内插入外源基因",
+      "E": "是一种有效的筛选阳性重组体的方法"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "蓝白斑筛选",
+      "α-互补"
+    ],
+    "explanations": {
+      "A": "错误（叙述正确），蓝白斑筛选通过质粒提供α肽补救宿主菌缺失的β-半乳糖苷酶活性，属于标志补救筛选。",
+      "B": "错误（叙述正确），α肽与ω肽互补恢复酶活，故称α-互补。",
+      "C": "正确（本题选错误）！记住「空蓝重白」：空质粒的lacZ基因完好，能产生β-半乳糖苷酶把X-gal变成「蓝色」；而插进外源基因的重组体把lacZ基因给「插坏了」，没法变蓝，所以含有重组体的是「白色菌落」！",
+      "D": "错误（叙述正确），多克隆位点就设在lacZ的α肽编码区内，外源基因插进去就会破坏它。",
+      "E": "错误（叙述正确），肉眼挑白斑就能快速筛选出阳性重组菌。"
+    }
+  },
+  {
+    "id": "A69",
+    "type": "A",
+    "num": "69",
+    "q": "应用α-互补筛选重组体时，含有外源基因的重组体菌落颜色应为",
+    "options": {
+      "A": "紫色",
+      "B": "蓝色",
+      "C": "白色",
+      "D": "无色",
+      "E": "以上都不是"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "蓝白斑筛选"
+    ],
+    "explanations": {
+      "A": "错误，蓝白斑筛选只呈现蓝色和白色菌落，没有紫色。",
+      "B": "错误，蓝色菌落代表空质粒（没插进去外源基因，lacZ完好）。",
+      "C": "正确！口诀「空蓝重白」：外源基因插入破坏了lacZ α片段，无法分解X-gal显蓝，因此阳性重组体长出「白色」菌落。",
+      "D": "错误，菌体本身呈乳白色，称为白色菌落而非无色。",
+      "E": "错误，C项正确。"
+    }
+  },
+  {
+    "id": "A70",
+    "type": "A",
+    "num": "70",
+    "q": "α-互补筛选法属于",
+    "options": {
+      "A": "抗药性标志筛选",
+      "B": "酶联免疫筛选",
+      "C": "标志补救筛选",
+      "D": "原位杂交筛选",
+      "E": "免疫化学筛选"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "蓝白斑筛选",
+      "标志补救"
+    ],
+    "explanations": {
+      "A": "错误，抗药性筛选靠氨苄青霉素、四环素等抗生素杀灭无抗性菌。",
+      "B": "错误，酶联免疫筛选（ELISA）依赖特异性抗体。",
+      "C": "正确。宿主菌本身lacZ基因缺失了α片段（酶没活性），靠质粒带来的α片段「补救」恢复酶活，因此属于「标志补救筛选」。",
+      "D": "错误，原位杂交筛选使用放射性或荧光标记的核酸探针。",
+      "E": "错误，免疫化学筛选依赖抗原-抗体反应。"
+    }
+  },
+  {
+    "id": "A71",
+    "type": "A",
+    "num": "71",
+    "q": "★关于重组DNA技术的叙述错误的是",
+    "options": {
+      "A": "质粒、噬菌体可作为载体",
+      "B": "限制性内切酶是主要工具酶之一",
+      "C": "重组DNA由载体DNA和目的DNA组成",
+      "D": "重组DNA分子经转化或转染可进入宿主细胞",
+      "E": "进入细胞内的重组DNA均可表达目标蛋白"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "重组DNA技术",
+      "表达载体"
+    ],
+    "explanations": {
+      "A": "错误（叙述正确），质粒和噬菌体是最经典常用的载体。",
+      "B": "错误（叙述正确），限制性内切酶和DNA连接酶是最核心工具酶。",
+      "C": "错误（叙述正确），重组DNA = 载体DNA + 外源目的DNA。",
+      "D": "错误（叙述正确），导入细菌叫转化，导入真核细胞常叫转染。",
+      "E": "正确（本题选错误）。能不能表达出蛋白质，取决于用的是不是「表达载体」（有没有配套的启动子、S-D序列/Kozak序列、终止子），而且插进去的方向、读码框还得对！普通克隆载体只负责扩增DNA，不表达蛋白质。"
+    }
+  },
+  {
+    "id": "A72",
+    "type": "A",
+    "num": "72",
+    "q": "基因工程的表达系统包括",
+    "options": {
+      "A": "细菌和细胞系统",
+      "B": "细菌和酵母细胞",
+      "C": "酵母和细胞系统",
+      "D": "原核和真核系统",
+      "E": "细菌和病毒系统"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "基因工程表达系统"
+    ],
+    "explanations": {
+      "A": "错误，细菌本身也是细胞，分类不规范。",
+      "B": "错误，遗漏了昆虫细胞、哺乳动物细胞、植物细胞等真核系统。",
+      "C": "错误，遗漏了大肠杆菌等原核表达系统。",
+      "D": "正确。按宿主细胞类型，基因工程表达系统总体分为「原核表达系统」（如大肠埃希菌）和「真核表达系统」（酵母、昆虫、哺乳动物、植物细胞）两大类。",
+      "E": "错误，病毒是载体而不是独立表达蛋白质的细胞系统。"
+    }
+  },
+  {
+    "id": "A73",
+    "type": "A",
+    "num": "73",
+    "q": "E. coli表达体系在实际应用中存在哪些不足之处：①不宜表达真核基因组DNA ②很难表达大量的可溶性蛋白 ③表达的真核蛋白质不能形成适当的折叠或进行糖基化修饰 ④表达的蛋白质常形成不溶性的包涵体",
+    "options": {
+      "A": "①③④",
+      "B": "②③④",
+      "C": "①②④",
+      "D": "①②③",
+      "E": "①②③④"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "大肠埃希菌表达体系",
+      "包涵体"
+    ],
+    "explanations": {
+      "A": "错误，遗漏了②（高表达外源真核蛋白时往往聚集成不溶性包涵体，较难获得大量可溶性活性蛋白）。",
+      "B": "错误，遗漏了①（细菌没有剪接体，切不掉真核基因组DNA里的内含子）。",
+      "C": "错误，遗漏了③（细菌没有内质网和高尔基体，无法完成复杂二硫键折叠和糖基化修饰）。",
+      "D": "错误，遗漏了④（极易形成不溶无活性的包涵体，需变性复性）。",
+      "E": "正确。①②③④全都是大肠杆菌原核表达体系表达真核蛋白时的经典痛点！"
+    }
+  },
+  {
+    "id": "A74",
+    "type": "A",
+    "num": "74",
+    "q": "关于表达载体描述错误的是",
+    "options": {
+      "A": "根据表达所用的宿主细胞可分为原核表达载体和真核表达载体",
+      "B": "是一类用于在宿主细胞中只进行复制扩增的载体",
+      "C": "表达载体一般兼具克隆和表达的两种功能",
+      "D": "对不同的表达系统，需要构建不同的表达载体",
+      "E": "外源DNA片段要获得其编码的蛋白质产物可借助表达载体"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "表达载体与克隆载体"
+    ],
+    "textbookNote": "原书参考答案印为 C，但明显存在印刷错误！选项 B「只进行复制扩增的载体」是「克隆载体」的定义（并非表达载体），而表达载体自带复制起点和多克隆位点，确实兼具克隆和表达两种功能（C 正确、B 错误）。本题暂保留原书标答 C，复习请务必理解 B 才是错误项！",
+    "explanations": {
+      "A": "错误（描述正确），表达载体分为原核表达载体和真核表达载体两大类。",
+      "B": "实际错误项：「只进行复制扩增」的是克隆载体，表达载体的核心目的是转录翻译出蛋白质！",
+      "C": "原书印刷标答（疑将 B 误印为 C，见上方教材提示）。表达载体同时含有复制起点、MCS、筛选标记和启动子等，一般兼具克隆与表达功能。",
+      "D": "错误（描述正确），原核和真核的启动子、翻译信号不同，必须配套各自专用的表达载体。",
+      "E": "错误（描述正确），要让外源DNA合成蛋白质必须借助表达载体。"
+    }
+  },
+  {
+    "id": "A75",
+    "type": "A",
+    "num": "75",
+    "q": "重组DNA技术与医学实践相结合，包含的领域及内容是",
+    "options": {
+      "A": "疾病基因的发现与克隆",
+      "B": "生物制药",
+      "C": "基因治疗",
+      "D": "基因诊断",
+      "E": "以上均正确"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "基因工程医学应用"
+    ],
+    "explanations": {
+      "A": "片面，定位克隆致病基因是重要应用之一。",
+      "B": "片面，生产重组胰岛素、干扰素、单抗、疫苗等生物制药是支柱应用。",
+      "C": "片面，将正常基因导入患者靶细胞治疗疾病是前沿应用。",
+      "D": "片面，基因诊断是临床广泛应用的分子检验手段。",
+      "E": "正确。A、B、C、D全部属于重组DNA技术在医学实践中的核心领域。"
+    }
+  },
+  {
+    "id": "A76",
+    "type": "A",
+    "num": "76",
+    "q": "将质粒DNA导入细菌并引起细菌遗传变化，称为",
+    "options": {
+      "A": "转化",
+      "B": "转导",
+      "C": "转染",
+      "D": "感染",
+      "E": "传染"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "转化与转染区分"
+    ],
+    "explanations": {
+      "A": "正确！一句话区分三大词：质粒进「细菌」叫「转化」（transformation）；质粒进「真核细胞」叫「转染」（transfection）；病毒/噬菌体送DNA进细胞叫「感染/转导」！",
+      "B": "错误，转导是由噬菌体或病毒介导的基因转移。",
+      "C": "错误，转染是指将外源DNA导入「真核细胞」。",
+      "D": "错误，感染指噬菌体或病毒侵入宿主细胞。",
+      "E": "错误，传染是流行病学概念，非分子生物学操作术语。"
+    }
+  },
+  {
+    "id": "A77",
+    "type": "A",
+    "num": "77",
+    "q": "在基因工程操作中，转染是指",
+    "options": {
+      "A": "把重组质粒导入宿主细胞",
+      "B": "把DNA重组体导入真核细胞",
+      "C": "把DNA重组体导入原核细胞",
+      "D": "把外源DNA导入宿主细胞",
+      "E": "把重组的噬菌体或病毒导入原核细胞"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "转化与转染区分"
+    ],
+    "explanations": {
+      "A": "错误，导入原核宿主细菌称为转化，导入真核细胞才称为转染。",
+      "B": "正确。在基因工程中，通过脂质体、磷酸钙或电穿孔等方法将重组DNA导入「真核细胞」（如哺乳动物细胞）称为「转染」（transfection）。",
+      "C": "错误，把DNA重组体导入原核细胞（细菌）称为「转化」。",
+      "D": "错误，未区分原核和真核宿主，不如B准确。",
+      "E": "错误，噬菌体导入原核细菌称为感染或转导。"
+    }
+  },
+  {
+    "id": "A78",
+    "type": "A",
+    "num": "78",
+    "q": "人源蛋白质最适宜在哪类表达体系统中表达",
+    "options": {
+      "A": "E. coli表达体系",
+      "B": "酵母表达体系",
+      "C": "原核表达体系",
+      "D": "哺乳动物细胞表达体系",
+      "E": "昆虫表达体系"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "真核表达体系",
+      "哺乳动物细胞"
+    ],
+    "explanations": {
+      "A": "错误，大肠杆菌缺乏真核糖基化修饰和复杂折叠机制，容易形成无活性包涵体。",
+      "B": "错误，酵母的糖基化修饰模式（高甘露糖型）与人体仍有差异，可能引起免疫原性。",
+      "C": "错误，原核体系无法完成人类蛋白所需的内质网/高尔基体复杂修饰。",
+      "D": "正确。人本身就是哺乳动物！用「哺乳动物细胞表达体系」（如CHO细胞、HEK293细胞）表达人源蛋白质，其折叠、二硫键形成、糖基化等翻译后修饰最接近人体天然状态，生物活性最高！",
+      "E": "错误，昆虫细胞的糖基化修饰虽优于细菌，但仍不如哺乳动物细胞接近人体。"
+    }
+  },
+  {
+    "id": "A79",
+    "type": "A",
+    "num": "79",
+    "q": "下列关于基因文库的叙述中，正确的是",
+    "options": {
+      "A": "基因文库实际上是包含了某一生物体或生物组织样本的基因序列的克隆群体",
+      "B": "基因文库是指包含了某一生物体全部基因序列的单一克隆",
+      "C": "基因文库就是基因组文库，是某一生物体所有cDNA序列的克隆群体",
+      "D": "基因文库是某一生物体或生物组织样本的所有基因形成的数据库",
+      "E": "以上均正确"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "基因文库"
+    ],
+    "explanations": {
+      "A": "正确。基因文库（包括基因组DNA文库和cDNA文库）就是把某生物或组织切碎/逆转录的DNA片段分别塞进载体保存下来的「一大群重组克隆（克隆群体）」。",
+      "B": "错误，一个载体装不下整个基因组，文库是成千上万个不同克隆组成的「群体」，不是单一克隆。",
+      "C": "错误，基因文库分为基因组文库和cDNA文库两种，不能混为一谈。",
+      "D": "错误，基因文库是实体装在冻存管里的活菌/噬菌体克隆群体，不是电脑里的电子数据库。",
+      "E": "错误，B、C、D均错。"
+    }
+  },
+  {
+    "id": "A80",
+    "type": "A",
+    "num": "80",
+    "q": "下面关于多克隆位点（multiple cloning site, MCS）的描述，不正确的是",
+    "options": {
+      "A": "仅位于质粒载体中",
+      "B": "具有多种酶的识别序列",
+      "C": "不同酶的识别序列可以有重叠",
+      "D": "一般是人工合成后添加到载体中",
+      "E": "此处可插入外源DNA序列"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "多克隆位点",
+      "MCS"
+    ],
+    "explanations": {
+      "A": "正确（本题选不正确）。多克隆位点（MCS）不仅位于质粒载体中，噬菌体载体（如M13mp、λ载体）、黏粒、病毒载体等各类基因工程载体里也广泛设计有MCS！",
+      "B": "错误（描述正确），MCS是一小段密集排布着多种单一限制酶识别序列的「多功能插线板」。",
+      "C": "错误（描述正确），为了紧凑，相邻两种限制酶的识别序列常允许有部分碱基重叠。",
+      "D": "错误（描述正确），MCS通常由人工化学合成后插入载体（如lacZ基因内）。",
+      "E": "错误（描述正确），MCS的唯一目的就是提供各种酶切口方便插入外源目的DNA。"
+    }
+  },
+  {
+    "id": "A81",
+    "type": "A",
+    "num": "81",
+    "q": "下列哪种载体对外源DNA的容载量最大",
+    "options": {
+      "A": "质粒",
+      "B": "黏粒",
+      "C": "酵母人工染色体（YAC）",
+      "D": "细菌人工染色体（BAC）",
+      "E": "噬菌体载体"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "载体容量"
+    ],
+    "explanations": {
+      "A": "错误，质粒容量最小（<10 kb）。",
+      "B": "错误，黏粒容量约35～45 kb。",
+      "C": "正确。酵母人工染色体（YAC）可装载高达1000～2000 kb（1～2 Mb）的超大外源DNA片段，是常用载体中容量最大的！",
+      "D": "错误，BAC容量约100～300 kb，小于YAC。",
+      "E": "错误，λ噬菌体容量约15～25 kb。"
+    }
+  },
+  {
+    "id": "A82",
+    "type": "A",
+    "num": "82",
+    "q": "制备感受态细胞最常用的盐是",
+    "options": {
+      "A": "CaCl₂",
+      "B": "KCl",
+      "C": "MgCl₂",
+      "D": "CaSO₄",
+      "E": "(NH₄)₂SO₄"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "感受态细胞",
+      "CaCl2"
+    ],
+    "explanations": {
+      "A": "正确。用冰冷的「CaCl₂（氯化钙）」溶液处理对数期大肠杆菌，Ca²⁺能中和细胞膜和DNA表面的负电荷并增加细胞壁通透性，再经42℃短暂热激就能把质粒DNA吸进细菌里！",
+      "B": "错误，KCl不是经典化学法制备感受态的主盐。",
+      "C": "错误，MgCl₂有时作辅助添加，但最核心最常用的是CaCl₂。",
+      "D": "错误，CaSO₄难溶于水，不能用来配制感受态溶液。",
+      "E": "错误，硫酸铵常用于蛋白质盐析沉淀，不用于制备感受态细胞。"
+    }
+  },
+  {
+    "id": "A83",
+    "type": "A",
+    "num": "83",
+    "q": "人类基因组计划是指",
+    "options": {
+      "A": "对所有生物基因进行定位并测序",
+      "B": "对真核生物基因进行定位并测序",
+      "C": "对原核生物基因进行定位并测序",
+      "D": "对人类活性基因进行定位并测序",
+      "E": "对人类全部基因进行定位并测序"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "人类基因组计划"
+    ],
+    "explanations": {
+      "A": "错误，人类基因组计划的核心目标是测定人类自身的基因组，而非地球上所有生物。",
+      "B": "错误，并非针对所有真核生物。",
+      "C": "错误，人类是真核生物，不是原核生物。",
+      "D": "错误，不仅测定活性编码基因，而是测定人类全套染色体约30亿bp的全部DNA序列。",
+      "E": "正确。人类基因组计划（HGP）的目标就是绘制人类基因组的遗传图、物理图和转录图，并对人类全部基因组（22条常染色体+X、Y染色体）进行定位和全序列测定。"
+    }
+  },
+  {
+    "id": "A84",
+    "type": "A",
+    "num": "84",
+    "q": "人类基因组计划主要用的载体是",
+    "options": {
+      "A": "病毒",
+      "B": "质粒",
+      "C": "噬菌体",
+      "D": "枯草杆菌",
+      "E": "酵母人工染色体"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "人类基因组计划",
+      "YAC"
+    ],
+    "explanations": {
+      "A": "错误，动物病毒不是构建人类基因组物理图谱的主力克隆载体。",
+      "B": "错误，质粒容量太小（<10 kb），仅用于测序最后一步的小片段亚克隆。",
+      "C": "错误，噬菌体容量（~20 kb）对30亿bp人类基因组来说仍偏小。",
+      "D": "错误，枯草杆菌是宿主菌而不是DNA载体。",
+      "E": "正确。人类基因组高达30亿bp，前期构建大片段基因组物理图谱和文库需要超大容量的「酵母人工染色体（YAC）」（以及后来的BAC）！"
+    }
+  },
+  {
+    "id": "A85",
+    "type": "A",
+    "num": "85",
+    "q": "筛选重组子细胞的分子杂交法（Southern印迹杂交）是利用",
+    "options": {
+      "A": "特异抗体与目的DNA表达产物杂交",
+      "B": "标记核酸探针与重组子细胞DNA杂交",
+      "C": "标记核酸探针与重组子细胞RNA杂交",
+      "D": "特异抗体与重组子细胞DNA杂交",
+      "E": "特异抗体与重组子细胞RNA杂交"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "重组体筛选",
+      "Southern杂交"
+    ],
+    "explanations": {
+      "A": "错误，这是免疫学筛选法（Western/免疫印迹），不是Southern核酸杂交。",
+      "B": "正确。Southern印迹杂交是用放射性或非放射性「标记的核酸探针」与固定在膜上的「重组子细胞DNA」进行碱基互补配对杂交，从而钓出含目的DNA的阳性克隆。",
+      "C": "错误，探针与RNA杂交属于Northern杂交。",
+      "D": "错误，抗体识别的是蛋白质抗原，不与DNA杂交。",
+      "E": "错误，抗体不与RNA进行分子杂交。"
+    }
+  },
+  {
+    "id": "A86",
+    "type": "A",
+    "num": "86",
+    "q": "以大肠埃希菌体系生产真核生物基因产物，常常利用含有乳糖操纵子的质粒，将需要表达的cDNA片段插入其某一区域，此区域常是",
+    "options": {
+      "A": "O（操纵部位）",
+      "B": "P（启动子）",
+      "C": "Z基因",
+      "D": "Y基因",
+      "E": "A基因"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "原核表达载体",
+      "乳糖操纵子"
+    ],
+    "explanations": {
+      "A": "错误，操纵序列O是阻遏蛋白结合的开关，插在这里会破坏转录调控。",
+      "B": "错误，启动子P是RNA聚合酶结合位点，插进去会把启动子插坏导致无法转录。",
+      "C": "正确。乳糖操纵子的第一个结构基因是「Z基因（lacZ，编码β-半乳糖苷酶）」，把外源cDNA插在lacZ内部既可受IPTG诱导高效表达融合蛋白（还能顺便做蓝白斑筛选！）。",
+      "D": "错误，Y基因（透酶）在Z基因下游，表达量低于Z且不用于常规融合表达/蓝白斑筛选。",
+      "E": "错误，A基因（乙酰转移酶）位于最末端，不作为插入位点。"
+    }
+  },
+  {
+    "id": "A87",
+    "type": "A",
+    "num": "87",
+    "q": "关于转座重组描述错误的是",
+    "options": {
+      "A": "指DNA分子上的一段序列从一个位置转移到另一个位置",
+      "B": "转座重组的靶点和转座子之间不需要序列的同源性",
+      "C": "接受转座子的靶点大多数是随机的",
+      "D": "转座子的插入可改变附近基因的活性",
+      "E": "转座重组属于特殊的位点特异性重组"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "转座重组"
+    ],
+    "explanations": {
+      "A": "错误（描述正确），转座子被称为“跳跃基因”，可从基因组一处跳到另一处。",
+      "B": "错误（描述正确），转座不需要靶点与转座子有同源序列。",
+      "C": "错误（描述正确），转座子插入的新靶点大多是随机的。",
+      "D": "错误（描述正确），插到基因内部会破坏基因，插到旁边可能激活或抑制邻近基因表达。",
+      "E": "正确（本题选错误）。自然界三大DNA重组类型并列为：①同源重组、②位点特异性重组、③转座重组；转座靶点大多随机，并不属于位点特异性重组！"
+    }
+  },
+  {
+    "id": "A88",
+    "type": "A",
+    "num": "88",
+    "q": "下列用于基因治疗较为理想的载体是",
+    "options": {
+      "A": "质粒载体",
+      "B": "噬菌体载体",
+      "C": "腺病毒相关病毒载体（AAV）",
+      "D": "YAC载体",
+      "E": "Alu序列"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "基因治疗载体",
+      "AAV"
+    ],
+    "explanations": {
+      "A": "错误，裸质粒直接导入人体细胞的效率很低且表达维持时间短。",
+      "B": "错误，噬菌体只感染细菌，不感染人体细胞。",
+      "C": "正确。腺相关病毒载体（AAV）免疫原性极低、不致病、既能感染分裂细胞也能感染不分裂细胞（如神经元、心肌细胞）并可长期稳定表达，是目前临床基因治疗最理想的明星载体之一！",
+      "D": "错误，YAC是酵母克隆载体，不能用于人体基因治疗。",
+      "E": "错误，Alu序列是人类基因组中的短散在重复序列，不是载体。"
+    }
+  },
+  {
+    "id": "A89",
+    "type": "A",
+    "num": "89",
+    "q": "相对载体而言，插入的DNA片段称为",
+    "options": {
+      "A": "转座基因",
+      "B": "质粒DNA",
+      "C": "外源DNA",
+      "D": "cDNA",
+      "E": "基因组DNA"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "重组DNA概念"
+    ],
+    "explanations": {
+      "A": "错误，转座基因专指能跳跃的转座子。",
+      "B": "错误，质粒DNA通常是载体本身。",
+      "C": "正确。在基因工程中，相对于作为运载工具的载体DNA，被切开并插进载体的目的基因片段统称为「外源DNA」（或插入片段）。",
+      "D": "错误，cDNA只是外源DNA的来源之一（也可以是人工合成或基因组片段）。",
+      "E": "错误，基因组DNA也只是外源DNA的一种可能来源。"
+    }
+  },
+  {
+    "id": "A90",
+    "type": "A",
+    "num": "90",
+    "q": "连接目的DNA与载体不能采用",
+    "options": {
+      "A": "黏端连接",
+      "B": "平端连接",
+      "C": "黏-平连接",
+      "D": "人工接头",
+      "E": "非共价键连接"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "DNA连接方式"
+    ],
+    "explanations": {
+      "A": "错误（可以），相同或互补黏性末端连接效率最高。",
+      "B": "错误（可以），T4 DNA连接酶可直接催化平端连接。",
+      "C": "错误（经补平/削平处理后可实现黏-平转化连接）。",
+      "D": "错误（可以），加人工接头可将平端改造成黏端再连接。",
+      "E": "正确（不能采用）。目的DNA与载体必须由DNA连接酶催化形成牢固的「3',5'-磷酸二酯键（共价键）」；如果只有氢键等非共价连接，转进细菌里一复制就散架了！"
+    }
+  },
+  {
+    "id": "A91",
+    "type": "A",
+    "num": "91",
+    "q": "Sanger法进行核酸测序时，最常使用的载体是",
+    "options": {
+      "A": "pBR322质粒",
+      "B": "M13噬菌体载体",
+      "C": "黏粒",
+      "D": "YAC载体",
+      "E": "动物病毒载体"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "M13噬菌体",
+      "Sanger测序"
+    ],
+    "explanations": {
+      "A": "错误，pBR322是双链质粒，不能直接产出单链DNA模板。",
+      "B": "正确。经典Sanger测序需要「单链DNA」作模板，而丝状噬菌体M13（如M13mp系列）在细菌里复制时会直接把重组DNA包装成「单链环状DNA」分泌到培养液中，天然就是绝佳的Sanger测序模板！",
+      "C": "错误，黏粒用于构建大容量双链基因组文库。",
+      "D": "错误，YAC用于装载超大片段（Mb级），不直接用于Sanger测序。",
+      "E": "错误，动物病毒载体用于真核细胞基因导入，不用于常规Sanger测序。"
+    }
+  },
+  {
+    "id": "A92",
+    "type": "A",
+    "num": "92",
+    "q": "基因工程的特点是",
+    "options": {
+      "A": "在细胞水平上操作，在分子水平上表达",
+      "B": "在细胞水平上操作，在细胞水平上表达",
+      "C": "在分子水平上操作，在细胞水平上表达",
+      "D": "在分子水平上操作，在分子水平上表达",
+      "E": "以上均是"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "基因工程特点"
+    ],
+    "explanations": {
+      "A": "错误，正好说反了！切和接是在体外分子水平，合成蛋白是在活细胞里。",
+      "B": "错误，基因工程不是在细胞水平上进行剪切拼接。",
+      "C": "正确！经典金句必背：「在分子水平上操作（体外酶切、连接DNA分子），在细胞水平上表达（导入细菌/酵母/动物细胞里利用其转录翻译机器生产蛋白质）」！",
+      "D": "错误，常规基因工程蛋白表达依赖活细胞体系。",
+      "E": "错误，只有C项准确。"
+    }
+  },
+  {
+    "id": "A93",
+    "type": "A",
+    "num": "93",
+    "q": "噬菌体T4-连接酶能催化连接的DNA末端是",
+    "options": {
+      "A": "5'-P和3'-P",
+      "B": "5'-OH和3'-P",
+      "C": "5'-P和3'-OH",
+      "D": "5'-OH和3'-OH",
+      "E": "任意两种"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "T4 DNA连接酶"
+    ],
+    "explanations": {
+      "A": "错误，两个磷酸基团之间无法脱水缩合形成磷酸二酯键。",
+      "B": "错误，DNA连接酶专一识别5'-磷酸和3'-羟基，反过来（5'-OH和3'-P）连不上。",
+      "C": "正确。T4 DNA连接酶消耗ATP，专一催化相邻的「5'-磷酸基（5'-P）」与「3'-羟基（3'-OH）」缩合形成3',5'-磷酸二酯键。",
+      "D": "错误，缺少磷酸基团，无法形成磷酸二酯键（这正是碱性磷酸酶去磷防自连的原理！）。",
+      "E": "错误，只能连接5'-P与3'-OH。"
+    }
+  },
+  {
+    "id": "A94",
+    "type": "A",
+    "num": "94",
+    "q": "▲基因工程中可以进行黏性末端连接的是",
+    "options": {
+      "A": "PCR引物与DNA模板连接",
+      "B": "氨基酸之间的肽键形成",
+      "C": "同一限制酶切位点的连接",
+      "D": "cDNA与RNA形成杂交体",
+      "E": "mRNA和模板DNA碱基互补配对"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "黏性末端连接"
+    ],
+    "explanations": {
+      "A": "错误，引物与模板是靠氢键退火配对，不叫黏性末端连接。",
+      "B": "错误，肽键连接的是氨基酸（蛋白质翻译），与DNA黏性末端无关。",
+      "C": "正确。用同一种产生黏性末端的限制酶分别切开载体和目的DNA，两者产生完全互补的黏性末端，互补配对后由DNA连接酶共价连接。",
+      "D": "错误，cDNA与RNA形成杂交体是分子杂交，不是DNA共价连接。",
+      "E": "错误，mRNA与DNA碱基配对是转录过程中的非共价配对。"
+    }
+  },
+  {
+    "id": "A95",
+    "type": "A",
+    "num": "95",
+    "q": "有关cDNA文库的叙述中，错误的是",
+    "options": {
+      "A": "cDNA文库是包含某一组织细胞在一定条件下所表达的全部mRNA经逆转录而合成的DNA序列的克隆群体",
+      "B": "cDNA是指以mRNA为模板，在逆转录酶的作用下合成的cDNA",
+      "C": "从cDNA文库中筛选目的DNA的克隆也可以用核酸分子杂交方法进行",
+      "D": "用克隆载体构建的cDNA文库也可以利用特性抗体或结合蛋白筛选目的DNA",
+      "E": "cDNA文库实际上是包含了某一生物体或组织样本的cDNA序列的克隆群体"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "cDNA文库",
+      "免疫学筛选"
+    ],
+    "explanations": {
+      "A": "错误（叙述正确），这是cDNA文库的完整标准定义。",
+      "B": "错误（叙述正确），cDNA确实是以mRNA为模板逆转录合成的。",
+      "C": "错误（叙述正确），标记核酸探针原位杂交是筛选cDNA文库的经典方法。",
+      "D": "正确（本题选错误）。用抗体去筛选，前提是克隆必须把外源cDNA「表达成蛋白质」让抗体去认！普通「克隆载体」只扩增DNA、不表达蛋白质，所以必须用「表达载体（如λgt11）」构建cDNA文库才能用特异性抗体筛选！",
+      "E": "错误（叙述正确），cDNA文库即该样本cDNA序列的重组克隆群体。"
+    }
+  },
+  {
+    "id": "A96",
+    "type": "A",
+    "num": "96",
+    "q": "构建基因组文库的实验步骤一般为",
+    "options": {
+      "A": "提取基因组DNA→片段大小筛选→限制酶消化→克隆到载体中→转化扩增",
+      "B": "提取基因组DNA→限制酶消化→片段大小筛选→克隆到载体中→转化扩增",
+      "C": "提取基因组DNA→限制酶消化→片段大小筛选→转化扩增→克隆到载体中",
+      "D": "提取基因组DNA→限制酶消化→克隆到载体中→转化扩增→片段大小筛选",
+      "E": "以上均不对"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "基因组文库构建步骤"
+    ],
+    "explanations": {
+      "A": "错误，没经过限制酶消化切碎前都是极长染色体DNA，没法先筛片段大小。",
+      "B": "正确！逻辑顺理成章：①提取完整高分子量基因组DNA→②用限制酶部分消化切碎→③电泳或密度梯度离心筛选合适大小的DNA片段→④连接到大容量载体中→⑤转化/包装感染宿主菌扩增成库！",
+      "C": "错误，必须先克隆连接到载体中，再转化进细菌扩增。",
+      "D": "错误，片段大小筛选应在连接到载体之前进行，以防小片段抢占载体。",
+      "E": "错误，B项流程完全正确。"
+    }
+  },
+  {
+    "id": "A2_1",
+    "type": "A",
+    "num": "A2-1",
+    "q": "慢性粒细胞白血病（CML）为一种起源于骨髓多能造血干细胞的骨髓克隆性增殖性疾病，其特征为9号染色体（ch9）和22号染色体（ch22）长臂易位。来自ch9上的致癌基因ABL与ch22上的管家基因BCR形成融合基因BCR-ABL1，融合基因经转录、翻译形成BCR-ABL1蛋白。这种不同DNA分子断裂和连接而产生DNA片段的交换并重新组合形成新的DNA分子的过程称为",
+    "options": {
+      "A": "DNA重组",
+      "B": "人工重组",
+      "C": "接合",
+      "D": "转化",
+      "E": "转导"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "DNA重组概念"
+    ],
+    "explanations": {
+      "A": "正确。不同DNA分子发生断裂、交换并重新连接形成新DNA分子的过程，正是广义「DNA重组」的定义。",
+      "B": "错误，慢性粒细胞白血病的染色体易位是在体内自然发生的体细胞事件，不是人工重组。",
+      "C": "错误，接合是细菌通过性菌毛传递质粒。",
+      "D": "错误，转化是细菌吸收游离外源DNA。",
+      "E": "错误，转导是噬菌体/病毒介导的基因转移。"
+    }
+  },
+  {
+    "id": "A2_2",
+    "type": "A",
+    "num": "A2-2",
+    "q": "葡萄的颜色主要由花青素决定，而花青素的合成主要由一些Myb相关基因控制（如VmybA1）。葡萄品种卡本内（Cabernet）是红色的，一个叫Gret1的基因片段插入了VmybA1基因，该基因功能丧失，导致了绿葡萄霞多丽（Chardonnay）的产生；之后某次Gret1基因片段又在VmybA1基因内跳跃了一次，基因重排引起了基因表型的部分恢复，导致另一种红色葡萄奥山红宝石出现。试分析Gret1基因片段在整个过程中扮演的角色是",
+    "options": {
+      "A": "信号肽序列",
+      "B": "转座子",
+      "C": "外源目的基因",
+      "D": "整合序列",
+      "E": "整合酶"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "转座子"
+    ],
+    "explanations": {
+      "A": "错误，信号肽是引导蛋白质分泌定位的N端短肽序列，不会在基因组里跳跃。",
+      "B": "正确。能在染色体不同位点间「跳跃插入」并改变附近基因活性的可移动DNA片段，就是经典的「转座子」（跳跃基因）！",
+      "C": "错误，这是葡萄自身基因组内源可移动元件的跳跃，不是人工导入的外源目的基因。",
+      "D": "错误，能主动插入又跳走的移动元件规范名称为转座子。",
+      "E": "错误，整合酶是催化位点特异性整合的蛋白质，而Gret1是一段DNA基因片段。"
+    }
+  },
+  {
+    "id": "A2_3",
+    "type": "A",
+    "num": "A2-3",
+    "q": "基因治疗的目的是将正常的基因导入含有缺陷基因的细胞中。第一例授权的人类基因治疗是针对一名腺苷脱氨酶（ADA）缺乏而患重度联合免疫缺陷（SCID）的4岁女孩。研究人员通过构建含有正常ADA基因的逆转录病毒载体，感染患病儿童T细胞从而导入正常基因，再回输患者体内，目前患者免疫功能趋于正常。此基因工程中的目的DNA是",
+    "options": {
+      "A": "腺苷酸脱氨酶",
+      "B": "编码正常腺苷酸脱氨酶的基因",
+      "C": "编码缺陷腺苷酸脱氨酶基因",
+      "D": "逆转录cDNA",
+      "E": "逆转录病毒颗粒"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "目的DNA",
+      "基因治疗"
+    ],
+    "explanations": {
+      "A": "错误，腺苷脱氨酶是「蛋白质（酶）」，不是DNA！",
+      "B": "正确。患儿缺的是正常ADA酶，所以基因工程要送进T细胞里的「目的DNA」就是「编码正常腺苷脱氨酶的基因」。",
+      "C": "错误，患儿自己体内本来就有缺陷基因，治疗要导入的是正常基因。",
+      "D": "错误，逆转录cDNA说法过于宽泛，未指明是正常ADA基因。",
+      "E": "错误，逆转录病毒颗粒充当的是「载体」（运载工具），不是目的DNA。"
+    }
+  },
+  {
+    "id": "A2_4",
+    "type": "A",
+    "num": "A2-4",
+    "q": "乙型肝炎病毒（HBV）基因组C区编码HBcAg。酶切分析表明，C区DNA序列内部上有AclⅠ、BglⅡ、SspⅠ及StuⅠ等单酶切位点。现准备将C区基因片段两端引入酶切位点后插入到质粒载体pUC18上，已知pUC18载体多克隆位点区域有EcoRⅠ、BamHⅠ、HindⅢ及PstⅠ等单酶切位点。请问下列可以考虑引入到C基因两端的酶切位点组合是",
+    "options": {
+      "A": "AclⅠ、BglⅡ",
+      "B": "EcoRⅠ、BamHⅠ",
+      "C": "BglⅡ、HindⅢ",
+      "D": "PstⅠ、BglⅡ",
+      "E": "AclⅠ、EcoRⅠ"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "酶切位点选择",
+      "双酶切"
+    ],
+    "explanations": {
+      "A": "错误，AclⅠ和BglⅡ在C区基因「内部」都有切点！用它们酶切会把目的基因自己腰斩切碎，而且pUC18上也没有这两个位点。",
+      "B": "正确！选双酶切位点的黄金原则：①载体MCS里必须有；②目的基因「内部绝对不能有」（否则把目的基因切碎了）。EcoRⅠ和BamHⅠ正好满足：pUC18上有，且C区内部没有！",
+      "C": "错误，BglⅡ位于C区内部，会切碎目的基因。",
+      "D": "错误，BglⅡ位于C区内部，会切碎目的基因。",
+      "E": "错误，AclⅠ位于C区内部，会切碎目的基因。"
+    }
+  },
+  {
+    "id": "A2_5",
+    "type": "A",
+    "num": "A2-5",
+    "q": "某发明通过基因工程技术，采用表达质粒pVT102 U/α和酿酒酵母S78菌株构成的表达系统，成功表达并纯化得到敬钊毒素58（JZTX58）蛋白质。下面描述正确的是",
+    "options": {
+      "A": "pVT102 U/α属于真核表达载体",
+      "B": "pVT102 U/α属于原核表达载体",
+      "C": "pVT102 U/α在原核细胞和真核细胞中均能高效复制和表达",
+      "D": "pVT102 U/α只能在真核细胞复制，不能在原核细胞复制",
+      "E": "pVT102 U/α和S78菌株构成了配套的高效原核表达系统"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "真核表达载体",
+      "酵母表达系统"
+    ],
+    "explanations": {
+      "A": "正确。酿酒酵母是「真核生物」，能配套在酿酒酵母中驱动蛋白表达的质粒自然属于「真核表达载体」。",
+      "B": "错误，酿酒酵母不是原核生物，配套载体不是原核表达载体。",
+      "C": "错误，酵母穿梭质粒虽可在大肠杆菌中「复制扩增」，但因启动子和翻译信号不同，不能在原核细胞中高效「表达」真核蛋白。",
+      "D": "错误，绝大多数酵母表达载体都是穿梭质粒，既能在大肠杆菌复制（方便构建提取），又能在酵母复制表达。",
+      "E": "错误，酿酒酵母构成的是「真核」表达系统，不是原核表达系统。"
+    }
+  },
+  {
+    "id": "A2_6",
+    "type": "A",
+    "num": "A2-6",
+    "q": "某研究需要获得SPA信号肽基因与尿酸酶基因融合成的目的DNA。PCR扩增SPA信号肽编码基因，5'端和3'端引入的酶切位点分别为NcoⅠ和NdeⅠ；再PCR扩增尿酸酶编码基因，5'端和3'端分别引入的酶切位点为NdeⅠ和XhoⅠ；将两个基因用NdeⅠ酶切、连接，获得目的DNA命名为sUOX。请分析sUOX的5'端和3'端酶切位点分别是",
+    "options": {
+      "A": "NcoⅠ和NdeⅠ",
+      "B": "NdeⅠ和XhoⅠ",
+      "C": "NcoⅠ和XhoⅠ",
+      "D": "XhoⅠ和NcoⅠ",
+      "E": "XhoⅠ和NdeⅠ"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "融合基因拼接",
+      "酶切位点"
+    ],
+    "textbookNote": "原书参考答案印为 B，但逻辑上明显有误！拼接图解：5'-[NcoⅠ]-SPA-[NdeⅠ]-3' + 5'-[NdeⅠ]-尿酸酶-[XhoⅠ]-3' → 用 NdeⅠ 酶切中间相连后，融合基因 sUOX 从 5' 到 3' 依次为 5'-[NcoⅠ]-SPA-[NdeⅠ]-尿酸酶-[XhoⅠ]-3'，因此 5' 端和 3' 端位点应为「NcoⅠ 和 XhoⅠ（C）」。本题暂保留原书标答 B，理解原理请以 C 为准！",
+    "explanations": {
+      "A": "错误，这是单独SPA信号肽基因两端的位点。",
+      "B": "原书参考答案（疑为印刷笔误，这是单独尿酸酶基因两端的位点，见上方教材提示）。",
+      "C": "科学正确答案：SPA(5'-NcoⅠ…NdeⅠ-3') 与 尿酸酶(5'-NdeⅠ…XhoⅠ-3') 在中间 NdeⅠ 处接在一起后，新融合片段最左(5')是 NcoⅠ，最右(3')是 XhoⅠ。",
+      "D": "错误，5'端和3'端顺序写反了。",
+      "E": "错误，既颠倒了顺序又漏掉了NcoⅠ。"
+    }
+  },
+  {
+    "id": "A2_7",
+    "type": "A",
+    "num": "A2-7",
+    "q": "某10岁男性患儿诊断为获得性血友病A。现治疗方案：每3天1次（10U/kg·次）注射重组人凝血因子Ⅷ进行预防治疗；发生急性出血时予按需治疗、关节理疗。患儿使用的重组人凝血因子Ⅷ是",
+    "options": {
+      "A": "基因工程药物",
+      "B": "化学合成药物",
+      "C": "重组疫苗",
+      "D": "血液制品药物",
+      "E": "单克隆抗体"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "基因工程药物"
+    ],
+    "explanations": {
+      "A": "正确。「重组人凝血因子Ⅷ」是利用重组DNA技术在工程细胞（如CHO细胞）中表达纯化的治疗性蛋白质，属于典型的「基因工程药物」（摆脱了从人血浆提取的病毒污染风险）。",
+      "B": "错误，凝血因子Ⅷ是超大分子糖蛋白，无法靠化学合成制备。",
+      "C": "错误，凝血因子Ⅷ用于止血替代治疗，不是用于预防传染病的疫苗。",
+      "D": "错误，重组凝血因子由基因工程细胞生产，不属于传统人血浆血液制品。",
+      "E": "错误，凝血因子Ⅷ是凝血蛋白，不是免疫球蛋白（单克隆抗体）。"
+    }
+  },
+  {
+    "id": "A2_8",
+    "type": "A",
+    "num": "A2-8",
+    "q": "某研究拟借助基因工程手段培育抗寒转基因黄瓜：①从拟南芥基因组DNA中扩增目的DNA CBF3；②采用TA克隆将CBF3基因克隆于pUCm-T载体上测序鉴定；③将CBF3基因片段与CaMV35S启动子和Nos终止子连接后，插入pBINPLUS载体中，构建成重组表达载体pBINP-35S-CBF3；④导入农杆菌并转化黄瓜子叶，获得具有卡那霉素抗性的黄瓜再生植株。下面描述正确的是",
+    "options": {
+      "A": "3者均为表达载体",
+      "B": "3者均为克隆载体",
+      "C": "pBINP-35S-CBF3是插入外源基因的真核表达载体",
+      "D": "pBINPLUS载体上没有卡那霉素筛选标记",
+      "E": "pUCm-T是未插入外源基因的真核表达载体"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "克隆载体与表达载体"
+    ],
+    "explanations": {
+      "A": "错误，pUCm-T只是用于PCR产物TA克隆测序的「克隆载体」，不是表达载体。",
+      "B": "错误，pBINP-35S-CBF3带有植物强启动子CaMV35S和Nos终止子，是用于植物表达的「表达载体」。",
+      "C": "正确。黄瓜属于真核植物，pBINP-35S-CBF3携带了外源抗寒基因CBF3及真核植物启动子/终止子，是插入外源基因的真核表达载体。",
+      "D": "错误，转基因黄瓜再生植株获得了「卡那霉素抗性」，恰恰证明pBINPLUS载体上带有卡那霉素筛选标记！",
+      "E": "错误，pUCm-T是普通原核TA克隆载体，不是真核表达载体。"
+    }
+  },
+  {
+    "id": "A2_9",
+    "type": "A",
+    "num": "A2-9",
+    "q": "下图为DNA分子在不同酶的作用下发生的变化示意图【图示说明：①双链DNA被切开成两段；②两段双链DNA连接成一条完整双链；③解开的双链模板分别延伸合成两条新互补子链；④双链DNA解开成Y字形两条单链】，图中依次表示限制性内切酶、DNA聚合酶、DNA连接酶、解旋酶作用的正确顺序是",
+    "options": {
+      "A": "①②③④",
+      "B": "①②④③",
+      "C": "①④②③",
+      "D": "①④③②",
+      "E": "④③②①"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "工具酶作用示意图"
+    ],
+    "textbookNote": "原书第309页图序中，图③画的是带虚线新链的DNA复制（DNA聚合酶）、图④画的是双链解开成Y字形（解旋酶），因此严格顺序应为 ①③②④；原书选项无 ①③②④，疑似排版时把图③和图④的编号标反了，参考答案给的是 C（①④②③）。本题保留原书标答 C，看清各酶功能即可！",
+    "explanations": {
+      "A": "错误，②是连接酶而非DNA聚合酶。",
+      "B": "错误，②是连接酶，顺序不符。",
+      "C": "原书标答（原书图③与图④编号疑排反，见上方教材提示）。记住核心分工：切双链=限制酶、连断口=DNA连接酶、照模板合成新链=DNA聚合酶、拉开氢键成Y字=解旋酶。",
+      "D": "错误，把DNA连接酶放在了最后一位。",
+      "E": "错误，顺序完全颠倒。"
+    }
+  },
+  {
+    "id": "A2_10",
+    "type": "A",
+    "num": "A2-10",
+    "q": "在表达载体的构建过程中用到了EcoRⅠ酶，下图表示酶切割DNA的过程【图示说明：双链 5'-T G↓A A T T C A-3' / 3'-A C T T A A↑G T-5' 被切开为 5'-TG / 3'-ACTTAA 和 5'-AATTCA / 3'-GT】，从图中可知EcoRⅠ识别的碱基序列及切点是",
+    "options": {
+      "A": "CTTAAG，切点在C和T之间",
+      "B": "CTTAAG，切点在G和A之间",
+      "C": "GAATTC，切点在G和A之间",
+      "D": "GAATTC，切点在T和C之间",
+      "E": "TGAATTCA，切点在G和A之间"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "EcoRI识别序列"
+    ],
+    "explanations": {
+      "A": "错误，碱基序列按5'→3'方向读取为GAATTC，而非3'→5'的CTTAAG。",
+      "B": "错误，序列方向读反了。",
+      "C": "正确！EcoRⅠ是考试出现频率第一的限制酶：识别6碱基回文序列 5'-GAATTC-3'，切点在G和A之间（5'-G↓AATTC-3'）。",
+      "D": "错误，切点在G和A之间，不在T和C之间。",
+      "E": "错误，两头的T和A不是EcoRⅠ识别的6碱基核心回文序列。"
+    }
+  },
+  {
+    "id": "A2_11",
+    "type": "A",
+    "num": "A2-11",
+    "q": "某研究构建人野生型LKB1基因真核表达载体：以人皮肤永生化角质细胞HaCat的cDNA文库为模板，通过PCR获得LKB1基因的编码区序列，PCR产物纯化后用XhoⅠ和EcoRⅠ限制性内切酶切开；同时双酶切pCMV-Myc质粒；连接、转化、筛选、鉴定后得到重组真核表达载体pCMV-Myc-LKB1。下列描述错误的是",
+    "options": {
+      "A": "目的DNA为人野生型LKB1基因编码区序列",
+      "B": "pCMV-Myc质粒双酶切用的酶为XhoⅠ和EcoRⅠ",
+      "C": "理论上HaCat的cDNA文库包含人基因组全部RNA信息",
+      "D": "LKB1基因编码区序列中不含XhoⅠ和EcoRⅠ两个酶切位点",
+      "E": "LKB1基因编码区序列与载体的连接使用DNA连接酶"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "cDNA文库",
+      "双酶切克隆"
+    ],
+    "explanations": {
+      "A": "错误（描述正确），实验目的就是克隆野生型LKB1编码区。",
+      "B": "错误（描述正确），载体和目的片段必须用相同的两种酶（XhoⅠ和EcoRⅠ）双酶切才能定向无缝连接。",
+      "C": "正确（本题选错误）。cDNA文库具有严格的组织/细胞特异性，只包含「HaCat这一种皮肤细胞当时表达的mRNA」，绝不可能包含全人基因组所有组织的全部RNA（也不含rRNA/tRNA）！",
+      "D": "错误（描述正确），因为用了这两个酶切目的片段两端，说明目的基因内部一定不含这两个酶切位点。",
+      "E": "错误（描述正确），载体与片段共价连接必须使用DNA连接酶。"
+    }
+  },
+  {
+    "id": "A2_12",
+    "type": "A",
+    "num": "A2-12",
+    "q": "日本下村修、美国沙尔菲和钱永健因发现和改造绿色荧光蛋白（GFP）获得2008年诺贝尔化学奖。GFP在紫外/蓝光照射下会发出绿色荧光。依据GFP的特性，该蛋白在生物工程中可以",
+    "options": {
+      "A": "作为标记基因，研究基因的复制",
+      "B": "作为标记蛋白，研究细胞的转移",
+      "C": "注入肌肉细胞，繁殖发光小白鼠",
+      "D": "标记噬菌体外壳，示踪DNA路径",
+      "E": "标记宿主基因组，进行体外测序"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "绿色荧光蛋白",
+      "GFP应用"
+    ],
+    "explanations": {
+      "A": "错误，GFP本身是「蛋白质」而不是基因（编码它的GFP基因才是标记基因），且不直接用于研究DNA复制。",
+      "B": "正确。GFP无毒、无需额外底物即可在活细胞中持续发光，最适合作为「标记蛋白（报告蛋白）」，在活体成像下实时追踪癌细胞转移、干细胞迁移或融合蛋白定位！",
+      "C": "错误，把蛋白质直接打进肌肉细胞既不能整合进基因组也不能传给后代，培育发光鼠需把GFP「基因」转入受精卵。",
+      "D": "错误，噬菌体侵染细菌时蛋白质外壳留在细胞外，标记外壳无法示踪进入细菌的DNA。",
+      "E": "错误，GFP蛋白质不能用来对基因组DNA进行体外测序。"
+    }
+  },
+  {
+    "id": "A2_13",
+    "type": "A",
+    "num": "A2-13",
+    "q": "某研究以人脑皮质细胞的总RNA为模板，扩增获得人源大麻素Ⅰ型受体（hCBⅠ）基因编码区序列，克隆至真核表达载体pGV230，构建重组表达质粒pGV230-hCBⅠ。下列说法错误的是",
+    "options": {
+      "A": "真核表达载体pGV230-hCBⅠ携带有外源目的DNA",
+      "B": "真核表达载体pGV230中至少含有启动子、复制起始序列、翻译起始和终止序列及选择标记等",
+      "C": "获取目的DNA hCBⅠ的方法是RT-PCR",
+      "D": "pGV230-hCBⅠ能在大肠埃希菌中表达hCBⅠ蛋白",
+      "E": "大麻素Ⅰ型受体基因有内含子和外显子"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "真核表达载体",
+      "原核与真核差异"
+    ],
+    "explanations": {
+      "A": "错误（说法正确），插入的hCBⅠ编码区即为外源目的DNA。",
+      "B": "错误（说法正确），这些都是真核表达载体的必备核心元件。",
+      "C": "错误（说法正确），以总RNA为模板扩增编码区正是RT-PCR（逆转录PCR）。",
+      "D": "正确（本题选错误）。pGV230是「真核表达载体」，用的是真核启动子（如CMV），大肠埃希菌的RNA聚合酶根本不认识真核启动子，且缺乏S-D序列，所以在大肠杆菌里只能「扩增质粒」，不能「表达蛋白质」！",
+      "E": "错误（说法正确），人类绝大多数真核基因组编码基因都是由内含子和外显子间隔构成的断裂基因。"
+    }
+  },
+  {
+    "id": "A2_14",
+    "type": "A",
+    "num": "A2-14",
+    "q": "某研究将8个铁调素（hepcidin）基因片段串联构建多拷贝载体pGEM-8Hepc，过程中利用了同尾酶BamHⅠ和BglⅡ。下列关于这对同尾酶描述正确的是",
+    "options": {
+      "A": "来源不同，识别的序列不同，产生相同的黏性末端",
+      "B": "来源相同，识别的序列不同，产生相同的黏性末端",
+      "C": "来源不同，识别的序列相同，产生不同但能相互连接的黏性末端",
+      "D": "经BamHⅠ和BglⅡ分别酶切的片段连接之后，只能再被BamHⅠ识别和切割",
+      "E": "经BamHⅠ和BglⅡ分别酶切的片段连接之后，只能再被BglⅡ识别和切割"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "同尾酶"
+    ],
+    "explanations": {
+      "A": "正确。BamHⅠ（来自解淀粉芽孢杆菌，切G↓GATCC）和BglⅡ（来自球形芽孢杆菌，切A↓GATCT）来源不同、识别序列不同，但切出完全相同的 5'-GATC 黏性末端，这就是「同尾酶」！",
+      "B": "错误，两种酶来源于不同细菌。",
+      "C": "错误，识别序列不同、产生的黏性末端相同。",
+      "D": "错误，连接后杂合位点变成 5'-GGATCT-3'（或AGATCC），既不是BamHⅠ位点也不是BglⅡ位点，两个酶都切不开了！",
+      "E": "错误，连接后BglⅡ也无法识别和切割（恰恰利用这一特性才能把多个基因首尾串联起来不怕切散！）。"
+    }
+  },
+  {
+    "id": "A2_15",
+    "type": "A",
+    "num": "A2-15",
+    "q": "某研究用转基因番茄作为生物反应器生产人胰岛素：依据植物“偏爱”的密码子人工合成若干DNA片段拼接成人胰岛素基因，并在胰岛素-COOH端加上KDEL内质网滞留序列（避免胰岛素在植物细胞中降解），通过农杆菌转入番茄果实中表达。下列描述错误的是",
+    "options": {
+      "A": "该研究采用人工合成的方法获得目的DNA",
+      "B": "获得的人胰岛素基因与人体细胞中胰岛素基因的碱基序列不同",
+      "C": "表达的人胰岛素与人体细胞中胰岛素蛋白的氨基酸序列相同",
+      "D": "农杆菌介导的转化是一种植物遗传转化体系",
+      "E": "本研究设计密码子的目的是防止人源胰岛素基因在植物细胞中的降解"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "密码子偏爱性",
+      "转基因植物"
+    ],
+    "explanations": {
+      "A": "错误（描述正确），题干明确写出“通过人工合成若干DNA片段拼接而成”。",
+      "B": "错误（描述正确），因为换成了植物偏爱的同义密码子且不含内含子，DNA碱基序列与人体不同。",
+      "C": "错误（描述正确），利用密码子简并性，换的是同义密码子，翻译出的胰岛素主链氨基酸序列一致。",
+      "D": "错误（描述正确），农杆菌Ti质粒介导法是最经典的植物转基因体系。",
+      "E": "正确（本题选错误）。按植物偏爱密码子优化设计的目的是「提高翻译（表达）效率」；而「防止蛋白降解」靠的是C端加上的KDEL内质网滞留序列，题干里写得清清楚楚！"
+    }
+  },
+  {
+    "id": "A2_16",
+    "type": "A",
+    "num": "A2-16",
+    "q": "1976年，美国的H. Boyer教授首次将人的生长抑制素释放因子的基因转移到大肠埃希菌，并获得表达，此文中的“表达”是指该基因在大肠埃希菌",
+    "options": {
+      "A": "能进行DNA复制",
+      "B": "能进行DNA转录",
+      "C": "能合成人生长抑制素释放因子",
+      "D": "能合成人的生长素",
+      "E": "能传递给细菌后代"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "基因表达概念"
+    ],
+    "explanations": {
+      "A": "错误，DNA复制只代表基因被扩增（克隆），不叫表达。",
+      "B": "错误，只转录出mRNA还没翻译成功能蛋白质，不算基因工程意义上的成功表达产物。",
+      "C": "正确。基因工程里的「表达」就是指外源基因经过转录和翻译，最终成功「合成出它所编码的目标蛋白质（人生长抑制素释放因子）」！",
+      "D": "错误，目的基因是「生长抑制素释放因子」，不是「生长素」。",
+      "E": "错误，传给后代体现的是稳定遗传（复制分配），不是表达。"
+    }
+  },
+  {
+    "id": "A2_17",
+    "type": "A",
+    "num": "A2-17",
+    "q": "图19-7为DNA分子的某一片段【图示说明：①指向双链G-C碱基对之间的氢键；②指向第一段GAATTC中G与A之间的磷酸二酯键；③指向第二段GAATTC中G与A之间待连接的磷酸二酯键断口】，其中①②③分别表示某种酶的作用部位，则相应的酶依次是",
+    "options": {
+      "A": "DNA连接酶、限制酶、解旋酶",
+      "B": "限制酶、解旋酶、DNA连接酶",
+      "C": "解旋酶、限制酶、DNA连接酶",
+      "D": "限制酶、DNA连接酶、解旋酶",
+      "E": "DNA连接酶、解旋酶、限制酶"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "解旋酶",
+      "限制酶",
+      "DNA连接酶"
+    ],
+    "explanations": {
+      "A": "错误，①指向的是碱基对之间的氢键，不是磷酸二酯键。",
+      "B": "错误，限制酶切的是磷酸二酯键，不切氢键。",
+      "C": "正确！看准化学键秒答：①横指两条链之间的「氢键」→解旋酶；②和③竖指骨架上的「磷酸二酯键」→限制酶切开、DNA连接酶接上！故依次为解旋酶、限制酶、DNA连接酶。",
+      "D": "错误，解旋酶对应①氢键，不在③。",
+      "E": "错误，①对应解旋酶而非DNA连接酶。"
+    }
+  },
+  {
+    "id": "A2_18",
+    "type": "A",
+    "num": "A2-18",
+    "q": "青蒿素是治疗疟疾的重要药物。已知青蒿细胞合成路径：单糖→…→IPP→(FPP合成酶)→FPP→(ADS酶)→青蒿酸前体→(CYP71AV1酶)→青蒿酸→青蒿素；而酵母细胞自身能合成FPP（正常经FRG9酶转化为固醇），但缺乏ADS酶和CYP71AV1酶。若要在酵母菌细胞内培育能产生青蒿素的转基因酵母细胞，理论上需要向酵母细胞中导入的目的DNA是",
+    "options": {
+      "A": "ADS酶基因",
+      "B": "CYP71AV1酶基因",
+      "C": "ADS酶基因或CYP71AV1酶基因",
+      "D": "ADS酶基因和CYP71AV1酶基因",
+      "E": "编码FPP的基因"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "代谢工程",
+      "目的基因选择"
+    ],
+    "explanations": {
+      "A": "错误，只导ADS酶基因只能合成到青蒿酸前体，卡在半路变不成青蒿酸。",
+      "B": "错误，只导CYP71AV1酶基因没有青蒿酸前体，巧妇难为无米之炊。",
+      "C": "错误，两步反应缺一不可，不能只导其中一个。",
+      "D": "正确！酵母自己已经有FPP了，从FPP到青蒿酸缺的是「ADS酶」和「CYP71AV1酶」这两个接力棒，因此必须同时导入这两个酶的基因！",
+      "E": "错误，酵母细胞本来就能自己合成FPP，而且FPP是小分子代谢中间产物而非蛋白质。"
+    }
+  },
+  {
+    "id": "A2_19",
+    "type": "A",
+    "num": "A2-19",
+    "q": "科学家将人生长激素基因导入小鼠受精卵细胞核中，培育出一种转基因小鼠，其膀胱上皮细胞可以合成人生长激素并分泌到尿液中。下列有关叙述错误的是",
+    "options": {
+      "A": "选择受精卵作为外源基因的宿主细胞是因为这种细胞具有全能性",
+      "B": "采用DNA分子杂交技术可检测外源基因是否转入小鼠细胞内",
+      "C": "人的生长激素基因能在小鼠细胞表达，说明遗传密码在不同种生物中可以通用",
+      "D": "将转基因小鼠体细胞进行核移植（克隆），可以获得多个具有外源基因的后代",
+      "E": "人的生长激素基因在小鼠中稳定遗传的关键是看其能否表达"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "转基因动物",
+      "稳定遗传"
+    ],
+    "explanations": {
+      "A": "错误（叙述正确），受精卵具有发育成完整动物个体的全能性。",
+      "B": "错误（叙述正确），Southern印迹或PCR可检测外源基因是否成功整合。",
+      "C": "错误（叙述正确），一套密码子表从细菌、小鼠到人类基本通用，所以人基因能在小鼠细胞翻译出正确人蛋白。",
+      "D": "错误（叙述正确），体细胞核里已整合外源基因，核移植克隆出的后代全部携带该基因。",
+      "E": "正确（本题选错误）。外源基因能否在后代中「稳定遗传」，关键在于它是否「整合到小鼠染色体DNA上」（随染色体复制分配给生殖细胞），而不是看它能不能表达！"
+    }
+  },
+  {
+    "id": "A2_20",
+    "type": "A",
+    "num": "A2-20",
+    "q": "肠道病毒71型（EV71）引发手足口病，其VP1蛋白具备抗原特异性而无致病性，可开发疫苗。某实验室保存有EV71病毒RNA、大肠埃希菌DH5α和原核表达载体pET32a(+)。在基因工程疫苗研发过程中，下列步骤中错误的是",
+    "options": {
+      "A": "分析EV71-VP1基因片段和载体pET32a(+)酶切位点设计特异引物对",
+      "B": "直接以EV71病毒RNA为模板，PCR扩增EV71-VP1基因片段",
+      "C": "目的DNA片段和载体分别用合适的限制酶酶切，连接酶连接，构建重组原核表达载体",
+      "D": "需通过DNA测序鉴定EV71-VP1基因片段克隆的正确性",
+      "E": "表达产物VP1蛋白纯化、抗血清制备及免疫原性分析"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "RT-PCR",
+      "基因工程疫苗"
+    ],
+    "explanations": {
+      "A": "错误（步骤正确），克隆前需分析酶切位点设计带酶切位点的特异性引物。",
+      "B": "正确（本题选错误）！EV71是「RNA病毒」，常规PCR用的Taq DNA聚合酶只认DNA模板、不认RNA！必须先用逆转录酶把病毒RNA「逆转录合成cDNA」，再以cDNA为模板进行PCR扩增（即RT-PCR）！",
+      "C": "错误（步骤正确），双酶切连接构建重组表达载体是标准步骤。",
+      "D": "错误（步骤正确），测序确认无移码和突变是克隆必经质检。",
+      "E": "错误（步骤正确），纯化重组抗原并验证免疫原性是疫苗研发核心环节。"
+    }
+  },
+  {
+    "id": "A2_21",
+    "type": "A",
+    "num": "A2-21",
+    "q": "Bak1基因含有多个内含子，是凋亡蛋白的重要调控基因。某研究拟体外克隆Bak1基因编码区探索骨细胞凋亡机制，已知实验室保存有人成骨肉瘤细胞（MG63），下列哪种获得目的DNA的方式最可行",
+    "options": {
+      "A": "根据序列人工合成目的DNA",
+      "B": "提取人成骨肉瘤细胞MG63基因组DNA，PCR获得目的DNA",
+      "C": "提取人成骨肉瘤细胞MG63总RNA，逆转录cDNA，PCR获得目的DNA",
+      "D": "构建cDNA文库筛选目的DNA",
+      "E": "构建基因组文库筛选目的DNA"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "RT-PCR",
+      "内含子"
+    ],
+    "explanations": {
+      "A": "错误，已知有现成表达该基因的MG63细胞，RT-PCR比全基因人工合成更经济快捷。",
+      "B": "错误，Bak1基因组DNA含有「多个内含子」，片段极长且原核表达时无法切除内含子。",
+      "C": "正确！遇到「含多个内含子的真核基因」+「现成表达细胞」→ 秒选提取总RNA→逆转录cDNA→PCR扩增（RT-PCR），直接拿到不含内含子的完整编码区！",
+      "D": "错误，建整个cDNA文库再去筛选太费时费力，已知序列直接RT-PCR即可。",
+      "E": "错误，建基因组文库不仅费时，而且拿到的还带着一堆内含子。"
+    }
+  },
+  {
+    "id": "A2_22",
+    "type": "A",
+    "num": "A2-22",
+    "q": "某研究小组拟开展肥厚型心肌病（HCM）的基因治疗基础研究，载体选择方面，首先排除在外的是",
+    "options": {
+      "A": "逆转录病毒载体",
+      "B": "杆状病毒载体",
+      "C": "腺病毒载体",
+      "D": "腺病毒相关载体",
+      "E": "慢病毒载体"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "病毒载体宿主谱",
+      "杆状病毒"
+    ],
+    "explanations": {
+      "A": "错误，逆转录病毒载体可感染哺乳动物细胞，是经典基因治疗载体之一。",
+      "B": "正确（首先排除）。杆状病毒（Baculovirus）是专门感染「昆虫细胞（如Sf9）」的病毒载体，常用于昆虫细胞表达蛋白，一般不作为人类心脏基因治疗的主流临床载体！",
+      "C": "错误，腺病毒载体能高效感染心肌等哺乳动物细胞。",
+      "D": "错误，腺相关病毒（AAV，尤其是AAV9）正是靶向心肌基因治疗的明星载体。",
+      "E": "错误，慢病毒载体能感染包括非分裂期心肌细胞在内的人类细胞。"
+    }
+  },
+  {
+    "id": "A2_23",
+    "type": "A",
+    "num": "A2-23",
+    "q": "某研究构建了β-内啡肽DNA重组载体。在基因操作的以下步骤中，进行碱基互补配对的是：①人工合成β-内啡肽基因 ②DNA连接酶连接具有黏末端的目的DNA与载体 ③将目的DNA导入宿主细胞 ④目的DNA的检测和表达 ⑤个体生物学水平的鉴定",
+    "options": {
+      "A": "①②③",
+      "B": "③④⑤",
+      "C": "①②④",
+      "D": "②③④",
+      "E": "①④⑤"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "碱基互补配对",
+      "基因工程步骤"
+    ],
+    "explanations": {
+      "A": "错误，③将重组DNA导入宿主细胞（转化/转染）只是跨膜进入细胞，不涉及碱基互补配对。",
+      "B": "错误，③导入细胞和⑤个体表型观察鉴定都不涉及核酸碱基互补配对。",
+      "C": "正确！逐个拆解：①人工合成双链基因（退火配对/延伸）涉及碱基配对；②黏性末端连接前两条单链尾巴先碱基互补配对；④目的DNA的分子杂交检测、转录和翻译（密码子-反密码子）均涉及碱基互补配对！",
+      "D": "错误，③不涉及碱基互补配对。",
+      "E": "错误，⑤个体水平鉴定（看性状/止痛效应）不涉及碱基互补配对。"
+    }
+  },
+  {
+    "id": "A2_24",
+    "type": "A",
+    "num": "A2-24",
+    "q": "某研究构建了pEGFP-HuR真核表达载体（非病毒载体），拟转染肝癌细胞株以探讨HuR基因的作用机制。下列哪种方法最适合将pEGFP-HuR真核表达载体导入肝癌细胞株",
+    "options": {
+      "A": "显微注射法",
+      "B": "氯化钙法",
+      "C": "病毒感染法",
+      "D": "脂质体介导法",
+      "E": "体外包装感染法"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "真核细胞转染",
+      "脂质体法"
+    ],
+    "explanations": {
+      "A": "错误，显微注射法一次只能扎一个细胞，适合小鼠受精卵，不适合成百万个贴壁培养的肝癌细胞株。",
+      "B": "错误，氯化钙（CaCl₂）法用于把质粒转化进「大肠杆菌」，不能用于真核哺乳动物细胞。",
+      "C": "错误，题干明确指出这是「非病毒载体」（质粒），不能用病毒感染法。",
+      "D": "正确。实验室把非病毒质粒转染进培养的哺乳动物细胞株（如肝癌细胞、HEK293、HeLa），最常用、最简便高效的方法就是「脂质体介导法」（如Lipofectamine，利用带正电脂质体包裹带负电DNA，与细胞膜融合进入细胞）！",
+      "E": "错误，体外包装感染法是针对λ噬菌体或黏粒感染细菌的。"
+    }
+  },
+  {
+    "id": "A2_25",
+    "type": "A",
+    "num": "A2-25",
+    "q": "某研究以人源Klf4基因为目的DNA（含4个大肠埃希菌稀有密码子），构建原核表达载体pET-41a(+)-Klf4，并在大肠埃希菌BL21菌株中表达。下列描述错误的是",
+    "options": {
+      "A": "pET-41a(+)-Klf4的Klf4基因不能含有内含子",
+      "B": "原核表达体系较适宜表达翻译后不需要进行加工的真核蛋白",
+      "C": "pET-41a(+)-Klf4可以在昆虫细胞和植物细胞中表达",
+      "D": "pET-41a(+)和大肠埃希菌BL21菌株是配套的原核表达体系",
+      "E": "可以通过点突变等的方法将Klf4基因稀有密码子进行改造，以提高在大肠埃希菌中的表达效率"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "原核表达体系",
+      "pET载体"
+    ],
+    "explanations": {
+      "A": "错误（描述正确），大肠杆菌无法剪接真核内含子，插进原核表达载体的必须是cDNA编码区。",
+      "B": "错误（描述正确），原核无内质网/高尔基体，最适合表达不需复杂糖基化加工的蛋白。",
+      "C": "正确（本题选错误）。pET-41a(+) 是典型的「原核表达载体」（靠T7启动子和细菌S-D序列），昆虫细胞和植物细胞都是「真核细胞」，无法识别这套原核表达调控系统！",
+      "D": "错误（描述正确），pET系列载体（含T7启动子）与含T7 RNA聚合酶的BL21(DE3)菌株是实验室最经典的黄金搭档。",
+      "E": "错误（描述正确），将稀有密码子同义突变为大肠杆菌偏爱密码子可大幅提高翻译产量。"
+    }
+  },
+  {
+    "id": "A2_26",
+    "type": "A",
+    "num": "A2-26",
+    "q": "下列的科学技术成果与所运用的科学原理有错误的是",
+    "options": {
+      "A": "杂交水稻——转座重组",
+      "B": "无子西瓜——染色体变异（多倍体育种）",
+      "C": "太空椒——基因突变（诱变育种）",
+      "D": "啤酒生产——无氧酵解",
+      "E": "重组人干扰素——基因工程"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "DNA重组",
+      "育种原理"
+    ],
+    "explanations": {
+      "A": "正确（本题选错误）。杂交水稻利用的是有性生殖减数分裂中的「基因重组（同源重组与自由组合）」及杂种优势，并不是「转座重组」！",
+      "B": "错误（原理正确），无子西瓜是三倍体，靠秋水仙素诱导染色体加倍（多倍体育种）育成。",
+      "C": "错误（原理正确），太空椒靠宇宙射线和微重力诱发基因突变。",
+      "D": "错误（原理正确），酵母菌无氧呼吸（无氧酵解）把糖发酵产生酒精和CO₂酿造啤酒。",
+      "E": "错误（原理正确），重组人干扰素是利用重组DNA基因工程技术生产的生物药。"
+    }
+  },
+  {
+    "id": "A2_27",
+    "type": "A",
+    "num": "A2-27",
+    "q": "某科学家从细菌中分离出耐高温淀粉酶（Amy）基因a，通过基因工程的方法，将基因a与载体结合后导入马铃薯植株中，经检测发现Amy在成熟块茎细胞中存在。下列有关这一过程的叙述正确的是",
+    "options": {
+      "A": "获取基因a的限制酶的作用部位是基因内部的氢键",
+      "B": "连接基因a与载体DNA通过DNA连接酶连接生成5'-5'磷酸二酯键",
+      "C": "基因a进入马铃薯细胞后进行了瞬时表达，并没有整合进马铃薯基因组",
+      "D": "通过该技术人类实现了定向改造马铃薯的遗传性状",
+      "E": "获取Amy基因的方法是直接分离法"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "基因工程特点"
+    ],
+    "explanations": {
+      "A": "错误，限制酶切断的是外侧骨架的「3',5'-磷酸二酯键」，不是氢键。",
+      "B": "错误，DNA连接酶催化形成的是「3',5'-磷酸二酯键」，不是5'-5'。",
+      "C": "错误，能在发育出的成熟块茎细胞稳定检测到Amy，说明已稳定整合进马铃薯基因组，不是短暂的瞬时表达。",
+      "D": "正确。基因工程相比传统诱变育种最大的优势，就是能够打破物种界限、按人类意愿「定向改造」生物的遗传性状！",
+      "E": "错误，原题未指明采用直接分离法（且直接分离法在常规基因工程中最不常用）。"
+    }
+  },
+  {
+    "id": "A2_28",
+    "type": "A",
+    "num": "A2-28",
+    "q": "血管紧张素转换酶（ACE）是调控肾素-血管紧张素系统的关键酶，ACEⅡ型纯合子有助于降低心脏负荷、提高运动耐力。开展肌肉疾病的ACEⅡ基因治疗研究，携带外源ACE基因的基因治疗载体可以考虑选择",
+    "options": {
+      "A": "质粒载体pBR322",
+      "B": "噬菌体载体",
+      "C": "腺病毒相关载体（AAV）",
+      "D": "Ti质粒表达载体",
+      "E": "酵母表达载体"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "基因治疗载体",
+      "AAV"
+    ],
+    "explanations": {
+      "A": "错误，pBR322是细菌克隆质粒，不能直接用于人体基因治疗。",
+      "B": "错误，噬菌体只感染细菌，不感染人体肌肉细胞。",
+      "C": "正确。腺相关病毒载体（AAV）安全性高、免疫原性低、对骨骼肌和心肌具有极佳的靶向感染与长期表达能力，是人类基因治疗首选载体之一！",
+      "D": "错误，Ti质粒是用于植物转基因的农杆菌质粒。",
+      "E": "错误，酵母表达载体只用于酵母菌，不能用于人体治疗。"
+    }
+  },
+  {
+    "id": "A2_29",
+    "type": "A",
+    "num": "A2-29",
+    "q": "某研究将来源于鼠灰链霉菌的腺苷酸脱氨酶（AMPD）基因片段构建重组表达载体pHY-AMPD，转化枯草芽孢杆菌WB600菌株并成功表达。下列叙述错误的是",
+    "options": {
+      "A": "每个枯草芽孢杆菌细胞至少含一个重组载体pHY-AMPD",
+      "B": "每个pHY-AMPD至少含一个筛选标记",
+      "C": "每个载体pHY-AMPD至少含一个单一限制性内切酶识别位点",
+      "D": "每个限制性内切酶识别位点至少插入一个AMPD",
+      "E": "每个插入的AMPD基因至少表达一个腺苷酸脱氨酶分子"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "载体结构",
+      "多克隆位点"
+    ],
+    "explanations": {
+      "A": "错误（叙述合理），转化筛选得到的阳性工程菌每个细胞至少含1个（通常多个拷贝）重组质粒。",
+      "B": "错误（叙述正确），表达载体需要至少一个筛选标记（如抗药基因）以便筛选阳性菌。",
+      "C": "错误（叙述正确），载体必须有至少一个单一酶切位点（通常是一串MCS）来切开插入外源基因。",
+      "D": "正确（本题选错误）。一个载体的多克隆位点（MCS）上有十几种不同的限制酶识别位点，构建重组质粒时只挑选其中1～2个位点切开插进AMPD基因，其他没用到的位点根本不会插AMPD！",
+      "E": "错误（叙述合理），成功表达的AMPD基因可转录翻译出大量AMPD酶分子。"
+    }
+  },
+  {
+    "id": "A2_30",
+    "type": "A",
+    "num": "A2-30",
+    "q": "科学家将大麦细胞的LTP1基因植入啤酒酵母菌中以酿出泡沫丰富的啤酒。操作过程如图19-9【图示说明：质粒上含抗青霉素基因和抗四环素基因两个标记，LTP1基因被精准切开并插入到「抗四环素基因」内部，抗青霉素基因完好无损】。含有大麦LTP1表达载体的酵母菌在分别含青霉素、四环素的两种选择培养基上的生长情况是",
+    "options": {
+      "A": "在含青霉素和四环素的培养基上都能存活",
+      "B": "在含青霉素的培养基上能存活，在含有四环素的培养基上不能存活",
+      "C": "在含青霉素的培养基上不能存活，在含有四环素的培养基上能存活",
+      "D": "在含青霉素或四环素的培养基上都不能存活",
+      "E": "需进行蓝-白斑筛选"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "插入失活筛选",
+      "抗性标记"
+    ],
+    "explanations": {
+      "A": "错误，抗四环素基因已被插入的LTP1基因「插断失活」，在四环素平板上长不出来。",
+      "B": "正确！这就是经典的「插入失活」筛选法：LTP1插进抗四环素基因里把它弄坏了（四环素敏感、死掉），而抗青霉素基因完好（青霉素抗性、存活）→ 所以在青霉素平板能活、四环素平板不能活！",
+      "C": "错误，正好说反了，被插坏的是抗四环素基因，完好的是抗青霉素基因。",
+      "D": "错误，抗青霉素基因完整，在青霉素培养基上可以存活。",
+      "E": "错误，题干质粒采用的是双抗生素抗性插入失活筛选，并未给出lacZ蓝白斑系统。"
+    }
+  },
+  {
+    "id": "A2_31",
+    "type": "A",
+    "num": "A2-31",
+    "q": "图19-10是4种不同质粒的示意图，其中ori为复制必需序列，amp为氨苄青霉素抗性基因，tet为四环素抗性基因，箭头表示外源目的DNA插入位点【图示说明：质粒1插在ori内；质粒2插在空白非编码区；质粒3插在amp内；质粒4插在tet内】。下列有关叙述错误的是",
+    "options": {
+      "A": "基因amp和tet是一对等位基因，常作为基因工程中的标记基因",
+      "B": "用重组质粒1转化大肠埃希菌，该重组质粒不能繁殖",
+      "C": "用重组质粒2转化大肠埃希菌，该菌能在含四环素和青霉素的培养基上生长",
+      "D": "用重组质粒3转化大肠埃希菌，该菌不能在含青霉素的培养基上生长",
+      "E": "用重组质粒4转化大肠埃希菌，该菌不能在含四环素的培养基上生长"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "质粒结构",
+      "插入失活"
+    ],
+    "explanations": {
+      "A": "正确（本题选错误）！什么叫等位基因？必须位于一对「同源染色体」的相同座位上！质粒是细菌单个环状DNA，没有同源染色体，amp和tet是位于同一环状DNA不同位置的两个「非等位基因」！",
+      "B": "错误（叙述正确），质粒1的复制起点ori被插坏了，没法在细菌里复制繁殖。",
+      "C": "错误（叙述正确），质粒2插在空白区，ori、amp、tet全完好，所以双抗平板都能长。",
+      "D": "错误（叙述正确），质粒3的amp被插坏，不能在含青霉素平板生长。",
+      "E": "错误（叙述正确），质粒4的tet被插坏，不能在含四环素平板生长。"
+    }
+  },
+  {
+    "id": "A2_32",
+    "type": "A",
+    "num": "A2-32",
+    "q": "图19-11为某基因工程使用的载体示意图【图示标注：复制原点、氨苄青霉素抗性基因、启动子、β-半乳糖苷酶编码区（lacZ，内含多克隆位点）】。下列有关叙述正确的是",
+    "options": {
+      "A": "该表达载体中基本结构已全部标示清楚",
+      "B": "启动子是DNA聚合酶识别和结合的部位，有了它才能启动目的DNA的表达",
+      "C": "氨苄青霉素抗性基因的作用是抑制培养基中细菌的生长",
+      "D": "携带外源基因的载体转化后，可以在含氨苄青霉素和四环素的培养基上生长",
+      "E": "可以进行蓝-白斑筛选"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "表达载体",
+      "蓝白斑筛选"
+    ],
+    "explanations": {
+      "A": "错误，图中缺少「终止子」等表达载体基本结构，并未全部标示。",
+      "B": "错误，高频陷阱！启动子是「RNA聚合酶」（不是DNA聚合酶）识别和结合以启动转录的部位！",
+      "C": "错误，氨苄青霉素抗性基因的作用是让「含有质粒的细菌抵抗氨苄青霉素而存活」，用来筛选阳性菌，不是抑制细菌生长。",
+      "D": "错误，该质粒上只有氨苄青霉素抗性基因，没有四环素抗性基因，在含四环素的培养基上不能生长。",
+      "E": "正确。该载体含有「β-半乳糖苷酶编码区（lacZ）」，外源基因插入破坏lacZ即可通过X-gal平板进行蓝-白斑筛选！"
+    }
+  },
+  {
+    "id": "A2_33",
+    "type": "A",
+    "num": "A2-33",
+    "q": "天然的玫瑰没有蓝色花，这是由于缺少控制蓝色色素合成的基因B。而开蓝色花的矮牵牛中存在序列已知的基因B。现用基因工程技术培育蓝玫瑰，下列操作正确的是",
+    "options": {
+      "A": "提取矮牵牛蓝色花的mRNA，经逆转录获得互补的DNA，再扩增基因B",
+      "B": "利用限制性内切酶从开蓝色花矮牵牛的基因文库中获取基因B",
+      "C": "利用DNA聚合酶将基因B与质粒连接后导入玫瑰细胞",
+      "D": "将基因B直接导入大肠埃希菌，然后感染并转入玫瑰细胞",
+      "E": "利用PCR技术以矮牵牛蓝色花叶片研磨物为模板，扩增基因B"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "基因工程操作流程",
+      "RT-PCR"
+    ],
+    "explanations": {
+      "A": "正确。蓝色花瓣中基因B高度表达，提取其mRNA逆转录成cDNA再用已知序列引物PCR扩增，即可准确高效拿到基因B！",
+      "B": "错误，从基因文库筛选目的基因靠的是「核酸探针分子杂交」，不是单靠限制酶就能挑出来。",
+      "C": "错误，连接基因B与质粒用的是「DNA连接酶」，不是DNA聚合酶！",
+      "D": "错误，感染植物细胞导入基因用的是「农杆菌」（Ti质粒），不是大肠埃希菌。",
+      "E": "错误，粗糙叶片研磨物含大量多糖、多酚和蛋白杂质，会严重抑制PCR反应，必须先提取纯化DNA或RNA。"
+    }
+  },
+  {
+    "id": "A2_34",
+    "type": "A",
+    "num": "A2-34",
+    "q": "重组人干扰素α1b是我国首个基因工程药物（国家Ⅰ类新药）。下列有关其所应用的科学原理DNA重组的说法不正确的是",
+    "options": {
+      "A": "生物体有性生殖过程中，控制不同性状基因的重新组合可来自DNA重组",
+      "B": "减数分裂的四分体时期，同源染色体的非姐妹染色单体之间的局部交换可导致DNA重组",
+      "C": "DNA重组能够产生多种基因型",
+      "D": "DNA重组是生物变异的根本来源",
+      "E": "利用基因同源重组可实现基因敲除"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "DNA重组与基因突变"
+    ],
+    "explanations": {
+      "A": "错误（说法正确），有性生殖中的基因自由组合和交叉互换均属于广义基因/DNA重组。",
+      "B": "错误（说法正确），四分体时期非姐妹染色单体交叉互换是最经典的自然同源重组。",
+      "C": "错误（说法正确），基因重组把已有等位基因重新洗牌，能产生海量新基因型。",
+      "D": "正确（本题选不正确）！经典遗传学概念：「基因突变」才能产生新基因，是生物变异的「根本来源」；而DNA重组只是把已有基因重新排列组合，是生物变异的「重要来源」而非根本来源！",
+      "E": "错误（说法正确），基因打靶敲除小鼠模型正是利用DNA同源重组原理。"
+    }
+  },
+  {
+    "id": "A2_35",
+    "type": "A",
+    "num": "A2-35",
+    "q": "某研究拟将生长激素基因通过质粒介导导入大肠埃希菌细胞内，以表达生长激素。已知质粒中存在两个抗性基因：抗链霉素基因和抗氨苄青霉素基因，外源目的DNA不插入到这两个抗性基因中，而大肠埃希菌不带任何抗性基因，则筛选获得“工程菌”的培养基中的抗生素是",
+    "options": {
+      "A": "仅有链霉素",
+      "B": "仅有氨苄青霉素",
+      "C": "同时有链霉素和氨苄青霉素",
+      "D": "无链霉素和氨苄青霉素",
+      "E": "仅有四环素"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "抗生素筛选"
+    ],
+    "explanations": {
+      "A": "错误，只加一种抗生素筛选不够严谨（同时加两种可排除单药耐药杂菌污染）。",
+      "B": "错误，同上，两种抗性基因均完好，双抗筛选最严密。",
+      "C": "正确。既然外源基因没有破坏任何一个抗性基因，导入质粒的工程菌同时具备链霉素和氨苄青霉素双抗性，因此在「同时含链霉素和氨苄青霉素」的培养基上能最严格地筛出目标工程菌！",
+      "D": "错误，不加抗生素则未转化的空细菌也会疯狂生长，起不到筛选作用。",
+      "E": "错误，质粒不含四环素抗性基因，加四环素会把工程菌全杀光。"
+    }
+  },
+  {
+    "id": "A2_36",
+    "type": "A",
+    "num": "A2-36",
+    "q": "人胰岛素A、B链分别表达法利用大肠埃希菌分别表达「β-半乳糖苷酶—胰岛素A链」和「β-半乳糖苷酶—胰岛素B链」融合蛋白，再用溴化氰（能切断肽链中甲硫氨酸羧基端的肽键）切开融合蛋白，纯化A、B链后体外氧化形成二硫键组装成成熟人胰岛素。下列说法错误的是",
+    "options": {
+      "A": "该工程用原核大肠埃希菌表达体系生产人胰岛素",
+      "B": "构建表达载体时需要限制性内切酶和DNA连接酶",
+      "C": "β-半乳糖苷酶与人胰岛素A链或B链融合表达，可将胰岛素肽链上蛋白酶的切割位点隐藏在内部，防止胰岛素A链或B链被菌体内的蛋白酶降解",
+      "D": "用溴化氰处理融合蛋白是利于胰岛素A、B链中甲硫氨酸暴露以形成二硫键",
+      "E": "β-半乳糖苷酶中含有甲硫氨酸"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "重组人胰岛素",
+      "融合表达",
+      "溴化氰"
+    ],
+    "explanations": {
+      "A": "错误（说法正确），这是历史上第一个上市的基因工程药物（大肠杆菌表达人胰岛素）。",
+      "B": "错误（说法正确），构建重组表达载体必然用到限制酶和DNA连接酶。",
+      "C": "错误（说法正确），胰岛素A/B链太短（21和30个氨基酸），单独在大肠杆菌表达极易被细菌蛋白酶吃掉，挂在庞大的β-半乳糖苷酶上融合表达可完美保护它。",
+      "D": "正确（本题选错误）！人胰岛素A、B链内部根本「不含甲硫氨酸」！设计时故意在β-半乳糖苷酶和胰岛素链的交界处插一个甲硫氨酸（Met），用溴化氰专门把交界处切开、把β-半乳糖苷酶切掉以「释放完整的A链和B链」（而且形成二硫键靠的是「半胱氨酸Cys」，不是甲硫氨酸Met）！",
+      "E": "错误（说法正确），β-半乳糖苷酶内部及连接处含有甲硫氨酸，经溴化氰处理会被切碎成小肽段方便与完整A/B链分离。"
+    }
+  },
+  {
+    "id": "A2_37",
+    "type": "A",
+    "num": "A2-37",
+    "q": "某质粒图谱含Ampʳ抗性基因和LacZ基因（内含唯一BamHⅠ位点，LacZ编码酶可使X-gal变蓝）；待插入的目的DNA两端分别带有「左侧BamHⅠ位点」和「右侧BglⅡ位点」（已知BamHⅠ识别G↓GATCC，BglⅡ识别A↓GATCT，二者为同尾酶）。下列说法错误的是",
+    "options": {
+      "A": "可以PCR的方法获得目的DNA",
+      "B": "用BamHⅠ单酶切分别切割目的DNA和质粒，连接后可获得重组质粒",
+      "C": "用BamHⅠ和BglⅡ双酶切目的DNA，用BamHⅠ单酶切质粒，二者连接后通过筛选可获得重组质粒",
+      "D": "培养基中加入X-gal和氨苄青霉素筛选重组质粒",
+      "E": "在筛选重组质粒的培养基上，若菌落显蓝色，说明是空质粒（无目的DNA）"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "同尾酶克隆",
+      "蓝白斑筛选"
+    ],
+    "explanations": {
+      "A": "错误（说法正确），PCR是获取目的DNA的常规方法。",
+      "B": "正确（本题选错误）！仔细看目的DNA两端：左边是BamHⅠ，右边是BglⅡ——目的DNA上「只有1个BamHⅠ位点」！如果只用BamHⅠ单酶切目的DNA，只能切开左端，右边根本切不下来，拿不到完整的目的基因片段！",
+      "C": "错误（说法正确），用BamHⅠ+BglⅡ双酶切把目的DNA完整切下来，因为二者是同尾酶（切出同样GATC黏端），正好都能和BamHⅠ单酶切的质粒完美连接！",
+      "D": "错误（说法正确），氨苄青霉素筛出带质粒的菌，X-gal蓝白斑筛出插进目的DNA的白斑重组菌。",
+      "E": "错误（说法正确），空蓝重白：蓝色说明LacZ没被插坏，是空质粒。"
+    }
+  },
+  {
+    "id": "A2_38",
+    "type": "A",
+    "num": "A2-38",
+    "q": "人的糖蛋白必须经内质网和高尔基体进一步加工合成，通过转基因技术使人的糖蛋白基因得以表达，在科研工作中可以考虑作为宿主细胞的是",
+    "options": {
+      "A": "大肠埃希菌",
+      "B": "酵母菌",
+      "C": "T4噬菌体",
+      "D": "枯草芽孢杆菌",
+      "E": "乳酸菌"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "真核表达体系",
+      "糖基化修饰"
+    ],
+    "explanations": {
+      "A": "错误，大肠埃希菌是原核生物，没有内质网和高尔基体。",
+      "B": "正确！选项里唯一一个「真核生物」就是「酵母菌」（拥有内质网和高尔基体，能进行蛋白质折叠与糖基化修饰），其余A、D、E全是原核细菌，C是病毒！",
+      "C": "错误，T4噬菌体是病毒，连细胞结构都没有。",
+      "D": "错误，枯草芽孢杆菌是原核细菌，无内质网和高尔基体。",
+      "E": "错误，乳酸菌是原核细菌，无内质网和高尔基体。"
+    }
+  },
+  {
+    "id": "A2_39",
+    "type": "A",
+    "num": "A2-39",
+    "q": "某研究研制禽流感病毒基因工程疫苗，Q蛋白是病毒外壳蛋白（有免疫原性无毒性），流程为：①禽流感病毒RNA→DNA→扩增Q基因；②构建携带Q基因的重组质粒；③导入大肠埃希菌；④表达Q蛋白。下列叙述错误的是",
+    "options": {
+      "A": "步骤①所代表的过程是逆转录",
+      "B": "步骤②需使用限制性内切核酸酶和DNA连接酶",
+      "C": "步骤③可用CaCl₂处理大肠埃希菌，使其从感受态恢复到常态",
+      "D": "步骤④中需要优化表达条件，使Q蛋白能在大肠埃希菌中高效稳定表达",
+      "E": "检验Q蛋白的免疫反应特性，可用Q蛋白与患禽流感康复的鸡的血清进行抗原-抗体特异性反应实验"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "感受态细胞",
+      "基因工程疫苗"
+    ],
+    "explanations": {
+      "A": "错误（叙述正确），由病毒RNA合成DNA正是逆转录过程。",
+      "B": "错误（叙述正确），构建重组质粒必须用限制酶切割和DNA连接酶连接。",
+      "C": "正确（本题选错误）！CaCl₂处理大肠埃希菌的作用是让它从「常态转变为感受态」（更容易吸收外源DNA），正好把方向说反了！",
+      "D": "错误（叙述正确），诱导温度、IPTG浓度和时间等条件优化是提高蛋白表达的关键。",
+      "E": "错误（叙述正确），康复鸡血清含有抗禽流感特异性抗体，可用抗原-抗体反应验证重组Q蛋白的免疫原性。"
+    }
+  },
+  {
+    "id": "A2_40",
+    "type": "A",
+    "num": "A2-40",
+    "q": "用EcoRⅠ处理猿猴空泡病毒（SV40）DNA，只产生一种双链DNA片段。结合所学知识分析，下列描述错误的是",
+    "options": {
+      "A": "SV40 DNA的EcoRⅠ酶切位点只有一个",
+      "B": "SV40 DNA是双链环状结构",
+      "C": "SV40 DNA可能存在其他酶切位点",
+      "D": "野生型的SV40不能包装外源DNA",
+      "E": "SV40改装后可作为质粒载体"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "SV40病毒载体",
+      "环状DNA酶切"
+    ],
+    "textbookNote": "原书参考答案印为 D。注：SV40 衣壳包装容量严格受限（约 5.2 kb），野生型 SV40 必须删除自身部分非必需基因后才能包装外源 DNA，而改装后的 SV40 本质上是「真核病毒载体」（或穿梭质粒中的 SV40 复制元件），E 项表述也略显宽松。本题保留原书标答 D。",
+    "explanations": {
+      "A": "错误（描述正确），环状DNA有1个切点，切一刀恰好变成1种线状双链DNA片段。",
+      "B": "错误（描述正确），线状DNA切1刀会产生2个片段，只产生1种片段说明它是双链环状结构。",
+      "C": "错误（描述正确），SV40基因组约5.2 kb，必然还存在其他限制酶的识别切点。",
+      "D": "原书标答（见上方教材提示）。",
+      "E": "SV40常经改造（或提取其复制起点/启动子元件构建穿梭载体）用于哺乳动物细胞基因克隆与表达。"
+    }
+  },
+  {
+    "id": "A2_41",
+    "type": "A",
+    "num": "A2-41",
+    "q": "鸡卵清蛋白基因含有7个内含子隔开的8个外显子，若设计通过大肠埃希菌生产该蛋白，下列获得目的DNA的方法最可行的是",
+    "options": {
+      "A": "提取基因组DNA，通过PCR获得鸡卵清蛋白基因序列",
+      "B": "提取mRNA，逆转录cDNA，通过PCR获得鸡卵清蛋白外显子基因序列",
+      "C": "体外分段合成目的DNA",
+      "D": "从鸡组织细胞基因组DNA中直接分离",
+      "E": "构建鸡基因组DNA文库，从文库中筛选"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "原核表达真核基因",
+      "RT-PCR"
+    ],
+    "explanations": {
+      "A": "错误，基因组DNA带着7个内含子，大肠埃希菌不会剪接内含子，表达不出来正确蛋白。",
+      "B": "正确！要在细菌里表达带内含子的真核基因，必须绕开基因组DNA，直接提取「成熟mRNA→逆转录cDNA→PCR扩增」（内含子已经被鸡细胞自己切干净了，只剩连在一起的8个外显子）！",
+      "C": "错误，卵清蛋白编码区较长，体外分段合成成本高、工作量大，不如RT-PCR简便。",
+      "D": "错误，基因组DNA不仅含内含子，而且极难直接分离。",
+      "E": "错误，基因组DNA文库同样含有7个内含子，不能直接用于大肠杆菌表达。"
+    }
+  },
+  {
+    "id": "A2_42",
+    "type": "A",
+    "num": "A2-42",
+    "q": "1993年美国学者从距今8千万年前的恐龙骨骼化石中，用PCR方法作了近3000次分析，获得了疑似恐龙线粒体细胞色素b基因的部分序列。下列分析错误的是",
+    "options": {
+      "A": "PCR技术的最大特点是可以将小到1个分子的DNA放大（扩增），所以获得的DNA有来自外来污染的可能性",
+      "B": "PCR操作严格，若实验中用到的器皿没有消毒，可能引起污染",
+      "C": "作为模板DNA来源的化石，处理温度不能超过50℃，以防止DNA变性",
+      "D": "进行PCR分析需要设计引物",
+      "E": "进行PCR分析需要DNA聚合酶"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "PCR原理",
+      "DNA变性"
+    ],
+    "explanations": {
+      "A": "错误（分析正确），PCR极高的灵敏度是一把双刃剑，极微量现代人DNA污染就会被疯狂放大（后来证实该研究确有污染争议）。",
+      "B": "错误（分析正确），未严格无菌去核酸处理的耗材极易引入假阳性污染。",
+      "C": "正确（本题选错误）！PCR反应第一步本来就要把模板加热到「94～95℃」高温变性成单链，而且双链DNA在50℃下根本不会变性，说“处理温度不能超过50℃防变性”完全错误！",
+      "D": "错误（分析正确），PCR必须设计针对细胞色素b保守区的引物。",
+      "E": "错误（分析正确），PCR必须加入耐热DNA聚合酶。"
+    }
+  },
+  {
+    "id": "A2_43",
+    "type": "A",
+    "num": "A2-43",
+    "q": "pBR322质粒含有两个抗生素抗性基因Ampʳ和Tetʳ，某外源DNA用PstⅠ单酶切后，插入到载体Ampʳ基因区域内，在筛选重组质粒的细菌时，说法正确的是",
+    "options": {
+      "A": "携带重组质粒的细菌无Ampʳ抗生素抗性",
+      "B": "携带重组质粒的细菌有Ampʳ和Tetʳ抗生素抗性",
+      "C": "携带重组质粒的细菌无Tetʳ抗生素抗性",
+      "D": "未转化的细菌具有Ampʳ抗生素抗性",
+      "E": "未转化的细菌具有Tetʳ抗生素抗性"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "pBR322",
+      "插入失活筛选"
+    ],
+    "explanations": {
+      "A": "正确。外源DNA插进了Ampʳ（氨苄青霉素抗性基因）内部，把Ampʳ插断失活了，所以携带重组质粒的细菌「失去Ampʳ抗性」，但保留Tetʳ抗性！",
+      "B": "错误，Ampʳ已被插坏，不再具有氨苄青霉素抗性（双抗均在的是空质粒）。",
+      "C": "错误，Tetʳ未被插入破坏，仍然具有四环素抗性。",
+      "D": "错误，未转化的感受态宿主菌不带任何抗性基因。",
+      "E": "错误，未转化的宿主菌同样没有四环素抗性。"
+    }
+  },
+  {
+    "id": "A2_44",
+    "type": "A",
+    "num": "A2-44",
+    "q": "质粒载体pCDM8含有hCMV/T7启动子、SV40复制起点、SV40剪接位点、Poly(A)加尾信号、多瘤病毒复制起点、ColE1复制起点、M13单链复制起点及SupF基因等元件，既能在大肠埃希菌中复制又能在哺乳动物中复制。其中可用在大肠埃希菌中复制DNA单链便于测序的元件是",
+    "options": {
+      "A": "hCMV/T7启动子",
+      "B": "SV40复制起点",
+      "C": "ColE1复制起点",
+      "D": "多瘤病毒复制起点",
+      "E": "M13单链复制起点"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "M13复制起点",
+      "穿梭质粒"
+    ],
+    "explanations": {
+      "A": "错误，hCMV/T7启动子负责驱动转录，不负责复制单链DNA。",
+      "B": "错误，SV40复制起点用于在哺乳动物真核细胞中复制质粒。",
+      "C": "错误，ColE1复制起点用于在细菌中复制常规「双链」质粒DNA。",
+      "D": "错误，多瘤病毒复制起点用于在哺乳动物细胞中复制。",
+      "E": "正确！题干问得非常直白——「复制DNA单链便于测序」→ 秒选「M13单链复制起点」（噬菌粒在辅助噬菌体帮助下即可从M13起点滚环复制出单链DNA供Sanger测序）！"
+    }
+  },
+  {
+    "id": "A2_45",
+    "type": "A",
+    "num": "A2-45",
+    "q": "镰刀状细胞贫血（HbS）由β-珠蛋白基因第6位密码子单碱基突变引起，该突变使原先存在的一个MstⅡ限制性酶切位点消失。利用PCR扩增包含突变位点的β链基因片段，用MstⅡ酶切后电泳，再用跨越MstⅡ突变位点的探针进行Southern印迹杂交。试分析镰状细胞贫血纯合体的杂交结果",
+    "options": {
+      "A": "两个小片段",
+      "B": "1个大片段",
+      "C": "1个大片段和两个小片段",
+      "D": "两个大片段",
+      "E": "1个大片段和1个小片段"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "PCR-RFLP",
+      "镰状细胞贫血基因诊断"
+    ],
+    "explanations": {
+      "A": "错误，正常人纯合体（两条染色体都有MstⅡ切点）能被切开，才会出现「两个小片段」。",
+      "B": "正确！逻辑超清晰：纯合患者两条染色体的MstⅡ切点全消失了，MstⅡ根本切不动，整条扩增片段原封不动，因此电泳杂交只看到「1个大片段」！",
+      "C": "错误，1个大片段+两个小片段是「杂合携带者」（1条正常被切开成两小段 + 1条突变切不开成一大段）的典型图谱！",
+      "D": "错误，两条突变染色体切不开的大片段长度完全相同，在电泳上重合为1条大片段带。",
+      "E": "错误，正常条带一刀切两段，不会只出现1个小片段。"
+    }
+  },
+  {
+    "id": "A2_46",
+    "type": "A",
+    "num": "A2-46",
+    "q": "某肿瘤基因治疗药物“重组人p53腺病毒注射液”的有效成分由正常人抑癌基因p53和改造的5型腺病毒DNA重组而成，后者主要起载体作用。关于其起载体作用的5型腺病毒基因描述正确的是",
+    "options": {
+      "A": "对人体细胞无感染能力",
+      "B": "携带外源基因p53但不能装配成病毒颗粒",
+      "C": "介导外源基因p53的转移和表达",
+      "D": "对机体有致病力",
+      "E": "整合到宿主细胞基因组中，有遗传毒性"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "腺病毒载体",
+      "基因治疗"
+    ],
+    "explanations": {
+      "A": "错误，病毒载体的核心优势就是能高效感染人体靶细胞把治疗基因送进去。",
+      "B": "错误，它在包装细胞系中能装配成完整的复制缺陷型病毒颗粒注射给患者，只是在患者体内不能继续复制扩增。",
+      "C": "正确。改造的复制缺陷型5型腺病毒载体（我国首个获批的基因治疗药「今又生」）的核心功能就是安全高效地「介导外源抑癌基因p53转移进入肿瘤细胞并表达」！",
+      "D": "错误，用作基因治疗载体的腺病毒已敲除E1等复制致病基因，对机体无致病力。",
+      "E": "错误，腺病毒DNA以游离表观体形式存在细胞核内，一般「不整合」进宿主染色体基因组，无插入致癌遗传毒性！"
+    }
+  },
+  {
+    "id": "A2_47",
+    "type": "A",
+    "num": "A2-47",
+    "q": "动物胰岛素（猪/牛胰岛素）最早用于糖尿病治疗，挽救了无数患者，但随着科技发展逐渐被重组人胰岛素取代。关于动物胰岛素，下列分析错误的是",
+    "options": {
+      "A": "胰岛素的发现及动物胰岛素用于糖尿病的治疗是划时代的，数以万计的糖尿病患者的生命因此得到挽救",
+      "B": "动物胰岛素获取效率低下，一个胰岛素患者一年需要数十至上百头动物的胰岛提取物",
+      "C": "动物胰岛素由于与人胰岛素存在1～4个不同氨基酸，注射后可能发生注射部位皮下脂肪萎缩或增生等过敏反应",
+      "D": "动物胰岛素适用于各种类型糖尿病，能真正模拟人体生理性胰岛素，不易反复发生高血糖和低血糖，也不会出现胰岛素抵抗",
+      "E": "随着科技的发展，疗效好、成本低的重组人胰岛素及胰岛素类似物逐渐取代源于动物的胰岛素"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "重组人胰岛素",
+      "基因工程药物优势"
+    ],
+    "explanations": {
+      "A": "错误（分析正确），Banting和Best发现胰岛素并获1923年诺贝尔医学奖，意义划时代。",
+      "B": "错误（分析正确），从猪牛胰腺提取产量极低、成本高。",
+      "C": "错误（分析正确），猪/牛胰岛素与人胰岛素有1～3个氨基酸差异，异源蛋白易诱发过敏及产生抗胰岛素抗体。",
+      "D": "正确（本题选错误）。动物胰岛素因存在免疫原性，长期使用容易产生抗体导致「胰岛素抵抗」，且作用曲线难以精准模拟人体生理性胰岛素分泌，易出现血糖波动和低血糖！",
+      "E": "错误（分析正确），重组人胰岛素及其速效/长效类似物已全面取代动物胰岛素。"
+    }
+  },
+  {
+    "id": "A2_48",
+    "type": "A",
+    "num": "A2-48",
+    "q": "伪狂犬病病毒（PRV）基因组容量大，有许多非必需基因，动物感染谱广、不感染人。PRV的基因缺失株是优良的兽用病毒载体，可研发重组疫苗防控动物疫病。下列描述错误的是",
+    "options": {
+      "A": "野生型的PRV必须经过改造之后才能成为基因克隆的有用载体",
+      "B": "携带外源抗原基因进入动物体内，可以刺激机体对外源抗原的免疫应答",
+      "C": "PRV病毒载体必须低毒性或无毒性",
+      "D": "PRV基因组有多个病毒增殖非必需区，理论上可以插入多个外源基因",
+      "E": "理论上PRV病毒载体也可以作为人类疾病的基因治疗的载体"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "病毒载体宿主特异性"
+    ],
+    "explanations": {
+      "A": "错误（描述正确），野生型病毒有毒力，必须敲除毒力基因改造减毒后才能当载体。",
+      "B": "错误（描述正确），重组活载体疫苗在动物体内表达外源抗原即可激发保护性免疫应答。",
+      "C": "错误（描述正确），安全性要求病毒载体必须低毒或无毒。",
+      "D": "错误（描述正确），多个非必需区允许同时插入多种病原体抗原基因，制成多联疫苗。",
+      "E": "正确（本题选错误）！题干第一句话就明明白白写着 PRV「不感染人」！连人都感染不了，怎么可能拿来当人类疾病基因治疗的载体呢！"
+    }
+  },
+  {
+    "id": "A2_49",
+    "type": "A",
+    "num": "A2-49",
+    "q": "科学家将人抗凝血酶基因与山羊乳腺蛋白启动子结合，注射进单细胞山羊胚胎并移植入母羊子宫，出生后的转基因山羊羊奶中就能产生人抗凝血酶蛋白。关于该转基因山羊，下面描述错误的是",
+    "options": {
+      "A": "该山羊是转基因动物",
+      "B": "该山羊基因组中插入了人源抗凝血酶基因",
+      "C": "该山羊的乳腺作为生物反应器生产抗凝血酶蛋白",
+      "D": "喝该山羊的羊奶可以抗血栓",
+      "E": "该山羊的公羊（原书误印为母羊）乳腺中不产生抗凝血酶蛋白"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "乳腺生物反应器",
+      "蛋白质口服消化"
+    ],
+    "explanations": {
+      "A": "错误（描述正确），外源基因整合入受精卵发育成的山羊属于转基因动物。",
+      "B": "错误（描述正确），人抗凝血酶基因已稳定整合进山羊基因组。",
+      "C": "错误（描述正确），利用乳腺特异性启动子在乳汁中分泌药用蛋白即「动物乳腺生物反应器」。",
+      "D": "正确（本题选错误）！抗凝血酶的本质是「蛋白质」！如果直接喝羊奶，抗凝血酶一进胃肠道就会被胃蛋白酶、胰蛋白酶彻底消化分解成氨基酸，根本进不了血液发挥抗血栓作用！必须从羊奶里提取纯化制成注射剂使用！",
+      "E": "错误（原书标答为D；注：E项中“母羊”疑指该转基因羊的代孕母羊，代孕母羊自身未转基因，故乳腺中不产生抗凝血酶蛋白，该描述实际也是正确的！）。"
+    }
+  },
+  {
+    "id": "A2_50",
+    "type": "A",
+    "num": "A2-50",
+    "q": "聚乙二醇干扰素α-2a可治疗慢性乙型肝炎，其活性成分是重组人干扰素α-2a蛋白，由大肠埃希菌经发酵、分离、纯化并与PEG修饰而成。关于重组人干扰素α-2a基因在大肠埃希菌中表达，下列描述错误的是",
+    "options": {
+      "A": "通常通过检测人干扰素α-2a蛋白含量来检测重组DNA是否已导入大肠埃希菌",
+      "B": "需要配套的表达载体和表达菌株来表达重组人干扰素α-2a基因",
+      "C": "用适当的酶对载体与人干扰素α-2a基因进行切割与连接",
+      "D": "用适当的化学物质处理受体细菌表面，将重组DNA导入受体细菌",
+      "E": "重组DNA必须能在受体大肠埃希菌内进行复制与转录，并合成人干扰素α-2a"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "重组体筛选",
+      "基因工程药物"
+    ],
+    "explanations": {
+      "A": "正确（本题选错误）。检测重组DNA「是否已导入大肠埃希菌」（初筛），常规用的是载体上的「抗生素抗性筛选、蓝白斑筛选或菌落PCR/质粒酶切」，而不是一上来就测干扰素蛋白含量（检测蛋白含量用于后续验证是否「成功表达」及表达量高低）！",
+      "B": "错误（描述正确），高效原核表达需配套的表达载体和表达宿主菌。",
+      "C": "错误（描述正确），限制性内切酶切割+DNA连接酶连接是构建重组质粒标准操作。",
+      "D": "错误（描述正确），即CaCl₂法制备感受态细菌以导入重组DNA。",
+      "E": "错误（描述正确），只有成功复制、转录并翻译才能稳定生产人干扰素α-2a。"
+    }
+  },
+  {
+    "id": "B1",
+    "type": "A",
+    "subType": "B",
+    "num": "B1",
+    "groupLabel": "B型题（1～4题共用备选答案：A. 接合  B. 转化  C. 转座子  D. 转导  E. 同源重组）",
+    "q": "最基本的DNA重组方式是",
+    "options": {
+      "A": "接合",
+      "B": "转化",
+      "C": "转座子",
+      "D": "转导",
+      "E": "同源重组"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "同源重组"
+    ],
+    "explanations": {
+      "A": "错误，接合是细菌通过性菌毛传递质粒。",
+      "B": "错误，转化是细胞直接吸收游离外源DNA。",
+      "C": "错误，转座子是能在基因组内跳跃的DNA片段。",
+      "D": "错误，转导是噬菌体/病毒介导的DNA转移。",
+      "E": "正确。同源重组又称「基本重组」，是最基本、最普遍的DNA重组方式。"
+    }
+  },
+  {
+    "id": "B2",
+    "type": "A",
+    "subType": "B",
+    "num": "B2",
+    "groupLabel": "B型题（1～4题共用备选答案：A. 接合  B. 转化  C. 转座子  D. 转导  E. 同源重组）",
+    "q": "质粒DNA从一个细胞（细菌）转移至另一细胞（细菌）的DNA转移方式是",
+    "options": {
+      "A": "接合",
+      "B": "转化",
+      "C": "转座子",
+      "D": "转导",
+      "E": "同源重组"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "接合"
+    ],
+    "explanations": {
+      "A": "正确。细菌通过性菌毛相互接触，将质粒DNA从供体菌直接转移到受体菌的方式称为「接合」。",
+      "B": "错误，转化是吸收游离DNA，不通过菌毛接触。",
+      "C": "错误，转座子不是细菌间质粒转移方式。",
+      "D": "错误，转导依赖噬菌体介导。",
+      "E": "错误，同源重组是DNA分子间的序列交换。"
+    }
+  },
+  {
+    "id": "B3",
+    "type": "A",
+    "subType": "B",
+    "num": "B3",
+    "groupLabel": "B型题（1～4题共用备选答案：A. 接合  B. 转化  C. 转座子  D. 转导  E. 同源重组）",
+    "q": "通过自动获取或人为地供给外源DNA，使细胞或培养的宿主细胞获得新的遗传表型，称为",
+    "options": {
+      "A": "接合",
+      "B": "转化",
+      "C": "转座子",
+      "D": "转导",
+      "E": "同源重组"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "转化"
+    ],
+    "explanations": {
+      "A": "错误，接合需要供受体菌接触。",
+      "B": "正确。感受态细菌自动或人工摄取游离外源DNA并改变遗传表型的过程称为「转化」。",
+      "C": "错误，转座子是可移动DNA元件。",
+      "D": "错误，转导需病毒/噬菌体介导。",
+      "E": "错误，同源重组是同源序列间交换。"
+    }
+  },
+  {
+    "id": "B4",
+    "type": "A",
+    "subType": "B",
+    "num": "B4",
+    "groupLabel": "B型题（1～4题共用备选答案：A. 接合  B. 转化  C. 转座子  D. 转导  E. 同源重组）",
+    "q": "当病毒从被感染的（供体）细胞释放出来，再次感染另一（受体）细胞时，发生在供体细胞与接受细胞之间的DNA转移及DNA重组，其方式是",
+    "options": {
+      "A": "接合",
+      "B": "转化",
+      "C": "转座子",
+      "D": "转导",
+      "E": "同源重组"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "转导"
+    ],
+    "explanations": {
+      "A": "错误，接合不涉及病毒。",
+      "B": "错误，转化不涉及病毒。",
+      "C": "错误，转座子不是病毒介导的细胞间基因转移。",
+      "D": "正确。由病毒或噬菌体充当“快递员”把供体细胞DNA带进受体细胞并引起重组的过程，称为「转导」。",
+      "E": "错误，同源重组不特指病毒介导的细胞间转移。"
+    }
+  },
+  {
+    "id": "B5",
+    "type": "A",
+    "subType": "B",
+    "num": "B5",
+    "groupLabel": "B型题（5～7题共用备选答案）",
+    "q": "基因工程中使用的酶是",
+    "options": {
+      "A": "Ⅰ型限制性内切核酸酶",
+      "B": "催化形成磷酸二酯键",
+      "C": "Ⅱ型限制性内切核酸酶",
+      "D": "切除末端磷酸基",
+      "E": "识别特异序列，切割DNA"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "Ⅱ型限制性内切核酸酶"
+    ],
+    "explanations": {
+      "A": "错误，Ⅰ型限制酶切割位点随机且距识别位点太远，不用于基因工程。",
+      "B": "错误，这是DNA连接酶的功能描述，不是酶名称。",
+      "C": "正确。基因工程中精准剪切DNA所用的正是「Ⅱ型限制性内切核酸酶」。",
+      "D": "错误，这是碱性磷酸酶的功能描述。",
+      "E": "错误，这是限制性内切酶的功能描述（对应第7题）。"
+    }
+  },
+  {
+    "id": "B6",
+    "type": "A",
+    "subType": "B",
+    "num": "B6",
+    "groupLabel": "B型题（5～7题共用备选答案）",
+    "q": "DNA连接酶的功能是",
+    "options": {
+      "A": "Ⅰ型限制性内切核酸酶",
+      "B": "催化形成磷酸二酯键",
+      "C": "Ⅱ型限制性内切核酸酶",
+      "D": "切除末端磷酸基",
+      "E": "识别特异序列，切割DNA"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "DNA连接酶"
+    ],
+    "explanations": {
+      "A": "错误，这是限制酶类型名称。",
+      "B": "正确。DNA连接酶催化相邻3'-OH与5'-P之间形成3',5'-磷酸二酯键，将DNA片段共价缝合。",
+      "C": "错误，这是酶名称而非连接酶功能。",
+      "D": "错误，切除末端磷酸基是碱性磷酸酶的功能。",
+      "E": "错误，识别特异序列切割DNA是限制酶的功能。"
+    }
+  },
+  {
+    "id": "B7",
+    "type": "A",
+    "subType": "B",
+    "num": "B7",
+    "groupLabel": "B型题（5～7题共用备选答案）",
+    "q": "限制性内切核酸酶的功能是",
+    "options": {
+      "A": "Ⅰ型限制性内切核酸酶",
+      "B": "催化形成磷酸二酯键",
+      "C": "Ⅱ型限制性内切核酸酶",
+      "D": "切除末端磷酸基",
+      "E": "识别特异序列，切割DNA"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "限制性内切核酸酶"
+    ],
+    "explanations": {
+      "A": "错误，这是类型名称。",
+      "B": "错误，这是DNA连接酶的功能。",
+      "C": "错误，这是酶名称。",
+      "D": "错误，这是碱性磷酸酶的功能。",
+      "E": "正确。限制性内切核酸酶的核心功能就是识别DNA双链上的特异序列并定点切割。"
+    }
+  },
+  {
+    "id": "B8",
+    "type": "A",
+    "subType": "B",
+    "num": "B8",
+    "groupLabel": "B型题（8～10题共用备选答案）",
+    "q": "切除DNA末端磷酸基用",
+    "options": {
+      "A": "RNA聚合酶",
+      "B": "末端转移酶",
+      "C": "碱性磷酸酶",
+      "D": "逆转录酶",
+      "E": "核苷酸酶"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "碱性磷酸酶",
+      "工具酶"
+    ],
+    "explanations": {
+      "A": "错误，RNA聚合酶催化转录合成RNA。",
+      "B": "错误，末端转移酶用于在3'-OH端加同聚物尾巴。",
+      "C": "正确。碱性磷酸酶（CIP/SAP）专门切除DNA 5'-末端的磷酸基团，常用于防止单酶切载体自身环化。",
+      "D": "错误，逆转录酶用于以mRNA为模板合成cDNA。",
+      "E": "错误，核苷酸酶是代谢降解游离核苷酸的酶，不用于基因工程载体脱磷。"
+    }
+  },
+  {
+    "id": "B9",
+    "type": "A",
+    "subType": "B",
+    "num": "B9",
+    "groupLabel": "B型题（8～10题共用备选答案）",
+    "q": "在DNA的3'-羟基端进行同聚物加尾用",
+    "options": {
+      "A": "RNA聚合酶",
+      "B": "末端转移酶",
+      "C": "碱性磷酸酶",
+      "D": "逆转录酶",
+      "E": "核苷酸酶"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "末端转移酶",
+      "同聚物加尾"
+    ],
+    "explanations": {
+      "A": "错误，RNA聚合酶不用于DNA 3'端加尾。",
+      "B": "正确。末端脱氧核苷酸转移酶（TdT，简称末端转移酶）无需模板即可在DNA 3'-OH端连续加上一串相同核苷酸（如polyG或polyC），即同聚物加尾。",
+      "C": "错误，碱性磷酸酶用于切除5'端磷酸。",
+      "D": "错误，逆转录酶用于合成cDNA。",
+      "E": "错误，核苷酸酶不用于加尾。"
+    }
+  },
+  {
+    "id": "B10",
+    "type": "A",
+    "subType": "B",
+    "num": "B10",
+    "groupLabel": "B型题（8～10题共用备选答案）",
+    "q": "合成cDNA用",
+    "options": {
+      "A": "RNA聚合酶",
+      "B": "末端转移酶",
+      "C": "碱性磷酸酶",
+      "D": "逆转录酶",
+      "E": "核苷酸酶"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "逆转录酶",
+      "cDNA"
+    ],
+    "explanations": {
+      "A": "错误，RNA聚合酶是以DNA为模板合成RNA。",
+      "B": "错误，末端转移酶用于3'端加尾。",
+      "C": "错误，碱性磷酸酶用于脱磷酸。",
+      "D": "正确。逆转录酶（RNA指导的DNA聚合酶）以mRNA为模板逆向合成互补DNA（cDNA）。",
+      "E": "错误，核苷酸酶不参与cDNA合成。"
+    }
+  },
+  {
+    "id": "B11",
+    "type": "A",
+    "subType": "B",
+    "num": "B11",
+    "groupLabel": "B型题（11～13题共用备选答案）",
+    "q": "外源基因和载体DNA经EcoRⅠ切割后的连接属",
+    "options": {
+      "A": "同聚物加尾连接",
+      "B": "人工接头连接",
+      "C": "黏性末端连接",
+      "D": "缺口末端连接",
+      "E": "平端连接"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "黏性末端连接"
+    ],
+    "explanations": {
+      "A": "错误，同聚物加尾连接需用末端转移酶加polyG/polyC。",
+      "B": "错误，人工接头连接需在平端接上含酶切位点的短双链寡核苷酸接头。",
+      "C": "正确。EcoRⅠ切割产生5'-AATT互补黏性末端，两者直接互补配对并由连接酶连接，属于「黏性末端连接」。",
+      "D": "错误，非标准连接分类名称。",
+      "E": "错误，EcoRⅠ产生的是黏性末端而非平末端。"
+    }
+  },
+  {
+    "id": "B12",
+    "type": "A",
+    "subType": "B",
+    "num": "B12",
+    "groupLabel": "B型题（11～13题共用备选答案）",
+    "q": "在外源基因和载体DNA末端添加同聚物序列后再行连接属",
+    "options": {
+      "A": "同聚物加尾连接",
+      "B": "人工接头连接",
+      "C": "黏性末端连接",
+      "D": "缺口末端连接",
+      "E": "平端连接"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "同聚物加尾连接"
+    ],
+    "explanations": {
+      "A": "正确。用末端转移酶分别给载体加polyG、给外源DNA加polyC，制造出互补尾巴后再连接，称为「同聚物加尾连接」。",
+      "B": "错误，人工接头添加的是含特定限制酶切位点的短核苷酸接头（对应第13题）。",
+      "C": "错误，第11题才是直接黏性末端连接。",
+      "D": "错误，非对应术语。",
+      "E": "错误，平端连接不添加同聚物尾巴。"
+    }
+  },
+  {
+    "id": "B13",
+    "type": "A",
+    "subType": "B",
+    "num": "B13",
+    "groupLabel": "B型题（11～13题共用备选答案）",
+    "q": "在外源基因和载体DNA末端添加短核苷酸序列制造黏性末端再行连接属",
+    "options": {
+      "A": "同聚物加尾连接",
+      "B": "人工接头连接",
+      "C": "黏性末端连接",
+      "D": "缺口末端连接",
+      "E": "平端连接"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "人工接头连接"
+    ],
+    "explanations": {
+      "A": "错误，同聚物加尾是加同一碱基的长链（如GGGG）。",
+      "B": "正确。给平端DNA接上人工合成的含有限制酶切位点的短双链寡核苷酸接头（linker）或衔接头（adapter），再酶切出黏性末端进行连接，称为「人工接头连接」。",
+      "C": "错误，直接由相同限制酶切出的才是普通黏性末端连接。",
+      "D": "错误，非对应术语。",
+      "E": "错误，加接头正是为了把难连的平端变成好连的黏性末端。"
+    }
+  },
+  {
+    "id": "B14",
+    "type": "A",
+    "subType": "B",
+    "num": "B14",
+    "groupLabel": "B型题（14～16题共用备选答案）",
+    "q": "某识别6核苷酸序列的限制性内切酶切割 5'-……AGCTG↓AATTC……-3' 产生",
+    "options": {
+      "A": "5'突出黏性端",
+      "B": "3'突出黏性端",
+      "C": "5'和3'突出黏性端",
+      "D": "5'或3'突出黏性端",
+      "E": "平末端"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "黏性末端判断"
+    ],
+    "explanations": {
+      "A": "正确！6碱基回文核心是 GAATTC（EcoRⅠ），切点在左偏位置 G↓AATTC，切开后右侧留出 5'-AATT 悬空尾巴，即「5'突出黏性端」。",
+      "B": "错误，切点偏右（如CTGCA↓G）才产生3'突出端。",
+      "C": "错误，一次酶切只产生单一类型突出端。",
+      "D": "错误，序列确定，必为5'突出端。",
+      "E": "错误，切点不在回文正中央，不是平末端。"
+    }
+  },
+  {
+    "id": "B15",
+    "type": "A",
+    "subType": "B",
+    "num": "B15",
+    "groupLabel": "B型题（14～16题共用备选答案）",
+    "q": "某识别6核苷酸序列的限制性内切酶切割 5'-……CTGCA↓GAGTC……-3' 产生",
+    "options": {
+      "A": "5'突出黏性端",
+      "B": "3'突出黏性端",
+      "C": "5'和3'突出黏性端",
+      "D": "5'或3'突出黏性端",
+      "E": "平末端"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "黏性末端判断",
+      "PstI"
+    ],
+    "explanations": {
+      "A": "错误，切点偏左才产生5'突出端。",
+      "B": "正确！6碱基回文核心是 CTGCAG（PstⅠ），切点偏右侧 CTGCA↓G，切开后左侧留出 TGCA-3' 悬空尾巴，即「3'突出黏性端」！",
+      "C": "错误，不会同时产生5'和3'突出端。",
+      "D": "错误，切点确定，必为3'突出端。",
+      "E": "错误，切点不在正中央，不是平末端。"
+    }
+  },
+  {
+    "id": "B16",
+    "type": "A",
+    "subType": "B",
+    "num": "B16",
+    "groupLabel": "B型题（14～16题共用备选答案）",
+    "q": "某识别6核苷酸序列的限制性内切酶切割 5'-……AGGTT↓AACAG……-3' 产生",
+    "options": {
+      "A": "5'突出黏性端",
+      "B": "3'突出黏性端",
+      "C": "5'和3'突出黏性端",
+      "D": "5'或3'突出黏性端",
+      "E": "平末端"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "平末端判断",
+      "HpaI"
+    ],
+    "explanations": {
+      "A": "错误，没有5'单链突出。",
+      "B": "错误，没有3'单链突出。",
+      "C": "错误，上下两条链齐平切断。",
+      "D": "错误，无突出单链。",
+      "E": "正确！6碱基回文核心是 GTT↓AAC（HpaⅠ），切点恰好在正中央对称轴上，上下两链在同一垂直位置齐刷刷切断，产生「平末端」！"
+    }
+  },
+  {
+    "id": "B17",
+    "type": "A",
+    "subType": "B",
+    "num": "B17",
+    "groupLabel": "B型题（17～20题共用备选答案）",
+    "q": "生成重组DNA分子的是",
+    "options": {
+      "A": "基因载体的特异性切割",
+      "B": "具有互补黏性末端的外源基因与载体连接",
+      "C": "重组DNA分子导入宿主细胞",
+      "D": "表达目的DNA编码的蛋白质",
+      "E": "筛选、繁殖含有重组分子的宿主细胞"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "重组DNA基本流程"
+    ],
+    "explanations": {
+      "A": "错误，切割载体只是准备开口，尚未生成重组分子。",
+      "B": "正确。将外源目的基因与载体连接在一起的瞬间，就生成了「重组DNA分子」。",
+      "C": "错误，这是转化/转染步骤。",
+      "D": "错误，这是目的基因表达步骤。",
+      "E": "错误，这是重组体筛选与扩增克隆步骤。"
+    }
+  },
+  {
+    "id": "B18",
+    "type": "A",
+    "subType": "B",
+    "num": "B18",
+    "groupLabel": "B型题（17～20题共用备选答案）",
+    "q": "需要限制性内切核酸酶的是",
+    "options": {
+      "A": "基因载体的特异性切割",
+      "B": "具有互补黏性末端的外源基因与载体连接",
+      "C": "重组DNA分子导入宿主细胞",
+      "D": "表达目的DNA编码的蛋白质",
+      "E": "筛选、繁殖含有重组分子的宿主细胞"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "限制性内切核酸酶"
+    ],
+    "explanations": {
+      "A": "正确。特异性切开基因载体（和目的DNA）必须使用Ⅱ型限制性内切核酸酶。",
+      "B": "错误，连接需要DNA连接酶。",
+      "C": "错误，导入宿主细胞用CaCl₂转化或脂质体转染。",
+      "D": "错误，表达依赖宿主细胞的转录翻译系统。",
+      "E": "错误，筛选繁殖依赖选择培养基培养。"
+    }
+  },
+  {
+    "id": "B19",
+    "type": "A",
+    "subType": "B",
+    "num": "B19",
+    "groupLabel": "B型题（17～20题共用备选答案）",
+    "q": "获得了DNA克隆的是",
+    "options": {
+      "A": "基因载体的特异性切割",
+      "B": "具有互补黏性末端的外源基因与载体连接",
+      "C": "重组DNA分子导入宿主细胞",
+      "D": "表达目的DNA编码的蛋白质",
+      "E": "筛选、繁殖含有重组分子的宿主细胞"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "DNA克隆"
+    ],
+    "textbookNote": "原书参考答案印为 D（表达目的DNA编码的蛋白质），但从概念上「筛选、繁殖含有重组分子的宿主细胞（E）」才是获得大量相同拷贝「DNA克隆」的直接对应步骤（D 为基因表达）。本题保留原书标答 D 供核对。",
+    "explanations": {
+      "A": "错误，这是酶切步骤。",
+      "B": "错误，这是体外连接步骤。",
+      "C": "错误，这是转化/转染步骤。",
+      "D": "原书参考答案（见上方教材提示；严格概念下 E 更准确对应 DNA 克隆，D 对应基因表达）。",
+      "E": "概念对应：筛选出阳性重组菌并大量无性繁殖，即获得了大量相同的目的 DNA 克隆。"
+    }
+  },
+  {
+    "id": "B20",
+    "type": "A",
+    "subType": "B",
+    "num": "B20",
+    "groupLabel": "B型题（17～20题共用备选答案）",
+    "q": "应用转化、转染技术的是",
+    "options": {
+      "A": "基因载体的特异性切割",
+      "B": "具有互补黏性末端的外源基因与载体连接",
+      "C": "重组DNA分子导入宿主细胞",
+      "D": "表达目的DNA编码的蛋白质",
+      "E": "筛选、繁殖含有重组分子的宿主细胞"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "转化与转染"
+    ],
+    "explanations": {
+      "A": "错误，酶切在体外进行。",
+      "B": "错误，连接在体外进行。",
+      "C": "正确。将重组DNA分子导入细菌叫转化，导入真核细胞叫转染，合称「重组DNA分子导入宿主细胞」。",
+      "D": "错误，表达发生在导入之后。",
+      "E": "错误，筛选繁殖发生在导入之后。"
+    }
+  },
+  {
+    "id": "B21",
+    "type": "A",
+    "subType": "B",
+    "num": "B21",
+    "groupLabel": "B型题（21～22题共用备选答案：A. 细菌  B. 质粒  C. 支原体  D. 衣原体  E. 酵母）",
+    "q": "常用作表达外源基因的原核表达体系是",
+    "options": {
+      "A": "细菌",
+      "B": "质粒",
+      "C": "支原体",
+      "D": "衣原体",
+      "E": "酵母"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "原核表达体系"
+    ],
+    "explanations": {
+      "A": "正确。细菌（尤其是大肠埃希菌和枯草芽孢杆菌）是最常用的原核表达宿主体系。",
+      "B": "错误，质粒是DNA载体，不是细胞表达体系。",
+      "C": "错误，支原体不作常规基因工程表达体系。",
+      "D": "错误，衣原体是专性胞内寄生原核微生物，不作表达体系。",
+      "E": "错误，酵母是真核表达体系。"
+    }
+  },
+  {
+    "id": "B22",
+    "type": "A",
+    "subType": "B",
+    "num": "B22",
+    "groupLabel": "B型题（21～22题共用备选答案：A. 细菌  B. 质粒  C. 支原体  D. 衣原体  E. 酵母）",
+    "q": "常用作表达外源基因的真核表达体系是",
+    "options": {
+      "A": "细菌",
+      "B": "质粒",
+      "C": "支原体",
+      "D": "衣原体",
+      "E": "酵母"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "真核表达体系"
+    ],
+    "explanations": {
+      "A": "错误，细菌属于原核表达体系。",
+      "B": "错误，质粒是DNA载体。",
+      "C": "错误，支原体属于原核微生物。",
+      "D": "错误，衣原体属于原核微生物。",
+      "E": "正确。酵母（酿酒酵母、毕赤酵母）是最常用的单细胞真核表达体系。"
+    }
+  },
+  {
+    "id": "B23",
+    "type": "A",
+    "subType": "B",
+    "num": "B23",
+    "groupLabel": "B型题（23～24题共用备选答案）",
+    "q": "分离细胞染色体DNA可制备",
+    "options": {
+      "A": "mRNA文库",
+      "B": "RNA文库",
+      "C": "rRNA文库",
+      "D": "cDNA文库",
+      "E": "基因组DNA文库"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "基因组DNA文库"
+    ],
+    "explanations": {
+      "A": "错误，通常不直接建mRNA文库，而是逆转录成稳定的cDNA文库。",
+      "B": "错误，RNA易降解且不能直接插进DNA载体克隆。",
+      "C": "错误，无常规rRNA文库。",
+      "D": "错误，cDNA文库是由总mRNA逆转录制备的。",
+      "E": "正确。分离细胞核染色体DNA经限制酶部分切割、连接大容量载体即可制备「基因组DNA文库」。"
+    }
+  },
+  {
+    "id": "B24",
+    "type": "A",
+    "subType": "B",
+    "num": "B24",
+    "groupLabel": "B型题（23～24题共用备选答案）",
+    "q": "分离细胞总mRNA可制备",
+    "options": {
+      "A": "mRNA文库",
+      "B": "RNA文库",
+      "C": "rRNA文库",
+      "D": "cDNA文库",
+      "E": "基因组DNA文库"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "cDNA文库"
+    ],
+    "explanations": {
+      "A": "错误，需将mRNA逆转录为双链cDNA才能克隆保存成cDNA文库。",
+      "B": "错误，RNA无法直接作为克隆载体插入片段保存。",
+      "C": "错误，与rRNA无关。",
+      "D": "正确。分离细胞总mRNA经逆转录合成双链cDNA并克隆进载体，即制备出「cDNA文库」。",
+      "E": "错误，基因组DNA文库是用染色体DNA制备的。"
+    }
+  },
+  {
+    "id": "X1",
+    "type": "X",
+    "num": "1",
+    "q": "自然界基因转移可能伴随DNA重组的有",
+    "options": {
+      "A": "接合",
+      "B": "转化",
+      "C": "转导",
+      "D": "转座",
+      "E": "同源重组"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "自然界DNA重组与基因转移"
+    ],
+    "explanations": {
+      "A": "正确。接合（如Hfr菌株转移染色体DNA）伴随受体菌内同源重组。",
+      "B": "正确。转化吸收的游离外源DNA通过重组整合到宿主染色体。",
+      "C": "正确。转导由噬菌体带入供体DNA并整合重组进受体菌。",
+      "D": "正确。转座子跳跃插入本身就是转座重组。",
+      "E": "正确。同源重组是最基本的自然DNA重组方式。"
+    }
+  },
+  {
+    "id": "X2",
+    "type": "X",
+    "num": "2",
+    "q": "将重组DNA分子导入宿主细胞的方法有",
+    "options": {
+      "A": "接合",
+      "B": "转座",
+      "C": "转化",
+      "D": "转染",
+      "E": "感染"
+    },
+    "ans": [
+      "C",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "重组DNA导入方法"
+    ],
+    "explanations": {
+      "A": "错误，接合是自然界细菌间传递质粒的方式，不是基因工程常规人工导入方法。",
+      "B": "错误，转座是DNA在细胞内部染色体位点间跳跃，不是把体外重组DNA导进细胞的方法。",
+      "C": "正确。转化（如CaCl₂热激/电击）用于将重组质粒导入细菌。",
+      "D": "正确。转染（如脂质体/磷酸钙/电穿孔）用于将重组DNA导入真核细胞。",
+      "E": "正确。感染（如λ噬菌体体外包装感染细菌、病毒载体感染真核细胞）是高效的导入方式。"
+    }
+  },
+  {
+    "id": "X3",
+    "type": "X",
+    "num": "3",
+    "q": "常用的真核表达体系有",
+    "options": {
+      "A": "酵母",
+      "B": "大肠埃希菌",
+      "C": "昆虫",
+      "D": "哺乳动物细胞",
+      "E": "植物细胞"
+    },
+    "ans": [
+      "A",
+      "C",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "真核表达体系"
+    ],
+    "explanations": {
+      "A": "正确。酵母（酿酒酵母、毕赤酵母）是最常用的单细胞真核表达体系。",
+      "B": "错误，大肠埃希菌是最典型的「原核」表达体系！",
+      "C": "正确。昆虫细胞-杆状病毒体系是高效真核表达体系。",
+      "D": "正确。哺乳动物细胞（CHO、HEK293）最适合表达人源复杂糖蛋白。",
+      "E": "正确。植物细胞/转基因植物生物反应器也属于真核表达体系。"
+    }
+  },
+  {
+    "id": "X4",
+    "type": "X",
+    "num": "4",
+    "q": "基因工程中，用原核细胞表达真核来源蛋白质可能会遇到的困难有",
+    "options": {
+      "A": "原核生物的DNA聚合酶不能表达真核细胞蛋白质",
+      "B": "真核细胞mRNA没有S-D序列，不能与细菌核糖体结合",
+      "C": "原核细胞缺乏诸如糖基化等翻译后加工处理的酶类",
+      "D": "真核细胞蛋白产物往往被细菌蛋白酶视为异己蛋白而分解",
+      "E": "真核细胞的启动子不能被细菌RNA聚合酶识别"
+    },
+    "ans": [
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "原核表达真核蛋白的困难"
+    ],
+    "explanations": {
+      "A": "错误，DNA聚合酶只管「复制DNA」（细菌DNA聚合酶照样能完美复制插在质粒里的真核DNA！），不管蛋白质表达。",
+      "B": "正确。细菌核糖体必须靠S-D序列结合mRNA启动翻译，因此原核表达载体必须人为提供S-D序列。",
+      "C": "正确。细菌没有内质网和高尔基体，无法进行复杂糖基化修饰和正确二硫键折叠。",
+      "D": "正确。细菌常把表达出的外源真核短肽/蛋白当作异己蛋白迅速降解（所以常需融合表达或形成包涵体保护）。",
+      "E": "正确。原核和真核启动子结构完全不同，细菌RNA聚合酶不认识真核启动子，必须换用原核强启动子（如lac、tac、T7）。"
+    }
+  },
+  {
+    "id": "X5",
+    "type": "X",
+    "num": "5",
+    "q": "在原核生物表达实验中，载体应具备",
+    "options": {
+      "A": "可选择的多克隆位点",
+      "B": "3'端的加尾信号",
+      "C": "适当的启动子",
+      "D": "抗生素抗性基因",
+      "E": "转录终止信号"
+    },
+    "ans": [
+      "A",
+      "C",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "原核表达载体元件"
+    ],
+    "explanations": {
+      "A": "正确。多克隆位点（MCS）用于方便插入外源基因。",
+      "B": "错误，3'端Poly(A)加尾信号是「真核」表达载体独有的，原核表达载体不需要！",
+      "C": "正确。需要强而可诱导的原核启动子（如T7、lac、tac启动子）。",
+      "D": "正确。需要抗生素抗性基因（如Ampʳ、Kanʳ）作为筛选标记。",
+      "E": "正确。需要转录终止子及时终止转录防止通读影响质粒复制。"
+    }
+  },
+  {
+    "id": "X6",
+    "type": "X",
+    "num": "6",
+    "q": "▲下列关于质粒载体的叙述正确的是",
+    "options": {
+      "A": "具有自我复制能力",
+      "B": "有些质粒常携带抗药性基因",
+      "C": "为小分子环状DNA",
+      "D": "含有多克隆位点"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "topics": [
+      "质粒载体特征"
+    ],
+    "explanations": {
+      "A": "正确。质粒带有复制起点ori，能在细菌中独立自主复制。",
+      "B": "正确。如Ampʳ、Tetʳ、Kanʳ等抗药基因常作为筛选标志。",
+      "C": "正确。质粒本质是分子量较小的共价闭合环状双链DNA。",
+      "D": "正确。经人工改造的质粒载体都含有多克隆位点（MCS）方便插外源基因。"
+    }
+  },
+  {
+    "id": "X7",
+    "type": "X",
+    "num": "7",
+    "q": "★在重组DNA的过程中，目的DNA可来自",
+    "options": {
+      "A": "人工合成的DNA",
+      "B": "真核细胞染色体DNA",
+      "C": "真核细胞mRNA逆转录获得的cDNA",
+      "D": "聚合酶链式反应（PCR）所获得的DNA",
+      "E": "原核细胞染色体DNA"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "获取目的DNA来源"
+    ],
+    "explanations": {
+      "A": "正确。化学合成法适合短肽基因或密码子优化基因。",
+      "B": "正确。可从真核基因组DNA文库中筛选获取。",
+      "C": "正确。cDNA文库或RT-PCR是获取真核无内含子编码区的核心途径。",
+      "D": "正确。PCR是目前获取已知序列目的DNA最常用的方法。",
+      "E": "正确。原核基因无内含子，可直接从原核细胞染色体DNA或文库中扩增/分离获取。"
+    }
+  },
+  {
+    "id": "X8",
+    "type": "X",
+    "num": "8",
+    "q": "▲重组技术中，用来筛选重组体的方法有",
+    "options": {
+      "A": "标志补救",
+      "B": "分子杂交",
+      "C": "特异性抗体与产物结合",
+      "D": "紫外分光光度计分析"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C"
+    ],
+    "topics": [
+      "重组体筛选方法"
+    ],
+    "explanations": {
+      "A": "正确。如α-互补蓝白斑筛选属于标志补救。",
+      "B": "正确。菌落/噬菌斑原位核酸分子杂交可精准挑出含目的基因的克隆。",
+      "C": "正确。对于表达文库可用特异性抗体（免疫学方法）筛选表达目的蛋白的阳性克隆。",
+      "D": "错误，紫外分光光度计（OD₂₆₀/OD₂₈₀）只能测DNA溶液的总浓度和纯度，根本分辨不出有没有插进目的基因！"
+    }
+  },
+  {
+    "id": "X9",
+    "type": "X",
+    "num": "9",
+    "q": "▲重组DNA技术中，常用到的酶是",
+    "options": {
+      "A": "限制性内切核酸酶",
+      "B": "DNA连接酶",
+      "C": "DNA解螺旋酶",
+      "D": "逆转录酶"
+    },
+    "ans": [
+      "A",
+      "B",
+      "D"
+    ],
+    "topics": [
+      "重组DNA工具酶"
+    ],
+    "explanations": {
+      "A": "正确。限制性内切核酸酶用于特异切割DNA。",
+      "B": "正确。DNA连接酶用于共价连接载体与目的DNA。",
+      "C": "错误，DNA解螺旋酶是细胞体内复制用的酶，体外重组DNA操作一般用高温或碱变性，不常用解螺旋酶。",
+      "D": "正确。逆转录酶用于从mRNA合成cDNA。"
+    }
+  },
+  {
+    "id": "X10",
+    "type": "X",
+    "num": "10",
+    "q": "当使用两种作用条件不同的限制性内切核酸酶时，合适的操作是",
+    "options": {
+      "A": "先低盐，后高盐",
+      "B": "先高盐，后低盐",
+      "C": "先低温，后高温",
+      "D": "使用通用缓冲液",
+      "E": "使用通用条件"
+    },
+    "ans": [
+      "A",
+      "C",
+      "D"
+    ],
+    "topics": [
+      "双酶切操作技巧"
+    ],
+    "explanations": {
+      "A": "正确。先在低盐缓冲液中切完第一种酶，再补加一点盐调高盐浓度继续切第二种酶，不用中间繁琐纯化！（反过来先高盐没法直接变低盐）。",
+      "B": "错误，先高盐后低盐必须中途纯化脱盐，不如先低盐后高盐方便。",
+      "C": "正确。若两酶最适温度不同（如25℃和37℃/65℃），应先低温切完再升温切（防止高温先把低温酶烫失活）。",
+      "D": "正确。如今各大试剂公司推出了兼容绝大多数限制酶的通用缓冲液（如CutSmart/FastDigest），可一步同时双酶切。",
+      "E": "错误，两种酶作用条件本身不同，不存在随意套用的“通用条件”，需针对缓冲液盐度和温度合理安排。"
+    }
+  }
+];
+
+const BLANKS = [];
+
+const TERMS = [
+  {
+    "t": "1. 克隆",
+    "a": "来自同一始祖的相同副本或拷贝的集合。"
+  },
+  {
+    "t": "2. 同源重组",
+    "a": "发生在同源序列间的重组称为同源重组，又称基本重组。它通过链的断裂和再连接，在两个DNA分子同源序列间进行单链或双链片段的交换。同源重组的发生依赖两分子间序列的相同或类似性。"
+  },
+  {
+    "t": "3. DNA重组",
+    "a": "是指发生在DNA分子内或DNA分子之间碱基序列的交换、重排和转移的现象，是已有遗传物质或遗传信息的重新组合。"
+  },
+  {
+    "t": "4. 重组DNA技术",
+    "a": "通过体外操作将不同来源的两个或以上DNA分子重新组合，形成新功能DNA分子的方法。"
+  },
+  {
+    "t": "5. 基因工程",
+    "a": "【原书参考答案】见讲义。\n【核心要点补充】又称重组DNA技术或分子克隆，是指按照人们的意愿，在体外通过对核酸分子进行剪切、拼接和重新组合，再将重组DNA分子导入宿主细胞内进行无性繁殖和表达，从而定向改造生物遗传性状或大量生产特定基因产物（蛋白质）的技术。"
+  },
+  {
+    "t": "6. 接合",
+    "a": "当细胞与细胞或细菌通过菌毛相互接触时，质粒DNA从一个细胞（细菌）转移至另一细胞（细菌）的DNA转移。"
+  },
+  {
+    "t": "7. 转导",
+    "a": "通过病毒或病毒载体介导将一个宿主的DNA转移到另一个宿主细胞中并引起的DNA重组现象。"
+  },
+  {
+    "t": "8. 转化",
+    "a": "是指接受细胞（或细菌）获得供体细胞（或细菌）游离的DNA片段，并引起自身遗传改变的过程。受体菌需处于敏化（感受态）状态，这种状态可以通过自然饥饿、生长密度或实验室诱导（如CaCl₂）而达到。转化分为自然转化和人工转化。"
+  },
+  {
+    "t": "9. 转座子",
+    "a": "可从一个染色体位点转移到另一位点的DNA序列。"
+  },
+  {
+    "t": "10. 质粒",
+    "a": "细菌染色体外具有自主复制能力的共价闭环小分子双链DNA。"
+  },
+  {
+    "t": "11. 载体",
+    "a": "【原书参考答案】见讲义。\n【核心要点补充】又称基因载体（vector），是指在基因工程中能够携带外源目的DNA进入宿主细胞，并能在宿主细胞内自主复制、扩增甚至表达目的基因的DNA运载工具（如质粒、噬菌体、病毒载体、BAC、YAC等）。"
+  },
+  {
+    "t": "12. 克隆载体",
+    "a": "使插入的外源DNA序列被扩增而特意设计的载体。"
+  },
+  {
+    "t": "13. 表达载体",
+    "a": "使插入的外源DNA序列可转录翻译成多肽链而特意设计的载体。"
+  },
+  {
+    "t": "14. 限制性内切核酸酶",
+    "a": "识别DNA的特异序列，并在识别位点或其周围切割双链DNA的一类内切酶。"
+  },
+  {
+    "t": "15. 黏性末端",
+    "a": "一些限制性内切核酸酶切割DNA分子后，形成5'端或3'端突出的单链区，这2条单链来自同一DNA分子，彼此互补，称为黏性末端或黏端。"
+  },
+  {
+    "t": "16. 基因文库",
+    "a": "通过克隆方法保存在适当宿主中的一群混合的DNA分子，所有这些分子的插入片段的总和可代表某种生物的全部基因组序列或全部mRNA序列。包括基因组文库和cDNA文库两类：基因组文库是指含有某种生物体（或组织、细胞）全部基因随机片段的重组DNA克隆群体；cDNA文库是指特定组织或细胞的全部mRNA逆转录合成的cDNA组成的重组克隆群体。"
+  },
+  {
+    "t": "17. 感受态细胞",
+    "a": "宿主细胞经用CaCl₂等方法预处理，处于容易接受外源DNA的状态。"
+  }
+];
+
+const ESSAYS = [
+  {
+    "q": "1. 什么是DNA重组？简述自然界中常见的DNA重组与基因转移形式。",
+    "a": "① DNA重组是指发生在DNA分子内或DNA分子之间碱基序列的交换、重排和转移的现象，是已有遗传物质或遗传信息的重新组合。\n② 自然界基因转移伴发重组有两大类形式：\n- 自然界的DNA重组：同源重组（基本重组）、位点特异性重组（如λ噬菌体整合、免疫球蛋白基因重排）、转座重组；\n- 细菌的基因转移：接合（性菌毛传递质粒）、转化（摄取游离DNA）、转导（噬菌体介导转移）等。"
+  },
+  {
+    "q": "2. 简述重组DNA技术或基因工程的基本流程。",
+    "a": "重组DNA技术的基本操作过程可形象归纳为“分、切、接、转、筛、表”6个步骤：\n① 目的DNA的获取（分）：可通过化学合成法、基因组DNA文库、cDNA文库、PCR/RT-PCR等方法获取；\n② 克隆载体的选择和构建（切）：根据实验目的选择合适的载体并用限制性内切酶特异性切割；\n③ 外源基因与载体的连接（接）：用DNA连接酶将外源DNA与载体共价连接形成重组DNA分子；\n④ 重组DNA导入宿主细胞（转）：经转化（细菌）、转染（真核细胞）或感染导入宿主细胞并随宿主繁殖扩增；\n⑤ 重组体的筛选与鉴定（筛）：采用抗药性筛选、蓝白斑标志补救、分子杂交、PCR/酶切或免疫学方法筛出阳性克隆；\n⑥ 克隆基因的表达（表）：借助相应原核或真核表达体系转录翻译获得目标蛋白质，并分离纯化。"
+  },
+  {
+    "q": "3. 用于重组DNA技术或基因工程的载体需具备哪些特征？",
+    "a": "【原书参考答案】见讲义。\n【核心要点补充】一个理想的基因克隆载体需具备：① 具有独立自主的复制起点（ori），能在宿主细胞内稳定复制扩增；② 具有多种单一限制性内切酶识别位点（多克隆位点MCS），便于插入外源基因而不破坏载体关键功能区；③ 具有可供筛选的遗传标志基因（如抗生素抗性基因、lacZ蓝白斑基因）；④ 分子量较小、拷贝数高、易于分离纯化且具有足够的外源DNA装载容量；⑤ 安全性好（不向环境扩散或无致病性）。若是表达载体，还需具备强而可控的启动子、翻译起始信号（原核S-D序列/真核Kozak序列）及转录终止子（真核还需Poly(A)加尾信号）。"
+  },
+  {
+    "q": "4. 试述获得目的DNA的常用方法。",
+    "a": "获得目的DNA的常用方法主要有4种：\n① 化学合成法：适合于已知序列且片段较短的DNA，由DNA合成仪自动合成；\n② 基因组DNA文库筛选：用标记探针从基因组文库中杂交筛选；\n③ cDNA文库筛选：从特定组织细胞的cDNA文库中筛选（不含内含子）；\n④ PCR或RT-PCR扩增：序列已知时最快捷高效的方法（真核基因常提取mRNA做RT-PCR获取无内含子编码区）。"
+  },
+  {
+    "q": "5. 重组DNA技术或基因工程中如何对重组体进行筛选和鉴定？",
+    "a": "基因工程中对重组体进行筛选和鉴定可采用三大类方法：\n① 遗传学方法：抗药性标志筛选（如插入失活法筛选pBR322的Ampʳ/Tetʳ）、标志补救筛选（如lacZ α-互补蓝白斑筛选）；\n② 分子生物学方法：菌落/噬菌斑原位核酸分子杂交（Southern杂交）、菌落PCR鉴定、质粒提取后限制性内切酶酶切电泳图谱分析及DNA测序鉴定；\n③ 免疫学方法：对表达文库或表达菌株用特异性抗体（如Western blot、ELISA、免疫印迹）检测目标蛋白质产物。"
+  },
+  {
+    "q": "6. 重组DNA技术中蓝白斑筛选的原理是什么？",
+    "a": "许多载体（如pUC、pGEM系列载体等）都带有lacZ基因的调控序列和β-半乳糖苷酶氨基端146个氨基酸残基（α片段）的编码序列，在该序列中含有多克隆位点（MCS）。大肠埃希菌宿主菌株（如DH5α、JM109等）基因组带有编码β-半乳糖苷酶羧基端序列（ω片段）的信息。各自独立时，α片段和ω片段均无酶活性。\n当空载体转化大肠埃希菌后，α片段与ω片段结合实现「α-互补」，产生有活性的完整β-半乳糖苷酶，后者能水解培养基中的无色人工底物X-gal生成蓝色产物，菌落呈蓝色；\n如果外源目的基因插入到pUC载体的MCS内，则破坏了lacZ α片段的编码，重组子无法形成有活性的β-半乳糖苷酶，不能分解X-gal，在含X-gal和IPTG的平板上长出「白色菌落」。口诀「空蓝重白」，借此即可快速肉眼挑选阳性重组体。"
+  },
+  {
+    "q": "7. 简述利用重组大肠埃希菌生产人胰岛素的基本流程。",
+    "a": "① 总体设计：人胰岛素由A链（21肽）和B链（30肽）通过二硫键连接而成，且不含甲硫氨酸。大肠杆菌无法剪接真核内含子也缺乏酶切胰岛素原的加工系统，故常采用A、B链分别融合表达法（或胰岛素原表达法）。\n② 具体操作（分、切、接、转、筛、表）：\n- 分：根据人胰岛素A链、B链氨基酸序列，按大肠杆菌偏爱密码子人工化学合成编码A链和B链的基因（5'端加上甲硫氨酸密码子ATG）；\n- 切与接：分别用限制酶切割并连接到含lacZ（β-半乳糖苷酶）基因的原核表达载体中，构建融合表达载体；\n- 转与筛：CaCl₂法转化大肠埃希菌感受态细胞，经抗生素筛选及测序鉴定阳性工程菌；\n- 表与纯化加工：IPTG诱导工程菌大量表达「β-半乳糖苷酶—胰岛素A/B链」融合蛋白（防止短肽被细菌蛋白酶降解），收集菌体裂解纯化，用溴化氰切断甲硫氨酸处释放出完整A链和B链，再在体外适当氧化条件下使A、B链正确形成二硫键，纯化即得有生物活性的重组人胰岛素。"
+  },
+  {
+    "q": "8.【分析论述题1】比较原核表达体系（大肠埃希菌）和真核表达体系（哺乳动物细胞作为宿主）各自的优缺点。",
+    "a": "【原书参考答案】见讲义。\n【核心对比要点】\n1. 原核表达体系（大肠埃希菌）：\n- 优点：① 遗传背景清楚、操作简便；② 生长繁殖极快、培养周期短；③ 培养基廉价、表达产量极高、易于大规模发酵生产。\n- 缺点：① 不能剪接真核基因组内含子（只能表达cDNA）；② 缺乏内质网和高尔基体，不能进行糖基化、磷酸化等复杂真核翻译后修饰及复杂二硫键正确折叠；③ 过量表达外源真核蛋白易形成不溶性无活性的「包涵体」，需复杂变性复性；④ 细菌裂解产物含内毒素（脂多糖），纯化要求高。\n2. 真核表达体系（哺乳动物细胞，如CHO、HEK293）：\n- 优点：① 拥有完整的真核剪接及内质网/高尔基体翻译后加工系统，表达的人源糖蛋白折叠正确、修饰最接近人体天然状态、生物活性最高、免疫原性最低；② 可分泌到培养基中便于下游纯化，无细菌内毒素。\n- 缺点：① 细胞生长慢、培养周期长；② 培养基和设备昂贵、操作要求严格（易污染）；③ 表达产量通常低于大肠杆菌、生产成本高。"
+  },
+  {
+    "q": "9.【分析论述题2】人类基因组DNA中的胰岛素基因能否直接插入典型的原核基因表达载体来表达胰岛素重组蛋白质？为什么？请提出几种获得人胰岛素目的DNA的常用方法。",
+    "a": "（1）不能。\n（2）原因：① 人类基因组DNA中的胰岛素基因含有内含子序列，而原核表达系统（如大肠埃希菌）缺乏真核mRNA剪接机制，无法切除内含子，不能翻译出正确肽链；② 人体内成熟胰岛素需由前胰岛素原切除信号肽和C肽、并正确形成二硫键加工而成，原核系统缺乏此类真核翻译后加工酶类；③ 真核基因启动子不能被细菌RNA聚合酶识别，mRNA也缺乏S-D序列。因此必须去除内含子并采用原核表达载体及后续分离加工工艺。\n（3）获得人胰岛素目的DNA的常用方法：① 化学合成法（按A、B链氨基酸序列和细菌偏爱密码子人工合成）；② RT-PCR法（提取人胰岛β细胞总RNA，逆转录成cDNA再PCR扩增胰岛素原编码序列）；③ cDNA文库筛选法（从人胰岛cDNA文库中用探针筛选）。"
+  },
+  {
+    "q": "10.【分析论述题3】科学家从一种濒危野生海洋动物中发现了一种新的具有重要药用价值的分泌性蛋白质，但其体内含量极低且不能捕杀这种野生海洋动物，请你根据所学的基因工程知识，设计一个利用重组大肠埃希菌生产该重组蛋白质的方案，简述其基本流程或步骤。",
+    "a": "（1）总体设计：因不能捕杀濒危动物，可通过无创/微创采集极微量分泌该蛋白的组织（或利用已测定的少量蛋白氨基酸序列反推核苷酸序列、按大肠杆菌偏爱密码子人工化学合成目的基因，避免内含子问题），配套原核强表达载体（如pET系列）与大肠埃希菌BL21(DE3)菌株构建重组工程菌，必要时添加融合标签（如His/GST标签）提高可溶性与纯化效率。\n（2）基本流程（「分、切、接、转、筛、表」）：\n① 分（获取目的DNA）：提取微量组织总mRNA行RT-PCR扩增无内含子编码区（去除真核信号肽序列），或根据已知氨基酸序列按大肠杆菌密码子偏爱性人工化学合成目的DNA；\n② 切（双酶切）：用相同的两种限制性内切酶分别切割目的DNA和原核表达载体（如pET-28a），防止自连和反向插入；\n③ 接（连接）：用T4 DNA连接酶共价连接构建重组表达质粒；\n④ 转（转化）：用CaCl₂法制备感受态大肠埃希菌，热激转化导入重组质粒；\n⑤ 筛（筛选鉴定）：涂布含相应抗生素（如卡那霉素）平板初筛，再通过菌落PCR、双酶切电泳及DNA测序确证阳性重组子；\n⑥ 表（诱导表达与纯化鉴定）：将正确质粒转入表达菌株BL21(DE3)，优化温度和IPTG浓度诱导大量表达（若形成包涵体则变性复性），经亲和层析（如Ni柱）纯化，最后用SDS-PAGE、Western blot及药理活性实验鉴定重组蛋白纯度与药用活性。"
+  }
+];
+
+const ERR_TAG_OPTIONS = ["概念混淆", "审题失误", "漏选", "记忆模糊", "口径差异"];
+
+// =========================================================================
+// 2. 容错本地持久化与多轮次状态
+// =========================================================================
+function makeRound(id, name, poolIds) {
+  return {
+    id, name,
+    createdAt: Date.now(),
+    updatedAt: Date.now(),
+    poolIds: poolIds || QUESTIONS.map(q => q.id),
+    drafts: {},     // { qId: ["A"] }
+    elims: {},      // { qId: ["C"] }
+    results: {}     // { qId: { sel, status: 'ok'|'miss'|'err', ts } }
+  };
+}
+
+function emptyState() {
+  const r1 = makeRound("r1", "第 1 轮");
+  return {
+    version: 1,
+    theme: "light",
+    updatedAt: 0,
+    activeRoundId: r1.id,
+    rounds: [r1],
+    stars: [],
+    notes: {},        // { qId: "note text" }
+    errTags: {},      // { qId: ["概念混淆"] }
+    ansOverrides: {}  // { qId: ["B"] }
+  };
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return emptyState();
+    const p = JSON.parse(raw);
+    if (!p || !Array.isArray(p.rounds) || p.rounds.length === 0) return emptyState();
+    p.stars = Array.isArray(p.stars) ? p.stars : [];
+    p.notes = p.notes || {};
+    p.errTags = p.errTags || {};
+    p.ansOverrides = p.ansOverrides || {};
+    p.theme = p.theme === "dark" ? "dark" : "light";
+    p.rounds.forEach(r => {
+      r.drafts = r.drafts || {};
+      r.elims = r.elims || {};
+      r.results = r.results || {};
+      if (!Array.isArray(r.poolIds) || r.poolIds.length === 0) r.poolIds = QUESTIONS.map(q => q.id);
+    });
+    return p;
+  } catch (e) {
+    return emptyState();
+  }
+}
+
+function saveLocal() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {}
+}
+
+let state = loadState();
+let studyMode = "quiz";   // 'quiz' | 'review' | 'focus' | 'terms' | 'essay'
+let viewMode = "list";    // 'list' | 'single'
+let gridFilter = "all";
+let topicFilter = null;
+let focusQId = QUESTIONS[0].id;
+let editTargetQId = null;
+
+document.documentElement.setAttribute("data-theme", state.theme);
+
+function getRound() {
+  let r = state.rounds.find(x => x.id === state.activeRoundId);
+  if (!r) { r = state.rounds[0]; state.activeRoundId = r.id; }
+  return r;
+}
+
+function getAns(q) {
+  return (state.ansOverrides && state.ansOverrides[q.id]) ? state.ansOverrides[q.id] : q.ans;
+}
+
+function gradeQuestion(q, selected) {
+  const ans = getAns(q);
+  const selSet = new Set(selected || []);
+  const ansSet = new Set(ans);
+  if (q.type === "A") {
+    return (selSet.size === 1 && ansSet.has([...selSet][0])) ? "ok" : "err";
+  }
+  // X type strict grading: ok / miss / err
+  if (selSet.size === 0) return "err";
+  let hasWrong = false;
+  for (const k of selSet) if (!ansSet.has(k)) hasWrong = true;
+  if (hasWrong) return "err";
+  if (selSet.size === ansSet.size) return "ok";
+  return "miss";
+}
+
+function regradeAll() {
+  state.rounds.forEach(r => {
+    for (const [qid, res] of Object.entries(r.results || {})) {
+      const q = QUESTIONS.find(x => x.id === qid);
+      if (q) res.status = gradeQuestion(q, res.sel);
+    }
+  });
+}
+
+function getHistoryStats(qid) {
+  const seq = [];
+  let wrongCnt = 0;
+  let consecOk = 0;
+  state.rounds.forEach((r, idx) => {
+    const res = r.results[qid];
+    if (res) {
+      const label = res.status === "ok" ? "全对" : (res.status === "miss" ? "漏选" : "错选");
+      seq.push(`R${idx+1}${label}`);
+      if (res.status !== "ok") { wrongCnt++; consecOk = 0; }
+      else consecOk++;
+    }
+  });
+  return { seq, wrongCnt, consecOk };
+}
+
+function getVisibleQuestions() {
+  const r = getRound();
+  let list = QUESTIONS.filter(q => r.poolIds.includes(q.id));
+  if (studyMode === "focus") {
+    list = QUESTIONS.filter(q => {
+      const h = getHistoryStats(q.id);
+      return state.stars.includes(q.id) || h.wrongCnt > 0;
+    });
+  } else if (studyMode === "review") {
+    list = QUESTIONS;
+  }
+  if (topicFilter) {
+    list = list.filter(q => q.topics.includes(topicFilter));
+  }
+  return list;
+}
+
+// =========================================================================
+// 3. 同步状态与后台非阻塞云端连接（4秒超时，失败静默降级纯本地）
+// =========================================================================
+let fb = { ready: false, user: null, auth: null, db: null, fns: null };
+let syncTimer = null;
+
+function setSyncPill(kind, txt) {
+  const el = document.getElementById("syncPill");
+  el.className = "sync-pill" + (kind ? " " + kind : "");
+  el.textContent = txt;
+}
+
+function touchState() {
+  state.updatedAt = Date.now();
+  saveLocal();
+  if (fb.user && fb.db) {
+    setSyncPill("syncing", "🔄 同步中...");
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(() => pushCloud(), 700);
+  } else {
+    setSyncPill("", "📱 已暂存本地");
+  }
+}
+
+function totalAnsweredCount(st) {
+  return (st.rounds || []).reduce((s, r) => s + Object.keys(r.results || {}).length, 0);
+}
+
+function mergeStates(local, remote) {
+  const lc = totalAnsweredCount(local), rc = totalAnsweredCount(remote);
+  if (rc === 0 && lc > 0) return { merged: local, needPush: true };
+  if (lc === 0 && rc > 0) return { merged: remote, needPush: false };
+  const rMap = new Map();
+  (remote.rounds || []).forEach(r => rMap.set(r.id, JSON.parse(JSON.stringify(r))));
+  let needPush = false;
+  (local.rounds || []).forEach(lr => {
+    if (!rMap.has(lr.id)) {
+      rMap.set(lr.id, JSON.parse(JSON.stringify(lr)));
+      needPush = true;
+    } else {
+      const mr = rMap.get(lr.id);
+      mr.results = mr.results || {};
+      mr.drafts = mr.drafts || {};
+      mr.elims = mr.elims || {};
+      for (const [k, v] of Object.entries(lr.results || {})) {
+        if (!mr.results[k] || (v.ts || 0) > (mr.results[k].ts || 0)) {
+          mr.results[k] = v; needPush = true;
+        }
+      }
+      for (const [k, v] of Object.entries(lr.elims || {})) {
+        if (!mr.elims[k]) { mr.elims[k] = v; needPush = true; }
+      }
+    }
+  });
+  const stars = Array.from(new Set([...(remote.stars || []), ...(local.stars || [])]));
+  if (stars.length !== (remote.stars || []).length) needPush = true;
+  const notes = Object.assign({}, remote.notes || {}, local.notes || {});
+  const errTags = Object.assign({}, remote.errTags || {}, local.errTags || {});
+  const ansOverrides = Object.assign({}, remote.ansOverrides || {}, local.ansOverrides || {});
+  const rounds = Array.from(rMap.values()).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+  const useLocal = (local.updatedAt || 0) >= (remote.updatedAt || 0);
+  return {
+    merged: {
+      version: 1,
+      theme: local.theme,
+      updatedAt: Math.max(local.updatedAt || 0, remote.updatedAt || 0),
+      activeRoundId: useLocal ? local.activeRoundId : (remote.activeRoundId || rounds[0].id),
+      rounds, stars, notes, errTags, ansOverrides
+    },
+    needPush
+  };
+}
+
+async function pullCloud() {
+  if (!fb.user || !fb.db) return;
+  setSyncPill("syncing", "🔄 同步中...");
+  try {
+    const ref = fb.fns.doc(fb.db, "artifacts", APP_ID, "users", fb.user.uid, "progress", "state");
+    const snap = await Promise.race([
+      fb.fns.getDoc(ref),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 4000))
+    ]);
+    if (snap && snap.exists()) {
+      const remote = snap.data().payload;
+      if (remote) {
+        const { merged, needPush } = mergeStates(state, remote);
+        state = merged;
+        saveLocal();
+        renderAll();
+        if (needPush) await pushCloud();
+        else setSyncPill("ok", "☁️ 云端已保存");
+      }
+    } else {
+      await pushCloud();
+    }
+  } catch (e) {
+    setSyncPill("err", "⚠️ 同步失败·重试");
+  }
+}
+
+async function pushCloud() {
+  if (!fb.user || !fb.db) return;
+  try {
+    const ref = fb.fns.doc(fb.db, "artifacts", APP_ID, "users", fb.user.uid, "progress", "state");
+    await Promise.race([
+      fb.fns.setDoc(ref, {
+        payload: state,
+        totalAnswered: totalAnsweredCount(state),
+        updatedAt: fb.fns.serverTimestamp()
+      }, { merge: true }),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 4000))
+    ]);
+    setSyncPill("ok", "☁️ 云端已保存");
+  } catch (e) {
+    setSyncPill("err", "⚠️ 同步失败·重试");
+  }
+}
+
+async function initFirebaseBackground() {
+  try {
+    const loadWithTimeout = (url) => Promise.race([
+      import(url),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("cdn timeout")), 4000))
+    ]);
+    const [appMod, authMod, fsMod] = await Promise.all([
+      loadWithTimeout("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"),
+      loadWithTimeout("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js"),
+      loadWithTimeout("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js")
+    ]);
+    const app = appMod.initializeApp(FIREBASE_CONFIG);
+    fb.auth = authMod.getAuth(app);
+    fb.db = fsMod.getFirestore(app);
+    fb.fns = {
+      signInWithEmailAndPassword: authMod.signInWithEmailAndPassword,
+      createUserWithEmailAndPassword: authMod.createUserWithEmailAndPassword,
+      sendPasswordResetEmail: authMod.sendPasswordResetEmail,
+      signOut: authMod.signOut,
+      onAuthStateChanged: authMod.onAuthStateChanged,
+      doc: fsMod.doc,
+      getDoc: fsMod.getDoc,
+      setDoc: fsMod.setDoc,
+      serverTimestamp: fsMod.serverTimestamp
+    };
+    fb.ready = true;
+    fb.fns.onAuthStateChanged(fb.auth, async (u) => {
+      fb.user = u;
+      document.getElementById("btnAuth").textContent = u ? "已登录云端" : "云端登录";
+      if (u) await pullCloud();
+      else setSyncPill("", "📱 已暂存本地");
+    });
+  } catch (e) {
+    // Offline or blocked CDN: silently remain in pure localStorage mode
+    fb.ready = false;
+    setSyncPill("", "📱 已暂存本地");
+  }
+}
+
+// =========================================================================
+// 4. 渲染逻辑（首屏同步快渲染，零阻塞）
+// =========================================================================
+function escapeHtml(s) {
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+
+function renderTopStats() {
+  const r = getRound();
+  const total = r.poolIds.length;
+  const doneIds = r.poolIds.filter(id => r.results[id]);
+  const okCnt = doneIds.filter(id => r.results[id].status === "ok").length;
+  const missCnt = doneIds.filter(id => r.results[id].status === "miss").length;
+  const errCnt = doneIds.filter(id => r.results[id].status === "err").length;
+  const pct = total ? Math.round((doneIds.length / total) * 100) : 0;
+
+  document.getElementById("roundBadge").textContent = `${r.name} · ${doneIds.length}/${total}`;
+  document.getElementById("progFill").style.width = pct + "%";
+  document.getElementById("stDone").textContent = `${doneIds.length}/${total}`;
+  document.getElementById("stAcc").textContent = doneIds.length ? Math.round((okCnt / doneIds.length) * 100) + "%" : "-";
+  document.getElementById("stMiss").textContent = String(missCnt);
+  document.getElementById("stErr").textContent = String(errCnt);
+
+  // Rounds bar
+  const rb = document.getElementById("roundsBar");
+  rb.innerHTML = "";
+  state.rounds.forEach(rd => {
+    const d = rd.poolIds.filter(id => rd.results[id]);
+    const ok = d.filter(id => rd.results[id].status === "ok").length;
+    const acc = d.length ? Math.round((ok / d.length) * 100) + "%" : "未做";
+    const chip = document.createElement("button");
+    chip.className = "round-chip" + (rd.id === r.id ? " active" : "");
+    chip.textContent = `${rd.name} (${d.length}/${rd.poolIds.length} · ${acc})`;
+    chip.onclick = () => {
+      state.activeRoundId = rd.id;
+      touchState(); renderAll();
+    };
+    rb.appendChild(chip);
+  });
+
+  // Nav grid
+  const gn = document.getElementById("gridNav");
+  gn.innerHTML = "";
+  const poolQs = QUESTIONS.filter(q => r.poolIds.includes(q.id));
+  const filtered = poolQs.filter(q => {
+    const res = r.results[q.id];
+    if (gridFilter === "A") return q.type === "A";
+    if (gridFilter === "X") return q.type === "X";
+    if (gridFilter === "unanswered") return !res;
+    if (gridFilter === "wrong") return res && res.status !== "ok";
+    if (gridFilter === "star") return state.stars.includes(q.id);
+    return true;
+  });
+  filtered.forEach(q => {
+    const cell = document.createElement("button");
+    cell.className = "cell";
+    const res = r.results[q.id];
+    if (res) cell.classList.add(res.status);
+    if (state.stars.includes(q.id)) cell.classList.add("star");
+    if (q.id === focusQId) cell.classList.add("cur");
+    cell.textContent = q.id;
+    cell.onclick = () => {
+      focusQId = q.id;
+      if (studyMode === "terms" || studyMode === "essay" || studyMode === "blanks") setMode("quiz");
+      renderAll();
+      setTimeout(() => {
+        const el = document.getElementById("qc_" + q.id);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 30);
+    };
+    gn.appendChild(cell);
+  });
+
+  // Topic stats
+  const tMap = {};
+  QUESTIONS.forEach(q => {
+    const h = getHistoryStats(q.id);
+    q.topics.forEach(t => {
+      if (!tMap[t]) tMap[t] = { total: 0, attempts: 0, errors: 0 };
+      tMap[t].total++;
+      state.rounds.forEach(rd => {
+        const rs = rd.results[q.id];
+        if (rs) {
+          tMap[t].attempts++;
+          if (rs.status !== "ok") tMap[t].errors++;
+        }
+      });
+    });
+  });
+  const ts = document.getElementById("topicStats");
+  ts.innerHTML = "";
+  Object.entries(tMap)
+    .sort((a, b) => b[1].errors - a[1].errors)
+    .forEach(([t, v]) => {
+      const row = document.createElement("div");
+      row.className = "topic-row";
+      const acc = v.attempts ? Math.round(((v.attempts - v.errors) / v.attempts) * 100) + "%" : "未测";
+      row.innerHTML = `<span><strong>${escapeHtml(t)}</strong> (${v.total}题)</span><span class="muted">错${v.errors} · ${acc}</span>`;
+      row.onclick = () => {
+        topicFilter = (topicFilter === t) ? null : t;
+        renderAll();
+      };
+      ts.appendChild(row);
+    });
+
+  // Filter banner
+  const fbEl = document.getElementById("filterBanner");
+  if (topicFilter) {
+    fbEl.classList.remove("hidden");
+    document.getElementById("filterBannerText").textContent = `当前筛选考点：${topicFilter}`;
+  } else {
+    fbEl.classList.add("hidden");
+  }
+}
+
+function buildQuestionCard(q) {
+  const r = getRound();
+  const res = r.results[q.id];
+  const ans = getAns(q);
+  const isReview = (studyMode === "review");
+  const showExp = !!res || isReview;
+  const sel = res ? res.sel : (r.drafts[q.id] || []);
+  const elims = r.elims[q.id] || [];
+  const isStar = state.stars.includes(q.id);
+  const hist = getHistoryStats(q.id);
+  const isOverride = !!state.ansOverrides[q.id];
+
+  const card = document.createElement("article");
+  card.className = "card q-card";
+  card.id = "qc_" + q.id;
+  if (q.id === focusQId) card.style.borderColor = "var(--primary)";
+
+  let statusBadge = "";
+  if (res) {
+    if (res.status === "ok") statusBadge = `<span class="badge b-ok">全对</span>`;
+    else if (res.status === "miss") statusBadge = `<span class="badge b-miss">漏选</span>`;
+    else if (res.giveup) statusBadge = `<span class="badge b-err">不会/未答</span>`;
+    else statusBadge = `<span class="badge b-err">错选</span>`;
+  }
+  let histBadge = "";
+  if (hist.consecOk >= 2) histBadge = `<span class="badge b-ok">连对${hist.consecOk}次已掌握</span>`;
+  else if (hist.seq.length) histBadge = `<span class="badge">${hist.seq.join(" → ")}</span>`;
+  if (hist.wrongCnt >= 2) histBadge += `<span class="badge b-err">累计错${hist.wrongCnt}次</span>`;
+
+  const topicHtml = q.topics.map(t => `<span class="badge b-topic" data-topic="${escapeHtml(t)}">#${escapeHtml(t)}</span>`).join("");
+
+  let optsHtml = "";
+  ["A","B","C","D","E"].forEach(k => {
+    if (!q.options[k]) return;
+    const isSel = sel.includes(k);
+    const isAns = ans.includes(k);
+    const isElim = elims.includes(k);
+    let cls = "opt-btn";
+    if (showExp) {
+      if (isAns && (isSel || isReview)) cls += " c-ok";
+      else if (isAns && !isSel) cls += " c-miss";
+      else if (!isAns && isSel) cls += " c-err";
+    } else {
+      if (isSel) cls += " sel";
+    }
+    if (isElim && !showExp) cls += " elim";
+    optsHtml += `
+      <div class="opt-row">
+        <button class="${cls}" data-opt="${k}" ${showExp && !isReview ? "disabled" : ""}>
+          <span class="opt-k">${k}</span>
+          <span class="opt-txt">${escapeHtml(q.options[k])}</span>
+        </button>
+        ${!showExp ? `<button class="elim-btn ${isElim ? "on" : ""}" data-elim="${k}" title="排除选项 (Shift+${k})">✕</button>` : ""}
+      </div>
+    `;
+  });
+
+  let expHtml = "";
+  if (showExp) {
+    const sumCls = res ? res.status : "";
+    const sumTxt = res
+      ? (res.status === "ok" ? "✓ 全对" : (res.status === "miss" ? "△ 漏选（未选全正确答案）" : (res.giveup ? "✗ 不会/直接看答案（已记入错题与重点）" : "✗ 错选（含多选或错项）")))
+      : "背题复盘模式";
+    const cards = ["A","B","C","D","E"].filter(k => q.options[k]).map(k => {
+      const isAns = ans.includes(k);
+      const isSel = sel.includes(k);
+      let badge = "";
+      let cardCls = "exp-card";
+      if (res) {
+        if (isAns && isSel) { badge = `<span class="tag-mini b-ok">已选且正确</span>`; cardCls += " is-ok"; }
+        else if (isAns && !isSel) { badge = `<span class="tag-mini b-miss">你漏选了</span>`; cardCls += " is-miss"; }
+        else if (!isAns && isSel) { badge = `<span class="tag-mini b-err">你误选了</span>`; cardCls += " is-err"; }
+        else { badge = `<span class="tag-mini badge">未选且非答案</span>`; }
+      } else {
+        if (isAns) { badge = `<span class="tag-mini b-ok">标准答案</span>`; cardCls += " is-ok"; }
+      }
+      return `
+        <div class="${cardCls}">
+          <div class="exp-card-head">
+            <span>${k}.</span>
+            ${badge}
+          </div>
+          <div>${escapeHtml(q.explanations[k] || "暂无解析")}</div>
+        </div>
+      `;
+    }).join("");
+
+    const vNote = q.verifyNote ? `<div class="note-box">${escapeHtml(q.verifyNote)}</div>` : "";
+    const tNote = q.textbookNote ? `<div class="tb-box">📘 教材口径提示：${escapeHtml(q.textbookNote)}</div>` : "";
+
+    const curTags = state.errTags[q.id] || [];
+    const tagsHtml = ERR_TAG_OPTIONS.map(tg => `<button class="err-tag ${curTags.includes(tg) ? "on" : ""}" data-etag="${tg}">${tg}</button>`).join("");
+    const noteVal = state.notes[q.id] || "";
+
+    expHtml = `
+      <div class="exp-wrap">
+        <div class="exp-summary ${sumCls}">
+          <span>${sumTxt}</span>
+          <span>标答：<strong>${ans.join("、")}</strong>${isOverride ? "（已手动修改）" : ""} ${res ? `｜ 你的选择：${sel.join("、") || "未选"}` : ""}</span>
+        </div>
+        ${vNote}${tNote}
+        <div class="exp-list">${cards}</div>
+        <div class="meta-editor">
+          <div class="err-tags"><span class="muted">错因标签：</span>${tagsHtml}</div>
+          <textarea data-note="${q.id}" placeholder="跨轮次个人笔记（自动保存）...">${escapeHtml(noteVal)}</textarea>
+        </div>
+      </div>
+    `;
+  }
+
+  card.innerHTML = `
+    <div class="q-head">
+      <div class="badges">
+        <span class="badge">${q.id}</span>
+        <span class="badge ${q.subType === "B" ? "b-b" : (q.subType === "TF" ? "b-tf" : (q.type === "A" ? "b-a" : "b-x"))}">${q.subType === "B" ? "B型单选" : (q.subType === "TF" ? "判断题" : (q.type === "A" ? "A型单选" : "X型多选"))}</span>
+        ${statusBadge}
+        ${histBadge}
+        ${topicHtml}
+      </div>
+      <div class="row-wrap">
+        <button class="btn" data-edit-ans="${q.id}" title="手动修改本题标答">改标答</button>
+        <button class="btn ${isStar ? "b-star" : ""}" data-star="${q.id}" title="收藏为重点 (F)">${isStar ? "★ 重点" : "☆ 重点"}</button>
+      </div>
+    </div>
+    <div class="q-stem">${q.num}. ${escapeHtml(q.q)}</div>
+    <div class="opts">${optsHtml}</div>
+    ${!showExp ? `
+      <div class="q-foot">
+        <span class="muted">已选：<strong>${sel.length ? [...sel].sort().join("、") : "未选"}</strong></span>
+        <div class="row-wrap">
+          ${studyMode === "quiz" ? `<button class="btn" data-giveup="${q.id}" title="不会做，直接记为错题并查看答案与解析">不会/看答案</button>` : ""}
+          <button class="btn btn-p" data-submit="${q.id}" ${sel.length === 0 ? "disabled" : ""}>提交本题</button>
+        </div>
+      </div>
+    ` : (res ? `
+      <div class="q-foot" style="justify-content:flex-end;">
+        <button class="btn" data-redo="${q.id}">重做本题（本轮）</button>
+      </div>
+    ` : "")}
+    ${expHtml}
+  `;
+
+  // Bind events
+  card.addEventListener("click", () => { focusQId = q.id; });
+  card.querySelectorAll("[data-topic]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const t = b.dataset.topic;
+      topicFilter = (topicFilter === t) ? null : t;
+      renderAll();
+    };
+  });
+  card.querySelectorAll("[data-opt]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      if (res || isReview) return;
+      const k = b.dataset.opt;
+      r.drafts[q.id] = r.drafts[q.id] || [];
+      if (q.type === "A") {
+        r.drafts[q.id] = [k];
+      } else {
+        const s = new Set(r.drafts[q.id]);
+        if (s.has(k)) s.delete(k); else s.add(k);
+        r.drafts[q.id] = Array.from(s).sort();
+      }
+      touchState(); renderAll();
+    };
+  });
+  card.querySelectorAll("[data-elim]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const k = b.dataset.elim;
+      const s = new Set(r.elims[q.id] || []);
+      if (s.has(k)) s.delete(k); else s.add(k);
+      r.elims[q.id] = Array.from(s);
+      touchState(); renderAll();
+    };
+  });
+  const giveupBtn = card.querySelector("[data-giveup]");
+  if (giveupBtn) giveupBtn.onclick = (e) => {
+    e.stopPropagation();
+    giveUpQuestion(q.id);
+  };
+  const subBtn = card.querySelector("[data-submit]");
+  if (subBtn) subBtn.onclick = (e) => {
+    e.stopPropagation();
+    submitQuestion(q.id);
+  };
+  const redoBtn = card.querySelector("[data-redo]");
+  if (redoBtn) redoBtn.onclick = (e) => {
+    e.stopPropagation();
+    delete r.results[q.id];
+    touchState(); renderAll();
+  };
+  card.querySelector("[data-star]").onclick = (e) => {
+    e.stopPropagation();
+    const idx = state.stars.indexOf(q.id);
+    if (idx >= 0) state.stars.splice(idx, 1); else state.stars.push(q.id);
+    touchState(); renderAll();
+  };
+  card.querySelector("[data-edit-ans]").onclick = (e) => {
+    e.stopPropagation();
+    openEditAnsModal(q);
+  };
+  card.querySelectorAll("[data-etag]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const tg = b.dataset.etag;
+      const s = new Set(state.errTags[q.id] || []);
+      if (s.has(tg)) s.delete(tg); else s.add(tg);
+      state.errTags[q.id] = Array.from(s);
+      touchState(); renderAll();
+    };
+  });
+  const ta = card.querySelector("[data-note]");
+  if (ta) {
+    ta.oninput = () => {
+      state.notes[q.id] = ta.value;
+      touchState();
+    };
+  }
+  return card;
+}
+
+function giveUpQuestion(qid) {
+  const r = getRound();
+  const q = QUESTIONS.find(x => x.id === qid);
+  if (!q || r.results[qid]) return;
+  r.results[qid] = {
+    sel: [],
+    status: "err",
+    giveup: true,
+    ts: Date.now()
+  };
+  delete r.drafts[qid];
+  r.updatedAt = Date.now();
+  touchState();
+  renderAll();
+}
+
+function submitQuestion(qid) {
+  const r = getRound();
+  const q = QUESTIONS.find(x => x.id === qid);
+  if (!q) return;
+  const picked = r.drafts[qid] || [];
+  if (picked.length === 0) return;
+  r.results[qid] = {
+    sel: [...picked].sort(),
+    status: gradeQuestion(q, picked),
+    ts: Date.now()
+  };
+  delete r.drafts[qid];
+  r.updatedAt = Date.now();
+  touchState();
+  renderAll();
+}
+
+function renderMainArea() {
+  const qa = document.getElementById("quizArea");
+  const sa = document.getElementById("studyArea");
+  const sn = document.getElementById("singleNav");
+
+  if (studyMode === "blanks") {
+    qa.classList.add("hidden"); sn.classList.add("hidden");
+    sa.classList.remove("hidden");
+    const formatBlank = (str) => escapeHtml(str).replace(/\{\{([\s\S]*?)\}\}/g, (_, ans) => `<span class="blank-ans${window._maskBlanks ? " masked" : ""}">${ans}</span>`);
+    sa.innerHTML = `<div class="study-head-bar"><strong>填空题完整版（${BLANKS.length} 题 · 蓝色为填空答案）</strong><button class="btn" id="btnToggleBlanks">${window._maskBlanks ? "显示蓝色答案" : "隐藏答案自测"}</button></div>` +
+      BLANKS.map((line, idx) => `<div class="study-item"><div class="study-a" style="font-size:14.5px;line-height:1.75;"><strong>${idx + 1}. </strong>${formatBlank(line)}</div></div>`).join("");
+    const tb = document.getElementById("btnToggleBlanks");
+    if (tb) tb.onclick = () => { window._maskBlanks = !window._maskBlanks; renderMainArea(); };
+    return;
+  }
+
+  if (studyMode === "terms" || studyMode === "essay") {
+    qa.classList.add("hidden"); sn.classList.add("hidden");
+    sa.classList.remove("hidden");
+    const items = studyMode === "terms" ? TERMS : ESSAYS;
+    sa.innerHTML = `<strong style="display:block;margin-bottom:10px;">${studyMode === "terms" ? "一、名词解释（17 题）" : "三、问答题（10 题）"}</strong>` +
+      items.map((it, idx) => `<div class="study-item"><div class="study-q">${idx + 1}. ${escapeHtml(it.t || it.term || it.q || "")}</div><div class="study-a">${escapeHtml(it.a || it.answer || "")}</div></div>`).join("");
+    return;
+  }
+
+  sa.classList.add("hidden");
+  qa.classList.remove("hidden");
+  qa.innerHTML = "";
+  const list = getVisibleQuestions();
+
+  if (list.length === 0) {
+    qa.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);padding:32px;">当前筛选/模式下暂无题目</div>`;
+    sn.classList.add("hidden");
+    return;
+  }
+
+  if (viewMode === "single") {
+    sn.classList.remove("hidden");
+    let idx = list.findIndex(q => q.id === focusQId);
+    if (idx < 0) { idx = 0; focusQId = list[0].id; }
+    qa.appendChild(buildQuestionCard(list[idx]));
+    document.getElementById("singlePos").textContent = `${idx + 1} / ${list.length}`;
+    document.getElementById("btnPrev").disabled = idx === 0;
+    document.getElementById("btnNext").disabled = idx === list.length - 1;
+  } else {
+    sn.classList.add("hidden");
+    list.forEach(q => qa.appendChild(buildQuestionCard(q)));
+  }
+}
+
+function renderAll() {
+  document.querySelectorAll("#modeSeg [data-mode]").forEach(b => {
+    b.classList.toggle("btn-active", b.dataset.mode === studyMode);
+  });
+  document.getElementById("btnViewToggle").textContent = viewMode === "list" ? "切换单题专注" : "切换整卷列表";
+  renderTopStats();
+  renderMainArea();
+}
+
+function setMode(m) {
+  studyMode = m;
+  renderAll();
+}
+
+// =========================================================================
+// 5. 交互事件与弹窗逻辑
+// =========================================================================
+document.getElementById("btnTheme").onclick = () => {
+  state.theme = state.theme === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", state.theme);
+  touchState();
+};
+
+document.getElementById("modeSeg").onclick = (e) => {
+  const b = e.target.closest("[data-mode]");
+  if (b) setMode(b.dataset.mode);
+};
+
+document.getElementById("btnViewToggle").onclick = () => {
+  viewMode = viewMode === "list" ? "single" : "list";
+  renderAll();
+};
+
+document.getElementById("btnPanelStats").onclick = () => {
+  document.getElementById("statsPanel").classList.toggle("hidden");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
+document.getElementById("btnCloseStats").onclick = () => {
+  document.getElementById("statsPanel").classList.add("hidden");
+};
+document.getElementById("btnClearFilter").onclick = () => {
+  topicFilter = null; renderAll();
+};
+
+document.getElementById("gridFilter").onclick = (e) => {
+  const b = e.target.closest("[data-gf]");
+  if (!b) return;
+  gridFilter = b.dataset.gf;
+  document.querySelectorAll("#gridFilter [data-gf]").forEach(x => x.classList.toggle("btn-active", x === b));
+  renderTopStats();
+};
+
+document.getElementById("btnSubmitAll").onclick = () => {
+  const r = getRound();
+  let count = 0;
+  r.poolIds.forEach(id => {
+    if (!r.results[id] && r.drafts[id] && r.drafts[id].length > 0) {
+      const q = QUESTIONS.find(x => x.id === id);
+      r.results[id] = { sel: [...r.drafts[id]].sort(), status: gradeQuestion(q, r.drafts[id]), ts: Date.now() };
+      delete r.drafts[id];
+      count++;
+    }
+  });
+  if (count > 0) { touchState(); renderAll(); }
+  else alert("当前没有已勾选但未提交的题目。");
+};
+
+document.getElementById("btnPrev").onclick = () => {
+  const list = getVisibleQuestions();
+  const idx = list.findIndex(q => q.id === focusQId);
+  if (idx > 0) { focusQId = list[idx - 1].id; renderAll(); window.scrollTo(0, 0); }
+};
+document.getElementById("btnNext").onclick = () => {
+  const list = getVisibleQuestions();
+  const idx = list.findIndex(q => q.id === focusQId);
+  if (idx < list.length - 1) { focusQId = list[idx + 1].id; renderAll(); window.scrollTo(0, 0); }
+};
+
+// Modals open/close
+document.querySelectorAll("[data-close]").forEach(b => {
+  b.onclick = () => document.getElementById(b.dataset.close).classList.remove("open");
+});
+document.querySelectorAll(".modal-bg").forEach(bg => {
+  bg.addEventListener("click", (e) => { if (e.target === bg) bg.classList.remove("open"); });
+});
+
+// New Round
+document.getElementById("btnNewRound").onclick = () => {
+  document.getElementById("newRoundModal").classList.add("open");
+};
+document.getElementById("btnConfirmNewRound").onclick = () => {
+  const scope = document.querySelector('input[name="rscope"]:checked').value;
+  let ids = QUESTIONS.map(q => q.id);
+  if (scope === "wrong") {
+    ids = QUESTIONS.filter(q => getHistoryStats(q.id).wrongCnt > 0).map(q => q.id);
+  } else if (scope === "x_miss_err") {
+    ids = QUESTIONS.filter(q => q.type === "X" && getHistoryStats(q.id).wrongCnt > 0).map(q => q.id);
+  } else if (scope === "star") {
+    ids = QUESTIONS.filter(q => state.stars.includes(q.id)).map(q => q.id);
+  } else if (scope === "smart") {
+    ids = QUESTIONS.filter(q => {
+      const h = getHistoryStats(q.id);
+      return h.wrongCnt > 0 || state.stars.includes(q.id) || h.consecOk < 2;
+    }).map(q => q.id);
+  }
+  if (ids.length === 0) {
+    alert("该筛选范围内暂时没有符合条件的题目，请换个范围。");
+    return;
+  }
+  const n = state.rounds.length + 1;
+  const nr = makeRound("r" + Date.now(), `第 ${n} 轮`, ids);
+  state.rounds.push(nr);
+  state.activeRoundId = nr.id;
+  focusQId = ids[0];
+  studyMode = "quiz";
+  document.getElementById("newRoundModal").classList.remove("open");
+  touchState(); renderAll(); window.scrollTo(0, 0);
+};
+
+// Edit Single Answer
+function openEditAnsModal(q) {
+  editTargetQId = q.id;
+  document.getElementById("editAnsTitle").textContent = `修改 ${q.id} 标答（${q.type === "A" ? "单选" : "多选"}）`;
+  const cur = getAns(q);
+  const box = document.getElementById("editAnsChecks");
+  box.innerHTML = ["A","B","C","D","E"].filter(k => q.options[k]).map(k => `
+    <label class="round-chip"><input type="${q.type === "A" ? "radio" : "checkbox"}" name="edans" value="${k}" ${cur.includes(k) ? "checked" : ""}> ${k}</label>
+  `).join("");
+  document.getElementById("editAnsModal").classList.add("open");
+}
+document.getElementById("btnSaveSingleAns").onclick = () => {
+  const picked = Array.from(document.querySelectorAll('input[name="edans"]:checked')).map(x => x.value).sort();
+  if (!picked.length) return alert("请至少勾选 1 个正确选项。");
+  state.ansOverrides[editTargetQId] = picked;
+  regradeAll();
+  document.getElementById("editAnsModal").classList.remove("open");
+  touchState(); renderAll();
+};
+
+// Backup / Bulk Answers / Markdown / Clear
+document.getElementById("btnPanelBackup").onclick = () => {
+  document.getElementById("backupModal").classList.add("open");
+};
+document.getElementById("btnExportJson").onclick = () => {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `${STORAGE_KEY}_backup.json`;
+  a.click();
+};
+document.getElementById("importJsonFile").onchange = (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    try {
+      const p = JSON.parse(rd.result);
+      if (!p || !Array.isArray(p.rounds)) throw new Error("格式无效");
+      state = p;
+      regradeAll();
+      touchState(); renderAll();
+      alert("导入成功！");
+    } catch (err) {
+      alert("导入失败：" + err.message);
+    }
+  };
+  rd.readAsText(file);
+};
+document.getElementById("btnApplyBulkAns").onclick = () => {
+  const raw = document.getElementById("bulkAnsInput").value.trim();
+  const tokens = raw.split(/\s+/).filter(Boolean);
+  let ok = 0;
+  tokens.forEach(tok => {
+    const m = tok.match(/^([AX]\d+)[:=：]([A-E]+)$/i);
+    if (m) {
+      const id = m[1].toUpperCase();
+      const q = QUESTIONS.find(x => x.id === id);
+      if (q) {
+        state.ansOverrides[id] = Array.from(new Set(m[2].toUpperCase().split(""))).sort();
+        ok++;
+      }
+    }
+  });
+  regradeAll();
+  touchState(); renderAll();
+  document.getElementById("bulkAnsMsg").textContent = `已更新 ${ok} 题标答`;
+};
+document.getElementById("btnResetAnsOverrides").onclick = () => {
+  state.ansOverrides = {};
+  regradeAll();
+  touchState(); renderAll();
+  document.getElementById("bulkAnsMsg").textContent = "已恢复默认标答";
+};
+
+document.getElementById("btnGenMd").onclick = () => {
+  const lines = [`# 分细二-9章-DNA重组与基因工程 · 复盘报告`, ""];
+  lines.push("## 各轮战绩");
+  state.rounds.forEach(r => {
+    const d = r.poolIds.filter(id => r.results[id]);
+    const ok = d.filter(id => r.results[id].status === "ok").length;
+    lines.push(`- ${r.name}：${d.length}/${r.poolIds.length} 题，全对 ${ok}（${d.length ? Math.round(ok/d.length*100) : 0}%）`);
+  });
+  lines.push("", "## 错题 / 漏选 / 重点题汇总");
+  QUESTIONS.forEach(q => {
+    const h = getHistoryStats(q.id);
+    const st = state.stars.includes(q.id);
+    const note = state.notes[q.id] || "";
+    const tags = (state.errTags[q.id] || []).join("、");
+    if (h.wrongCnt > 0 || st || note) {
+      lines.push(`- **${q.id}** ${q.q}｜标答：**${getAns(q).join("")}**｜${h.seq.join(" → ") || "未做"}${st ? " ★重点" : ""}${tags ? `｜错因：${tags}` : ""}${note ? `\n  笔记：${note}` : ""}`);
+    }
+  });
+  const md = lines.join("\n");
+  const ta = document.getElementById("mdPreview");
+  ta.value = md; ta.classList.remove("hidden");
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(md).then(() => alert("已复制 Markdown 复盘报告到剪贴板！")).catch(() => { ta.select(); });
+  } else {
+    ta.select();
+  }
+};
+
+document.getElementById("btnAskClear").onclick = () => {
+  document.getElementById("clearConfirmModal").classList.add("open");
+};
+document.getElementById("btnDoClear").onclick = () => {
+  state = emptyState();
+  touchState();
+  document.getElementById("clearConfirmModal").classList.remove("open");
+  document.getElementById("backupModal").classList.remove("open");
+  focusQId = QUESTIONS[0].id;
+  renderAll();
+};
+
+// Sync Pill & Auth Modal
+document.getElementById("syncPill").onclick = () => {
+  if (fb.user) pullCloud();
+  else openAuthModal();
+};
+document.getElementById("btnAuth").onclick = openAuthModal;
+let authMode = "login";
+function setAuthMode(mode) {
+  authMode = mode;
+  document.getElementById("authErr").classList.add("hidden");
+  document.getElementById("authOk").classList.add("hidden");
+  document.getElementById("tabLogin").classList.toggle("btn-active", mode === "login");
+  document.getElementById("tabSignup").classList.toggle("btn-active", mode === "signup");
+  document.getElementById("authResetRow").classList.toggle("hidden", mode !== "login");
+  document.getElementById("btnLoginSubmit").textContent = mode === "login" ? "登录同步" : "注册并登录";
+  document.getElementById("authPass").setAttribute("autocomplete", mode === "login" ? "current-password" : "new-password");
+}
+function formatAuthErr(err) {
+  const map = {
+    "auth/invalid-credential": "邮箱或密码不正确，请检查后再试。",
+    "auth/user-not-found": "该邮箱尚未注册，请切换到「注册新账号」。",
+    "auth/wrong-password": "密码不正确，如忘记可点下方重置密码。",
+    "auth/email-already-in-use": "该邮箱已经注册过，请直接切换到「登录」。",
+    "auth/weak-password": "密码至少需要 6 位。",
+    "auth/invalid-email": "邮箱格式不正确。",
+    "auth/too-many-requests": "操作太频繁，请稍后再试。"
+  };
+  return map[err && err.code] || (err && (err.message || err.code)) || "未知错误";
+}
+document.getElementById("tabLogin").onclick = () => setAuthMode("login");
+document.getElementById("tabSignup").onclick = () => setAuthMode("signup");
+document.getElementById("btnResetPass").onclick = async () => {
+  const errEl = document.getElementById("authErr");
+  const okEl = document.getElementById("authOk");
+  errEl.classList.add("hidden"); okEl.classList.add("hidden");
+  if (!fb.ready) {
+    errEl.textContent = "当前环境无法连接云端，请检查网络后再试。";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  const email = document.getElementById("authEmail").value.trim();
+  if (!email) {
+    errEl.textContent = "请先在上方填写你的邮箱地址。";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  try {
+    await fb.fns.sendPasswordResetEmail(fb.auth, email);
+    okEl.textContent = "重置密码邮件已发送至 " + email + "（请留意垃圾箱）。";
+    okEl.classList.remove("hidden");
+  } catch (err) {
+    errEl.textContent = "发送失败：" + formatAuthErr(err);
+    errEl.classList.remove("hidden");
+  }
+};
+function openAuthModal() {
+  document.getElementById("authErr").classList.add("hidden");
+  document.getElementById("authOk").classList.add("hidden");
+  if (fb.user) {
+    document.getElementById("authTabs").classList.add("hidden");
+    document.getElementById("authForm").classList.add("hidden");
+    document.getElementById("authSignedIn").classList.remove("hidden");
+    document.getElementById("authUserLabel").textContent = fb.user.email || fb.user.uid;
+  } else {
+    setAuthMode("login");
+    document.getElementById("authTabs").classList.remove("hidden");
+    document.getElementById("authForm").classList.remove("hidden");
+    document.getElementById("authSignedIn").classList.add("hidden");
+  }
+  document.getElementById("authModal").classList.add("open");
+}
+document.getElementById("authForm").onsubmit = async (e) => {
+  e.preventDefault();
+  const errEl = document.getElementById("authErr");
+  const okEl = document.getElementById("authOk");
+  errEl.classList.add("hidden"); okEl.classList.add("hidden");
+  if (!fb.ready) {
+    errEl.textContent = "当前环境无法连接 Firebase 云端（离线或网络受限），已自动使用本地存储模式。";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  const email = document.getElementById("authEmail").value.trim();
+  const pass = document.getElementById("authPass").value;
+  const btn = document.getElementById("btnLoginSubmit");
+  btn.disabled = true; btn.textContent = authMode === "login" ? "登录中..." : "注册中...";
+  try {
+    if (authMode === "login") {
+      await fb.fns.signInWithEmailAndPassword(fb.auth, email, pass);
+    } else {
+      await fb.fns.createUserWithEmailAndPassword(fb.auth, email, pass);
+    }
+    document.getElementById("authPass").value = "";
+    document.getElementById("authModal").classList.remove("open");
+  } catch (err) {
+    errEl.textContent = (authMode === "login" ? "登录失败：" : "注册失败：") + formatAuthErr(err);
+    errEl.classList.remove("hidden");
+  } finally {
+    btn.disabled = false; btn.textContent = authMode === "login" ? "登录同步" : "注册并登录";
+  }
+};
+document.getElementById("btnLogout").onclick = async () => {
+  if (fb.ready) await fb.fns.signOut(fb.auth);
+  document.getElementById("authModal").classList.remove("open");
+};
+
+// Desktop Shortcuts
+window.addEventListener("keydown", (e) => {
+  if (document.querySelector(".modal-bg.open")) return;
+  if (["INPUT","TEXTAREA","SELECT"].includes(e.target.tagName)) return;
+  if (studyMode === "terms" || studyMode === "essay") return;
+  const q = QUESTIONS.find(x => x.id === focusQId);
+  if (!q) return;
+  const r = getRound();
+  const k = e.key.toUpperCase();
+  if (["A","B","C","D","E"].includes(k) && q.options[k]) {
+    if (e.shiftKey) {
+      if (!r.results[q.id]) {
+        const s = new Set(r.elims[q.id] || []);
+        if (s.has(k)) s.delete(k); else s.add(k);
+        r.elims[q.id] = Array.from(s);
+        touchState(); renderAll();
+      }
+    } else if (!r.results[q.id] && studyMode !== "review") {
+      r.drafts[q.id] = r.drafts[q.id] || [];
+      if (q.type === "A") r.drafts[q.id] = [k];
+      else {
+        const s = new Set(r.drafts[q.id]);
+        if (s.has(k)) s.delete(k); else s.add(k);
+        r.drafts[q.id] = Array.from(s).sort();
+      }
+      touchState(); renderAll();
+    }
+  } else if (k === "F") {
+    const idx = state.stars.indexOf(q.id);
+    if (idx >= 0) state.stars.splice(idx, 1); else state.stars.push(q.id);
+    touchState(); renderAll();
+  } else if (e.key === "Enter") {
+    if (!r.results[q.id] && (r.drafts[q.id] || []).length) submitQuestion(q.id);
+    else if (viewMode === "single") document.getElementById("btnNext").click();
+  } else if (e.key === "ArrowLeft") {
+    const list = getVisibleQuestions();
+    const idx = list.findIndex(x => x.id === focusQId);
+    if (idx > 0) { focusQId = list[idx-1].id; renderAll(); }
+  } else if (e.key === "ArrowRight") {
+    const list = getVisibleQuestions();
+    const idx = list.findIndex(x => x.id === focusQId);
+    if (idx < list.length - 1) { focusQId = list[idx+1].id; renderAll(); }
+  }
+});
+
+// =========================================================================
+// 6. 首屏立即同步渲染 + 后台非阻塞启动云端同步
+// =========================================================================
+renderAll();
+setTimeout(initFirebaseBackground, 50);
+</script>
+</body>
+</html>
