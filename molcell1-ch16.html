@@ -1,0 +1,4882 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="分细一-16章-细胞信号转导">
+<title>分细一-16章-细胞信号转导</title>
+<style>
+:root {
+  --bg: #f3f5f9;
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+  --surface-3: #eef2f7;
+  --border: #dfe5ee;
+  --text: #16202e;
+  --muted: #64748b;
+  --primary: #2563eb;
+  --primary-h: #1d4ed8;
+  --primary-soft: #eff6ff;
+  --ok: #15803d;
+  --ok-bg: #dcfce7;
+  --ok-bd: #86efac;
+  --miss: #b45309;
+  --miss-bg: #fef3c7;
+  --miss-bd: #fcd34d;
+  --err: #b91c1c;
+  --err-bg: #fee2e2;
+  --err-bd: #fca5a5;
+  --star: #ca8a04;
+  --star-bg: #fef9c3;
+  --info: #1d4ed8;
+  --info-bg: #dbeafe;
+  --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+  --r: 12px;
+  --rs: 8px;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+}
+[data-theme="dark"] {
+  --bg: #0f141c;
+  --surface: #171f2b;
+  --surface-2: #1c2635;
+  --surface-3: #222e40;
+  --border: #2c3a4f;
+  --text: #e6ecf5;
+  --muted: #93a4bc;
+  --primary: #3b82f6;
+  --primary-h: #60a5fa;
+  --primary-soft: #172a4a;
+  --ok: #4ade80;
+  --ok-bg: #112e1d;
+  --ok-bd: #1f5c37;
+  --miss: #fbbf24;
+  --miss-bg: #31250c;
+  --miss-bd: #6b4e16;
+  --err: #f87171;
+  --err-bg: #36171a;
+  --err-bd: #70292f;
+  --star: #facc15;
+  --star-bg: #332a0c;
+  --info: #60a5fa;
+  --info-bg: #162b4d;
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  font-size: 14px;
+  padding-bottom: calc(36px + env(safe-area-inset-bottom));
+}
+.topbar {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding-top: env(safe-area-inset-top);
+}
+.topbar-in {
+  max-width: 1020px; margin: 0 auto;
+  padding: 8px 14px 6px;
+}
+.top-row1 {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+}
+.brand-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+.title { font-size: 15px; font-weight: 700; white-space: nowrap; }
+.sync-pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 11px; color: var(--muted);
+  background: var(--surface-3); border: 1px solid var(--border);
+  padding: 2px 9px; border-radius: 999px; cursor: pointer;
+  white-space: nowrap;
+}
+.sync-pill.ok { color: var(--ok); border-color: var(--ok-bd); background: var(--ok-bg); }
+.sync-pill.err { color: var(--err); border-color: var(--err-bd); background: var(--err-bg); }
+.sync-pill.syncing { color: var(--miss); border-color: var(--miss-bd); background: var(--miss-bg); }
+.top-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.prog-track {
+  height: 4px; background: var(--surface-3); border-radius: 99px;
+  overflow: hidden; margin: 7px 0 6px;
+}
+.prog-fill {
+  height: 100%; background: var(--primary); width: 0%; transition: width .2s;
+}
+.top-row2 {
+  display: flex; flex-direction: column; align-items: stretch; gap: 6px;
+}
+.top-subrow {
+  display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
+}
+.seg { display: contents; }
+.top-row2 .btn { padding: 4px 8px; font-size: 12px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  padding: 5px 10px; border-radius: var(--rs);
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--text); font-size: 12px; font-weight: 600;
+  cursor: pointer; font-family: inherit; white-space: nowrap;
+  transition: background .12s, border-color .12s;
+}
+.btn:hover:not(:disabled) { background: var(--surface-3); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn-p { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn-p:hover:not(:disabled) { background: var(--primary-h); }
+.btn-d { color: var(--err); border-color: var(--err-bd); background: var(--err-bg); }
+.btn-active { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn-icon { padding: 5px 7px; }
+.container { max-width: 1020px; margin: 0 auto; padding: 14px; display: flex; flex-direction: column; gap: 14px; }
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); box-shadow: var(--shadow); padding: 16px;
+}
+.q-card { padding: 16px; }
+.q-head {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 8px; margin-bottom: 8px; flex-wrap: wrap;
+}
+.badges { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.badge {
+  font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+  background: var(--surface-3); color: var(--muted); border: 1px solid var(--border);
+}
+.b-a { background: var(--info-bg); color: var(--info); border-color: transparent; }
+.b-b { background: #e0f2fe; color: #0369a1; border-color: transparent; }
+[data-theme="dark"] .b-b { background: #0c2d48; color: #38bdf8; }
+.b-tf { background: #fef3c7; color: #b45309; border-color: transparent; }
+[data-theme="dark"] .b-tf { background: #451a03; color: #fbbf24; }
+.blank-ans { color: var(--primary); font-weight: 700; padding: 0 3px; border-bottom: 1.5px solid var(--primary); }
+.blank-ans.masked { background: var(--primary-soft); color: transparent; border-radius: 4px; user-select: none; }
+.study-head-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.b-x { background: #ede9fe; color: #6d28d9; border-color: transparent; }
+[data-theme="dark"] .b-x { background: #2e1d52; color: #c4b5fd; }
+.b-ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+.b-miss { background: var(--miss-bg); color: var(--miss); border-color: var(--miss-bd); }
+.b-err { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); }
+.b-star { background: var(--star-bg); color: var(--star); border-color: var(--miss-bd); }
+.b-topic { font-weight: 500; cursor: pointer; }
+.b-topic:hover { border-color: var(--primary); color: var(--primary); }
+.q-stem { font-size: 16px; font-weight: 600; margin: 4px 0 12px; line-height: 1.5; }
+.opts { display: flex; flex-direction: column; gap: 8px; }
+.opt-row { display: flex; align-items: stretch; gap: 6px; }
+.opt-btn {
+  flex: 1; text-align: left; display: flex; align-items: flex-start; gap: 10px;
+  padding: 10px 12px; border-radius: var(--rs);
+  border: 1.5px solid var(--border); background: var(--surface);
+  color: var(--text); font-size: 14px; line-height: 1.45;
+  cursor: pointer; font-family: inherit;
+}
+.opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--surface-2); }
+.opt-btn.sel { border-color: var(--primary); background: var(--primary-soft); }
+.opt-btn.elim .opt-txt { text-decoration: line-through; opacity: .45; }
+.opt-btn.c-ok { border-color: var(--ok-bd); background: var(--ok-bg); }
+.opt-btn.c-err { border-color: var(--err-bd); background: var(--err-bg); }
+.opt-btn.c-miss { border-color: var(--miss-bd); background: var(--miss-bg); border-style: dashed; }
+.opt-k {
+  width: 24px; height: 24px; border-radius: 6px; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700;
+  background: var(--surface-3); border: 1px solid var(--border); color: var(--text);
+}
+.opt-btn.sel .opt-k { background: var(--primary); color: #fff; border-color: var(--primary); }
+.opt-btn.c-ok .opt-k { background: var(--ok); color: #fff; border-color: var(--ok); }
+.opt-btn.c-err .opt-k { background: var(--err); color: #fff; border-color: var(--err); }
+.opt-btn.c-miss .opt-k { background: var(--miss); color: #fff; border-color: var(--miss); }
+.elim-btn {
+  width: 34px; border-radius: var(--rs); border: 1px solid var(--border);
+  background: var(--surface-2); color: var(--muted); cursor: pointer;
+  font-size: 12px; font-weight: 700; flex-shrink: 0;
+}
+.elim-btn.on { background: var(--surface-3); color: var(--text); border-color: var(--muted); }
+.q-foot {
+  margin-top: 12px; display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; flex-wrap: wrap;
+}
+.exp-wrap {
+  margin-top: 14px; border-top: 1px dashed var(--border); padding-top: 12px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.exp-summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  padding: 8px 12px; border-radius: var(--rs); font-size: 13px; font-weight: 600;
+  background: var(--surface-2); border: 1px solid var(--border);
+}
+.exp-summary.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+.exp-summary.miss { background: var(--miss-bg); color: var(--miss); border-color: var(--miss-bd); }
+.exp-summary.err { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); }
+.note-box {
+  font-size: 12px; padding: 8px 10px; border-radius: var(--rs);
+  background: var(--miss-bg); color: var(--miss); border: 1px solid var(--miss-bd);
+}
+.tb-box {
+  font-size: 12px; padding: 8px 10px; border-radius: var(--rs);
+  background: var(--info-bg); color: var(--info); border: 1px solid var(--border);
+}
+.exp-list { display: flex; flex-direction: column; gap: 6px; }
+.exp-card {
+  padding: 9px 11px; border-radius: var(--rs);
+  border: 1px solid var(--border); background: var(--surface-2);
+  font-size: 13px; line-height: 1.5;
+}
+.exp-card.is-ok { border-left: 4px solid var(--ok); }
+.exp-card.is-err { border-left: 4px solid var(--err); }
+.exp-card.is-miss { border-left: 4px solid var(--miss); }
+.exp-card-head {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 3px; font-weight: 700;
+}
+.tag-mini {
+  font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 99px;
+}
+.meta-editor {
+  margin-top: 8px; padding: 10px; border-radius: var(--rs);
+  background: var(--surface-2); border: 1px solid var(--border);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.err-tags { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.err-tag {
+  font-size: 11px; padding: 3px 8px; border-radius: 99px;
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--muted); cursor: pointer;
+}
+.err-tag.on { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); font-weight: 700; }
+textarea, input[type="text"], input[type="email"], input[type="password"], select {
+  font-family: inherit; font-size: 13px; color: var(--text);
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--rs); padding: 7px 10px;
+}
+textarea { width: 100%; resize: vertical; min-height: 54px; }
+.grid-nav {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 6px;
+}
+.cell {
+  height: 36px; border-radius: 7px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); font-size: 11px; font-weight: 700;
+  cursor: pointer; position: relative; display: flex; align-items: center; justify-content: center;
+}
+.cell.cur { outline: 2px solid var(--primary); outline-offset: 1px; }
+.cell.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+.cell.miss { background: var(--miss-bg); color: var(--miss); border-color: var(--miss-bd); }
+.cell.err { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); }
+.cell.star::after {
+  content: "★"; position: absolute; top: -4px; right: 1px; font-size: 9px; color: var(--star);
+}
+.stats-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px;
+}
+.stat-box {
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: var(--rs); padding: 8px 10px; text-align: center;
+}
+.stat-v { font-size: 18px; font-weight: 700; }
+.stat-l { font-size: 11px; color: var(--muted); }
+.topic-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 6px 8px; border-radius: var(--rs); border: 1px solid var(--border);
+  background: var(--surface-2); font-size: 12px; cursor: pointer;
+}
+.topic-row:hover { border-color: var(--primary); }
+.round-chip {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px;
+  border-radius: var(--rs); border: 1px solid var(--border); background: var(--surface-2);
+  font-size: 12px; cursor: pointer;
+}
+.round-chip.active { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); font-weight: 700; }
+.single-nav {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 14px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r);
+}
+.study-item {
+  border: 1px solid var(--border); border-radius: var(--rs);
+  padding: 12px; background: var(--surface-2); margin-bottom: 8px;
+}
+.study-q { font-weight: 700; font-size: 14px; margin-bottom: 6px; }
+.study-a { font-size: 13px; white-space: pre-line; color: var(--text); }
+.modal-bg {
+  position: fixed; inset: 0; background: rgba(0, 0, 0, 0.5);
+  display: none; align-items: center; justify-content: center; padding: 14px; z-index: 100;
+}
+.modal-bg.open { display: flex; }
+.modal {
+  width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 18px; box-shadow: 0 20px 50px rgba(0,0,0,0.28);
+}
+.modal h3 { margin: 0 0 8px; font-size: 16px; }
+.modal-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+.hidden { display: none !important; }
+.muted { color: var(--muted); font-size: 12px; }
+.row-wrap { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+@media (max-width: 640px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .q-stem { font-size: 15px; }
+  .opt-btn { font-size: 13.5px; padding: 9px 10px; }
+  .card, .q-card { padding: 12px; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="top-row1">
+      <div class="brand-wrap">
+        <a class="btn" href="./index.html" style="text-decoration:none;padding:4px 9px;font-size:12px;" title="返回刷题总目录">← 目录</a>
+        <span class="title">分细一-16章-细胞信号转导</span>
+        <span class="sync-pill" id="syncPill" title="点击重试同步或查看状态">📱 已暂存本地</span>
+        <span class="badge" id="roundBadge">第 1 轮 · 0/113</span>
+      </div>
+      <div class="top-actions">
+        <button class="btn btn-icon" id="btnTheme" title="切换浅色/深色模式" aria-label="切换主题">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <button class="btn" id="btnAuth">云端登录</button>
+      </div>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+    <div class="top-row2">
+      <div class="top-subrow">
+        <button class="btn" id="btnPanelStats" style="border-color:var(--primary);color:var(--primary);">题卡</button>
+        <div class="seg" id="modeSeg">
+          <button class="btn btn-active" data-mode="quiz">刷题</button>
+          <button class="btn" data-mode="review">背题复盘</button>
+          <button class="btn" data-mode="focus">错题与重点</button>
+          <button class="btn" data-mode="terms">名解(11)</button>
+          <button class="btn" data-mode="essay">问答(11)</button>
+        </div>
+      </div>
+      <div class="top-subrow">
+        <button class="btn btn-p" id="btnNewRound">+ 新一轮</button>
+        <button class="btn" id="btnSubmitAll">整卷交卷</button>
+        <button class="btn" id="btnViewToggle">切换单题专注</button>
+        <button class="btn" id="btnPanelBackup">备份/数据</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- Collapsible Filter Banner -->
+  <div class="card hidden" id="filterBanner" style="padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+    <span id="filterBannerText" style="font-size:13px;font-weight:600;"></span>
+    <button class="btn" id="btnClearFilter">清除筛选</button>
+  </div>
+
+  <!-- Stats & Navigation Grid Panel -->
+  <section class="card" id="statsPanel">
+    <div class="row-wrap" style="justify-content:space-between;margin-bottom:10px;">
+      <strong>轮次对比与历史快照</strong>
+      <button class="btn" id="btnCloseStats">收起</button>
+    </div>
+    <div class="row-wrap" id="roundsBar" style="margin-bottom:12px;"></div>
+    <div class="stats-grid">
+      <div class="stat-box"><div class="stat-v" id="stDone">0/113</div><div class="stat-l">本轮已交</div></div>
+      <div class="stat-box"><div class="stat-v" id="stAcc">-</div><div class="stat-l">本轮全对率</div></div>
+      <div class="stat-box"><div class="stat-v" id="stMiss" style="color:var(--miss);">0</div><div class="stat-l">漏选(X型)</div></div>
+      <div class="stat-box"><div class="stat-v" id="stErr" style="color:var(--err);">0</div><div class="stat-l">错选/多选</div></div>
+    </div>
+    <div style="margin-bottom:10px;">
+      <div class="row-wrap" style="justify-content:space-between;margin-bottom:6px;">
+        <strong style="font-size:13px;">题卡导航宫格（点击跳题）</strong>
+        <div class="row-wrap" id="gridFilter">
+          <button class="btn btn-active" data-gf="all">全部</button>
+          <button class="btn" data-gf="A">A型</button>
+          <button class="btn" data-gf="X">X型</button>
+          <button class="btn" data-gf="unanswered">未做</button>
+          <button class="btn" data-gf="wrong">错/漏</button>
+          <button class="btn" data-gf="star">重点</button>
+        </div>
+      </div>
+      <div class="grid-nav" id="gridNav"></div>
+    </div>
+    <div>
+      <strong style="font-size:13px;display:block;margin-bottom:6px;">考点薄弱分析（点击筛选该考点题目）</strong>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px;" id="topicStats"></div>
+    </div>
+  </section>
+
+  <!-- Quiz / Review Container -->
+  <div id="quizArea" style="display:flex;flex-direction:column;gap:12px;"></div>
+
+  <!-- Single View Footer Nav -->
+  <div class="single-nav hidden" id="singleNav">
+    <button class="btn" id="btnPrev">← 上一题</button>
+    <span class="muted" id="singlePos" style="font-weight:700;">1 / 113</span>
+    <button class="btn btn-p" id="btnNext">下一题 →</button>
+  </div>
+
+  <!-- Study Area (名词解释 & 问答题) -->
+  <section class="card hidden" id="studyArea"></section>
+
+  <div class="muted" style="text-align:center;padding:6px 0;">
+    快捷键：<code>A–E</code> 选择 · <code>Shift+A–E</code> 排除 · <code>Enter</code> 提交/下一题 · <code>←/→</code> 切题 · <code>F</code> 标为重点
+  </div>
+</main>
+
+<!-- Modal: Start New Round -->
+<div class="modal-bg" id="newRoundModal">
+  <div class="modal">
+    <h3>开启新一轮复习（保留全部历史记录）</h3>
+    <p class="muted">之前各轮的作答、正确率快照、错因与笔记都会完整保留。请选择本轮刷题范围：</p>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;" id="scopeOpts">
+      <label class="round-chip"><input type="radio" name="rscope" value="all" checked> 全卷重刷（113 题）</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="wrong"> 仅刷错题（历史错过或上一轮未全对）</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="x_miss_err"> 仅刷 X 型漏选或错选题</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="star"> 仅刷重点收藏题</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="smart"> 智能复盘池（错题 + 重点 + 尚未连对2次）</label>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" data-close="newRoundModal">取消</button>
+      <button class="btn btn-p" id="btnConfirmNewRound">开始新轮次</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Backup / Data / Bulk Answer / Clear -->
+<div class="modal-bg" id="backupModal">
+  <div class="modal">
+    <h3>备份、标答校对与数据管理</h3>
+    <div style="display:flex;flex-direction:column;gap:12px;margin-top:10px;">
+      <div style="padding:10px;border:1px solid var(--border);border-radius:var(--rs);background:var(--surface-2);">
+        <strong style="font-size:13px;">进度备份（JSON）</strong>
+        <div class="row-wrap" style="margin-top:8px;">
+          <button class="btn" id="btnExportJson">导出 JSON 备份</button>
+          <label class="btn" style="margin:0;">导入 JSON 备份<input type="file" id="importJsonFile" accept=".json" class="hidden"></label>
+        </div>
+      </div>
+
+      <div style="padding:10px;border:1px solid var(--border);border-radius:var(--rs);background:var(--surface-2);">
+        <strong style="font-size:13px;">Markdown 复盘报告</strong>
+        <div class="row-wrap" style="margin-top:8px;">
+          <button class="btn btn-p" id="btnGenMd">一键复制复盘报告</button>
+        </div>
+        <textarea id="mdPreview" class="hidden" style="margin-top:8px;min-height:110px;" readonly></textarea>
+      </div>
+
+      <div style="padding:10px;border:1px solid var(--border);border-radius:var(--rs);background:var(--surface-2);">
+        <strong style="font-size:13px;">批量粘贴标答（校对书后答案）</strong>
+        <div class="muted" style="margin:4px 0;">格式示例：<code>A1:B A2:D X3:ABDE</code>（空格或换行分隔，留空不改）</div>
+        <textarea id="bulkAnsInput" placeholder="例如：&#10;A26:E&#10;X3:ABDE&#10;X18:ABCD"></textarea>
+        <div class="row-wrap" style="margin-top:6px;">
+          <button class="btn" id="btnApplyBulkAns">应用批量标答</button>
+          <button class="btn" id="btnResetAnsOverrides">恢复默认标答</button>
+          <span class="muted" id="bulkAnsMsg"></span>
+        </div>
+      </div>
+
+      <div style="padding:10px;border:1px solid var(--err-bd);border-radius:var(--rs);background:var(--err-bg);">
+        <strong style="font-size:13px;color:var(--err);">危险区域（彻底抹除，与「开启新一轮」不同）</strong>
+        <div class="muted" style="margin:4px 0 8px;">仅当你确定要删除全部轮次、错题、笔记与收藏时使用。</div>
+        <button class="btn btn-d" id="btnAskClear">清空作答记录</button>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" data-close="backupModal">关闭</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Double-Confirm Clear -->
+<div class="modal-bg" id="clearConfirmModal">
+  <div class="modal">
+    <h3 style="color:var(--err);">二次确认：清空全部作答记录</h3>
+    <p class="muted">此操作会永久清空本套题所有轮次的历史快照、作答、错因标签与个人笔记，无法撤销。如只是想重刷，请点取消并改用「+ 新一轮」。</p>
+    <div class="modal-foot">
+      <button class="btn" data-close="clearConfirmModal">取消</button>
+      <button class="btn btn-d" id="btnDoClear">确定彻底清空</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Manual Edit Answer for Single Question -->
+<div class="modal-bg" id="editAnsModal">
+  <div class="modal">
+    <h3 id="editAnsTitle">修改标答</h3>
+    <p class="muted">对照书后参考答案勾选本题正确选项，保存后将立即按新标答重新判分。</p>
+    <div class="row-wrap" id="editAnsChecks" style="margin:10px 0;"></div>
+    <div class="modal-foot">
+      <button class="btn" data-close="editAnsModal">取消</button>
+      <button class="btn btn-p" id="btnSaveSingleAns">保存标答</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Cloud Auth (Login / Register / Password Reset) -->
+<div class="modal-bg" id="authModal">
+  <div class="modal">
+    <h3 id="authTitle">云端同步账号</h3>
+    <p class="muted" id="authDesc">登录或免费注册邮箱账号，实现手机与电脑跨设备云端同步（每人进度完全独立、互不可见）。未登录也可离线完整使用。</p>
+    <div id="authErr" class="note-box hidden" style="margin-bottom:10px;background:var(--err-bg);color:var(--err);border-color:var(--err-bd);"></div>
+    <div id="authOk" class="note-box hidden" style="margin-bottom:10px;background:var(--ok-bg);color:var(--ok);border-color:var(--ok-bd);"></div>
+    <div id="authTabs" class="seg" style="margin-bottom:12px;">
+      <button type="button" class="btn btn-active" id="tabLogin">登录</button>
+      <button type="button" class="btn" id="tabSignup">注册新账号</button>
+    </div>
+    <form id="authForm">
+      <div style="margin-bottom:8px;">
+        <div class="muted" style="margin-bottom:3px;">邮箱</div>
+        <input type="email" id="authEmail" required style="width:100%;" placeholder="your@email.com" autocomplete="email">
+      </div>
+      <div style="margin-bottom:6px;">
+        <div class="muted" style="margin-bottom:3px;">密码</div>
+        <input type="password" id="authPass" required minlength="6" style="width:100%;" placeholder="至少 6 位" autocomplete="current-password">
+      </div>
+      <div id="authResetRow" style="text-align:right;margin-bottom:10px;">
+        <button type="button" id="btnResetPass" style="background:none;border:none;color:var(--pri);font-size:12px;cursor:pointer;padding:2px 0;">忘记密码？发送重置邮件</button>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" data-close="authModal">取消</button>
+        <button type="submit" class="btn btn-p" id="btnLoginSubmit">登录同步</button>
+      </div>
+    </form>
+    <div id="authSignedIn" class="hidden">
+      <div class="tb-box" style="margin-bottom:10px;">当前已登录：<strong id="authUserLabel"></strong></div>
+      <div class="modal-foot">
+        <button class="btn" data-close="authModal">关闭</button>
+        <button class="btn btn-d" id="btnLogout">退出登录</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// =========================================================================
+// 1. 独立题库区（QUESTIONS）— 方便后续核对、勘误或追加
+// =========================================================================
+const STORAGE_KEY = "quiz_molcell1_ch16_ax_v1";
+const APP_ID = "med-quiz-molcell1-ch16";
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyB-cPNJswjxIxMDrpO90zhWvgZi35LtHH0",
+  authDomain: "homework-1ed6a.firebaseapp.com",
+  projectId: "homework-1ed6a",
+  storageBucket: "homework-1ed6a.firebasestorage.app",
+  messagingSenderId: "30011273248",
+  appId: "1:30011273248:web:e80a38bb0e2bf5006fcc45",
+  measurementId: "G-1MVZ40WLJB"
+};
+
+const QUESTIONS = [
+  {
+    "id": "A1",
+    "type": "A",
+    "num": "1",
+    "q": "下列属于G蛋白的分子是",
+    "options": {
+      "A": "蛋白质激酶A",
+      "B": "鸟苷酸环化酶",
+      "C": "蛋白质激酶G",
+      "D": "鸟苷酸结合蛋白",
+      "E": "生长因子结合蛋白-2"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "G蛋白",
+      "信号转导分子"
+    ],
+    "explanations": {
+      "A": "错误。蛋白质激酶A（PKA）是受cAMP激活的蛋白激酶，负责给下游蛋白加磷酸基团，不是G蛋白。",
+      "B": "错误。鸟苷酸环化酶（GC）是催化GTP生成第二信使cGMP的酶，不是G蛋白。",
+      "C": "错误。蛋白质激酶G（PKG）是受cGMP激活的蛋白激酶，属于下游效应激酶，不是G蛋白。",
+      "D": "正确。G蛋白的全称就是鸟苷酸结合蛋白（guanine nucleotide-binding protein），因能结合鸟苷酸（GDP或GTP）而得名“G”蛋白。",
+      "E": "错误。生长因子结合蛋白-2（Grb2）是一种衔接蛋白，负责把受体和下游蛋白连接起来，本身不是G蛋白。"
+    }
+  },
+  {
+    "id": "A2",
+    "type": "A",
+    "num": "2",
+    "q": "与G蛋白活化密切相关的核苷酸是",
+    "options": {
+      "A": "ATP",
+      "B": "CTP",
+      "C": "GTP",
+      "D": "TTP",
+      "E": "UTP"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "G蛋白",
+      "GTP"
+    ],
+    "explanations": {
+      "A": "错误。ATP是三磷酸腺苷，主要用于细胞供能和蛋白激酶的磷酸化反应，不是直接结合并活化G蛋白的核苷酸。",
+      "B": "错误。CTP是三磷酸胞苷，主要参与核酸和磷脂合成，与G蛋白活化无关。",
+      "C": "正确。G蛋白就像分子开关：结合GDP（二磷酸鸟苷）时处于关闭/无活性状态，换成结合GTP（三磷酸鸟苷）时转为开启/活化状态。",
+      "D": "错误。TTP（通常为dTTP）主要参与DNA合成，不参与G蛋白活化。",
+      "E": "错误。UTP是三磷酸尿苷，主要参与RNA和糖原合成，不参与G蛋白活化。"
+    }
+  },
+  {
+    "id": "A3",
+    "type": "A",
+    "num": "3",
+    "q": "G蛋白具有的酶活性是",
+    "options": {
+      "A": "蛋白酶",
+      "B": "氧化酶",
+      "C": "三磷酸腺苷酶",
+      "D": "三磷酸鸟苷酶",
+      "E": "核糖核酸酶"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "G蛋白",
+      "GTP酶活性"
+    ],
+    "explanations": {
+      "A": "错误。蛋白酶负责切碎蛋白质，G蛋白不具备水解蛋白质的能力。",
+      "B": "错误。氧化酶催化氧化还原反应，与G蛋白的开关功能无关。",
+      "C": "错误。三磷酸腺苷酶（ATP酶）水解ATP，而G蛋白结合并水解的是GTP。",
+      "D": "正确。G蛋白（尤其是三聚体G蛋白的α亚基及小G蛋白）具有内在的三磷酸鸟苷酶（GTP酶）活性，能把结合的GTP水解成GDP，从而自动关闭信号、终止活化。",
+      "E": "错误。核糖核酸酶（RNase）负责降解RNA，与G蛋白无关。"
+    }
+  },
+  {
+    "id": "A4",
+    "type": "A",
+    "num": "4",
+    "q": "PKA所磷酸化的氨基酸主要是",
+    "options": {
+      "A": "酪氨酸/半胱氨酸",
+      "B": "甘氨酸/苏氨酸",
+      "C": "酪氨酸/甘氨酸",
+      "D": "甘氨酸/丝氨酸",
+      "E": "丝氨酸/苏氨酸"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "PKA",
+      "蛋白质磷酸化"
+    ],
+    "explanations": {
+      "A": "错误。酪氨酸主要由酪氨酸蛋白激酶（PTK）磷酸化，半胱氨酸侧链是巯基而不是羟基，一般不作为PKA的磷酸化位点。",
+      "B": "错误。甘氨酸侧链只有一个氢原子，没有可以连接磷酸基团的羟基，不能被磷酸化。",
+      "C": "错误。PKA不以酪氨酸和甘氨酸为主要磷酸化位点，甘氨酸本身也无法被磷酸化。",
+      "D": "错误。虽然丝氨酸可被PKA磷酸化，但甘氨酸没有羟基，不能被磷酸化。",
+      "E": "正确。PKA（蛋白激酶A）属于丝氨酸/苏氨酸蛋白激酶，专门把磷酸基团加到靶蛋白的丝氨酸（Ser）或苏氨酸（Thr）残基的羟基上。"
+    }
+  },
+  {
+    "id": "A5",
+    "type": "A",
+    "num": "5",
+    "q": "下列在体内发生可逆磷酸化修饰的主要氨基酸残基是",
+    "options": {
+      "A": "甘氨酸、丝氨酸、缬氨酸",
+      "B": "苏氨酸、丝氨酸、酪氨酸",
+      "C": "丙氨酸、异亮氨酸、亮氨酸",
+      "D": "苯丙氨酸、苏氨酸、缬氨酸",
+      "E": "酪氨酸、缬氨酸、甘氨酸"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "蛋白质磷酸化",
+      "翻译后修饰"
+    ],
+    "explanations": {
+      "A": "错误。甘氨酸和缬氨酸侧链都没有羟基（-OH），不能发生可逆磷酸化修饰。",
+      "B": "正确。在真核生物体内，蛋白质的可逆磷酸化主要发生在含有羟基（-OH）的三种氨基酸残基上：丝氨酸（Ser）、苏氨酸（Thr）和酪氨酸（Tyr）。",
+      "C": "错误。丙氨酸、异亮氨酸和亮氨酸都是非极性疏水氨基酸，侧链不含羟基，无法被磷酸化。",
+      "D": "错误。苯丙氨酸和缬氨酸侧链不含羟基，不能被磷酸化（苯丙氨酸的苯环上比酪氨酸少一个羟基）。",
+      "E": "错误。缬氨酸和甘氨酸侧链不含羟基，不能被磷酸化。"
+    }
+  },
+  {
+    "id": "A6",
+    "type": "A",
+    "num": "6",
+    "q": "下列可直接激活蛋白激酶C的分子是",
+    "options": {
+      "A": "IP3",
+      "B": "PIP2",
+      "C": "DAG",
+      "D": "cAMP",
+      "E": "cGMP"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "PKC",
+      "DAG",
+      "第二信使"
+    ],
+    "explanations": {
+      "A": "错误。IP3（三磷酸肌醇）的作用是结合内质网上的受体，促使Ca2+释放入胞质，属于间接协助而非直接结合激活PKC（DAG是直接激活物）。",
+      "B": "错误。PIP2（磷脂酰肌醇4,5-二磷酸）是细胞膜上的磷脂底物，需经磷脂酶C水解成IP3和DAG后才产生信号。",
+      "C": "正确。DAG（甘油二酯）留在细胞膜上，在磷脂酰丝氨酸和Ca2+的配合下，能直接结合并变构激活蛋白激酶C（PKC）。",
+      "D": "错误。cAMP（环腺苷酸）直接激活的是蛋白激酶A（PKA），不是PKC。",
+      "E": "错误。cGMP（环鸟苷酸）直接激活的是蛋白激酶G（PKG），不是PKC。"
+    }
+  },
+  {
+    "id": "A7",
+    "type": "A",
+    "num": "7",
+    "q": "蛋白激酶所催化的蛋白质修饰反应是",
+    "options": {
+      "A": "糖基化",
+      "B": "磷酸化",
+      "C": "乙酰化",
+      "D": "泛素化",
+      "E": "甲基化"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "蛋白激酶",
+      "蛋白质磷酸化"
+    ],
+    "explanations": {
+      "A": "错误。糖基化由糖基转移酶催化，是在蛋白质上连接糖链，不是蛋白激酶的功能。",
+      "B": "正确。蛋白激酶的核心作用就是把ATP（或GTP）上的磷酸基团转移到靶蛋白的特定氨基酸残基上，即催化蛋白质磷酸化，从而像开关一样改变靶蛋白活性。",
+      "C": "错误。乙酰化由乙酰基转移酶（如组蛋白乙酰转移酶）催化，不是蛋白激酶催化。",
+      "D": "错误。泛素化由泛素激活酶、结合酶和连接酶（E1/E2/E3）共同催化，常用于标记蛋白降解。",
+      "E": "错误。甲基化由甲基转移酶催化，把甲基加到蛋白质或DNA上，与蛋白激酶无关。"
+    }
+  },
+  {
+    "id": "A8",
+    "type": "A",
+    "num": "8",
+    "q": "下列可作为受体的蛋白激酶是",
+    "options": {
+      "A": "蛋白酪氨酸激酶",
+      "B": "cGMP依赖的蛋白质激酶",
+      "C": "cAMP依赖的蛋白质激酶",
+      "D": "Ca2+-磷脂依赖的蛋白质激酶",
+      "E": "Ca2+-钙调蛋白依赖的蛋白质激酶"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "酶偶联受体",
+      "蛋白酪氨酸激酶"
+    ],
+    "explanations": {
+      "A": "正确。蛋白酪氨酸激酶（PTK）分为受体型和非受体型两类；受体型PTK（如表皮生长因子受体EGFR、胰岛素受体）本身就跨在细胞膜上，既能结合胞外信号分子，又自带激酶活性。",
+      "B": "错误。cGMP依赖的蛋白质激酶即PKG，是位于细胞内的下游激酶，不是膜受体。",
+      "C": "错误。cAMP依赖的蛋白质激酶即PKA，是位于细胞质内的下游激酶，不是受体。",
+      "D": "错误。Ca2+-磷脂依赖的蛋白质激酶即PKC，是胞内激酶，活化后转位到膜内侧，本身不是受体。",
+      "E": "错误。Ca2+-钙调蛋白依赖的蛋白质激酶即CaMK，是胞内下游激酶，不是受体。"
+    }
+  },
+  {
+    "id": "A9",
+    "type": "A",
+    "num": "9",
+    "q": "鸟苷酸环化酶的底物是",
+    "options": {
+      "A": "cAMP",
+      "B": "cGMP",
+      "C": "ATP",
+      "D": "GTP",
+      "E": "ADP"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "鸟苷酸环化酶",
+      "cGMP"
+    ],
+    "explanations": {
+      "A": "错误。cAMP是腺苷酸环化酶的产物，不是鸟苷酸环化酶的底物。",
+      "B": "错误。cGMP（环鸟苷酸）是鸟苷酸环化酶催化生成的产物，而不是底物。",
+      "C": "错误。ATP是腺苷酸环化酶（AC）用来生成cAMP的底物。",
+      "D": "正确。鸟苷酸环化酶（GC）以GTP（三磷酸鸟苷）为底物，脱去两个磷酸（焦磷酸）并环化，生成第二信使cGMP。",
+      "E": "错误。ADP是二磷酸腺苷，不能被鸟苷酸环化酶直接环化为cGMP。"
+    }
+  },
+  {
+    "id": "A10",
+    "type": "A",
+    "num": "10",
+    "q": "下列可激活蛋白激酶A的分子是",
+    "options": {
+      "A": "cAMP",
+      "B": "cGMP",
+      "C": "Ca2+",
+      "D": "PIP2",
+      "E": "K+"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "PKA",
+      "cAMP"
+    ],
+    "explanations": {
+      "A": "正确。蛋白激酶A（PKA）的全称就是“cAMP依赖的蛋白激酶”，cAMP结合PKA的调节亚基后，释放出有活性的催化亚基，从而激活PKA。",
+      "B": "错误。cGMP激活的是蛋白激酶G（PKG），不是PKA。",
+      "C": "错误。Ca2+主要通过结合钙调蛋白激活CaMK，或协助DAG激活PKC，不直接激活PKA。",
+      "D": "错误。PIP2是细胞膜上的磷脂前体，水解后生成IP3和DAG，不直接激活PKA。",
+      "E": "错误。K+（钾离子）主要维持细胞膜电位，不是PKA的激活物。"
+    }
+  },
+  {
+    "id": "A11",
+    "type": "A",
+    "num": "11",
+    "q": "可溶性鸟苷酸环化酶位于",
+    "options": {
+      "A": "细胞膜",
+      "B": "细胞质",
+      "C": "细胞核",
+      "D": "线粒体",
+      "E": "内质网"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "鸟苷酸环化酶",
+      "NO-cGMP途径"
+    ],
+    "explanations": {
+      "A": "错误。位于细胞膜上的是“膜结合型”鸟苷酸环化酶（如心房钠尿肽ANP的受体），而非可溶性鸟苷酸环化酶。",
+      "B": "正确。可溶性鸟苷酸环化酶（sGC）游离存在于细胞质中，气体信号分子一氧化氮（NO）自由扩散进入细胞后，可直接结合并激活细胞质中的sGC，产生cGMP。",
+      "C": "错误。细胞核主要负责DNA复制和转录，不是可溶性鸟苷酸环化酶的主要分布位置。",
+      "D": "错误。线粒体主要负责能量代谢（ATP生成），不是可溶性鸟苷酸环化酶所在处。",
+      "E": "错误。内质网主要负责蛋白加工、脂质合成和储存Ca2+，不是可溶性鸟苷酸环化酶的位置。"
+    }
+  },
+  {
+    "id": "A12",
+    "type": "A",
+    "num": "12",
+    "q": "下列不属于细胞内传递信息第二信使的分子是",
+    "options": {
+      "A": "胰岛素",
+      "B": "环鸟苷酸",
+      "C": "环腺苷酸",
+      "D": "甘油二酯",
+      "E": "三磷酸肌醇"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "第二信使",
+      "第一信使"
+    ],
+    "explanations": {
+      "A": "正确（即不属于第二信使）。胰岛素是由胰腺β细胞分泌到血液中的蛋白质激素，作用于细胞外的受体，属于细胞间传递信息的“第一信使”，而不是细胞内的第二信使。",
+      "B": "错误。环鸟苷酸（cGMP）是典型的细胞内小分子第二信使，可激活PKG。",
+      "C": "错误。环腺苷酸（cAMP）是最早发现的经典细胞内第二信使，可激活PKA。",
+      "D": "错误。甘油二酯（DAG）是磷脂酶C水解PIP2产生的脂溶性第二信使，可激活PKC。",
+      "E": "错误。三磷酸肌醇（IP3）是水溶性第二信使，可促使内质网释放Ca2+。"
+    }
+  },
+  {
+    "id": "A13",
+    "type": "A",
+    "num": "13",
+    "q": "可被cGMP激活的酶是",
+    "options": {
+      "A": "磷脂酶C",
+      "B": "磷脂酶A",
+      "C": "蛋白激酶G",
+      "D": "蛋白激酶A",
+      "E": "蛋白激酶C"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "cGMP",
+      "PKG"
+    ],
+    "explanations": {
+      "A": "错误。磷脂酶C（PLC）主要由Gq蛋白或酪氨酸激酶受体激活，不受cGMP直接激活。",
+      "B": "错误。磷脂酶A（如PLA2）主要受Ca2+和某些信号通路调控，催化膜磷脂水解产生花生四烯酸，不是cGMP的直接靶酶。",
+      "C": "正确。蛋白激酶G（PKG）的全称就是“cGMP依赖的蛋白激酶”，字母G即对应cGMP（环鸟苷酸）。",
+      "D": "错误。蛋白激酶A（PKA）是由cAMP激活的，不是cGMP。",
+      "E": "错误。蛋白激酶C（PKC）是由DAG、Ca2+和磷脂酰丝氨酸激活的，不是cGMP。"
+    }
+  },
+  {
+    "id": "A14",
+    "type": "A",
+    "num": "14",
+    "q": "不以产生第二信使为主要信号传递方式的细胞外信号是",
+    "options": {
+      "A": "肾上腺素",
+      "B": "甲状腺素",
+      "C": "胰高血糖素",
+      "D": "去甲肾上腺素",
+      "E": "促肾上腺皮质激素"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "胞内受体",
+      "甲状腺素",
+      "第二信使"
+    ],
+    "explanations": {
+      "A": "错误。肾上腺素是水溶性胺类激素，结合细胞膜上的G蛋白偶联受体，主要通过第二信使cAMP或IP3/DAG传递信号。",
+      "B": "正确。甲状腺素属于脂溶性（疏水性）激素，能直接穿过细胞膜进入细胞核，与核内受体结合后直接调控基因转录，不依赖膜受体产生第二信使。",
+      "C": "错误。胰高血糖素是肽类激素，结合肝细胞膜上的GPCR，主要通过Gs蛋白升高第二信使cAMP发挥作用。",
+      "D": "错误。去甲肾上腺素与肾上腺素类似，通过细胞膜上的肾上腺素能受体（GPCR）产生cAMP或IP3/DAG等第二信使。",
+      "E": "错误。促肾上腺皮质激素（ACTH）是肽类激素，通过细胞膜受体激活腺苷酸环化酶，以cAMP为第二信使。"
+    }
+  },
+  {
+    "id": "A15",
+    "type": "A",
+    "num": "15",
+    "q": "关于脂溶性化学信号受体的描述，错误的是",
+    "options": {
+      "A": "主要存在于细胞内",
+      "B": "主要存在于细胞膜上",
+      "C": "大部分属于转录因子",
+      "D": "大多属于DNA结合蛋白质",
+      "E": "可结合基因调控区改变转录速度"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "胞内受体",
+      "核受体"
+    ],
+    "explanations": {
+      "A": "错误（该描述正确）。脂溶性信号分子（如类固醇激素、甲状腺素）能直接穿过脂质双分子层细胞膜，因此它们的受体位于细胞质或细胞核内（胞内受体）。",
+      "B": "正确（该描述错误）。存在于细胞膜上的是水溶性信号分子（如肽类激素、神经递质、生长因子）的受体，因为它们穿不过细胞膜；脂溶性信号的受体在细胞内。",
+      "C": "错误（该描述正确）。胞内受体与激素结合活化后，绝大多数本身就是受配体调控的转录因子，直接去控制基因开关。",
+      "D": "错误（该描述正确）。核受体通常含有DNA结合结构域（如锌指结构），能直接识别并结合DNA特定序列。",
+      "E": "错误（该描述正确）。活化的激素-受体复合物结合到基因调控区的激素应答元件（HRE）上，从而促进或抑制该基因的转录速度。"
+    }
+  },
+  {
+    "id": "A16",
+    "type": "A",
+    "num": "16",
+    "q": "影响离子通道开放的配体主要是",
+    "options": {
+      "A": "神经递质",
+      "B": "甲状腺素",
+      "C": "生长因子",
+      "D": "无机离子",
+      "E": "类固醇激素"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "离子通道型受体",
+      "神经递质"
+    ],
+    "explanations": {
+      "A": "正确。配体门控离子通道受体主要分布在神经细胞和肌肉细胞膜上，神经递质（如乙酰胆碱、谷氨酸、GABA）与其结合后，通道瞬间打开，引发离子快速进出和电信号传导。",
+      "B": "错误。甲状腺素是脂溶性激素，进入细胞核结合核受体调控基因转录，不作为膜离子通道的配体。",
+      "C": "错误。生长因子（如EGF、PDGF）主要结合酶偶联受体（如受体型酪氨酸激酶），调控细胞生长增殖。",
+      "D": "错误。无机离子（如Na+、K+、Ca2+、Cl-）是通道打开后通过通道的物质，而不是开启配体门控通道的主要胞外配体。",
+      "E": "错误。类固醇激素（如糖皮质激素、雌激素）是脂溶性分子，主要作用于胞内受体。"
+    }
+  },
+  {
+    "id": "A17",
+    "type": "A",
+    "num": "17",
+    "q": "下列不属于离子通道受体的是",
+    "options": {
+      "A": "谷氨酸受体",
+      "B": "乙酰胆碱受体",
+      "C": "5-羟色胺受体",
+      "D": "γ-氨基丁酸受体",
+      "E": "表皮生长因子受体"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "离子通道型受体",
+      "EGFR"
+    ],
+    "explanations": {
+      "A": "错误。谷氨酸是中枢神经系统主要的兴奋性神经递质，其离子型受体（如NMDA、AMPA受体）属于阳离子通道受体。",
+      "B": "错误。烟碱型乙酰胆碱受体是最经典的配体门控Na+/K+离子通道受体，介导神经-肌肉接头兴奋传递。",
+      "C": "错误。5-羟色胺受体中的5-HT3受体属于配体门控离子通道受体。",
+      "D": "错误。γ-氨基丁酸（GABA）是主要的抑制性神经递质，其GABAA受体是典型的Cl-离子通道受体。",
+      "E": "正确（即不属于离子通道受体）。表皮生长因子受体（EGFR）属于酶偶联受体中的受体型蛋白酪氨酸激酶（RTK），靠磷酸化下游蛋白传信号，不是离子通道。"
+    }
+  },
+  {
+    "id": "A18",
+    "type": "A",
+    "num": "18",
+    "q": "关于G蛋白偶联受体的叙述，正确的是",
+    "options": {
+      "A": "存在于细胞内",
+      "B": "属于单跨膜受体",
+      "C": "不依赖第二信使传递信号",
+      "D": "通过G蛋白向下游传递信号",
+      "E": "可直接激活蛋白质激酶传递信号"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "GPCR",
+      "膜受体"
+    ],
+    "explanations": {
+      "A": "错误。G蛋白偶联受体（GPCR）镶嵌在细胞膜上，负责接收细胞外的信号分子，不在细胞内。",
+      "B": "错误。GPCR的典型结构是反复穿越细胞膜7次，称为“七次跨膜受体”，而单跨膜受体主要是酶偶联受体。",
+      "C": "错误。GPCR经典途径高度依赖第二信使（如cAMP、IP3、DAG、Ca2+）把信号放大并向下游传递。",
+      "D": "正确。GPCR顾名思义就是与异三聚体G蛋白偶联的膜受体，结合胞外配体后构象改变，激活膜内侧的G蛋白，再由G蛋白去调控下游效应酶或离子通道。",
+      "E": "错误。GPCR本身没有激酶活性，也不能直接激活蛋白激酶，而是先激活G蛋白，再通过第二信使去激活PKA、PKC等激酶。"
+    }
+  },
+  {
+    "id": "A19",
+    "type": "A",
+    "num": "19",
+    "q": "下列属于G蛋白偶联受体的是",
+    "options": {
+      "A": "干扰素受体",
+      "B": "雌激素受体",
+      "C": "肾上腺素受体",
+      "D": "乙酰胆碱受体",
+      "E": "表皮生长因子受体"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "GPCR",
+      "肾上腺素受体"
+    ],
+    "explanations": {
+      "A": "错误。干扰素受体属于细胞因子受体（非酪氨酸激酶型酶偶联受体），主要通过JAK-STAT途径传递信号。",
+      "B": "错误。雌激素是脂溶性类固醇激素，其受体位于细胞内（核受体），不是膜上的GPCR。",
+      "C": "正确。肾上腺素受体（包括α和β受体）是最经典的七次跨膜G蛋白偶联受体，通过Gs/Gi/Gq蛋白调控cAMP或IP3/DAG。",
+      "D": "错误。教材习题中未特指M型时，乙酰胆碱受体通常默认指经典的烟碱型离子通道受体（如第17题），而肾上腺素受体全部为典型的GPCR。",
+      "E": "错误。表皮生长因子受体（EGFR）是单次跨膜的受体型蛋白酪氨酸激酶（RTK），属于酶偶联受体。"
+    }
+  },
+  {
+    "id": "A20",
+    "type": "A",
+    "num": "20",
+    "q": "★cAMP能别构激活下列哪种酶",
+    "options": {
+      "A": "磷脂酶A",
+      "B": "蛋白激酶A",
+      "C": "蛋白激酶C",
+      "D": "蛋白激酶G",
+      "E": "蛋白酪氨酸激酶"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "cAMP",
+      "PKA",
+      "变构调节"
+    ],
+    "explanations": {
+      "A": "错误。磷脂酶A不受cAMP别构激活。",
+      "B": "正确。cAMP与无活性的蛋白激酶A（PKA）四聚体中的调节亚基结合，引起调节亚基构象变化（别构调节），使其与催化亚基解离，释放出有活性的催化亚基。",
+      "C": "错误。蛋白激酶C（PKC）是由DAG和Ca2+协同激活的，不是cAMP。",
+      "D": "错误。蛋白激酶G（PKG）是由cGMP别构激活的，不是cAMP。",
+      "E": "错误。蛋白酪氨酸激酶（PTK）通常由配体诱导二聚化和自我磷酸化激活，不受cAMP直接别构激活。"
+    }
+  },
+  {
+    "id": "A21",
+    "type": "A",
+    "num": "21",
+    "q": "胰岛素受体所具有的蛋白激酶活性是",
+    "options": {
+      "A": "蛋白激酶A",
+      "B": "蛋白激酶C",
+      "C": "蛋白激酶G",
+      "D": "Ca2+-CaM激酶",
+      "E": "蛋白酪氨酸激酶"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "胰岛素受体",
+      "蛋白酪氨酸激酶"
+    ],
+    "explanations": {
+      "A": "错误。PKA是受cAMP激活的胞内丝氨酸/苏氨酸激酶，不是胰岛素受体自带的酶活性。",
+      "B": "错误。PKC是受DAG/Ca2+激活的胞内丝氨酸/苏氨酸激酶。",
+      "C": "错误。PKG是受cGMP激活的胞内丝氨酸/苏氨酸激酶。",
+      "D": "错误。Ca2+-CaM激酶（CaMK）是受钙调蛋白激活的胞内激酶。",
+      "E": "正确。胰岛素受体属于受体型蛋白酪氨酸激酶（RTK），其β亚基胞内段自带蛋白酪氨酸激酶活性，结合胰岛素后可发生自身酪氨酸磷酸化并磷酸化胰岛素受体底物（IRS）。"
+    }
+  },
+  {
+    "id": "A22",
+    "type": "A",
+    "num": "22",
+    "q": "转录因子Smad活化的主要方式是",
+    "options": {
+      "A": "磷酸化",
+      "B": "泛素化",
+      "C": "甲基化",
+      "D": "糖基化",
+      "E": "乙酰化"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "TGF-β-Smad途径",
+      "转录因子活化"
+    ],
+    "explanations": {
+      "A": "正确。TGF-β结合其丝氨酸/苏氨酸激酶受体后，活化的Ⅰ型受体直接使胞内的受体调节型Smad（R-Smad，如Smad2/3）发生磷酸化，磷酸化后的Smad与Co-Smad（Smad4）形成复合物进入细胞核调控基因转录。",
+      "B": "错误。泛素化常用于标记Smad等蛋白去降解（终止信号），不是其主要活化方式。",
+      "C": "错误。甲基化主要见于组蛋白和DNA的表观遗传修饰，不是Smad活化的主要方式。",
+      "D": "错误。糖基化主要发生在内质网和高尔基体中对分泌蛋白/膜蛋白的修饰，与Smad活化无关。",
+      "E": "错误。乙酰化不是TGF-β受体直接激活Smad的主要方式。"
+    }
+  },
+  {
+    "id": "A23",
+    "type": "A",
+    "num": "23",
+    "q": "关于MAPK分子的结构与功能的叙述，错误的是",
+    "options": {
+      "A": "属于蛋白酪氨酸激酶",
+      "B": "属于丝氨酸/苏氨酸蛋白激酶",
+      "C": "可入核调控转录因子的活性",
+      "D": "包括ERK、p38和JNK家族",
+      "E": "上游衔接多个分子的磷酸化级联活化"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "MAPK",
+      "Ras-MAPK途径"
+    ],
+    "explanations": {
+      "A": "正确（该叙述错误）。MAPK（促分裂原活化蛋白激酶）磷酸化的是底物蛋白的丝氨酸/苏氨酸残基，因此它属于丝氨酸/苏氨酸蛋白激酶，而不是蛋白酪氨酸激酶（虽然它自己活化时需要被上游激酶在苏氨酸和酪氨酸位点双磷酸化）。",
+      "B": "错误（该叙述正确）。MAPK家族成员均属于丝氨酸/苏氨酸蛋白激酶。",
+      "C": "错误（该叙述正确）。活化后的MAPK（如ERK）可以穿过核膜进入细胞核，磷酸化并激活多种转录因子（如Elk-1、c-Myc等）。",
+      "D": "错误（该叙述正确）。哺乳动物中MAPK最主要的三个亚家族就是ERK、p38和JNK。",
+      "E": "错误（该叙述正确）。MAPK的激活依赖经典的三级激酶磷酸化级联：MAPKKK（如Raf）→ MAPKK（如MEK）→ MAPK（如ERK）。"
+    }
+  },
+  {
+    "id": "A24",
+    "type": "A",
+    "num": "24",
+    "q": "关于表皮生长因子受体的叙述，错误的是",
+    "options": {
+      "A": "属于蛋白酪氨酸激酶",
+      "B": "可以活化三聚体G蛋白",
+      "C": "主要激活Ras-MAPK途径",
+      "D": "可以活化低分子量G蛋白",
+      "E": "与配体结合后可发生自我磷酸化"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "EGFR",
+      "Ras-MAPK途径",
+      "小G蛋白"
+    ],
+    "explanations": {
+      "A": "错误（该叙述正确）。表皮生长因子受体（EGFR）是典型的受体型蛋白酪氨酸激酶（RTK）。",
+      "B": "正确（该叙述错误）。EGFR不直接偶联也不活化异三聚体G蛋白（那是GPCR的功能）；它通过衔接蛋白Grb2和鸟苷酸交换因子SOS去活化低分子量小G蛋白Ras。",
+      "C": "错误（该叙述正确）。EGFR最经典的下游信号通路就是Grb2-SOS-Ras-Raf-MEK-ERK（即Ras-MAPK）途径，促进细胞增殖。",
+      "D": "错误（该叙述正确）。Ras属于低分子量（单体）小G蛋白，EGFR通过Grb2-SOS可促使Ras结合GTP而活化。",
+      "E": "错误（该叙述正确）。EGFR结合EGF后形成二聚体，两个受体胞内段的激酶结构域互相磷酸化对方（交互自我磷酸化），为下游带SH2结构域的蛋白提供停泊位点。"
+    }
+  },
+  {
+    "id": "A25",
+    "type": "A",
+    "num": "25",
+    "q": "下列关于信号转导网络的叙述，错误的是",
+    "options": {
+      "A": "不同信号途径可协同调节基因表达",
+      "B": "不同信号途径可拮抗基因表达调控效应",
+      "C": "一条信号途径只调节一种转录因子的活性",
+      "D": "不同信号途径激活可作用于同一转录因子",
+      "E": "一条信号途径可同时调节多个转录激活因子"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "信号转导网络",
+      "基因表达调控"
+    ],
+    "explanations": {
+      "A": "错误（该叙述正确）。多条不同的信号途径可以互相配合（协同作用），共同增强某个基因的表达。",
+      "B": "错误（该叙述正确）。不同信号途径之间也可以互相制约（拮抗作用），例如一条促增殖、另一条抑制增殖。",
+      "C": "正确（该叙述错误）。信号转导具有“发散性”，一条信号途径往往可以同时激活或调控多种不同的转录因子和效应蛋白，绝非“只调节一种”。",
+      "D": "错误（该叙述正确）。信号转导也具有“汇聚性”，多条不同途径可以共同汇集并调控同一个转录因子。",
+      "E": "错误（该叙述正确）。例如MAPK通路或PKA通路活化后，可以同时磷酸化并调控多个不同的转录激活因子。"
+    }
+  },
+  {
+    "id": "A26",
+    "type": "A",
+    "num": "26",
+    "q": "下列关于信号转导基本规律的叙述，错误的是",
+    "options": {
+      "A": "细胞信号在转导过程中可被逐级放大",
+      "B": "信号的传递和终止涉及许多双向反应",
+      "C": "细胞信号转导途径有通用性又有专一性",
+      "D": "特定受体在所有细胞中的下游信号途径相同",
+      "E": "同一细胞中不同信号途径之间有广泛交联互动"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "信号转导基本规律"
+    ],
+    "explanations": {
+      "A": "错误（该叙述正确）。通过酶促级联反应（如一个受体激活多个G蛋白，一个激酶磷酸化大量底物），微弱的胞外信号会被逐级放大。",
+      "B": "错误（该叙述正确）。信号传递需要能开也能关，比如磷酸化与去磷酸化、GTP结合与水解都是可逆的双向开关反应。",
+      "C": "错误（该叙述正确）。许多不同信号会共用cAMP、Ca2+、MAPK等通用元件（通用性），但又能精准引发特定细胞应答（专一性）。",
+      "D": "正确（该叙述错误）。同一种受体在不同类型的细胞中，由于细胞内配备的G蛋白亚型、衔接蛋白、效应酶和靶基因不同，下游信号途径和最终效应往往不同（例如乙酰胆碱对心肌起抑制作用，对骨骼肌起兴奋作用）。",
+      "E": "错误（该叙述正确）。细胞内的多条信号通路并非孤立的直线，而是互相交联对话（crosstalk），构成复杂的信号网络。"
+    }
+  },
+  {
+    "id": "A27",
+    "type": "A",
+    "num": "27",
+    "q": "霍乱毒素在体内的毒性作用机制是",
+    "options": {
+      "A": "使磷酸二酯酶活性丧失",
+      "B": "使腺苷酸环化酶活性丧失",
+      "C": "使G蛋白的α亚基发生磷酸化",
+      "D": "使G蛋白不能作用于下游效应分子",
+      "E": "使G蛋白的α亚基发生ADP核糖基化"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "霍乱毒素",
+      "Gs蛋白",
+      "cAMP"
+    ],
+    "explanations": {
+      "A": "错误。磷酸二酯酶负责降解cAMP，霍乱毒素并不是直接破坏磷酸二酯酶。",
+      "B": "错误。霍乱毒素导致腺苷酸环化酶被“持续激活”而不是活性丧失，从而产生大量cAMP。",
+      "C": "错误。霍乱毒素催化的是ADP-核糖基化修饰，不是磷酸化修饰。",
+      "D": "错误。霍乱毒素让Gs蛋白“持续作用于”下游腺苷酸环化酶，而不是不能作用。",
+      "E": "正确。霍乱毒素催化激动型G蛋白（Gs）的α亚基发生ADP-核糖基化，使其丧失GTP酶活性、无法水解GTP，结果Gs一直卡在活化状态，持续激活腺苷酸环化酶，使小肠上皮细胞cAMP剧增，引起严重水样腹泻。"
+    }
+  },
+  {
+    "id": "A28",
+    "type": "A",
+    "num": "28",
+    "q": "肢端肥大症的信号转导异常的关键环节是",
+    "options": {
+      "A": "Gi过度激活",
+      "B": "Gsα过度激活",
+      "C": "cAMP生成过多",
+      "D": "生长抑素分泌减少",
+      "E": "生长激素释放激素分泌过多"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "信号转导与疾病",
+      "Gs蛋白",
+      "肢端肥大症"
+    ],
+    "explanations": {
+      "A": "错误。Gi是抑制型G蛋白，过度激活会抑制cAMP生成，与生长激素过度分泌无关。",
+      "B": "正确。部分垂体生长激素腺瘤引起的肢端肥大症，其关键分子机制是Gsα基因发生点突变，导致Gsα丧失GTP酶活性而持续处于过度激活状态（类似癌基因），促使垂体细胞持续增殖并过度分泌生长激素。",
+      "C": "错误。cAMP生成过多是Gsα持续过度激活所引起的下游结果，题目问的是信号转导异常的“关键环节”，即Gsα突变过度激活。",
+      "D": "错误。肢端肥大症的典型信号转导异常案例重点在垂体细胞内Gsα突变，而非下丘脑生长抑素减少。",
+      "E": "错误。绝大多数肢端肥大症源于垂体生长激素腺瘤自身的Gsα信号异常，而非生长激素释放激素过多。"
+    }
+  },
+  {
+    "id": "A29",
+    "type": "A",
+    "num": "29",
+    "q": "转录因子NF-κB的主要活化方式是",
+    "options": {
+      "A": "自身含量增加",
+      "B": "与抑制性蛋白质解离",
+      "C": "自身发生磷酸化修饰",
+      "D": "自身发生泛素化修饰",
+      "E": "自身发生糖基化修饰"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "NF-κB",
+      "转录因子活化"
+    ],
+    "explanations": {
+      "A": "错误。静息状态下细胞质中本来就储存有NF-κB，活化并不靠临时合成增加其含量。",
+      "B": "正确。平时NF-κB被抑制蛋白IκB紧紧抱住并滞留在细胞质中；当TNF等信号到来时，IKK激酶使IκB磷酸化并经泛素-蛋白酶体降解，NF-κB从而与抑制蛋白IκB解离，暴露出核定位信号并进入细胞核激活转录。",
+      "C": "错误。发生磷酸化和泛素化降解的是抑制蛋白IκB，NF-κB自身活化的关键事件是摆脱IκB的束缚。",
+      "D": "错误。被泛素化并降解的是抑制蛋白IκB，不是NF-κB本身被泛素化激活。",
+      "E": "错误。糖基化不是NF-κB的活化机制。"
+    }
+  },
+  {
+    "id": "A30",
+    "type": "A",
+    "num": "30",
+    "q": "PKA的别构激活物是",
+    "options": {
+      "A": "IP3",
+      "B": "Ca2+",
+      "C": "DAG",
+      "D": "cAMP",
+      "E": "cGMP"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "PKA",
+      "cAMP"
+    ],
+    "explanations": {
+      "A": "错误。IP3作用于内质网钙通道受体，不直接结合PKA。",
+      "B": "错误。Ca2+结合钙调蛋白或协助激活PKC，不是PKA的别构激活物。",
+      "C": "错误。DAG是PKC的激活物，不是PKA的。",
+      "D": "正确。cAMP与PKA的调节亚基结合，通过变构（别构）作用使调节亚基与催化亚基分离，从而激活PKA。",
+      "E": "错误。cGMP是PKG的别构激活物，不是PKA的。"
+    }
+  },
+  {
+    "id": "A31",
+    "type": "A",
+    "num": "31",
+    "q": "蛋白质激酶作用于蛋白质底物的反应",
+    "options": {
+      "A": "脱磷酸",
+      "B": "磷酸化",
+      "C": "甲基化",
+      "D": "促进合成",
+      "E": "酶促水解"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "蛋白激酶",
+      "蛋白质磷酸化"
+    ],
+    "explanations": {
+      "A": "错误。脱磷酸（去磷酸化）是由“蛋白磷酸酶”催化的，与蛋白激酶作用正好相反。",
+      "B": "正确。蛋白激酶专门催化把ATP上的磷酸基团加到蛋白质底物上，即蛋白质磷酸化反应。",
+      "C": "错误。甲基化由甲基转移酶催化，不属于蛋白激酶的功能。",
+      "D": "错误。蛋白激酶是通过共价修饰改变已有蛋白质的活性，不是直接催化蛋白质合成。",
+      "E": "错误。酶促水解蛋白质是蛋白酶的功能，不是蛋白激酶。"
+    }
+  },
+  {
+    "id": "A32",
+    "type": "A",
+    "num": "32",
+    "q": "关于酶偶联受体结构与功能的叙述，错误的是",
+    "options": {
+      "A": "属于单跨膜受体",
+      "B": "通过蛋白质激酶来传递信号",
+      "C": "直接通过G蛋白活化传递信号",
+      "D": "有些受体具有蛋白质激酶活性",
+      "E": "配体主要是生长因子和细胞因子"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "酶偶联受体",
+      "单跨膜受体"
+    ],
+    "explanations": {
+      "A": "错误（该叙述正确）。酶偶联受体（如EGFR、TGF-β受体、细胞因子受体）通常只穿过细胞膜一次，属于单次跨膜受体。",
+      "B": "错误（该叙述正确）。酶偶联受体要么自身胞内段就是蛋白激酶，要么在胞内偶联非受体型蛋白激酶（如JAK），靠激酶磷酸化传信号。",
+      "C": "正确（该叙述错误）。直接通过异三聚体G蛋白活化传递信号的是“G蛋白偶联受体（GPCR）”，不是酶偶联受体。",
+      "D": "错误（该叙述正确）。例如受体型酪氨酸激酶（RTK）和受体型丝氨酸/苏氨酸激酶，受体自身就具备蛋白激酶活性。",
+      "E": "错误（该叙述正确）。生长因子（EGF、PDGF等）和细胞因子（干扰素、白细胞介素等）是酶偶联受体最主要的胞外配体。"
+    }
+  },
+  {
+    "id": "A33",
+    "type": "A",
+    "num": "33",
+    "q": "G蛋白偶联受体所属的受体类别是",
+    "options": {
+      "A": "环状受体",
+      "B": "催化性受体",
+      "C": "七次跨膜受体",
+      "D": "细胞核内受体",
+      "E": "细胞质内受体"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "GPCR",
+      "七次跨膜受体"
+    ],
+    "explanations": {
+      "A": "错误。环状受体（多个亚基围成孔道）通常指离子通道型受体，不是GPCR。",
+      "B": "错误。催化性受体即酶偶联受体（单次跨膜），自身带酶活性或直接结合酶。",
+      "C": "正确。所有G蛋白偶联受体（GPCR）都有一条多肽链形成7个疏水α-螺旋反复穿过细胞膜7次，因此又叫七次跨膜受体或蛇形受体。",
+      "D": "错误。细胞核内受体接收的是脂溶性信号分子（如甲状腺素），不是GPCR。",
+      "E": "错误。细胞质内受体接收的也是脂溶性信号分子（如糖皮质激素），不是膜上的GPCR。"
+    }
+  },
+  {
+    "id": "A34",
+    "type": "A",
+    "num": "34",
+    "q": "酶偶联受体所属类别是",
+    "options": {
+      "A": "环状受体",
+      "B": "单跨膜受体",
+      "C": "七次跨膜受体",
+      "D": "细胞核内受体",
+      "E": "细胞质内受体"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "酶偶联受体",
+      "单跨膜受体"
+    ],
+    "explanations": {
+      "A": "错误。环状受体通常指由多个跨膜亚基围成通道的离子通道受体。",
+      "B": "正确。酶偶联受体在结构上仅含有一个跨膜α-螺旋，只穿过细胞膜一次，因此属于单跨膜受体。",
+      "C": "错误。七次跨膜受体是指G蛋白偶联受体（GPCR）。",
+      "D": "错误。细胞核内受体位于细胞核内，不跨细胞膜。",
+      "E": "错误。细胞质内受体位于细胞质中，不跨细胞膜。"
+    }
+  },
+  {
+    "id": "A35",
+    "type": "A",
+    "num": "35",
+    "q": "最早被发现的第二信使是",
+    "options": {
+      "A": "NO",
+      "B": "IP3",
+      "C": "Ca2+",
+      "D": "cAMP",
+      "E": "cGMP"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "第二信使",
+      "cAMP"
+    ],
+    "explanations": {
+      "A": "错误。NO（一氧化氮）是较晚才被认识的气体信号分子。",
+      "B": "错误。IP3（三磷酸肌醇）是在20世纪80年代才被阐明的第二信使。",
+      "C": "错误。Ca2+作为重要第二信使被广泛研究晚于cAMP的发现。",
+      "D": "正确。1957年萨瑟兰（Sutherland）在研究肾上腺素和胰高血糖素促进肝糖原分解时首次发现了cAMP，并由此提出了“第二信使”学说，他也因此获得诺贝尔奖。",
+      "E": "错误。cGMP是在cAMP之后被发现的另一种环核苷酸第二信使。"
+    }
+  },
+  {
+    "id": "A36",
+    "type": "A",
+    "num": "36",
+    "q": "下列可直接活化蛋白质激酶C的第二信使是",
+    "options": {
+      "A": "环腺苷酸",
+      "B": "环鸟苷酸",
+      "C": "甘油二酯",
+      "D": "甘油三酯",
+      "E": "三磷酸肌醇"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "PKC",
+      "DAG",
+      "第二信使"
+    ],
+    "explanations": {
+      "A": "错误。环腺苷酸（cAMP）直接活化蛋白激酶A（PKA）。",
+      "B": "错误。环鸟苷酸（cGMP）直接活化蛋白激酶G（PKG）。",
+      "C": "正确。甘油二酯（DAG）是膜脂水解产生的第二信使，在Ca2+和磷脂酰丝氨酸存在下直接结合并活化蛋白激酶C（PKC）。",
+      "D": "错误。甘油三酯是体内储存能量的脂肪分子，不是细胞信号转导的第二信使。",
+      "E": "错误。三磷酸肌醇（IP3）的作用是促使内质网释放Ca2+，不直接结合活化PKC。"
+    }
+  },
+  {
+    "id": "A37",
+    "type": "A",
+    "num": "37",
+    "q": "IP3与相应受体结合致胞质内浓度升高的离子是",
+    "options": {
+      "A": "K+",
+      "B": "Cl-",
+      "C": "Na+",
+      "D": "Ca2+",
+      "E": "Mg2+"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "IP3",
+      "Ca2+信号"
+    ],
+    "explanations": {
+      "A": "错误。K+（钾离子）平时在细胞内浓度本来就高，不受IP3受体释放调控。",
+      "B": "错误。Cl-（氯离子）通道多受GABA等神经递质调控，与IP3无关。",
+      "C": "错误。Na+（钠离子）主要经细胞膜钠通道内流，不是IP3从内质网释放的离子。",
+      "D": "正确。IP3（三磷酸肌醇）是水溶性分子，扩散到内质网（或肌浆网）膜上，与IP3受体（本身是钙通道）结合，打开通道，使钙储库中大量Ca2+迅速涌入细胞质，导致胞质Ca2+浓度骤升。",
+      "E": "错误。Mg2+（镁离子）常作为ATP和激酶的辅助因子，不是IP3触发释放的信号离子。"
+    }
+  },
+  {
+    "id": "A38",
+    "type": "A",
+    "num": "38",
+    "q": "对于cAMP-PKA信号转导途径的叙述，错误的是",
+    "options": {
+      "A": "激素与受体结合后激活G蛋白",
+      "B": "释放活化的α亚基并激活腺苷酸环化酶",
+      "C": "腺苷酸环化酶催化产生小分子信使cAMP",
+      "D": "cAMP结合PKA，通过磷酸化作用激活PKA",
+      "E": "cAMP结合PKA，通过变构调节作用激活PKA"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "cAMP-PKA途径",
+      "变构调节"
+    ],
+    "explanations": {
+      "A": "错误（该叙述正确）。激素（第一信使）结合膜上的GPCR后，受体构象改变并激活偶联的Gs蛋白。",
+      "B": "错误（该叙述正确）。Gs蛋白的α亚基结合GTP后与βγ解离，去激活膜上的腺苷酸环化酶（AC）。",
+      "C": "错误（该叙述正确）。活化的腺苷酸环化酶把ATP转化为第二信使cAMP。",
+      "D": "正确（该叙述错误）。cAMP只是一个小分子别构效应物，它本身不是激酶，不能把磷酸基团加到PKA上；PKA的激活靠的是cAMP结合调节亚基引起的变构解离，而不是磷酸化作用。",
+      "E": "错误（该叙述正确）。cAMP结合PKA调节亚基引发构象变化（变构调节），使催化亚基脱离抑制而活化。"
+    }
+  },
+  {
+    "id": "A39",
+    "type": "A",
+    "num": "39",
+    "q": "下列不属于IP3/DAG-PKC信号转导途径的反应是",
+    "options": {
+      "A": "受体活化并激活低分子量G蛋白",
+      "B": "释放活化的α亚基并激活磷脂酶C",
+      "C": "磷脂酶C水解膜组分PIP2，生成DAG和IP3",
+      "D": "IP3进入胞质并促进钙储库内的Ca2+迅速释放",
+      "E": "DAG、磷脂酰丝氨酸与Ca2+共同促使PKC变构活化"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "IP3/DAG-PKC途径",
+      "Gq蛋白"
+    ],
+    "explanations": {
+      "A": "正确（即不属于该途径）。经典的GPCR介导的IP3/DAG-PKC途径激活的是“异三聚体G蛋白（Gq）”，而不是“低分子量G蛋白（如Ras）”；低分子量G蛋白主要参与RTK-Ras-MAPK途径。",
+      "B": "错误（属于该途径）。活化的Gq释放Gqα亚基，直接激活细胞膜上的磷脂酶C（PLC-β）。",
+      "C": "错误（属于该途径）。磷脂酶C把膜磷脂PIP2一分为二，生成留在膜上的DAG和进入胞质的IP3。",
+      "D": "错误（属于该途径）。水溶性的IP3扩散到内质网结合其受体，迅速释放钙储库里的Ca2+。",
+      "E": "错误（属于该途径）。升高的Ca2+促使PKC向细胞膜靠拢，在膜上DAG和磷脂酰丝氨酸的共同作用下变构活化。"
+    }
+  },
+  {
+    "id": "A40",
+    "type": "A",
+    "num": "40",
+    "q": "下列不属于Ca2+/钙调蛋白依赖蛋白质激酶信号途径的反应是",
+    "options": {
+      "A": "细胞质内钙离子浓度升高",
+      "B": "形成Ca2+/钙调蛋白复合物",
+      "C": "细胞钙储库内Ca2+浓度升高",
+      "D": "Ca2+/CaM复合物激活蛋白激酶",
+      "E": "钙调蛋白依赖性激酶激活效应蛋白质"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "Ca2+-CaM途径",
+      "CaMK"
+    ],
+    "explanations": {
+      "A": "错误（属于该途径）。该途径的起点就是细胞外Ca2+内流或内质网Ca2+释放，导致细胞质内游离Ca2+浓度升高。",
+      "B": "错误（属于该途径）。胞质中升高的Ca2+与钙调蛋白（CaM）结合，形成活化的Ca2+/CaM复合物。",
+      "C": "正确（即不属于该途径）。信号到来时，Ca2+是从钙储库（内质网）释放到细胞质中，所以是“细胞质”Ca2+浓度升高，而“钙储库内”Ca2+浓度是下降而非升高。",
+      "D": "错误（属于该途径）。Ca2+/CaM复合物进一步结合并激活Ca2+/CaM依赖性蛋白激酶（CaMK）。",
+      "E": "错误（属于该途径）。活化的CaMK通过磷酸化下游效应蛋白（如代谢酶、转录因子）发挥生理效应。"
+    }
+  },
+  {
+    "id": "A41",
+    "type": "A",
+    "num": "41",
+    "q": "下列受Gαs亚基作用而被激活的酶是",
+    "options": {
+      "A": "磷脂酶C",
+      "B": "腺苷酸环化酶",
+      "C": "蛋白质激酶A",
+      "D": "蛋白质激酶C",
+      "E": "蛋白质激酶G"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "Gs蛋白",
+      "腺苷酸环化酶"
+    ],
+    "explanations": {
+      "A": "错误。磷脂酶C（PLC-β）是由Gq的α亚基（Gαq）激活的，不是Gαs。",
+      "B": "正确。Gαs中的“s”代表stimulatory（激动型），Gαs结合GTP活化后直接结合并激活细胞膜上的腺苷酸环化酶（AC），促使ATP转化为cAMP。",
+      "C": "错误。PKA是由第二信使cAMP激活的，不受Gαs直接激活。",
+      "D": "错误。PKC是由DAG、Ca2+和磷脂酰丝氨酸激活的，不受Gαs直接激活。",
+      "E": "错误。PKG是由cGMP激活的，与Gαs无关。"
+    }
+  },
+  {
+    "id": "A42",
+    "type": "A",
+    "num": "42",
+    "q": "胞内受体的激素结合区的作用是",
+    "options": {
+      "A": "激活转录",
+      "B": "与配体结合",
+      "C": "与G蛋白偶联",
+      "D": "使受体二聚体化",
+      "E": "与热休克蛋白结合"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "胞内受体",
+      "核受体结构域"
+    ],
+    "explanations": {
+      "A": "错误。激活转录主要是由胞内受体的N端“转录激活结构域”完成的。",
+      "B": "正确。胞内受体（核受体）的C端激素结合区（即配体结合结构域，LBD）最核心、最直接的功能就是特异性识别并结合对应的脂溶性激素配体。",
+      "C": "错误。胞内受体位于细胞内，不与细胞膜上的G蛋白偶联。",
+      "D": "错误。虽然C端区域也辅助二聚化，但教材考查各结构域的核心对应功能时，激素结合区的主要作用明确为“与配体结合”。",
+      "E": "错误。某些胞内受体在未结合激素时确实与热休克蛋白（Hsp）结合处于抑制状态，但激素结合区命名和定义的核心功能是与配体结合。"
+    }
+  },
+  {
+    "id": "A43",
+    "type": "A",
+    "num": "43",
+    "q": "TGF-β的代表性信号途径是",
+    "options": {
+      "A": "Smad",
+      "B": "PI3K-Akt",
+      "C": "RAS-MAPK",
+      "D": "JAK-STAT",
+      "E": "PLCγ-IP3-Ca2+"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "TGF-β-Smad途径"
+    ],
+    "explanations": {
+      "A": "正确。转化生长因子-β（TGF-β）结合细胞膜上的丝氨酸/苏氨酸激酶受体，最经典、最具代表性的下游信号通路就是Smad途径（磷酸化Smad蛋白入核调控基因转录）。",
+      "B": "错误。PI3K-Akt途径主要是胰岛素受体、部分生长因子受体的经典下游通路，调控细胞存活和代谢。",
+      "C": "错误。RAS-MAPK途径主要是表皮生长因子（EGF）等受体型酪氨酸激酶的代表性通路。",
+      "D": "错误。JAK-STAT途径主要是干扰素（IFN）、白细胞介素、生长激素等细胞因子受体的代表性通路。",
+      "E": "错误。PLCγ-IP3-Ca2+是某些受体型酪氨酸激酶激活磷脂酶Cγ的分支途径，不是TGF-β的代表途径。"
+    }
+  },
+  {
+    "id": "A44",
+    "type": "A",
+    "num": "44",
+    "q": "下列关于PKA结构与功能的叙述，错误的是",
+    "options": {
+      "A": "可被cAMP变构激活",
+      "B": "属于蛋白质丝氨酸/苏氨酸激酶",
+      "C": "仅作用于物质代谢相关的酶类",
+      "D": "由2个调节亚基和2个催化亚基构成",
+      "E": "能够磷酸化一些转录因子并调节其活性"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "PKA",
+      "CREB"
+    ],
+    "explanations": {
+      "A": "错误（该叙述正确）。PKA通过结合cAMP发生变构调节而释放催化亚基活化。",
+      "B": "错误（该叙述正确）。PKA磷酸化靶蛋白上的丝氨酸和苏氨酸残基。",
+      "C": "正确（该叙述错误）。PKA的功能绝不仅限于调节糖原分解等物质代谢酶，它还能进入细胞核，磷酸化转录因子CREB（cAMP应答元件结合蛋白），从而调控多种基因的表达。",
+      "D": "错误（该叙述正确）。无活性的PKA全酶是一个四聚体（R2C2），由2个调节亚基（R）和2个催化亚基（C）组成。",
+      "E": "错误（该叙述正确）。活化的PKA催化亚基可入核磷酸化CREB等转录因子，调节基因转录。"
+    }
+  },
+  {
+    "id": "A45",
+    "type": "A",
+    "num": "45",
+    "q": "介导细胞信号转导产生快速效应的是",
+    "options": {
+      "A": "染色质结构重塑",
+      "B": "转录因子磷酸化修饰",
+      "C": "蛋白质的合成增加",
+      "D": "酶蛋白的磷酸化修饰",
+      "E": "非编码RNA分子的表达"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "信号转导效应",
+      "快速效应与慢速效应"
+    ],
+    "explanations": {
+      "A": "错误。染色质重塑属于基因转录调控层面的变化，最终需要合成新蛋白，起效慢（小时级）。",
+      "B": "错误。转录因子磷酸化之后还要经历基因转录、mRNA加工和蛋白质翻译等步骤，属于慢速效应。",
+      "C": "错误。蛋白质从基因转录到翻译合成需要数十分钟至数小时，属于慢速效应。",
+      "D": "正确。细胞内已经现成存在的酶蛋白，只要通过磷酸化/去磷酸化修饰就能在几秒到几分钟内立刻改变活性（例如肾上腺素迅速促进肝糖原分解），因此介导的是快速效应。",
+      "E": "错误。非编码RNA的转录表达同样属于基因表达调控层面，属于慢速效应。"
+    }
+  },
+  {
+    "id": "A46",
+    "type": "A",
+    "num": "46",
+    "q": "下列对基因表达调控作用最小的信号途径是",
+    "options": {
+      "A": "JAK-STAT途径",
+      "B": "RAS-MAPK途径",
+      "C": "cAMP-PKA途径",
+      "D": "TGFβ-Smad途径",
+      "E": "乙酰胆碱受体途径"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "离子通道型受体",
+      "基因表达调控"
+    ],
+    "explanations": {
+      "A": "错误。STAT本身就是转录因子，JAK-STAT途径直接以调控基因表达为主要目的。",
+      "B": "错误。RAS-MAPK途径活化ERK后入核磷酸化多种转录因子，强烈调控细胞增殖相关基因表达。",
+      "C": "错误。cAMP-PKA途径可通过激活转录因子CREB直接调控众多基因的表达。",
+      "D": "错误。Smad本身就是转录因子，TGFβ-Smad途径直接进入细胞核调控靶基因转录。",
+      "E": "正确。典型的烟碱型乙酰胆碱受体属于配体门控离子通道受体，主要介导极快速的跨膜离子流动和膜电位变化（如神经冲动和肌肉收缩），对细胞核内基因表达调控的作用最小。"
+    }
+  },
+  {
+    "id": "A47",
+    "type": "A",
+    "num": "47",
+    "q": "关于激素应答元件的叙述，错误的是",
+    "options": {
+      "A": "属于顺式作用元件",
+      "B": "属于反式作用因子",
+      "C": "具有特征性的DNA序列",
+      "D": "位于基因的转录调控区域",
+      "E": "可结合特定激素-受体复合物"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "激素应答元件",
+      "顺式作用元件"
+    ],
+    "explanations": {
+      "A": "错误（该叙述正确）。激素应答元件（HRE）是DNA分子上的一段特定碱基序列，与它所调控的基因在同一条DNA链上，属于“顺式作用元件”。",
+      "B": "正确（该叙述错误）。“反式作用因子”是指可以游走并结合到DNA上的蛋白质（如活化的激素-受体复合物、转录因子），而激素应答元件本身是DNA序列，不是蛋白质因子。",
+      "C": "错误（该叙述正确）。不同激素的应答元件（如糖皮质激素应答元件GRE）都有各自特征性的回文或重复DNA序列。",
+      "D": "错误（该叙述正确）。HRE通常位于靶基因上游的启动子或增强子等转录调控区域。",
+      "E": "错误（该叙述正确）。活化的激素-核受体复合物通过DNA结合域特异性识别并结合HRE，从而调控基因转录。"
+    }
+  },
+  {
+    "id": "A48",
+    "type": "A",
+    "num": "48",
+    "q": "在核受体中一般不存在的结构是",
+    "options": {
+      "A": "PH结构域",
+      "B": "核定位信号",
+      "C": "配体结合结构域",
+      "D": "转录激活结构域",
+      "E": "DNA结合结构域"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "核受体结构域",
+      "PH结构域"
+    ],
+    "explanations": {
+      "A": "正确（即一般不存在）。PH结构域（pleckstrin homology domain）的功能是结合细胞膜上的磷脂酰肌醇（如PIP3），常见于定位到细胞膜内侧的胞质信号蛋白（如PKB/Akt、PLC），核受体不需要锚定在细胞膜上，一般不含PH结构域。",
+      "B": "错误。核受体需要进入细胞核发挥作用，因此通常含有核定位信号（NLS）序列。",
+      "C": "错误。核受体C端含有配体结合结构域（激素结合区），用于结合脂溶性激素。",
+      "D": "错误。核受体N端含有高度可变的转录激活结构域，用于招募转录辅助因子启动转录。",
+      "E": "错误。核受体中部含有高度保守的DNA结合结构域（含锌指结构），用于结合DNA上的激素应答元件。"
+    }
+  },
+  {
+    "id": "A49",
+    "type": "A",
+    "num": "49",
+    "q": "下列不属于膜受体对转录因子调控方式的是",
+    "options": {
+      "A": "改变其表达水平",
+      "B": "直接调节其活性",
+      "C": "经由胞内蛋白质激酶激活其活性",
+      "D": "通过第二信使直接变构激活其活性",
+      "E": "通过第二信使/蛋白质激酶激活其活性"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "膜受体",
+      "转录因子调控"
+    ],
+    "explanations": {
+      "A": "错误（属于）。膜受体信号可以通过先激活早期应答转录因子，再进一步改变其他转录因子的基因表达水平。",
+      "B": "错误（属于）。某些膜受体（如TGF-β受体本身是激酶）可直接磷酸化调节转录因子Smad的活性。",
+      "C": "错误（属于）。例如细胞因子受体通过胞内JAK激酶磷酸化激活STAT，或RTK通过MAPK激活核内转录因子。",
+      "D": "正确（即不属于）。在真核细胞中，cAMP、IP3、DAG等第二信使不能直接去变构激活核内转录因子，它们必须先激活相应的蛋白激酶（如PKA、PKC、CaMK），再由激酶磷酸化转录因子（如CREB）。",
+      "E": "错误（属于）。例如GPCR→cAMP（第二信使）→PKA（蛋白激酶）→磷酸化激活CREB转录因子，这是非常经典的方式。"
+    }
+  },
+  {
+    "id": "A50",
+    "type": "A",
+    "num": "50",
+    "q": "IFN-γ受体下游的主要信号途径是",
+    "options": {
+      "A": "Smad",
+      "B": "PI3K-Akt",
+      "C": "RAS-MAPK",
+      "D": "JAK-STAT",
+      "E": "PLCγ-IP3-Ca2+"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "JAK-STAT途径",
+      "干扰素受体"
+    ],
+    "explanations": {
+      "A": "错误。Smad途径是TGF-β超家族受体的主要下游信号途径。",
+      "B": "错误。PI3K-Akt主要是胰岛素及多种生长因子受体的经典代谢与存活通路。",
+      "C": "错误。RAS-MAPK主要是EGF、PDGF等生长因子受体的经典增殖通路。",
+      "D": "正确。γ-干扰素（IFN-γ）受体属于非酪氨酸激酶型细胞因子受体，受体自身没有激酶活性，胞内段偶联非受体型酪氨酸激酶JAK，活化后磷酸化转录因子STAT，组成经典的JAK-STAT途径。",
+      "E": "错误。PLCγ-IP3-Ca2+主要与某些受体型酪氨酸激酶下游钙信号有关，不是IFN-γ受体的主要途径。"
+    }
+  },
+  {
+    "id": "A51",
+    "type": "A",
+    "num": "51",
+    "q": "下列哪类物质属于细胞间信息物质",
+    "options": {
+      "A": "环核苷酸",
+      "B": "甘油二酯",
+      "C": "三磷酸肌醇",
+      "D": "蛋白激酶",
+      "E": "神经递质"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "细胞间信息物质",
+      "第一信使"
+    ],
+    "explanations": {
+      "A": "错误。环核苷酸（cAMP、cGMP）是细胞内的第二信使，不属于细胞间信息物质。",
+      "B": "错误。甘油二酯（DAG）是细胞内的第二信使。",
+      "C": "错误。三磷酸肌醇（IP3）是细胞内的第二信使。",
+      "D": "错误。蛋白激酶是细胞内执行磷酸化反应的效应酶，不是细胞间传递信息的化学信号。",
+      "E": "正确。神经递质（如乙酰胆碱、去甲肾上腺素）由一个神经元释放到突触间隙，作用于下一个细胞膜上的受体，属于典型的细胞间信息物质（第一信使）。"
+    }
+  },
+  {
+    "id": "A52",
+    "type": "A",
+    "num": "52",
+    "q": "百日咳毒素主要直接干扰哪种G蛋白活性",
+    "options": {
+      "A": "激动型G蛋白（Gs）",
+      "B": "抑制型G蛋白（Gi）",
+      "C": "与视觉相关的G蛋白（Gt）",
+      "D": "与离子通道开放相关的G蛋白（Go）",
+      "E": "与磷脂酶C（PLC）活化相关的G蛋白（Gq）"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "百日咳毒素",
+      "Gi蛋白"
+    ],
+    "explanations": {
+      "A": "错误。激动型G蛋白（Gs）是“霍乱毒素”的主要作用靶点，不是百日咳毒素。",
+      "B": "正确。百日咳毒素催化抑制型G蛋白（Gi）的α亚基发生ADP-核糖基化，使Gi锁死在结合GDP的无活性状态，无法抑制腺苷酸环化酶，从而也导致细胞内cAMP水平升高。",
+      "C": "错误。视觉G蛋白（Gt，转导蛋白）主要存在于视网膜光感受器细胞中，不是百日咳毒素在呼吸道致病的主要靶点。",
+      "D": "错误。Go主要存在于神经系统调节离子通道，教材重点对比霍乱毒素作用Gs、百日咳毒素作用Gi。",
+      "E": "错误。Gq负责激活磷脂酶C，不受百日咳毒素特异性抑制。"
+    }
+  },
+  {
+    "id": "A53",
+    "type": "A",
+    "num": "53",
+    "q": "G蛋白是",
+    "options": {
+      "A": "蛋白激酶A",
+      "B": "鸟苷酸环化酶",
+      "C": "蛋白激酶G",
+      "D": "Grb2结合蛋白",
+      "E": "鸟苷酸结合蛋白"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "G蛋白"
+    ],
+    "explanations": {
+      "A": "错误。蛋白激酶A（PKA）是受cAMP激活的蛋白激酶，不是G蛋白。",
+      "B": "错误。鸟苷酸环化酶（GC）是合成cGMP的酶，名字里虽有“鸟苷酸”，但它不是G蛋白。",
+      "C": "错误。蛋白激酶G（PKG）是受cGMP激活的蛋白激酶，不是G蛋白。",
+      "D": "错误。Grb2是衔接蛋白，负责连接RTK和SOS，不是G蛋白。",
+      "E": "正确。G蛋白即鸟苷酸结合蛋白（GTP-binding protein），因能结合GDP/GTP作为分子开关而得名。"
+    }
+  },
+  {
+    "id": "A54",
+    "type": "A",
+    "num": "54",
+    "q": "有关G蛋白描述，正确的是",
+    "options": {
+      "A": "3个亚基结合在一起才有活性",
+      "B": "由α、β、γ3个亚基组成，3种亚基通常以独立的形式存在",
+      "C": "无活性G蛋白通常结合GTP",
+      "D": "被活化的单次跨膜α螺旋受体可激活G蛋白",
+      "E": "G蛋白的α亚基具有GTP酶的活性"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "G蛋白",
+      "异三聚体G蛋白"
+    ],
+    "explanations": {
+      "A": "错误。正好相反，α、β、γ三个亚基结合在一起形成三聚体（并结合GDP）时是“无活性”的；结合GTP后α亚基与βγ二聚体解离，才具有活性。",
+      "B": "错误。静息时α、β、γ结合成异三聚体；活化时是α亚基与“βγ二聚体”解离，β和γ紧密结合在一起，不以完全独立的3种单体形式存在。",
+      "C": "错误。无活性G蛋白结合的是GDP，活化状态才结合GTP。",
+      "D": "错误。激活三聚体G蛋白的是“七次跨膜”的G蛋白偶联受体（GPCR），而不是单次跨膜受体。",
+      "E": "正确。G蛋白的α亚基自带GTP酶活性，过一段时间后能把结合的GTP水解为GDP，使α亚基恢复无活性并与βγ重新结合，从而及时关闭信号。"
+    }
+  },
+  {
+    "id": "A55",
+    "type": "A",
+    "num": "55",
+    "q": "★直接影响细胞内cAMP含量的酶是",
+    "options": {
+      "A": "酪氨酸蛋白激酶",
+      "B": "腺苷酸环化酶",
+      "C": "蛋白激酶C",
+      "D": "磷脂酶",
+      "E": "蛋白激酶A"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "腺苷酸环化酶",
+      "cAMP"
+    ],
+    "explanations": {
+      "A": "错误。酪氨酸蛋白激酶负责磷酸化蛋白质的酪氨酸残基，不直接合成或降解cAMP。",
+      "B": "正确。腺苷酸环化酶（AC）直接催化ATP环化生成cAMP，是直接决定细胞内cAMP合成速率的关键酶（另一个直接降解cAMP的是磷酸二酯酶PDE）。",
+      "C": "错误。蛋白激酶C（PKC）属于IP3/DAG途径，不直接改变cAMP含量。",
+      "D": "错误。磷脂酶（如PLC）水解膜磷脂产生IP3和DAG，不直接合成或分解cAMP。",
+      "E": "错误。蛋白激酶A（PKA）是cAMP下游被激活的靶酶，它响应cAMP而不是直接改变cAMP含量。"
+    }
+  },
+  {
+    "id": "A56",
+    "type": "A",
+    "num": "56",
+    "q": "▲可以激活蛋白激酶A的是",
+    "options": {
+      "A": "IP3",
+      "B": "DG",
+      "C": "cAMP",
+      "D": "cGMP",
+      "E": "PIP3"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "PKA",
+      "cAMP"
+    ],
+    "explanations": {
+      "A": "错误。IP3促使内质网释放Ca2+，不激活PKA。",
+      "B": "错误。DG（即DAG，甘油二酯）激活的是蛋白激酶C（PKC），不是PKA。",
+      "C": "正确。cAMP直接结合PKA的调节亚基，释放有活性的催化亚基，激活PKA。",
+      "D": "错误。cGMP激活的是蛋白激酶G（PKG），不是PKA。",
+      "E": "错误。PIP3是PI3K催化生成的膜脂第二信使，用于招募并协助激活PKB（Akt），不是PKA。"
+    }
+  },
+  {
+    "id": "A57",
+    "type": "A",
+    "num": "57",
+    "q": "▲下列属于胞内信号分子的是",
+    "options": {
+      "A": "胰岛素",
+      "B": "甲状腺素",
+      "C": "肾上腺素",
+      "D": "甘油二酯",
+      "E": "类固醇激素"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "第二信使",
+      "胞内信号分子"
+    ],
+    "explanations": {
+      "A": "错误。胰岛素是细胞间传递信息的激素（第一信使），不是胞内信号分子。",
+      "B": "错误。甲状腺素虽然能进入细胞内结合核受体，但它本质上是由甲状腺分泌、经血液运输的细胞间信息物质（第一信使）。",
+      "C": "错误。肾上腺素是由肾上腺髓质分泌的激素，属于细胞间信息物质（第一信使）。",
+      "D": "正确。甘油二酯（DAG）是在细胞受到刺激后于细胞膜内侧新产生的第二信使，属于典型的胞内信号分子。",
+      "E": "错误。类固醇激素由内分泌腺分泌经血液作用于靶细胞，属于细胞间信息物质（第一信使）。"
+    }
+  },
+  {
+    "id": "A58",
+    "type": "A",
+    "num": "58",
+    "q": "★可作为信号转导第二信使的物质是",
+    "options": {
+      "A": "一磷酸甘油",
+      "B": "腺苷酸环化酶",
+      "C": "甘油二酯",
+      "D": "生长因子"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "第二信使",
+      "DAG"
+    ],
+    "explanations": {
+      "A": "错误。一磷酸甘油（3-磷酸甘油）是脂质和糖代谢的中间产物，不是第二信使。",
+      "B": "错误。腺苷酸环化酶是催化产生第二信使cAMP的酶，它本身是效应酶，不是第二信使。",
+      "C": "正确。甘油二酯（DAG）是由磷脂酶C水解PIP2产生的经典脂溶性第二信使，负责激活PKC。",
+      "D": "错误。生长因子（如EGF）是作用于细胞膜外受体的细胞间信息物质（第一信使）。"
+    }
+  },
+  {
+    "id": "A59",
+    "type": "A",
+    "num": "59",
+    "q": "★下列涉及G蛋白偶联受体信号的主要途径是",
+    "options": {
+      "A": "cAMP-PKA信号途径",
+      "B": "酪氨酸激酶受体信号途径",
+      "C": "雌激素-核受体信号途径",
+      "D": "丝氨酸/苏氨酸激酶受体信号途径"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "GPCR",
+      "cAMP-PKA途径"
+    ],
+    "explanations": {
+      "A": "正确。cAMP-PKA途径是由G蛋白偶联受体（GPCR）激活Gs蛋白、进而激活腺苷酸环化酶产生cAMP并激活PKA的最经典GPCR信号途径。",
+      "B": "错误。酪氨酸激酶受体（如EGFR、胰岛素受体）属于酶偶联受体，不是GPCR。",
+      "C": "错误。雌激素-核受体途径属于胞内受体介导的信号途径，不经过膜上的GPCR。",
+      "D": "错误。丝氨酸/苏氨酸激酶受体（如TGF-β受体）属于酶偶联受体，不通过三聚体G蛋白传信号。"
+    }
+  },
+  {
+    "id": "A60",
+    "type": "A",
+    "num": "60",
+    "q": "★下列哪种激酶会引起cAMP浓度降低",
+    "options": {
+      "A": "蛋白激酶A",
+      "B": "蛋白激酶C",
+      "C": "磷酸二酯酶",
+      "D": "磷脂酶C",
+      "E": "蛋白激酶G"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "磷酸二酯酶",
+      "cAMP降解"
+    ],
+    "explanations": {
+      "A": "错误。蛋白激酶A（PKA）是被cAMP激活的激酶，本身不水解cAMP。",
+      "B": "错误。蛋白激酶C（PKC）由DAG和Ca2+激活，不直接分解cAMP。",
+      "C": "正确。磷酸二酯酶（PDE）能水解cAMP分子中的磷酸二酯键，把有活性的cAMP变成无活性的5'-AMP，从而迅速降低细胞内cAMP浓度、终止信号（注：严格来说PDE属于水解酶而非激酶，原题干表述为“激酶”，答题仍应选C）。",
+      "D": "错误。磷脂酶C（PLC）水解膜磷脂PIP2生成IP3和DAG，不分解cAMP。",
+      "E": "错误。蛋白激酶G（PKG）是被cGMP激活的激酶，不水解cAMP。"
+    }
+  },
+  {
+    "id": "A61",
+    "type": "A",
+    "num": "61",
+    "q": "★下列关于GTP结合蛋白（G蛋白）的叙述，错误的是",
+    "options": {
+      "A": "膜受体通过G蛋白与腺苷酸环化酶偶联",
+      "B": "可催化GTP水解为GDP",
+      "C": "霍乱毒素可使其失活",
+      "D": "有3种α、β、γ"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "G蛋白",
+      "霍乱毒素"
+    ],
+    "explanations": {
+      "A": "错误（该叙述正确）。GPCR在细胞膜上通过偶联G蛋白（Gs或Gi）去调控下游效应酶腺苷酸环化酶（AC）。",
+      "B": "错误（该叙述正确）。G蛋白的α亚基具有GTP酶活性，可以把结合的GTP水解成GDP以关闭信号。",
+      "C": "正确（该叙述错误）。霍乱毒素使Gs蛋白的α亚基发生ADP-核糖基化，抑制了它的GTP酶活性，结果Gs无法关闭而“持续处于活化状态”，并不是使其失活。",
+      "D": "错误（该叙述正确）。经典的异三聚体G蛋白由α、β、γ三种亚基组成。"
+    }
+  },
+  {
+    "id": "A62",
+    "type": "A",
+    "num": "62",
+    "q": "★下列蛋白中，属于小G蛋白的是",
+    "options": {
+      "A": "异三聚体G蛋白",
+      "B": "Grb2",
+      "C": "MAPK",
+      "D": "Ras"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "小G蛋白",
+      "Ras"
+    ],
+    "explanations": {
+      "A": "错误。异三聚体G蛋白由α、β、γ三个亚基构成，分子量较大，属于大G蛋白（三聚体G蛋白），不是小G蛋白。",
+      "B": "错误。Grb2是含有SH2和SH3结构域的衔接蛋白，不结合GTP，不是小G蛋白。",
+      "C": "错误。MAPK是丝氨酸/苏氨酸蛋白激酶，位于Ras的下游，本身不是G蛋白。",
+      "D": "正确。Ras蛋白仅由一条多肽链组成（单体、低分子量约21kDa），能结合GDP/GTP并具有GTP酶活性，是最具代表性的小G蛋白（低分子量G蛋白）。"
+    }
+  },
+  {
+    "id": "A63",
+    "type": "A",
+    "num": "63",
+    "q": "★下列因素中，与Ras蛋白活性无关的是",
+    "options": {
+      "A": "GTP",
+      "B": "Grb2",
+      "C": "鸟苷酸交换因子",
+      "D": "鸟苷酸环化酶"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "Ras",
+      "Ras-MAPK途径"
+    ],
+    "explanations": {
+      "A": "错误（有关）。Ras结合GDP时失活，换成结合GTP时即被激活。",
+      "B": "错误（有关）。Grb2是衔接蛋白，一端结合磷酸化的生长因子受体，另一端招募SOS，从而把信号传递给Ras并促使其活化。",
+      "C": "错误（有关）。鸟苷酸交换因子（GEF，如SOS蛋白）的作用就是帮助Ras甩掉GDP、换上GTP，直接激活Ras。",
+      "D": "正确（无关）。鸟苷酸环化酶（GC）催化GTP生成cGMP（参与cGMP-PKG途径），与Ras蛋白的活化调控无关。"
+    }
+  },
+  {
+    "id": "A64",
+    "type": "A",
+    "num": "64",
+    "q": "★通过胞内受体发挥作用的是",
+    "options": {
+      "A": "肾上腺素",
+      "B": "甲状腺激素",
+      "C": "胰高血糖素",
+      "D": "胰岛素",
+      "E": "促肾上腺皮质激素"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "胞内受体",
+      "甲状腺激素"
+    ],
+    "explanations": {
+      "A": "错误。肾上腺素是水溶性胺类激素，通过细胞膜上的G蛋白偶联受体发挥作用。",
+      "B": "正确。甲状腺激素（T3/T4）具有脂溶性，能穿过细胞膜进入细胞核，直接与核内受体结合调控基因转录。",
+      "C": "错误。胰高血糖素是水溶性肽类激素，穿不过细胞膜，通过膜上的GPCR起效。",
+      "D": "错误。胰岛素是蛋白质类激素，结合细胞膜上的受体型酪氨酸激酶（胰岛素受体）。",
+      "E": "错误。促肾上腺皮质激素（ACTH）是肽类激素，通过肾上腺皮质细胞膜上的GPCR发挥作用。"
+    }
+  },
+  {
+    "id": "A65",
+    "type": "A",
+    "num": "65",
+    "q": "★与细胞生长、增殖和分化关系最为密切的信号转导途径主要是",
+    "options": {
+      "A": "cAMP-蛋白激酶途径",
+      "B": "cGMP-蛋白激酶途径",
+      "C": "受体型PTK-Ras-MAPK途径",
+      "D": "JAK-STAT途径"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "Ras-MAPK途径",
+      "细胞增殖"
+    ],
+    "explanations": {
+      "A": "错误。cAMP-PKA途径主要调控物质代谢（如糖原分解、脂肪动员）及部分激素分泌。",
+      "B": "错误。cGMP-PKG途径主要参与血管平滑肌舒张、视觉传导等生理过程。",
+      "C": "正确。受体型蛋白酪氨酸激酶（PTK，如EGF、PDGF等生长因子受体）经Ras-MAPK（促分裂原活化蛋白激酶）级联激活核内转录因子，是调控细胞生长、增殖和分化最核心的经典途径。",
+      "D": "错误。JAK-STAT途径主要介导干扰素、白细胞介素等细胞因子的免疫应答和造血调控，虽然也参与部分增殖分化，但与细胞生长、增殖和分化关系最经典、最密切的是受体型PTK-Ras-MAPK途径。"
+    }
+  },
+  {
+    "id": "A66",
+    "type": "A",
+    "num": "66",
+    "q": "★下列关于Ras蛋白特点的叙述，正确的是",
+    "options": {
+      "A": "具有GTP酶活性",
+      "B": "能使蛋白酪氨酸磷酸化",
+      "C": "具有7个跨膜螺旋结构",
+      "D": "属于蛋白质丝氨酸/苏氨酸激酶"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "Ras",
+      "小G蛋白"
+    ],
+    "explanations": {
+      "A": "正确。Ras蛋白是小G蛋白，具有内在的GTP酶活性（在GTP酶激活蛋白GAP的协助下显著增强），能水解GTP为GDP从而自我失活。",
+      "B": "错误。Ras不是蛋白激酶，不能催化蛋白质酪氨酸磷酸化（那是PTK的功能）。",
+      "C": "错误。具有7个跨膜螺旋结构的是G蛋白偶联受体（GPCR），而Ras是锚定在细胞膜内侧的小分子胞内蛋白，不跨膜。",
+      "D": "错误。Ras下游的Raf、MAPK才是丝氨酸/苏氨酸激酶，Ras本身是小G蛋白而非激酶。"
+    }
+  },
+  {
+    "id": "A67",
+    "type": "A",
+    "num": "67",
+    "q": "★在经典的信号途径中，受G蛋白激酶直接影响的酶是",
+    "options": {
+      "A": "PKC",
+      "B": "MAPK",
+      "C": "JAK",
+      "D": "AC"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "G蛋白",
+      "腺苷酸环化酶"
+    ],
+    "explanations": {
+      "A": "错误。PKC是由DAG、Ca2+和磷脂酰丝氨酸激活的，不直接受G蛋白影响。",
+      "B": "错误。MAPK是由上游激酶MEK磷酸化激活的，位于RTK-Ras级联中，不受三聚体G蛋白直接影响。",
+      "C": "错误。JAK是偶联在细胞因子受体胞内段的非受体型酪氨酸激酶，与G蛋白无关。",
+      "D": "正确。AC即腺苷酸环化酶（adenylyl cyclase），在经典的GPCR信号途径中，活化的Gsα（激活）或Giα（抑制）直接作用于膜上的腺苷酸环化酶（AC），调控cAMP生成（注：原题干“G蛋白激酶”为真题印制笔误，实指“G蛋白”）。"
+    }
+  },
+  {
+    "id": "A68",
+    "type": "A",
+    "num": "68",
+    "q": "★下列关于蛋白激酶的叙述，正确的是",
+    "options": {
+      "A": "底物可以是脂类物质",
+      "B": "可以是亮氨酸残基磷酸化",
+      "C": "蛋白质磷酸化后活性改变",
+      "D": "属于第二信使分子"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "蛋白激酶",
+      "蛋白质磷酸化"
+    ],
+    "explanations": {
+      "A": "错误。蛋白激酶的底物是“蛋白质”；磷酸化脂类物质（如PIP2）的是脂质激酶（如PI3K），不是蛋白激酶。",
+      "B": "错误。亮氨酸侧链是疏水烃链、不含羟基，不能被磷酸化；蛋白激酶磷酸化的是丝氨酸、苏氨酸或酪氨酸残基。",
+      "C": "正确。蛋白质被蛋白激酶加上带负电的磷酸基团后，其空间构象会发生改变，从而引起蛋白质（如酶、转录因子）的活性增强或减弱，这是细胞信号转导中最常见的开关机制。",
+      "D": "错误。蛋白激酶是蛋白质类催化酶，不是小分子第二信使（如cAMP、Ca2+、IP3、DAG）。"
+    }
+  },
+  {
+    "id": "A2_1",
+    "type": "A",
+    "num": "A2-1",
+    "q": "目前的临床资料表明，导致癌症患者死亡最主要的原因是肿瘤的转移。在肿瘤转移的过程中，肿瘤细胞受到远处靶器官（肿瘤转移的目的地）所分泌的炎症因子和细胞因子的作用而发生趋化运动。你认为这种信号分子发挥作用的方式属于",
+    "options": {
+      "A": "旁分泌",
+      "B": "内分泌",
+      "C": "自分泌",
+      "D": "外分泌",
+      "E": "神经分泌"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "细胞间信号传递方式",
+      "内分泌"
+    ],
+    "explanations": {
+      "A": "错误。旁分泌是指信号分子释放后只通过局部组织液扩散，作用于紧邻的周围细胞；而题干明确强调是“远处靶器官”分泌的信号分子。",
+      "B": "正确。内分泌的特点是细胞分泌的信号分子进入血液循环，经长距离运输后作用于远处的靶细胞。题中远处靶器官分泌的炎症因子和细胞因子需经血液循环长距离作用于远方的肿瘤细胞，属于内分泌方式。",
+      "C": "错误。自分泌是指细胞分泌的信号分子反过来作用于“自身”，而这里是远处器官作用于肿瘤细胞。",
+      "D": "错误。外分泌是指通过导管把分泌物（如汗液、消化液）排到体表或消化道等管腔内，不属于体内血液长距离信号转导。",
+      "E": "错误。神经分泌特指神经内分泌细胞（如下丘脑神经元）释放神经激素进入血液，题干所述为远处靶器官而非特指神经细胞。"
+    }
+  },
+  {
+    "id": "A2_2",
+    "type": "A",
+    "num": "A2-2",
+    "q": "肿瘤细胞的一个重要特征就是众多癌基因异常活化所导致的信号途径异常，目前临床上已开发出多种小分子抑制剂来对此进行干预，其中一类小分子抑制剂的靶标便是肿瘤细胞表面的受体分子，而另一大类靶标则位于肿瘤细胞内部，你认为这一类小分子抑制剂的靶标很可能是",
+    "options": {
+      "A": "DNA",
+      "B": "RNA",
+      "C": "核糖体",
+      "D": "蛋白质激酶",
+      "E": "细胞骨架蛋白质"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "信号转导与肿瘤",
+      "蛋白激酶抑制剂"
+    ],
+    "explanations": {
+      "A": "错误。传统化疗药物（如顺铂）常直接损伤DNA，但副作用大；针对癌基因信号途径异常开发的小分子靶向抑制剂，其胞内核心靶标并非DNA本身。",
+      "B": "错误。RNA一般不是针对癌基因异常活化信号通路的小分子抑制剂的主要靶标。",
+      "C": "错误。核糖体是合成蛋白质的工厂（多为某些抗生素的靶标），不是信号转导通路特异性的靶向抗癌药靶标。",
+      "D": "正确。许多癌基因编码的就是异常持续活化的蛋白质激酶（如BCR-ABL、B-Raf、MEK、Akt等胞内激酶），它们驱动肿瘤细胞失控增殖；因此临床上大量小分子靶向抗癌药（如伊马替尼等“替尼”类激酶抑制剂）正是精准抑制细胞内部的蛋白质激酶。",
+      "E": "错误。紫杉醇等传统化疗药作用于微管（细胞骨架），但不属于针对癌基因信号转导途径异常的核心小分子靶向抑制剂靶标。"
+    }
+  },
+  {
+    "id": "B1",
+    "type": "A",
+    "subType": "B",
+    "num": "B1",
+    "groupLabel": "B型题（蛋白激酶的分类）",
+    "q": "蛋白激酶 A 是",
+    "options": {
+      "A": "蛋白质酪氨酸激酶",
+      "B": "cGMP 依赖的蛋白质激酶",
+      "C": "cAMP 依赖的蛋白质激酶",
+      "D": "Ca²⁺-甘油二酯依赖的蛋白质激酶",
+      "E": "Ca²⁺-钙调蛋白依赖的蛋白质激酶"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "蛋白激酶分类",
+      "cAMP-PKA途径"
+    ],
+    "explanations": {
+      "A": "蛋白质酪氨酸激酶（PTK）专门把磷酸基团加到蛋白质的酪氨酸残基上，不是蛋白激酶 A。",
+      "B": "cGMP 依赖的蛋白质激酶是蛋白激酶 G（PKG），字母 G 就对应 cGMP。",
+      "C": "正确。蛋白激酶 A（PKA）的全称就是 cAMP 依赖的蛋白质激酶，字母 A 对应 cAMP 中的腺苷（A），细胞内 cAMP 升高后就会激活它。",
+      "D": "Ca²⁺-甘油二酯（DAG）依赖的蛋白质激酶是蛋白激酶 C（PKC），字母 C 对应钙离子（Ca²⁺）。",
+      "E": "Ca²⁺-钙调蛋白依赖的蛋白质激酶简称 CaMK，需要钙离子先结合钙调蛋白（CaM）后再去激活。"
+    }
+  },
+  {
+    "id": "B2",
+    "type": "A",
+    "subType": "B",
+    "num": "B2",
+    "groupLabel": "B型题（蛋白激酶的分类）",
+    "q": "蛋白激酶 C 是",
+    "options": {
+      "A": "蛋白质酪氨酸激酶",
+      "B": "cGMP 依赖的蛋白质激酶",
+      "C": "cAMP 依赖的蛋白质激酶",
+      "D": "Ca²⁺-甘油二酯依赖的蛋白质激酶",
+      "E": "Ca²⁺-钙调蛋白依赖的蛋白质激酶"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "蛋白激酶分类",
+      "PLC-IP3/DAG-PKC途径"
+    ],
+    "explanations": {
+      "A": "蛋白质酪氨酸激酶（PTK）主要参与生长因子、胰岛素等受体的信号传递，不是 PKC。",
+      "B": "cGMP 依赖的蛋白质激酶是蛋白激酶 G（PKG）。",
+      "C": "cAMP 依赖的蛋白质激酶是蛋白激酶 A（PKA）。",
+      "D": "正确。蛋白激酶 C（PKC）需要细胞内的 Ca²⁺ 和细胞膜上的甘油二酯（DAG，以及磷脂酰丝氨酸）共同配合才能被激活。",
+      "E": "Ca²⁺-钙调蛋白依赖的蛋白质激酶是 CaMK，不是 PKC。"
+    }
+  },
+  {
+    "id": "B3",
+    "type": "A",
+    "subType": "B",
+    "num": "B3",
+    "groupLabel": "B型题（蛋白激酶的分类）",
+    "q": "蛋白激酶 G 是",
+    "options": {
+      "A": "蛋白质酪氨酸激酶",
+      "B": "cGMP 依赖的蛋白质激酶",
+      "C": "cAMP 依赖的蛋白质激酶",
+      "D": "Ca²⁺-甘油二酯依赖的蛋白质激酶",
+      "E": "Ca²⁺-钙调蛋白依赖的蛋白质激酶"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "蛋白激酶分类",
+      "cGMP-PKG途径"
+    ],
+    "explanations": {
+      "A": "蛋白质酪氨酸激酶（PTK）不属于蛋白激酶 G。",
+      "B": "正确。蛋白激酶 G（PKG）就是 cGMP 依赖的蛋白质激酶，例如一氧化氮（NO）舒张血管时就是通过升高 cGMP 来激活 PKG。",
+      "C": "cAMP 依赖的蛋白质激酶是蛋白激酶 A（PKA）。",
+      "D": "Ca²⁺-甘油二酯依赖的蛋白质激酶是蛋白激酶 C（PKC）。",
+      "E": "Ca²⁺-钙调蛋白依赖的蛋白质激酶是 CaMK。"
+    }
+  },
+  {
+    "id": "B4",
+    "type": "A",
+    "subType": "B",
+    "num": "B4",
+    "groupLabel": "B型题（蛋白激酶的分类）",
+    "q": "包括受体型和非受体型的蛋白激酶是",
+    "options": {
+      "A": "蛋白质酪氨酸激酶",
+      "B": "cGMP 依赖的蛋白质激酶",
+      "C": "cAMP 依赖的蛋白质激酶",
+      "D": "Ca²⁺-甘油二酯依赖的蛋白质激酶",
+      "E": "Ca²⁺-钙调蛋白依赖的蛋白质激酶"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "蛋白激酶分类",
+      "蛋白质酪氨酸激酶"
+    ],
+    "explanations": {
+      "A": "正确。蛋白质酪氨酸激酶（PTK）分为两大类：受体型（RTK，直接长在细胞膜上，如胰岛素受体、EGF受体）和非受体型（位于细胞质中，如 Src、JAK）。",
+      "B": "PKG 属于胞内丝氨酸/苏氨酸蛋白激酶，不分受体型和非受体型。",
+      "C": "PKA 位于细胞内，属于丝氨酸/苏氨酸蛋白激酶，没有受体型。",
+      "D": "PKC 位于细胞质中（激活后移至细胞膜内侧），没有受体型。",
+      "E": "CaMK 位于细胞内，属于丝氨酸/苏氨酸蛋白激酶，不分受体型和非受体型。"
+    }
+  },
+  {
+    "id": "B5",
+    "type": "A",
+    "subType": "B",
+    "num": "B5",
+    "groupLabel": "B型题（激素的信号转导方式）",
+    "q": "依靠激活蛋白质酪氨酸激酶活性传递信号的激素是",
+    "options": {
+      "A": "胰岛素",
+      "B": "生长激素",
+      "C": "甲状腺素",
+      "D": "肾上腺素",
+      "E": "胰高血糖素"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "酶偶联受体",
+      "受体酪氨酸激酶"
+    ],
+    "explanations": {
+      "A": "正确。胰岛素受体本身就是一种典型的受体型蛋白质酪氨酸激酶（RTK），胰岛素结合后会激活受体的酪氨酸激酶活性来向下游传递降血糖信号。",
+      "B": "生长激素受体本身没有激酶活性，它需要借助胞质里的非受体型酪氨酸激酶 JAK（JAK-STAT途径）；相比之下胰岛素受体自身具有 PTK 活性，是本题最典型的代表。",
+      "C": "甲状腺素是脂溶性小分子，直接穿过细胞膜进入细胞核内与核受体结合，不通过酪氨酸激酶途径。",
+      "D": "肾上腺素属于水溶性激素，主要通过细胞膜上的 G 蛋白偶联受体（GPCR）和 cAMP 等第二信使起作用。",
+      "E": "胰高血糖素同样通过 G 蛋白偶联受体（GPCR）激活 cAMP-PKA 途径，不通过酪氨酸激酶。"
+    }
+  },
+  {
+    "id": "B6",
+    "type": "A",
+    "subType": "B",
+    "num": "B6",
+    "groupLabel": "B型题（激素的信号转导方式）",
+    "q": "可以通透细胞膜并与细胞内受体相结合的激素是",
+    "options": {
+      "A": "胰岛素",
+      "B": "生长激素",
+      "C": "甲状腺素",
+      "D": "肾上腺素",
+      "E": "胰高血糖素"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "胞内受体",
+      "核受体"
+    ],
+    "explanations": {
+      "A": "胰岛素是蛋白质类激素，分子大且亲水，无法自由穿过细胞膜，只能结合在细胞膜表面的受体上。",
+      "B": "生长激素也是蛋白质类激素，只能作用于细胞膜受体。",
+      "C": "正确。甲状腺素是脂溶性小分子激素，能够直接穿过细胞膜的脂质双分子层，进入细胞核内与胞内受体（Ⅱ型核受体）结合并调节基因转录。",
+      "D": "肾上腺素是水溶性胺类激素，不能自由穿过细胞膜，作用于细胞膜上的肾上腺素能受体（GPCR）。",
+      "E": "胰高血糖素是多肽类激素，作用于细胞膜上的 GPCR。"
+    }
+  },
+  {
+    "id": "B7",
+    "type": "A",
+    "subType": "B",
+    "num": "B7",
+    "groupLabel": "B型题（环核苷酸的合成底物与作用）",
+    "q": "腺苷酸环化酶催化反应的底物是",
+    "options": {
+      "A": "cAMP",
+      "B": "cGMP",
+      "C": "ATP",
+      "D": "GTP",
+      "E": "ADP"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "腺苷酸环化酶",
+      "cAMP-PKA途径"
+    ],
+    "explanations": {
+      "A": "cAMP（环腺苷酸）是腺苷酸环化酶催化生成的产物，而不是底物。",
+      "B": "cGMP（环鸟苷酸）是鸟苷酸环化酶的产物。",
+      "C": "正确。腺苷酸环化酶（AC）以细胞内的 ATP（三磷酸腺苷）为原料（底物），切掉两个磷酸并环化生成 cAMP。",
+      "D": "GTP（三磷酸鸟苷）是鸟苷酸环化酶的底物，用来生成 cGMP。",
+      "E": "ADP（二磷酸腺苷）不是腺苷酸环化酶的底物。"
+    }
+  },
+  {
+    "id": "B8",
+    "type": "A",
+    "subType": "B",
+    "num": "B8",
+    "groupLabel": "B型题（环核苷酸的合成底物与作用）",
+    "q": "鸟苷酸环化酶催化反应的底物",
+    "options": {
+      "A": "cAMP",
+      "B": "cGMP",
+      "C": "ATP",
+      "D": "GTP",
+      "E": "ADP"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "鸟苷酸环化酶",
+      "cGMP-PKG途径"
+    ],
+    "explanations": {
+      "A": "cAMP 是腺苷酸环化酶的产物。",
+      "B": "cGMP 是鸟苷酸环化酶催化后生成的产物，不是底物。",
+      "C": "ATP 是腺苷酸环化酶的底物，用来生成 cAMP。",
+      "D": "正确。鸟苷酸环化酶（GC）催化 GTP（三磷酸鸟苷）脱去焦磷酸并环化，生成第二信使 cGMP。",
+      "E": "ADP 不参与鸟苷酸环化酶的催化反应。"
+    }
+  },
+  {
+    "id": "B9",
+    "type": "A",
+    "subType": "B",
+    "num": "B9",
+    "groupLabel": "B型题（环核苷酸的合成底物与作用）",
+    "q": "PKA 的变构激活物是",
+    "options": {
+      "A": "cAMP",
+      "B": "cGMP",
+      "C": "ATP",
+      "D": "GTP",
+      "E": "ADP"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "cAMP-PKA途径",
+      "第二信使"
+    ],
+    "explanations": {
+      "A": "正确。平时 PKA 的催化亚基被调节亚基“锁住”而没有活性；cAMP 结合到调节亚基上会引起构象改变（变构效应），把催化亚基释放出来，从而激活 PKA。",
+      "B": "cGMP 激活的是 PKG，而不是 PKA。",
+      "C": "ATP 是 PKA 催化蛋白质磷酸化时提供磷酸基团的底物，不是它的变构激活物。",
+      "D": "GTP 主要用于激活 G 蛋白或合成 cGMP，不直接变构激活 PKA。",
+      "E": "ADP 是 ATP 供能或磷酸化后的产物，不能激活 PKA。"
+    }
+  },
+  {
+    "id": "B10",
+    "type": "A",
+    "subType": "B",
+    "num": "B10",
+    "groupLabel": "B型题（第二信使的作用）",
+    "q": "NO 的第二信使是",
+    "options": {
+      "A": "IP₃",
+      "B": "Ca²⁺",
+      "C": "DAG",
+      "D": "cAMP",
+      "E": "cGMP"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "第二信使",
+      "cGMP-PKG途径"
+    ],
+    "explanations": {
+      "A": "IP₃ 主要负责促使内质网释放 Ca²⁺，不是 NO 的下游第二信使。",
+      "B": "Ca²⁺ 参与肌肉收缩、分泌等多种信号，不是 NO 直接产生的经典第二信使。",
+      "C": "DAG（甘油二酯）用于激活 PKC，与 NO 途径不同。",
+      "D": "cAMP 主要由肾上腺素、胰高血糖素等通过腺苷酸环化酶产生。",
+      "E": "正确。一氧化氮（NO）是气体信号分子，扩散进入靶细胞（如血管平滑肌细胞）后，直接激活可溶性鸟苷酸环化酶，产生大量 cGMP 作为第二信使，引起血管舒张。"
+    }
+  },
+  {
+    "id": "B11",
+    "type": "A",
+    "subType": "B",
+    "num": "B11",
+    "groupLabel": "B型题（第二信使的作用）",
+    "q": "肾上腺素的第二信使是",
+    "options": {
+      "A": "IP₃",
+      "B": "Ca²⁺",
+      "C": "DAG",
+      "D": "cAMP",
+      "E": "cGMP"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "第二信使",
+      "cAMP-PKA途径"
+    ],
+    "explanations": {
+      "A": "虽然 α₁ 肾上腺素受体可经 IP₃/DAG 起作用，但教材中肾上腺素最经典、最具代表性的第二信使是 cAMP。",
+      "B": "Ca²⁺ 不是本题对应的最经典肾上腺素第二信使。",
+      "C": "DAG 主要激活 PKC，不是肾上腺素最经典代表的第二信使。",
+      "D": "正确。肾上腺素与 β 受体（GPCR）结合后，通过 Gs 蛋白激活腺苷酸环化酶，使胞内 cAMP 迅速升高，从而促进糖原分解和脂肪动员。",
+      "E": "cGMP 主要是 NO 和心房钠尿肽（ANP）的第二信使。"
+    }
+  },
+  {
+    "id": "B12",
+    "type": "A",
+    "subType": "B",
+    "num": "B12",
+    "groupLabel": "B型题（第二信使的作用）",
+    "q": "可促进内质网和肌浆网向胞质释放钙的第二信使是",
+    "options": {
+      "A": "IP₃",
+      "B": "Ca²⁺",
+      "C": "DAG",
+      "D": "cAMP",
+      "E": "cGMP"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "第二信使",
+      "PLC-IP3/DAG-PKC途径"
+    ],
+    "explanations": {
+      "A": "正确。三磷酸肌醇（IP₃）是水溶性小分子，产生后扩散到内质网和肌浆网膜上，与 IP₃ 受体（钙离子通道）结合，打开通道让储存的 Ca²⁺ 大量涌入细胞质。",
+      "B": "Ca²⁺ 是被释放出来的离子本身，不是促使它释放的那个信使。",
+      "C": "DAG（甘油二酯）留在细胞膜上负责激活 PKC，不负责去内质网打开钙通道。",
+      "D": "cAMP 的主要靶点是激活 PKA，不直接打开内质网的 IP₃ 钙通道。",
+      "E": "cGMP 主要激活 PKG，不直接促进内质网释放钙。"
+    }
+  },
+  {
+    "id": "B13",
+    "type": "A",
+    "subType": "B",
+    "num": "B13",
+    "groupLabel": "B型题（信号转导相关结合蛋白）",
+    "q": "G 蛋白属于",
+    "options": {
+      "A": "钙结合蛋白",
+      "B": "DNA 结合蛋白",
+      "C": "鸟苷酸结合蛋白",
+      "D": "补体 4b 结合蛋白",
+      "E": "cAMP 应答元件结合蛋白"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "G蛋白",
+      "G蛋白偶联受体"
+    ],
+    "explanations": {
+      "A": "钙结合蛋白指的是像钙调蛋白（CaM）这样专门结合 Ca²⁺ 的蛋白质。",
+      "B": "DNA 结合蛋白指的是能结合在基因 DNA 上调节转录的蛋白，如胞内受体。",
+      "C": "正确。G 蛋白全称就是“鸟苷酸结合蛋白”（Guanine nucleotide-binding protein），字母 G 来自鸟苷酸（GTP/GDP），它通过结合 GDP（关闭）或 GTP（开启）来充当分子开关。",
+      "D": "补体 4b 结合蛋白是免疫系统中调节补体活性的蛋白，与 G 蛋白无关。",
+      "E": "cAMP 应答元件结合蛋白简称 CREB，是细胞核内的转录因子，位于 PKA 下游。"
+    }
+  },
+  {
+    "id": "B14",
+    "type": "A",
+    "subType": "B",
+    "num": "B14",
+    "groupLabel": "B型题（信号转导相关结合蛋白）",
+    "q": "CaM 属于",
+    "options": {
+      "A": "钙结合蛋白",
+      "B": "DNA 结合蛋白",
+      "C": "鸟苷酸结合蛋白",
+      "D": "补体 4b 结合蛋白",
+      "E": "cAMP 应答元件结合蛋白"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "钙调蛋白",
+      "第二信使"
+    ],
+    "explanations": {
+      "A": "正确。CaM 是钙调蛋白（Calmodulin）的缩写，它是细胞内最重要的钙结合蛋白（相当于 Ca²⁺ 的胞内受体），每分子 CaM 可结合 4 个 Ca²⁺ 后再去激活下游激酶。",
+      "B": "CaM 并不直接结合 DNA。",
+      "C": "鸟苷酸结合蛋白指的是 G 蛋白。",
+      "D": "补体 4b 结合蛋白属于免疫系统的调节蛋白，与 CaM 无关。",
+      "E": "cAMP 应答元件结合蛋白是 CREB，不是 CaM。"
+    }
+  },
+  {
+    "id": "B15",
+    "type": "A",
+    "subType": "B",
+    "num": "B15",
+    "groupLabel": "B型题（信号转导相关结合蛋白）",
+    "q": "胞内受体是",
+    "options": {
+      "A": "钙结合蛋白",
+      "B": "DNA 结合蛋白",
+      "C": "鸟苷酸结合蛋白",
+      "D": "补体 4b 结合蛋白",
+      "E": "cAMP 应答元件结合蛋白"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "胞内受体",
+      "核受体"
+    ],
+    "explanations": {
+      "A": "钙结合蛋白（如 CaM）结合的是 Ca²⁺，而非激素类胞内受体。",
+      "B": "正确。胞内受体（核受体）本身就是受激素调控的转录因子，结构中含有 DNA 结合区（通常含锌指结构），本质上属于 DNA 结合蛋白，结合激素后直接结合在靶基因的 DNA 应答元件上调控转录。",
+      "C": "鸟苷酸结合蛋白是 G 蛋白。",
+      "D": "补体 4b 结合蛋白是免疫调节蛋白。",
+      "E": "cAMP 应答元件结合蛋白（CREB）是膜受体 cAMP-PKA 通路下游激活的转录因子，而不是直接结合脂溶性激素的胞内受体。"
+    }
+  },
+  {
+    "id": "B16",
+    "type": "A",
+    "subType": "B",
+    "num": "B16",
+    "groupLabel": "B型题（信号分子的亚细胞定位）",
+    "q": "可溶性鸟苷酸环化酶位于",
+    "options": {
+      "A": "细胞膜",
+      "B": "细胞质",
+      "C": "细胞核",
+      "D": "线粒体",
+      "E": "内质网"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "鸟苷酸环化酶",
+      "cGMP-PKG途径"
+    ],
+    "explanations": {
+      "A": "膜结合型鸟苷酸环化酶（如心房钠尿肽受体）位于细胞膜上，而题干问的是“可溶性”鸟苷酸环化酶。",
+      "B": "正确。可溶性鸟苷酸环化酶（sGC）游离存在于细胞质中，它含有血红素辅基，能直接被扩散进细胞的一氧化氮（NO）激活。",
+      "C": "细胞核是储存 DNA 和进行转录的场所，不是可溶性鸟苷酸环化酶的位置。",
+      "D": "线粒体是细胞的“发电厂”（产生 ATP），不是 sGC 的定位。",
+      "E": "内质网主要负责蛋白质加工和储存 Ca²⁺。"
+    }
+  },
+  {
+    "id": "B17",
+    "type": "A",
+    "subType": "B",
+    "num": "B17",
+    "groupLabel": "B型题（信号分子的亚细胞定位）",
+    "q": "细胞内的 Ca²⁺ 储存于",
+    "options": {
+      "A": "细胞膜",
+      "B": "细胞质",
+      "C": "细胞核",
+      "D": "线粒体",
+      "E": "内质网"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "第二信使",
+      "钙离子"
+    ],
+    "explanations": {
+      "A": "细胞膜是细胞的边界屏障，上面有钙泵和钙通道，但不作为钙库储存 Ca²⁺。",
+      "B": "静息状态下，细胞质中的游离 Ca²⁺ 浓度极低，这样一旦释放少量 Ca²⁺ 就能产生强烈的信号变化。",
+      "C": "细胞核不是细胞内储存 Ca²⁺ 的主要场所。",
+      "D": "线粒体虽然也能摄取少量 Ca²⁺，但细胞内最主要的“钙库”是内质网（肌细胞中称肌浆网）。",
+      "E": "正确。内质网（及肌细胞的肌浆网）是细胞内最主要的 Ca²⁺ 储存库，平时把大量 Ca²⁺ 泵进去存着，收到 IP₃ 等信号时迅速释放到细胞质。"
+    }
+  },
+  {
+    "id": "B18",
+    "type": "A",
+    "subType": "B",
+    "num": "B18",
+    "groupLabel": "B型题（信号分子的亚细胞定位）",
+    "q": "胰岛素受体位于",
+    "options": {
+      "A": "细胞膜",
+      "B": "细胞质",
+      "C": "细胞核",
+      "D": "线粒体",
+      "E": "内质网"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "酶偶联受体",
+      "受体酪氨酸激酶"
+    ],
+    "explanations": {
+      "A": "正确。胰岛素是蛋白质类激素，不能穿过细胞膜，因此它的受体（一种受体型酪氨酸激酶）镶嵌在细胞膜上，伸出膜外接收胰岛素信号。",
+      "B": "细胞质中的受体主要结合固醇类等脂溶性小分子激素，不是胰岛素受体。",
+      "C": "细胞核内的受体结合甲状腺素、维生素 D 等脂溶性小分子，不是胰岛素受体。",
+      "D": "线粒体上没有胰岛素受体。",
+      "E": "内质网是胰岛素受体合成加工的地方，但成熟后发挥作用的定位在细胞膜上。"
+    }
+  },
+  {
+    "id": "B19",
+    "type": "A",
+    "subType": "B",
+    "num": "B19",
+    "groupLabel": "B型题（蛋白激酶的激活分子）",
+    "q": "激活蛋白质激酶 A 所需要的分子是",
+    "options": {
+      "A": "K⁺",
+      "B": "Ca²⁺",
+      "C": "PIP₂",
+      "D": "cAMP",
+      "E": "cGMP"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "cAMP-PKA途径",
+      "蛋白激酶"
+    ],
+    "explanations": {
+      "A": "K⁺（钾离子）主要维持细胞膜电位，不激活蛋白激酶 A。",
+      "B": "Ca²⁺ 是激活蛋白激酶 C（PKC）和 CaMK 所需的离子。",
+      "C": "PIP₂（磷脂酰肌醇 4,5-二磷酸）是磷脂酶 C 的水解底物，用来生成 IP₃ 和 DAG。",
+      "D": "正确。蛋白质激酶 A（PKA）是 cAMP 依赖的蛋白激酶，需要 cAMP 与其调节亚基结合才能被激活。",
+      "E": "cGMP 激活的是蛋白质激酶 G（PKG）。"
+    }
+  },
+  {
+    "id": "B20",
+    "type": "A",
+    "subType": "B",
+    "num": "B20",
+    "groupLabel": "B型题（蛋白激酶的激活分子）",
+    "q": "激活蛋白质激酶 C 所需要的分子是",
+    "options": {
+      "A": "K⁺",
+      "B": "Ca²⁺",
+      "C": "PIP₂",
+      "D": "cAMP",
+      "E": "cGMP"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "PLC-IP3/DAG-PKC途径",
+      "蛋白激酶"
+    ],
+    "explanations": {
+      "A": "K⁺ 不参与激活 PKC。",
+      "B": "正确。蛋白质激酶 C（PKC）就是 Ca²⁺-甘油二酯依赖的蛋白激酶，细胞质中升高的 Ca²⁺ 会先与 PKC 结合，促使它移向细胞膜并在 DAG 与磷脂酰丝氨酸配合下完全激活。",
+      "C": "PIP₂ 是被水解的膜磷脂原料，它本身不能直接激活 PKC，它的水解产物 DAG 和 IP₃（升高 Ca²⁺）才激活 PKC。",
+      "D": "cAMP 激活的是 PKA。",
+      "E": "cGMP 激活的是 PKG。"
+    }
+  },
+  {
+    "id": "B21",
+    "type": "A",
+    "subType": "B",
+    "num": "B21",
+    "groupLabel": "B型题（蛋白激酶的激活分子）",
+    "q": "激活蛋白质激酶 G 需要的分子是",
+    "options": {
+      "A": "K⁺",
+      "B": "Ca²⁺",
+      "C": "PIP₂",
+      "D": "cAMP",
+      "E": "cGMP"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "cGMP-PKG途径",
+      "蛋白激酶"
+    ],
+    "explanations": {
+      "A": "K⁺ 不能激活 PKG。",
+      "B": "Ca²⁺ 激活的是 PKC 或 CaMK，而不是 PKG。",
+      "C": "PIP₂ 是磷脂酶 C 的底物，不激活 PKG。",
+      "D": "cAMP 激活的是 PKA。",
+      "E": "正确。蛋白质激酶 G（PKG）即 cGMP 依赖的蛋白激酶，直接由第二信使 cGMP 激活。"
+    }
+  },
+  {
+    "id": "B22",
+    "type": "A",
+    "subType": "B",
+    "num": "B22",
+    "groupLabel": "B型题（调节环核苷酸浓度的酶）",
+    "q": "可直接使 cAMP 浓度降低的分子是",
+    "options": {
+      "A": "鸟苷酸环化酶",
+      "B": "腺苷酸环化酶",
+      "C": "磷酸二酯酶",
+      "D": "Ca²⁺",
+      "E": "AMP"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "第二信使",
+      "磷酸二酯酶"
+    ],
+    "explanations": {
+      "A": "鸟苷酸环化酶（GC）催化 GTP 生成 cGMP，与降低 cAMP 无关。",
+      "B": "腺苷酸环化酶（AC）催化 ATP 生成 cAMP，是使 cAMP 浓度“增高”的酶。",
+      "C": "正确。磷酸二酯酶（PDE）能把 cAMP 的环状结构水解打开，变成没有信使活性的普通 AMP，从而迅速降低 cAMP 浓度、终止信号。",
+      "D": "Ca²⁺ 是钙离子第二信使，本身不是水解 cAMP 的酶。",
+      "E": "AMP 是 cAMP 被磷酸二酯酶水解后产生的无活性产物。"
+    }
+  },
+  {
+    "id": "B23",
+    "type": "A",
+    "subType": "B",
+    "num": "B23",
+    "groupLabel": "B型题（调节环核苷酸浓度的酶）",
+    "q": "可直接使 cAMP 浓度增高的分子是",
+    "options": {
+      "A": "鸟苷酸环化酶",
+      "B": "腺苷酸环化酶",
+      "C": "磷酸二酯酶",
+      "D": "Ca²⁺",
+      "E": "AMP"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "第二信使",
+      "腺苷酸环化酶"
+    ],
+    "explanations": {
+      "A": "鸟苷酸环化酶升高的是 cGMP，不是 cAMP。",
+      "B": "正确。腺苷酸环化酶（AC）催化 ATP 转化为 cAMP，直接让细胞内的 cAMP 浓度迅速升高。",
+      "C": "磷酸二酯酶会分解 cAMP，使其浓度降低。",
+      "D": "Ca²⁺ 不能直接催化生成 cAMP。",
+      "E": "AMP 是 cAMP 水解后的产物，不能直接使 cAMP 升高。"
+    }
+  },
+  {
+    "id": "B24",
+    "type": "A",
+    "subType": "B",
+    "num": "B24",
+    "groupLabel": "B型题（调节环核苷酸浓度的酶）",
+    "q": "可直接使 cGMP 浓度增高的分子是",
+    "options": {
+      "A": "鸟苷酸环化酶",
+      "B": "腺苷酸环化酶",
+      "C": "磷酸二酯酶",
+      "D": "Ca²⁺",
+      "E": "AMP"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "第二信使",
+      "鸟苷酸环化酶"
+    ],
+    "explanations": {
+      "A": "正确。鸟苷酸环化酶（GC）催化 GTP 环化生成 cGMP，直接提高细胞内 cGMP 的浓度。",
+      "B": "腺苷酸环化酶催化生成的是 cAMP，不是 cGMP。",
+      "C": "磷酸二酯酶负责水解 cAMP 和 cGMP，使它们的浓度降低。",
+      "D": "Ca²⁺ 不是催化合成 cGMP 的酶。",
+      "E": "AMP 与 cGMP 的合成无关。"
+    }
+  },
+  {
+    "id": "X1",
+    "type": "X",
+    "num": "X1",
+    "q": "通过 G 蛋白偶联受体途径发挥作用的是",
+    "options": {
+      "A": "肾上腺素",
+      "B": "甲状腺素",
+      "C": "胰高血糖素",
+      "D": "抗利尿激素",
+      "E": "促肾上腺皮质激素"
+    },
+    "ans": [
+      "A",
+      "C",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "G蛋白偶联受体",
+      "激素信号转导"
+    ],
+    "explanations": {
+      "A": "正确。肾上腺素是水溶性胺类激素，通过细胞膜上的肾上腺素能受体（GPCR）发挥作用。",
+      "B": "错误。甲状腺素是脂溶性小分子，能直接穿过细胞膜进入细胞核，通过胞内受体（核受体）调节基因转录，不走 GPCR 途径。",
+      "C": "正确。胰高血糖素是多肽类激素，通过 GPCR 激活 Gs-AC-cAMP-PKA 途径升高血糖。",
+      "D": "正确。抗利尿激素（ADH/加压素）通过 GPCR（V1/V2 受体）调节肾脏对水的重吸收和血管收缩。",
+      "E": "正确。促肾上腺皮质激素（ACTH）是垂体分泌的多肽类激素，通过 GPCR 激活 cAMP-PKA 途径促进肾上腺皮质激素合成。"
+    }
+  },
+  {
+    "id": "X2",
+    "type": "X",
+    "num": "X2",
+    "q": "细胞因子发挥生物学作用的方式包括",
+    "options": {
+      "A": "内分泌",
+      "B": "外分泌",
+      "C": "旁分泌",
+      "D": "自分泌",
+      "E": "突触分泌"
+    },
+    "ans": [
+      "A",
+      "C",
+      "D"
+    ],
+    "topics": [
+      "细胞间信息物质",
+      "细胞因子"
+    ],
+    "explanations": {
+      "A": "正确。部分细胞因子（如白介素、肿瘤坏死因子在全身炎症反应时）可进入血液循环，作用于远处的靶细胞，属于内分泌方式。",
+      "B": "错误。外分泌是指把分泌物（如汗液、消化液）排到体外或消化道等管腔中，不属于细胞因子的信号作用方式。",
+      "C": "正确。旁分泌是细胞因子最常见的作用方式，由细胞分泌后通过局部组织液扩散，作用于邻近的其他细胞。",
+      "D": "正确。自分泌指细胞分泌的细胞因子反过来作用于分泌细胞自身表面的受体，调节自身增殖或活化。",
+      "E": "错误。突触分泌是神经细胞通过突触间隙释放神经递质的方式，不是细胞因子的作用方式。"
+    }
+  },
+  {
+    "id": "X3",
+    "type": "X",
+    "num": "X3",
+    "q": "G 蛋白激活后可以直接活化的分子是",
+    "options": {
+      "A": "腺苷酸环化酶",
+      "B": "蛋白激酶 A",
+      "C": "蛋白激酶 G",
+      "D": "鸟苷酸环化酶",
+      "E": "磷脂酰肌醇特异性磷脂酶 C"
+    },
+    "ans": [
+      "A",
+      "E"
+    ],
+    "topics": [
+      "G蛋白",
+      "效应分子"
+    ],
+    "explanations": {
+      "A": "正确。活化的 Gs 蛋白（Gαs-GTP）可以直接结合并激活细胞膜上的腺苷酸环化酶（AC），催化产生 cAMP。",
+      "B": "错误。蛋白激酶 A（PKA）是由第二信使 cAMP 激活的，不是由 G 蛋白直接激活。",
+      "C": "错误。蛋白激酶 G（PKG）是由 cGMP 激活的，不是 G 蛋白的直接效应酶。",
+      "D": "错误。鸟苷酸环化酶（GC）主要受 NO（可溶性 GC）或心房钠尿肽等配体直接激活（膜型 GC 本身就是受体），不经三聚体 G 蛋白直接活化。",
+      "E": "正确。活化的 Gq 蛋白（Gαq-GTP）可以直接激活细胞膜上的磷脂酰肌醇特异性磷脂酶 C（PLC-β），水解 PIP₂ 生成 IP₃ 和 DAG。"
+    }
+  },
+  {
+    "id": "X4",
+    "type": "X",
+    "num": "X4",
+    "q": "受体与配体结合的特点包括",
+    "options": {
+      "A": "高度专一性",
+      "B": "高度亲和力",
+      "C": "可饱和性",
+      "D": "可逆性",
+      "E": "特定的作用模式"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "受体",
+      "受体与配体相互作用"
+    ],
+    "explanations": {
+      "A": "正确。高度专一性：就像一把钥匙开一把锁，受体只选择性地识别并结合特定空间构象的配体。",
+      "B": "正确。高度亲和力：极低浓度的激素或信号分子就能牢固地与受体结合，保证机体对微弱信号也很敏感。",
+      "C": "正确。可饱和性：每个细胞上的受体数量是有限的，当所有受体都被占满时，再增加配体浓度效应也不会继续增强。",
+      "D": "正确。可逆性：受体与配体靠非共价键结合，传递完信号后可以解离，让细胞及时恢复常态。",
+      "E": "正确。特定的作用模式：同一配体作用于不同组织或不同亚型受体时，会按特定组织/受体的信号通路产生固定的生物学效应。"
+    }
+  },
+  {
+    "id": "X5",
+    "type": "X",
+    "num": "X5",
+    "q": "常见的调节受体活性的机制包括",
+    "options": {
+      "A": "磷酸化作用",
+      "B": "脱磷酸化作用",
+      "C": "G 蛋白的调节",
+      "D": "酶促水解作用",
+      "E": "膜磷脂代谢衍生物"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "受体活性调节",
+      "细胞信号转导"
+    ],
+    "explanations": {
+      "A": "正确。受体发生磷酸化（如受体型酪氨酸激酶的自我磷酸化，或 GPCR 磷酸化引起的脱敏）是最常见的活性调节方式。",
+      "B": "正确。蛋白磷酸酶催化受体脱磷酸化，可逆转磷酸化效应，使受体恢复原状或终止信号。",
+      "C": "正确。G 蛋白与 GPCR 的偶联与解偶联会直接影响受体对配体的亲和力及信号转导活性。",
+      "D": "正确。部分受体（如蛋白酶激活受体 PAR、Notch 受体）或受体降解过程需要蛋白酶的酶促水解作用来激活或下调活性。",
+      "E": "正确。细胞膜上的磷脂代谢衍生物（如 PIP₂、PIP₃、DAG、花生四烯酸代谢物等）可改变膜微环境或直接调控受体及下游复合物的活性。"
+    }
+  },
+  {
+    "id": "X6",
+    "type": "X",
+    "num": "X6",
+    "q": "下列能与 GDP/GTP 结合的蛋白质是",
+    "options": {
+      "A": "Ras",
+      "B": "RAF",
+      "C": "REL A",
+      "D": "Grb2",
+      "E": "G 蛋白"
+    },
+    "ans": [
+      "A",
+      "E"
+    ],
+    "topics": [
+      "G蛋白",
+      "小G蛋白"
+    ],
+    "explanations": {
+      "A": "正确。Ras 是最典型的小分子量 G 蛋白（单体 GTP 结合蛋白），结合 GDP 时失活，结合 GTP 时活化。",
+      "B": "错误。RAF 是丝氨酸/苏氨酸蛋白激酶（MAPKKK），位于 Ras 下游，它利用的是 ATP 来磷酸化下游蛋白，不是 GTP/GDP 结合蛋白。",
+      "C": "错误。REL A（p65）是 NF-κB 转录因子家族的亚基，负责结合 DNA 调控转录，不结合 GDP/GTP。",
+      "D": "错误。Grb2 是衔接蛋白，只含有 SH2 和 SH3 结构域，负责把活化的受体和 SOS 连接起来，本身不结合 GDP/GTP。",
+      "E": "正确。G 蛋白（异源三聚体鸟苷酸结合蛋白）的 α 亚基专门结合 GDP 或 GTP，是经典的分子开关。"
+    }
+  },
+  {
+    "id": "X7",
+    "type": "X",
+    "num": "X7",
+    "q": "自身具有蛋白质酪氨酸激酶活性的受体是",
+    "options": {
+      "A": "干扰素受体",
+      "B": "胰岛素受体",
+      "C": "生长激素受体",
+      "D": "表皮生长因子受体",
+      "E": "血小板源性生长因子受体"
+    },
+    "ans": [
+      "B",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "受体酪氨酸激酶",
+      "酶偶联受体"
+    ],
+    "explanations": {
+      "A": "错误。干扰素受体属于非酶类细胞因子受体，自身没有酪氨酸激酶活性，需要招募胞质里的 JAK 激酶来传递信号。",
+      "B": "正确。胰岛素受体是典型的受体型蛋白质酪氨酸激酶（RTK），其胞内区自带酪氨酸激酶结构域。",
+      "C": "错误。生长激素受体自身也没有酪氨酸激酶活性，同样依赖胞质中的非受体型酪氨酸激酶 JAK（JAK-STAT 途径）。",
+      "D": "正确。表皮生长因子受体（EGFR）是最经典的 RTK，结合 EGF 后二聚化并自我磷酸化。",
+      "E": "正确。血小板源性生长因子受体（PDGFR）也是典型的 RTK，自身具有蛋白质酪氨酸激酶活性。"
+    }
+  },
+  {
+    "id": "X8",
+    "type": "X",
+    "num": "X8",
+    "q": "位于细胞内的激素受体的作用包括",
+    "options": {
+      "A": "激活转录",
+      "B": "与 G 蛋白偶联",
+      "C": "与水溶性配体结合",
+      "D": "与热休克蛋白结合",
+      "E": "可结合于激素应答元件"
+    },
+    "ans": [
+      "A",
+      "C",
+      "E"
+    ],
+    "topics": [
+      "胞内受体",
+      "核受体"
+    ],
+    "explanations": {
+      "A": "正确。胞内受体（核受体）本质上是配体依赖性转录因子，结合激素后可激活（或调节）靶基因的转录。",
+      "B": "错误。与 G 蛋白偶联的是细胞膜上的七次跨膜受体（GPCR），而不是细胞内受体。",
+      "C": "按原书参考答案选 ACE（注：从生物学原理来看，胞内受体结合的其实是能自由穿透细胞膜的“脂溶性”配体而非水溶性配体，此处原书答案疑似将 D 误印为 C，复习时务必留意这一勘误）。",
+      "D": "原书参考答案未选此项（注：实际上Ⅰ型胞内受体如糖皮质激素受体在未结合激素前位于细胞质中，确实与热休克蛋白 HSP 结合处于静止状态，本卷严格保留原书答案 ACE 供对照）。",
+      "E": "正确。活化后的胞内受体通过其 DNA 结合区结合于靶基因启动子区域的激素应答元件（HRE），从而调控基因表达。"
+    }
+  },
+  {
+    "id": "X9",
+    "type": "X",
+    "num": "X9",
+    "q": "磷脂酰肌醇特异性磷脂酶 C 催化磷脂酰肌醇 4，5-二磷酸水解产生的物质是",
+    "options": {
+      "A": "IP₃",
+      "B": "DAG",
+      "C": "cAMP",
+      "D": "cGMP",
+      "E": "花生四烯酸"
+    },
+    "ans": [
+      "A",
+      "B"
+    ],
+    "topics": [
+      "PLC-IP3/DAG-PKC途径",
+      "第二信使"
+    ],
+    "explanations": {
+      "A": "正确。磷脂酶 C（PLC）把细胞膜上的磷脂酰肌醇 4,5-二磷酸（PIP₂）一刀切开，水溶性的头部就是三磷酸肌醇（IP₃）。",
+      "B": "正确。PIP₂ 被切开后，留在细胞膜里的脂溶性尾部就是甘油二酯（DAG），负责激活 PKC。",
+      "C": "错误。cAMP 是由腺苷酸环化酶水解/环化 ATP 生成的，与 PLC 无关。",
+      "D": "错误。cGMP 是由鸟苷酸环化酶以 GTP 为底物生成的。",
+      "E": "错误。花生四烯酸是由磷脂酶 A₂（PLA₂）水解膜磷脂释放出来的，不是 PLC 水解 PIP₂ 的直接产物。"
+    }
+  },
+  {
+    "id": "X10",
+    "type": "X",
+    "num": "X10",
+    "q": "三聚体 G 蛋白的结构与功能特点包括",
+    "options": {
+      "A": "属于鸟苷酸结合蛋白",
+      "B": "α 亚基具有 GTP 酶活性",
+      "C": "βγ 亚基可激活腺苷酸环化酶",
+      "D": "完整三聚体具有 ATP 酶活性",
+      "E": "不同 G 蛋白的功能差异主要在 α 亚基"
+    },
+    "ans": [
+      "A",
+      "B",
+      "E"
+    ],
+    "topics": [
+      "G蛋白",
+      "G蛋白偶联受体"
+    ],
+    "explanations": {
+      "A": "正确。G 蛋白全称就是鸟苷酸结合蛋白，能与 GDP 或 GTP 结合。",
+      "B": "正确。G 蛋白的 α 亚基自带缓慢的 GTP 酶活性，能把结合的 GTP 水解回 GDP，就像内置的“自动关机定时器”，使信号及时终止。",
+      "C": "错误。在经典的 cAMP 途径中，激活腺苷酸环化酶（AC）的是解离出来的 Gαs-GTP 亚基，而不是 βγ 亚基。",
+      "D": "错误。G 蛋白结合和水解的是 GTP（具有 GTP 酶活性），而不是 ATP。",
+      "E": "正确。三聚体 G 蛋白按功能分为 Gs（激活 AC）、Gi（抑制 AC）、Gq（激活 PLC）等，决定这些功能差异的主要是 α 亚基。"
+    }
+  },
+  {
+    "id": "X11",
+    "type": "X",
+    "num": "X11",
+    "q": "下列与 RAS 活化直接相关的蛋白质或核苷酸是",
+    "options": {
+      "A": "SOS",
+      "B": "RAF",
+      "C": "GTP",
+      "D": "CTP",
+      "E": "Grb2"
+    },
+    "ans": [
+      "A",
+      "C",
+      "E"
+    ],
+    "topics": [
+      "Ras-MAPK途径",
+      "小G蛋白"
+    ],
+    "explanations": {
+      "A": "正确。SOS 是鸟苷酸交换因子（GEF），它直接作用于 Ras，促使 Ras 扔掉 GDP、换上 GTP，从而活化 Ras。",
+      "B": "错误。RAF 是 Ras 活化“之后”才去激活的下游效应激酶（MAPKKK），不参与 Ras 本身的活化过程。",
+      "C": "正确。Ras 必须结合 GTP 才能转变为活化状态（Ras-GTP）。",
+      "D": "错误。CTP（三磷酸胞苷）不参与 Ras 的活化。",
+      "E": "正确。Grb2 是衔接蛋白，它一头用 SH2 抓住磷酸化的生长因子受体，另一头用 SH3 募集 SOS 到细胞膜附近，从而直接促成 Ras 的活化。"
+    }
+  },
+  {
+    "id": "X12",
+    "type": "X",
+    "num": "X12",
+    "q": "下列属于激素作用的第二信使的分子是",
+    "options": {
+      "A": "IP₃",
+      "B": "Ca²⁺",
+      "C": "DAG",
+      "D": "PIP₂",
+      "E": "cAMP"
+    },
+    "ans": [
+      "A",
+      "B",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "第二信使"
+    ],
+    "explanations": {
+      "A": "正确。IP₃（三磷酸肌醇）是经典的第二信使，促使内质网释放钙离子。",
+      "B": "正确。Ca²⁺（钙离子）是最重要的无机离子类第二信使。",
+      "C": "原书参考答案未选此项（注：从生化教材正文看，DAG 即甘油二酯是公认的经典第二信使，而 PIP₂ 是生成 IP₃ 和 DAG 的膜磷脂底物，原书答案 ABDE 疑似将 C 误印为 D，复习时请注意区分）。",
+      "D": "按原书参考答案选 ABDE（注：严格来说 PIP₂ 是磷脂酶 C 的底物，PIP₃ 和 DAG 才是标准第二信使，此处保留原书答案以供核对）。",
+      "E": "正确。cAMP（环腺苷酸）是最早发现、最经典的第二信使。"
+    }
+  },
+  {
+    "id": "X13",
+    "type": "X",
+    "num": "X13",
+    "q": "蛋白质分子中较易发生磷酸化的氨基酸是",
+    "options": {
+      "A": "甘氨酸",
+      "B": "丝氨酸",
+      "C": "苏氨酸",
+      "D": "酪氨酸",
+      "E": "苯丙氨酸"
+    },
+    "ans": [
+      "B",
+      "C",
+      "D"
+    ],
+    "topics": [
+      "蛋白质磷酸化",
+      "蛋白激酶"
+    ],
+    "explanations": {
+      "A": "错误。甘氨酸侧链只有一个氢原子，没有可以接上磷酸基团的羟基（-OH）。",
+      "B": "正确。丝氨酸侧链含有羟基（-OH），是丝氨酸/苏氨酸蛋白激酶（如 PKA、PKC、PKG）最常见的磷酸化位点。",
+      "C": "正确。苏氨酸侧链也含有羟基（-OH），容易发生磷酸化修饰。",
+      "D": "正确。酪氨酸侧链的苯环上带有酚羟基（-OH），可被蛋白质酪氨酸激酶（PTK）磷酸化。",
+      "E": "错误。苯丙氨酸侧链只是一个苯环，没有羟基（比酪氨酸少一个 -OH），不能被磷酸化。"
+    }
+  },
+  {
+    "id": "X14",
+    "type": "X",
+    "num": "X14",
+    "q": "细胞内环核苷酸增加可直接激活的分子是",
+    "options": {
+      "A": "AC",
+      "B": "GC",
+      "C": "PKC",
+      "D": "PKG",
+      "E": "PKA"
+    },
+    "ans": [
+      "D",
+      "E"
+    ],
+    "topics": [
+      "第二信使",
+      "蛋白激酶"
+    ],
+    "explanations": {
+      "A": "错误。AC（腺苷酸环化酶）是“生产”环核苷酸 cAMP 的酶，不是被环核苷酸激活的下游靶分子。",
+      "B": "错误。GC（鸟苷酸环化酶）是“生产”环核苷酸 cGMP 的酶。",
+      "C": "错误。PKC 是由 Ca²⁺ 和甘油二酯（DAG）激活的，不依赖环核苷酸。",
+      "D": "正确。PKG（蛋白激酶 G）可被环核苷酸 cGMP 直接激活。",
+      "E": "正确。PKA（蛋白激酶 A）可被环核苷酸 cAMP 直接激活。"
+    }
+  },
+  {
+    "id": "X15",
+    "type": "X",
+    "num": "X15",
+    "q": "小分子第二信使直接相关的细胞信号转导途径包括",
+    "options": {
+      "A": "PKA 途径",
+      "B": "PKC 途径",
+      "C": "PKG 途径",
+      "D": "PTK 途径",
+      "E": "JAK-STAT 途径"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C"
+    ],
+    "topics": [
+      "第二信使",
+      "信号转导途径"
+    ],
+    "explanations": {
+      "A": "正确。PKA 途径直接依赖小分子第二信使 cAMP。",
+      "B": "正确。PKC 途径直接依赖小分子第二信使 IP₃、Ca²⁺ 和 DAG。",
+      "C": "正确。PKG 途径直接依赖小分子第二信使 cGMP。",
+      "D": "错误。PTK（蛋白质酪氨酸激酶）途径主要依靠蛋白质之间的相互作用（如 SH2 结构域结合）和蛋白质磷酸化级联来传递信号，不直接依赖经典小分子第二信使。",
+      "E": "错误。JAK-STAT 途径由细胞因子受体激活 JAK 激酶，直接磷酸化转录因子 STAT 并使其入核，不需要小分子第二信使参与。"
+    }
+  },
+  {
+    "id": "X16",
+    "type": "X",
+    "num": "X16",
+    "q": "★细胞内信息传递中，能作为第二信使的是",
+    "options": {
+      "A": "cAMP",
+      "B": "AMP",
+      "C": "DAG",
+      "D": "TPK"
+    },
+    "ans": [
+      "A",
+      "C"
+    ],
+    "topics": [
+      "第二信使"
+    ],
+    "explanations": {
+      "A": "正确。cAMP（环腺苷酸）是最经典的第二信使，激活 PKA。",
+      "B": "错误。AMP（一磷酸腺苷）是 cAMP 水解后的无活性产物，也是普通能量代谢中间物，不能作为第二信使。",
+      "C": "正确。DAG（甘油二酯）是脂溶性第二信使，与 Ca²⁺ 协同激活 PKC。",
+      "D": "错误。TPK（即 PTK，酪氨酸蛋白激酶）是一种蛋白质酶类，不是小分子第二信使。"
+    }
+  },
+  {
+    "id": "X17",
+    "type": "X",
+    "num": "X17",
+    "q": "★参与 GPCR 途径的分子有",
+    "options": {
+      "A": "G 蛋白",
+      "B": "cAMP",
+      "C": "FAD",
+      "D": "AC"
+    },
+    "ans": [
+      "A",
+      "B",
+      "D"
+    ],
+    "topics": [
+      "G蛋白偶联受体",
+      "cAMP-PKA途径"
+    ],
+    "explanations": {
+      "A": "正确。G 蛋白是 GPCR（G 蛋白偶联受体）的直接下游搭档，负责把受体信号传给效应酶。",
+      "B": "正确。cAMP 是 GPCR-Gs-AC 通路产生的经典第二信使。",
+      "C": "错误。FAD（黄素腺嘌呤二核苷酸）是氧化还原酶的辅酶（参与能量代谢中的递氢），不参与 GPCR 信号转导。",
+      "D": "正确。AC（腺苷酸环化酶）是 GPCR 途径中的关键效应酶，负责催化 ATP 生成 cAMP。"
+    }
+  },
+  {
+    "id": "X18",
+    "type": "X",
+    "num": "X18",
+    "q": "★参与 G 蛋白偶联受体介导信号转导途径的分子有",
+    "options": {
+      "A": "七次跨膜受体",
+      "B": "G 蛋白",
+      "C": "腺苷酸环化酶",
+      "D": "CMP"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C"
+    ],
+    "topics": [
+      "G蛋白偶联受体",
+      "cAMP-PKA途径"
+    ],
+    "explanations": {
+      "A": "正确。G 蛋白偶联受体（GPCR）的肽链在细胞膜上来回穿梭 7 次，因此又称七次跨膜受体。",
+      "B": "正确。三聚体 G 蛋白与七次跨膜受体偶联，是该途径的核心中转站。",
+      "C": "正确。腺苷酸环化酶（AC）是受 G 蛋白调控的下游效应酶，催化产生 cAMP。",
+      "D": "错误。CMP（一磷酸胞苷）是普通核苷酸，不参与 GPCR 信号转导途径。"
+    }
+  },
+  {
+    "id": "X19",
+    "type": "X",
+    "num": "X19",
+    "q": "★具有酪氨酸激酶活性的信号分子有",
+    "options": {
+      "A": "MAPK",
+      "B": "G 蛋白",
+      "C": "Src 蛋白激酶",
+      "D": "表皮生长因子受体"
+    },
+    "ans": [
+      "C",
+      "D"
+    ],
+    "topics": [
+      "蛋白质酪氨酸激酶",
+      "酶偶联受体"
+    ],
+    "explanations": {
+      "A": "错误。MAPK（丝裂原活化蛋白激酶，如 ERK）属于丝氨酸/苏氨酸蛋白激酶，不是酪氨酸激酶。",
+      "B": "错误。G 蛋白具有 GTP 酶活性，没有蛋白激酶活性。",
+      "C": "正确。Src 蛋白激酶是最著名的非受体型蛋白质酪氨酸激酶（nRTK）。",
+      "D": "正确。表皮生长因子受体（EGFR）是典型的受体型蛋白质酪氨酸激酶（RTK），其胞内区自带酪氨酸激酶活性。"
+    }
+  }
+];
+
+const BLANKS = [];
+
+const TERMS = [
+  {
+    "t": "受体",
+    "a": "指位于细胞膜上或细胞内能特异识别外源化学信号并与之结合的成分，其化学本质是蛋白质、糖蛋白或糖脂。它能把识别和接收的信号正确无误地放大并传递到细胞内部，进而引起生物学效应。"
+  },
+  {
+    "t": "配体",
+    "a": "指能与受体特异性结合的生物活性分子。细胞间信息物质是最常见的配体。除了体内的生物活性分子可作为受体的配体外，某些药物、维生素和毒物也可作为受体的配体。"
+  },
+  {
+    "t": "SH2 结构域",
+    "a": "是与原癌基因 src 编码的蛋白质酪氨酸激酶区同源的结构域，能识别和结合蛋白质分子中磷酸化的酪氨酸及其相邻的 3～6 个氨基酸残基所构成的模体。"
+  },
+  {
+    "t": "衔接蛋白",
+    "a": "指信号转导途径中不同信号转导分子的接头，连接上游信号转导分子和下游信号转导分子。其发挥作用的结构基础是含有蛋白质之间相互作用的结构域，功能是募集和组织信号转导复合物。"
+  },
+  {
+    "t": "G 蛋白",
+    "a": "是鸟苷酸结合蛋白的简称，存在着结合 GTP 和结合 GDP 这 2 种分子形式，因而可处于不同的构象。G 蛋白结合 GDP 时处于无活性状态。GDP 被 GTP 取代时，G 蛋白成为活化形式，能够与下游分子结合，并通过变构效应激活下游分子，使相应信号途径开放。"
+  },
+  {
+    "t": "小 G 蛋白",
+    "a": "属于小分子量的 GTP 结合蛋白，与异源三聚体 G 蛋白类似，具有 GTP 酶活性。"
+  },
+  {
+    "t": "第二信使",
+    "a": "指位于靶细胞内的具有信号转导功能的小分子化合物，包括无机离子、脂类衍生物、糖类衍生物、环核苷酸等。当细胞外化学信号与受体结合后，可引起细胞内第二信使浓度和分布的变化，第二信使作用于下游信号分子，可起到信息传递和放大作用。"
+  },
+  {
+    "t": "G 蛋白偶联受体",
+    "a": "是一类重要信号转导分子，与七次跨膜受体相结合，存在于细胞膜内侧，能与 GDP 或 GTP 结合，由 α、β 和 γ 3 亚基组成。以三聚体形式存在并与 GDP 结合者（GDP-Gαβγ）为无活性形式，当七跨膜受体接受外源信号引起 G 蛋白构象变化，导致 α 亚基与 βγ 亚基分开，并与 GTP 结合为 G 蛋白的活性形式（Gα-GTP）。活化型 G 蛋白通过调节下游靶分子的活性而参与信号转导。"
+  },
+  {
+    "t": "单次跨膜受体",
+    "a": "又称单跨膜受体，属于糖蛋白，只有 1 个跨膜区段，与细胞增殖、分化、分裂及癌变相关。主要有蛋白质酪氨酸激酶型受体、蛋白质丝氨酸/苏氨酸激酶型受体、非酶类受体等。"
+  },
+  {
+    "t": "钙调蛋白",
+    "a": "是细胞内 Ca²⁺ 的受体，每分子 CaM 可结合 4 个 Ca²⁺，结合后被激活，可作用于钙调蛋白依赖性激酶。"
+  },
+  {
+    "t": "细胞信号转导",
+    "a": "指细胞针对外源信息所发生的细胞内生物化学变化及效应的全过程。其基本过程包括：特定的细胞释放信息物质 → 信息物质经扩散或血循环到达靶细胞 → 与靶细胞的受体特异性结合 → 受体对信息进行转换并启动细胞内信使系统 → 靶细胞产生生物学效应。"
+  }
+];
+
+const ESSAYS = [
+  {
+    "q": "简述细胞信号转导的基本过程。",
+    "a": "细胞信号转导的基本过程：①特定的细胞释放信息物质；②信息物质经扩散或血循环到达靶细胞；③信息物质与靶细胞的受体专一性结合；④受体对信号进行转换并启动靶细胞内信号传递系统；⑤靶细胞内的序贯分子变化产生应答反应而改变细胞行为。"
+  },
+  {
+    "q": "受体的作用是什么？其与配体相互作用的特点有哪些？",
+    "a": "受体有两个方面的作用：一是识别外源信号分子并与之结合；二是转换配体信号，使之成为细胞内分子可识别的信号，并传递至其他分子引起细胞应答。\n受体与配体的相互作用有以下特点：\n①高度专一性：受体选择性地与特定配体结合，这种选择性是由分子的空间构象所决定的。\n②高亲和力：受体与信号分子的亲和力一般高于酶与底物、抗原与抗体相互作用的亲和力，这就保证了很低浓度的信号分子即可充分起到调控作用。\n③可饱和性：一个靶细胞的受体数目是有限的。\n④可逆性：受体与配体以非共价键结合，当生物效应发生后，配体即与受体解离。"
+  },
+  {
+    "q": "细胞信号转导的共同规律和特征是什么？",
+    "a": "细胞信号转导的共同规律和特征：\n①对于外源信息的反应信号的发生和终止十分迅速，既可以迅速满足功能调整的需要，已经产生的信号又可及时终止以便细胞恢复常态。\n②信号转导过程是多级酶反应，因而具有级联放大效应，以保证细胞反应的敏感性。\n③细胞信号转导系统具有一定的通用性，亦称为信号的会聚，指的是不同信号产生相同或者类似生物学效应的现象。一些信号转导分子和信号转导途径常常为不同的受体共用，而不是每一个受体都有自己完全专用的分子和途径，使得细胞内有限的信号转导分子即可以满足多种受体信号转导的需求。\n④不同信号转导途径之间存在广泛的信号交联互动，导致信号的发散，即一种信号可以产生多种不同生物学效应的现象。信号发散的原因是一种信号往往可以激活多条信号转导途径。这是细胞内信号途径网络的体现和必然结果。"
+  },
+  {
+    "q": "列举膜受体的分类及其介导的细胞信号转导的方式。",
+    "a": "膜受体可以分为 3 大类，即离子通道受体、G 蛋白偶联受体（GPCR）和酶偶联受体。\n1. 离子通道型受体：是一类自身为离子通道的受体，通道的开放或关闭直接受化学配体（主要的配体为神经递质）的控制。乙酰胆碱结合受体并改变其构象，从而控制离子通道的开放。离子通道受体信号转导的作用是改变细胞膜电位，引起的细胞应答主要是去极化与超极化。\n2. G 蛋白偶联受体（GPCR）：在结构上均为单体蛋白，氨基端位于细胞膜外表面，羧基端在胞膜内侧，完整的肽链反复跨膜 7 次，因此又称为七次跨膜受体。由于肽链反复跨膜，在膜外侧和膜内侧形成了几个环状结构，它们分别负责接受外源信号的刺激和细胞内的信号传递，其细胞质部分可以与三聚体 G 蛋白相互作用。此类受体通过 G 蛋白向下游传递信号，信号转导过程主要包括：①配体结合并激活受体；②G 蛋白激活/失活循环；③G 蛋白激活下游效应分子；④第二信使的产生或分布变化；⑤第二信使激活蛋白质激酶；⑥蛋白质激酶激活效应蛋白质。\n3. 酶偶联受体：所结合的配体主要是生长因子、细胞因子等蛋白质分子。信号转导过程：①胞外信号分子与受体结合；②第一个蛋白质激酶被激活，这一步反应是“蛋白质激酶偶联受体”名称的由来，其中“偶联”有两种形式（有的受体本身具有蛋白质激酶活性，即激活受体胞内结构域的蛋白质激酶活性；有的则偶联胞内非受体型激酶）；③下游信号分子的序贯激活，通过蛋白质-蛋白质相互作用或蛋白质激酶的磷酸化修饰作用，有序地激活下游信号转导分子，完成信号传递。蛋白质激酶通过磷酸化修饰激活代谢途径中的关键酶、转录调节中的反式作用因子等，影响代谢途径、基因表达、细胞运动、细胞增殖等细胞行为。"
+  },
+  {
+    "q": "简述 G 蛋白偶联受体介导的 cAMP-PKA 途径的基本过程。",
+    "a": "cAMP-PKA 信号途径的基本过程：配体与 G 蛋白偶联受体结合后导致受体构象改变，受体与 G 蛋白结合形成复合体，G 蛋白的 α 亚基构象改变，结合 GTP 活化。α 亚基解离，活化腺苷酸环化酶（AC），AC 可利用 ATP 生成 cAMP。cAMP 与依赖 cAMP 的蛋白激酶（PKA）的调节亚基结合，使其调节亚基和催化亚基分离，活化催化亚基。催化亚基将代谢途径中的一些靶蛋白中的丝氨酸或苏氨酸残基磷酸化，将其激活或钝化。被磷酸化的靶蛋白往往是调节酶或重要功能蛋白，因而可以介导细胞外信号，调节细胞反应。"
+  },
+  {
+    "q": "简述 G 蛋白偶联受体介导的 PLC-IP₃/DAG-PKC 途径的基本过程。",
+    "a": "PLC-IP₃/DAG-PKC 信号途径的基本过程：配体作用于特定的 G 蛋白（Gq）激活 PLC，PLC 则水解膜组分——磷脂酰肌醇 4,5-二磷酸（PIP₂）而生成 DAG 和 IP₃。IP₃ 使细胞质内的 Ca²⁺ 浓度升高，而 Ca²⁺ 能与细胞质内的蛋白激酶 C（protein kinase C，PKC）结合并聚集至质膜并被激活。DAG 生成后在磷脂酰丝氨酸和 Ca²⁺ 的配合下激活 PKC。PKC 被激活后可引起一系列靶蛋白的丝氨酸残基和（或）苏氨酸残基发生磷酸化反应，或通过调节基因表达启动一系列生理、生化反应。"
+  },
+  {
+    "q": "简述核受体介导的信号转导途径的基本过程。",
+    "a": "核受体介导的信号途径的基本过程：有些脂溶性小分子可以透过细胞膜，进入细胞内与核受体结合，直接调节特异基因转录。\n①Ⅰ型受体的配体为固醇类激素。与配体结合前位于细胞质内，与热休克蛋白结合，处于静止状态。当相应激素进入细胞内与其受体结合后即可使其激活，从而进入细胞核内，与特定的 DNA 特异应答元件结合，调控下游靶基因的表达。\n②Ⅱ型受体的配体有甲状腺素、维生素 D 及维 A 酸。与配体结合前，在核内结合于 DNA 上相应的应答元件，使转录处于阻抑状态。一旦甲状腺素等相应的配体与其受体结合，则使与特异元件结合的受体活化，解除转录抑制而促进相应基因的表达。"
+  },
+  {
+    "q": "简述 EGF 介导的 ras-MAPK 途径的基本过程。",
+    "a": "EGF 受体（EGFR）是一典型的 RTK，分子质量约 170 kDa。该受体的信号转导过程如下所示：\n①受体形成二聚体改变构象，PTK 活性增强，通过自我磷酸化作用将受体胞内区数个酪氨酸残基磷酸化。\n②酪氨酸磷酸化的 EGFR 产生了可被 SH2 结构域所识别和结合的位点，含有 1 个 SH2 结构域和 2 个 SH3 结构域的生长因子结合蛋白（growth factor binding protein，GRB2）作为衔接分子结合到酪氨酸磷酸化的受体上。\n③GRB2 通过募集 SOS 而激活 RAS（低分子量 G 蛋白）。SOS 含有可以被 GRB2 的 SH3 识别和结合的模体结构，结合到 GRB2 后被活化。SOS 是 RAS 的正调节因子，促进 RAS 的 GDP 释放和 GTP 结合。\n④活化的 RAS（Ras-GTP）引起 MAPK 级联活化。活化的 RAS 作用于其下游分子 RAF，使之活化。RAF 是 MAPK 磷酸化级联反应的第一个分子（属于 MAPKKK），作用于 MEK（属于 MAPKK），磷酸化的 MEK 再作用于 ERK1（属于 MAPK），至此完成了 MAPK 的三级磷酸化及激活过程。\n⑤转录因子磷酸化。活化的 ERK 转位至细胞核。一些转录调控因子是 ERK 的底物，在其作用下发生磷酸化，进而影响靶基因表达水平，调节细胞对外来信号产生生物学应答。"
+  },
+  {
+    "q": "列举第二信使分子的种类及其主要特点。",
+    "a": "第二信使分子的种类主要包括环腺苷酸（cAMP）、环鸟苷酸（cGMP）、甘油二酯（DAG）、三磷酸肌醇（IP₃）、磷脂酰肌醇-3,4,5-三磷酸（PIP₃）、Ca²⁺、NO 等。\n第二信使分子的主要特点包括如下几点：\n①为细胞内具有信号转导功能的小分子化合物。\n②在完整细胞中，该分子的浓度或分布在外源信号的作用下发生迅速改变。\n③该分子类似物可模拟外源信号的作用。\n④阻断该分子的变化可阻断细胞对外源信号的反应。\n⑤该分子在细胞内有确定的靶分子。\n⑥其可作为别位效应剂作用于靶分子。\n⑦其不应位于能量代谢途径的中心。\n⑧其在信号转导过程中的主要变化是浓度的变化。"
+  },
+  {
+    "q": "细胞信号转导异常通常发生在哪些层次上？",
+    "a": "信号转导异常可发生在 2 个层次上，即受体功能异常和细胞内信号转导分子的功能异常。\n①受体异常激活和失能：在正常情况下，受体只有在结合外源信号分子后才能激活，并向细胞内传递信号，但基因突变可导致异常受体的产生，不依赖外源信号的存在而激活细胞内的信号途径；同时受体分子数量、结构或调节功能发生异常变化时，可导致受体异常失能，不能正常传递信号。\n②信号转导分子的异常激活和失活：细胞内信号转导分子可因各种原因而发生功能的改变。如果其功能异常激活，可持续向下游传递信号，而不依赖外源信号及上游信号转导分子的激活。如果信号转导分子失活，则导致信号传递的中断，使细胞失去对外源信号的反应性。"
+  },
+  {
+    "q": "【分析论述题】结合物质代谢的调节原理、cAMP-PKA 信号转导途径和真核基因表达调控知识，以胰高血糖素或肾上腺素为例，阐述其对糖原分解或脂肪动员的调节机制。",
+    "a": "①人作为高等动物，其代谢调节主要通过细胞水平、激素水平和整体水平对机体代谢进行精细的调节。三级水平代谢调节中，激素和整体水平的代谢调节是通过细胞水平实现的，因此细胞水平代谢调节是基础，细胞水平的代谢调节主要通过调节关键酶的活性而实现。\n②cAMP-PKA 信号转导途径：激素 → 受体 → G 蛋白 → AC → cAMP → PKA → 磷酸化修饰关键酶蛋白和转录因子（注：反式作用因子激活后和靶基因启动子区域的顺式作用元件相互作用从而调节基因表达）→ 关键酶的活性变化和表达水平改变（即酶水平调节的快速调节和慢速调节）→ 代谢应答。\n③胰高血糖素或肾上腺素通过 cAMP-PKA 信号转导途径对代谢的调节：\na. 使磷酸化酶激酶磷酸化而活化 → 使糖原分解关键酶——糖原磷酸化酶 b 磷酸化为有活性的糖原磷酸化酶 a → 促进糖原分解；\nb. 使脂肪动员关键酶——HSL（激素敏感性甘油三酯脂肪酶）磷酸化而活化，加强脂肪动员。"
+  }
+];
+
+const ERR_TAG_OPTIONS = ["概念混淆", "审题失误", "漏选", "记忆模糊", "口径差异"];
+
+// =========================================================================
+// 2. 容错本地持久化与多轮次状态
+// =========================================================================
+function makeRound(id, name, poolIds) {
+  return {
+    id, name,
+    createdAt: Date.now(),
+    updatedAt: Date.now(),
+    poolIds: poolIds || QUESTIONS.map(q => q.id),
+    drafts: {},     // { qId: ["A"] }
+    elims: {},      // { qId: ["C"] }
+    results: {}     // { qId: { sel, status: 'ok'|'miss'|'err', ts } }
+  };
+}
+
+function emptyState() {
+  const r1 = makeRound("r1", "第 1 轮");
+  return {
+    version: 1,
+    theme: "light",
+    updatedAt: 0,
+    activeRoundId: r1.id,
+    rounds: [r1],
+    stars: [],
+    notes: {},        // { qId: "note text" }
+    errTags: {},      // { qId: ["概念混淆"] }
+    ansOverrides: {}  // { qId: ["B"] }
+  };
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return emptyState();
+    const p = JSON.parse(raw);
+    if (!p || !Array.isArray(p.rounds) || p.rounds.length === 0) return emptyState();
+    p.stars = Array.isArray(p.stars) ? p.stars : [];
+    p.notes = p.notes || {};
+    p.errTags = p.errTags || {};
+    p.ansOverrides = p.ansOverrides || {};
+    p.theme = p.theme === "dark" ? "dark" : "light";
+    p.rounds.forEach(r => {
+      r.drafts = r.drafts || {};
+      r.elims = r.elims || {};
+      r.results = r.results || {};
+      if (!Array.isArray(r.poolIds) || r.poolIds.length === 0) r.poolIds = QUESTIONS.map(q => q.id);
+    });
+    return p;
+  } catch (e) {
+    return emptyState();
+  }
+}
+
+function saveLocal() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {}
+}
+
+let state = loadState();
+let studyMode = "quiz";   // 'quiz' | 'review' | 'focus' | 'terms' | 'essay'
+let viewMode = "list";    // 'list' | 'single'
+let gridFilter = "all";
+let topicFilter = null;
+let focusQId = QUESTIONS[0].id;
+let editTargetQId = null;
+
+document.documentElement.setAttribute("data-theme", state.theme);
+
+function getRound() {
+  let r = state.rounds.find(x => x.id === state.activeRoundId);
+  if (!r) { r = state.rounds[0]; state.activeRoundId = r.id; }
+  return r;
+}
+
+function getAns(q) {
+  return (state.ansOverrides && state.ansOverrides[q.id]) ? state.ansOverrides[q.id] : q.ans;
+}
+
+function gradeQuestion(q, selected) {
+  const ans = getAns(q);
+  const selSet = new Set(selected || []);
+  const ansSet = new Set(ans);
+  if (q.type === "A") {
+    return (selSet.size === 1 && ansSet.has([...selSet][0])) ? "ok" : "err";
+  }
+  // X type strict grading: ok / miss / err
+  if (selSet.size === 0) return "err";
+  let hasWrong = false;
+  for (const k of selSet) if (!ansSet.has(k)) hasWrong = true;
+  if (hasWrong) return "err";
+  if (selSet.size === ansSet.size) return "ok";
+  return "miss";
+}
+
+function regradeAll() {
+  state.rounds.forEach(r => {
+    for (const [qid, res] of Object.entries(r.results || {})) {
+      const q = QUESTIONS.find(x => x.id === qid);
+      if (q) res.status = gradeQuestion(q, res.sel);
+    }
+  });
+}
+
+function getHistoryStats(qid) {
+  const seq = [];
+  let wrongCnt = 0;
+  let consecOk = 0;
+  state.rounds.forEach((r, idx) => {
+    const res = r.results[qid];
+    if (res) {
+      const label = res.status === "ok" ? "全对" : (res.status === "miss" ? "漏选" : "错选");
+      seq.push(`R${idx+1}${label}`);
+      if (res.status !== "ok") { wrongCnt++; consecOk = 0; }
+      else consecOk++;
+    }
+  });
+  return { seq, wrongCnt, consecOk };
+}
+
+function getVisibleQuestions() {
+  const r = getRound();
+  let list = QUESTIONS.filter(q => r.poolIds.includes(q.id));
+  if (studyMode === "focus") {
+    list = QUESTIONS.filter(q => {
+      const h = getHistoryStats(q.id);
+      return state.stars.includes(q.id) || h.wrongCnt > 0;
+    });
+  } else if (studyMode === "review") {
+    list = QUESTIONS;
+  }
+  if (topicFilter) {
+    list = list.filter(q => q.topics.includes(topicFilter));
+  }
+  return list;
+}
+
+// =========================================================================
+// 3. 同步状态与后台非阻塞云端连接（4秒超时，失败静默降级纯本地）
+// =========================================================================
+let fb = { ready: false, user: null, auth: null, db: null, fns: null };
+let syncTimer = null;
+
+function setSyncPill(kind, txt) {
+  const el = document.getElementById("syncPill");
+  el.className = "sync-pill" + (kind ? " " + kind : "");
+  el.textContent = txt;
+}
+
+function touchState() {
+  state.updatedAt = Date.now();
+  saveLocal();
+  if (fb.user && fb.db) {
+    setSyncPill("syncing", "🔄 同步中...");
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(() => pushCloud(), 700);
+  } else {
+    setSyncPill("", "📱 已暂存本地");
+  }
+}
+
+function totalAnsweredCount(st) {
+  return (st.rounds || []).reduce((s, r) => s + Object.keys(r.results || {}).length, 0);
+}
+
+function mergeStates(local, remote) {
+  const lc = totalAnsweredCount(local), rc = totalAnsweredCount(remote);
+  if (rc === 0 && lc > 0) return { merged: local, needPush: true };
+  if (lc === 0 && rc > 0) return { merged: remote, needPush: false };
+  const rMap = new Map();
+  (remote.rounds || []).forEach(r => rMap.set(r.id, JSON.parse(JSON.stringify(r))));
+  let needPush = false;
+  (local.rounds || []).forEach(lr => {
+    if (!rMap.has(lr.id)) {
+      rMap.set(lr.id, JSON.parse(JSON.stringify(lr)));
+      needPush = true;
+    } else {
+      const mr = rMap.get(lr.id);
+      mr.results = mr.results || {};
+      mr.drafts = mr.drafts || {};
+      mr.elims = mr.elims || {};
+      for (const [k, v] of Object.entries(lr.results || {})) {
+        if (!mr.results[k] || (v.ts || 0) > (mr.results[k].ts || 0)) {
+          mr.results[k] = v; needPush = true;
+        }
+      }
+      for (const [k, v] of Object.entries(lr.elims || {})) {
+        if (!mr.elims[k]) { mr.elims[k] = v; needPush = true; }
+      }
+    }
+  });
+  const stars = Array.from(new Set([...(remote.stars || []), ...(local.stars || [])]));
+  if (stars.length !== (remote.stars || []).length) needPush = true;
+  const notes = Object.assign({}, remote.notes || {}, local.notes || {});
+  const errTags = Object.assign({}, remote.errTags || {}, local.errTags || {});
+  const ansOverrides = Object.assign({}, remote.ansOverrides || {}, local.ansOverrides || {});
+  const rounds = Array.from(rMap.values()).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+  const useLocal = (local.updatedAt || 0) >= (remote.updatedAt || 0);
+  return {
+    merged: {
+      version: 1,
+      theme: local.theme,
+      updatedAt: Math.max(local.updatedAt || 0, remote.updatedAt || 0),
+      activeRoundId: useLocal ? local.activeRoundId : (remote.activeRoundId || rounds[0].id),
+      rounds, stars, notes, errTags, ansOverrides
+    },
+    needPush
+  };
+}
+
+async function pullCloud() {
+  if (!fb.user || !fb.db) return;
+  setSyncPill("syncing", "🔄 同步中...");
+  try {
+    const ref = fb.fns.doc(fb.db, "artifacts", APP_ID, "users", fb.user.uid, "progress", "state");
+    const snap = await Promise.race([
+      fb.fns.getDoc(ref),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 4000))
+    ]);
+    if (snap && snap.exists()) {
+      const remote = snap.data().payload;
+      if (remote) {
+        const { merged, needPush } = mergeStates(state, remote);
+        state = merged;
+        saveLocal();
+        renderAll();
+        if (needPush) await pushCloud();
+        else setSyncPill("ok", "☁️ 云端已保存");
+      }
+    } else {
+      await pushCloud();
+    }
+  } catch (e) {
+    setSyncPill("err", "⚠️ 同步失败·重试");
+  }
+}
+
+async function pushCloud() {
+  if (!fb.user || !fb.db) return;
+  try {
+    const ref = fb.fns.doc(fb.db, "artifacts", APP_ID, "users", fb.user.uid, "progress", "state");
+    await Promise.race([
+      fb.fns.setDoc(ref, {
+        payload: state,
+        totalAnswered: totalAnsweredCount(state),
+        updatedAt: fb.fns.serverTimestamp()
+      }, { merge: true }),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 4000))
+    ]);
+    setSyncPill("ok", "☁️ 云端已保存");
+  } catch (e) {
+    setSyncPill("err", "⚠️ 同步失败·重试");
+  }
+}
+
+async function initFirebaseBackground() {
+  try {
+    const loadWithTimeout = (url) => Promise.race([
+      import(url),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("cdn timeout")), 4000))
+    ]);
+    const [appMod, authMod, fsMod] = await Promise.all([
+      loadWithTimeout("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"),
+      loadWithTimeout("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js"),
+      loadWithTimeout("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js")
+    ]);
+    const app = appMod.initializeApp(FIREBASE_CONFIG);
+    fb.auth = authMod.getAuth(app);
+    fb.db = fsMod.getFirestore(app);
+    fb.fns = {
+      signInWithEmailAndPassword: authMod.signInWithEmailAndPassword,
+      createUserWithEmailAndPassword: authMod.createUserWithEmailAndPassword,
+      sendPasswordResetEmail: authMod.sendPasswordResetEmail,
+      signOut: authMod.signOut,
+      onAuthStateChanged: authMod.onAuthStateChanged,
+      doc: fsMod.doc,
+      getDoc: fsMod.getDoc,
+      setDoc: fsMod.setDoc,
+      serverTimestamp: fsMod.serverTimestamp
+    };
+    fb.ready = true;
+    fb.fns.onAuthStateChanged(fb.auth, async (u) => {
+      fb.user = u;
+      document.getElementById("btnAuth").textContent = u ? "已登录云端" : "云端登录";
+      if (u) await pullCloud();
+      else setSyncPill("", "📱 已暂存本地");
+    });
+  } catch (e) {
+    // Offline or blocked CDN: silently remain in pure localStorage mode
+    fb.ready = false;
+    setSyncPill("", "📱 已暂存本地");
+  }
+}
+
+// =========================================================================
+// 4. 渲染逻辑（首屏同步快渲染，零阻塞）
+// =========================================================================
+function escapeHtml(s) {
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+
+function renderTopStats() {
+  const r = getRound();
+  const total = r.poolIds.length;
+  const doneIds = r.poolIds.filter(id => r.results[id]);
+  const okCnt = doneIds.filter(id => r.results[id].status === "ok").length;
+  const missCnt = doneIds.filter(id => r.results[id].status === "miss").length;
+  const errCnt = doneIds.filter(id => r.results[id].status === "err").length;
+  const pct = total ? Math.round((doneIds.length / total) * 100) : 0;
+
+  document.getElementById("roundBadge").textContent = `${r.name} · ${doneIds.length}/${total}`;
+  document.getElementById("progFill").style.width = pct + "%";
+  document.getElementById("stDone").textContent = `${doneIds.length}/${total}`;
+  document.getElementById("stAcc").textContent = doneIds.length ? Math.round((okCnt / doneIds.length) * 100) + "%" : "-";
+  document.getElementById("stMiss").textContent = String(missCnt);
+  document.getElementById("stErr").textContent = String(errCnt);
+
+  // Rounds bar
+  const rb = document.getElementById("roundsBar");
+  rb.innerHTML = "";
+  state.rounds.forEach(rd => {
+    const d = rd.poolIds.filter(id => rd.results[id]);
+    const ok = d.filter(id => rd.results[id].status === "ok").length;
+    const acc = d.length ? Math.round((ok / d.length) * 100) + "%" : "未做";
+    const chip = document.createElement("button");
+    chip.className = "round-chip" + (rd.id === r.id ? " active" : "");
+    chip.textContent = `${rd.name} (${d.length}/${rd.poolIds.length} · ${acc})`;
+    chip.onclick = () => {
+      state.activeRoundId = rd.id;
+      touchState(); renderAll();
+    };
+    rb.appendChild(chip);
+  });
+
+  // Nav grid
+  const gn = document.getElementById("gridNav");
+  gn.innerHTML = "";
+  const poolQs = QUESTIONS.filter(q => r.poolIds.includes(q.id));
+  const filtered = poolQs.filter(q => {
+    const res = r.results[q.id];
+    if (gridFilter === "A") return q.type === "A";
+    if (gridFilter === "X") return q.type === "X";
+    if (gridFilter === "unanswered") return !res;
+    if (gridFilter === "wrong") return res && res.status !== "ok";
+    if (gridFilter === "star") return state.stars.includes(q.id);
+    return true;
+  });
+  filtered.forEach(q => {
+    const cell = document.createElement("button");
+    cell.className = "cell";
+    const res = r.results[q.id];
+    if (res) cell.classList.add(res.status);
+    if (state.stars.includes(q.id)) cell.classList.add("star");
+    if (q.id === focusQId) cell.classList.add("cur");
+    cell.textContent = q.id;
+    cell.onclick = () => {
+      focusQId = q.id;
+      if (studyMode === "terms" || studyMode === "essay" || studyMode === "blanks") setMode("quiz");
+      renderAll();
+      setTimeout(() => {
+        const el = document.getElementById("qc_" + q.id);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 30);
+    };
+    gn.appendChild(cell);
+  });
+
+  // Topic stats
+  const tMap = {};
+  QUESTIONS.forEach(q => {
+    const h = getHistoryStats(q.id);
+    q.topics.forEach(t => {
+      if (!tMap[t]) tMap[t] = { total: 0, attempts: 0, errors: 0 };
+      tMap[t].total++;
+      state.rounds.forEach(rd => {
+        const rs = rd.results[q.id];
+        if (rs) {
+          tMap[t].attempts++;
+          if (rs.status !== "ok") tMap[t].errors++;
+        }
+      });
+    });
+  });
+  const ts = document.getElementById("topicStats");
+  ts.innerHTML = "";
+  Object.entries(tMap)
+    .sort((a, b) => b[1].errors - a[1].errors)
+    .forEach(([t, v]) => {
+      const row = document.createElement("div");
+      row.className = "topic-row";
+      const acc = v.attempts ? Math.round(((v.attempts - v.errors) / v.attempts) * 100) + "%" : "未测";
+      row.innerHTML = `<span><strong>${escapeHtml(t)}</strong> (${v.total}题)</span><span class="muted">错${v.errors} · ${acc}</span>`;
+      row.onclick = () => {
+        topicFilter = (topicFilter === t) ? null : t;
+        renderAll();
+      };
+      ts.appendChild(row);
+    });
+
+  // Filter banner
+  const fbEl = document.getElementById("filterBanner");
+  if (topicFilter) {
+    fbEl.classList.remove("hidden");
+    document.getElementById("filterBannerText").textContent = `当前筛选考点：${topicFilter}`;
+  } else {
+    fbEl.classList.add("hidden");
+  }
+}
+
+function buildQuestionCard(q) {
+  const r = getRound();
+  const res = r.results[q.id];
+  const ans = getAns(q);
+  const isReview = (studyMode === "review");
+  const showExp = !!res || isReview;
+  const sel = res ? res.sel : (r.drafts[q.id] || []);
+  const elims = r.elims[q.id] || [];
+  const isStar = state.stars.includes(q.id);
+  const hist = getHistoryStats(q.id);
+  const isOverride = !!state.ansOverrides[q.id];
+
+  const card = document.createElement("article");
+  card.className = "card q-card";
+  card.id = "qc_" + q.id;
+  if (q.id === focusQId) card.style.borderColor = "var(--primary)";
+
+  let statusBadge = "";
+  if (res) {
+    if (res.status === "ok") statusBadge = `<span class="badge b-ok">全对</span>`;
+    else if (res.status === "miss") statusBadge = `<span class="badge b-miss">漏选</span>`;
+    else if (res.giveup) statusBadge = `<span class="badge b-err">不会/未答</span>`;
+    else statusBadge = `<span class="badge b-err">错选</span>`;
+  }
+  let histBadge = "";
+  if (hist.consecOk >= 2) histBadge = `<span class="badge b-ok">连对${hist.consecOk}次已掌握</span>`;
+  else if (hist.seq.length) histBadge = `<span class="badge">${hist.seq.join(" → ")}</span>`;
+  if (hist.wrongCnt >= 2) histBadge += `<span class="badge b-err">累计错${hist.wrongCnt}次</span>`;
+
+  const topicHtml = q.topics.map(t => `<span class="badge b-topic" data-topic="${escapeHtml(t)}">#${escapeHtml(t)}</span>`).join("");
+
+  let optsHtml = "";
+  ["A","B","C","D","E"].forEach(k => {
+    if (!q.options[k]) return;
+    const isSel = sel.includes(k);
+    const isAns = ans.includes(k);
+    const isElim = elims.includes(k);
+    let cls = "opt-btn";
+    if (showExp) {
+      if (isAns && (isSel || isReview)) cls += " c-ok";
+      else if (isAns && !isSel) cls += " c-miss";
+      else if (!isAns && isSel) cls += " c-err";
+    } else {
+      if (isSel) cls += " sel";
+    }
+    if (isElim && !showExp) cls += " elim";
+    optsHtml += `
+      <div class="opt-row">
+        <button class="${cls}" data-opt="${k}" ${showExp && !isReview ? "disabled" : ""}>
+          <span class="opt-k">${k}</span>
+          <span class="opt-txt">${escapeHtml(q.options[k])}</span>
+        </button>
+        ${!showExp ? `<button class="elim-btn ${isElim ? "on" : ""}" data-elim="${k}" title="排除选项 (Shift+${k})">✕</button>` : ""}
+      </div>
+    `;
+  });
+
+  let expHtml = "";
+  if (showExp) {
+    const sumCls = res ? res.status : "";
+    const sumTxt = res
+      ? (res.status === "ok" ? "✓ 全对" : (res.status === "miss" ? "△ 漏选（未选全正确答案）" : (res.giveup ? "✗ 不会/直接看答案（已记入错题与重点）" : "✗ 错选（含多选或错项）")))
+      : "背题复盘模式";
+    const cards = ["A","B","C","D","E"].filter(k => q.options[k]).map(k => {
+      const isAns = ans.includes(k);
+      const isSel = sel.includes(k);
+      let badge = "";
+      let cardCls = "exp-card";
+      if (res) {
+        if (isAns && isSel) { badge = `<span class="tag-mini b-ok">已选且正确</span>`; cardCls += " is-ok"; }
+        else if (isAns && !isSel) { badge = `<span class="tag-mini b-miss">你漏选了</span>`; cardCls += " is-miss"; }
+        else if (!isAns && isSel) { badge = `<span class="tag-mini b-err">你误选了</span>`; cardCls += " is-err"; }
+        else { badge = `<span class="tag-mini badge">未选且非答案</span>`; }
+      } else {
+        if (isAns) { badge = `<span class="tag-mini b-ok">标准答案</span>`; cardCls += " is-ok"; }
+      }
+      return `
+        <div class="${cardCls}">
+          <div class="exp-card-head">
+            <span>${k}.</span>
+            ${badge}
+          </div>
+          <div>${escapeHtml(q.explanations[k] || "暂无解析")}</div>
+        </div>
+      `;
+    }).join("");
+
+    const vNote = q.verifyNote ? `<div class="note-box">${escapeHtml(q.verifyNote)}</div>` : "";
+    const tNote = q.textbookNote ? `<div class="tb-box">📘 教材口径提示：${escapeHtml(q.textbookNote)}</div>` : "";
+
+    const curTags = state.errTags[q.id] || [];
+    const tagsHtml = ERR_TAG_OPTIONS.map(tg => `<button class="err-tag ${curTags.includes(tg) ? "on" : ""}" data-etag="${tg}">${tg}</button>`).join("");
+    const noteVal = state.notes[q.id] || "";
+
+    expHtml = `
+      <div class="exp-wrap">
+        <div class="exp-summary ${sumCls}">
+          <span>${sumTxt}</span>
+          <span>标答：<strong>${ans.join("、")}</strong>${isOverride ? "（已手动修改）" : ""} ${res ? `｜ 你的选择：${sel.join("、") || "未选"}` : ""}</span>
+        </div>
+        ${vNote}${tNote}
+        <div class="exp-list">${cards}</div>
+        <div class="meta-editor">
+          <div class="err-tags"><span class="muted">错因标签：</span>${tagsHtml}</div>
+          <textarea data-note="${q.id}" placeholder="跨轮次个人笔记（自动保存）...">${escapeHtml(noteVal)}</textarea>
+        </div>
+      </div>
+    `;
+  }
+
+  card.innerHTML = `
+    <div class="q-head">
+      <div class="badges">
+        <span class="badge">${q.id}</span>
+        <span class="badge ${q.subType === "B" ? "b-b" : (q.subType === "TF" ? "b-tf" : (q.type === "A" ? "b-a" : "b-x"))}">${q.subType === "B" ? "B型单选" : (q.subType === "TF" ? "判断题" : (q.type === "A" ? "A型单选" : "X型多选"))}</span>
+        ${statusBadge}
+        ${histBadge}
+        ${topicHtml}
+      </div>
+      <div class="row-wrap">
+        <button class="btn" data-edit-ans="${q.id}" title="手动修改本题标答">改标答</button>
+        <button class="btn ${isStar ? "b-star" : ""}" data-star="${q.id}" title="收藏为重点 (F)">${isStar ? "★ 重点" : "☆ 重点"}</button>
+      </div>
+    </div>
+    <div class="q-stem">${q.num}. ${escapeHtml(q.q)}</div>
+    <div class="opts">${optsHtml}</div>
+    ${!showExp ? `
+      <div class="q-foot">
+        <span class="muted">已选：<strong>${sel.length ? [...sel].sort().join("、") : "未选"}</strong></span>
+        <div class="row-wrap">
+          ${studyMode === "quiz" ? `<button class="btn" data-giveup="${q.id}" title="不会做，直接记为错题并查看答案与解析">不会/看答案</button>` : ""}
+          <button class="btn btn-p" data-submit="${q.id}" ${sel.length === 0 ? "disabled" : ""}>提交本题</button>
+        </div>
+      </div>
+    ` : (res ? `
+      <div class="q-foot" style="justify-content:flex-end;">
+        <button class="btn" data-redo="${q.id}">重做本题（本轮）</button>
+      </div>
+    ` : "")}
+    ${expHtml}
+  `;
+
+  // Bind events
+  card.addEventListener("click", () => { focusQId = q.id; });
+  card.querySelectorAll("[data-topic]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const t = b.dataset.topic;
+      topicFilter = (topicFilter === t) ? null : t;
+      renderAll();
+    };
+  });
+  card.querySelectorAll("[data-opt]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      if (res || isReview) return;
+      const k = b.dataset.opt;
+      r.drafts[q.id] = r.drafts[q.id] || [];
+      if (q.type === "A") {
+        r.drafts[q.id] = [k];
+      } else {
+        const s = new Set(r.drafts[q.id]);
+        if (s.has(k)) s.delete(k); else s.add(k);
+        r.drafts[q.id] = Array.from(s).sort();
+      }
+      touchState(); renderAll();
+    };
+  });
+  card.querySelectorAll("[data-elim]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const k = b.dataset.elim;
+      const s = new Set(r.elims[q.id] || []);
+      if (s.has(k)) s.delete(k); else s.add(k);
+      r.elims[q.id] = Array.from(s);
+      touchState(); renderAll();
+    };
+  });
+  const giveupBtn = card.querySelector("[data-giveup]");
+  if (giveupBtn) giveupBtn.onclick = (e) => {
+    e.stopPropagation();
+    giveUpQuestion(q.id);
+  };
+  const subBtn = card.querySelector("[data-submit]");
+  if (subBtn) subBtn.onclick = (e) => {
+    e.stopPropagation();
+    submitQuestion(q.id);
+  };
+  const redoBtn = card.querySelector("[data-redo]");
+  if (redoBtn) redoBtn.onclick = (e) => {
+    e.stopPropagation();
+    delete r.results[q.id];
+    touchState(); renderAll();
+  };
+  card.querySelector("[data-star]").onclick = (e) => {
+    e.stopPropagation();
+    const idx = state.stars.indexOf(q.id);
+    if (idx >= 0) state.stars.splice(idx, 1); else state.stars.push(q.id);
+    touchState(); renderAll();
+  };
+  card.querySelector("[data-edit-ans]").onclick = (e) => {
+    e.stopPropagation();
+    openEditAnsModal(q);
+  };
+  card.querySelectorAll("[data-etag]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const tg = b.dataset.etag;
+      const s = new Set(state.errTags[q.id] || []);
+      if (s.has(tg)) s.delete(tg); else s.add(tg);
+      state.errTags[q.id] = Array.from(s);
+      touchState(); renderAll();
+    };
+  });
+  const ta = card.querySelector("[data-note]");
+  if (ta) {
+    ta.oninput = () => {
+      state.notes[q.id] = ta.value;
+      touchState();
+    };
+  }
+  return card;
+}
+
+function giveUpQuestion(qid) {
+  const r = getRound();
+  const q = QUESTIONS.find(x => x.id === qid);
+  if (!q || r.results[qid]) return;
+  r.results[qid] = {
+    sel: [],
+    status: "err",
+    giveup: true,
+    ts: Date.now()
+  };
+  delete r.drafts[qid];
+  r.updatedAt = Date.now();
+  touchState();
+  renderAll();
+}
+
+function submitQuestion(qid) {
+  const r = getRound();
+  const q = QUESTIONS.find(x => x.id === qid);
+  if (!q) return;
+  const picked = r.drafts[qid] || [];
+  if (picked.length === 0) return;
+  r.results[qid] = {
+    sel: [...picked].sort(),
+    status: gradeQuestion(q, picked),
+    ts: Date.now()
+  };
+  delete r.drafts[qid];
+  r.updatedAt = Date.now();
+  touchState();
+  renderAll();
+}
+
+function renderMainArea() {
+  const qa = document.getElementById("quizArea");
+  const sa = document.getElementById("studyArea");
+  const sn = document.getElementById("singleNav");
+
+  if (studyMode === "blanks") {
+    qa.classList.add("hidden"); sn.classList.add("hidden");
+    sa.classList.remove("hidden");
+    const formatBlank = (str) => escapeHtml(str).replace(/\{\{([\s\S]*?)\}\}/g, (_, ans) => `<span class="blank-ans${window._maskBlanks ? " masked" : ""}">${ans}</span>`);
+    sa.innerHTML = `<div class="study-head-bar"><strong>填空题完整版（${BLANKS.length} 题 · 蓝色为填空答案）</strong><button class="btn" id="btnToggleBlanks">${window._maskBlanks ? "显示蓝色答案" : "隐藏答案自测"}</button></div>` +
+      BLANKS.map((line, idx) => `<div class="study-item"><div class="study-a" style="font-size:14.5px;line-height:1.75;"><strong>${idx + 1}. </strong>${formatBlank(line)}</div></div>`).join("");
+    const tb = document.getElementById("btnToggleBlanks");
+    if (tb) tb.onclick = () => { window._maskBlanks = !window._maskBlanks; renderMainArea(); };
+    return;
+  }
+
+  if (studyMode === "terms" || studyMode === "essay") {
+    qa.classList.add("hidden"); sn.classList.add("hidden");
+    sa.classList.remove("hidden");
+    const items = studyMode === "terms" ? TERMS : ESSAYS;
+    sa.innerHTML = `<strong style="display:block;margin-bottom:10px;">${studyMode === "terms" ? "一、名词解释（11 题）" : "三、问答题（11 题）"}</strong>` +
+      items.map((it, idx) => `<div class="study-item"><div class="study-q">${idx + 1}. ${escapeHtml(it.t || it.term || it.q || "")}</div><div class="study-a">${escapeHtml(it.a || it.answer || "")}</div></div>`).join("");
+    return;
+  }
+
+  sa.classList.add("hidden");
+  qa.classList.remove("hidden");
+  qa.innerHTML = "";
+  const list = getVisibleQuestions();
+
+  if (list.length === 0) {
+    qa.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);padding:32px;">当前筛选/模式下暂无题目</div>`;
+    sn.classList.add("hidden");
+    return;
+  }
+
+  if (viewMode === "single") {
+    sn.classList.remove("hidden");
+    let idx = list.findIndex(q => q.id === focusQId);
+    if (idx < 0) { idx = 0; focusQId = list[0].id; }
+    qa.appendChild(buildQuestionCard(list[idx]));
+    document.getElementById("singlePos").textContent = `${idx + 1} / ${list.length}`;
+    document.getElementById("btnPrev").disabled = idx === 0;
+    document.getElementById("btnNext").disabled = idx === list.length - 1;
+  } else {
+    sn.classList.add("hidden");
+    list.forEach(q => qa.appendChild(buildQuestionCard(q)));
+  }
+}
+
+function renderAll() {
+  document.querySelectorAll("#modeSeg [data-mode]").forEach(b => {
+    b.classList.toggle("btn-active", b.dataset.mode === studyMode);
+  });
+  document.getElementById("btnViewToggle").textContent = viewMode === "list" ? "切换单题专注" : "切换整卷列表";
+  renderTopStats();
+  renderMainArea();
+}
+
+function setMode(m) {
+  studyMode = m;
+  renderAll();
+}
+
+// =========================================================================
+// 5. 交互事件与弹窗逻辑
+// =========================================================================
+document.getElementById("btnTheme").onclick = () => {
+  state.theme = state.theme === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", state.theme);
+  touchState();
+};
+
+document.getElementById("modeSeg").onclick = (e) => {
+  const b = e.target.closest("[data-mode]");
+  if (b) setMode(b.dataset.mode);
+};
+
+document.getElementById("btnViewToggle").onclick = () => {
+  viewMode = viewMode === "list" ? "single" : "list";
+  renderAll();
+};
+
+document.getElementById("btnPanelStats").onclick = () => {
+  document.getElementById("statsPanel").classList.toggle("hidden");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
+document.getElementById("btnCloseStats").onclick = () => {
+  document.getElementById("statsPanel").classList.add("hidden");
+};
+document.getElementById("btnClearFilter").onclick = () => {
+  topicFilter = null; renderAll();
+};
+
+document.getElementById("gridFilter").onclick = (e) => {
+  const b = e.target.closest("[data-gf]");
+  if (!b) return;
+  gridFilter = b.dataset.gf;
+  document.querySelectorAll("#gridFilter [data-gf]").forEach(x => x.classList.toggle("btn-active", x === b));
+  renderTopStats();
+};
+
+document.getElementById("btnSubmitAll").onclick = () => {
+  const r = getRound();
+  let count = 0;
+  r.poolIds.forEach(id => {
+    if (!r.results[id] && r.drafts[id] && r.drafts[id].length > 0) {
+      const q = QUESTIONS.find(x => x.id === id);
+      r.results[id] = { sel: [...r.drafts[id]].sort(), status: gradeQuestion(q, r.drafts[id]), ts: Date.now() };
+      delete r.drafts[id];
+      count++;
+    }
+  });
+  if (count > 0) { touchState(); renderAll(); }
+  else alert("当前没有已勾选但未提交的题目。");
+};
+
+document.getElementById("btnPrev").onclick = () => {
+  const list = getVisibleQuestions();
+  const idx = list.findIndex(q => q.id === focusQId);
+  if (idx > 0) { focusQId = list[idx - 1].id; renderAll(); window.scrollTo(0, 0); }
+};
+document.getElementById("btnNext").onclick = () => {
+  const list = getVisibleQuestions();
+  const idx = list.findIndex(q => q.id === focusQId);
+  if (idx < list.length - 1) { focusQId = list[idx + 1].id; renderAll(); window.scrollTo(0, 0); }
+};
+
+// Modals open/close
+document.querySelectorAll("[data-close]").forEach(b => {
+  b.onclick = () => document.getElementById(b.dataset.close).classList.remove("open");
+});
+document.querySelectorAll(".modal-bg").forEach(bg => {
+  bg.addEventListener("click", (e) => { if (e.target === bg) bg.classList.remove("open"); });
+});
+
+// New Round
+document.getElementById("btnNewRound").onclick = () => {
+  document.getElementById("newRoundModal").classList.add("open");
+};
+document.getElementById("btnConfirmNewRound").onclick = () => {
+  const scope = document.querySelector('input[name="rscope"]:checked').value;
+  let ids = QUESTIONS.map(q => q.id);
+  if (scope === "wrong") {
+    ids = QUESTIONS.filter(q => getHistoryStats(q.id).wrongCnt > 0).map(q => q.id);
+  } else if (scope === "x_miss_err") {
+    ids = QUESTIONS.filter(q => q.type === "X" && getHistoryStats(q.id).wrongCnt > 0).map(q => q.id);
+  } else if (scope === "star") {
+    ids = QUESTIONS.filter(q => state.stars.includes(q.id)).map(q => q.id);
+  } else if (scope === "smart") {
+    ids = QUESTIONS.filter(q => {
+      const h = getHistoryStats(q.id);
+      return h.wrongCnt > 0 || state.stars.includes(q.id) || h.consecOk < 2;
+    }).map(q => q.id);
+  }
+  if (ids.length === 0) {
+    alert("该筛选范围内暂时没有符合条件的题目，请换个范围。");
+    return;
+  }
+  const n = state.rounds.length + 1;
+  const nr = makeRound("r" + Date.now(), `第 ${n} 轮`, ids);
+  state.rounds.push(nr);
+  state.activeRoundId = nr.id;
+  focusQId = ids[0];
+  studyMode = "quiz";
+  document.getElementById("newRoundModal").classList.remove("open");
+  touchState(); renderAll(); window.scrollTo(0, 0);
+};
+
+// Edit Single Answer
+function openEditAnsModal(q) {
+  editTargetQId = q.id;
+  document.getElementById("editAnsTitle").textContent = `修改 ${q.id} 标答（${q.type === "A" ? "单选" : "多选"}）`;
+  const cur = getAns(q);
+  const box = document.getElementById("editAnsChecks");
+  box.innerHTML = ["A","B","C","D","E"].filter(k => q.options[k]).map(k => `
+    <label class="round-chip"><input type="${q.type === "A" ? "radio" : "checkbox"}" name="edans" value="${k}" ${cur.includes(k) ? "checked" : ""}> ${k}</label>
+  `).join("");
+  document.getElementById("editAnsModal").classList.add("open");
+}
+document.getElementById("btnSaveSingleAns").onclick = () => {
+  const picked = Array.from(document.querySelectorAll('input[name="edans"]:checked')).map(x => x.value).sort();
+  if (!picked.length) return alert("请至少勾选 1 个正确选项。");
+  state.ansOverrides[editTargetQId] = picked;
+  regradeAll();
+  document.getElementById("editAnsModal").classList.remove("open");
+  touchState(); renderAll();
+};
+
+// Backup / Bulk Answers / Markdown / Clear
+document.getElementById("btnPanelBackup").onclick = () => {
+  document.getElementById("backupModal").classList.add("open");
+};
+document.getElementById("btnExportJson").onclick = () => {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `${STORAGE_KEY}_backup.json`;
+  a.click();
+};
+document.getElementById("importJsonFile").onchange = (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    try {
+      const p = JSON.parse(rd.result);
+      if (!p || !Array.isArray(p.rounds)) throw new Error("格式无效");
+      state = p;
+      regradeAll();
+      touchState(); renderAll();
+      alert("导入成功！");
+    } catch (err) {
+      alert("导入失败：" + err.message);
+    }
+  };
+  rd.readAsText(file);
+};
+document.getElementById("btnApplyBulkAns").onclick = () => {
+  const raw = document.getElementById("bulkAnsInput").value.trim();
+  const tokens = raw.split(/\s+/).filter(Boolean);
+  let ok = 0;
+  tokens.forEach(tok => {
+    const m = tok.match(/^([AX]\d+)[:=：]([A-E]+)$/i);
+    if (m) {
+      const id = m[1].toUpperCase();
+      const q = QUESTIONS.find(x => x.id === id);
+      if (q) {
+        state.ansOverrides[id] = Array.from(new Set(m[2].toUpperCase().split(""))).sort();
+        ok++;
+      }
+    }
+  });
+  regradeAll();
+  touchState(); renderAll();
+  document.getElementById("bulkAnsMsg").textContent = `已更新 ${ok} 题标答`;
+};
+document.getElementById("btnResetAnsOverrides").onclick = () => {
+  state.ansOverrides = {};
+  regradeAll();
+  touchState(); renderAll();
+  document.getElementById("bulkAnsMsg").textContent = "已恢复默认标答";
+};
+
+document.getElementById("btnGenMd").onclick = () => {
+  const lines = [`# 分细一-16章-细胞信号转导 · 复盘报告`, ""];
+  lines.push("## 各轮战绩");
+  state.rounds.forEach(r => {
+    const d = r.poolIds.filter(id => r.results[id]);
+    const ok = d.filter(id => r.results[id].status === "ok").length;
+    lines.push(`- ${r.name}：${d.length}/${r.poolIds.length} 题，全对 ${ok}（${d.length ? Math.round(ok/d.length*100) : 0}%）`);
+  });
+  lines.push("", "## 错题 / 漏选 / 重点题汇总");
+  QUESTIONS.forEach(q => {
+    const h = getHistoryStats(q.id);
+    const st = state.stars.includes(q.id);
+    const note = state.notes[q.id] || "";
+    const tags = (state.errTags[q.id] || []).join("、");
+    if (h.wrongCnt > 0 || st || note) {
+      lines.push(`- **${q.id}** ${q.q}｜标答：**${getAns(q).join("")}**｜${h.seq.join(" → ") || "未做"}${st ? " ★重点" : ""}${tags ? `｜错因：${tags}` : ""}${note ? `\n  笔记：${note}` : ""}`);
+    }
+  });
+  const md = lines.join("\n");
+  const ta = document.getElementById("mdPreview");
+  ta.value = md; ta.classList.remove("hidden");
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(md).then(() => alert("已复制 Markdown 复盘报告到剪贴板！")).catch(() => { ta.select(); });
+  } else {
+    ta.select();
+  }
+};
+
+document.getElementById("btnAskClear").onclick = () => {
+  document.getElementById("clearConfirmModal").classList.add("open");
+};
+document.getElementById("btnDoClear").onclick = () => {
+  state = emptyState();
+  touchState();
+  document.getElementById("clearConfirmModal").classList.remove("open");
+  document.getElementById("backupModal").classList.remove("open");
+  focusQId = QUESTIONS[0].id;
+  renderAll();
+};
+
+// Sync Pill & Auth Modal
+document.getElementById("syncPill").onclick = () => {
+  if (fb.user) pullCloud();
+  else openAuthModal();
+};
+document.getElementById("btnAuth").onclick = openAuthModal;
+let authMode = "login";
+function setAuthMode(mode) {
+  authMode = mode;
+  document.getElementById("authErr").classList.add("hidden");
+  document.getElementById("authOk").classList.add("hidden");
+  document.getElementById("tabLogin").classList.toggle("btn-active", mode === "login");
+  document.getElementById("tabSignup").classList.toggle("btn-active", mode === "signup");
+  document.getElementById("authResetRow").classList.toggle("hidden", mode !== "login");
+  document.getElementById("btnLoginSubmit").textContent = mode === "login" ? "登录同步" : "注册并登录";
+  document.getElementById("authPass").setAttribute("autocomplete", mode === "login" ? "current-password" : "new-password");
+}
+function formatAuthErr(err) {
+  const map = {
+    "auth/invalid-credential": "邮箱或密码不正确，请检查后再试。",
+    "auth/user-not-found": "该邮箱尚未注册，请切换到「注册新账号」。",
+    "auth/wrong-password": "密码不正确，如忘记可点下方重置密码。",
+    "auth/email-already-in-use": "该邮箱已经注册过，请直接切换到「登录」。",
+    "auth/weak-password": "密码至少需要 6 位。",
+    "auth/invalid-email": "邮箱格式不正确。",
+    "auth/too-many-requests": "操作太频繁，请稍后再试。"
+  };
+  return map[err && err.code] || (err && (err.message || err.code)) || "未知错误";
+}
+document.getElementById("tabLogin").onclick = () => setAuthMode("login");
+document.getElementById("tabSignup").onclick = () => setAuthMode("signup");
+document.getElementById("btnResetPass").onclick = async () => {
+  const errEl = document.getElementById("authErr");
+  const okEl = document.getElementById("authOk");
+  errEl.classList.add("hidden"); okEl.classList.add("hidden");
+  if (!fb.ready) {
+    errEl.textContent = "当前环境无法连接云端，请检查网络后再试。";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  const email = document.getElementById("authEmail").value.trim();
+  if (!email) {
+    errEl.textContent = "请先在上方填写你的邮箱地址。";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  try {
+    await fb.fns.sendPasswordResetEmail(fb.auth, email);
+    okEl.textContent = "重置密码邮件已发送至 " + email + "（请留意垃圾箱）。";
+    okEl.classList.remove("hidden");
+  } catch (err) {
+    errEl.textContent = "发送失败：" + formatAuthErr(err);
+    errEl.classList.remove("hidden");
+  }
+};
+function openAuthModal() {
+  document.getElementById("authErr").classList.add("hidden");
+  document.getElementById("authOk").classList.add("hidden");
+  if (fb.user) {
+    document.getElementById("authTabs").classList.add("hidden");
+    document.getElementById("authForm").classList.add("hidden");
+    document.getElementById("authSignedIn").classList.remove("hidden");
+    document.getElementById("authUserLabel").textContent = fb.user.email || fb.user.uid;
+  } else {
+    setAuthMode("login");
+    document.getElementById("authTabs").classList.remove("hidden");
+    document.getElementById("authForm").classList.remove("hidden");
+    document.getElementById("authSignedIn").classList.add("hidden");
+  }
+  document.getElementById("authModal").classList.add("open");
+}
+document.getElementById("authForm").onsubmit = async (e) => {
+  e.preventDefault();
+  const errEl = document.getElementById("authErr");
+  const okEl = document.getElementById("authOk");
+  errEl.classList.add("hidden"); okEl.classList.add("hidden");
+  if (!fb.ready) {
+    errEl.textContent = "当前环境无法连接 Firebase 云端（离线或网络受限），已自动使用本地存储模式。";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  const email = document.getElementById("authEmail").value.trim();
+  const pass = document.getElementById("authPass").value;
+  const btn = document.getElementById("btnLoginSubmit");
+  btn.disabled = true; btn.textContent = authMode === "login" ? "登录中..." : "注册中...";
+  try {
+    if (authMode === "login") {
+      await fb.fns.signInWithEmailAndPassword(fb.auth, email, pass);
+    } else {
+      await fb.fns.createUserWithEmailAndPassword(fb.auth, email, pass);
+    }
+    document.getElementById("authPass").value = "";
+    document.getElementById("authModal").classList.remove("open");
+  } catch (err) {
+    errEl.textContent = (authMode === "login" ? "登录失败：" : "注册失败：") + formatAuthErr(err);
+    errEl.classList.remove("hidden");
+  } finally {
+    btn.disabled = false; btn.textContent = authMode === "login" ? "登录同步" : "注册并登录";
+  }
+};
+document.getElementById("btnLogout").onclick = async () => {
+  if (fb.ready) await fb.fns.signOut(fb.auth);
+  document.getElementById("authModal").classList.remove("open");
+};
+
+// Desktop Shortcuts
+window.addEventListener("keydown", (e) => {
+  if (document.querySelector(".modal-bg.open")) return;
+  if (["INPUT","TEXTAREA","SELECT"].includes(e.target.tagName)) return;
+  if (studyMode === "terms" || studyMode === "essay") return;
+  const q = QUESTIONS.find(x => x.id === focusQId);
+  if (!q) return;
+  const r = getRound();
+  const k = e.key.toUpperCase();
+  if (["A","B","C","D","E"].includes(k) && q.options[k]) {
+    if (e.shiftKey) {
+      if (!r.results[q.id]) {
+        const s = new Set(r.elims[q.id] || []);
+        if (s.has(k)) s.delete(k); else s.add(k);
+        r.elims[q.id] = Array.from(s);
+        touchState(); renderAll();
+      }
+    } else if (!r.results[q.id] && studyMode !== "review") {
+      r.drafts[q.id] = r.drafts[q.id] || [];
+      if (q.type === "A") r.drafts[q.id] = [k];
+      else {
+        const s = new Set(r.drafts[q.id]);
+        if (s.has(k)) s.delete(k); else s.add(k);
+        r.drafts[q.id] = Array.from(s).sort();
+      }
+      touchState(); renderAll();
+    }
+  } else if (k === "F") {
+    const idx = state.stars.indexOf(q.id);
+    if (idx >= 0) state.stars.splice(idx, 1); else state.stars.push(q.id);
+    touchState(); renderAll();
+  } else if (e.key === "Enter") {
+    if (!r.results[q.id] && (r.drafts[q.id] || []).length) submitQuestion(q.id);
+    else if (viewMode === "single") document.getElementById("btnNext").click();
+  } else if (e.key === "ArrowLeft") {
+    const list = getVisibleQuestions();
+    const idx = list.findIndex(x => x.id === focusQId);
+    if (idx > 0) { focusQId = list[idx-1].id; renderAll(); }
+  } else if (e.key === "ArrowRight") {
+    const list = getVisibleQuestions();
+    const idx = list.findIndex(x => x.id === focusQId);
+    if (idx < list.length - 1) { focusQId = list[idx+1].id; renderAll(); }
+  }
+});
+
+// =========================================================================
+// 6. 首屏立即同步渲染 + 后台非阻塞启动云端同步
+// =========================================================================
+renderAll();
+setTimeout(initFirebaseBackground, 50);
+</script>
+</body>
+</html>
