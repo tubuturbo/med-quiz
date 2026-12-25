@@ -1,0 +1,3500 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="分细二-7章(上)-癌基因和抑癌基因">
+<title>分细二-7章(上)-癌基因和抑癌基因</title>
+<style>
+:root {
+  --bg: #f3f5f9;
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+  --surface-3: #eef2f7;
+  --border: #dfe5ee;
+  --text: #16202e;
+  --muted: #64748b;
+  --primary: #2563eb;
+  --primary-h: #1d4ed8;
+  --primary-soft: #eff6ff;
+  --ok: #15803d;
+  --ok-bg: #dcfce7;
+  --ok-bd: #86efac;
+  --miss: #b45309;
+  --miss-bg: #fef3c7;
+  --miss-bd: #fcd34d;
+  --err: #b91c1c;
+  --err-bg: #fee2e2;
+  --err-bd: #fca5a5;
+  --star: #ca8a04;
+  --star-bg: #fef9c3;
+  --info: #1d4ed8;
+  --info-bg: #dbeafe;
+  --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+  --r: 12px;
+  --rs: 8px;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+}
+[data-theme="dark"] {
+  --bg: #0f141c;
+  --surface: #171f2b;
+  --surface-2: #1c2635;
+  --surface-3: #222e40;
+  --border: #2c3a4f;
+  --text: #e6ecf5;
+  --muted: #93a4bc;
+  --primary: #3b82f6;
+  --primary-h: #60a5fa;
+  --primary-soft: #172a4a;
+  --ok: #4ade80;
+  --ok-bg: #112e1d;
+  --ok-bd: #1f5c37;
+  --miss: #fbbf24;
+  --miss-bg: #31250c;
+  --miss-bd: #6b4e16;
+  --err: #f87171;
+  --err-bg: #36171a;
+  --err-bd: #70292f;
+  --star: #facc15;
+  --star-bg: #332a0c;
+  --info: #60a5fa;
+  --info-bg: #162b4d;
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  font-size: 14px;
+  padding-bottom: calc(36px + env(safe-area-inset-bottom));
+}
+.topbar {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding-top: env(safe-area-inset-top);
+}
+.topbar-in {
+  max-width: 1020px; margin: 0 auto;
+  padding: 8px 14px 6px;
+}
+.top-row1 {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+}
+.brand-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+.title { font-size: 15px; font-weight: 700; white-space: nowrap; }
+.sync-pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 11px; color: var(--muted);
+  background: var(--surface-3); border: 1px solid var(--border);
+  padding: 2px 9px; border-radius: 999px; cursor: pointer;
+  white-space: nowrap;
+}
+.sync-pill.ok { color: var(--ok); border-color: var(--ok-bd); background: var(--ok-bg); }
+.sync-pill.err { color: var(--err); border-color: var(--err-bd); background: var(--err-bg); }
+.sync-pill.syncing { color: var(--miss); border-color: var(--miss-bd); background: var(--miss-bg); }
+.top-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.prog-track {
+  height: 4px; background: var(--surface-3); border-radius: 99px;
+  overflow: hidden; margin: 7px 0 6px;
+}
+.prog-fill {
+  height: 100%; background: var(--primary); width: 0%; transition: width .2s;
+}
+.top-row2 {
+  display: flex; flex-direction: column; align-items: stretch; gap: 6px;
+}
+.top-subrow {
+  display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
+}
+.seg { display: contents; }
+.top-row2 .btn { padding: 4px 8px; font-size: 12px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  padding: 5px 10px; border-radius: var(--rs);
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--text); font-size: 12px; font-weight: 600;
+  cursor: pointer; font-family: inherit; white-space: nowrap;
+  transition: background .12s, border-color .12s;
+}
+.btn:hover:not(:disabled) { background: var(--surface-3); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn-p { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn-p:hover:not(:disabled) { background: var(--primary-h); }
+.btn-d { color: var(--err); border-color: var(--err-bd); background: var(--err-bg); }
+.btn-active { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn-icon { padding: 5px 7px; }
+.container { max-width: 1020px; margin: 0 auto; padding: 14px; display: flex; flex-direction: column; gap: 14px; }
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); box-shadow: var(--shadow); padding: 16px;
+}
+.q-card { padding: 16px; }
+.q-head {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 8px; margin-bottom: 8px; flex-wrap: wrap;
+}
+.badges { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.badge {
+  font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+  background: var(--surface-3); color: var(--muted); border: 1px solid var(--border);
+}
+.b-a { background: var(--info-bg); color: var(--info); border-color: transparent; }
+.b-b { background: #e0f2fe; color: #0369a1; border-color: transparent; }
+[data-theme="dark"] .b-b { background: #0c2d48; color: #38bdf8; }
+.b-tf { background: #fef3c7; color: #b45309; border-color: transparent; }
+[data-theme="dark"] .b-tf { background: #451a03; color: #fbbf24; }
+.blank-ans { color: var(--primary); font-weight: 700; padding: 0 3px; border-bottom: 1.5px solid var(--primary); }
+.blank-ans.masked { background: var(--primary-soft); color: transparent; border-radius: 4px; user-select: none; }
+.study-head-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.b-x { background: #ede9fe; color: #6d28d9; border-color: transparent; }
+[data-theme="dark"] .b-x { background: #2e1d52; color: #c4b5fd; }
+.b-ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+.b-miss { background: var(--miss-bg); color: var(--miss); border-color: var(--miss-bd); }
+.b-err { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); }
+.b-star { background: var(--star-bg); color: var(--star); border-color: var(--miss-bd); }
+.b-topic { font-weight: 500; cursor: pointer; }
+.b-topic:hover { border-color: var(--primary); color: var(--primary); }
+.q-stem { font-size: 16px; font-weight: 600; margin: 4px 0 12px; line-height: 1.5; }
+.opts { display: flex; flex-direction: column; gap: 8px; }
+.opt-row { display: flex; align-items: stretch; gap: 6px; }
+.opt-btn {
+  flex: 1; text-align: left; display: flex; align-items: flex-start; gap: 10px;
+  padding: 10px 12px; border-radius: var(--rs);
+  border: 1.5px solid var(--border); background: var(--surface);
+  color: var(--text); font-size: 14px; line-height: 1.45;
+  cursor: pointer; font-family: inherit;
+}
+.opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--surface-2); }
+.opt-btn.sel { border-color: var(--primary); background: var(--primary-soft); }
+.opt-btn.elim .opt-txt { text-decoration: line-through; opacity: .45; }
+.opt-btn.c-ok { border-color: var(--ok-bd); background: var(--ok-bg); }
+.opt-btn.c-err { border-color: var(--err-bd); background: var(--err-bg); }
+.opt-btn.c-miss { border-color: var(--miss-bd); background: var(--miss-bg); border-style: dashed; }
+.opt-k {
+  width: 24px; height: 24px; border-radius: 6px; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700;
+  background: var(--surface-3); border: 1px solid var(--border); color: var(--text);
+}
+.opt-btn.sel .opt-k { background: var(--primary); color: #fff; border-color: var(--primary); }
+.opt-btn.c-ok .opt-k { background: var(--ok); color: #fff; border-color: var(--ok); }
+.opt-btn.c-err .opt-k { background: var(--err); color: #fff; border-color: var(--err); }
+.opt-btn.c-miss .opt-k { background: var(--miss); color: #fff; border-color: var(--miss); }
+.elim-btn {
+  width: 34px; border-radius: var(--rs); border: 1px solid var(--border);
+  background: var(--surface-2); color: var(--muted); cursor: pointer;
+  font-size: 12px; font-weight: 700; flex-shrink: 0;
+}
+.elim-btn.on { background: var(--surface-3); color: var(--text); border-color: var(--muted); }
+.q-foot {
+  margin-top: 12px; display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; flex-wrap: wrap;
+}
+.exp-wrap {
+  margin-top: 14px; border-top: 1px dashed var(--border); padding-top: 12px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.exp-summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  padding: 8px 12px; border-radius: var(--rs); font-size: 13px; font-weight: 600;
+  background: var(--surface-2); border: 1px solid var(--border);
+}
+.exp-summary.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+.exp-summary.miss { background: var(--miss-bg); color: var(--miss); border-color: var(--miss-bd); }
+.exp-summary.err { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); }
+.note-box {
+  font-size: 12px; padding: 8px 10px; border-radius: var(--rs);
+  background: var(--miss-bg); color: var(--miss); border: 1px solid var(--miss-bd);
+}
+.tb-box {
+  font-size: 12px; padding: 8px 10px; border-radius: var(--rs);
+  background: var(--info-bg); color: var(--info); border: 1px solid var(--border);
+}
+.exp-list { display: flex; flex-direction: column; gap: 6px; }
+.exp-card {
+  padding: 9px 11px; border-radius: var(--rs);
+  border: 1px solid var(--border); background: var(--surface-2);
+  font-size: 13px; line-height: 1.5;
+}
+.exp-card.is-ok { border-left: 4px solid var(--ok); }
+.exp-card.is-err { border-left: 4px solid var(--err); }
+.exp-card.is-miss { border-left: 4px solid var(--miss); }
+.exp-card-head {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 3px; font-weight: 700;
+}
+.tag-mini {
+  font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 99px;
+}
+.meta-editor {
+  margin-top: 8px; padding: 10px; border-radius: var(--rs);
+  background: var(--surface-2); border: 1px solid var(--border);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.err-tags { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.err-tag {
+  font-size: 11px; padding: 3px 8px; border-radius: 99px;
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--muted); cursor: pointer;
+}
+.err-tag.on { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); font-weight: 700; }
+textarea, input[type="text"], input[type="email"], input[type="password"], select {
+  font-family: inherit; font-size: 13px; color: var(--text);
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--rs); padding: 7px 10px;
+}
+textarea { width: 100%; resize: vertical; min-height: 54px; }
+.grid-nav {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 6px;
+}
+.cell {
+  height: 36px; border-radius: 7px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); font-size: 11px; font-weight: 700;
+  cursor: pointer; position: relative; display: flex; align-items: center; justify-content: center;
+}
+.cell.cur { outline: 2px solid var(--primary); outline-offset: 1px; }
+.cell.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+.cell.miss { background: var(--miss-bg); color: var(--miss); border-color: var(--miss-bd); }
+.cell.err { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); }
+.cell.star::after {
+  content: "★"; position: absolute; top: -4px; right: 1px; font-size: 9px; color: var(--star);
+}
+.stats-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px;
+}
+.stat-box {
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: var(--rs); padding: 8px 10px; text-align: center;
+}
+.stat-v { font-size: 18px; font-weight: 700; }
+.stat-l { font-size: 11px; color: var(--muted); }
+.topic-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 6px 8px; border-radius: var(--rs); border: 1px solid var(--border);
+  background: var(--surface-2); font-size: 12px; cursor: pointer;
+}
+.topic-row:hover { border-color: var(--primary); }
+.round-chip {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px;
+  border-radius: var(--rs); border: 1px solid var(--border); background: var(--surface-2);
+  font-size: 12px; cursor: pointer;
+}
+.round-chip.active { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); font-weight: 700; }
+.single-nav {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 14px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r);
+}
+.study-item {
+  border: 1px solid var(--border); border-radius: var(--rs);
+  padding: 12px; background: var(--surface-2); margin-bottom: 8px;
+}
+.study-q { font-weight: 700; font-size: 14px; margin-bottom: 6px; }
+.study-a { font-size: 13px; white-space: pre-line; color: var(--text); }
+.modal-bg {
+  position: fixed; inset: 0; background: rgba(0, 0, 0, 0.5);
+  display: none; align-items: center; justify-content: center; padding: 14px; z-index: 100;
+}
+.modal-bg.open { display: flex; }
+.modal {
+  width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 18px; box-shadow: 0 20px 50px rgba(0,0,0,0.28);
+}
+.modal h3 { margin: 0 0 8px; font-size: 16px; }
+.modal-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+.hidden { display: none !important; }
+.muted { color: var(--muted); font-size: 12px; }
+.row-wrap { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+@media (max-width: 640px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .q-stem { font-size: 15px; }
+  .opt-btn { font-size: 13.5px; padding: 9px 10px; }
+  .card, .q-card { padding: 12px; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="top-row1">
+      <div class="brand-wrap">
+        <a class="btn" href="./index.html" style="text-decoration:none;padding:4px 9px;font-size:12px;" title="返回刷题总目录">← 目录</a>
+        <span class="title">分细二-7章(上)-癌基因和抑癌基因</span>
+        <span class="sync-pill" id="syncPill" title="点击重试同步或查看状态">📱 已暂存本地</span>
+        <span class="badge" id="roundBadge">第 1 轮 · 0/65</span>
+      </div>
+      <div class="top-actions">
+        <button class="btn btn-icon" id="btnTheme" title="切换浅色/深色模式" aria-label="切换主题">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <button class="btn" id="btnAuth">云端登录</button>
+      </div>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+    <div class="top-row2">
+      <div class="top-subrow">
+        <button class="btn" id="btnPanelStats" style="border-color:var(--primary);color:var(--primary);">题卡</button>
+        <div class="seg" id="modeSeg">
+          <button class="btn btn-active" data-mode="quiz">刷题</button>
+          <button class="btn" data-mode="review">背题复盘</button>
+          <button class="btn" data-mode="focus">错题与重点</button>
+          <button class="btn" data-mode="terms">名解(6)</button>
+          <button class="btn" data-mode="essay">问答(5)</button>
+        </div>
+      </div>
+      <div class="top-subrow">
+        <button class="btn btn-p" id="btnNewRound">+ 新一轮</button>
+        <button class="btn" id="btnSubmitAll">整卷交卷</button>
+        <button class="btn" id="btnViewToggle">切换单题专注</button>
+        <button class="btn" id="btnPanelBackup">备份/数据</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- Collapsible Filter Banner -->
+  <div class="card hidden" id="filterBanner" style="padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+    <span id="filterBannerText" style="font-size:13px;font-weight:600;"></span>
+    <button class="btn" id="btnClearFilter">清除筛选</button>
+  </div>
+
+  <!-- Stats & Navigation Grid Panel -->
+  <section class="card" id="statsPanel">
+    <div class="row-wrap" style="justify-content:space-between;margin-bottom:10px;">
+      <strong>轮次对比与历史快照</strong>
+      <button class="btn" id="btnCloseStats">收起</button>
+    </div>
+    <div class="row-wrap" id="roundsBar" style="margin-bottom:12px;"></div>
+    <div class="stats-grid">
+      <div class="stat-box"><div class="stat-v" id="stDone">0/65</div><div class="stat-l">本轮已交</div></div>
+      <div class="stat-box"><div class="stat-v" id="stAcc">-</div><div class="stat-l">本轮全对率</div></div>
+      <div class="stat-box"><div class="stat-v" id="stMiss" style="color:var(--miss);">0</div><div class="stat-l">漏选(X型)</div></div>
+      <div class="stat-box"><div class="stat-v" id="stErr" style="color:var(--err);">0</div><div class="stat-l">错选/多选</div></div>
+    </div>
+    <div style="margin-bottom:10px;">
+      <div class="row-wrap" style="justify-content:space-between;margin-bottom:6px;">
+        <strong style="font-size:13px;">题卡导航宫格（点击跳题）</strong>
+        <div class="row-wrap" id="gridFilter">
+          <button class="btn btn-active" data-gf="all">全部</button>
+          <button class="btn" data-gf="A">A型</button>
+          <button class="btn" data-gf="X">X型</button>
+          <button class="btn" data-gf="unanswered">未做</button>
+          <button class="btn" data-gf="wrong">错/漏</button>
+          <button class="btn" data-gf="star">重点</button>
+        </div>
+      </div>
+      <div class="grid-nav" id="gridNav"></div>
+    </div>
+    <div>
+      <strong style="font-size:13px;display:block;margin-bottom:6px;">考点薄弱分析（点击筛选该考点题目）</strong>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px;" id="topicStats"></div>
+    </div>
+  </section>
+
+  <!-- Quiz / Review Container -->
+  <div id="quizArea" style="display:flex;flex-direction:column;gap:12px;"></div>
+
+  <!-- Single View Footer Nav -->
+  <div class="single-nav hidden" id="singleNav">
+    <button class="btn" id="btnPrev">← 上一题</button>
+    <span class="muted" id="singlePos" style="font-weight:700;">1 / 65</span>
+    <button class="btn btn-p" id="btnNext">下一题 →</button>
+  </div>
+
+  <!-- Study Area (名词解释 & 问答题) -->
+  <section class="card hidden" id="studyArea"></section>
+
+  <div class="muted" style="text-align:center;padding:6px 0;">
+    快捷键：<code>A–E</code> 选择 · <code>Shift+A–E</code> 排除 · <code>Enter</code> 提交/下一题 · <code>←/→</code> 切题 · <code>F</code> 标为重点
+  </div>
+</main>
+
+<!-- Modal: Start New Round -->
+<div class="modal-bg" id="newRoundModal">
+  <div class="modal">
+    <h3>开启新一轮复习（保留全部历史记录）</h3>
+    <p class="muted">之前各轮的作答、正确率快照、错因与笔记都会完整保留。请选择本轮刷题范围：</p>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;" id="scopeOpts">
+      <label class="round-chip"><input type="radio" name="rscope" value="all" checked> 全卷重刷（65 题）</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="wrong"> 仅刷错题（历史错过或上一轮未全对）</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="x_miss_err"> 仅刷 X 型漏选或错选题</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="star"> 仅刷重点收藏题</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="smart"> 智能复盘池（错题 + 重点 + 尚未连对2次）</label>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" data-close="newRoundModal">取消</button>
+      <button class="btn btn-p" id="btnConfirmNewRound">开始新轮次</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Backup / Data / Bulk Answer / Clear -->
+<div class="modal-bg" id="backupModal">
+  <div class="modal">
+    <h3>备份、标答校对与数据管理</h3>
+    <div style="display:flex;flex-direction:column;gap:12px;margin-top:10px;">
+      <div style="padding:10px;border:1px solid var(--border);border-radius:var(--rs);background:var(--surface-2);">
+        <strong style="font-size:13px;">进度备份（JSON）</strong>
+        <div class="row-wrap" style="margin-top:8px;">
+          <button class="btn" id="btnExportJson">导出 JSON 备份</button>
+          <label class="btn" style="margin:0;">导入 JSON 备份<input type="file" id="importJsonFile" accept=".json" class="hidden"></label>
+        </div>
+      </div>
+
+      <div style="padding:10px;border:1px solid var(--border);border-radius:var(--rs);background:var(--surface-2);">
+        <strong style="font-size:13px;">Markdown 复盘报告</strong>
+        <div class="row-wrap" style="margin-top:8px;">
+          <button class="btn btn-p" id="btnGenMd">一键复制复盘报告</button>
+        </div>
+        <textarea id="mdPreview" class="hidden" style="margin-top:8px;min-height:110px;" readonly></textarea>
+      </div>
+
+      <div style="padding:10px;border:1px solid var(--border);border-radius:var(--rs);background:var(--surface-2);">
+        <strong style="font-size:13px;">批量粘贴标答（校对书后答案）</strong>
+        <div class="muted" style="margin:4px 0;">格式示例：<code>A1:B A2:D X3:ABDE</code>（空格或换行分隔，留空不改）</div>
+        <textarea id="bulkAnsInput" placeholder="例如：&#10;A26:E&#10;X3:ABDE&#10;X18:ABCD"></textarea>
+        <div class="row-wrap" style="margin-top:6px;">
+          <button class="btn" id="btnApplyBulkAns">应用批量标答</button>
+          <button class="btn" id="btnResetAnsOverrides">恢复默认标答</button>
+          <span class="muted" id="bulkAnsMsg"></span>
+        </div>
+      </div>
+
+      <div style="padding:10px;border:1px solid var(--err-bd);border-radius:var(--rs);background:var(--err-bg);">
+        <strong style="font-size:13px;color:var(--err);">危险区域（彻底抹除，与「开启新一轮」不同）</strong>
+        <div class="muted" style="margin:4px 0 8px;">仅当你确定要删除全部轮次、错题、笔记与收藏时使用。</div>
+        <button class="btn btn-d" id="btnAskClear">清空作答记录</button>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" data-close="backupModal">关闭</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Double-Confirm Clear -->
+<div class="modal-bg" id="clearConfirmModal">
+  <div class="modal">
+    <h3 style="color:var(--err);">二次确认：清空全部作答记录</h3>
+    <p class="muted">此操作会永久清空本套题所有轮次的历史快照、作答、错因标签与个人笔记，无法撤销。如只是想重刷，请点取消并改用「+ 新一轮」。</p>
+    <div class="modal-foot">
+      <button class="btn" data-close="clearConfirmModal">取消</button>
+      <button class="btn btn-d" id="btnDoClear">确定彻底清空</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Manual Edit Answer for Single Question -->
+<div class="modal-bg" id="editAnsModal">
+  <div class="modal">
+    <h3 id="editAnsTitle">修改标答</h3>
+    <p class="muted">对照书后参考答案勾选本题正确选项，保存后将立即按新标答重新判分。</p>
+    <div class="row-wrap" id="editAnsChecks" style="margin:10px 0;"></div>
+    <div class="modal-foot">
+      <button class="btn" data-close="editAnsModal">取消</button>
+      <button class="btn btn-p" id="btnSaveSingleAns">保存标答</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Cloud Auth (Login / Register / Password Reset) -->
+<div class="modal-bg" id="authModal">
+  <div class="modal">
+    <h3 id="authTitle">云端同步账号</h3>
+    <p class="muted" id="authDesc">登录或免费注册邮箱账号，实现手机与电脑跨设备云端同步（每人进度完全独立、互不可见）。未登录也可离线完整使用。</p>
+    <div id="authErr" class="note-box hidden" style="margin-bottom:10px;background:var(--err-bg);color:var(--err);border-color:var(--err-bd);"></div>
+    <div id="authOk" class="note-box hidden" style="margin-bottom:10px;background:var(--ok-bg);color:var(--ok);border-color:var(--ok-bd);"></div>
+    <div id="authTabs" class="seg" style="margin-bottom:12px;">
+      <button type="button" class="btn btn-active" id="tabLogin">登录</button>
+      <button type="button" class="btn" id="tabSignup">注册新账号</button>
+    </div>
+    <form id="authForm">
+      <div style="margin-bottom:8px;">
+        <div class="muted" style="margin-bottom:3px;">邮箱</div>
+        <input type="email" id="authEmail" required style="width:100%;" placeholder="your@email.com" autocomplete="email">
+      </div>
+      <div style="margin-bottom:6px;">
+        <div class="muted" style="margin-bottom:3px;">密码</div>
+        <input type="password" id="authPass" required minlength="6" style="width:100%;" placeholder="至少 6 位" autocomplete="current-password">
+      </div>
+      <div id="authResetRow" style="text-align:right;margin-bottom:10px;">
+        <button type="button" id="btnResetPass" style="background:none;border:none;color:var(--pri);font-size:12px;cursor:pointer;padding:2px 0;">忘记密码？发送重置邮件</button>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" data-close="authModal">取消</button>
+        <button type="submit" class="btn btn-p" id="btnLoginSubmit">登录同步</button>
+      </div>
+    </form>
+    <div id="authSignedIn" class="hidden">
+      <div class="tb-box" style="margin-bottom:10px;">当前已登录：<strong id="authUserLabel"></strong></div>
+      <div class="modal-foot">
+        <button class="btn" data-close="authModal">关闭</button>
+        <button class="btn btn-d" id="btnLogout">退出登录</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// =========================================================================
+// 1. 独立题库区（QUESTIONS）— 方便后续核对、勘误或追加
+// =========================================================================
+const STORAGE_KEY = "quiz_molcell2_ch07a_ax_v1";
+const APP_ID = "med-quiz-molcell2-ch07a";
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyB-cPNJswjxIxMDrpO90zhWvgZi35LtHH0",
+  authDomain: "homework-1ed6a.firebaseapp.com",
+  projectId: "homework-1ed6a",
+  storageBucket: "homework-1ed6a.firebasestorage.app",
+  messagingSenderId: "30011273248",
+  appId: "1:30011273248:web:e80a38bb0e2bf5006fcc45",
+  measurementId: "G-1MVZ40WLJB"
+};
+
+const QUESTIONS = [
+  {
+    "id": "A1",
+    "type": "A",
+    "num": "1",
+    "q": "原癌基因的作用是",
+    "options": {
+      "A": "促进细胞的生长和增殖，促进细胞分化、诱发凋亡",
+      "B": "促进细胞的生长和增殖，阻止细胞分化，抵抗凋亡",
+      "C": "抑制细胞的生长和增殖，促进细胞分化，诱发凋亡",
+      "D": "抑制细胞的生长和增殖，阻止细胞分化、抵抗凋亡",
+      "E": "促进细胞的生长和增殖，促进细胞分化，抵抗凋亡"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "原癌基因功能",
+      "细胞增殖与凋亡"
+    ],
+    "explanations": {
+      "A": "错误，原癌基因激活后不会诱发细胞凋亡，反而帮助细胞逃避凋亡。",
+      "B": "正确。可以把原癌基因想象成细胞的「油门」：它负责推动细胞生长和分裂（增殖），同时阻止细胞过早成熟停工（阻止分化）并防止细胞自毁（抵抗凋亡）。",
+      "C": "错误，这是抑癌基因（细胞「刹车」）的作用，与原癌基因相反。",
+      "D": "错误，原癌基因是促进而非抑制细胞生长和增殖。",
+      "E": "错误，教材中将原癌基因的总体功能概括为促进生长增殖、阻止分化、抵抗凋亡。"
+    }
+  },
+  {
+    "id": "A2",
+    "type": "A",
+    "num": "2",
+    "q": "抑癌基因的作用是",
+    "options": {
+      "A": "促进细胞的生长和增殖，促进细胞分化，诱发凋亡",
+      "B": "促进细胞的生长和增殖，阻止细胞分化，抵抗凋亡",
+      "C": "抑制细胞的生长和增殖，促进细胞分化，诱发凋亡",
+      "D": "抑制细胞的生长和增殖、阻止细胞分化，抵抗凋亡",
+      "E": "抑制细胞的生长和增殖，抑制细胞分化、诱发凋亡"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "抑癌基因功能",
+      "细胞增殖与凋亡"
+    ],
+    "explanations": {
+      "A": "错误，抑癌基因是抑制细胞过度生长和增殖，而不是促进。",
+      "B": "错误，这是原癌基因（「油门」）的作用，与抑癌基因相反。",
+      "C": "正确。抑癌基因就像细胞的「刹车」：它能踩住过度分裂（抑制生长和增殖）、引导细胞成熟分化，并在细胞严重受损时启动自毁程序（诱发凋亡）以防癌变。",
+      "D": "错误，抑癌基因是促进分化和诱发凋亡，而非阻止分化、抵抗凋亡。",
+      "E": "错误，抑癌基因促进细胞分化，而不是抑制分化。"
+    }
+  },
+  {
+    "id": "A3",
+    "type": "A",
+    "num": "3",
+    "q": "原癌基因是",
+    "options": {
+      "A": "人类基因组中具有正常功能的基因，基因序列正常",
+      "B": "人类基因组中具有致癌功能的基因、基因序列发生了突变",
+      "C": "病毒基因组中具有正常功能的基因，基因序列正常",
+      "D": "病毒基因组中具有致癌功能的基因，基因序列发生了突变",
+      "E": "人类基因组中具有正常功能的基因，基因序列发生了突变"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "原癌基因概念"
+    ],
+    "explanations": {
+      "A": "正确。原癌基因是每个正常人细胞里本来就有的「好基因」，序列正常，平时负责正常的生长发育；只有被突变或异常激活后，才变成致癌的「癌基因」。",
+      "B": "错误，序列突变且具备致癌功能后已称为「癌基因」，不再是原癌基因。",
+      "C": "错误，原癌基因存在于正常真核生物（包括人类）基因组中，而非病毒基因组。",
+      "D": "错误，这是病毒癌基因（v-onc）的特征，不是原癌基因。",
+      "E": "错误，原癌基因在正常状态下基因序列是正常的，并未发生突变。"
+    }
+  },
+  {
+    "id": "A4",
+    "type": "A",
+    "num": "4",
+    "q": "有致癌能力的急性转化逆转录病毒",
+    "options": {
+      "A": "属于DNA病毒",
+      "B": "含有癌基因E6和E7",
+      "C": "通过病毒基因组中含有的癌基因而诱发肿瘤",
+      "D": "通过激活宿主细胞的原癌基因而诱发肿瘤",
+      "E": "通过破坏宿主细胞的抑癌基因而诱发肿瘤"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "肿瘤病毒",
+      "急性转化逆转录病毒"
+    ],
+    "explanations": {
+      "A": "错误，逆转录病毒属于RNA病毒，而非DNA病毒。",
+      "B": "错误，E6和E7是人乳头瘤病毒（HPV，属于DNA病毒）的癌基因。",
+      "C": "正确。急性转化逆转录病毒自身就携带「病毒癌基因」（v-onc），感染宿主细胞后直接表达癌蛋白，能在几天内迅速诱发肿瘤。",
+      "D": "错误，通过插入激活宿主原癌基因诱发肿瘤的是「慢性转化逆转录病毒」，潜伏期较长。",
+      "E": "错误，破坏宿主抑癌基因（如p53、Rb）主要是DNA肿瘤病毒（如HPV的E6/E7）的致癌机制。"
+    }
+  },
+  {
+    "id": "A5",
+    "type": "A",
+    "num": "5",
+    "q": "原癌基因活化是",
+    "options": {
+      "A": "属于功能失活突变",
+      "B": "病毒基因组中正常的癌基因转变为具有致癌能力的癌基因的过程",
+      "C": "病毒基因组中正常的原癌基因转变为具有致癌能力的癌基因的过程",
+      "D": "人体细胞内正常的癌基因转变为具有致癌能力的癌基因的过程",
+      "E": "人体细胞内正常的原癌基因转变为具有致癌能力的癌基因的过程"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "原癌基因活化"
+    ],
+    "explanations": {
+      "A": "错误，原癌基因活化属于「功能获得性（gain-of-function）」改变，就像油门卡死；功能失活突变多见于抑癌基因。",
+      "B": "错误，原癌基因位于人体正常细胞基因组，不是病毒基因组里的「正常癌基因」。",
+      "C": "错误，病毒基因组携带的是病毒癌基因，而非原癌基因。",
+      "D": "错误，人体正常细胞中称为「原癌基因」，尚未致癌前不叫癌基因。",
+      "E": "正确。原癌基因活化就是指人体正常细胞内原本循规蹈矩的原癌基因，因突变、扩增、易位等原因失控，转变为能使细胞恶性转化的癌基因的过程。"
+    }
+  },
+  {
+    "id": "A6",
+    "type": "A",
+    "num": "6",
+    "q": "RAS癌基因编码的蛋白是",
+    "options": {
+      "A": "生长因子",
+      "B": "跨膜生长因子受体",
+      "C": "G蛋白",
+      "D": "酪氨酸蛋白激酶",
+      "E": "转录因子"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "癌基因产物分类",
+      "RAS"
+    ],
+    "explanations": {
+      "A": "错误，生长因子类的代表癌基因是SIS（编码PDGF β链）。",
+      "B": "错误，跨膜生长因子受体类的代表是EGFR（ERB-B）、HER-2（ERB-B2）。",
+      "C": "正确。RAS编码一种位于细胞膜内侧的低分子量（单体）G蛋白（又称GTP结合蛋白），负责把细胞膜收到的生长信号往下游（MAPK通路）传递。",
+      "D": "错误，非受体酪氨酸蛋白激酶的代表是SRC、ABL。",
+      "E": "错误，核内转录因子的代表是MYC、FOS、JUN。"
+    }
+  },
+  {
+    "id": "A7",
+    "type": "A",
+    "num": "7",
+    "q": "SRC癌基因编码的蛋白是",
+    "options": {
+      "A": "生长因子",
+      "B": "跨膜生长因子受体",
+      "C": "酪氨酸蛋白激酶",
+      "D": "丝氨酸/苏氨酸蛋白激酶",
+      "E": "转录因子"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "癌基因产物分类",
+      "SRC"
+    ],
+    "explanations": {
+      "A": "错误，生长因子类代表是SIS。",
+      "B": "错误，跨膜生长因子受体代表是EGFR等。",
+      "C": "正确。SRC是人类最早发现的癌基因之一，编码一种非受体型酪氨酸蛋白激酶，能给下游蛋白的酪氨酸加上磷酸基团来传递促增殖信号。",
+      "D": "错误，丝氨酸/苏氨酸蛋白激酶的代表是RAF。",
+      "E": "错误，核内转录因子代表是MYC、FOS、JUN。"
+    }
+  },
+  {
+    "id": "A8",
+    "type": "A",
+    "num": "8",
+    "q": "MYC癌基因编码的蛋白是",
+    "options": {
+      "A": "生长因子",
+      "B": "跨膜生长因子受体",
+      "C": "酪氨酸蛋白激酶",
+      "D": "丝氨酸/苏氨酸蛋白激酶",
+      "E": "转录因子"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "癌基因产物分类",
+      "MYC"
+    ],
+    "explanations": {
+      "A": "错误，生长因子类代表是SIS。",
+      "B": "错误，跨膜生长因子受体类代表是EGFR。",
+      "C": "错误，酪氨酸蛋白激酶代表是SRC、ABL。",
+      "D": "错误，丝氨酸/苏氨酸蛋白激酶代表是RAF。",
+      "E": "正确。MYC蛋白位于细胞核内，直接结合DNA启动子区调控促细胞增殖相关基因的转录，是典型的核内转录因子（DNA结合蛋白）。"
+    }
+  },
+  {
+    "id": "A9",
+    "type": "A",
+    "num": "9",
+    "q": "编码蛋白具有GTP酶活性的癌基因是",
+    "options": {
+      "A": "SRC",
+      "B": "RAS",
+      "C": "MYC",
+      "D": "PTEN",
+      "E": "TP53"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "RAS",
+      "GTP酶活性"
+    ],
+    "explanations": {
+      "A": "错误，SRC编码酪氨酸蛋白激酶，不具有GTP酶活性。",
+      "B": "正确。RAS是低分子量G蛋白，本身带有GTP酶活性：结合GTP时开启信号，把GTP水解成GDP后就关闭信号；突变后GTP酶活性受损，信号就会一直开着。",
+      "C": "错误，MYC编码核内转录因子，无GTP酶活性。",
+      "D": "错误，PTEN是抑癌基因，编码PIP3 3-磷酸酶。",
+      "E": "错误，TP53是抑癌基因，编码核内转录因子p53。"
+    }
+  },
+  {
+    "id": "A10",
+    "type": "A",
+    "num": "10",
+    "q": "编码蛋白属于转录因子的癌基因是",
+    "options": {
+      "A": "SRC",
+      "B": "RAS",
+      "C": "MYC",
+      "D": "PTEN",
+      "E": "TP53"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "癌基因产物分类",
+      "MYC"
+    ],
+    "explanations": {
+      "A": "错误，SRC编码细胞质内的酪氨酸蛋白激酶。",
+      "B": "错误，RAS编码细胞膜内侧的低分子量G蛋白。",
+      "C": "正确。MYC是典型的核内转录因子型癌基因，直接进入细胞核调节基因转录。",
+      "D": "错误，PTEN是抑癌基因（且产物是磷酸酶，非转录因子）。",
+      "E": "错误，TP53虽然编码转录因子p53，但它是抑癌基因而不是癌基因，注意审题！"
+    }
+  },
+  {
+    "id": "A11",
+    "type": "A",
+    "num": "11",
+    "q": "编码蛋白属于转录因子的抑癌基因是",
+    "options": {
+      "A": "RB",
+      "B": "RAS",
+      "C": "MYC",
+      "D": "PTEN",
+      "E": "TP53"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "抑癌基因",
+      "TP53"
+    ],
+    "explanations": {
+      "A": "错误，RB蛋白是细胞周期调控蛋白（通过结合并抑制转录因子E2F1起作用），本身不是经典转录因子。",
+      "B": "错误，RAS是癌基因，编码G蛋白。",
+      "C": "错误，MYC虽然编码转录因子，但它是癌基因而不是抑癌基因。",
+      "D": "错误，PTEN虽是抑癌基因，但编码的是磷酸酶而非转录因子。",
+      "E": "正确。TP53是著名的「基因组卫士」抑癌基因，其编码的p53蛋白是典型的核内转录因子，能结合DNA并激活p21、GADD45、BAX等下游基因转录。"
+    }
+  },
+  {
+    "id": "A12",
+    "type": "A",
+    "num": "12",
+    "q": "RB蛋白",
+    "options": {
+      "A": "能与E2F1结合并增强E2F1的功能",
+      "B": "能与E2F1结合并抑制E2F1的功能",
+      "C": "属于生长因子",
+      "D": "属于膜受体",
+      "E": "属于转录因子"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "抑癌基因",
+      "RB蛋白",
+      "细胞周期调控"
+    ],
+    "explanations": {
+      "A": "错误，RB蛋白结合E2F1后是「按住」并抑制它，而不是增强它。",
+      "B": "正确。未磷酸化的RB蛋白会紧紧抱住转录因子E2F1，阻止E2F1启动细胞进入DNA复制期（S期），从而起到给细胞分裂踩刹车的作用。",
+      "C": "错误，RB蛋白位于细胞核内，不属于分泌型生长因子。",
+      "D": "错误，RB蛋白不是细胞膜受体。",
+      "E": "错误，E2F1才是转录因子，RB蛋白是结合并抑制E2F1的负调控蛋白。"
+    }
+  },
+  {
+    "id": "A13",
+    "type": "A",
+    "num": "13",
+    "q": "TP53抑癌基因编码的蛋白是",
+    "options": {
+      "A": "生长因子",
+      "B": "跨膜生长因子受体",
+      "C": "酪氨酸蛋白激酶",
+      "D": "丝氨酸/苏氨酸蛋白激酶",
+      "E": "转录因子"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "抑癌基因",
+      "TP53"
+    ],
+    "explanations": {
+      "A": "错误，p53位于细胞核内，不属于细胞外分泌的生长因子。",
+      "B": "错误，p53不是细胞膜上的跨膜受体。",
+      "C": "错误，酪氨酸蛋白激酶多为癌基因产物（如SRC、EGFR）。",
+      "D": "错误，丝氨酸/苏氨酸蛋白激酶的代表是癌基因RAF，而非p53。",
+      "E": "正确。TP53编码的p53蛋白是核内转录因子，具有转录激活域、DNA结合域和寡聚化域，通过调控p21、BAX等基因转录发挥抑癌作用。"
+    }
+  },
+  {
+    "id": "A14",
+    "type": "A",
+    "num": "14",
+    "q": "PTEN抑癌基因的编码蛋白具有",
+    "options": {
+      "A": "腺苷酸环化酶活性",
+      "B": "蛋白激酶A活性",
+      "C": "酪氨酸蛋白激酶活性",
+      "D": "GTP酶活性",
+      "E": "磷脂酰肌醇-3,4,5-三磷酸3-磷酸酶活性"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "抑癌基因",
+      "PTEN",
+      "PI3K/AKT通路"
+    ],
+    "explanations": {
+      "A": "错误，腺苷酸环化酶用于合成cAMP，与PTEN无关。",
+      "B": "错误，蛋白激酶A（PKA）受cAMP激活，不是PTEN的活性。",
+      "C": "错误，PTEN是「去磷酸」的磷酸酶，不是「加磷酸」的激酶。",
+      "D": "错误，GTP酶活性是RAS等G蛋白的特征。",
+      "E": "正确。PI3K会把PIP2变成促增殖信号分子PIP3；PTEN恰恰做相反的事，它具有PIP3（磷脂酰肌醇-3,4,5-三磷酸）3-磷酸酶活性，把PIP3拆回PIP2，从而关闭PI3K/AKT促增殖通路。"
+    }
+  },
+  {
+    "id": "A15",
+    "type": "A",
+    "num": "15",
+    "q": "不属于原癌基因活化机制的是",
+    "options": {
+      "A": "基因扩增",
+      "B": "启动子区高度甲基化",
+      "C": "基因突变",
+      "D": "染色体易位",
+      "E": "获得启动子或增强子"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "原癌基因活化机制",
+      "表观遗传"
+    ],
+    "explanations": {
+      "A": "错误（属于活化机制），基因扩增使原癌基因拷贝数暴增、过量表达。",
+      "B": "正确（本题选不属于）。启动子区CpG岛高度甲基化会给基因「上锁」，导致基因沉默失活，因此这是「抑癌基因失活」的机制，而不是原癌基因活化机制。",
+      "C": "错误（属于活化机制），点突变等可使原癌基因产物持续激活（如RAS突变）。",
+      "D": "错误（属于活化机制），染色体易位可产生致癌融合蛋白（如BCR-ABL）或将原癌基因搬到强启动子旁（如MYC）。",
+      "E": "错误（属于活化机制），逆转录病毒LTR插入可提供强启动子或增强子，使原癌基因过量表达。"
+    }
+  },
+  {
+    "id": "A16",
+    "type": "A",
+    "num": "16",
+    "q": "属于抑癌基因失活机制的是",
+    "options": {
+      "A": "基因扩增",
+      "B": "获得强启动子",
+      "C": "获得增强子",
+      "D": "染色体易位",
+      "E": "杂合性丢失"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "抑癌基因失活机制",
+      "杂合性丢失"
+    ],
+    "explanations": {
+      "A": "错误，基因扩增是增加表达量，属于原癌基因的活化机制。",
+      "B": "错误，获得强启动子会增强转录表达，属于原癌基因的活化机制。",
+      "C": "错误，获得增强子同样是原癌基因的活化机制。",
+      "D": "错误，染色体易位在教材中归为原癌基因的活化机制。",
+      "E": "正确。抑癌基因常见3种失活方式：①基因突变；②杂合性丢失（LOH，正常的那份等位基因也丢了，导致彻底失活）；③启动子区高度甲基化。"
+    }
+  },
+  {
+    "id": "A17",
+    "type": "A",
+    "num": "17",
+    "q": "关于病毒癌基因叙述正确的是",
+    "options": {
+      "A": "不引起感染宿主细胞发生肿瘤",
+      "B": "只来源于DNA病毒基因组",
+      "C": "属于原癌基因",
+      "D": "能随机整合于宿主细胞基因组",
+      "E": "LTR与原癌基因激活无关"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "病毒癌基因"
+    ],
+    "explanations": {
+      "A": "错误，病毒癌基因携带强致癌能力，可迅速引起宿主细胞恶性转化。",
+      "B": "错误，逆转录病毒（RNA病毒）和某些DNA病毒都可以携带病毒癌基因。",
+      "C": "错误，原癌基因存在于正常细胞基因组中；病毒癌基因（v-onc）是病毒感染宿主时「顺手偷走」并改造的致癌基因，不属于原癌基因。",
+      "D": "正确。逆转录病毒反转录成前病毒DNA后，其携带的病毒癌基因可随机整合到宿主细胞基因组中并表达。",
+      "E": "错误，逆转录病毒的长末端重复序列（LTR）含有强启动子和增强子，插入宿主原癌基因附近可强烈激活原癌基因。"
+    }
+  },
+  {
+    "id": "A18",
+    "type": "A",
+    "num": "18",
+    "q": "关于TP53基因描述不正确的是",
+    "options": {
+      "A": "是一种转录因子",
+      "B": "正常细胞存在野生型TP53",
+      "C": "在肿瘤细胞中突变失活",
+      "D": "促进p21蛋白表达",
+      "E": "不参与DNA损伤的修复"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "TP53",
+      "DNA损伤修复"
+    ],
+    "explanations": {
+      "A": "错误（描述正确），TP53编码的p53蛋白确实是核内转录因子。",
+      "B": "错误（描述正确），正常细胞中存在功能完好的野生型TP53来守护基因组。",
+      "C": "错误（描述正确），超过半数人类恶性肿瘤中存在TP53突变失活。",
+      "D": "错误（描述正确），DNA受损时p53激活p21转录，使细胞停在G1期等待修复。",
+      "E": "正确（本题选不正确）。p53被誉为「基因组卫士」，当DNA受损时，它会激活GADD45等DNA修复基因并暂停细胞周期以便修复，若修不好则启动凋亡，因此深度参与DNA损伤修复。"
+    }
+  },
+  {
+    "id": "A19",
+    "type": "A",
+    "num": "19",
+    "q": "下列不属于癌基因产物的是",
+    "options": {
+      "A": "生长因子",
+      "B": "生长因子受体",
+      "C": "第二信使分子",
+      "D": "细胞信号转导蛋白",
+      "E": "转录因子"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "癌基因产物分类"
+    ],
+    "explanations": {
+      "A": "错误（属于），如SIS编码血小板衍生生长因子（PDGF）。",
+      "B": "错误（属于），如EGFR、HER-2编码生长因子受体。",
+      "C": "正确（本题选不属于）。基因编码的是蛋白质，而第二信使分子（如cAMP、cGMP、IP3、DAG、Ca2+、PIP3等）是小分子化合物或离子，不是基因直接编码的蛋白质产物。",
+      "D": "错误（属于），如RAS、RAF、SRC等都是细胞内信号转导蛋白。",
+      "E": "错误（属于），如MYC、FOS、JUN等都是核内转录因子。"
+    }
+  },
+  {
+    "id": "A20",
+    "type": "A",
+    "num": "20",
+    "q": "关于原癌基因描述不正确的是",
+    "options": {
+      "A": "存在于DNA或RNA肿瘤病毒",
+      "B": "在进化上高度保守",
+      "C": "激活后导致肿瘤",
+      "D": "正常细胞基因组中存在",
+      "E": "维持正常细胞生长等功能"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "原癌基因特点"
+    ],
+    "explanations": {
+      "A": "正确（本题选不正确）。存在于DNA或RNA肿瘤病毒中的是「病毒癌基因」，而「原癌基因」存在于正常真核细胞基因组中。",
+      "B": "错误（描述正确），原癌基因在从酵母到人类的漫长进化中高度保守，说明其生理功能至关重要。",
+      "C": "错误（描述正确），原癌基因发生突变、扩增等激活后转变为癌基因，可导致肿瘤。",
+      "D": "错误（描述正确），每个正常人体细胞基因组里都含有原癌基因。",
+      "E": "错误（描述正确），正常情况下原癌基因维持细胞的正常生长、增殖和发育。"
+    }
+  },
+  {
+    "id": "A21",
+    "type": "A",
+    "num": "21",
+    "q": "可导致致癌的融合蛋白产生的是",
+    "options": {
+      "A": "染色体易位",
+      "B": "基因启动子区高度甲基化",
+      "C": "基因扩增",
+      "D": "基因突变",
+      "E": "获得强启动子或增强子"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "原癌基因活化机制",
+      "染色体易位"
+    ],
+    "explanations": {
+      "A": "正确。染色体易位就是两条不同染色体断掉后「互相接错」，可能把两个原本分开的基因拼成一个新的融合基因（例如9号与22号染色体易位形成BCR-ABL融合基因），表达出持续活跃的致癌融合蛋白。",
+      "B": "错误，启动子高度甲基化导致基因表达关闭（抑癌基因失活），不产生融合蛋白。",
+      "C": "错误，基因扩增只增加原有基因的拷贝数和表达量，不产生新融合蛋白。",
+      "D": "错误，点突变等基因突变改变单个或少数氨基酸，不会将两个基因拼接成融合蛋白。",
+      "E": "错误，获得强启动子或增强子只提高原基因的转录水平，不改变蛋白质拼接结构。"
+    }
+  },
+  {
+    "id": "A22",
+    "type": "A",
+    "num": "22",
+    "q": "导致原癌基因拷贝数和转录水平均上调的是",
+    "options": {
+      "A": "基因突变",
+      "B": "染色体易位",
+      "C": "获得启动子或增强子",
+      "D": "基因启动子区高度甲基化",
+      "E": "基因扩增"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "原癌基因活化机制",
+      "基因扩增"
+    ],
+    "explanations": {
+      "A": "错误，基因突变改变碱基序列和蛋白活性，不增加基因拷贝数。",
+      "B": "错误，染色体易位改变基因位置或形成融合基因，不以增加拷贝数为主。",
+      "C": "错误，获得强启动子/增强子提高转录水平，但不增加DNA拷贝数。",
+      "D": "错误，启动子区高度甲基化是下调（抑制）转录，且不改变拷贝数。",
+      "E": "正确。基因扩增就像把一页指令复印了几十上百份，既增加了原癌基因的DNA拷贝数，又大幅提高了其转录和蛋白表达水平（如乳腺癌中的HER-2扩增）。"
+    }
+  },
+  {
+    "id": "A23",
+    "type": "A",
+    "num": "23",
+    "q": "作为重要靶点已成功研发出药物并用于临床恶性肿瘤靶向治疗的是",
+    "options": {
+      "A": "PTEN",
+      "B": "RAS",
+      "C": "EGFR",
+      "D": "TP53",
+      "E": "MYC"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "肿瘤靶向治疗",
+      "EGFR"
+    ],
+    "explanations": {
+      "A": "错误，PTEN是抑癌基因（功能丧失），目前临床上很难用小分子药物直接「恢复」丢失的抑癌基因。",
+      "B": "错误，在教材编写时期RAS长期被称为「不可成药」靶点（虽近年已有KRAS G12C抑制剂，但教材经典代表靶点是EGFR）。",
+      "C": "正确。EGFR（表皮生长因子受体）是跨膜酪氨酸激酶受体，已成功研发吉非替尼、厄洛替尼、奥希替尼（小分子抑制剂）和西妥昔单抗（单抗）等经典靶向药，广泛用于肺癌、结直肠癌等治疗。",
+      "D": "错误，TP53是抑癌基因，目前尚无广泛用于临床常规治疗的直接恢复p53功能的靶向药。",
+      "E": "错误，MYC位于细胞核内且缺乏合适的小分子结合口袋，目前尚无获批临床的直接靶向药。"
+    }
+  },
+  {
+    "id": "A24",
+    "type": "A",
+    "num": "24",
+    "q": "原癌基因激活和抑癌基因失活的机制都有",
+    "options": {
+      "A": "基因扩增",
+      "B": "杂合性丢失",
+      "C": "启动子区高度甲基化",
+      "D": "染色体易位",
+      "E": "基因突变"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "原癌基因活化机制",
+      "抑癌基因失活机制"
+    ],
+    "explanations": {
+      "A": "错误，基因扩增仅见于原癌基因激活。",
+      "B": "错误，杂合性丢失（LOH）是抑癌基因彻底失活的典型机制。",
+      "C": "错误，启动子区高度甲基化导致表达沉默，是抑癌基因失活机制。",
+      "D": "错误，染色体易位在教材中主要作为原癌基因激活机制。",
+      "E": "正确。基因突变是两者共有的机制：原癌基因发生功能获得性突变会被「激活」（如RAS点突变），抑癌基因发生功能丧失性突变会被「失活」（如TP53突变）。"
+    }
+  },
+  {
+    "id": "A25",
+    "type": "A",
+    "num": "25",
+    "q": "关于生长因子的叙述不正确的是",
+    "options": {
+      "A": "多数为肽类或蛋白类物质",
+      "B": "细胞分泌的生长因子可作用于临近细胞，也可作用于其自身",
+      "C": "生长因子的功能主要是正调节靶细胞生长",
+      "D": "大部分生长因子受体具有丝氨酸/苏氨酸激酶活性",
+      "E": "生长因子主要通过细胞内信号转导而发挥其功能"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "生长因子",
+      "生长因子受体"
+    ],
+    "explanations": {
+      "A": "错误（叙述正确），大多数生长因子（如EGF、PDGF、VEGF）的化学本质是多肽或蛋白质。",
+      "B": "错误（叙述正确），生长因子主要以旁分泌（作用于邻近细胞）和自分泌（作用于自身）方式发挥作用。",
+      "C": "错误（叙述正确），生长因子主要正调节靶细胞的生长、增殖和分化。",
+      "D": "正确（本题选不正确）。大部分生长因子受体（如EGFR、PDGFR、VEGFR）具有的是「酪氨酸蛋白激酶」活性（RTK），而不是丝氨酸/苏氨酸激酶活性（仅TGF-β受体等少数例外）。",
+      "E": "错误（叙述正确），生长因子与膜受体结合后，通过胞内信号转导通路（如MAPK、PI3K-AKT）把信号传到细胞核。"
+    }
+  },
+  {
+    "id": "A26",
+    "type": "A",
+    "num": "26",
+    "q": "关于EGFR的叙述不正确的是",
+    "options": {
+      "A": "属于原癌基因，活化后才转化为癌基因",
+      "B": "具有丝氨酸/苏氨酸蛋白激酶活性",
+      "C": "配体EGF与其结合后将其激活",
+      "D": "被激活后可激活MAPK途径",
+      "E": "EGFR是恶性肿瘤如肺癌治疗的重要分子靶点"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "EGFR",
+      "生长因子受体"
+    ],
+    "explanations": {
+      "A": "错误（叙述正确），EGFR在正常细胞中是原癌基因，过表达或突变激活后才成为癌基因。",
+      "B": "正确（本题选不正确）。EGFR是典型的「受体酪氨酸蛋白激酶」（RTK），具有酪氨酸蛋白激酶活性，而非丝氨酸/苏氨酸蛋白激酶活性。",
+      "C": "错误（叙述正确），表皮生长因子（EGF）与EGFR胞外段结合后诱导其二聚化并激活。",
+      "D": "错误（叙述正确），活化的EGFR可通过RAS-RAF-MEK-ERK激活MAPK途径促进增殖。",
+      "E": "错误（叙述正确），EGFR突变是非小细胞肺癌等肿瘤靶向治疗的核心靶点。"
+    }
+  },
+  {
+    "id": "A27",
+    "type": "A",
+    "num": "27",
+    "q": "关于肿瘤病毒的叙述正确的是",
+    "options": {
+      "A": "病毒有致癌能力并不意味着其一定含有病毒癌基因",
+      "B": "急性转化逆转录病毒含有癌基因、能在几天内迅速诱发肿瘤",
+      "C": "慢性转化逆转录病毒通过将其基因组插入至宿主细胞的原癌基因附近从而激活原癌基因而诱发肿瘤，故其致癌效应较慢",
+      "D": "病毒癌基因也是病毒基因组的一部分，参与病毒的复制包装",
+      "E": "PDGF拮抗剂可作为抗肿瘤靶向药物"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "肿瘤病毒",
+      "病毒癌基因"
+    ],
+    "textbookNote": "原书题干印作「关于肿瘤病毒的叙述正确的是」，但A、B、C、E均为正确表述，唯独D错误（病毒癌基因是病毒从宿主捕获的，并不参与病毒自身的复制与包装），且原书参考答案给的是 D。高度怀疑原书题干漏印了「不」字（应为「不正确的是」）。本题保留原书标答 D。",
+    "explanations": {
+      "A": "该项本身说法正确：例如慢性转化逆转录病毒就不含病毒癌基因，而是靠插入激活宿主原癌基因致癌。",
+      "B": "该项本身说法正确：急性转化逆转录病毒自带癌基因，致癌迅速。",
+      "C": "该项本身说法正确：慢性转化逆转录病毒靠LTR插入激活宿主原癌基因，潜伏期长、致癌较慢。",
+      "D": "原书标答（此项叙述实际错误，疑似题干漏印「不」字）。病毒癌基因并非病毒生存所必需，不参与病毒的复制和包装。",
+      "E": "该项本身说法正确：阻断生长因子PDGF及其受体信号通路是抗肿瘤靶向治疗策略之一。"
+    }
+  },
+  {
+    "id": "A28",
+    "type": "A",
+    "num": "28",
+    "q": "原癌基因RAS突变后，持续处于结合GTP的组成性激活状态，是因为",
+    "options": {
+      "A": "突变的RAS蛋白不容易结合GTP",
+      "B": "突变的RAS蛋白转变为三聚体G蛋白",
+      "C": "突变的RAS蛋白不易受鸟嘌呤核苷酸交换因子（GEF）作用而失活",
+      "D": "突变的RAS蛋白不易受GTP酶激活蛋白（GAP）作用而失活",
+      "E": "突变的RAS蛋白不易受腺嘌呤核苷酸交换因子（GEF）作用而失活"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "RAS突变机制",
+      "GAP与GEF"
+    ],
+    "explanations": {
+      "A": "错误，突变的RAS是持续结合着GTP不放，而不是不容易结合GTP。",
+      "B": "错误，RAS始终是单体低分子量G蛋白，不会变成三聚体G蛋白。",
+      "C": "错误，GEF（鸟嘌呤核苷酸交换因子，如SOS）的作用是帮RAS丢掉GDP、换上GTP从而「激活」RAS，而不是让它失活。",
+      "D": "正确。GAP（GTP酶激活蛋白）就像给RAS关开关的手，能促使RAS水解GTP变成GDP而失活；RAS发生错义突变后对GAP不敏感，GTP水解不了，就一直卡在激活状态。",
+      "E": "错误，GEF是「鸟嘌呤」核苷酸交换因子（不是腺嘌呤），且GEF负责激活而非失活。"
+    }
+  },
+  {
+    "id": "A29",
+    "type": "A",
+    "num": "29",
+    "q": "原癌基因RAS突变激活后，主要激活",
+    "options": {
+      "A": "cAMP-PKA途径",
+      "B": "cGMP-PKG途径",
+      "C": "JAK-STAT途径",
+      "D": "MAPK途径",
+      "E": "核受体信号途径"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "RAS",
+      "MAPK途径"
+    ],
+    "explanations": {
+      "A": "错误，cAMP-PKA途径主要由Gs偶联的G蛋白偶联受体（GPCR）激活。",
+      "B": "错误，cGMP-PKG途径主要由NO或心钠素（ANP）等激活鸟苷酸环化酶触发。",
+      "C": "错误，JAK-STAT途径主要由干扰素、白介素等细胞因子受体激活。",
+      "D": "正确。活化的RAS会立即招募并激活下游的RAF（MAPKKK）→ MEK（MAPKK）→ ERK（MAPK），即经典的MAPK三级磷酸化级联途径，促进细胞增殖。",
+      "E": "错误，核受体信号途径由脂溶性激素（如类固醇激素、甲状腺激素）直接进入细胞结合核受体启动。"
+    }
+  },
+  {
+    "id": "A30",
+    "type": "A",
+    "num": "30",
+    "q": "▲下列有关病毒癌基因概念的叙述，正确的是",
+    "options": {
+      "A": "表达产物可抑制细胞恶性变",
+      "B": "亦称为原癌基因",
+      "C": "存在于正常细胞",
+      "D": "具有致宿主细胞恶变能力",
+      "E": "表达产物为宿主活动所必需"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "病毒癌基因"
+    ],
+    "explanations": {
+      "A": "错误，抑制细胞恶变的是抑癌基因，病毒癌基因是促进细胞恶变。",
+      "B": "错误，原癌基因指细胞癌基因（c-onc），病毒癌基因（v-onc）不称原癌基因。",
+      "C": "错误，病毒癌基因存在于肿瘤病毒中，正常细胞中存在的是原癌基因。",
+      "D": "正确。病毒癌基因的核心特征就是感染宿主细胞后能使其发生恶性转化（恶变）。",
+      "E": "错误，病毒癌基因既非宿主正常活动所必需，也非病毒复制所必需。"
+    }
+  },
+  {
+    "id": "A31",
+    "type": "A",
+    "num": "31",
+    "q": "▲关于病毒癌基因叙述，正确的是",
+    "options": {
+      "A": "主要存在于前病毒中",
+      "B": "在体外不能引起细胞转化",
+      "C": "又称原癌基因",
+      "D": "可直接合成蛋白质",
+      "E": "感染宿主细胞能随即整合于宿主细胞基因组"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "病毒癌基因"
+    ],
+    "explanations": {
+      "A": "错误，病毒癌基因存在于肿瘤病毒基因组中，并非仅在前病毒中。",
+      "B": "错误，携带病毒癌基因的病毒在体外培养条件下也能迅速引起细胞恶性转化。",
+      "C": "错误，原癌基因是正常真核细胞中的基因，不能与病毒癌基因混为一谈。",
+      "D": "错误，病毒癌基因是核酸序列，需经转录、翻译（依赖宿主核糖体等系统）才能合成蛋白质。",
+      "E": "正确。肿瘤病毒感染宿主细胞后，其基因组（逆转录病毒先反转录为DNA）能随机整合到宿主细胞基因组中并表达癌蛋白。"
+    }
+  },
+  {
+    "id": "A32",
+    "type": "A",
+    "num": "32",
+    "q": "▲关于抑癌基因的正确叙述是",
+    "options": {
+      "A": "其产物具有抑制细胞增殖的能力",
+      "B": "与癌基因的表达无关",
+      "C": "肿瘤细胞出现时才表达",
+      "D": "不存在于人类正常细胞",
+      "E": "缺失与细胞的增殖和分化有关的因子"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "抑癌基因"
+    ],
+    "explanations": {
+      "A": "正确。抑癌基因的核心功能就是编码抑制细胞过度增殖、促进分化和诱导凋亡的蛋白质。",
+      "B": "错误，抑癌基因与癌基因在细胞周期和信号通路中相互制衡、密切相关。",
+      "C": "错误，正常细胞中抑癌基因就持续或按需表达以维持秩序；肿瘤细胞中它往往是失活或丢失了。",
+      "D": "错误，人类正常细胞基因组中本来就存在抑癌基因。",
+      "E": "错误，抑癌基因编码的是调控增殖分化的正常抑癌蛋白，并非「缺失有关因子」。"
+    }
+  },
+  {
+    "id": "A33",
+    "type": "A",
+    "num": "33",
+    "q": "★下列关于细胞原癌基因的叙述，正确的是",
+    "options": {
+      "A": "存在于DNA病毒中",
+      "B": "存在于正常真核生物基因组中",
+      "C": "存在于RNA病毒中",
+      "D": "正常细胞含有即可导致肿瘤的发生"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "原癌基因概念"
+    ],
+    "explanations": {
+      "A": "错误，DNA病毒中携带的是病毒癌基因，不是细胞原癌基因。",
+      "B": "正确。细胞原癌基因（c-onc）广泛存在于正常真核生物基因组中，是细胞正常生长增殖所必需的。",
+      "C": "错误，RNA肿瘤病毒携带的是病毒癌基因。",
+      "D": "错误，正常细胞里本来就有原癌基因，只有发生突变或异常激活后才可能导致肿瘤。"
+    }
+  },
+  {
+    "id": "A34",
+    "type": "A",
+    "num": "34",
+    "q": "★下列可以导致原癌基因激活的机制是",
+    "options": {
+      "A": "获得启动子",
+      "B": "转录因子与RNA的结合",
+      "C": "抑癌基因的过表达",
+      "D": "p53蛋白诱导细胞凋亡"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "原癌基因活化机制"
+    ],
+    "explanations": {
+      "A": "正确。病毒LTR插入等使原癌基因获得强启动子或增强子，会大幅提高其转录表达，属于经典的原癌基因活化机制。",
+      "B": "错误，转录因子通常结合的是DNA启动子/增强子区域，且这不属于原癌基因活化机制。",
+      "C": "错误，抑癌基因过表达会抑制细胞增殖，与原癌基因激活方向相反。",
+      "D": "错误，p53诱导受损细胞凋亡是抑癌机制，能防止肿瘤发生。"
+    }
+  },
+  {
+    "id": "A35",
+    "type": "A",
+    "num": "35",
+    "q": "★下列关于PTEN的叙述，正确的是",
+    "options": {
+      "A": "细胞内受体",
+      "B": "抑癌基因产物",
+      "C": "作为第二信使",
+      "D": "具有丝氨酸/苏氨酸激酶活性"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "抑癌基因",
+      "PTEN"
+    ],
+    "explanations": {
+      "A": "错误，PTEN是具有磷酸酶活性的胞内酶，不是受体。",
+      "B": "正确。PTEN是重要的抑癌基因，其编码蛋白通过去磷酸化PIP3抑制PI3K/AKT通路而发挥抑癌功能。",
+      "C": "错误，PTEN是蛋白质酶，不是小分子第二信使（它反而是分解第二信使PIP3的酶）。",
+      "D": "错误，PTEN具有的是磷酸酶活性（去磷酸），而不是激酶活性（加磷酸）。"
+    }
+  },
+  {
+    "id": "A36",
+    "type": "A",
+    "num": "36",
+    "q": "★下列关于原癌基因的叙述，正确的是",
+    "options": {
+      "A": "只存在哺乳动物中",
+      "B": "进化过程中高度变异",
+      "C": "维持正常细胞生理功能",
+      "D": "Rb基因是最早发现的原癌基因"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "原癌基因特点"
+    ],
+    "explanations": {
+      "A": "错误，原癌基因广泛存在于几乎所有真核生物（甚至酵母、果蝇等低等真核生物）中，不止哺乳动物。",
+      "B": "错误，原癌基因在进化过程中「高度保守」，而非高度变异。",
+      "C": "正确。在正常生理状态下，原癌基因编码生长因子、受体、信号蛋白等，负责维持细胞正常的生长、增殖和分化功能。",
+      "D": "错误，RB基因是最早发现的「抑癌基因」，而不是原癌基因（最早发现的癌基因是src）。"
+    }
+  },
+  {
+    "id": "A37",
+    "type": "A",
+    "num": "37",
+    "q": "★产物为生长因子受体的癌基因是",
+    "options": {
+      "A": "ras",
+      "B": "sis",
+      "C": "myc",
+      "D": "Cyclin D",
+      "E": "erb-B2"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "癌基因产物分类",
+      "生长因子受体"
+    ],
+    "explanations": {
+      "A": "错误，ras编码胞膜内侧低分子量G蛋白（信号转导分子）。",
+      "B": "错误，sis编码血小板衍生生长因子（PDGF，属于生长因子而非受体）。",
+      "C": "错误，myc编码核内转录因子。",
+      "D": "错误，Cyclin D编码细胞周期蛋白D，参与调控细胞周期进程。",
+      "E": "正确。erb-B2（又称HER-2/neu）与erb-B（EGFR）一样，编码跨膜表皮生长因子受体家族成员，在部分乳腺癌中常发生基因扩增。"
+    }
+  },
+  {
+    "id": "A38",
+    "type": "A",
+    "num": "A2-1",
+    "q": "患者，女，66岁，不吸烟，因“反复咳嗽伴痰中带血2月，头晕1周余”入院体检。胸部CT示：右上肺前段占位，约3cm×3cm，提示肺恶性病变可能，累及纵隔胸膜，两肺多发小病灶，胸椎3、5椎体破坏，提示骨转移可能，纵隔内多发小淋巴结。头颅磁共振成像（MRI）：颅内三个占位，最大病灶位于顶叶，约2cm×2cm，周围见明显水肿带。腹部B超检测未见异常。骨扫描见胸椎3、5椎体放射性浓聚。CT引导下行右肺肿块穿刺活检，肺部穿刺病理示：肺腺癌。病理检测结果显示，抑癌基因TP53表达阳性。抑癌基因TP53在各种癌症中最常见的失活机制是",
+    "options": {
+      "A": "基因突变",
+      "B": "基因扩增",
+      "C": "启动子甲基化",
+      "D": "启动子获得",
+      "E": "染色体易位"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "抑癌基因失活机制",
+      "TP53"
+    ],
+    "explanations": {
+      "A": "正确。在人类各种恶性肿瘤中，TP53最常见的失活方式是基因突变（尤其是错义点突变，突变后的p53蛋白半衰期变长反而在免疫组化中常呈「阳性」积聚，但已丧失正常抑癌功能）。",
+      "B": "错误，基因扩增是原癌基因的活化机制，不是TP53的失活机制。",
+      "C": "错误，启动子甲基化虽可导致部分抑癌基因失活，但不是TP53最常见的失活方式。",
+      "D": "错误，启动子获得是原癌基因的活化机制。",
+      "E": "错误，染色体易位主要引起原癌基因活化（如形成融合基因），不是TP53主要失活机制。"
+    }
+  },
+  {
+    "id": "A39",
+    "type": "A",
+    "num": "A2-2",
+    "q": "女性患者，55岁，乏力、头晕半年，查体发现脾肿大，外周血常规检查提示贫血，白细胞为45×10⁹/L，血和骨髓涂片检查可见大量中幼粒细胞、晚幼粒细胞，费城染色体（Ph）呈阳性，诊断为慢性粒细胞白血病。该患者的原癌基因活化机制是",
+    "options": {
+      "A": "基因扩增",
+      "B": "启动子获得",
+      "C": "启动子甲基化",
+      "D": "增强子获得",
+      "E": "染色体易位"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "原癌基因活化机制",
+      "Ph染色体",
+      "染色体易位"
+    ],
+    "explanations": {
+      "A": "错误，慢性粒细胞白血病（CML）中Ph染色体的本质不是基因扩增。",
+      "B": "错误，Ph染色体并非单纯获得病毒启动子所致。",
+      "C": "错误，启动子甲基化会抑制基因表达，不属于原癌基因活化机制。",
+      "D": "错误，Ph染色体并非由增强子插入引起。",
+      "E": "正确。费城染色体（Ph染色体）是9号和22号染色体长臂相互易位 t(9;22)(q34;q11) 的结果，使9号染色体上的ABL原癌基因与22号染色体上的BCR基因拼接成BCR-ABL融合基因，持续激活酪氨酸激酶引发白血病。"
+    }
+  },
+  {
+    "id": "B1",
+    "type": "A",
+    "subType": "B",
+    "num": "B1",
+    "groupLabel": "B型题（1～5题共用备选答案：A. RAS  B. RAF  C. EGFR  D. MYC  E. SIS）",
+    "q": "编码产物为跨膜生长因子受体",
+    "options": {
+      "A": "RAS",
+      "B": "RAF",
+      "C": "EGFR",
+      "D": "MYC",
+      "E": "SIS"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "癌基因产物分类",
+      "EGFR"
+    ],
+    "explanations": {
+      "A": "错误，RAS编码细胞膜内侧的低分子量GTP结合蛋白（G蛋白）。",
+      "B": "错误，RAF编码胞内丝氨酸/苏氨酸蛋白激酶。",
+      "C": "正确。EGFR（表皮生长因子受体）横跨细胞膜，胞外结合EGF，胞内具有酪氨酸激酶活性。",
+      "D": "错误，MYC编码细胞核内的DNA结合蛋白（转录因子）。",
+      "E": "错误，SIS编码分泌型的血小板衍生生长因子（PDGF）。"
+    }
+  },
+  {
+    "id": "B2",
+    "type": "A",
+    "subType": "B",
+    "num": "B2",
+    "groupLabel": "B型题（1～5题共用备选答案：A. RAS  B. RAF  C. EGFR  D. MYC  E. SIS）",
+    "q": "编码产物为生长因子",
+    "options": {
+      "A": "RAS",
+      "B": "RAF",
+      "C": "EGFR",
+      "D": "MYC",
+      "E": "SIS"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "癌基因产物分类",
+      "SIS"
+    ],
+    "explanations": {
+      "A": "错误，RAS编码膜结合的GTP结合蛋白。",
+      "B": "错误，RAF编码丝氨酸/苏氨酸蛋白激酶。",
+      "C": "错误，EGFR编码跨膜生长因子受体。",
+      "D": "错误，MYC编码核内转录因子（DNA结合蛋白）。",
+      "E": "正确。SIS编码血小板衍生生长因子（PDGF）的β链，是最经典的生长因子类癌基因。"
+    }
+  },
+  {
+    "id": "B3",
+    "type": "A",
+    "subType": "B",
+    "num": "B3",
+    "groupLabel": "B型题（1～5题共用备选答案：A. RAS  B. RAF  C. EGFR  D. MYC  E. SIS）",
+    "q": "编码产物为丝氨酸/苏氨酸蛋白激酶",
+    "options": {
+      "A": "RAS",
+      "B": "RAF",
+      "C": "EGFR",
+      "D": "MYC",
+      "E": "SIS"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "癌基因产物分类",
+      "RAF"
+    ],
+    "explanations": {
+      "A": "错误，RAS是GTP结合蛋白，不是蛋白激酶。",
+      "B": "正确。RAF位于RAS下游，是MAPK级联反应的第一级激酶（MAPKKK），属于丝氨酸/苏氨酸蛋白激酶。",
+      "C": "错误，EGFR具有的是酪氨酸蛋白激酶活性，而非丝氨酸/苏氨酸激酶活性。",
+      "D": "错误，MYC是核内转录因子，不是激酶。",
+      "E": "错误，SIS是生长因子，不是激酶。"
+    }
+  },
+  {
+    "id": "B4",
+    "type": "A",
+    "subType": "B",
+    "num": "B4",
+    "groupLabel": "B型题（1～5题共用备选答案：A. RAS  B. RAF  C. EGFR  D. MYC  E. SIS）",
+    "q": "编码产物为膜结合的GTP结合蛋白",
+    "options": {
+      "A": "RAS",
+      "B": "RAF",
+      "C": "EGFR",
+      "D": "MYC",
+      "E": "SIS"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "癌基因产物分类",
+      "RAS"
+    ],
+    "explanations": {
+      "A": "正确。RAS蛋白锚定在细胞膜内侧面，通过结合GTP（激活）或GDP（失活）起分子开关作用，是膜结合的低分子量GTP结合蛋白。",
+      "B": "错误，RAF是丝氨酸/苏氨酸蛋白激酶。",
+      "C": "错误，EGFR是跨膜生长因子受体。",
+      "D": "错误，MYC是核内DNA结合蛋白（转录因子）。",
+      "E": "错误，SIS是分泌型生长因子。"
+    }
+  },
+  {
+    "id": "B5",
+    "type": "A",
+    "subType": "B",
+    "num": "B5",
+    "groupLabel": "B型题（1～5题共用备选答案：A. RAS  B. RAF  C. EGFR  D. MYC  E. SIS）",
+    "q": "编码产物为DNA结合蛋白",
+    "options": {
+      "A": "RAS",
+      "B": "RAF",
+      "C": "EGFR",
+      "D": "MYC",
+      "E": "SIS"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "癌基因产物分类",
+      "MYC"
+    ],
+    "explanations": {
+      "A": "错误，RAS位于细胞膜内侧，不直接结合核内DNA。",
+      "B": "错误，RAF位于细胞质中催化磷酸化，不结合DNA。",
+      "C": "错误，EGFR位于细胞膜上，不直接结合DNA。",
+      "D": "正确。MYC是核内转录因子，必须直接结合到靶基因启动子的特定DNA序列上才能调控转录，因此属于DNA结合蛋白。",
+      "E": "错误，SIS是细胞外生长因子，不结合DNA。"
+    }
+  },
+  {
+    "id": "B6",
+    "type": "A",
+    "subType": "B",
+    "num": "B6",
+    "groupLabel": "B型题（6～9题共用备选答案）",
+    "q": "原癌基因扩增",
+    "options": {
+      "A": "产生新的融合蛋白",
+      "B": "原癌基因内出现单个碱基的变化",
+      "C": "病毒基因组LTR插入细胞原癌基因附近或内部",
+      "D": "原癌基因拷贝数增加导致基因表达水平升高",
+      "E": "启动子区CpG岛呈高度甲基化"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "原癌基因活化机制",
+      "基因扩增"
+    ],
+    "explanations": {
+      "A": "错误，产生新融合蛋白是「染色体易位」的典型结果。",
+      "B": "错误，单个碱基变化是「点突变」的定义。",
+      "C": "错误，病毒LTR插入是「获得启动子与增强子」的机制。",
+      "D": "正确。基因扩增就是原癌基因的DNA拷贝数成倍增加，从而导致mRNA和蛋白质过量表达。",
+      "E": "错误，启动子区CpG岛高度甲基化是「抑癌基因失活」的机制。"
+    }
+  },
+  {
+    "id": "B7",
+    "type": "A",
+    "subType": "B",
+    "num": "B7",
+    "groupLabel": "B型题（6～9题共用备选答案）",
+    "q": "染色体易位",
+    "options": {
+      "A": "产生新的融合蛋白",
+      "B": "原癌基因内出现单个碱基的变化",
+      "C": "病毒基因组LTR插入细胞原癌基因附近或内部",
+      "D": "原癌基因拷贝数增加导致基因表达水平升高",
+      "E": "启动子区CpG岛呈高度甲基化"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "原癌基因活化机制",
+      "染色体易位"
+    ],
+    "explanations": {
+      "A": "正确。染色体易位可把两条不同染色体上的基因拼接在一起，形成如BCR-ABL这样的新融合基因，编码致癌融合蛋白。",
+      "B": "错误，单个碱基变化属于点突变。",
+      "C": "错误，病毒LTR插入属于获得启动子与增强子。",
+      "D": "错误，拷贝数增加属于基因扩增。",
+      "E": "错误，启动子高度甲基化属于抑癌基因的表观遗传失活。"
+    }
+  },
+  {
+    "id": "B8",
+    "type": "A",
+    "subType": "B",
+    "num": "B8",
+    "groupLabel": "B型题（6～9题共用备选答案）",
+    "q": "获得启动子与增强子",
+    "options": {
+      "A": "产生新的融合蛋白",
+      "B": "原癌基因内出现单个碱基的变化",
+      "C": "病毒基因组LTR插入细胞原癌基因附近或内部",
+      "D": "原癌基因拷贝数增加导致基因表达水平升高",
+      "E": "启动子区CpG岛呈高度甲基化"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "原癌基因活化机制",
+      "启动子插入"
+    ],
+    "explanations": {
+      "A": "错误，产生新融合蛋白对应染色体易位。",
+      "B": "错误，单个碱基变化对应点突变。",
+      "C": "正确。逆转录病毒的长末端重复序列（LTR）自带强启动子和增强子，插入宿主原癌基因附近后就能强行拉高其转录表达。",
+      "D": "错误，拷贝数增加对应基因扩增。",
+      "E": "错误，启动子区CpG岛高度甲基化会沉默基因，属于抑癌基因失活。"
+    }
+  },
+  {
+    "id": "B9",
+    "type": "A",
+    "subType": "B",
+    "num": "B9",
+    "groupLabel": "B型题（6～9题共用备选答案）",
+    "q": "点突变",
+    "options": {
+      "A": "产生新的融合蛋白",
+      "B": "原癌基因内出现单个碱基的变化",
+      "C": "病毒基因组LTR插入细胞原癌基因附近或内部",
+      "D": "原癌基因拷贝数增加导致基因表达水平升高",
+      "E": "启动子区CpG岛呈高度甲基化"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "原癌基因活化机制",
+      "点突变"
+    ],
+    "explanations": {
+      "A": "错误，产生新融合蛋白对应染色体易位。",
+      "B": "正确。点突变即DNA序列中单个碱基发生替换（如RAS基因第12位密码子单个碱基突变使甘氨酸变为缬氨酸），导致蛋白持续激活。",
+      "C": "错误，LTR插入对应获得启动子与增强子。",
+      "D": "错误，拷贝数增加对应基因扩增。",
+      "E": "错误，启动子区高度甲基化属于表观遗传修饰，不是碱基序列点突变。"
+    }
+  },
+  {
+    "id": "B10",
+    "type": "A",
+    "subType": "B",
+    "num": "B10",
+    "groupLabel": "B型题（10～13题共用备选答案）",
+    "q": "SRC家族的编码产物",
+    "options": {
+      "A": "酪氨酸蛋白激酶",
+      "B": "GTP结合蛋白",
+      "C": "DNA结合蛋白",
+      "D": "生长因子",
+      "E": "细胞骨架蛋白"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "癌基因产物分类",
+      "SRC"
+    ],
+    "explanations": {
+      "A": "正确。SRC家族编码细胞质内的非受体型酪氨酸蛋白激酶。",
+      "B": "错误，GTP结合蛋白是RAS家族的编码产物。",
+      "C": "错误，DNA结合蛋白（转录因子）是MYC家族的编码产物。",
+      "D": "错误，生长因子是SIS家族的编码产物。",
+      "E": "错误，SRC不是细胞骨架蛋白。"
+    }
+  },
+  {
+    "id": "B11",
+    "type": "A",
+    "subType": "B",
+    "num": "B11",
+    "groupLabel": "B型题（10～13题共用备选答案）",
+    "q": "RAS家族的编码产物",
+    "options": {
+      "A": "酪氨酸蛋白激酶",
+      "B": "GTP结合蛋白",
+      "C": "DNA结合蛋白",
+      "D": "生长因子",
+      "E": "细胞骨架蛋白"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "癌基因产物分类",
+      "RAS"
+    ],
+    "explanations": {
+      "A": "错误，酪氨酸蛋白激酶对应SRC家族。",
+      "B": "正确。RAS家族编码位于细胞膜内侧的低分子量GTP结合蛋白（单体G蛋白）。",
+      "C": "错误，DNA结合蛋白对应MYC家族。",
+      "D": "错误，生长因子对应SIS家族。",
+      "E": "错误，RAS不是细胞骨架蛋白。"
+    }
+  },
+  {
+    "id": "B12",
+    "type": "A",
+    "subType": "B",
+    "num": "B12",
+    "groupLabel": "B型题（10～13题共用备选答案）",
+    "q": "MYC家族的编码产物",
+    "options": {
+      "A": "酪氨酸蛋白激酶",
+      "B": "GTP结合蛋白",
+      "C": "DNA结合蛋白",
+      "D": "生长因子",
+      "E": "细胞骨架蛋白"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "癌基因产物分类",
+      "MYC"
+    ],
+    "explanations": {
+      "A": "错误，酪氨酸蛋白激酶对应SRC家族。",
+      "B": "错误，GTP结合蛋白对应RAS家族。",
+      "C": "正确。MYC家族编码核内转录因子，能直接结合DNA调控基因转录，属于DNA结合蛋白。",
+      "D": "错误，生长因子对应SIS家族。",
+      "E": "错误，MYC不是细胞骨架蛋白。"
+    }
+  },
+  {
+    "id": "B13",
+    "type": "A",
+    "subType": "B",
+    "num": "B13",
+    "groupLabel": "B型题（10～13题共用备选答案）",
+    "q": "SIS家族的编码产物",
+    "options": {
+      "A": "酪氨酸蛋白激酶",
+      "B": "GTP结合蛋白",
+      "C": "DNA结合蛋白",
+      "D": "生长因子",
+      "E": "细胞骨架蛋白"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "癌基因产物分类",
+      "SIS"
+    ],
+    "explanations": {
+      "A": "错误，酪氨酸蛋白激酶对应SRC家族。",
+      "B": "错误，GTP结合蛋白对应RAS家族。",
+      "C": "错误，DNA结合蛋白对应MYC家族。",
+      "D": "正确。SIS家族编码血小板衍生生长因子（PDGF）β链，属于生长因子类。",
+      "E": "错误，SIS不是细胞骨架蛋白。"
+    }
+  },
+  {
+    "id": "B14",
+    "type": "A",
+    "subType": "B",
+    "num": "B14",
+    "groupLabel": "B型题（14～15题共用备选答案）",
+    "q": "★p53基因是一种",
+    "options": {
+      "A": "细胞原癌基因",
+      "B": "抑癌基因",
+      "C": "病毒癌基因",
+      "D": "操纵子调节基因"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "抑癌基因",
+      "TP53"
+    ],
+    "explanations": {
+      "A": "错误，细胞原癌基因负责促进增殖，而p53负责阻止异常细胞增殖。",
+      "B": "正确。p53（规范命名TP53）是人类最重要的抑癌基因之一，号称「基因组卫士」。",
+      "C": "错误，p53是人类自身基因组中的抑癌基因，不是病毒癌基因。",
+      "D": "错误，操纵子是原核生物（细菌）的基因调控结构，人类基因不含操纵子。"
+    }
+  },
+  {
+    "id": "B15",
+    "type": "A",
+    "subType": "B",
+    "num": "B15",
+    "groupLabel": "B型题（14～15题共用备选答案）",
+    "q": "★正常细胞内可以编码生长因子的基因是",
+    "options": {
+      "A": "细胞原癌基因",
+      "B": "抑癌基因",
+      "C": "病毒癌基因",
+      "D": "操纵子调节基因"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "原癌基因产物",
+      "生长因子"
+    ],
+    "explanations": {
+      "A": "正确。正常细胞内编码生长因子（如PDGF，对应c-sis基因）的基因属于细胞原癌基因。",
+      "B": "错误，抑癌基因主要编码抑制细胞周期、修复DNA或促凋亡的蛋白，不是生长因子。",
+      "C": "错误，病毒癌基因存在于病毒中，不在正常细胞内。",
+      "D": "错误，操纵子调节基因是原核生物细菌中的概念。"
+    }
+  },
+  {
+    "id": "X1",
+    "type": "X",
+    "num": "1",
+    "q": "原癌基因的特点有",
+    "options": {
+      "A": "正常细胞不表达",
+      "B": "来源于病毒癌基因",
+      "C": "经基因突变等方式激活后转化为癌基因",
+      "D": "维持细胞正常生长、增殖功能",
+      "E": "在进化上高度保守"
+    },
+    "ans": [
+      "C",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "原癌基因特点"
+    ],
+    "explanations": {
+      "A": "错误，原癌基因在正常细胞中是正常表达的，用来维持细胞生长和分裂。",
+      "B": "错误，顺序说反了！是病毒在感染真核细胞时「偷走」了细胞原癌基因，才演化出病毒癌基因。",
+      "C": "正确。原癌基因经突变、扩增、易位等活化后就转化为致癌的癌基因。",
+      "D": "正确。正常状态下原癌基因维持细胞的正常生长、增殖和发育。",
+      "E": "正确。原癌基因对生命活动至关重要，在物种进化中高度保守。"
+    }
+  },
+  {
+    "id": "X2",
+    "type": "X",
+    "num": "2",
+    "q": "原癌基因的表达产物有",
+    "options": {
+      "A": "生长因子",
+      "B": "生长因子受体",
+      "C": "细胞内信号转导分子",
+      "D": "转录因子",
+      "E": "DNA修复基因"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "topics": [
+      "原癌基因产物分类"
+    ],
+    "explanations": {
+      "A": "正确。第一类：细胞外生长因子（如SIS编码PDGF）。",
+      "B": "正确。第二类：跨膜生长因子受体（如EGFR、HER-2）。",
+      "C": "正确。第三类：细胞内信号转导分子（如RAS、RAF、SRC）。",
+      "D": "正确。第四类：细胞核内转录因子（如MYC、FOS、JUN）。",
+      "E": "错误，DNA修复基因（如BRCA1/2、MLH1等）属于基因组维护基因/抑癌基因范畴，不属于原癌基因产物。"
+    }
+  },
+  {
+    "id": "X3",
+    "type": "X",
+    "num": "3",
+    "q": "原癌基因的活化机制包括",
+    "options": {
+      "A": "基因突变",
+      "B": "基因扩增",
+      "C": "染色体易位",
+      "D": "获得启动子或增强子",
+      "E": "杂合性丢失"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "topics": [
+      "原癌基因活化机制"
+    ],
+    "explanations": {
+      "A": "正确。如RAS点突变使其持续激活。",
+      "B": "正确。如HER-2基因扩增导致拷贝数与表达量剧增。",
+      "C": "正确。如Ph染色体易位形成BCR-ABL融合基因。",
+      "D": "正确。如病毒LTR插入提供强启动子或增强子。",
+      "E": "错误，杂合性丢失（LOH）是「抑癌基因失活」的典型机制。"
+    }
+  },
+  {
+    "id": "X4",
+    "type": "X",
+    "num": "4",
+    "q": "抑癌基因的失活机制包括",
+    "options": {
+      "A": "基因突变",
+      "B": "杂合性丢失",
+      "C": "基因扩增",
+      "D": "基因启动子区高度甲基化",
+      "E": "获得增强子"
+    },
+    "ans": [
+      "A",
+      "B",
+      "D"
+    ],
+    "topics": [
+      "抑癌基因失活机制"
+    ],
+    "explanations": {
+      "A": "正确。基因突变导致抑癌蛋白功能丧失或降低。",
+      "B": "正确。杂合性丢失（LOH）使仅存的正常等位基因也丧失，导致抑癌基因彻底失活。",
+      "C": "错误，基因扩增是原癌基因的活化机制。",
+      "D": "正确。启动子区CpG岛高度甲基化会封闭转录，抑制抑癌基因表达。",
+      "E": "错误，获得增强子是原癌基因的活化机制。"
+    }
+  },
+  {
+    "id": "X5",
+    "type": "X",
+    "num": "5",
+    "q": "属于癌基因的是",
+    "options": {
+      "A": "SRC",
+      "B": "MYC",
+      "C": "PTEN",
+      "D": "RAS",
+      "E": "SIS"
+    },
+    "ans": [
+      "A",
+      "B",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "常见癌基因与抑癌基因区分"
+    ],
+    "explanations": {
+      "A": "正确。SRC编码非受体型酪氨酸蛋白激酶，属于癌基因。",
+      "B": "正确。MYC编码核内转录因子，属于癌基因。",
+      "C": "错误，PTEN是抑癌基因（抑制PI3K/AKT通路）。",
+      "D": "正确。RAS编码低分子量G蛋白，属于癌基因。",
+      "E": "正确。SIS编码生长因子PDGF，属于癌基因。"
+    }
+  },
+  {
+    "id": "X6",
+    "type": "X",
+    "num": "6",
+    "q": "属于抑癌基因的是",
+    "options": {
+      "A": "TP53",
+      "B": "MYC",
+      "C": "PTEN",
+      "D": "RB",
+      "E": "EGFR"
+    },
+    "ans": [
+      "A",
+      "C",
+      "D"
+    ],
+    "topics": [
+      "常见癌基因与抑癌基因区分"
+    ],
+    "explanations": {
+      "A": "正确。TP53编码p53蛋白，是著名的抑癌基因。",
+      "B": "错误，MYC是编码核内转录因子的癌基因。",
+      "C": "正确。PTEN编码PIP3 3-磷酸酶，是抑癌基因。",
+      "D": "正确。RB编码视网膜母细胞瘤蛋白，是最早发现的抑癌基因。",
+      "E": "错误，EGFR编码表皮生长因子受体，是原癌基因/癌基因。"
+    }
+  },
+  {
+    "id": "X7",
+    "type": "X",
+    "num": "7",
+    "q": "抑癌基因的功能包括",
+    "options": {
+      "A": "抑制细胞增殖",
+      "B": "抑制细胞周期进程",
+      "C": "调控细胞周期检查点",
+      "D": "促进凋亡",
+      "E": "参与DNA损伤修复"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "抑癌基因功能"
+    ],
+    "explanations": {
+      "A": "正确。抑制细胞过度生长和增殖是抑癌基因最核心的作用。",
+      "B": "正确。如RB蛋白结合E2F1阻止细胞进入S期，抑制细胞周期进程。",
+      "C": "正确。如p53通过p21阻滞G1/S期检查点。",
+      "D": "正确。DNA严重受损无法修复时，p53等可激活BAX促进细胞凋亡。",
+      "E": "正确。如p53激活GADD45、BRCA1/2直接参与DNA损伤修复以维持基因组稳定。"
+    }
+  },
+  {
+    "id": "X8",
+    "type": "X",
+    "num": "8",
+    "q": "★编码产物中，属于转录因子的癌基因有",
+    "options": {
+      "A": "c-JUN",
+      "B": "c-FOS",
+      "C": "c-SIS",
+      "D": "c-MYC"
+    },
+    "ans": [
+      "A",
+      "B",
+      "D"
+    ],
+    "topics": [
+      "癌基因产物分类",
+      "转录因子"
+    ],
+    "explanations": {
+      "A": "正确。c-JUN与c-FOS可组成转录因子AP-1二聚体调控基因转录。",
+      "B": "正确。c-FOS是典型的核内转录因子类癌基因。",
+      "C": "错误，c-SIS编码细胞外生长因子（PDGF β链），不是转录因子。",
+      "D": "正确。c-MYC是经典的核内转录因子类癌基因。"
+    }
+  },
+  {
+    "id": "X9",
+    "type": "X",
+    "num": "9",
+    "q": "★编码的产物属于生长因子受体的癌基因有",
+    "options": {
+      "A": "ERB-B",
+      "B": "HER-2",
+      "C": "SIS",
+      "D": "JUN"
+    },
+    "ans": [
+      "A",
+      "B"
+    ],
+    "topics": [
+      "癌基因产物分类",
+      "生长因子受体"
+    ],
+    "explanations": {
+      "A": "正确。ERB-B即表皮生长因子受体（EGFR），属于跨膜生长因子受体。",
+      "B": "正确。HER-2（即ERB-B2）也是表皮生长因子受体家族成员。",
+      "C": "错误，SIS编码生长因子（PDGF）本身，而非受体。",
+      "D": "错误，JUN编码核内转录因子。"
+    }
+  },
+  {
+    "id": "X10",
+    "type": "X",
+    "num": "10",
+    "q": "★细胞癌基因的产物有",
+    "options": {
+      "A": "生长因子受体",
+      "B": "转录因子",
+      "C": "p53蛋白",
+      "D": "酪氨酸蛋白激酶"
+    },
+    "ans": [
+      "A",
+      "B",
+      "D"
+    ],
+    "topics": [
+      "癌基因产物分类"
+    ],
+    "explanations": {
+      "A": "正确。如EGFR、HER-2等。",
+      "B": "正确。如MYC、FOS、JUN等。",
+      "C": "错误，p53蛋白是「抑癌基因」TP53的产物，不属于癌基因产物。",
+      "D": "正确。如SRC、ABL以及多数生长因子受体均具有酪氨酸蛋白激酶活性。"
+    }
+  },
+  {
+    "id": "X11",
+    "type": "X",
+    "num": "11",
+    "q": "★关于生长因子的叙述，正确的有",
+    "options": {
+      "A": "其化学本质属于多肽",
+      "B": "其受体定位于细胞核中",
+      "C": "主要以旁分泌和自分泌方式起作用",
+      "D": "具有调节细胞生长与增殖功能"
+    },
+    "ans": [
+      "A",
+      "C",
+      "D"
+    ],
+    "topics": [
+      "生长因子"
+    ],
+    "explanations": {
+      "A": "正确。大多数生长因子为多肽或蛋白质类水溶性信号分子。",
+      "B": "错误，生长因子是多肽，无法穿过细胞膜，因此其受体主要定位于「细胞膜」表面而非细胞核中。",
+      "C": "正确。细胞分泌的生长因子主要作用于邻近细胞（旁分泌）或自身（自分泌）。",
+      "D": "正确。生长因子通过结合膜受体启动胞内信号，调节细胞生长、增殖与分化。"
+    }
+  }
+];
+
+const BLANKS = [];
+
+const TERMS = [
+  {
+    "t": "原癌基因（proto-oncogene）",
+    "a": "是人类基因组中具有正常功能的基因。原癌基因及其表达产物是细胞正常生理功能的重要组成部分，原癌基因所编码的蛋白质在正常条件下并不具致癌活性，原癌基因只有经过突变等被活化后才有致癌活性，转变为癌基因。"
+  },
+  {
+    "t": "癌基因（oncogene）",
+    "a": "是能导致细胞发生恶性转化和诱发癌症的基因。绝大多数癌基因是细胞内正常的原癌基因突变或表达水平异常升高转变而来，某些病毒也携带癌基因。"
+  },
+  {
+    "t": "生长因子（growth factor）",
+    "a": "是一类由细胞分泌的、类似于激素的信号分子，多数为肽类（含蛋白质类）物质，具有调节细胞生长与分化的作用。"
+  },
+  {
+    "t": "抑癌基因（tumor suppressor gene）",
+    "a": "也称肿瘤抑制基因，是防止或阻止癌症发生的基因。抑癌基因的部分或全部失活可显著增加癌症发生风险。"
+  },
+  {
+    "t": "杂合性丢失（loss of heterozygosity, LOH）",
+    "a": "是指一对杂合的等位基因变成纯合状态的现象。杂合性丢失是肿瘤细胞中常见的异常遗传学现象，发生杂合性丢失的区域也往往是抑癌基因所在的区域。"
+  },
+  {
+    "t": "原癌基因的活化",
+    "a": "从正常的原癌基因转变为具有使细胞发生恶性转化功能的癌基因的过程称为原癌基因的活化，是功能获得的过程。原癌基因的活化机制有点突变、基因扩增、染色体易位和基因重排、病毒基因插入使原癌基因获得强启动子或增强子。"
+  }
+];
+
+const ESSAYS = [
+  {
+    "q": "1. 什么是癌基因？简述原癌基因的4种活化机制。",
+    "a": "癌基因是能导致细胞发生恶性转化和诱发癌症的基因。绝大多数癌基因是细胞内正常的原癌基因突变或表达水平异常升高转变而来，某些病毒也携带癌基因。\n原癌基因的4种活化机制：\n① 基因突变：常导致原癌基因编码的蛋白质的活性持续性激活；\n② 基因扩增：导致原癌基因过量表达；\n③ 染色体易位：导致原癌基因表达增强或产生新的融合基因；\n④ 获得启动子或增强子：导致原癌基因表达增强。"
+  },
+  {
+    "q": "2. 什么是抑癌基因？简述抑癌基因常见的3种失活方式。",
+    "a": "抑癌基因也称肿瘤抑制基因，是防止或阻止癌症发生的基因。\n其常见的3种失活方式：\n① 基因突变：常导致抑癌基因编码的蛋白质功能丧失或降低；\n② 杂合性丢失（LOH）：导致抑癌基因彻底失活；\n③ 启动子区甲基化：导致抑癌基因表达抑制。"
+  },
+  {
+    "q": "3. 什么是生长因子？简述原癌基因与生长因子信号转导的关系。",
+    "a": "生长因子是一类由细胞分泌的、类似于激素的信号分子，多数为肽类（含蛋白质类）物质，具有调节细胞生长与分化的作用。\n原癌基因编码的蛋白质涉及生长因子信号转导的多个环节，依据作用分为4类：\n① 生长因子：如 SIS 等，发挥促进细胞生长增殖的功能；\n② 生长因子受体：如 EGFR 等，多数为受体酪氨酸激酶，可激活 MAPK 途径、PI3K-AKT 等多种信号途径，加速增殖信号在胞内转导；\n③ 细胞内信号转导分子：其编码产物包括非受体酪氨酸激酶 SRC 和 ABL 等、丝氨酸/苏氨酸激酶 RAF 等、低分子量 G 蛋白 RAS 等；\n④ 核内转录因子：如 MYC 等，与特定靶基因启动子区域的 DNA 序列结合，调节下游相关基因的表达，促进细胞的生长和分裂过程，失控时导致癌变。"
+  },
+  {
+    "q": "4. 简述抑癌基因TP53的作用机制。",
+    "a": "TP53 基因的表达产物 p53 蛋白属于转录因子，包含有典型的转录激活结构域、DNA 结合结构域、寡聚结构域。野生型 p53 蛋白在维持细胞正常生长、抑制恶性增殖中起着重要作用，因而被冠以“基因组卫士”称号。\n当细胞受电离辐射或化学试剂等作用导致 DNA 损伤时，p53 表达水平迅速升高，同时 p53 蛋白中包含的一些丝氨酸残基被磷酸化修饰而被活化。活化的 p53 从细胞质移位至细胞核内，调控大量下游靶基因的转录而发挥其生物学功能：\n① 阻滞细胞周期：p53 的靶基因之一 p21（注：原书此处印刷为 p27，通用教材及本题库 A18 均为 p21）可阻止细胞通过 G1/S 期检查点，使其停滞于 G1 期；\n② 促进 DNA 修复：另一靶基因 GADD45 的产物是 DNA 修复蛋白。这就使 DNA 受损的细胞不再分裂，并且修复损伤从而维持基因组的稳定性；\n③ 启动细胞凋亡：如果修复失败，p53 蛋白就会通过激活一些靶基因（如 BAX）的转录而启动细胞凋亡，阻止有癌变倾向突变细胞的生成。\np53 突变后，DNA 损伤不能得到有效修复并不断累积，导致基因组不稳定，进而导致肿瘤发生。"
+  },
+  {
+    "q": "5.【分析论述题】RAS是一个常见的癌基因家族，约20%人类肿瘤中发现有原癌基因RAS的突变活化，在特定类型的恶性肿瘤如胰腺癌更是高达90%。请结合细胞信号转导的相关知识，简述RAS突变后引发细胞癌变的分子机制。",
+    "a": "RAS 是一种低分子量的 G 蛋白，由一条多肽链构成，相当于 G 蛋白的 α 亚基。它在两个不同构象之间循环：与 GTP 结合时呈激活态，与 GDP 结合时呈无活性态。鸟嘌呤核苷酸交换因子（GEF，如 SOS）使 Ras 释放 GDP、结合 GTP，从而被激活；而 GTP 酶激活蛋白（GAP）则使 Ras 迅速水解 GTP，使其失活。\n恶性肿瘤中 RAS 的激活突变通常是错义点突变，如第 12 位甘氨酸突变为缬氨酸，该突变使 RAS 不易受 GAP 作用而失活，从而持续处于结合 GTP 的组成性激活状态。\nRAS 蛋白是 MAPK 途径的一个重要信号转导分子。突变激活的 Ras 引起持续的 MAPK 级联活化：活化的 Ras 首先作用于其下游分子 Raf 使之活化；Raf 蛋白是 MAPK 磷酸化级联反应的第一个分子（属于 MAPKKK），Raf 进而磷酸化激活 MEK（属于 MAPKK），MEK 再磷酸化激活 ERK（属于 MAPK），至此完成了 MAPK 的三级磷酸化及激活过程。活化的 ERK 进入细胞核，使一些转录因子（如 Elk1 等）磷酸化而被活化，调节与细胞生长有关的基因转录，最终促进细胞的恶性增殖而发生癌变。"
+  }
+];
+
+const ERR_TAG_OPTIONS = ["概念混淆", "审题失误", "漏选", "记忆模糊", "口径差异"];
+
+// =========================================================================
+// 2. 容错本地持久化与多轮次状态
+// =========================================================================
+function makeRound(id, name, poolIds) {
+  return {
+    id, name,
+    createdAt: Date.now(),
+    updatedAt: Date.now(),
+    poolIds: poolIds || QUESTIONS.map(q => q.id),
+    drafts: {},     // { qId: ["A"] }
+    elims: {},      // { qId: ["C"] }
+    results: {}     // { qId: { sel, status: 'ok'|'miss'|'err', ts } }
+  };
+}
+
+function emptyState() {
+  const r1 = makeRound("r1", "第 1 轮");
+  return {
+    version: 1,
+    theme: "light",
+    updatedAt: 0,
+    activeRoundId: r1.id,
+    rounds: [r1],
+    stars: [],
+    notes: {},        // { qId: "note text" }
+    errTags: {},      // { qId: ["概念混淆"] }
+    ansOverrides: {}  // { qId: ["B"] }
+  };
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return emptyState();
+    const p = JSON.parse(raw);
+    if (!p || !Array.isArray(p.rounds) || p.rounds.length === 0) return emptyState();
+    p.stars = Array.isArray(p.stars) ? p.stars : [];
+    p.notes = p.notes || {};
+    p.errTags = p.errTags || {};
+    p.ansOverrides = p.ansOverrides || {};
+    p.theme = p.theme === "dark" ? "dark" : "light";
+    p.rounds.forEach(r => {
+      r.drafts = r.drafts || {};
+      r.elims = r.elims || {};
+      r.results = r.results || {};
+      if (!Array.isArray(r.poolIds) || r.poolIds.length === 0) r.poolIds = QUESTIONS.map(q => q.id);
+    });
+    return p;
+  } catch (e) {
+    return emptyState();
+  }
+}
+
+function saveLocal() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {}
+}
+
+let state = loadState();
+let studyMode = "quiz";   // 'quiz' | 'review' | 'focus' | 'terms' | 'essay'
+let viewMode = "list";    // 'list' | 'single'
+let gridFilter = "all";
+let topicFilter = null;
+let focusQId = QUESTIONS[0].id;
+let editTargetQId = null;
+
+document.documentElement.setAttribute("data-theme", state.theme);
+
+function getRound() {
+  let r = state.rounds.find(x => x.id === state.activeRoundId);
+  if (!r) { r = state.rounds[0]; state.activeRoundId = r.id; }
+  return r;
+}
+
+function getAns(q) {
+  return (state.ansOverrides && state.ansOverrides[q.id]) ? state.ansOverrides[q.id] : q.ans;
+}
+
+function gradeQuestion(q, selected) {
+  const ans = getAns(q);
+  const selSet = new Set(selected || []);
+  const ansSet = new Set(ans);
+  if (q.type === "A") {
+    return (selSet.size === 1 && ansSet.has([...selSet][0])) ? "ok" : "err";
+  }
+  // X type strict grading: ok / miss / err
+  if (selSet.size === 0) return "err";
+  let hasWrong = false;
+  for (const k of selSet) if (!ansSet.has(k)) hasWrong = true;
+  if (hasWrong) return "err";
+  if (selSet.size === ansSet.size) return "ok";
+  return "miss";
+}
+
+function regradeAll() {
+  state.rounds.forEach(r => {
+    for (const [qid, res] of Object.entries(r.results || {})) {
+      const q = QUESTIONS.find(x => x.id === qid);
+      if (q) res.status = gradeQuestion(q, res.sel);
+    }
+  });
+}
+
+function getHistoryStats(qid) {
+  const seq = [];
+  let wrongCnt = 0;
+  let consecOk = 0;
+  state.rounds.forEach((r, idx) => {
+    const res = r.results[qid];
+    if (res) {
+      const label = res.status === "ok" ? "全对" : (res.status === "miss" ? "漏选" : "错选");
+      seq.push(`R${idx+1}${label}`);
+      if (res.status !== "ok") { wrongCnt++; consecOk = 0; }
+      else consecOk++;
+    }
+  });
+  return { seq, wrongCnt, consecOk };
+}
+
+function getVisibleQuestions() {
+  const r = getRound();
+  let list = QUESTIONS.filter(q => r.poolIds.includes(q.id));
+  if (studyMode === "focus") {
+    list = QUESTIONS.filter(q => {
+      const h = getHistoryStats(q.id);
+      return state.stars.includes(q.id) || h.wrongCnt > 0;
+    });
+  } else if (studyMode === "review") {
+    list = QUESTIONS;
+  }
+  if (topicFilter) {
+    list = list.filter(q => q.topics.includes(topicFilter));
+  }
+  return list;
+}
+
+// =========================================================================
+// 3. 同步状态与后台非阻塞云端连接（4秒超时，失败静默降级纯本地）
+// =========================================================================
+let fb = { ready: false, user: null, auth: null, db: null, fns: null };
+let syncTimer = null;
+
+function setSyncPill(kind, txt) {
+  const el = document.getElementById("syncPill");
+  el.className = "sync-pill" + (kind ? " " + kind : "");
+  el.textContent = txt;
+}
+
+function touchState() {
+  state.updatedAt = Date.now();
+  saveLocal();
+  if (fb.user && fb.db) {
+    setSyncPill("syncing", "🔄 同步中...");
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(() => pushCloud(), 700);
+  } else {
+    setSyncPill("", "📱 已暂存本地");
+  }
+}
+
+function totalAnsweredCount(st) {
+  return (st.rounds || []).reduce((s, r) => s + Object.keys(r.results || {}).length, 0);
+}
+
+function mergeStates(local, remote) {
+  const lc = totalAnsweredCount(local), rc = totalAnsweredCount(remote);
+  if (rc === 0 && lc > 0) return { merged: local, needPush: true };
+  if (lc === 0 && rc > 0) return { merged: remote, needPush: false };
+  const rMap = new Map();
+  (remote.rounds || []).forEach(r => rMap.set(r.id, JSON.parse(JSON.stringify(r))));
+  let needPush = false;
+  (local.rounds || []).forEach(lr => {
+    if (!rMap.has(lr.id)) {
+      rMap.set(lr.id, JSON.parse(JSON.stringify(lr)));
+      needPush = true;
+    } else {
+      const mr = rMap.get(lr.id);
+      mr.results = mr.results || {};
+      mr.drafts = mr.drafts || {};
+      mr.elims = mr.elims || {};
+      for (const [k, v] of Object.entries(lr.results || {})) {
+        if (!mr.results[k] || (v.ts || 0) > (mr.results[k].ts || 0)) {
+          mr.results[k] = v; needPush = true;
+        }
+      }
+      for (const [k, v] of Object.entries(lr.elims || {})) {
+        if (!mr.elims[k]) { mr.elims[k] = v; needPush = true; }
+      }
+    }
+  });
+  const stars = Array.from(new Set([...(remote.stars || []), ...(local.stars || [])]));
+  if (stars.length !== (remote.stars || []).length) needPush = true;
+  const notes = Object.assign({}, remote.notes || {}, local.notes || {});
+  const errTags = Object.assign({}, remote.errTags || {}, local.errTags || {});
+  const ansOverrides = Object.assign({}, remote.ansOverrides || {}, local.ansOverrides || {});
+  const rounds = Array.from(rMap.values()).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+  const useLocal = (local.updatedAt || 0) >= (remote.updatedAt || 0);
+  return {
+    merged: {
+      version: 1,
+      theme: local.theme,
+      updatedAt: Math.max(local.updatedAt || 0, remote.updatedAt || 0),
+      activeRoundId: useLocal ? local.activeRoundId : (remote.activeRoundId || rounds[0].id),
+      rounds, stars, notes, errTags, ansOverrides
+    },
+    needPush
+  };
+}
+
+async function pullCloud() {
+  if (!fb.user || !fb.db) return;
+  setSyncPill("syncing", "🔄 同步中...");
+  try {
+    const ref = fb.fns.doc(fb.db, "artifacts", APP_ID, "users", fb.user.uid, "progress", "state");
+    const snap = await Promise.race([
+      fb.fns.getDoc(ref),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 4000))
+    ]);
+    if (snap && snap.exists()) {
+      const remote = snap.data().payload;
+      if (remote) {
+        const { merged, needPush } = mergeStates(state, remote);
+        state = merged;
+        saveLocal();
+        renderAll();
+        if (needPush) await pushCloud();
+        else setSyncPill("ok", "☁️ 云端已保存");
+      }
+    } else {
+      await pushCloud();
+    }
+  } catch (e) {
+    setSyncPill("err", "⚠️ 同步失败·重试");
+  }
+}
+
+async function pushCloud() {
+  if (!fb.user || !fb.db) return;
+  try {
+    const ref = fb.fns.doc(fb.db, "artifacts", APP_ID, "users", fb.user.uid, "progress", "state");
+    await Promise.race([
+      fb.fns.setDoc(ref, {
+        payload: state,
+        totalAnswered: totalAnsweredCount(state),
+        updatedAt: fb.fns.serverTimestamp()
+      }, { merge: true }),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 4000))
+    ]);
+    setSyncPill("ok", "☁️ 云端已保存");
+  } catch (e) {
+    setSyncPill("err", "⚠️ 同步失败·重试");
+  }
+}
+
+async function initFirebaseBackground() {
+  try {
+    const loadWithTimeout = (url) => Promise.race([
+      import(url),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("cdn timeout")), 4000))
+    ]);
+    const [appMod, authMod, fsMod] = await Promise.all([
+      loadWithTimeout("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"),
+      loadWithTimeout("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js"),
+      loadWithTimeout("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js")
+    ]);
+    const app = appMod.initializeApp(FIREBASE_CONFIG);
+    fb.auth = authMod.getAuth(app);
+    fb.db = fsMod.getFirestore(app);
+    fb.fns = {
+      signInWithEmailAndPassword: authMod.signInWithEmailAndPassword,
+      createUserWithEmailAndPassword: authMod.createUserWithEmailAndPassword,
+      sendPasswordResetEmail: authMod.sendPasswordResetEmail,
+      signOut: authMod.signOut,
+      onAuthStateChanged: authMod.onAuthStateChanged,
+      doc: fsMod.doc,
+      getDoc: fsMod.getDoc,
+      setDoc: fsMod.setDoc,
+      serverTimestamp: fsMod.serverTimestamp
+    };
+    fb.ready = true;
+    fb.fns.onAuthStateChanged(fb.auth, async (u) => {
+      fb.user = u;
+      document.getElementById("btnAuth").textContent = u ? "已登录云端" : "云端登录";
+      if (u) await pullCloud();
+      else setSyncPill("", "📱 已暂存本地");
+    });
+  } catch (e) {
+    // Offline or blocked CDN: silently remain in pure localStorage mode
+    fb.ready = false;
+    setSyncPill("", "📱 已暂存本地");
+  }
+}
+
+// =========================================================================
+// 4. 渲染逻辑（首屏同步快渲染，零阻塞）
+// =========================================================================
+function escapeHtml(s) {
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+
+function renderTopStats() {
+  const r = getRound();
+  const total = r.poolIds.length;
+  const doneIds = r.poolIds.filter(id => r.results[id]);
+  const okCnt = doneIds.filter(id => r.results[id].status === "ok").length;
+  const missCnt = doneIds.filter(id => r.results[id].status === "miss").length;
+  const errCnt = doneIds.filter(id => r.results[id].status === "err").length;
+  const pct = total ? Math.round((doneIds.length / total) * 100) : 0;
+
+  document.getElementById("roundBadge").textContent = `${r.name} · ${doneIds.length}/${total}`;
+  document.getElementById("progFill").style.width = pct + "%";
+  document.getElementById("stDone").textContent = `${doneIds.length}/${total}`;
+  document.getElementById("stAcc").textContent = doneIds.length ? Math.round((okCnt / doneIds.length) * 100) + "%" : "-";
+  document.getElementById("stMiss").textContent = String(missCnt);
+  document.getElementById("stErr").textContent = String(errCnt);
+
+  // Rounds bar
+  const rb = document.getElementById("roundsBar");
+  rb.innerHTML = "";
+  state.rounds.forEach(rd => {
+    const d = rd.poolIds.filter(id => rd.results[id]);
+    const ok = d.filter(id => rd.results[id].status === "ok").length;
+    const acc = d.length ? Math.round((ok / d.length) * 100) + "%" : "未做";
+    const chip = document.createElement("button");
+    chip.className = "round-chip" + (rd.id === r.id ? " active" : "");
+    chip.textContent = `${rd.name} (${d.length}/${rd.poolIds.length} · ${acc})`;
+    chip.onclick = () => {
+      state.activeRoundId = rd.id;
+      touchState(); renderAll();
+    };
+    rb.appendChild(chip);
+  });
+
+  // Nav grid
+  const gn = document.getElementById("gridNav");
+  gn.innerHTML = "";
+  const poolQs = QUESTIONS.filter(q => r.poolIds.includes(q.id));
+  const filtered = poolQs.filter(q => {
+    const res = r.results[q.id];
+    if (gridFilter === "A") return q.type === "A";
+    if (gridFilter === "X") return q.type === "X";
+    if (gridFilter === "unanswered") return !res;
+    if (gridFilter === "wrong") return res && res.status !== "ok";
+    if (gridFilter === "star") return state.stars.includes(q.id);
+    return true;
+  });
+  filtered.forEach(q => {
+    const cell = document.createElement("button");
+    cell.className = "cell";
+    const res = r.results[q.id];
+    if (res) cell.classList.add(res.status);
+    if (state.stars.includes(q.id)) cell.classList.add("star");
+    if (q.id === focusQId) cell.classList.add("cur");
+    cell.textContent = q.id;
+    cell.onclick = () => {
+      focusQId = q.id;
+      if (studyMode === "terms" || studyMode === "essay" || studyMode === "blanks") setMode("quiz");
+      renderAll();
+      setTimeout(() => {
+        const el = document.getElementById("qc_" + q.id);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 30);
+    };
+    gn.appendChild(cell);
+  });
+
+  // Topic stats
+  const tMap = {};
+  QUESTIONS.forEach(q => {
+    const h = getHistoryStats(q.id);
+    q.topics.forEach(t => {
+      if (!tMap[t]) tMap[t] = { total: 0, attempts: 0, errors: 0 };
+      tMap[t].total++;
+      state.rounds.forEach(rd => {
+        const rs = rd.results[q.id];
+        if (rs) {
+          tMap[t].attempts++;
+          if (rs.status !== "ok") tMap[t].errors++;
+        }
+      });
+    });
+  });
+  const ts = document.getElementById("topicStats");
+  ts.innerHTML = "";
+  Object.entries(tMap)
+    .sort((a, b) => b[1].errors - a[1].errors)
+    .forEach(([t, v]) => {
+      const row = document.createElement("div");
+      row.className = "topic-row";
+      const acc = v.attempts ? Math.round(((v.attempts - v.errors) / v.attempts) * 100) + "%" : "未测";
+      row.innerHTML = `<span><strong>${escapeHtml(t)}</strong> (${v.total}题)</span><span class="muted">错${v.errors} · ${acc}</span>`;
+      row.onclick = () => {
+        topicFilter = (topicFilter === t) ? null : t;
+        renderAll();
+      };
+      ts.appendChild(row);
+    });
+
+  // Filter banner
+  const fbEl = document.getElementById("filterBanner");
+  if (topicFilter) {
+    fbEl.classList.remove("hidden");
+    document.getElementById("filterBannerText").textContent = `当前筛选考点：${topicFilter}`;
+  } else {
+    fbEl.classList.add("hidden");
+  }
+}
+
+function buildQuestionCard(q) {
+  const r = getRound();
+  const res = r.results[q.id];
+  const ans = getAns(q);
+  const isReview = (studyMode === "review");
+  const showExp = !!res || isReview;
+  const sel = res ? res.sel : (r.drafts[q.id] || []);
+  const elims = r.elims[q.id] || [];
+  const isStar = state.stars.includes(q.id);
+  const hist = getHistoryStats(q.id);
+  const isOverride = !!state.ansOverrides[q.id];
+
+  const card = document.createElement("article");
+  card.className = "card q-card";
+  card.id = "qc_" + q.id;
+  if (q.id === focusQId) card.style.borderColor = "var(--primary)";
+
+  let statusBadge = "";
+  if (res) {
+    if (res.status === "ok") statusBadge = `<span class="badge b-ok">全对</span>`;
+    else if (res.status === "miss") statusBadge = `<span class="badge b-miss">漏选</span>`;
+    else if (res.giveup) statusBadge = `<span class="badge b-err">不会/未答</span>`;
+    else statusBadge = `<span class="badge b-err">错选</span>`;
+  }
+  let histBadge = "";
+  if (hist.consecOk >= 2) histBadge = `<span class="badge b-ok">连对${hist.consecOk}次已掌握</span>`;
+  else if (hist.seq.length) histBadge = `<span class="badge">${hist.seq.join(" → ")}</span>`;
+  if (hist.wrongCnt >= 2) histBadge += `<span class="badge b-err">累计错${hist.wrongCnt}次</span>`;
+
+  const topicHtml = q.topics.map(t => `<span class="badge b-topic" data-topic="${escapeHtml(t)}">#${escapeHtml(t)}</span>`).join("");
+
+  let optsHtml = "";
+  ["A","B","C","D","E"].forEach(k => {
+    if (!q.options[k]) return;
+    const isSel = sel.includes(k);
+    const isAns = ans.includes(k);
+    const isElim = elims.includes(k);
+    let cls = "opt-btn";
+    if (showExp) {
+      if (isAns && (isSel || isReview)) cls += " c-ok";
+      else if (isAns && !isSel) cls += " c-miss";
+      else if (!isAns && isSel) cls += " c-err";
+    } else {
+      if (isSel) cls += " sel";
+    }
+    if (isElim && !showExp) cls += " elim";
+    optsHtml += `
+      <div class="opt-row">
+        <button class="${cls}" data-opt="${k}" ${showExp && !isReview ? "disabled" : ""}>
+          <span class="opt-k">${k}</span>
+          <span class="opt-txt">${escapeHtml(q.options[k])}</span>
+        </button>
+        ${!showExp ? `<button class="elim-btn ${isElim ? "on" : ""}" data-elim="${k}" title="排除选项 (Shift+${k})">✕</button>` : ""}
+      </div>
+    `;
+  });
+
+  let expHtml = "";
+  if (showExp) {
+    const sumCls = res ? res.status : "";
+    const sumTxt = res
+      ? (res.status === "ok" ? "✓ 全对" : (res.status === "miss" ? "△ 漏选（未选全正确答案）" : (res.giveup ? "✗ 不会/直接看答案（已记入错题与重点）" : "✗ 错选（含多选或错项）")))
+      : "背题复盘模式";
+    const cards = ["A","B","C","D","E"].filter(k => q.options[k]).map(k => {
+      const isAns = ans.includes(k);
+      const isSel = sel.includes(k);
+      let badge = "";
+      let cardCls = "exp-card";
+      if (res) {
+        if (isAns && isSel) { badge = `<span class="tag-mini b-ok">已选且正确</span>`; cardCls += " is-ok"; }
+        else if (isAns && !isSel) { badge = `<span class="tag-mini b-miss">你漏选了</span>`; cardCls += " is-miss"; }
+        else if (!isAns && isSel) { badge = `<span class="tag-mini b-err">你误选了</span>`; cardCls += " is-err"; }
+        else { badge = `<span class="tag-mini badge">未选且非答案</span>`; }
+      } else {
+        if (isAns) { badge = `<span class="tag-mini b-ok">标准答案</span>`; cardCls += " is-ok"; }
+      }
+      return `
+        <div class="${cardCls}">
+          <div class="exp-card-head">
+            <span>${k}.</span>
+            ${badge}
+          </div>
+          <div>${escapeHtml(q.explanations[k] || "暂无解析")}</div>
+        </div>
+      `;
+    }).join("");
+
+    const vNote = q.verifyNote ? `<div class="note-box">${escapeHtml(q.verifyNote)}</div>` : "";
+    const tNote = q.textbookNote ? `<div class="tb-box">📘 教材口径提示：${escapeHtml(q.textbookNote)}</div>` : "";
+
+    const curTags = state.errTags[q.id] || [];
+    const tagsHtml = ERR_TAG_OPTIONS.map(tg => `<button class="err-tag ${curTags.includes(tg) ? "on" : ""}" data-etag="${tg}">${tg}</button>`).join("");
+    const noteVal = state.notes[q.id] || "";
+
+    expHtml = `
+      <div class="exp-wrap">
+        <div class="exp-summary ${sumCls}">
+          <span>${sumTxt}</span>
+          <span>标答：<strong>${ans.join("、")}</strong>${isOverride ? "（已手动修改）" : ""} ${res ? `｜ 你的选择：${sel.join("、") || "未选"}` : ""}</span>
+        </div>
+        ${vNote}${tNote}
+        <div class="exp-list">${cards}</div>
+        <div class="meta-editor">
+          <div class="err-tags"><span class="muted">错因标签：</span>${tagsHtml}</div>
+          <textarea data-note="${q.id}" placeholder="跨轮次个人笔记（自动保存）...">${escapeHtml(noteVal)}</textarea>
+        </div>
+      </div>
+    `;
+  }
+
+  card.innerHTML = `
+    <div class="q-head">
+      <div class="badges">
+        <span class="badge">${q.id}</span>
+        <span class="badge ${q.subType === "B" ? "b-b" : (q.subType === "TF" ? "b-tf" : (q.type === "A" ? "b-a" : "b-x"))}">${q.subType === "B" ? "B型单选" : (q.subType === "TF" ? "判断题" : (q.type === "A" ? "A型单选" : "X型多选"))}</span>
+        ${statusBadge}
+        ${histBadge}
+        ${topicHtml}
+      </div>
+      <div class="row-wrap">
+        <button class="btn" data-edit-ans="${q.id}" title="手动修改本题标答">改标答</button>
+        <button class="btn ${isStar ? "b-star" : ""}" data-star="${q.id}" title="收藏为重点 (F)">${isStar ? "★ 重点" : "☆ 重点"}</button>
+      </div>
+    </div>
+    <div class="q-stem">${q.num}. ${escapeHtml(q.q)}</div>
+    <div class="opts">${optsHtml}</div>
+    ${!showExp ? `
+      <div class="q-foot">
+        <span class="muted">已选：<strong>${sel.length ? [...sel].sort().join("、") : "未选"}</strong></span>
+        <div class="row-wrap">
+          ${studyMode === "quiz" ? `<button class="btn" data-giveup="${q.id}" title="不会做，直接记为错题并查看答案与解析">不会/看答案</button>` : ""}
+          <button class="btn btn-p" data-submit="${q.id}" ${sel.length === 0 ? "disabled" : ""}>提交本题</button>
+        </div>
+      </div>
+    ` : (res ? `
+      <div class="q-foot" style="justify-content:flex-end;">
+        <button class="btn" data-redo="${q.id}">重做本题（本轮）</button>
+      </div>
+    ` : "")}
+    ${expHtml}
+  `;
+
+  // Bind events
+  card.addEventListener("click", () => { focusQId = q.id; });
+  card.querySelectorAll("[data-topic]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const t = b.dataset.topic;
+      topicFilter = (topicFilter === t) ? null : t;
+      renderAll();
+    };
+  });
+  card.querySelectorAll("[data-opt]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      if (res || isReview) return;
+      const k = b.dataset.opt;
+      r.drafts[q.id] = r.drafts[q.id] || [];
+      if (q.type === "A") {
+        r.drafts[q.id] = [k];
+      } else {
+        const s = new Set(r.drafts[q.id]);
+        if (s.has(k)) s.delete(k); else s.add(k);
+        r.drafts[q.id] = Array.from(s).sort();
+      }
+      touchState(); renderAll();
+    };
+  });
+  card.querySelectorAll("[data-elim]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const k = b.dataset.elim;
+      const s = new Set(r.elims[q.id] || []);
+      if (s.has(k)) s.delete(k); else s.add(k);
+      r.elims[q.id] = Array.from(s);
+      touchState(); renderAll();
+    };
+  });
+  const giveupBtn = card.querySelector("[data-giveup]");
+  if (giveupBtn) giveupBtn.onclick = (e) => {
+    e.stopPropagation();
+    giveUpQuestion(q.id);
+  };
+  const subBtn = card.querySelector("[data-submit]");
+  if (subBtn) subBtn.onclick = (e) => {
+    e.stopPropagation();
+    submitQuestion(q.id);
+  };
+  const redoBtn = card.querySelector("[data-redo]");
+  if (redoBtn) redoBtn.onclick = (e) => {
+    e.stopPropagation();
+    delete r.results[q.id];
+    touchState(); renderAll();
+  };
+  card.querySelector("[data-star]").onclick = (e) => {
+    e.stopPropagation();
+    const idx = state.stars.indexOf(q.id);
+    if (idx >= 0) state.stars.splice(idx, 1); else state.stars.push(q.id);
+    touchState(); renderAll();
+  };
+  card.querySelector("[data-edit-ans]").onclick = (e) => {
+    e.stopPropagation();
+    openEditAnsModal(q);
+  };
+  card.querySelectorAll("[data-etag]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const tg = b.dataset.etag;
+      const s = new Set(state.errTags[q.id] || []);
+      if (s.has(tg)) s.delete(tg); else s.add(tg);
+      state.errTags[q.id] = Array.from(s);
+      touchState(); renderAll();
+    };
+  });
+  const ta = card.querySelector("[data-note]");
+  if (ta) {
+    ta.oninput = () => {
+      state.notes[q.id] = ta.value;
+      touchState();
+    };
+  }
+  return card;
+}
+
+function giveUpQuestion(qid) {
+  const r = getRound();
+  const q = QUESTIONS.find(x => x.id === qid);
+  if (!q || r.results[qid]) return;
+  r.results[qid] = {
+    sel: [],
+    status: "err",
+    giveup: true,
+    ts: Date.now()
+  };
+  delete r.drafts[qid];
+  r.updatedAt = Date.now();
+  touchState();
+  renderAll();
+}
+
+function submitQuestion(qid) {
+  const r = getRound();
+  const q = QUESTIONS.find(x => x.id === qid);
+  if (!q) return;
+  const picked = r.drafts[qid] || [];
+  if (picked.length === 0) return;
+  r.results[qid] = {
+    sel: [...picked].sort(),
+    status: gradeQuestion(q, picked),
+    ts: Date.now()
+  };
+  delete r.drafts[qid];
+  r.updatedAt = Date.now();
+  touchState();
+  renderAll();
+}
+
+function renderMainArea() {
+  const qa = document.getElementById("quizArea");
+  const sa = document.getElementById("studyArea");
+  const sn = document.getElementById("singleNav");
+
+  if (studyMode === "blanks") {
+    qa.classList.add("hidden"); sn.classList.add("hidden");
+    sa.classList.remove("hidden");
+    const formatBlank = (str) => escapeHtml(str).replace(/\{\{([\s\S]*?)\}\}/g, (_, ans) => `<span class="blank-ans${window._maskBlanks ? " masked" : ""}">${ans}</span>`);
+    sa.innerHTML = `<div class="study-head-bar"><strong>填空题完整版（${BLANKS.length} 题 · 蓝色为填空答案）</strong><button class="btn" id="btnToggleBlanks">${window._maskBlanks ? "显示蓝色答案" : "隐藏答案自测"}</button></div>` +
+      BLANKS.map((line, idx) => `<div class="study-item"><div class="study-a" style="font-size:14.5px;line-height:1.75;"><strong>${idx + 1}. </strong>${formatBlank(line)}</div></div>`).join("");
+    const tb = document.getElementById("btnToggleBlanks");
+    if (tb) tb.onclick = () => { window._maskBlanks = !window._maskBlanks; renderMainArea(); };
+    return;
+  }
+
+  if (studyMode === "terms" || studyMode === "essay") {
+    qa.classList.add("hidden"); sn.classList.add("hidden");
+    sa.classList.remove("hidden");
+    const items = studyMode === "terms" ? TERMS : ESSAYS;
+    sa.innerHTML = `<strong style="display:block;margin-bottom:10px;">${studyMode === "terms" ? "一、名词解释（6 题）" : "三、问答题（5 题）"}</strong>` +
+      items.map((it, idx) => `<div class="study-item"><div class="study-q">${idx + 1}. ${escapeHtml(it.t || it.term || it.q || "")}</div><div class="study-a">${escapeHtml(it.a || it.answer || "")}</div></div>`).join("");
+    return;
+  }
+
+  sa.classList.add("hidden");
+  qa.classList.remove("hidden");
+  qa.innerHTML = "";
+  const list = getVisibleQuestions();
+
+  if (list.length === 0) {
+    qa.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);padding:32px;">当前筛选/模式下暂无题目</div>`;
+    sn.classList.add("hidden");
+    return;
+  }
+
+  if (viewMode === "single") {
+    sn.classList.remove("hidden");
+    let idx = list.findIndex(q => q.id === focusQId);
+    if (idx < 0) { idx = 0; focusQId = list[0].id; }
+    qa.appendChild(buildQuestionCard(list[idx]));
+    document.getElementById("singlePos").textContent = `${idx + 1} / ${list.length}`;
+    document.getElementById("btnPrev").disabled = idx === 0;
+    document.getElementById("btnNext").disabled = idx === list.length - 1;
+  } else {
+    sn.classList.add("hidden");
+    list.forEach(q => qa.appendChild(buildQuestionCard(q)));
+  }
+}
+
+function renderAll() {
+  document.querySelectorAll("#modeSeg [data-mode]").forEach(b => {
+    b.classList.toggle("btn-active", b.dataset.mode === studyMode);
+  });
+  document.getElementById("btnViewToggle").textContent = viewMode === "list" ? "切换单题专注" : "切换整卷列表";
+  renderTopStats();
+  renderMainArea();
+}
+
+function setMode(m) {
+  studyMode = m;
+  renderAll();
+}
+
+// =========================================================================
+// 5. 交互事件与弹窗逻辑
+// =========================================================================
+document.getElementById("btnTheme").onclick = () => {
+  state.theme = state.theme === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", state.theme);
+  touchState();
+};
+
+document.getElementById("modeSeg").onclick = (e) => {
+  const b = e.target.closest("[data-mode]");
+  if (b) setMode(b.dataset.mode);
+};
+
+document.getElementById("btnViewToggle").onclick = () => {
+  viewMode = viewMode === "list" ? "single" : "list";
+  renderAll();
+};
+
+document.getElementById("btnPanelStats").onclick = () => {
+  document.getElementById("statsPanel").classList.toggle("hidden");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
+document.getElementById("btnCloseStats").onclick = () => {
+  document.getElementById("statsPanel").classList.add("hidden");
+};
+document.getElementById("btnClearFilter").onclick = () => {
+  topicFilter = null; renderAll();
+};
+
+document.getElementById("gridFilter").onclick = (e) => {
+  const b = e.target.closest("[data-gf]");
+  if (!b) return;
+  gridFilter = b.dataset.gf;
+  document.querySelectorAll("#gridFilter [data-gf]").forEach(x => x.classList.toggle("btn-active", x === b));
+  renderTopStats();
+};
+
+document.getElementById("btnSubmitAll").onclick = () => {
+  const r = getRound();
+  let count = 0;
+  r.poolIds.forEach(id => {
+    if (!r.results[id] && r.drafts[id] && r.drafts[id].length > 0) {
+      const q = QUESTIONS.find(x => x.id === id);
+      r.results[id] = { sel: [...r.drafts[id]].sort(), status: gradeQuestion(q, r.drafts[id]), ts: Date.now() };
+      delete r.drafts[id];
+      count++;
+    }
+  });
+  if (count > 0) { touchState(); renderAll(); }
+  else alert("当前没有已勾选但未提交的题目。");
+};
+
+document.getElementById("btnPrev").onclick = () => {
+  const list = getVisibleQuestions();
+  const idx = list.findIndex(q => q.id === focusQId);
+  if (idx > 0) { focusQId = list[idx - 1].id; renderAll(); window.scrollTo(0, 0); }
+};
+document.getElementById("btnNext").onclick = () => {
+  const list = getVisibleQuestions();
+  const idx = list.findIndex(q => q.id === focusQId);
+  if (idx < list.length - 1) { focusQId = list[idx + 1].id; renderAll(); window.scrollTo(0, 0); }
+};
+
+// Modals open/close
+document.querySelectorAll("[data-close]").forEach(b => {
+  b.onclick = () => document.getElementById(b.dataset.close).classList.remove("open");
+});
+document.querySelectorAll(".modal-bg").forEach(bg => {
+  bg.addEventListener("click", (e) => { if (e.target === bg) bg.classList.remove("open"); });
+});
+
+// New Round
+document.getElementById("btnNewRound").onclick = () => {
+  document.getElementById("newRoundModal").classList.add("open");
+};
+document.getElementById("btnConfirmNewRound").onclick = () => {
+  const scope = document.querySelector('input[name="rscope"]:checked').value;
+  let ids = QUESTIONS.map(q => q.id);
+  if (scope === "wrong") {
+    ids = QUESTIONS.filter(q => getHistoryStats(q.id).wrongCnt > 0).map(q => q.id);
+  } else if (scope === "x_miss_err") {
+    ids = QUESTIONS.filter(q => q.type === "X" && getHistoryStats(q.id).wrongCnt > 0).map(q => q.id);
+  } else if (scope === "star") {
+    ids = QUESTIONS.filter(q => state.stars.includes(q.id)).map(q => q.id);
+  } else if (scope === "smart") {
+    ids = QUESTIONS.filter(q => {
+      const h = getHistoryStats(q.id);
+      return h.wrongCnt > 0 || state.stars.includes(q.id) || h.consecOk < 2;
+    }).map(q => q.id);
+  }
+  if (ids.length === 0) {
+    alert("该筛选范围内暂时没有符合条件的题目，请换个范围。");
+    return;
+  }
+  const n = state.rounds.length + 1;
+  const nr = makeRound("r" + Date.now(), `第 ${n} 轮`, ids);
+  state.rounds.push(nr);
+  state.activeRoundId = nr.id;
+  focusQId = ids[0];
+  studyMode = "quiz";
+  document.getElementById("newRoundModal").classList.remove("open");
+  touchState(); renderAll(); window.scrollTo(0, 0);
+};
+
+// Edit Single Answer
+function openEditAnsModal(q) {
+  editTargetQId = q.id;
+  document.getElementById("editAnsTitle").textContent = `修改 ${q.id} 标答（${q.type === "A" ? "单选" : "多选"}）`;
+  const cur = getAns(q);
+  const box = document.getElementById("editAnsChecks");
+  box.innerHTML = ["A","B","C","D","E"].filter(k => q.options[k]).map(k => `
+    <label class="round-chip"><input type="${q.type === "A" ? "radio" : "checkbox"}" name="edans" value="${k}" ${cur.includes(k) ? "checked" : ""}> ${k}</label>
+  `).join("");
+  document.getElementById("editAnsModal").classList.add("open");
+}
+document.getElementById("btnSaveSingleAns").onclick = () => {
+  const picked = Array.from(document.querySelectorAll('input[name="edans"]:checked')).map(x => x.value).sort();
+  if (!picked.length) return alert("请至少勾选 1 个正确选项。");
+  state.ansOverrides[editTargetQId] = picked;
+  regradeAll();
+  document.getElementById("editAnsModal").classList.remove("open");
+  touchState(); renderAll();
+};
+
+// Backup / Bulk Answers / Markdown / Clear
+document.getElementById("btnPanelBackup").onclick = () => {
+  document.getElementById("backupModal").classList.add("open");
+};
+document.getElementById("btnExportJson").onclick = () => {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `${STORAGE_KEY}_backup.json`;
+  a.click();
+};
+document.getElementById("importJsonFile").onchange = (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    try {
+      const p = JSON.parse(rd.result);
+      if (!p || !Array.isArray(p.rounds)) throw new Error("格式无效");
+      state = p;
+      regradeAll();
+      touchState(); renderAll();
+      alert("导入成功！");
+    } catch (err) {
+      alert("导入失败：" + err.message);
+    }
+  };
+  rd.readAsText(file);
+};
+document.getElementById("btnApplyBulkAns").onclick = () => {
+  const raw = document.getElementById("bulkAnsInput").value.trim();
+  const tokens = raw.split(/\s+/).filter(Boolean);
+  let ok = 0;
+  tokens.forEach(tok => {
+    const m = tok.match(/^([AX]\d+)[:=：]([A-E]+)$/i);
+    if (m) {
+      const id = m[1].toUpperCase();
+      const q = QUESTIONS.find(x => x.id === id);
+      if (q) {
+        state.ansOverrides[id] = Array.from(new Set(m[2].toUpperCase().split(""))).sort();
+        ok++;
+      }
+    }
+  });
+  regradeAll();
+  touchState(); renderAll();
+  document.getElementById("bulkAnsMsg").textContent = `已更新 ${ok} 题标答`;
+};
+document.getElementById("btnResetAnsOverrides").onclick = () => {
+  state.ansOverrides = {};
+  regradeAll();
+  touchState(); renderAll();
+  document.getElementById("bulkAnsMsg").textContent = "已恢复默认标答";
+};
+
+document.getElementById("btnGenMd").onclick = () => {
+  const lines = [`# 分细二-7章(上)-癌基因和抑癌基因 · 复盘报告`, ""];
+  lines.push("## 各轮战绩");
+  state.rounds.forEach(r => {
+    const d = r.poolIds.filter(id => r.results[id]);
+    const ok = d.filter(id => r.results[id].status === "ok").length;
+    lines.push(`- ${r.name}：${d.length}/${r.poolIds.length} 题，全对 ${ok}（${d.length ? Math.round(ok/d.length*100) : 0}%）`);
+  });
+  lines.push("", "## 错题 / 漏选 / 重点题汇总");
+  QUESTIONS.forEach(q => {
+    const h = getHistoryStats(q.id);
+    const st = state.stars.includes(q.id);
+    const note = state.notes[q.id] || "";
+    const tags = (state.errTags[q.id] || []).join("、");
+    if (h.wrongCnt > 0 || st || note) {
+      lines.push(`- **${q.id}** ${q.q}｜标答：**${getAns(q).join("")}**｜${h.seq.join(" → ") || "未做"}${st ? " ★重点" : ""}${tags ? `｜错因：${tags}` : ""}${note ? `\n  笔记：${note}` : ""}`);
+    }
+  });
+  const md = lines.join("\n");
+  const ta = document.getElementById("mdPreview");
+  ta.value = md; ta.classList.remove("hidden");
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(md).then(() => alert("已复制 Markdown 复盘报告到剪贴板！")).catch(() => { ta.select(); });
+  } else {
+    ta.select();
+  }
+};
+
+document.getElementById("btnAskClear").onclick = () => {
+  document.getElementById("clearConfirmModal").classList.add("open");
+};
+document.getElementById("btnDoClear").onclick = () => {
+  state = emptyState();
+  touchState();
+  document.getElementById("clearConfirmModal").classList.remove("open");
+  document.getElementById("backupModal").classList.remove("open");
+  focusQId = QUESTIONS[0].id;
+  renderAll();
+};
+
+// Sync Pill & Auth Modal
+document.getElementById("syncPill").onclick = () => {
+  if (fb.user) pullCloud();
+  else openAuthModal();
+};
+document.getElementById("btnAuth").onclick = openAuthModal;
+let authMode = "login";
+function setAuthMode(mode) {
+  authMode = mode;
+  document.getElementById("authErr").classList.add("hidden");
+  document.getElementById("authOk").classList.add("hidden");
+  document.getElementById("tabLogin").classList.toggle("btn-active", mode === "login");
+  document.getElementById("tabSignup").classList.toggle("btn-active", mode === "signup");
+  document.getElementById("authResetRow").classList.toggle("hidden", mode !== "login");
+  document.getElementById("btnLoginSubmit").textContent = mode === "login" ? "登录同步" : "注册并登录";
+  document.getElementById("authPass").setAttribute("autocomplete", mode === "login" ? "current-password" : "new-password");
+}
+function formatAuthErr(err) {
+  const map = {
+    "auth/invalid-credential": "邮箱或密码不正确，请检查后再试。",
+    "auth/user-not-found": "该邮箱尚未注册，请切换到「注册新账号」。",
+    "auth/wrong-password": "密码不正确，如忘记可点下方重置密码。",
+    "auth/email-already-in-use": "该邮箱已经注册过，请直接切换到「登录」。",
+    "auth/weak-password": "密码至少需要 6 位。",
+    "auth/invalid-email": "邮箱格式不正确。",
+    "auth/too-many-requests": "操作太频繁，请稍后再试。"
+  };
+  return map[err && err.code] || (err && (err.message || err.code)) || "未知错误";
+}
+document.getElementById("tabLogin").onclick = () => setAuthMode("login");
+document.getElementById("tabSignup").onclick = () => setAuthMode("signup");
+document.getElementById("btnResetPass").onclick = async () => {
+  const errEl = document.getElementById("authErr");
+  const okEl = document.getElementById("authOk");
+  errEl.classList.add("hidden"); okEl.classList.add("hidden");
+  if (!fb.ready) {
+    errEl.textContent = "当前环境无法连接云端，请检查网络后再试。";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  const email = document.getElementById("authEmail").value.trim();
+  if (!email) {
+    errEl.textContent = "请先在上方填写你的邮箱地址。";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  try {
+    await fb.fns.sendPasswordResetEmail(fb.auth, email);
+    okEl.textContent = "重置密码邮件已发送至 " + email + "（请留意垃圾箱）。";
+    okEl.classList.remove("hidden");
+  } catch (err) {
+    errEl.textContent = "发送失败：" + formatAuthErr(err);
+    errEl.classList.remove("hidden");
+  }
+};
+function openAuthModal() {
+  document.getElementById("authErr").classList.add("hidden");
+  document.getElementById("authOk").classList.add("hidden");
+  if (fb.user) {
+    document.getElementById("authTabs").classList.add("hidden");
+    document.getElementById("authForm").classList.add("hidden");
+    document.getElementById("authSignedIn").classList.remove("hidden");
+    document.getElementById("authUserLabel").textContent = fb.user.email || fb.user.uid;
+  } else {
+    setAuthMode("login");
+    document.getElementById("authTabs").classList.remove("hidden");
+    document.getElementById("authForm").classList.remove("hidden");
+    document.getElementById("authSignedIn").classList.add("hidden");
+  }
+  document.getElementById("authModal").classList.add("open");
+}
+document.getElementById("authForm").onsubmit = async (e) => {
+  e.preventDefault();
+  const errEl = document.getElementById("authErr");
+  const okEl = document.getElementById("authOk");
+  errEl.classList.add("hidden"); okEl.classList.add("hidden");
+  if (!fb.ready) {
+    errEl.textContent = "当前环境无法连接 Firebase 云端（离线或网络受限），已自动使用本地存储模式。";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  const email = document.getElementById("authEmail").value.trim();
+  const pass = document.getElementById("authPass").value;
+  const btn = document.getElementById("btnLoginSubmit");
+  btn.disabled = true; btn.textContent = authMode === "login" ? "登录中..." : "注册中...";
+  try {
+    if (authMode === "login") {
+      await fb.fns.signInWithEmailAndPassword(fb.auth, email, pass);
+    } else {
+      await fb.fns.createUserWithEmailAndPassword(fb.auth, email, pass);
+    }
+    document.getElementById("authPass").value = "";
+    document.getElementById("authModal").classList.remove("open");
+  } catch (err) {
+    errEl.textContent = (authMode === "login" ? "登录失败：" : "注册失败：") + formatAuthErr(err);
+    errEl.classList.remove("hidden");
+  } finally {
+    btn.disabled = false; btn.textContent = authMode === "login" ? "登录同步" : "注册并登录";
+  }
+};
+document.getElementById("btnLogout").onclick = async () => {
+  if (fb.ready) await fb.fns.signOut(fb.auth);
+  document.getElementById("authModal").classList.remove("open");
+};
+
+// Desktop Shortcuts
+window.addEventListener("keydown", (e) => {
+  if (document.querySelector(".modal-bg.open")) return;
+  if (["INPUT","TEXTAREA","SELECT"].includes(e.target.tagName)) return;
+  if (studyMode === "terms" || studyMode === "essay") return;
+  const q = QUESTIONS.find(x => x.id === focusQId);
+  if (!q) return;
+  const r = getRound();
+  const k = e.key.toUpperCase();
+  if (["A","B","C","D","E"].includes(k) && q.options[k]) {
+    if (e.shiftKey) {
+      if (!r.results[q.id]) {
+        const s = new Set(r.elims[q.id] || []);
+        if (s.has(k)) s.delete(k); else s.add(k);
+        r.elims[q.id] = Array.from(s);
+        touchState(); renderAll();
+      }
+    } else if (!r.results[q.id] && studyMode !== "review") {
+      r.drafts[q.id] = r.drafts[q.id] || [];
+      if (q.type === "A") r.drafts[q.id] = [k];
+      else {
+        const s = new Set(r.drafts[q.id]);
+        if (s.has(k)) s.delete(k); else s.add(k);
+        r.drafts[q.id] = Array.from(s).sort();
+      }
+      touchState(); renderAll();
+    }
+  } else if (k === "F") {
+    const idx = state.stars.indexOf(q.id);
+    if (idx >= 0) state.stars.splice(idx, 1); else state.stars.push(q.id);
+    touchState(); renderAll();
+  } else if (e.key === "Enter") {
+    if (!r.results[q.id] && (r.drafts[q.id] || []).length) submitQuestion(q.id);
+    else if (viewMode === "single") document.getElementById("btnNext").click();
+  } else if (e.key === "ArrowLeft") {
+    const list = getVisibleQuestions();
+    const idx = list.findIndex(x => x.id === focusQId);
+    if (idx > 0) { focusQId = list[idx-1].id; renderAll(); }
+  } else if (e.key === "ArrowRight") {
+    const list = getVisibleQuestions();
+    const idx = list.findIndex(x => x.id === focusQId);
+    if (idx < list.length - 1) { focusQId = list[idx+1].id; renderAll(); }
+  }
+});
+
+// =========================================================================
+// 6. 首屏立即同步渲染 + 后台非阻塞启动云端同步
+// =========================================================================
+renderAll();
+setTimeout(initFirebaseBackground, 50);
+</script>
+</body>
+</html>

@@ -1,0 +1,3551 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="分细二-7章(下)-肿瘤遗传学">
+<title>分细二-7章(下)-肿瘤遗传学</title>
+<style>
+:root {
+  --bg: #f3f5f9;
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+  --surface-3: #eef2f7;
+  --border: #dfe5ee;
+  --text: #16202e;
+  --muted: #64748b;
+  --primary: #2563eb;
+  --primary-h: #1d4ed8;
+  --primary-soft: #eff6ff;
+  --ok: #15803d;
+  --ok-bg: #dcfce7;
+  --ok-bd: #86efac;
+  --miss: #b45309;
+  --miss-bg: #fef3c7;
+  --miss-bd: #fcd34d;
+  --err: #b91c1c;
+  --err-bg: #fee2e2;
+  --err-bd: #fca5a5;
+  --star: #ca8a04;
+  --star-bg: #fef9c3;
+  --info: #1d4ed8;
+  --info-bg: #dbeafe;
+  --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+  --r: 12px;
+  --rs: 8px;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+}
+[data-theme="dark"] {
+  --bg: #0f141c;
+  --surface: #171f2b;
+  --surface-2: #1c2635;
+  --surface-3: #222e40;
+  --border: #2c3a4f;
+  --text: #e6ecf5;
+  --muted: #93a4bc;
+  --primary: #3b82f6;
+  --primary-h: #60a5fa;
+  --primary-soft: #172a4a;
+  --ok: #4ade80;
+  --ok-bg: #112e1d;
+  --ok-bd: #1f5c37;
+  --miss: #fbbf24;
+  --miss-bg: #31250c;
+  --miss-bd: #6b4e16;
+  --err: #f87171;
+  --err-bg: #36171a;
+  --err-bd: #70292f;
+  --star: #facc15;
+  --star-bg: #332a0c;
+  --info: #60a5fa;
+  --info-bg: #162b4d;
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  font-size: 14px;
+  padding-bottom: calc(36px + env(safe-area-inset-bottom));
+}
+.topbar {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding-top: env(safe-area-inset-top);
+}
+.topbar-in {
+  max-width: 1020px; margin: 0 auto;
+  padding: 8px 14px 6px;
+}
+.top-row1 {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+}
+.brand-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+.title { font-size: 15px; font-weight: 700; white-space: nowrap; }
+.sync-pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 11px; color: var(--muted);
+  background: var(--surface-3); border: 1px solid var(--border);
+  padding: 2px 9px; border-radius: 999px; cursor: pointer;
+  white-space: nowrap;
+}
+.sync-pill.ok { color: var(--ok); border-color: var(--ok-bd); background: var(--ok-bg); }
+.sync-pill.err { color: var(--err); border-color: var(--err-bd); background: var(--err-bg); }
+.sync-pill.syncing { color: var(--miss); border-color: var(--miss-bd); background: var(--miss-bg); }
+.top-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.prog-track {
+  height: 4px; background: var(--surface-3); border-radius: 99px;
+  overflow: hidden; margin: 7px 0 6px;
+}
+.prog-fill {
+  height: 100%; background: var(--primary); width: 0%; transition: width .2s;
+}
+.top-row2 {
+  display: flex; flex-direction: column; align-items: stretch; gap: 6px;
+}
+.top-subrow {
+  display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
+}
+.seg { display: contents; }
+.top-row2 .btn { padding: 4px 8px; font-size: 12px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  padding: 5px 10px; border-radius: var(--rs);
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--text); font-size: 12px; font-weight: 600;
+  cursor: pointer; font-family: inherit; white-space: nowrap;
+  transition: background .12s, border-color .12s;
+}
+.btn:hover:not(:disabled) { background: var(--surface-3); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn-p { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn-p:hover:not(:disabled) { background: var(--primary-h); }
+.btn-d { color: var(--err); border-color: var(--err-bd); background: var(--err-bg); }
+.btn-active { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn-icon { padding: 5px 7px; }
+.container { max-width: 1020px; margin: 0 auto; padding: 14px; display: flex; flex-direction: column; gap: 14px; }
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); box-shadow: var(--shadow); padding: 16px;
+}
+.q-card { padding: 16px; }
+.q-head {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 8px; margin-bottom: 8px; flex-wrap: wrap;
+}
+.badges { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.badge {
+  font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+  background: var(--surface-3); color: var(--muted); border: 1px solid var(--border);
+}
+.b-a { background: var(--info-bg); color: var(--info); border-color: transparent; }
+.b-b { background: #e0f2fe; color: #0369a1; border-color: transparent; }
+[data-theme="dark"] .b-b { background: #0c2d48; color: #38bdf8; }
+.b-tf { background: #fef3c7; color: #b45309; border-color: transparent; }
+[data-theme="dark"] .b-tf { background: #451a03; color: #fbbf24; }
+.blank-ans { color: var(--primary); font-weight: 700; padding: 0 3px; border-bottom: 1.5px solid var(--primary); }
+.blank-ans.masked { background: var(--primary-soft); color: transparent; border-radius: 4px; user-select: none; }
+.study-head-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.b-x { background: #ede9fe; color: #6d28d9; border-color: transparent; }
+[data-theme="dark"] .b-x { background: #2e1d52; color: #c4b5fd; }
+.b-ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+.b-miss { background: var(--miss-bg); color: var(--miss); border-color: var(--miss-bd); }
+.b-err { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); }
+.b-star { background: var(--star-bg); color: var(--star); border-color: var(--miss-bd); }
+.b-topic { font-weight: 500; cursor: pointer; }
+.b-topic:hover { border-color: var(--primary); color: var(--primary); }
+.q-stem { font-size: 16px; font-weight: 600; margin: 4px 0 12px; line-height: 1.5; }
+.opts { display: flex; flex-direction: column; gap: 8px; }
+.opt-row { display: flex; align-items: stretch; gap: 6px; }
+.opt-btn {
+  flex: 1; text-align: left; display: flex; align-items: flex-start; gap: 10px;
+  padding: 10px 12px; border-radius: var(--rs);
+  border: 1.5px solid var(--border); background: var(--surface);
+  color: var(--text); font-size: 14px; line-height: 1.45;
+  cursor: pointer; font-family: inherit;
+}
+.opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--surface-2); }
+.opt-btn.sel { border-color: var(--primary); background: var(--primary-soft); }
+.opt-btn.elim .opt-txt { text-decoration: line-through; opacity: .45; }
+.opt-btn.c-ok { border-color: var(--ok-bd); background: var(--ok-bg); }
+.opt-btn.c-err { border-color: var(--err-bd); background: var(--err-bg); }
+.opt-btn.c-miss { border-color: var(--miss-bd); background: var(--miss-bg); border-style: dashed; }
+.opt-k {
+  width: 24px; height: 24px; border-radius: 6px; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700;
+  background: var(--surface-3); border: 1px solid var(--border); color: var(--text);
+}
+.opt-btn.sel .opt-k { background: var(--primary); color: #fff; border-color: var(--primary); }
+.opt-btn.c-ok .opt-k { background: var(--ok); color: #fff; border-color: var(--ok); }
+.opt-btn.c-err .opt-k { background: var(--err); color: #fff; border-color: var(--err); }
+.opt-btn.c-miss .opt-k { background: var(--miss); color: #fff; border-color: var(--miss); }
+.elim-btn {
+  width: 34px; border-radius: var(--rs); border: 1px solid var(--border);
+  background: var(--surface-2); color: var(--muted); cursor: pointer;
+  font-size: 12px; font-weight: 700; flex-shrink: 0;
+}
+.elim-btn.on { background: var(--surface-3); color: var(--text); border-color: var(--muted); }
+.q-foot {
+  margin-top: 12px; display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; flex-wrap: wrap;
+}
+.exp-wrap {
+  margin-top: 14px; border-top: 1px dashed var(--border); padding-top: 12px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.exp-summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  padding: 8px 12px; border-radius: var(--rs); font-size: 13px; font-weight: 600;
+  background: var(--surface-2); border: 1px solid var(--border);
+}
+.exp-summary.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+.exp-summary.miss { background: var(--miss-bg); color: var(--miss); border-color: var(--miss-bd); }
+.exp-summary.err { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); }
+.note-box {
+  font-size: 12px; padding: 8px 10px; border-radius: var(--rs);
+  background: var(--miss-bg); color: var(--miss); border: 1px solid var(--miss-bd);
+}
+.tb-box {
+  font-size: 12px; padding: 8px 10px; border-radius: var(--rs);
+  background: var(--info-bg); color: var(--info); border: 1px solid var(--border);
+}
+.exp-list { display: flex; flex-direction: column; gap: 6px; }
+.exp-card {
+  padding: 9px 11px; border-radius: var(--rs);
+  border: 1px solid var(--border); background: var(--surface-2);
+  font-size: 13px; line-height: 1.5;
+}
+.exp-card.is-ok { border-left: 4px solid var(--ok); }
+.exp-card.is-err { border-left: 4px solid var(--err); }
+.exp-card.is-miss { border-left: 4px solid var(--miss); }
+.exp-card-head {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 3px; font-weight: 700;
+}
+.tag-mini {
+  font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 99px;
+}
+.meta-editor {
+  margin-top: 8px; padding: 10px; border-radius: var(--rs);
+  background: var(--surface-2); border: 1px solid var(--border);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.err-tags { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.err-tag {
+  font-size: 11px; padding: 3px 8px; border-radius: 99px;
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--muted); cursor: pointer;
+}
+.err-tag.on { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); font-weight: 700; }
+textarea, input[type="text"], input[type="email"], input[type="password"], select {
+  font-family: inherit; font-size: 13px; color: var(--text);
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--rs); padding: 7px 10px;
+}
+textarea { width: 100%; resize: vertical; min-height: 54px; }
+.grid-nav {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 6px;
+}
+.cell {
+  height: 36px; border-radius: 7px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); font-size: 11px; font-weight: 700;
+  cursor: pointer; position: relative; display: flex; align-items: center; justify-content: center;
+}
+.cell.cur { outline: 2px solid var(--primary); outline-offset: 1px; }
+.cell.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+.cell.miss { background: var(--miss-bg); color: var(--miss); border-color: var(--miss-bd); }
+.cell.err { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); }
+.cell.star::after {
+  content: "★"; position: absolute; top: -4px; right: 1px; font-size: 9px; color: var(--star);
+}
+.stats-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px;
+}
+.stat-box {
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: var(--rs); padding: 8px 10px; text-align: center;
+}
+.stat-v { font-size: 18px; font-weight: 700; }
+.stat-l { font-size: 11px; color: var(--muted); }
+.topic-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 6px 8px; border-radius: var(--rs); border: 1px solid var(--border);
+  background: var(--surface-2); font-size: 12px; cursor: pointer;
+}
+.topic-row:hover { border-color: var(--primary); }
+.round-chip {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px;
+  border-radius: var(--rs); border: 1px solid var(--border); background: var(--surface-2);
+  font-size: 12px; cursor: pointer;
+}
+.round-chip.active { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); font-weight: 700; }
+.single-nav {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 14px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r);
+}
+.study-item {
+  border: 1px solid var(--border); border-radius: var(--rs);
+  padding: 12px; background: var(--surface-2); margin-bottom: 8px;
+}
+.study-q { font-weight: 700; font-size: 14px; margin-bottom: 6px; }
+.study-a { font-size: 13px; white-space: pre-line; color: var(--text); }
+.modal-bg {
+  position: fixed; inset: 0; background: rgba(0, 0, 0, 0.5);
+  display: none; align-items: center; justify-content: center; padding: 14px; z-index: 100;
+}
+.modal-bg.open { display: flex; }
+.modal {
+  width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 18px; box-shadow: 0 20px 50px rgba(0,0,0,0.28);
+}
+.modal h3 { margin: 0 0 8px; font-size: 16px; }
+.modal-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+.hidden { display: none !important; }
+.muted { color: var(--muted); font-size: 12px; }
+.row-wrap { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+@media (max-width: 640px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .q-stem { font-size: 15px; }
+  .opt-btn { font-size: 13.5px; padding: 9px 10px; }
+  .card, .q-card { padding: 12px; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="top-row1">
+      <div class="brand-wrap">
+        <a class="btn" href="./index.html" style="text-decoration:none;padding:4px 9px;font-size:12px;" title="返回刷题总目录">← 目录</a>
+        <span class="title">分细二-7章(下)-肿瘤遗传学</span>
+        <span class="sync-pill" id="syncPill" title="点击重试同步或查看状态">📱 已暂存本地</span>
+        <span class="badge" id="roundBadge">第 1 轮 · 0/65</span>
+      </div>
+      <div class="top-actions">
+        <button class="btn btn-icon" id="btnTheme" title="切换浅色/深色模式" aria-label="切换主题">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <button class="btn" id="btnAuth">云端登录</button>
+      </div>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+    <div class="top-row2">
+      <div class="top-subrow">
+        <button class="btn" id="btnPanelStats" style="border-color:var(--primary);color:var(--primary);">题卡</button>
+        <div class="seg" id="modeSeg">
+          <button class="btn btn-active" data-mode="quiz">刷题</button>
+          <button class="btn" data-mode="review">背题复盘</button>
+          <button class="btn" data-mode="focus">错题与重点</button>
+          <button class="btn" data-mode="blanks">填空(13)</button>
+          <button class="btn" data-mode="terms">名解(10)</button>
+          <button class="btn" data-mode="essay">问答(5)</button>
+        </div>
+      </div>
+      <div class="top-subrow">
+        <button class="btn btn-p" id="btnNewRound">+ 新一轮</button>
+        <button class="btn" id="btnSubmitAll">整卷交卷</button>
+        <button class="btn" id="btnViewToggle">切换单题专注</button>
+        <button class="btn" id="btnPanelBackup">备份/数据</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- Collapsible Filter Banner -->
+  <div class="card hidden" id="filterBanner" style="padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+    <span id="filterBannerText" style="font-size:13px;font-weight:600;"></span>
+    <button class="btn" id="btnClearFilter">清除筛选</button>
+  </div>
+
+  <!-- Stats & Navigation Grid Panel -->
+  <section class="card" id="statsPanel">
+    <div class="row-wrap" style="justify-content:space-between;margin-bottom:10px;">
+      <strong>轮次对比与历史快照</strong>
+      <button class="btn" id="btnCloseStats">收起</button>
+    </div>
+    <div class="row-wrap" id="roundsBar" style="margin-bottom:12px;"></div>
+    <div class="stats-grid">
+      <div class="stat-box"><div class="stat-v" id="stDone">0/65</div><div class="stat-l">本轮已交</div></div>
+      <div class="stat-box"><div class="stat-v" id="stAcc">-</div><div class="stat-l">本轮全对率</div></div>
+      <div class="stat-box"><div class="stat-v" id="stMiss" style="color:var(--miss);">0</div><div class="stat-l">漏选(X型)</div></div>
+      <div class="stat-box"><div class="stat-v" id="stErr" style="color:var(--err);">0</div><div class="stat-l">错选/多选</div></div>
+    </div>
+    <div style="margin-bottom:10px;">
+      <div class="row-wrap" style="justify-content:space-between;margin-bottom:6px;">
+        <strong style="font-size:13px;">题卡导航宫格（点击跳题）</strong>
+        <div class="row-wrap" id="gridFilter">
+          <button class="btn btn-active" data-gf="all">全部</button>
+          <button class="btn" data-gf="A">A型</button>
+          <button class="btn" data-gf="X">X型</button>
+          <button class="btn" data-gf="unanswered">未做</button>
+          <button class="btn" data-gf="wrong">错/漏</button>
+          <button class="btn" data-gf="star">重点</button>
+        </div>
+      </div>
+      <div class="grid-nav" id="gridNav"></div>
+    </div>
+    <div>
+      <strong style="font-size:13px;display:block;margin-bottom:6px;">考点薄弱分析（点击筛选该考点题目）</strong>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px;" id="topicStats"></div>
+    </div>
+  </section>
+
+  <!-- Quiz / Review Container -->
+  <div id="quizArea" style="display:flex;flex-direction:column;gap:12px;"></div>
+
+  <!-- Single View Footer Nav -->
+  <div class="single-nav hidden" id="singleNav">
+    <button class="btn" id="btnPrev">← 上一题</button>
+    <span class="muted" id="singlePos" style="font-weight:700;">1 / 65</span>
+    <button class="btn btn-p" id="btnNext">下一题 →</button>
+  </div>
+
+  <!-- Study Area (名词解释 & 问答题) -->
+  <section class="card hidden" id="studyArea"></section>
+
+  <div class="muted" style="text-align:center;padding:6px 0;">
+    快捷键：<code>A–E</code> 选择 · <code>Shift+A–E</code> 排除 · <code>Enter</code> 提交/下一题 · <code>←/→</code> 切题 · <code>F</code> 标为重点
+  </div>
+</main>
+
+<!-- Modal: Start New Round -->
+<div class="modal-bg" id="newRoundModal">
+  <div class="modal">
+    <h3>开启新一轮复习（保留全部历史记录）</h3>
+    <p class="muted">之前各轮的作答、正确率快照、错因与笔记都会完整保留。请选择本轮刷题范围：</p>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;" id="scopeOpts">
+      <label class="round-chip"><input type="radio" name="rscope" value="all" checked> 全卷重刷（65 题）</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="wrong"> 仅刷错题（历史错过或上一轮未全对）</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="x_miss_err"> 仅刷 X 型漏选或错选题</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="star"> 仅刷重点收藏题</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="smart"> 智能复盘池（错题 + 重点 + 尚未连对2次）</label>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" data-close="newRoundModal">取消</button>
+      <button class="btn btn-p" id="btnConfirmNewRound">开始新轮次</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Backup / Data / Bulk Answer / Clear -->
+<div class="modal-bg" id="backupModal">
+  <div class="modal">
+    <h3>备份、标答校对与数据管理</h3>
+    <div style="display:flex;flex-direction:column;gap:12px;margin-top:10px;">
+      <div style="padding:10px;border:1px solid var(--border);border-radius:var(--rs);background:var(--surface-2);">
+        <strong style="font-size:13px;">进度备份（JSON）</strong>
+        <div class="row-wrap" style="margin-top:8px;">
+          <button class="btn" id="btnExportJson">导出 JSON 备份</button>
+          <label class="btn" style="margin:0;">导入 JSON 备份<input type="file" id="importJsonFile" accept=".json" class="hidden"></label>
+        </div>
+      </div>
+
+      <div style="padding:10px;border:1px solid var(--border);border-radius:var(--rs);background:var(--surface-2);">
+        <strong style="font-size:13px;">Markdown 复盘报告</strong>
+        <div class="row-wrap" style="margin-top:8px;">
+          <button class="btn btn-p" id="btnGenMd">一键复制复盘报告</button>
+        </div>
+        <textarea id="mdPreview" class="hidden" style="margin-top:8px;min-height:110px;" readonly></textarea>
+      </div>
+
+      <div style="padding:10px;border:1px solid var(--border);border-radius:var(--rs);background:var(--surface-2);">
+        <strong style="font-size:13px;">批量粘贴标答（校对书后答案）</strong>
+        <div class="muted" style="margin:4px 0;">格式示例：<code>A1:B A2:D X3:ABDE</code>（空格或换行分隔，留空不改）</div>
+        <textarea id="bulkAnsInput" placeholder="例如：&#10;A26:E&#10;X3:ABDE&#10;X18:ABCD"></textarea>
+        <div class="row-wrap" style="margin-top:6px;">
+          <button class="btn" id="btnApplyBulkAns">应用批量标答</button>
+          <button class="btn" id="btnResetAnsOverrides">恢复默认标答</button>
+          <span class="muted" id="bulkAnsMsg"></span>
+        </div>
+      </div>
+
+      <div style="padding:10px;border:1px solid var(--err-bd);border-radius:var(--rs);background:var(--err-bg);">
+        <strong style="font-size:13px;color:var(--err);">危险区域（彻底抹除，与「开启新一轮」不同）</strong>
+        <div class="muted" style="margin:4px 0 8px;">仅当你确定要删除全部轮次、错题、笔记与收藏时使用。</div>
+        <button class="btn btn-d" id="btnAskClear">清空作答记录</button>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" data-close="backupModal">关闭</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Double-Confirm Clear -->
+<div class="modal-bg" id="clearConfirmModal">
+  <div class="modal">
+    <h3 style="color:var(--err);">二次确认：清空全部作答记录</h3>
+    <p class="muted">此操作会永久清空本套题所有轮次的历史快照、作答、错因标签与个人笔记，无法撤销。如只是想重刷，请点取消并改用「+ 新一轮」。</p>
+    <div class="modal-foot">
+      <button class="btn" data-close="clearConfirmModal">取消</button>
+      <button class="btn btn-d" id="btnDoClear">确定彻底清空</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Manual Edit Answer for Single Question -->
+<div class="modal-bg" id="editAnsModal">
+  <div class="modal">
+    <h3 id="editAnsTitle">修改标答</h3>
+    <p class="muted">对照书后参考答案勾选本题正确选项，保存后将立即按新标答重新判分。</p>
+    <div class="row-wrap" id="editAnsChecks" style="margin:10px 0;"></div>
+    <div class="modal-foot">
+      <button class="btn" data-close="editAnsModal">取消</button>
+      <button class="btn btn-p" id="btnSaveSingleAns">保存标答</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Cloud Auth (Login / Register / Password Reset) -->
+<div class="modal-bg" id="authModal">
+  <div class="modal">
+    <h3 id="authTitle">云端同步账号</h3>
+    <p class="muted" id="authDesc">登录或免费注册邮箱账号，实现手机与电脑跨设备云端同步（每人进度完全独立、互不可见）。未登录也可离线完整使用。</p>
+    <div id="authErr" class="note-box hidden" style="margin-bottom:10px;background:var(--err-bg);color:var(--err);border-color:var(--err-bd);"></div>
+    <div id="authOk" class="note-box hidden" style="margin-bottom:10px;background:var(--ok-bg);color:var(--ok);border-color:var(--ok-bd);"></div>
+    <div id="authTabs" class="seg" style="margin-bottom:12px;">
+      <button type="button" class="btn btn-active" id="tabLogin">登录</button>
+      <button type="button" class="btn" id="tabSignup">注册新账号</button>
+    </div>
+    <form id="authForm">
+      <div style="margin-bottom:8px;">
+        <div class="muted" style="margin-bottom:3px;">邮箱</div>
+        <input type="email" id="authEmail" required style="width:100%;" placeholder="your@email.com" autocomplete="email">
+      </div>
+      <div style="margin-bottom:6px;">
+        <div class="muted" style="margin-bottom:3px;">密码</div>
+        <input type="password" id="authPass" required minlength="6" style="width:100%;" placeholder="至少 6 位" autocomplete="current-password">
+      </div>
+      <div id="authResetRow" style="text-align:right;margin-bottom:10px;">
+        <button type="button" id="btnResetPass" style="background:none;border:none;color:var(--pri);font-size:12px;cursor:pointer;padding:2px 0;">忘记密码？发送重置邮件</button>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" data-close="authModal">取消</button>
+        <button type="submit" class="btn btn-p" id="btnLoginSubmit">登录同步</button>
+      </div>
+    </form>
+    <div id="authSignedIn" class="hidden">
+      <div class="tb-box" style="margin-bottom:10px;">当前已登录：<strong id="authUserLabel"></strong></div>
+      <div class="modal-foot">
+        <button class="btn" data-close="authModal">关闭</button>
+        <button class="btn btn-d" id="btnLogout">退出登录</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// =========================================================================
+// 1. 独立题库区（QUESTIONS）— 方便后续核对、勘误或追加
+// =========================================================================
+const STORAGE_KEY = "quiz_molcell2_ch07b_ax_v1";
+const APP_ID = "med-quiz-molcell2-ch07b";
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyB-cPNJswjxIxMDrpO90zhWvgZi35LtHH0",
+  authDomain: "homework-1ed6a.firebaseapp.com",
+  projectId: "homework-1ed6a",
+  storageBucket: "homework-1ed6a.firebasestorage.app",
+  messagingSenderId: "30011273248",
+  appId: "1:30011273248:web:e80a38bb0e2bf5006fcc45",
+  measurementId: "G-1MVZ40WLJB"
+};
+
+const QUESTIONS = [
+  {
+    "id": "A1",
+    "type": "A",
+    "num": "1",
+    "q": "癌家族肿瘤的遗传方式是",
+    "options": {
+      "A": "常染色体显性遗传",
+      "B": "常染色体隐性遗传",
+      "C": "X连锁显性遗传",
+      "D": "X连锁隐性遗传",
+      "E": "Y连锁遗传"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "癌家族",
+      "遗传方式"
+    ],
+    "explanations": {
+      "A": "正确。癌家族（如Lynch综合征/遗传性非息肉病性结直肠癌）恶性肿瘤发病率高（约20%）、发病年龄早、可累及多部位，通常呈常染色体显性（AD）遗传。",
+      "B": "错误，常染色体隐性遗传多见于染色体不稳定综合征（如着色性干皮病、Bloom综合征），而非癌家族。",
+      "C": "错误，癌家族男女发病机会相近，不符合X连锁显性遗传特征。",
+      "D": "错误，癌家族并非X连锁隐性遗传。",
+      "E": "错误，癌家族并非限男性传递的Y连锁遗传。"
+    }
+  },
+  {
+    "id": "A2",
+    "type": "A",
+    "num": "2",
+    "q": "不同种族中某些肿瘤发病率有显著差异，这说明在肿瘤发病中起重要作用的是",
+    "options": {
+      "A": "饮食习惯",
+      "B": "遗传因素",
+      "C": "文化信仰",
+      "D": "精神因素",
+      "E": "环境因素"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "肿瘤遗传易感性",
+      "种族差异"
+    ],
+    "explanations": {
+      "A": "错误，饮食习惯属于环境/生活方式因素，并非种族间固有差异的本质体现。",
+      "B": "正确。例如华南人群鼻咽癌高发、欧美人群乳腺癌与前列腺癌高发，即使移居海外几代内仍保留部分差异，说明遗传因素（遗传背景）在肿瘤发生中起重要作用。",
+      "C": "错误，文化信仰不是决定肿瘤种族差异的生物学核心因素。",
+      "D": "错误，精神因素不是造成不同种族特定肿瘤高发的主要原因。",
+      "E": "错误，环境因素虽参与致癌，但题干强调「不同种族间显著差异」指向的是遗传因素。"
+    }
+  },
+  {
+    "id": "A3",
+    "type": "A",
+    "num": "3",
+    "q": "家族性癌指的是一个家族内（）患同一种癌",
+    "options": {
+      "A": "一个成员",
+      "B": "全部成员",
+      "C": "全部女性成员",
+      "D": "多个成员",
+      "E": "全部男性成员"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "家族性癌概念"
+    ],
+    "explanations": {
+      "A": "错误，单个成员患癌属于散发病例，不能称为家族性癌。",
+      "B": "错误，家族性癌是易感性聚集，并不要求家族内每一个成员都患癌。",
+      "C": "错误，家族性癌不限于女性成员。",
+      "D": "正确。家族性癌的定义就是一个家族中有「多个成员」患同一种类型的恶性肿瘤（如家族性乳腺癌、家族性胃癌）。",
+      "E": "错误，家族性癌不限于男性成员。"
+    }
+  },
+  {
+    "id": "A4",
+    "type": "A",
+    "num": "4",
+    "q": "癌家族肿瘤的发病率和发病年龄特点是",
+    "options": {
+      "A": "发病率高，年龄小",
+      "B": "发病率高，年龄大",
+      "C": "发病率低，年龄大",
+      "D": "发病率低，年龄小",
+      "E": "以上都不是"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "癌家族特点"
+    ],
+    "explanations": {
+      "A": "正确。因为患者从出生就通过生殖细胞遗传了一个致病突变（少走一步），所以癌家族的肿瘤发病率显著偏高（约20%），且发病年龄明显比散发性肿瘤更早（年龄小）。",
+      "B": "错误，散发性肿瘤通常发病年龄大，而癌家族发病年龄小。",
+      "C": "错误，癌家族的发病率高且年龄小，正好相反。",
+      "D": "错误，癌家族的肿瘤发病率是高的，不是低的。",
+      "E": "错误，A项准确概括了癌家族的特点。"
+    }
+  },
+  {
+    "id": "A5",
+    "type": "A",
+    "num": "5",
+    "q": "视网膜母细胞瘤的致病基因是",
+    "options": {
+      "A": "TP53",
+      "B": "BRCA",
+      "C": "APC",
+      "D": "RB1",
+      "E": "PTEN"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "视网膜母细胞瘤",
+      "RB1基因"
+    ],
+    "explanations": {
+      "A": "错误，TP53突变主要与Li-Fraumeni综合征及多种散发肿瘤有关。",
+      "B": "错误，BRCA1/2突变主要导致遗传性乳腺癌、卵巢癌。",
+      "C": "错误，APC基因突变导致家族性腺瘤性结肠息肉（FAP）。",
+      "D": "正确。视网膜母细胞瘤（Retinoblastoma）的致病基因就是以它命名的抑癌基因RB1，也是人类最早发现的抑癌基因。",
+      "E": "错误，PTEN突变主要与Cowden综合征等有关。"
+    }
+  },
+  {
+    "id": "A6",
+    "type": "A",
+    "num": "6",
+    "q": "视网膜母细胞瘤的遗传方式是",
+    "options": {
+      "A": "常染色体显性遗传",
+      "B": "常染色体隐性遗传",
+      "C": "多基因遗传",
+      "D": "X连锁显性遗传",
+      "E": "X连锁隐性遗传"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "视网膜母细胞瘤",
+      "遗传方式"
+    ],
+    "explanations": {
+      "A": "正确。注意区分两个层面：在「细胞水平」RB1是隐性（两个拷贝都坏才癌变），但在「家系/个体水平」，遗传到1个坏拷贝后，视网膜细胞基数极大几乎必然发生第二次突变，因此家族系谱表现为常染色体显性遗传（外显率约90%）。",
+      "B": "错误，家系水平表现为常染色体显性遗传，不是常染色体隐性遗传。",
+      "C": "错误，遗传型视网膜母细胞瘤是典型的单基因遗传性肿瘤，不是多基因遗传。",
+      "D": "错误，RB1基因位于13号常染色体（13q14.3），与X染色体无关。",
+      "E": "错误，RB1位于常染色体，不是X连锁隐性遗传。"
+    }
+  },
+  {
+    "id": "A7",
+    "type": "A",
+    "num": "7",
+    "q": "RB1基因位于",
+    "options": {
+      "A": "13p14.3",
+      "B": "13q14.3",
+      "C": "8q14.3",
+      "D": "8p14.3",
+      "E": "14q14.3"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "RB1基因定位"
+    ],
+    "explanations": {
+      "A": "错误，p代表短臂，q代表长臂；RB1位于13号染色体长臂而非短臂。",
+      "B": "正确。RB1基因定位于13q14.3（13号染色体长臂1区4带3亚带），因此13q缺失是视网膜母细胞瘤的特征性染色体异常。",
+      "C": "错误，8号染色体长臂（8q24）上是MYC基因，不是RB1。",
+      "D": "错误，RB1不在8号染色体短臂。",
+      "E": "错误，RB1位于13号染色体长臂，不在14号染色体。"
+    }
+  },
+  {
+    "id": "A8",
+    "type": "A",
+    "num": "8",
+    "q": "家族性结肠息肉属于（）的肿瘤",
+    "options": {
+      "A": "染色体不稳定综合征",
+      "B": "遗传易感性",
+      "C": "多基因遗传",
+      "D": "染色体畸变引起",
+      "E": "单基因遗传"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "单基因遗传性肿瘤",
+      "家族性结肠息肉"
+    ],
+    "explanations": {
+      "A": "错误，染色体不稳定综合征代表为Bloom综合征、Fanconi贫血、着色性干皮病等。",
+      "B": "错误，教材中将家族性结肠息肉（FAP）明确归类为单基因遗传性肿瘤。",
+      "C": "错误，FAP由单个APC抑癌基因突变引起，符合孟德尔常染色体显性遗传，不是多基因遗传。",
+      "D": "错误，FAP主要由APC基因点突变或小片段缺失所致，不是大片段染色体畸变引起。",
+      "E": "正确。家族性结肠息肉（FAP）、视网膜母细胞瘤、肾母细胞瘤等均属于单基因遗传性肿瘤（常染色体显性遗传）。"
+    }
+  },
+  {
+    "id": "A9",
+    "type": "A",
+    "num": "9",
+    "q": "家族性结肠息肉综合征患者具有不同程度的恶变肿瘤倾向，该病的致病基因（APC）定位于",
+    "options": {
+      "A": "11p13",
+      "B": "5q21-q22",
+      "C": "13q14",
+      "D": "11q11.2",
+      "E": "1p36.2-p36.1"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "APC基因定位",
+      "家族性结肠息肉"
+    ],
+    "explanations": {
+      "A": "错误，11p13是肾母细胞瘤（Wilms瘤）WT1基因的定位。",
+      "B": "正确。家族性腺瘤性结肠息肉（FAP）的致病抑癌基因APC定位于5号染色体长臂 5q21-q22。",
+      "C": "错误，13q14是视网膜母细胞瘤RB1基因的定位。",
+      "D": "错误，APC基因不在11号染色体长臂。",
+      "E": "错误，1p36区域常与神经母细胞瘤相关，不是APC基因位点。"
+    }
+  },
+  {
+    "id": "A10",
+    "type": "A",
+    "num": "10",
+    "q": "RB基因是一种",
+    "options": {
+      "A": "抑癌基因",
+      "B": "细胞癌基因",
+      "C": "病毒癌基因",
+      "D": "肿瘤转移抑制基因",
+      "E": "肿瘤转移基因"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "抑癌基因",
+      "RB1基因"
+    ],
+    "explanations": {
+      "A": "正确。RB（RB1）是人类最早克隆和鉴定的抑癌基因，通过抑制转录因子E2F1来阻滞细胞从G1期进入S期。",
+      "B": "错误，细胞癌基因促进增殖，与RB的抑癌作用相反。",
+      "C": "错误，RB是人类自身细胞基因组中的基因，不是病毒癌基因。",
+      "D": "错误，肿瘤转移抑制基因的典型代表是NM23，而非RB。",
+      "E": "错误，RB是抑制肿瘤发生的抑癌基因，不促进肿瘤转移。"
+    }
+  },
+  {
+    "id": "A11",
+    "type": "A",
+    "num": "11",
+    "q": "视网膜母细胞瘤特异性标记染色体是",
+    "options": {
+      "A": "Ph染色体",
+      "B": "13q缺失",
+      "C": "8、14易位",
+      "D": "11p缺失",
+      "E": "14p缺失"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "标记染色体",
+      "视网膜母细胞瘤"
+    ],
+    "explanations": {
+      "A": "错误，Ph染色体是慢性粒细胞白血病（CML）的特异性标记染色体。",
+      "B": "正确。因为RB1抑癌基因位于13q14，所以13号染色体长臂缺失（13q-）是视网膜母细胞瘤的特异性标记染色体。",
+      "C": "错误，8号和14号染色体易位 t(8;14) 是Burkitt淋巴瘤的特异性标记染色体。",
+      "D": "错误，11p13缺失是肾母细胞瘤（Wilms瘤）的特异性标记染色体。",
+      "E": "错误，视网膜母细胞瘤与14号染色体短臂缺失无关。"
+    }
+  },
+  {
+    "id": "A12",
+    "type": "A",
+    "num": "12",
+    "q": "下列关于抑癌基因作用的叙述错误的是",
+    "options": {
+      "A": "不可促进细胞的分化",
+      "B": "可诱发细胞程序性死亡",
+      "C": "突变时可能导致肿瘤发生",
+      "D": "可抑制细胞过度生长",
+      "E": "当两个等位基因同时失活时可引发癌症"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "抑癌基因功能"
+    ],
+    "explanations": {
+      "A": "正确（本题选错误）。抑癌基因的重要作用之一正是「促进细胞分化」（让细胞成熟、停止无休止分裂），说它“不可促进分化”正好说反了。",
+      "B": "错误（叙述正确），如p53可诱导DNA严重受损的细胞发生凋亡（程序性死亡）。",
+      "C": "错误（叙述正确），抑癌基因突变失活后细胞失去刹车，易导致肿瘤发生。",
+      "D": "错误（叙述正确），抑制细胞过度生长与增殖是抑癌基因的基本功能。",
+      "E": "错误（叙述正确），抑癌基因在细胞水平呈隐性，通常需要两个等位基因同时失活才致癌。"
+    }
+  },
+  {
+    "id": "A13",
+    "type": "A",
+    "num": "13",
+    "q": "Burkitt淋巴瘤中8q24和14q32易位所激活的癌基因是",
+    "options": {
+      "A": "RB1",
+      "B": "MYC",
+      "C": "TP53",
+      "D": "RAS",
+      "E": "SRC"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "Burkitt淋巴瘤",
+      "MYC",
+      "染色体易位"
+    ],
+    "explanations": {
+      "A": "错误，RB1位于13q14，是抑癌基因。",
+      "B": "正确。8q24是原癌基因c-MYC的座位，14q32是免疫球蛋白重链（IgH）基因座位；两者易位 t(8;14)(q24;q32) 把MYC搬到B细胞中高度活跃的IgH增强子旁边，导致MYC过度表达而引发Burkitt淋巴瘤。",
+      "C": "错误，TP53位于17p13，是抑癌基因。",
+      "D": "错误，RAS主要通过点突变激活，不是Burkitt淋巴瘤t(8;14)激活的基因。",
+      "E": "错误，SRC不是Burkitt淋巴瘤t(8;14)易位激活的基因。"
+    }
+  },
+  {
+    "id": "A14",
+    "type": "A",
+    "num": "14",
+    "q": "Ph染色体产生的原因是",
+    "options": {
+      "A": "t(9;18)(q34;q11)",
+      "B": "t(9;19)(q34;q11)",
+      "C": "t(9;20)(q34;q11)",
+      "D": "t(9;21)(q34;q11)",
+      "E": "t(9;22)(q34;q11)"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "Ph染色体",
+      "慢性粒细胞白血病"
+    ],
+    "explanations": {
+      "A": "错误，Ph染色体不是9号与18号染色体易位。",
+      "B": "错误，Ph染色体不是9号与19号染色体易位。",
+      "C": "错误，Ph染色体不是9号与20号染色体易位。",
+      "D": "错误，Ph染色体不是9号与21号染色体易位。",
+      "E": "正确。Ph染色体（费城染色体）是由9号染色体长臂（9q34，含ABL基因）与22号染色体长臂（22q11，含BCR基因）相互易位形成的，记作 t(9;22)(q34;q11)，易位后变短的22号染色体就是Ph染色体。"
+    }
+  },
+  {
+    "id": "A15",
+    "type": "A",
+    "num": "15",
+    "q": "肿瘤细胞染色体最常见的结构异常为",
+    "options": {
+      "A": "易位和缺失",
+      "B": "易位和重复",
+      "C": "易位和环状染色体",
+      "D": "易位和双着丝粒染色体",
+      "E": "重复和环状染色体"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "肿瘤染色体异常"
+    ],
+    "explanations": {
+      "A": "正确。肿瘤细胞中最常见的染色体结构畸变就是易位（常激活原癌基因，如Ph染色体、t(8;14)）和缺失（常导致抑癌基因丢失，如13q-、11p-）。",
+      "B": "错误，重复在肿瘤染色体结构异常中不如缺失常见。",
+      "C": "错误，环状染色体属于较少见的结构畸变。",
+      "D": "错误，双着丝粒染色体多见于电离辐射损伤，不是肿瘤最常见结构异常。",
+      "E": "错误，重复和环状染色体都不是肿瘤最常见的结构异常。"
+    }
+  },
+  {
+    "id": "A16",
+    "type": "A",
+    "num": "16",
+    "q": "下列哪种不是抑癌基因编码产物",
+    "options": {
+      "A": "生长因子",
+      "B": "生长因子受体",
+      "C": "信号转导因子",
+      "D": "核内转录因子",
+      "E": "凋亡促进因子"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "抑癌基因产物",
+      "原癌基因产物"
+    ],
+    "textbookNote": "原书参考答案印为 C。按分子生物学通识，生长因子（A）、生长因子受体（B）、多数促增殖信号转导因子（C）均属原癌基因编码产物，而抑癌基因产物也可包括抑制性信号转导调控蛋白（如APC、NF1、PTEN）、核内转录因子（如p53）及凋亡促进因子（如BAX）。本题保留原书标答 C，复习时留意原书出题口径。",
+    "explanations": {
+      "A": "生长因子（如PDGF）通常为原癌基因产物；少数抑制性因子如TGF-β可起抑癌作用。",
+      "B": "多数生长因子受体（如EGFR）为原癌基因产物；TGF-β受体等可具抑癌作用。",
+      "C": "原书标答。出题者将「信号转导因子」归类为原癌基因产物（参见本节第60题原癌基因产物四分类），而排除在抑癌基因产物之外（实际PTEN、NF1等也参与信号转导负调控，见上方教材提示）。",
+      "D": "核内转录因子可以是抑癌基因产物，最典型的是p53蛋白。",
+      "E": "凋亡促进因子（如BAX等）可清除受损细胞，属于抑癌相关产物。"
+    }
+  },
+  {
+    "id": "A17",
+    "type": "A",
+    "num": "17",
+    "q": "下列哪一项不属于癌基因的激活机制",
+    "options": {
+      "A": "基因突变",
+      "B": "病毒诱导",
+      "C": "启动子插入",
+      "D": "染色体重排",
+      "E": "组蛋白乙酰化"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "原癌基因激活机制"
+    ],
+    "explanations": {
+      "A": "错误（属于），点突变、移码突变等可直接激活原癌基因。",
+      "B": "错误（属于），反转录病毒等可通过病毒诱导与启动子插入激活原癌基因。",
+      "C": "错误（属于），强启动子插入原癌基因附近可使其过度表达。",
+      "D": "错误（属于），染色体易位、倒位等重排可形成融合癌蛋白或增强表达。",
+      "E": "正确（本题选不属于）。教材归纳的4种经典原癌基因激活机制为：基因突变、病毒诱导与启动子插入、染色体重排、基因扩增；组蛋白乙酰化属于表观遗传染色质修饰，未列入教材这4大激活机制。"
+    }
+  },
+  {
+    "id": "A18",
+    "type": "A",
+    "num": "18",
+    "q": "细胞癌基因附近一旦插入一个（）将被激活",
+    "options": {
+      "A": "启动子",
+      "B": "增强子",
+      "C": "密码子",
+      "D": "终止子",
+      "E": "操纵子"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "原癌基因激活机制",
+      "启动子插入"
+    ],
+    "explanations": {
+      "A": "正确。逆转录病毒整合时将其LTR中的强「启动子」插入细胞原癌基因附近或内部，就能直接启动下游原癌基因大量转录，使其激活（教材原文称为「病毒诱导与启动子插入」）。",
+      "B": "错误，虽然增强子也可远距离增强转录，但本题紧扣教材原文「若在细胞原癌基因附近或内部插入启动子，可启动下游邻近基因的转录」，故标答为A。",
+      "C": "错误，密码子是mRNA上决定一个氨基酸的三个相邻碱基，不能激活转录。",
+      "D": "错误，终止子是终止转录的信号，不会激活基因表达。",
+      "E": "错误，操纵子是原核生物细菌的基因调控单位，不存在于人体细胞。"
+    }
+  },
+  {
+    "id": "A19",
+    "type": "A",
+    "num": "19",
+    "q": "p53基因位于",
+    "options": {
+      "A": "17q13",
+      "B": "17p13",
+      "C": "13p17",
+      "D": "13q17",
+      "E": "14p13"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "TP53基因定位"
+    ],
+    "explanations": {
+      "A": "错误，p53位于17号染色体「短臂（p）」，不是长臂（q）。",
+      "B": "正确。人类TP53（p53）抑癌基因定位于17号染色体短臂 17p13（精确为17p13.1），这是高频必背定位。",
+      "C": "错误，13号染色体上定位的是RB1（13q14），不是p53。",
+      "D": "错误，p53不在13号染色体长臂。",
+      "E": "错误，p53不在14号染色体。"
+    }
+  },
+  {
+    "id": "A20",
+    "type": "A",
+    "num": "20",
+    "q": "存在于正常细胞中，在某些情况下可被激活引起细胞恶性转化的基因称为",
+    "options": {
+      "A": "肿瘤抑制基因",
+      "B": "癌基因",
+      "C": "隐性癌基因",
+      "D": "肿瘤转移抑制基因",
+      "E": "原癌基因"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "原癌基因概念"
+    ],
+    "explanations": {
+      "A": "错误，肿瘤抑制基因（抑癌基因）是失活后致癌，不是被激活后致癌。",
+      "B": "错误，尚未激活前、正常存在于细胞里的称为「原癌基因」；激活后才称为癌基因。",
+      "C": "错误，隐性癌基因是抑癌基因的别名（因细胞表型呈隐性）。",
+      "D": "错误，肿瘤转移抑制基因（如NM23）是抑制肿瘤扩散转移的基因。",
+      "E": "正确。原癌基因本来就存在于每一个正常细胞基因组中，正常时不致癌，只有在突变、扩增等情况下被激活后才会引起细胞恶性转化。"
+    }
+  },
+  {
+    "id": "A21",
+    "type": "A",
+    "num": "21",
+    "q": "Knudson提出的二次突变假说中，遗传型肿瘤的第二次突变发生在",
+    "options": {
+      "A": "精细胞",
+      "B": "卵细胞",
+      "C": "体细胞",
+      "D": "受精卵",
+      "E": "精子"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "二次突变学说"
+    ],
+    "explanations": {
+      "A": "错误，遗传型肿瘤的「第一次」突变才发生在生殖细胞（精细胞/卵细胞）中。",
+      "B": "错误，卵细胞属于生殖细胞，是遗传型肿瘤第一次突变的发生场所。",
+      "C": "正确。遗传型肿瘤患者从父母的生殖细胞继承了第一次突变（全身每个细胞都带了1个坏拷贝），出生后只要某个器官的「体细胞」再发生一次突变，就会发展成肿瘤。",
+      "D": "错误，受精卵已继承来自生殖细胞的第一次突变，第二次突变是在后续分化出的体细胞中发生。",
+      "E": "错误，精子属于生殖细胞，对应第一次突变而非第二次突变。"
+    }
+  },
+  {
+    "id": "A22",
+    "type": "A",
+    "num": "22",
+    "q": "Knudson提出的二次突变假说中，非遗传型肿瘤的第一次突变发生在",
+    "options": {
+      "A": "精细胞",
+      "B": "卵细胞",
+      "C": "体细胞",
+      "D": "受精卵",
+      "E": "精子"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "二次突变学说"
+    ],
+    "explanations": {
+      "A": "错误，非遗传型（散发性）肿瘤不通过生殖细胞遗传，第一次突变不在精细胞。",
+      "B": "错误，非遗传型肿瘤的突变不发生在卵细胞。",
+      "C": "正确。非遗传型（散发性）肿瘤的两次突变都先后发生在同一个「体细胞」中，概率很低、耗时长，因此发病晚且多为单侧发病。",
+      "D": "错误，非遗传型肿瘤的突变发生在出生后的体细胞，而非受精卵。",
+      "E": "错误，精子属于生殖细胞，非遗传型肿瘤突变不发生在生殖细胞。"
+    }
+  },
+  {
+    "id": "A23",
+    "type": "A",
+    "num": "23",
+    "q": "在单克隆起源的肿瘤细胞群体中，占主导地位的细胞群体称为",
+    "options": {
+      "A": "旁系",
+      "B": "干系",
+      "C": "众数",
+      "D": "主系",
+      "E": "支系"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "单克隆起源学说",
+      "干系与旁系"
+    ],
+    "explanations": {
+      "A": "错误，旁系是指干系以外占「非主导」地位的细胞系。",
+      "B": "正确。肿瘤细胞不断分裂演化，其中适应力最强、数量占主导地位的细胞群体称为「干系」（stem line）。",
+      "C": "错误，众数（modal number）是指干系细胞所含的「染色体数目」，不是细胞群体本身。",
+      "D": "错误，肿瘤遗传学中规范术语为干系，无“主系”一说。",
+      "E": "错误，肿瘤遗传学中规范术语为干系与旁系，无“支系”一说。"
+    }
+  },
+  {
+    "id": "A24",
+    "type": "A",
+    "num": "24",
+    "q": "下列哪个基因对肿瘤转移起抑制作用",
+    "options": {
+      "A": "MTS1",
+      "B": "TP53",
+      "C": "RB1",
+      "D": "NM23",
+      "E": "BRCA1"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "肿瘤转移抑制基因",
+      "NM23"
+    ],
+    "explanations": {
+      "A": "错误，MTS1（即p16/CDKN2A）是经典的细胞周期抑癌基因，不是教材代表性转移抑制基因。",
+      "B": "错误，TP53是经典的抑癌基因（调控周期与凋亡）。",
+      "C": "错误，RB1是经典的细胞周期抑癌基因。",
+      "D": "正确。NM23（non-metastatic 23，非转移基因23）是最早发现、最具代表性的「肿瘤转移抑制基因」，其低表达与多种肿瘤高转移性密切相关。",
+      "E": "错误，BRCA1主要参与DNA双链断裂修复，属于抑癌基因/基因组维护基因。"
+    }
+  },
+  {
+    "id": "A25",
+    "type": "A",
+    "num": "25",
+    "q": "Ph染色体是下列哪种肿瘤的标记染色体",
+    "options": {
+      "A": "染色体病",
+      "B": "结肠癌",
+      "C": "食管癌",
+      "D": "慢性粒细胞性白血病",
+      "E": "Burkitt淋巴瘤"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "Ph染色体",
+      "标记染色体"
+    ],
+    "explanations": {
+      "A": "错误，染色体病不是具体某种肿瘤，且Ph染色体是获得性肿瘤标记染色体。",
+      "B": "错误，结肠癌常见APC、KRAS、TP53等基因突变，与Ph染色体无关。",
+      "C": "错误，食管癌无Ph染色体特征。",
+      "D": "正确。约95%的慢性粒细胞性白血病（CML）患者骨髓细胞中可检出Ph染色体 t(9;22)(q34;q11)，是其最具特异性的标记染色体。",
+      "E": "错误，Burkitt淋巴瘤的特异性标记染色体是 t(8;14)，不是Ph染色体。"
+    }
+  },
+  {
+    "id": "A26",
+    "type": "A",
+    "num": "26",
+    "q": "以下说法正确的是",
+    "options": {
+      "A": "一个肿瘤只能有一个旁系",
+      "B": "一个肿瘤一般不存在干系",
+      "C": "一个肿瘤的干系是一直不变的",
+      "D": "一个肿瘤可以有一个或多个干系，也可以没有干系",
+      "E": "以上都不是"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "单克隆起源学说",
+      "干系与旁系"
+    ],
+    "explanations": {
+      "A": "错误，肿瘤演进中可产生多个非主导的旁系细胞群。",
+      "B": "错误，许多肿瘤细胞群体经过选择和演变会形成明显的干系。",
+      "C": "错误，随着治疗或微环境变化，干系和旁系之间可以相互转变，并非一成不变。",
+      "D": "正确。教材原文明确指出：有的肿瘤细胞有明显的干系，有的无干系，干系的数目可以是一个，也可以在两个以上。",
+      "E": "错误，D项完全符合教材描述。"
+    }
+  },
+  {
+    "id": "A27",
+    "type": "A",
+    "num": "27",
+    "q": "Burkitt淋巴瘤的特异性标记染色体是",
+    "options": {
+      "A": "Ph染色体",
+      "B": "13q缺失",
+      "C": "11p缺失",
+      "D": "11q缺失",
+      "E": "8、14易位"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "标记染色体",
+      "Burkitt淋巴瘤"
+    ],
+    "explanations": {
+      "A": "错误，Ph染色体是慢性粒细胞白血病的特异性标记染色体。",
+      "B": "错误，13q缺失是视网膜母细胞瘤的特异性标记染色体。",
+      "C": "错误，11p缺失是肾母细胞瘤（Wilms瘤）的特异性标记染色体。",
+      "D": "错误，11q缺失不是Burkitt淋巴瘤的特异性标记染色体。",
+      "E": "正确。Burkitt淋巴瘤最典型的标记染色体是8号与14号染色体易位 t(8;14)(q24;q32)，导致c-MYC癌基因被激活。"
+    }
+  },
+  {
+    "id": "A28",
+    "type": "A",
+    "num": "28",
+    "q": "慢性粒细胞白血病中原癌基因被激活可能是由于（）引起的",
+    "options": {
+      "A": "基因突变",
+      "B": "染色体缺失",
+      "C": "染色体易位",
+      "D": "染色体重排",
+      "E": "基因扩增"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "慢性粒细胞白血病",
+      "染色体易位"
+    ],
+    "explanations": {
+      "A": "错误，CML中ABL激活的核心机制不是点突变。",
+      "B": "错误，染色体缺失常导致抑癌基因丢失，而非CML中BCR-ABL融合。",
+      "C": "正确。CML是由于9号和22号染色体发生相互易位 t(9;22) 形成BCR-ABL融合基因，从而激活ABL原癌基因（比「染色体重排」更精确具体）。",
+      "D": "错误，染色体重排包含易位、倒位等大类，C项「染色体易位」最为准确对应CML的Ph染色体机制。",
+      "E": "错误，CML中ABL活化不是靠基因扩增引起的。"
+    }
+  },
+  {
+    "id": "A29",
+    "type": "A",
+    "num": "29",
+    "q": "Bloom综合征是（）的肿瘤",
+    "options": {
+      "A": "多基因遗传",
+      "B": "单基因遗传",
+      "C": "染色体畸变引起",
+      "D": "染色体不稳定综合征",
+      "E": "遗传综合征"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "染色体不稳定综合征",
+      "Bloom综合征"
+    ],
+    "explanations": {
+      "A": "错误，Bloom综合征由BLM基因隐性突变引起，不是多基因遗传。",
+      "B": "错误，虽由BLM单基因突变引起，但在肿瘤遗传学分类中特归为「染色体不稳定综合征」。",
+      "C": "错误，其本质是DNA解旋酶（BLM）缺陷引起体细胞染色体极易断裂和重排，属于染色体不稳定综合征。",
+      "D": "正确。染色体不稳定综合征的经典代表包括：Bloom综合征、Fanconi贫血、着色性干皮病、毛细血管扩张性共济失调等，患者体细胞染色体极易断裂，极易伴发白血病等恶性肿瘤。",
+      "E": "错误，「遗传综合征」过于宽泛，D项最精准。"
+    }
+  },
+  {
+    "id": "A30",
+    "type": "A",
+    "num": "30",
+    "q": "Burkitt淋巴瘤是（）的肿瘤",
+    "options": {
+      "A": "染色体数目异常引起",
+      "B": "染色体结构异常引起",
+      "C": "单基因遗传",
+      "D": "多基因遗传",
+      "E": "以上都不是"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "Burkitt淋巴瘤",
+      "染色体结构异常"
+    ],
+    "explanations": {
+      "A": "错误，Burkitt淋巴瘤的关键异常是8号与14号染色体易位，属于结构异常而非数目异常。",
+      "B": "正确。染色体易位 t(8;14)(q24;q32) 属于染色体「结构异常」，它激活了MYC原癌基因，是Burkitt淋巴瘤发生的核心机制。",
+      "C": "错误，Burkitt淋巴瘤不是孟德尔单基因遗传性肿瘤。",
+      "D": "错误，Burkitt淋巴瘤主要由EB病毒感染及染色体易位驱动，不归类为多基因遗传肿瘤。",
+      "E": "错误，B项准确。"
+    }
+  },
+  {
+    "id": "A31",
+    "type": "A",
+    "num": "31",
+    "q": "着色性干皮病是（）的遗传病",
+    "options": {
+      "A": "常染色体显性遗传",
+      "B": "常染色体隐性遗传",
+      "C": "X连锁显性遗传",
+      "D": "X连锁隐性遗传",
+      "E": "Y连锁遗传"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "着色性干皮病",
+      "染色体不稳定综合征"
+    ],
+    "explanations": {
+      "A": "错误，着色性干皮病（XP）是隐性遗传病，父母常为无症状携带者。",
+      "B": "正确。着色性干皮病（XP）是典型的常染色体隐性遗传病（AR），因DNA核苷酸切除修复酶缺陷，无法修复紫外线造成的嘧啶二聚体，患者极易患皮肤癌。",
+      "C": "错误，着色性干皮病男女均可发病，不位于X染色体。",
+      "D": "错误，着色性干皮病不是X连锁隐性遗传。",
+      "E": "错误，着色性干皮病与Y染色体无关。"
+    }
+  },
+  {
+    "id": "A32",
+    "type": "A",
+    "num": "32",
+    "q": "慢性粒细胞性白血病患者中（）为Ph阳性",
+    "options": {
+      "A": "30%",
+      "B": "80%",
+      "C": "75%",
+      "D": "95%",
+      "E": "50%"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "Ph染色体",
+      "慢性粒细胞白血病"
+    ],
+    "explanations": {
+      "A": "错误，30%远低于真实检出率。",
+      "B": "错误，真实比例更高，约为95%。",
+      "C": "错误，75%偏低。",
+      "D": "正确。约95%的慢性粒细胞性白血病（CML）患者具有Ph特异性标记染色体，因此Ph染色体是CML极具价值的临床诊断依据。",
+      "E": "错误，50%偏低。"
+    }
+  },
+  {
+    "id": "A33",
+    "type": "A",
+    "num": "33",
+    "q": "在恶性肿瘤中常见到一些结构特异的染色体，如果一种异常的染色体较多地出现在某种恶性肿瘤细胞内，这种染色体称为",
+    "options": {
+      "A": "染色体畸变",
+      "B": "染色体易位",
+      "C": "染色体缺失",
+      "D": "标记染色体",
+      "E": "脆性染色体"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "标记染色体概念"
+    ],
+    "explanations": {
+      "A": "错误，染色体畸变是所有染色体数目和结构异常的统称，不如标记染色体专指。",
+      "B": "错误，易位只是形成标记染色体的一种方式。",
+      "C": "错误，缺失也只是形成标记染色体的一种方式。",
+      "D": "正确。某种结构异常的染色体较稳定、较多地出现在某一种恶性肿瘤细胞内，称为「标记染色体」（marker chromosome），分为特异性和非特异性两类。",
+      "E": "错误，脆性部位是指染色体上易发生断裂的区段，不是肿瘤内特有的结构异常染色体名称。"
+    }
+  },
+  {
+    "id": "A34",
+    "type": "A",
+    "num": "34",
+    "q": "以下哪项不是着色性干皮病的特点",
+    "options": {
+      "A": "常染色体遗传",
+      "B": "对紫外线敏感",
+      "C": "常在儿童期发生恶性肿瘤",
+      "D": "易患皮肤癌",
+      "E": "有多对四射体"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "着色性干皮病",
+      "Bloom综合征鉴别"
+    ],
+    "explanations": {
+      "A": "错误（属于特点），着色性干皮病呈常染色体隐性遗传。",
+      "B": "错误（属于特点），因DNA切除修复酶缺陷，对紫外线极度敏感。",
+      "C": "错误（属于特点），患儿皮肤暴露部位常在儿童期即发生多发性恶性肿瘤。",
+      "D": "错误（属于特点），患者极易在日晒部位发生基底细胞癌、鳞状细胞癌、黑色素瘤等皮肤癌。",
+      "E": "正确（本题选不是）。染色体出现「对称的四射体」（姊妹染色单体互换率极高）是 **Bloom综合征** 的典型细胞遗传学标志，而不是着色性干皮病的特点。"
+    }
+  },
+  {
+    "id": "A35",
+    "type": "A",
+    "num": "35",
+    "q": "肾母细胞瘤是（）的肿瘤",
+    "options": {
+      "A": "单基因遗传",
+      "B": "多基因遗传",
+      "C": "染色体畸变引起",
+      "D": "染色体不稳定综合征",
+      "E": "以上都不是"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "单基因遗传性肿瘤",
+      "肾母细胞瘤"
+    ],
+    "explanations": {
+      "A": "正确。遗传型肾母细胞瘤（Wilms瘤）由单个WT1抑癌基因（位于11p13）突变引起，呈常染色体显性遗传，属于单基因遗传性肿瘤（见X型题第55题）。",
+      "B": "错误，肾母细胞瘤属于单基因遗传性肿瘤，不是多基因遗传。",
+      "C": "错误，虽然部分患者伴11p13缺失，但教材将其归类为单基因遗传性肿瘤。",
+      "D": "错误，肾母细胞瘤不属于染色体不稳定综合征。",
+      "E": "错误，A项正确。"
+    }
+  },
+  {
+    "id": "A36",
+    "type": "A",
+    "num": "36",
+    "q": "黄曲霉素可以诱发",
+    "options": {
+      "A": "鼻咽癌",
+      "B": "食管癌",
+      "C": "皮肤癌",
+      "D": "膀胱癌",
+      "E": "肝癌"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "化学致癌因素",
+      "黄曲霉素"
+    ],
+    "explanations": {
+      "A": "错误，鼻咽癌主要与EB病毒（EBV）感染和亚硝胺等有关。",
+      "B": "错误，食管癌主要与亚硝胺、长期进食过烫/粗糙食物等有关。",
+      "C": "错误，皮肤癌主要与紫外线长期照射有关。",
+      "D": "错误，膀胱癌主要与芳香胺类（如联苯胺）及吸烟有关。",
+      "E": "正确。黄曲霉素B1（常见于霉变花生、玉米中）是极强的化学致癌物，在肝脏代谢活化后极易诱发原发性肝癌（常引起TP53基因特定密码子突变）。"
+    }
+  },
+  {
+    "id": "A37",
+    "type": "A",
+    "num": "37",
+    "q": "紫外线照射可以引起",
+    "options": {
+      "A": "鼻咽癌",
+      "B": "食管癌",
+      "C": "皮肤癌",
+      "D": "膀胱癌",
+      "E": "肝癌"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "物理致癌因素",
+      "紫外线"
+    ],
+    "explanations": {
+      "A": "错误，紫外线穿透力很弱，仅能作用于体表皮肤，不能照射到鼻咽深部。",
+      "B": "错误，紫外线无法到达食管。",
+      "C": "正确。紫外线照射可使皮肤细胞DNA中相邻两个嘧啶碱基交联形成「嘧啶二聚体」，若修复失败（如着色性干皮病患者）极易引发皮肤癌。",
+      "D": "错误，紫外线无法到达膀胱。",
+      "E": "错误，紫外线无法穿透到肝脏。"
+    }
+  },
+  {
+    "id": "A38",
+    "type": "A",
+    "num": "38",
+    "q": "Bloom综合征患者中最突出的染色体畸变是",
+    "options": {
+      "A": "断裂",
+      "B": "易位",
+      "C": "倒位",
+      "D": "对称的四射体",
+      "E": "四倍体"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "Bloom综合征",
+      "染色体畸变"
+    ],
+    "textbookNote": "原书参考答案印为 E（四倍体），但医学遗传学教材公认 Bloom 综合征最具特征性的染色体畸变为「对称的四射体（D）」以及极高的姊妹染色单体互换（SCE）率（本卷 A34 题 E 选项也佐证了四射体特征）。此处疑为原书答案印刷笔误（把 D 误印为 E），本题暂保留原书标答 E，考试请以任课教师口径为准。",
+    "explanations": {
+      "A": "错误，染色体断裂虽可见，但不如对称的四射体特异。",
+      "B": "错误，易位不是Bloom综合征最独特的形态标志。",
+      "C": "错误，倒位不是Bloom综合征最突出的畸变。",
+      "D": "教材标准特征：Bloom综合征因同源染色体之间高频交换，在中期分裂相中形成特征性的「对称的四射体」（四臂十字形），是公认的最突出畸变。",
+      "E": "原书标答（疑为印刷笔误，见上方教材提示）。"
+    }
+  },
+  {
+    "id": "A39",
+    "type": "A",
+    "num": "39",
+    "q": "下面可以诱发宫颈癌的因素是",
+    "options": {
+      "A": "HPV",
+      "B": "HCV",
+      "C": "EBV",
+      "D": "ECV",
+      "E": "HBV"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "肿瘤病毒",
+      "HPV"
+    ],
+    "explanations": {
+      "A": "正确。高危型人乳头瘤病毒（HPV，如16、18型）持续感染是宫颈癌的主要病因，其E6、E7癌蛋白可分别灭活宿主的p53和RB抑癌蛋白。",
+      "B": "错误，HCV（丙型肝炎病毒）主要引起慢性肝炎、肝硬化和肝癌。",
+      "C": "错误，EBV（EB病毒）主要与鼻咽癌和Burkitt淋巴瘤密切相关。",
+      "D": "错误，ECV不是宫颈癌致癌病毒。",
+      "E": "错误，HBV（乙型肝炎病毒）主要与原发性肝癌密切相关。"
+    }
+  },
+  {
+    "id": "A40",
+    "type": "A",
+    "num": "40",
+    "q": "RB1基因处于哪种状态时可以导致肿瘤的发生",
+    "options": {
+      "A": "隐性纯合",
+      "B": "显性纯合",
+      "C": "显性纯合或杂合子",
+      "D": "隐性纯合或杂合子",
+      "E": "以上都不是"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "RB1基因",
+      "抑癌基因隐性本质"
+    ],
+    "textbookNote": "原书参考答案印为 B（显性纯合），但本书第180页正文明确写着：「抑癌基因的细胞表型呈隐性，只有当两个等位基因同时失活时才致癌，因此抑癌基因又称为隐性癌基因。」即细胞水平上 RB1 需呈「隐性纯合（A）」才发生肿瘤。原书标答 B 疑为印刷错误，本题保留原书标答 B 供核对。",
+    "explanations": {
+      "A": "教材正文原理：RB1是抑癌基因（隐性癌基因），在细胞水平只有两个等位基因同时失活（隐性纯合）才会导致肿瘤发生。",
+      "B": "原书标答（疑为印刷笔误，见上方教材提示）。正常野生型等位基因才是显性的，显性纯合代表两个RB1基因都完好，不会致癌。",
+      "C": "错误，杂合子（1个正常+1个突变）在细胞水平仍可依靠正常的那个RB1维持抑癌功能。",
+      "D": "错误，杂合子细胞不会立刻癌变，必须再发生第二次突变变成隐性纯合才癌变。",
+      "E": "错误，按分子遗传学原理应为隐性纯合。"
+    }
+  },
+  {
+    "id": "A41",
+    "type": "A",
+    "num": "41",
+    "q": "大多数恶性肿瘤细胞的染色体为（），而且在同一肿瘤内染色体数目波动的幅度较大",
+    "options": {
+      "A": "三倍体",
+      "B": "四倍体",
+      "C": "多倍体",
+      "D": "非整倍体",
+      "E": "整倍体"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "肿瘤染色体数目异常",
+      "非整倍体"
+    ],
+    "explanations": {
+      "A": "错误，三倍体（69条）属于整倍体倍数改变，不能代表大多数肿瘤的杂乱数目变化。",
+      "B": "错误，四倍体（92条）不是大多数恶性肿瘤的主要状态。",
+      "C": "错误，多倍体是整倍数的增加，而肿瘤细胞常见一条或多条染色体的随机增减。",
+      "D": "正确。恶性肿瘤细胞因有丝分裂纺锤体异常、染色体不分离，绝大多数表现为「非整倍体」（如亚二倍体、超二倍体、亚三倍体等，染色体数目不是23的整数倍），且同一肿瘤内部波动很大。",
+      "E": "错误，正常体细胞是二倍体（整倍体），恶性肿瘤大多失去整倍性。"
+    }
+  },
+  {
+    "id": "B42",
+    "type": "A",
+    "subType": "B",
+    "num": "42",
+    "groupLabel": "B型题（42～45题共用备选答案：A. RET  B. RB1  C. APC  D. TP53  E. BLM）",
+    "q": "家族性腺瘤性息肉（FAP）的主要致病基因是",
+    "options": {
+      "A": "RET",
+      "B": "RB1",
+      "C": "APC",
+      "D": "TP53",
+      "E": "BLM"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "遗传性肿瘤致病基因",
+      "APC"
+    ],
+    "explanations": {
+      "A": "错误，RET原癌基因突变主要引起多发性内分泌腺瘤病2型（MEN2）。",
+      "B": "错误，RB1是遗传型视网膜母细胞瘤的致病基因。",
+      "C": "正确。APC（腺瘤性结肠息肉病基因，位于5q21-q22）是家族性腺瘤性息肉（FAP）的主要致病抑癌基因。",
+      "D": "错误，TP53是Li-Fraumeni综合征的主要致病基因。",
+      "E": "错误，BLM是Bloom综合征的致病基因。"
+    }
+  },
+  {
+    "id": "B43",
+    "type": "A",
+    "subType": "B",
+    "num": "43",
+    "groupLabel": "B型题（42～45题共用备选答案：A. RET  B. RB1  C. APC  D. TP53  E. BLM）",
+    "q": "遗传型视网膜母细胞瘤的主要致病基因是",
+    "options": {
+      "A": "RET",
+      "B": "RB1",
+      "C": "APC",
+      "D": "TP53",
+      "E": "BLM"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "遗传性肿瘤致病基因",
+      "RB1"
+    ],
+    "explanations": {
+      "A": "错误，RET与多发性内分泌腺瘤病2型有关。",
+      "B": "正确。RB1（位于13q14.3）是视网膜母细胞瘤的致病抑癌基因。",
+      "C": "错误，APC是家族性腺瘤性息肉（FAP）的致病基因。",
+      "D": "错误，TP53是Li-Fraumeni综合征的致病基因。",
+      "E": "错误，BLM是Bloom综合征的致病基因。"
+    }
+  },
+  {
+    "id": "B44",
+    "type": "A",
+    "subType": "B",
+    "num": "44",
+    "groupLabel": "B型题（42～45题共用备选答案：A. RET  B. RB1  C. APC  D. TP53  E. BLM）",
+    "q": "Bloom综合征的相关致病基因是",
+    "options": {
+      "A": "RET",
+      "B": "RB1",
+      "C": "APC",
+      "D": "TP53",
+      "E": "BLM"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "Bloom综合征",
+      "BLM基因"
+    ],
+    "explanations": {
+      "A": "错误，RET不是Bloom综合征的致病基因。",
+      "B": "错误，RB1对应视网膜母细胞瘤。",
+      "C": "错误，APC对应家族性腺瘤性息肉。",
+      "D": "错误，TP53对应Li-Fraumeni综合征。",
+      "E": "正确。BLM基因编码一种RecQ家族DNA解旋酶，BLM突变导致DNA复制和重组异常、染色体极不稳定，是Bloom综合征的分子基础。"
+    }
+  },
+  {
+    "id": "B45",
+    "type": "A",
+    "subType": "B",
+    "num": "45",
+    "groupLabel": "B型题（42～45题共用备选答案：A. RET  B. RB1  C. APC  D. TP53  E. BLM）",
+    "q": "Li-Fraumeni综合征的主要致病基因是",
+    "options": {
+      "A": "RET",
+      "B": "RB1",
+      "C": "APC",
+      "D": "TP53",
+      "E": "BLM"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "Li-Fraumeni综合征",
+      "TP53"
+    ],
+    "explanations": {
+      "A": "错误，RET对应多发性内分泌腺瘤病2型。",
+      "B": "错误，RB1对应视网膜母细胞瘤。",
+      "C": "错误，APC对应家族性腺瘤性息肉。",
+      "D": "正确。Li-Fraumeni综合征是一种著名的常染色体显性遗传性肿瘤综合征，由生殖细胞TP53基因突变引起，患者年轻时即可发生肉瘤、乳腺癌、脑瘤、白血病等多种恶性肿瘤。",
+      "E": "错误，BLM对应Bloom综合征。"
+    }
+  },
+  {
+    "id": "B46",
+    "type": "A",
+    "subType": "B",
+    "num": "46",
+    "groupLabel": "B型题（46～49题共用备选答案）",
+    "q": "遗传型视网膜母细胞瘤的第一次基因突变发生在",
+    "options": {
+      "A": "亲代的生殖细胞",
+      "B": "亲代的体细胞",
+      "C": "子代的体细胞",
+      "D": "子代的生殖细胞",
+      "E": "肿瘤细胞"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "二次突变学说",
+      "视网膜母细胞瘤"
+    ],
+    "explanations": {
+      "A": "正确。遗传型视网膜母细胞瘤的第一次突变发生在亲代的生殖细胞（精子或卵细胞），并随受精卵遗传给子代全身所有细胞。",
+      "B": "错误，亲代体细胞的突变不会遗传给下一代。",
+      "C": "错误，子代体细胞发生的是遗传型肿瘤的「第二次」突变。",
+      "D": "错误，子代生殖细胞的突变影响的是下一代，不是子代自身发病的第一次突变。",
+      "E": "错误，发生第一次突变时细胞尚未成为肿瘤细胞。"
+    }
+  },
+  {
+    "id": "B47",
+    "type": "A",
+    "subType": "B",
+    "num": "47",
+    "groupLabel": "B型题（46～49题共用备选答案）",
+    "q": "散发性视网膜母细胞瘤的第一次基因突变发生在",
+    "options": {
+      "A": "亲代的生殖细胞",
+      "B": "亲代的体细胞",
+      "C": "子代的体细胞",
+      "D": "子代的生殖细胞",
+      "E": "肿瘤细胞"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "二次突变学说",
+      "散发性肿瘤"
+    ],
+    "explanations": {
+      "A": "错误，亲代生殖细胞发生突变会导致「遗传型」而非散发性肿瘤。",
+      "B": "错误，亲代体细胞突变不会传给子代。",
+      "C": "正确。散发性（非遗传型）视网膜母细胞瘤的两次突变全部发生在患者自身（子代）的同一个视网膜体细胞中。",
+      "D": "错误，与子代生殖细胞无关。",
+      "E": "错误，第一次突变时还不是肿瘤细胞。"
+    }
+  },
+  {
+    "id": "B48",
+    "type": "A",
+    "subType": "B",
+    "num": "48",
+    "groupLabel": "B型题（46～49题共用备选答案）",
+    "q": "肿瘤发生的“二次突变学说”中，第一次基因突变发生在",
+    "options": {
+      "A": "亲代的生殖细胞",
+      "B": "亲代的体细胞",
+      "C": "子代的体细胞",
+      "D": "子代的生殖细胞",
+      "E": "肿瘤细胞"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "二次突变学说"
+    ],
+    "explanations": {
+      "A": "正确（按遗传型肿瘤经典表述）。在二次突变学说中，对于遗传型肿瘤，第一次突变发生在亲代生殖细胞并遗传给子代；注：若是散发性肿瘤则第一次也发生在体细胞。",
+      "B": "错误，亲代体细胞突变不能遗传。",
+      "C": "错误，本题与第49题配对考查遗传型二次突变的两步（第一次在亲代生殖细胞A，第二次在子代体细胞C）。",
+      "D": "错误，不发生在子代生殖细胞。",
+      "E": "错误，第一次突变时尚未癌变。"
+    }
+  },
+  {
+    "id": "B49",
+    "type": "A",
+    "subType": "B",
+    "num": "49",
+    "groupLabel": "B型题（46～49题共用备选答案）",
+    "q": "肿瘤发生的“二次突变学说”中，第二次基因突变发生在",
+    "options": {
+      "A": "亲代的生殖细胞",
+      "B": "亲代的体细胞",
+      "C": "子代的体细胞",
+      "D": "子代的生殖细胞",
+      "E": "肿瘤细胞"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "二次突变学说"
+    ],
+    "explanations": {
+      "A": "错误，亲代生殖细胞对应第一次突变。",
+      "B": "错误，与亲代体细胞无关。",
+      "C": "正确。无论是遗传型还是非遗传型肿瘤，使细胞最终丧失全部正常等位基因并发生癌变的「第二次突变」都发生在子代的体细胞中。",
+      "D": "错误，不发生在子代生殖细胞。",
+      "E": "错误，第二次突变正是正常体细胞向肿瘤细胞转化的触发事件。"
+    }
+  },
+  {
+    "id": "B50",
+    "type": "A",
+    "subType": "B",
+    "num": "50",
+    "groupLabel": "B型题（50～53题共用备选答案）",
+    "q": "以上哪种病属于遗传性肿瘤",
+    "options": {
+      "A": "视网膜母细胞瘤",
+      "B": "食管癌",
+      "C": "Bloom综合征",
+      "D": "糖尿病",
+      "E": "以上都不是"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "遗传性肿瘤"
+    ],
+    "explanations": {
+      "A": "正确。视网膜母细胞瘤是最经典的单基因遗传性肿瘤（由RB1基因突变引起）。",
+      "B": "错误，食管癌属于常见多因素/多基因易感性恶性肿瘤，不归类为经典单基因遗传性肿瘤。",
+      "C": "错误，Bloom综合征属于染色体不稳定综合征（易伴发肿瘤，本身不是一种具体肿瘤名称）。",
+      "D": "错误，糖尿病是代谢性疾病，不是肿瘤。",
+      "E": "错误，A项正确。"
+    }
+  },
+  {
+    "id": "B51",
+    "type": "A",
+    "subType": "B",
+    "num": "51",
+    "groupLabel": "B型题（50～53题共用备选答案）",
+    "q": "以上哪种病属于染色体不稳定综合征",
+    "options": {
+      "A": "视网膜母细胞瘤",
+      "B": "食管癌",
+      "C": "Bloom综合征",
+      "D": "糖尿病",
+      "E": "以上都不是"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "染色体不稳定综合征",
+      "Bloom综合征"
+    ],
+    "explanations": {
+      "A": "错误，视网膜母细胞瘤是单基因遗传性肿瘤。",
+      "B": "错误，食管癌不属于染色体不稳定综合征。",
+      "C": "正确。Bloom综合征是经典的染色体不稳定综合征，特征为身材矮小、日光敏感、面部蝶形红斑及染色体断裂/四射体增多。",
+      "D": "错误，糖尿病不是染色体不稳定综合征。",
+      "E": "错误，C项正确。"
+    }
+  },
+  {
+    "id": "B52",
+    "type": "A",
+    "subType": "B",
+    "num": "52",
+    "groupLabel": "B型题（50～53题共用备选答案）",
+    "q": "以上哪种病以常染色体隐性遗传方式遗传",
+    "options": {
+      "A": "视网膜母细胞瘤",
+      "B": "食管癌",
+      "C": "Bloom综合征",
+      "D": "糖尿病",
+      "E": "以上都不是"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "Bloom综合征",
+      "遗传方式"
+    ],
+    "explanations": {
+      "A": "错误，遗传型视网膜母细胞瘤家系表现为常染色体显性遗传。",
+      "B": "错误，食管癌属于多基因/环境共同作用疾病，不符合单基因常染色体隐性遗传。",
+      "C": "正确。Bloom综合征（以及着色性干皮病、Fanconi贫血等主要染色体不稳定综合征）均呈常染色体隐性遗传（AR）。",
+      "D": "错误，常见糖尿病属于多基因遗传病。",
+      "E": "错误，C项正确。"
+    }
+  },
+  {
+    "id": "B53",
+    "type": "A",
+    "subType": "B",
+    "num": "53",
+    "groupLabel": "B型题（50～53题共用备选答案）",
+    "q": "以上哪种病不是体细胞遗传病",
+    "options": {
+      "A": "视网膜母细胞瘤",
+      "B": "食管癌",
+      "C": "Bloom综合征",
+      "D": "糖尿病",
+      "E": "以上都不是"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "体细胞遗传病",
+      "肿瘤本质"
+    ],
+    "explanations": {
+      "A": "错误，肿瘤（包括视网膜母细胞瘤）本质上常被视作体细胞遗传病。",
+      "B": "错误，食管癌属于体细胞多步骤基因突变积累所致的肿瘤（体细胞遗传病）。",
+      "C": "错误，Bloom综合征与体细胞染色体不稳定及断裂密切相关。",
+      "D": "正确。糖尿病属于多基因遗传的代谢性疾病，不属于体细胞突变驱动克隆扩增的体细胞遗传病。",
+      "E": "错误，D项最符合题意。"
+    }
+  },
+  {
+    "id": "X54",
+    "type": "X",
+    "num": "54",
+    "q": "癌家族综合征的特点有",
+    "options": {
+      "A": "家族恶性肿瘤发病率高",
+      "B": "通常呈常染色体显性遗传",
+      "C": "发病早",
+      "D": "腺癌发病率高",
+      "E": "多基因遗传"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "topics": [
+      "癌家族特点"
+    ],
+    "explanations": {
+      "A": "正确。癌家族中恶性肿瘤发病率明显高于普通人群（可达约20%）。",
+      "B": "正确。癌家族通常表现为常染色体显性遗传。",
+      "C": "正确。患者发病年龄显著早于一般散发性肿瘤患者。",
+      "D": "正确。经典癌家族综合征（如Lynch综合征）以结肠癌、子宫内膜癌、胃癌等腺癌发病率高为特征。",
+      "E": "错误，癌家族综合征多为单基因常染色体显性遗传，不是多基因遗传。"
+    }
+  },
+  {
+    "id": "X55",
+    "type": "X",
+    "num": "55",
+    "q": "某些恶性肿瘤是由单个基因突变引起的，属于遗传性肿瘤，如",
+    "options": {
+      "A": "神经母细胞瘤",
+      "B": "家族性结肠息肉",
+      "C": "视网膜母细胞瘤",
+      "D": "恶性黑色素瘤",
+      "E": "肾母细胞瘤"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "单基因遗传性肿瘤"
+    ],
+    "explanations": {
+      "A": "正确。遗传型神经母细胞瘤属于单基因遗传性肿瘤。",
+      "B": "正确。家族性结肠息肉（APC基因突变）是经典的单基因遗传性肿瘤。",
+      "C": "正确。视网膜母细胞瘤（RB1基因突变）是单基因遗传性肿瘤的代表。",
+      "D": "正确。家族性恶性黑色素瘤（如CDKN2A/p16突变）可呈常染色体显性单基因遗传。",
+      "E": "正确。肾母细胞瘤（Wilms瘤，WT1基因突变）属于单基因遗传性肿瘤。"
+    }
+  },
+  {
+    "id": "X56",
+    "type": "X",
+    "num": "56",
+    "q": "以下属于染色体不稳定综合征的有",
+    "options": {
+      "A": "Fanconi贫血",
+      "B": "Bloom综合征",
+      "C": "毛细血管扩张性共济失调",
+      "D": "着色性干皮病",
+      "E": "Nijmegen染色体断裂综合征"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "染色体不稳定综合征"
+    ],
+    "explanations": {
+      "A": "正确。Fanconi贫血因DNA链间交联修复缺陷导致染色体断裂，易患白血病。",
+      "B": "正确。Bloom综合征因BLM解旋酶缺陷导致染色体极不稳定。",
+      "C": "正确。毛细血管扩张性共济失调（AT）因ATM基因突变导致DNA双链断裂应答缺陷。",
+      "D": "正确。着色性干皮病（XP）因核苷酸切除修复缺陷，紫外线照射后染色体断裂率大增。",
+      "E": "正确。Nijmegen染色体断裂综合征（NBS）同样属于DNA修复缺陷型染色体不稳定综合征。"
+    }
+  },
+  {
+    "id": "X57",
+    "type": "X",
+    "num": "57",
+    "q": "关于Fanconi贫血，以下描述正确的有",
+    "options": {
+      "A": "染色体不稳定",
+      "B": "对日光敏感",
+      "C": "易患皮肤癌",
+      "D": "血细胞减少",
+      "E": "呈常染色体遗传"
+    },
+    "ans": [
+      "A",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "Fanconi贫血",
+      "染色体不稳定综合征"
+    ],
+    "explanations": {
+      "A": "正确。Fanconi贫血属于染色体不稳定综合征，体细胞染色体易自发或诱发断裂。",
+      "B": "错误，对日光/紫外线高度敏感是Bloom综合征和着色性干皮病的典型表现。",
+      "C": "错误，易患皮肤癌是着色性干皮病的典型表现；Fanconi贫血最易并发急性髓系白血病等。",
+      "D": "正确。Fanconi贫血表现为进行性全血细胞减少（再生障碍性贫血）及骨髓衰竭。",
+      "E": "正确。绝大多数Fanconi贫血呈常染色体隐性遗传（仅极少数FANCB亚型为X连锁）。"
+    }
+  },
+  {
+    "id": "X58",
+    "type": "X",
+    "num": "58",
+    "q": "遗传性恶性肿瘤的特点有",
+    "options": {
+      "A": "发病早",
+      "B": "多发或双侧发病",
+      "C": "多呈常染色体显性遗传",
+      "D": "恶性程度高",
+      "E": "常在婴幼儿期发病"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "topics": [
+      "遗传性肿瘤特点"
+    ],
+    "explanations": {
+      "A": "正确。因天生携带第一次突变，发病年龄比散发性肿瘤早得多。",
+      "B": "正确。成对器官常双侧发病，或同一器官多灶性发病（如双侧视网膜母细胞瘤、多发结肠息肉）。",
+      "C": "正确。多数单基因遗传性肿瘤在家系中表现为常染色体显性遗传。",
+      "D": "正确。遗传性恶性肿瘤往往侵袭性强、恶性程度高。",
+      "E": "错误，并非所有遗传性恶性肿瘤都在婴幼儿期发病（例如遗传性乳腺癌、结直肠癌多在中青年期发病，仅视网膜母细胞瘤等在婴幼儿期发病）。"
+    }
+  },
+  {
+    "id": "X59",
+    "type": "X",
+    "num": "59",
+    "q": "Bloom综合征的特点有",
+    "options": {
+      "A": "身材矮小",
+      "B": "对日光敏感",
+      "C": "免疫功能缺陷",
+      "D": "常伴发白血病和其他恶性肿瘤",
+      "E": "出现蝴蝶状的红斑皮疹"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "Bloom综合征"
+    ],
+    "explanations": {
+      "A": "正确。生长发育迟缓、身材矮小是Bloom综合征的突出临床表现。",
+      "B": "正确。患者皮肤对日光高度敏感。",
+      "C": "正确。患者常伴有不同程度的免疫功能低下（易反复感染）。",
+      "D": "正确。因染色体高度不稳定，患者极易伴发白血病、淋巴瘤及实体瘤。",
+      "E": "正确。面部日晒部位易出现因毛细血管扩张导致的蝴蝶状红斑皮疹。"
+    }
+  },
+  {
+    "id": "X60",
+    "type": "X",
+    "num": "60",
+    "q": "下列哪些是原癌基因编码的产物",
+    "options": {
+      "A": "生长因子类",
+      "B": "生长因子受体类",
+      "C": "信号转导因子类",
+      "D": "核内转录因子类",
+      "E": "启动子"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "topics": [
+      "原癌基因产物分类"
+    ],
+    "explanations": {
+      "A": "正确。如SIS编码PDGF。",
+      "B": "正确。如EGFR、HER-2等跨膜受体。",
+      "C": "正确。如RAS、RAF、SRC等细胞内信号转导蛋白。",
+      "D": "正确。如MYC、FOS、JUN等核内转录因子。",
+      "E": "错误，启动子是一段调控转录的DNA顺式作用序列，不是基因编码的蛋白质产物。"
+    }
+  },
+  {
+    "id": "X61",
+    "type": "X",
+    "num": "61",
+    "q": "原癌基因的特点为",
+    "options": {
+      "A": "在正常细胞基因组中存在",
+      "B": "调控细胞增殖和分化",
+      "C": "只在病毒基因组中存在",
+      "D": "RB基因是重要的原癌基因",
+      "E": "单个原癌基因突变就可以引起恶性肿瘤发生"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C"
+    ],
+    "topics": [
+      "原癌基因特点"
+    ],
+    "textbookNote": "原书参考答案印为 ABC，但选项 C「只在病毒基因组中存在」与选项 A「在正常细胞基因组中存在」直接矛盾！原癌基因存在于正常真核细胞基因组中（存在于病毒中的是病毒癌基因），故严格应为 AB。本题暂保留原书标答 ABC，请知悉。",
+    "explanations": {
+      "A": "正确。每一个正常真核细胞基因组中都带有原癌基因。",
+      "B": "正确。原癌基因编码产物负责调控正常细胞的生长、增殖和分化。",
+      "C": "原书误选（实际错误，与A直接矛盾）：只在病毒基因组中存在的是病毒癌基因，原癌基因存在于正常细胞基因组中。",
+      "D": "错误，RB基因是最早发现的「抑癌基因」，不是原癌基因。",
+      "E": "错误，恶性肿瘤的发生是多步骤遗传损伤累积的结果，单个原癌基因突变通常不足以直接引起恶性肿瘤。"
+    }
+  },
+  {
+    "id": "X62",
+    "type": "X",
+    "num": "62",
+    "q": "以下哪些是肿瘤抑制基因",
+    "options": {
+      "A": "RB基因",
+      "B": "P53基因",
+      "C": "NF1基因",
+      "D": "BRCA基因",
+      "E": "APC基因"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "常见抑癌基因"
+    ],
+    "explanations": {
+      "A": "正确。RB（RB1）是经典的细胞周期抑癌基因（视网膜母细胞瘤）。",
+      "B": "正确。P53（TP53）是「基因组卫士」抑癌基因。",
+      "C": "正确。NF1（神经纤维瘤病1型基因）编码神经纤维瘤蛋白，可抑制RAS活性，属于抑癌基因。",
+      "D": "正确。BRCA1/2参与DNA同源重组修复，属于抑癌基因（遗传性乳腺癌/卵巢癌）。",
+      "E": "正确。APC是经典的结直肠抑癌基因（家族性腺瘤性结肠息肉）。"
+    }
+  },
+  {
+    "id": "X63",
+    "type": "X",
+    "num": "63",
+    "q": "肿瘤发生的遗传学说主要有",
+    "options": {
+      "A": "二次突变假说",
+      "B": "单克隆起源假说",
+      "C": "多步骤遗传损伤学说",
+      "D": "辐射突变假说",
+      "E": "性细胞突变假说"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C"
+    ],
+    "topics": [
+      "肿瘤发生的遗传学说"
+    ],
+    "explanations": {
+      "A": "正确。Knudson提出的二次突变假说解释了遗传型与非遗传型肿瘤的发病差异。",
+      "B": "正确。单克隆起源学说认为肿瘤细胞群体起源于单一突变细胞，并演化出干系和旁系。",
+      "C": "正确。多步骤遗传损伤学说认为癌变是长期、多因素、多基因多阶段累积的结果。",
+      "D": "错误，电离辐射是物理致癌因素，不属于教材三大肿瘤遗传学说。",
+      "E": "错误，不存在“性细胞突变假说”这一标准学说。"
+    }
+  },
+  {
+    "id": "X64",
+    "type": "X",
+    "num": "64",
+    "q": "Knudson提出的二次突变假说中，遗传型肿瘤第一次突变发生在",
+    "options": {
+      "A": "精细胞",
+      "B": "体细胞",
+      "C": "卵细胞",
+      "D": "受精卵",
+      "E": "胚胎细胞"
+    },
+    "ans": [
+      "A",
+      "C"
+    ],
+    "topics": [
+      "二次突变学说"
+    ],
+    "explanations": {
+      "A": "正确。精细胞属于生殖细胞，遗传型肿瘤的第一次突变可来自父方生殖细胞。",
+      "B": "错误，体细胞发生的是遗传型肿瘤的第二次突变（以及非遗传型肿瘤的两次突变）。",
+      "C": "正确。卵细胞属于生殖细胞，遗传型肿瘤的第一次突变也可来自母方生殖细胞。",
+      "D": "错误，受精卵是继承生殖细胞突变的产物，第一次突变发生在受精前的生殖细胞。",
+      "E": "错误，胚胎细胞属于早期体细胞，不是第一次突变发生的位置。"
+    }
+  },
+  {
+    "id": "X65",
+    "type": "X",
+    "num": "65",
+    "q": "下面哪些因素可能与肿瘤的发生有关",
+    "options": {
+      "A": "化学物质",
+      "B": "病毒",
+      "C": "电离辐射",
+      "D": "汽车尾气",
+      "E": "黄曲霉素"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "致癌因素"
+    ],
+    "explanations": {
+      "A": "正确。亚硝胺、多环芳烃等化学致癌物可直接损伤DNA诱发突变。",
+      "B": "正确。HPV、HBV、EBV、HTLV-1等肿瘤病毒可诱发多种恶性肿瘤。",
+      "C": "正确。X射线、γ射线等电离辐射属于重要物理致癌因素，可引起DNA双链断裂。",
+      "D": "正确。汽车尾气含苯并芘等多环芳烃和颗粒物，长期暴露增加肺癌等肿瘤风险。",
+      "E": "正确。黄曲霉素是极强的生物/化学致癌物，与肝癌发生密切相关。"
+    }
+  }
+];
+
+const BLANKS = [
+  "癌基因是指能引起细胞恶性转化的一类基因，根据来源不同将其分为 {{病毒癌基因}} 和 {{细胞癌基因}}。",
+  "慢性粒细胞白血病（CML）的标记染色体是 {{Ph染色体}}。",
+  "根据原癌基因编码的产物不同，可将其分为 {{生长因子类}}、{{生长因子受体类}}、{{信号转导因子类}} 和 {{核内转录因子类}}。",
+  "原癌基因被激活的方式主要有 {{基因突变}}、{{病毒诱导与启动子插入}}、{{染色体重排}} 和 {{基因扩增}}。",
+  "如果一种结构异常的染色体较多地出现在某种肿瘤细胞内，称为 {{标记染色体}}，其可分为 {{特异性标记染色体}} 和 {{非特异性标记染色体}} 两种。",
+  "某些肿瘤在不同种族间的发病率不同，这种现象说明肿瘤的发生存在 {{种族差异}}。",
+  "由单个基因异常引起的符合孟德尔遗传规律的肿瘤称为 {{遗传性肿瘤}}，通常呈 {{常染色体显性遗传}} 遗传，表现为 {{双侧性}} 或 {{多发性}}。",
+  "约95%慢性粒细胞白血病患者具有 {{Ph染色体}} 特异性标记染色体，可作为白血病临床诊断依据之一。",
+  "一个家族中多个成员患同种类型的肿瘤，这种肿瘤称为 {{家族性癌}}。",
+  "肿瘤细胞群体通过选择和演变，逐渐形成占主导地位的细胞群体称为 {{干系}}，该主导地位的染色体数称为 {{众数}}。",
+  "一个家族中恶性肿瘤的发病率较高（约20%），发病年龄早，呈常染色体显性遗传，这种家族称为 {{癌家族}}。",
+  "原癌基因激活后，形成 {{癌基因}}。",
+  "在肿瘤发生过程中，{{癌基因}} 和 {{抑癌基因}} 两种主要基因发挥着重要作用。"
+];
+
+const TERMS = [
+  {
+    "t": "癌家族（cancer family）",
+    "a": "指的是在一个家族中恶性肿瘤的发病率高，发病年龄早，通常呈常染色体显性遗传。"
+  },
+  {
+    "t": "家族性癌（familial cancer）",
+    "a": "指一个家族中有多个成员患同一种类型的肿瘤，这种肿瘤称为这个家族的家族性癌。"
+  },
+  {
+    "t": "癌基因（oncogene）",
+    "a": "是指能引起细胞恶性转化的一类基因。"
+  },
+  {
+    "t": "抑癌基因（anti-oncogene）",
+    "a": "是一类抑制细胞过度生长、增殖从而遏制肿瘤形成的基因。"
+  },
+  {
+    "t": "标记染色体（marker chromosome）",
+    "a": "在肿瘤发生发展过程中，由于肿瘤细胞的增殖失控等原因，引起细胞有丝分裂异常并产生部分染色体断裂与重接，形成了一些结构特殊的染色体，这些特殊的染色体通常较多地出现在某种肿瘤细胞内，称为标记染色体。"
+  },
+  {
+    "t": "杂合性丢失（loss of heterozygosity）",
+    "a": "指两个等位基因中一个出现缺失，可导致位于等位基因附近的DNA多态性标记也随着共同缺失的现象。"
+  },
+  {
+    "t": "干系（stem line）",
+    "a": "在恶性肿瘤细胞群体中占主导地位的细胞系称为干系。"
+  },
+  {
+    "t": "众数（modal number）",
+    "a": "肿瘤细胞群体中干系细胞中的染色体数称为众数。"
+  },
+  {
+    "t": "旁系（side line）",
+    "a": "在恶性肿瘤细胞群体中占非主导地位的细胞群体称为旁系。"
+  },
+  {
+    "t": "Ph染色体（Philadelphia chromosome）",
+    "a": "1960年，首次在费城发现的慢性粒细胞白血病患者的骨髓和淋巴细胞中具有一条体积很小的G组染色体，因在费城发现，故命名为费城1号染色体，即Ph染色体（由9号与22号染色体相互易位 t(9;22)(q34;q11) 形成）。"
+  }
+];
+
+const ESSAYS = [
+  {
+    "q": "1. 细胞癌基因的激活机制有哪些？",
+    "a": "不同的癌基因其激活机制不同，主要的激活方式有以下4种：\n（1）基因突变：原癌基因可因点突变、移码突变等DNA序列改变而激活，产生异常的基因产物，也可由于点突变使基因摆脱正常的调控而过度表达。\n（2）病毒诱导与启动子插入：反转录病毒转染细胞后，病毒基因组所携带的长末端重复序列（LTR）内含有较强的启动子和增强子，若插入到细胞原癌基因附近或内部，可启动下游邻近基因的转录和影响附近结构基因的转录水平，使原癌基因过度表达或由不表达变成表达，从而导致细胞发生癌变。\n（3）染色体重排：染色体易位、倒位等重排会导致癌基因的重排或融合，产生异常的癌蛋白而使细胞转化。\n（4）基因扩增：是指原癌基因数量的增加或表达活性增强，产生过量的表达蛋白而导致肿瘤的发生。"
+  },
+  {
+    "q": "2. 什么是肿瘤的多步骤损伤学说？",
+    "a": "肿瘤的多步骤损伤学说认为，恶性肿瘤的发生是一个长期、多因素作用、多阶段的演变过程。细胞癌变过程中，不同阶段涉及不同的肿瘤相关基因的激活与失活，这些基因的激活与失活在时间和空间位置上有一定的次序。\n在起始阶段，原癌基因激活的方式主要表现为反转录病毒的插入与原癌基因点突变；而演进阶段则以染色体重排、基因重组和基因扩增等激活方式为主。在基因点突变和基因重组等激活方式下，癌蛋白结构异常或者癌基因摆脱了调控基因的控制出现异常表达，从而导致细胞恶性转化。各种原癌基因的异常表达导致细胞分裂与分化的失控，通过多阶段演变从而转化为肿瘤。"
+  },
+  {
+    "q": "3. 简述肿瘤二次突变学说，试用此假说解释遗传型和非遗传型视网膜母细胞瘤患者发病特点的区别。",
+    "a": "1971年，Knudson以研究视网膜母细胞瘤的发生为基础提出了二次突变假说。该学说认为正常细胞必须发生两次突变才能形成肿瘤细胞。遗传型肿瘤的第一次突变发生在生殖细胞，并遗传给后代，子代体细胞再发生一次突变，使细胞向恶性方向转化，从正常细胞转化为癌细胞。癌细胞在一定条件下形成增殖优势，即可建立恶性细胞克隆而形成肿瘤。\n【两者发病特点的区别】\n① 遗传型视网膜母细胞瘤：发病很早，并且为双侧性或多发性。因为患儿出生时全身所有细胞已经发生了一次基因突变（第一次突变），只需要在出生后某个视网膜母细胞再发生一次突变（第二次突变），就会转变为肿瘤细胞，概率较高，因此较易表现为双侧性、多发且早发。\n② 非遗传型视网膜母细胞瘤：需要在同一个视网膜体细胞中先后出现两次突变，而且两次突变发生在同一个基因座位，这样的概率极小，需要漫长积累，所以发病较晚，不具有遗传性，并多为单侧性。"
+  },
+  {
+    "q": "4. 什么是染色体不稳定综合征？",
+    "a": "人类一些与体细胞染色体不稳定和断裂相关的遗传疾病称为染色体不稳定综合征，如 Fanconi 贫血、Bloom 综合征及着色性干皮病等。这类疾病多因 DNA 修复酶或解旋酶基因缺陷所致，通常呈常染色体隐性遗传，患者体细胞染色体极易发生断裂、重排，因此伴发白血病及其他恶性肿瘤的风险显著升高。"
+  },
+  {
+    "q": "5.【病例分析】先证者，女，首发胃癌时35岁，父母为近亲结婚。该女性于2013年5月接受胃癌根治术，病理学检查证实为弥漫型印戒细胞癌。2009年7月，因左乳外上象限肿瘤接受左乳腺癌改良根治术。先证者的一级、二级亲属中先后有乳腺癌、结肠癌或两肺转移性癌家族史，另一名姐妹因乳腺增生症而定期随访观察。\n（1）根据该家系资料，能判断其为癌家族吗？\n（2）查阅文献分析此类癌家族的发病机制研究进展。",
+    "a": "（1）可以判断符合癌家族的特点。家族中若包括先证者在内的一、二级亲属中有3人以上患恶性肿瘤，即可认为该种肿瘤可能与遗传因素密切相关。此家系符合癌家族的典型特征：① 有明显的恶性肿瘤家族史；② 发病年龄较小（先证者31岁即患乳腺癌、35岁患胃癌）；③ 肿瘤发生部位涉及胃、乳腺、结直肠等多个器官，不局限于同一组织或器官，且以腺癌为主；④ 家族发病呈常染色体显性遗传特点。\n（2）原书答案略。（补充参考要点：此类多发弥漫型胃癌伴乳腺癌/结直肠癌的癌家族，临床与文献中常重点筛查 CDH1（E-钙黏蛋白，遗传性弥漫型胃癌伴小叶乳腺癌）、BRCA1/2、TP53（Li-Fraumeni综合征）及错配修复基因 MLH1/MSH2（Lynch综合征）等胚系致病突变，可通过高通量基因检测明确致病基因并对未发病亲属开展遗传咨询与早期监测。）"
+  }
+];
+
+const ERR_TAG_OPTIONS = ["概念混淆", "审题失误", "漏选", "记忆模糊", "口径差异"];
+
+// =========================================================================
+// 2. 容错本地持久化与多轮次状态
+// =========================================================================
+function makeRound(id, name, poolIds) {
+  return {
+    id, name,
+    createdAt: Date.now(),
+    updatedAt: Date.now(),
+    poolIds: poolIds || QUESTIONS.map(q => q.id),
+    drafts: {},     // { qId: ["A"] }
+    elims: {},      // { qId: ["C"] }
+    results: {}     // { qId: { sel, status: 'ok'|'miss'|'err', ts } }
+  };
+}
+
+function emptyState() {
+  const r1 = makeRound("r1", "第 1 轮");
+  return {
+    version: 1,
+    theme: "light",
+    updatedAt: 0,
+    activeRoundId: r1.id,
+    rounds: [r1],
+    stars: [],
+    notes: {},        // { qId: "note text" }
+    errTags: {},      // { qId: ["概念混淆"] }
+    ansOverrides: {}  // { qId: ["B"] }
+  };
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return emptyState();
+    const p = JSON.parse(raw);
+    if (!p || !Array.isArray(p.rounds) || p.rounds.length === 0) return emptyState();
+    p.stars = Array.isArray(p.stars) ? p.stars : [];
+    p.notes = p.notes || {};
+    p.errTags = p.errTags || {};
+    p.ansOverrides = p.ansOverrides || {};
+    p.theme = p.theme === "dark" ? "dark" : "light";
+    p.rounds.forEach(r => {
+      r.drafts = r.drafts || {};
+      r.elims = r.elims || {};
+      r.results = r.results || {};
+      if (!Array.isArray(r.poolIds) || r.poolIds.length === 0) r.poolIds = QUESTIONS.map(q => q.id);
+    });
+    return p;
+  } catch (e) {
+    return emptyState();
+  }
+}
+
+function saveLocal() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {}
+}
+
+let state = loadState();
+let studyMode = "quiz";   // 'quiz' | 'review' | 'focus' | 'terms' | 'essay'
+let viewMode = "list";    // 'list' | 'single'
+let gridFilter = "all";
+let topicFilter = null;
+let focusQId = QUESTIONS[0].id;
+let editTargetQId = null;
+
+document.documentElement.setAttribute("data-theme", state.theme);
+
+function getRound() {
+  let r = state.rounds.find(x => x.id === state.activeRoundId);
+  if (!r) { r = state.rounds[0]; state.activeRoundId = r.id; }
+  return r;
+}
+
+function getAns(q) {
+  return (state.ansOverrides && state.ansOverrides[q.id]) ? state.ansOverrides[q.id] : q.ans;
+}
+
+function gradeQuestion(q, selected) {
+  const ans = getAns(q);
+  const selSet = new Set(selected || []);
+  const ansSet = new Set(ans);
+  if (q.type === "A") {
+    return (selSet.size === 1 && ansSet.has([...selSet][0])) ? "ok" : "err";
+  }
+  // X type strict grading: ok / miss / err
+  if (selSet.size === 0) return "err";
+  let hasWrong = false;
+  for (const k of selSet) if (!ansSet.has(k)) hasWrong = true;
+  if (hasWrong) return "err";
+  if (selSet.size === ansSet.size) return "ok";
+  return "miss";
+}
+
+function regradeAll() {
+  state.rounds.forEach(r => {
+    for (const [qid, res] of Object.entries(r.results || {})) {
+      const q = QUESTIONS.find(x => x.id === qid);
+      if (q) res.status = gradeQuestion(q, res.sel);
+    }
+  });
+}
+
+function getHistoryStats(qid) {
+  const seq = [];
+  let wrongCnt = 0;
+  let consecOk = 0;
+  state.rounds.forEach((r, idx) => {
+    const res = r.results[qid];
+    if (res) {
+      const label = res.status === "ok" ? "全对" : (res.status === "miss" ? "漏选" : "错选");
+      seq.push(`R${idx+1}${label}`);
+      if (res.status !== "ok") { wrongCnt++; consecOk = 0; }
+      else consecOk++;
+    }
+  });
+  return { seq, wrongCnt, consecOk };
+}
+
+function getVisibleQuestions() {
+  const r = getRound();
+  let list = QUESTIONS.filter(q => r.poolIds.includes(q.id));
+  if (studyMode === "focus") {
+    list = QUESTIONS.filter(q => {
+      const h = getHistoryStats(q.id);
+      return state.stars.includes(q.id) || h.wrongCnt > 0;
+    });
+  } else if (studyMode === "review") {
+    list = QUESTIONS;
+  }
+  if (topicFilter) {
+    list = list.filter(q => q.topics.includes(topicFilter));
+  }
+  return list;
+}
+
+// =========================================================================
+// 3. 同步状态与后台非阻塞云端连接（4秒超时，失败静默降级纯本地）
+// =========================================================================
+let fb = { ready: false, user: null, auth: null, db: null, fns: null };
+let syncTimer = null;
+
+function setSyncPill(kind, txt) {
+  const el = document.getElementById("syncPill");
+  el.className = "sync-pill" + (kind ? " " + kind : "");
+  el.textContent = txt;
+}
+
+function touchState() {
+  state.updatedAt = Date.now();
+  saveLocal();
+  if (fb.user && fb.db) {
+    setSyncPill("syncing", "🔄 同步中...");
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(() => pushCloud(), 700);
+  } else {
+    setSyncPill("", "📱 已暂存本地");
+  }
+}
+
+function totalAnsweredCount(st) {
+  return (st.rounds || []).reduce((s, r) => s + Object.keys(r.results || {}).length, 0);
+}
+
+function mergeStates(local, remote) {
+  const lc = totalAnsweredCount(local), rc = totalAnsweredCount(remote);
+  if (rc === 0 && lc > 0) return { merged: local, needPush: true };
+  if (lc === 0 && rc > 0) return { merged: remote, needPush: false };
+  const rMap = new Map();
+  (remote.rounds || []).forEach(r => rMap.set(r.id, JSON.parse(JSON.stringify(r))));
+  let needPush = false;
+  (local.rounds || []).forEach(lr => {
+    if (!rMap.has(lr.id)) {
+      rMap.set(lr.id, JSON.parse(JSON.stringify(lr)));
+      needPush = true;
+    } else {
+      const mr = rMap.get(lr.id);
+      mr.results = mr.results || {};
+      mr.drafts = mr.drafts || {};
+      mr.elims = mr.elims || {};
+      for (const [k, v] of Object.entries(lr.results || {})) {
+        if (!mr.results[k] || (v.ts || 0) > (mr.results[k].ts || 0)) {
+          mr.results[k] = v; needPush = true;
+        }
+      }
+      for (const [k, v] of Object.entries(lr.elims || {})) {
+        if (!mr.elims[k]) { mr.elims[k] = v; needPush = true; }
+      }
+    }
+  });
+  const stars = Array.from(new Set([...(remote.stars || []), ...(local.stars || [])]));
+  if (stars.length !== (remote.stars || []).length) needPush = true;
+  const notes = Object.assign({}, remote.notes || {}, local.notes || {});
+  const errTags = Object.assign({}, remote.errTags || {}, local.errTags || {});
+  const ansOverrides = Object.assign({}, remote.ansOverrides || {}, local.ansOverrides || {});
+  const rounds = Array.from(rMap.values()).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+  const useLocal = (local.updatedAt || 0) >= (remote.updatedAt || 0);
+  return {
+    merged: {
+      version: 1,
+      theme: local.theme,
+      updatedAt: Math.max(local.updatedAt || 0, remote.updatedAt || 0),
+      activeRoundId: useLocal ? local.activeRoundId : (remote.activeRoundId || rounds[0].id),
+      rounds, stars, notes, errTags, ansOverrides
+    },
+    needPush
+  };
+}
+
+async function pullCloud() {
+  if (!fb.user || !fb.db) return;
+  setSyncPill("syncing", "🔄 同步中...");
+  try {
+    const ref = fb.fns.doc(fb.db, "artifacts", APP_ID, "users", fb.user.uid, "progress", "state");
+    const snap = await Promise.race([
+      fb.fns.getDoc(ref),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 4000))
+    ]);
+    if (snap && snap.exists()) {
+      const remote = snap.data().payload;
+      if (remote) {
+        const { merged, needPush } = mergeStates(state, remote);
+        state = merged;
+        saveLocal();
+        renderAll();
+        if (needPush) await pushCloud();
+        else setSyncPill("ok", "☁️ 云端已保存");
+      }
+    } else {
+      await pushCloud();
+    }
+  } catch (e) {
+    setSyncPill("err", "⚠️ 同步失败·重试");
+  }
+}
+
+async function pushCloud() {
+  if (!fb.user || !fb.db) return;
+  try {
+    const ref = fb.fns.doc(fb.db, "artifacts", APP_ID, "users", fb.user.uid, "progress", "state");
+    await Promise.race([
+      fb.fns.setDoc(ref, {
+        payload: state,
+        totalAnswered: totalAnsweredCount(state),
+        updatedAt: fb.fns.serverTimestamp()
+      }, { merge: true }),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 4000))
+    ]);
+    setSyncPill("ok", "☁️ 云端已保存");
+  } catch (e) {
+    setSyncPill("err", "⚠️ 同步失败·重试");
+  }
+}
+
+async function initFirebaseBackground() {
+  try {
+    const loadWithTimeout = (url) => Promise.race([
+      import(url),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("cdn timeout")), 4000))
+    ]);
+    const [appMod, authMod, fsMod] = await Promise.all([
+      loadWithTimeout("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"),
+      loadWithTimeout("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js"),
+      loadWithTimeout("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js")
+    ]);
+    const app = appMod.initializeApp(FIREBASE_CONFIG);
+    fb.auth = authMod.getAuth(app);
+    fb.db = fsMod.getFirestore(app);
+    fb.fns = {
+      signInWithEmailAndPassword: authMod.signInWithEmailAndPassword,
+      createUserWithEmailAndPassword: authMod.createUserWithEmailAndPassword,
+      sendPasswordResetEmail: authMod.sendPasswordResetEmail,
+      signOut: authMod.signOut,
+      onAuthStateChanged: authMod.onAuthStateChanged,
+      doc: fsMod.doc,
+      getDoc: fsMod.getDoc,
+      setDoc: fsMod.setDoc,
+      serverTimestamp: fsMod.serverTimestamp
+    };
+    fb.ready = true;
+    fb.fns.onAuthStateChanged(fb.auth, async (u) => {
+      fb.user = u;
+      document.getElementById("btnAuth").textContent = u ? "已登录云端" : "云端登录";
+      if (u) await pullCloud();
+      else setSyncPill("", "📱 已暂存本地");
+    });
+  } catch (e) {
+    // Offline or blocked CDN: silently remain in pure localStorage mode
+    fb.ready = false;
+    setSyncPill("", "📱 已暂存本地");
+  }
+}
+
+// =========================================================================
+// 4. 渲染逻辑（首屏同步快渲染，零阻塞）
+// =========================================================================
+function escapeHtml(s) {
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+
+function renderTopStats() {
+  const r = getRound();
+  const total = r.poolIds.length;
+  const doneIds = r.poolIds.filter(id => r.results[id]);
+  const okCnt = doneIds.filter(id => r.results[id].status === "ok").length;
+  const missCnt = doneIds.filter(id => r.results[id].status === "miss").length;
+  const errCnt = doneIds.filter(id => r.results[id].status === "err").length;
+  const pct = total ? Math.round((doneIds.length / total) * 100) : 0;
+
+  document.getElementById("roundBadge").textContent = `${r.name} · ${doneIds.length}/${total}`;
+  document.getElementById("progFill").style.width = pct + "%";
+  document.getElementById("stDone").textContent = `${doneIds.length}/${total}`;
+  document.getElementById("stAcc").textContent = doneIds.length ? Math.round((okCnt / doneIds.length) * 100) + "%" : "-";
+  document.getElementById("stMiss").textContent = String(missCnt);
+  document.getElementById("stErr").textContent = String(errCnt);
+
+  // Rounds bar
+  const rb = document.getElementById("roundsBar");
+  rb.innerHTML = "";
+  state.rounds.forEach(rd => {
+    const d = rd.poolIds.filter(id => rd.results[id]);
+    const ok = d.filter(id => rd.results[id].status === "ok").length;
+    const acc = d.length ? Math.round((ok / d.length) * 100) + "%" : "未做";
+    const chip = document.createElement("button");
+    chip.className = "round-chip" + (rd.id === r.id ? " active" : "");
+    chip.textContent = `${rd.name} (${d.length}/${rd.poolIds.length} · ${acc})`;
+    chip.onclick = () => {
+      state.activeRoundId = rd.id;
+      touchState(); renderAll();
+    };
+    rb.appendChild(chip);
+  });
+
+  // Nav grid
+  const gn = document.getElementById("gridNav");
+  gn.innerHTML = "";
+  const poolQs = QUESTIONS.filter(q => r.poolIds.includes(q.id));
+  const filtered = poolQs.filter(q => {
+    const res = r.results[q.id];
+    if (gridFilter === "A") return q.type === "A";
+    if (gridFilter === "X") return q.type === "X";
+    if (gridFilter === "unanswered") return !res;
+    if (gridFilter === "wrong") return res && res.status !== "ok";
+    if (gridFilter === "star") return state.stars.includes(q.id);
+    return true;
+  });
+  filtered.forEach(q => {
+    const cell = document.createElement("button");
+    cell.className = "cell";
+    const res = r.results[q.id];
+    if (res) cell.classList.add(res.status);
+    if (state.stars.includes(q.id)) cell.classList.add("star");
+    if (q.id === focusQId) cell.classList.add("cur");
+    cell.textContent = q.id;
+    cell.onclick = () => {
+      focusQId = q.id;
+      if (studyMode === "terms" || studyMode === "essay" || studyMode === "blanks") setMode("quiz");
+      renderAll();
+      setTimeout(() => {
+        const el = document.getElementById("qc_" + q.id);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 30);
+    };
+    gn.appendChild(cell);
+  });
+
+  // Topic stats
+  const tMap = {};
+  QUESTIONS.forEach(q => {
+    const h = getHistoryStats(q.id);
+    q.topics.forEach(t => {
+      if (!tMap[t]) tMap[t] = { total: 0, attempts: 0, errors: 0 };
+      tMap[t].total++;
+      state.rounds.forEach(rd => {
+        const rs = rd.results[q.id];
+        if (rs) {
+          tMap[t].attempts++;
+          if (rs.status !== "ok") tMap[t].errors++;
+        }
+      });
+    });
+  });
+  const ts = document.getElementById("topicStats");
+  ts.innerHTML = "";
+  Object.entries(tMap)
+    .sort((a, b) => b[1].errors - a[1].errors)
+    .forEach(([t, v]) => {
+      const row = document.createElement("div");
+      row.className = "topic-row";
+      const acc = v.attempts ? Math.round(((v.attempts - v.errors) / v.attempts) * 100) + "%" : "未测";
+      row.innerHTML = `<span><strong>${escapeHtml(t)}</strong> (${v.total}题)</span><span class="muted">错${v.errors} · ${acc}</span>`;
+      row.onclick = () => {
+        topicFilter = (topicFilter === t) ? null : t;
+        renderAll();
+      };
+      ts.appendChild(row);
+    });
+
+  // Filter banner
+  const fbEl = document.getElementById("filterBanner");
+  if (topicFilter) {
+    fbEl.classList.remove("hidden");
+    document.getElementById("filterBannerText").textContent = `当前筛选考点：${topicFilter}`;
+  } else {
+    fbEl.classList.add("hidden");
+  }
+}
+
+function buildQuestionCard(q) {
+  const r = getRound();
+  const res = r.results[q.id];
+  const ans = getAns(q);
+  const isReview = (studyMode === "review");
+  const showExp = !!res || isReview;
+  const sel = res ? res.sel : (r.drafts[q.id] || []);
+  const elims = r.elims[q.id] || [];
+  const isStar = state.stars.includes(q.id);
+  const hist = getHistoryStats(q.id);
+  const isOverride = !!state.ansOverrides[q.id];
+
+  const card = document.createElement("article");
+  card.className = "card q-card";
+  card.id = "qc_" + q.id;
+  if (q.id === focusQId) card.style.borderColor = "var(--primary)";
+
+  let statusBadge = "";
+  if (res) {
+    if (res.status === "ok") statusBadge = `<span class="badge b-ok">全对</span>`;
+    else if (res.status === "miss") statusBadge = `<span class="badge b-miss">漏选</span>`;
+    else if (res.giveup) statusBadge = `<span class="badge b-err">不会/未答</span>`;
+    else statusBadge = `<span class="badge b-err">错选</span>`;
+  }
+  let histBadge = "";
+  if (hist.consecOk >= 2) histBadge = `<span class="badge b-ok">连对${hist.consecOk}次已掌握</span>`;
+  else if (hist.seq.length) histBadge = `<span class="badge">${hist.seq.join(" → ")}</span>`;
+  if (hist.wrongCnt >= 2) histBadge += `<span class="badge b-err">累计错${hist.wrongCnt}次</span>`;
+
+  const topicHtml = q.topics.map(t => `<span class="badge b-topic" data-topic="${escapeHtml(t)}">#${escapeHtml(t)}</span>`).join("");
+
+  let optsHtml = "";
+  ["A","B","C","D","E"].forEach(k => {
+    if (!q.options[k]) return;
+    const isSel = sel.includes(k);
+    const isAns = ans.includes(k);
+    const isElim = elims.includes(k);
+    let cls = "opt-btn";
+    if (showExp) {
+      if (isAns && (isSel || isReview)) cls += " c-ok";
+      else if (isAns && !isSel) cls += " c-miss";
+      else if (!isAns && isSel) cls += " c-err";
+    } else {
+      if (isSel) cls += " sel";
+    }
+    if (isElim && !showExp) cls += " elim";
+    optsHtml += `
+      <div class="opt-row">
+        <button class="${cls}" data-opt="${k}" ${showExp && !isReview ? "disabled" : ""}>
+          <span class="opt-k">${k}</span>
+          <span class="opt-txt">${escapeHtml(q.options[k])}</span>
+        </button>
+        ${!showExp ? `<button class="elim-btn ${isElim ? "on" : ""}" data-elim="${k}" title="排除选项 (Shift+${k})">✕</button>` : ""}
+      </div>
+    `;
+  });
+
+  let expHtml = "";
+  if (showExp) {
+    const sumCls = res ? res.status : "";
+    const sumTxt = res
+      ? (res.status === "ok" ? "✓ 全对" : (res.status === "miss" ? "△ 漏选（未选全正确答案）" : (res.giveup ? "✗ 不会/直接看答案（已记入错题与重点）" : "✗ 错选（含多选或错项）")))
+      : "背题复盘模式";
+    const cards = ["A","B","C","D","E"].filter(k => q.options[k]).map(k => {
+      const isAns = ans.includes(k);
+      const isSel = sel.includes(k);
+      let badge = "";
+      let cardCls = "exp-card";
+      if (res) {
+        if (isAns && isSel) { badge = `<span class="tag-mini b-ok">已选且正确</span>`; cardCls += " is-ok"; }
+        else if (isAns && !isSel) { badge = `<span class="tag-mini b-miss">你漏选了</span>`; cardCls += " is-miss"; }
+        else if (!isAns && isSel) { badge = `<span class="tag-mini b-err">你误选了</span>`; cardCls += " is-err"; }
+        else { badge = `<span class="tag-mini badge">未选且非答案</span>`; }
+      } else {
+        if (isAns) { badge = `<span class="tag-mini b-ok">标准答案</span>`; cardCls += " is-ok"; }
+      }
+      return `
+        <div class="${cardCls}">
+          <div class="exp-card-head">
+            <span>${k}.</span>
+            ${badge}
+          </div>
+          <div>${escapeHtml(q.explanations[k] || "暂无解析")}</div>
+        </div>
+      `;
+    }).join("");
+
+    const vNote = q.verifyNote ? `<div class="note-box">${escapeHtml(q.verifyNote)}</div>` : "";
+    const tNote = q.textbookNote ? `<div class="tb-box">📘 教材口径提示：${escapeHtml(q.textbookNote)}</div>` : "";
+
+    const curTags = state.errTags[q.id] || [];
+    const tagsHtml = ERR_TAG_OPTIONS.map(tg => `<button class="err-tag ${curTags.includes(tg) ? "on" : ""}" data-etag="${tg}">${tg}</button>`).join("");
+    const noteVal = state.notes[q.id] || "";
+
+    expHtml = `
+      <div class="exp-wrap">
+        <div class="exp-summary ${sumCls}">
+          <span>${sumTxt}</span>
+          <span>标答：<strong>${ans.join("、")}</strong>${isOverride ? "（已手动修改）" : ""} ${res ? `｜ 你的选择：${sel.join("、") || "未选"}` : ""}</span>
+        </div>
+        ${vNote}${tNote}
+        <div class="exp-list">${cards}</div>
+        <div class="meta-editor">
+          <div class="err-tags"><span class="muted">错因标签：</span>${tagsHtml}</div>
+          <textarea data-note="${q.id}" placeholder="跨轮次个人笔记（自动保存）...">${escapeHtml(noteVal)}</textarea>
+        </div>
+      </div>
+    `;
+  }
+
+  card.innerHTML = `
+    <div class="q-head">
+      <div class="badges">
+        <span class="badge">${q.id}</span>
+        <span class="badge ${q.subType === "B" ? "b-b" : (q.subType === "TF" ? "b-tf" : (q.type === "A" ? "b-a" : "b-x"))}">${q.subType === "B" ? "B型单选" : (q.subType === "TF" ? "判断题" : (q.type === "A" ? "A型单选" : "X型多选"))}</span>
+        ${statusBadge}
+        ${histBadge}
+        ${topicHtml}
+      </div>
+      <div class="row-wrap">
+        <button class="btn" data-edit-ans="${q.id}" title="手动修改本题标答">改标答</button>
+        <button class="btn ${isStar ? "b-star" : ""}" data-star="${q.id}" title="收藏为重点 (F)">${isStar ? "★ 重点" : "☆ 重点"}</button>
+      </div>
+    </div>
+    <div class="q-stem">${q.num}. ${escapeHtml(q.q)}</div>
+    <div class="opts">${optsHtml}</div>
+    ${!showExp ? `
+      <div class="q-foot">
+        <span class="muted">已选：<strong>${sel.length ? [...sel].sort().join("、") : "未选"}</strong></span>
+        <div class="row-wrap">
+          ${studyMode === "quiz" ? `<button class="btn" data-giveup="${q.id}" title="不会做，直接记为错题并查看答案与解析">不会/看答案</button>` : ""}
+          <button class="btn btn-p" data-submit="${q.id}" ${sel.length === 0 ? "disabled" : ""}>提交本题</button>
+        </div>
+      </div>
+    ` : (res ? `
+      <div class="q-foot" style="justify-content:flex-end;">
+        <button class="btn" data-redo="${q.id}">重做本题（本轮）</button>
+      </div>
+    ` : "")}
+    ${expHtml}
+  `;
+
+  // Bind events
+  card.addEventListener("click", () => { focusQId = q.id; });
+  card.querySelectorAll("[data-topic]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const t = b.dataset.topic;
+      topicFilter = (topicFilter === t) ? null : t;
+      renderAll();
+    };
+  });
+  card.querySelectorAll("[data-opt]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      if (res || isReview) return;
+      const k = b.dataset.opt;
+      r.drafts[q.id] = r.drafts[q.id] || [];
+      if (q.type === "A") {
+        r.drafts[q.id] = [k];
+      } else {
+        const s = new Set(r.drafts[q.id]);
+        if (s.has(k)) s.delete(k); else s.add(k);
+        r.drafts[q.id] = Array.from(s).sort();
+      }
+      touchState(); renderAll();
+    };
+  });
+  card.querySelectorAll("[data-elim]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const k = b.dataset.elim;
+      const s = new Set(r.elims[q.id] || []);
+      if (s.has(k)) s.delete(k); else s.add(k);
+      r.elims[q.id] = Array.from(s);
+      touchState(); renderAll();
+    };
+  });
+  const giveupBtn = card.querySelector("[data-giveup]");
+  if (giveupBtn) giveupBtn.onclick = (e) => {
+    e.stopPropagation();
+    giveUpQuestion(q.id);
+  };
+  const subBtn = card.querySelector("[data-submit]");
+  if (subBtn) subBtn.onclick = (e) => {
+    e.stopPropagation();
+    submitQuestion(q.id);
+  };
+  const redoBtn = card.querySelector("[data-redo]");
+  if (redoBtn) redoBtn.onclick = (e) => {
+    e.stopPropagation();
+    delete r.results[q.id];
+    touchState(); renderAll();
+  };
+  card.querySelector("[data-star]").onclick = (e) => {
+    e.stopPropagation();
+    const idx = state.stars.indexOf(q.id);
+    if (idx >= 0) state.stars.splice(idx, 1); else state.stars.push(q.id);
+    touchState(); renderAll();
+  };
+  card.querySelector("[data-edit-ans]").onclick = (e) => {
+    e.stopPropagation();
+    openEditAnsModal(q);
+  };
+  card.querySelectorAll("[data-etag]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const tg = b.dataset.etag;
+      const s = new Set(state.errTags[q.id] || []);
+      if (s.has(tg)) s.delete(tg); else s.add(tg);
+      state.errTags[q.id] = Array.from(s);
+      touchState(); renderAll();
+    };
+  });
+  const ta = card.querySelector("[data-note]");
+  if (ta) {
+    ta.oninput = () => {
+      state.notes[q.id] = ta.value;
+      touchState();
+    };
+  }
+  return card;
+}
+
+function giveUpQuestion(qid) {
+  const r = getRound();
+  const q = QUESTIONS.find(x => x.id === qid);
+  if (!q || r.results[qid]) return;
+  r.results[qid] = {
+    sel: [],
+    status: "err",
+    giveup: true,
+    ts: Date.now()
+  };
+  delete r.drafts[qid];
+  r.updatedAt = Date.now();
+  touchState();
+  renderAll();
+}
+
+function submitQuestion(qid) {
+  const r = getRound();
+  const q = QUESTIONS.find(x => x.id === qid);
+  if (!q) return;
+  const picked = r.drafts[qid] || [];
+  if (picked.length === 0) return;
+  r.results[qid] = {
+    sel: [...picked].sort(),
+    status: gradeQuestion(q, picked),
+    ts: Date.now()
+  };
+  delete r.drafts[qid];
+  r.updatedAt = Date.now();
+  touchState();
+  renderAll();
+}
+
+function renderMainArea() {
+  const qa = document.getElementById("quizArea");
+  const sa = document.getElementById("studyArea");
+  const sn = document.getElementById("singleNav");
+
+  if (studyMode === "blanks") {
+    qa.classList.add("hidden"); sn.classList.add("hidden");
+    sa.classList.remove("hidden");
+    const formatBlank = (str) => escapeHtml(str).replace(/\{\{([\s\S]*?)\}\}/g, (_, ans) => `<span class="blank-ans${window._maskBlanks ? " masked" : ""}">${ans}</span>`);
+    sa.innerHTML = `<div class="study-head-bar"><strong>填空题完整版（${BLANKS.length} 题 · 蓝色为填空答案）</strong><button class="btn" id="btnToggleBlanks">${window._maskBlanks ? "显示蓝色答案" : "隐藏答案自测"}</button></div>` +
+      BLANKS.map((line, idx) => `<div class="study-item"><div class="study-a" style="font-size:14.5px;line-height:1.75;"><strong>${idx + 1}. </strong>${formatBlank(line)}</div></div>`).join("");
+    const tb = document.getElementById("btnToggleBlanks");
+    if (tb) tb.onclick = () => { window._maskBlanks = !window._maskBlanks; renderMainArea(); };
+    return;
+  }
+
+  if (studyMode === "terms" || studyMode === "essay") {
+    qa.classList.add("hidden"); sn.classList.add("hidden");
+    sa.classList.remove("hidden");
+    const items = studyMode === "terms" ? TERMS : ESSAYS;
+    sa.innerHTML = `<strong style="display:block;margin-bottom:10px;">${studyMode === "terms" ? "一、名词解释（10 题）" : "三、问答题（5 题）"}</strong>` +
+      items.map((it, idx) => `<div class="study-item"><div class="study-q">${idx + 1}. ${escapeHtml(it.t || it.term || it.q || "")}</div><div class="study-a">${escapeHtml(it.a || it.answer || "")}</div></div>`).join("");
+    return;
+  }
+
+  sa.classList.add("hidden");
+  qa.classList.remove("hidden");
+  qa.innerHTML = "";
+  const list = getVisibleQuestions();
+
+  if (list.length === 0) {
+    qa.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);padding:32px;">当前筛选/模式下暂无题目</div>`;
+    sn.classList.add("hidden");
+    return;
+  }
+
+  if (viewMode === "single") {
+    sn.classList.remove("hidden");
+    let idx = list.findIndex(q => q.id === focusQId);
+    if (idx < 0) { idx = 0; focusQId = list[0].id; }
+    qa.appendChild(buildQuestionCard(list[idx]));
+    document.getElementById("singlePos").textContent = `${idx + 1} / ${list.length}`;
+    document.getElementById("btnPrev").disabled = idx === 0;
+    document.getElementById("btnNext").disabled = idx === list.length - 1;
+  } else {
+    sn.classList.add("hidden");
+    list.forEach(q => qa.appendChild(buildQuestionCard(q)));
+  }
+}
+
+function renderAll() {
+  document.querySelectorAll("#modeSeg [data-mode]").forEach(b => {
+    b.classList.toggle("btn-active", b.dataset.mode === studyMode);
+  });
+  document.getElementById("btnViewToggle").textContent = viewMode === "list" ? "切换单题专注" : "切换整卷列表";
+  renderTopStats();
+  renderMainArea();
+}
+
+function setMode(m) {
+  studyMode = m;
+  renderAll();
+}
+
+// =========================================================================
+// 5. 交互事件与弹窗逻辑
+// =========================================================================
+document.getElementById("btnTheme").onclick = () => {
+  state.theme = state.theme === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", state.theme);
+  touchState();
+};
+
+document.getElementById("modeSeg").onclick = (e) => {
+  const b = e.target.closest("[data-mode]");
+  if (b) setMode(b.dataset.mode);
+};
+
+document.getElementById("btnViewToggle").onclick = () => {
+  viewMode = viewMode === "list" ? "single" : "list";
+  renderAll();
+};
+
+document.getElementById("btnPanelStats").onclick = () => {
+  document.getElementById("statsPanel").classList.toggle("hidden");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
+document.getElementById("btnCloseStats").onclick = () => {
+  document.getElementById("statsPanel").classList.add("hidden");
+};
+document.getElementById("btnClearFilter").onclick = () => {
+  topicFilter = null; renderAll();
+};
+
+document.getElementById("gridFilter").onclick = (e) => {
+  const b = e.target.closest("[data-gf]");
+  if (!b) return;
+  gridFilter = b.dataset.gf;
+  document.querySelectorAll("#gridFilter [data-gf]").forEach(x => x.classList.toggle("btn-active", x === b));
+  renderTopStats();
+};
+
+document.getElementById("btnSubmitAll").onclick = () => {
+  const r = getRound();
+  let count = 0;
+  r.poolIds.forEach(id => {
+    if (!r.results[id] && r.drafts[id] && r.drafts[id].length > 0) {
+      const q = QUESTIONS.find(x => x.id === id);
+      r.results[id] = { sel: [...r.drafts[id]].sort(), status: gradeQuestion(q, r.drafts[id]), ts: Date.now() };
+      delete r.drafts[id];
+      count++;
+    }
+  });
+  if (count > 0) { touchState(); renderAll(); }
+  else alert("当前没有已勾选但未提交的题目。");
+};
+
+document.getElementById("btnPrev").onclick = () => {
+  const list = getVisibleQuestions();
+  const idx = list.findIndex(q => q.id === focusQId);
+  if (idx > 0) { focusQId = list[idx - 1].id; renderAll(); window.scrollTo(0, 0); }
+};
+document.getElementById("btnNext").onclick = () => {
+  const list = getVisibleQuestions();
+  const idx = list.findIndex(q => q.id === focusQId);
+  if (idx < list.length - 1) { focusQId = list[idx + 1].id; renderAll(); window.scrollTo(0, 0); }
+};
+
+// Modals open/close
+document.querySelectorAll("[data-close]").forEach(b => {
+  b.onclick = () => document.getElementById(b.dataset.close).classList.remove("open");
+});
+document.querySelectorAll(".modal-bg").forEach(bg => {
+  bg.addEventListener("click", (e) => { if (e.target === bg) bg.classList.remove("open"); });
+});
+
+// New Round
+document.getElementById("btnNewRound").onclick = () => {
+  document.getElementById("newRoundModal").classList.add("open");
+};
+document.getElementById("btnConfirmNewRound").onclick = () => {
+  const scope = document.querySelector('input[name="rscope"]:checked').value;
+  let ids = QUESTIONS.map(q => q.id);
+  if (scope === "wrong") {
+    ids = QUESTIONS.filter(q => getHistoryStats(q.id).wrongCnt > 0).map(q => q.id);
+  } else if (scope === "x_miss_err") {
+    ids = QUESTIONS.filter(q => q.type === "X" && getHistoryStats(q.id).wrongCnt > 0).map(q => q.id);
+  } else if (scope === "star") {
+    ids = QUESTIONS.filter(q => state.stars.includes(q.id)).map(q => q.id);
+  } else if (scope === "smart") {
+    ids = QUESTIONS.filter(q => {
+      const h = getHistoryStats(q.id);
+      return h.wrongCnt > 0 || state.stars.includes(q.id) || h.consecOk < 2;
+    }).map(q => q.id);
+  }
+  if (ids.length === 0) {
+    alert("该筛选范围内暂时没有符合条件的题目，请换个范围。");
+    return;
+  }
+  const n = state.rounds.length + 1;
+  const nr = makeRound("r" + Date.now(), `第 ${n} 轮`, ids);
+  state.rounds.push(nr);
+  state.activeRoundId = nr.id;
+  focusQId = ids[0];
+  studyMode = "quiz";
+  document.getElementById("newRoundModal").classList.remove("open");
+  touchState(); renderAll(); window.scrollTo(0, 0);
+};
+
+// Edit Single Answer
+function openEditAnsModal(q) {
+  editTargetQId = q.id;
+  document.getElementById("editAnsTitle").textContent = `修改 ${q.id} 标答（${q.type === "A" ? "单选" : "多选"}）`;
+  const cur = getAns(q);
+  const box = document.getElementById("editAnsChecks");
+  box.innerHTML = ["A","B","C","D","E"].filter(k => q.options[k]).map(k => `
+    <label class="round-chip"><input type="${q.type === "A" ? "radio" : "checkbox"}" name="edans" value="${k}" ${cur.includes(k) ? "checked" : ""}> ${k}</label>
+  `).join("");
+  document.getElementById("editAnsModal").classList.add("open");
+}
+document.getElementById("btnSaveSingleAns").onclick = () => {
+  const picked = Array.from(document.querySelectorAll('input[name="edans"]:checked')).map(x => x.value).sort();
+  if (!picked.length) return alert("请至少勾选 1 个正确选项。");
+  state.ansOverrides[editTargetQId] = picked;
+  regradeAll();
+  document.getElementById("editAnsModal").classList.remove("open");
+  touchState(); renderAll();
+};
+
+// Backup / Bulk Answers / Markdown / Clear
+document.getElementById("btnPanelBackup").onclick = () => {
+  document.getElementById("backupModal").classList.add("open");
+};
+document.getElementById("btnExportJson").onclick = () => {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `${STORAGE_KEY}_backup.json`;
+  a.click();
+};
+document.getElementById("importJsonFile").onchange = (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    try {
+      const p = JSON.parse(rd.result);
+      if (!p || !Array.isArray(p.rounds)) throw new Error("格式无效");
+      state = p;
+      regradeAll();
+      touchState(); renderAll();
+      alert("导入成功！");
+    } catch (err) {
+      alert("导入失败：" + err.message);
+    }
+  };
+  rd.readAsText(file);
+};
+document.getElementById("btnApplyBulkAns").onclick = () => {
+  const raw = document.getElementById("bulkAnsInput").value.trim();
+  const tokens = raw.split(/\s+/).filter(Boolean);
+  let ok = 0;
+  tokens.forEach(tok => {
+    const m = tok.match(/^([AX]\d+)[:=：]([A-E]+)$/i);
+    if (m) {
+      const id = m[1].toUpperCase();
+      const q = QUESTIONS.find(x => x.id === id);
+      if (q) {
+        state.ansOverrides[id] = Array.from(new Set(m[2].toUpperCase().split(""))).sort();
+        ok++;
+      }
+    }
+  });
+  regradeAll();
+  touchState(); renderAll();
+  document.getElementById("bulkAnsMsg").textContent = `已更新 ${ok} 题标答`;
+};
+document.getElementById("btnResetAnsOverrides").onclick = () => {
+  state.ansOverrides = {};
+  regradeAll();
+  touchState(); renderAll();
+  document.getElementById("bulkAnsMsg").textContent = "已恢复默认标答";
+};
+
+document.getElementById("btnGenMd").onclick = () => {
+  const lines = [`# 分细二-7章(下)-肿瘤遗传学 · 复盘报告`, ""];
+  lines.push("## 各轮战绩");
+  state.rounds.forEach(r => {
+    const d = r.poolIds.filter(id => r.results[id]);
+    const ok = d.filter(id => r.results[id].status === "ok").length;
+    lines.push(`- ${r.name}：${d.length}/${r.poolIds.length} 题，全对 ${ok}（${d.length ? Math.round(ok/d.length*100) : 0}%）`);
+  });
+  lines.push("", "## 错题 / 漏选 / 重点题汇总");
+  QUESTIONS.forEach(q => {
+    const h = getHistoryStats(q.id);
+    const st = state.stars.includes(q.id);
+    const note = state.notes[q.id] || "";
+    const tags = (state.errTags[q.id] || []).join("、");
+    if (h.wrongCnt > 0 || st || note) {
+      lines.push(`- **${q.id}** ${q.q}｜标答：**${getAns(q).join("")}**｜${h.seq.join(" → ") || "未做"}${st ? " ★重点" : ""}${tags ? `｜错因：${tags}` : ""}${note ? `\n  笔记：${note}` : ""}`);
+    }
+  });
+  const md = lines.join("\n");
+  const ta = document.getElementById("mdPreview");
+  ta.value = md; ta.classList.remove("hidden");
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(md).then(() => alert("已复制 Markdown 复盘报告到剪贴板！")).catch(() => { ta.select(); });
+  } else {
+    ta.select();
+  }
+};
+
+document.getElementById("btnAskClear").onclick = () => {
+  document.getElementById("clearConfirmModal").classList.add("open");
+};
+document.getElementById("btnDoClear").onclick = () => {
+  state = emptyState();
+  touchState();
+  document.getElementById("clearConfirmModal").classList.remove("open");
+  document.getElementById("backupModal").classList.remove("open");
+  focusQId = QUESTIONS[0].id;
+  renderAll();
+};
+
+// Sync Pill & Auth Modal
+document.getElementById("syncPill").onclick = () => {
+  if (fb.user) pullCloud();
+  else openAuthModal();
+};
+document.getElementById("btnAuth").onclick = openAuthModal;
+let authMode = "login";
+function setAuthMode(mode) {
+  authMode = mode;
+  document.getElementById("authErr").classList.add("hidden");
+  document.getElementById("authOk").classList.add("hidden");
+  document.getElementById("tabLogin").classList.toggle("btn-active", mode === "login");
+  document.getElementById("tabSignup").classList.toggle("btn-active", mode === "signup");
+  document.getElementById("authResetRow").classList.toggle("hidden", mode !== "login");
+  document.getElementById("btnLoginSubmit").textContent = mode === "login" ? "登录同步" : "注册并登录";
+  document.getElementById("authPass").setAttribute("autocomplete", mode === "login" ? "current-password" : "new-password");
+}
+function formatAuthErr(err) {
+  const map = {
+    "auth/invalid-credential": "邮箱或密码不正确，请检查后再试。",
+    "auth/user-not-found": "该邮箱尚未注册，请切换到「注册新账号」。",
+    "auth/wrong-password": "密码不正确，如忘记可点下方重置密码。",
+    "auth/email-already-in-use": "该邮箱已经注册过，请直接切换到「登录」。",
+    "auth/weak-password": "密码至少需要 6 位。",
+    "auth/invalid-email": "邮箱格式不正确。",
+    "auth/too-many-requests": "操作太频繁，请稍后再试。"
+  };
+  return map[err && err.code] || (err && (err.message || err.code)) || "未知错误";
+}
+document.getElementById("tabLogin").onclick = () => setAuthMode("login");
+document.getElementById("tabSignup").onclick = () => setAuthMode("signup");
+document.getElementById("btnResetPass").onclick = async () => {
+  const errEl = document.getElementById("authErr");
+  const okEl = document.getElementById("authOk");
+  errEl.classList.add("hidden"); okEl.classList.add("hidden");
+  if (!fb.ready) {
+    errEl.textContent = "当前环境无法连接云端，请检查网络后再试。";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  const email = document.getElementById("authEmail").value.trim();
+  if (!email) {
+    errEl.textContent = "请先在上方填写你的邮箱地址。";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  try {
+    await fb.fns.sendPasswordResetEmail(fb.auth, email);
+    okEl.textContent = "重置密码邮件已发送至 " + email + "（请留意垃圾箱）。";
+    okEl.classList.remove("hidden");
+  } catch (err) {
+    errEl.textContent = "发送失败：" + formatAuthErr(err);
+    errEl.classList.remove("hidden");
+  }
+};
+function openAuthModal() {
+  document.getElementById("authErr").classList.add("hidden");
+  document.getElementById("authOk").classList.add("hidden");
+  if (fb.user) {
+    document.getElementById("authTabs").classList.add("hidden");
+    document.getElementById("authForm").classList.add("hidden");
+    document.getElementById("authSignedIn").classList.remove("hidden");
+    document.getElementById("authUserLabel").textContent = fb.user.email || fb.user.uid;
+  } else {
+    setAuthMode("login");
+    document.getElementById("authTabs").classList.remove("hidden");
+    document.getElementById("authForm").classList.remove("hidden");
+    document.getElementById("authSignedIn").classList.add("hidden");
+  }
+  document.getElementById("authModal").classList.add("open");
+}
+document.getElementById("authForm").onsubmit = async (e) => {
+  e.preventDefault();
+  const errEl = document.getElementById("authErr");
+  const okEl = document.getElementById("authOk");
+  errEl.classList.add("hidden"); okEl.classList.add("hidden");
+  if (!fb.ready) {
+    errEl.textContent = "当前环境无法连接 Firebase 云端（离线或网络受限），已自动使用本地存储模式。";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  const email = document.getElementById("authEmail").value.trim();
+  const pass = document.getElementById("authPass").value;
+  const btn = document.getElementById("btnLoginSubmit");
+  btn.disabled = true; btn.textContent = authMode === "login" ? "登录中..." : "注册中...";
+  try {
+    if (authMode === "login") {
+      await fb.fns.signInWithEmailAndPassword(fb.auth, email, pass);
+    } else {
+      await fb.fns.createUserWithEmailAndPassword(fb.auth, email, pass);
+    }
+    document.getElementById("authPass").value = "";
+    document.getElementById("authModal").classList.remove("open");
+  } catch (err) {
+    errEl.textContent = (authMode === "login" ? "登录失败：" : "注册失败：") + formatAuthErr(err);
+    errEl.classList.remove("hidden");
+  } finally {
+    btn.disabled = false; btn.textContent = authMode === "login" ? "登录同步" : "注册并登录";
+  }
+};
+document.getElementById("btnLogout").onclick = async () => {
+  if (fb.ready) await fb.fns.signOut(fb.auth);
+  document.getElementById("authModal").classList.remove("open");
+};
+
+// Desktop Shortcuts
+window.addEventListener("keydown", (e) => {
+  if (document.querySelector(".modal-bg.open")) return;
+  if (["INPUT","TEXTAREA","SELECT"].includes(e.target.tagName)) return;
+  if (studyMode === "terms" || studyMode === "essay") return;
+  const q = QUESTIONS.find(x => x.id === focusQId);
+  if (!q) return;
+  const r = getRound();
+  const k = e.key.toUpperCase();
+  if (["A","B","C","D","E"].includes(k) && q.options[k]) {
+    if (e.shiftKey) {
+      if (!r.results[q.id]) {
+        const s = new Set(r.elims[q.id] || []);
+        if (s.has(k)) s.delete(k); else s.add(k);
+        r.elims[q.id] = Array.from(s);
+        touchState(); renderAll();
+      }
+    } else if (!r.results[q.id] && studyMode !== "review") {
+      r.drafts[q.id] = r.drafts[q.id] || [];
+      if (q.type === "A") r.drafts[q.id] = [k];
+      else {
+        const s = new Set(r.drafts[q.id]);
+        if (s.has(k)) s.delete(k); else s.add(k);
+        r.drafts[q.id] = Array.from(s).sort();
+      }
+      touchState(); renderAll();
+    }
+  } else if (k === "F") {
+    const idx = state.stars.indexOf(q.id);
+    if (idx >= 0) state.stars.splice(idx, 1); else state.stars.push(q.id);
+    touchState(); renderAll();
+  } else if (e.key === "Enter") {
+    if (!r.results[q.id] && (r.drafts[q.id] || []).length) submitQuestion(q.id);
+    else if (viewMode === "single") document.getElementById("btnNext").click();
+  } else if (e.key === "ArrowLeft") {
+    const list = getVisibleQuestions();
+    const idx = list.findIndex(x => x.id === focusQId);
+    if (idx > 0) { focusQId = list[idx-1].id; renderAll(); }
+  } else if (e.key === "ArrowRight") {
+    const list = getVisibleQuestions();
+    const idx = list.findIndex(x => x.id === focusQId);
+    if (idx < list.length - 1) { focusQId = list[idx+1].id; renderAll(); }
+  }
+});
+
+// =========================================================================
+// 6. 首屏立即同步渲染 + 后台非阻塞启动云端同步
+// =========================================================================
+renderAll();
+setTimeout(initFirebaseBackground, 50);
+</script>
+</body>
+</html>
