@@ -1,0 +1,6681 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="分细二-8章-常用分子操作技术">
+<title>分细二-8章-常用分子操作技术</title>
+<style>
+:root {
+  --bg: #f3f5f9;
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+  --surface-3: #eef2f7;
+  --border: #dfe5ee;
+  --text: #16202e;
+  --muted: #64748b;
+  --primary: #2563eb;
+  --primary-h: #1d4ed8;
+  --primary-soft: #eff6ff;
+  --ok: #15803d;
+  --ok-bg: #dcfce7;
+  --ok-bd: #86efac;
+  --miss: #b45309;
+  --miss-bg: #fef3c7;
+  --miss-bd: #fcd34d;
+  --err: #b91c1c;
+  --err-bg: #fee2e2;
+  --err-bd: #fca5a5;
+  --star: #ca8a04;
+  --star-bg: #fef9c3;
+  --info: #1d4ed8;
+  --info-bg: #dbeafe;
+  --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+  --r: 12px;
+  --rs: 8px;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+}
+[data-theme="dark"] {
+  --bg: #0f141c;
+  --surface: #171f2b;
+  --surface-2: #1c2635;
+  --surface-3: #222e40;
+  --border: #2c3a4f;
+  --text: #e6ecf5;
+  --muted: #93a4bc;
+  --primary: #3b82f6;
+  --primary-h: #60a5fa;
+  --primary-soft: #172a4a;
+  --ok: #4ade80;
+  --ok-bg: #112e1d;
+  --ok-bd: #1f5c37;
+  --miss: #fbbf24;
+  --miss-bg: #31250c;
+  --miss-bd: #6b4e16;
+  --err: #f87171;
+  --err-bg: #36171a;
+  --err-bd: #70292f;
+  --star: #facc15;
+  --star-bg: #332a0c;
+  --info: #60a5fa;
+  --info-bg: #162b4d;
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  font-size: 14px;
+  padding-bottom: calc(36px + env(safe-area-inset-bottom));
+}
+.topbar {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding-top: env(safe-area-inset-top);
+}
+.topbar-in {
+  max-width: 1020px; margin: 0 auto;
+  padding: 8px 14px 6px;
+}
+.top-row1 {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+}
+.brand-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+.title { font-size: 15px; font-weight: 700; white-space: nowrap; }
+.sync-pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 11px; color: var(--muted);
+  background: var(--surface-3); border: 1px solid var(--border);
+  padding: 2px 9px; border-radius: 999px; cursor: pointer;
+  white-space: nowrap;
+}
+.sync-pill.ok { color: var(--ok); border-color: var(--ok-bd); background: var(--ok-bg); }
+.sync-pill.err { color: var(--err); border-color: var(--err-bd); background: var(--err-bg); }
+.sync-pill.syncing { color: var(--miss); border-color: var(--miss-bd); background: var(--miss-bg); }
+.top-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.prog-track {
+  height: 4px; background: var(--surface-3); border-radius: 99px;
+  overflow: hidden; margin: 7px 0 6px;
+}
+.prog-fill {
+  height: 100%; background: var(--primary); width: 0%; transition: width .2s;
+}
+.top-row2 {
+  display: flex; flex-direction: column; align-items: stretch; gap: 6px;
+}
+.top-subrow {
+  display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
+}
+.seg { display: contents; }
+.top-row2 .btn { padding: 4px 8px; font-size: 12px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  padding: 5px 10px; border-radius: var(--rs);
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--text); font-size: 12px; font-weight: 600;
+  cursor: pointer; font-family: inherit; white-space: nowrap;
+  transition: background .12s, border-color .12s;
+}
+.btn:hover:not(:disabled) { background: var(--surface-3); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn-p { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn-p:hover:not(:disabled) { background: var(--primary-h); }
+.btn-d { color: var(--err); border-color: var(--err-bd); background: var(--err-bg); }
+.btn-active { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn-icon { padding: 5px 7px; }
+.container { max-width: 1020px; margin: 0 auto; padding: 14px; display: flex; flex-direction: column; gap: 14px; }
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); box-shadow: var(--shadow); padding: 16px;
+}
+.q-card { padding: 16px; }
+.q-head {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 8px; margin-bottom: 8px; flex-wrap: wrap;
+}
+.badges { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.badge {
+  font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+  background: var(--surface-3); color: var(--muted); border: 1px solid var(--border);
+}
+.b-a { background: var(--info-bg); color: var(--info); border-color: transparent; }
+.b-b { background: #e0f2fe; color: #0369a1; border-color: transparent; }
+[data-theme="dark"] .b-b { background: #0c2d48; color: #38bdf8; }
+.b-tf { background: #fef3c7; color: #b45309; border-color: transparent; }
+[data-theme="dark"] .b-tf { background: #451a03; color: #fbbf24; }
+.blank-ans { color: var(--primary); font-weight: 700; padding: 0 3px; border-bottom: 1.5px solid var(--primary); }
+.blank-ans.masked { background: var(--primary-soft); color: transparent; border-radius: 4px; user-select: none; }
+.study-head-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.b-x { background: #ede9fe; color: #6d28d9; border-color: transparent; }
+[data-theme="dark"] .b-x { background: #2e1d52; color: #c4b5fd; }
+.b-ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+.b-miss { background: var(--miss-bg); color: var(--miss); border-color: var(--miss-bd); }
+.b-err { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); }
+.b-star { background: var(--star-bg); color: var(--star); border-color: var(--miss-bd); }
+.b-topic { font-weight: 500; cursor: pointer; }
+.b-topic:hover { border-color: var(--primary); color: var(--primary); }
+.q-stem { font-size: 16px; font-weight: 600; margin: 4px 0 12px; line-height: 1.5; }
+.opts { display: flex; flex-direction: column; gap: 8px; }
+.opt-row { display: flex; align-items: stretch; gap: 6px; }
+.opt-btn {
+  flex: 1; text-align: left; display: flex; align-items: flex-start; gap: 10px;
+  padding: 10px 12px; border-radius: var(--rs);
+  border: 1.5px solid var(--border); background: var(--surface);
+  color: var(--text); font-size: 14px; line-height: 1.45;
+  cursor: pointer; font-family: inherit;
+}
+.opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--surface-2); }
+.opt-btn.sel { border-color: var(--primary); background: var(--primary-soft); }
+.opt-btn.elim .opt-txt { text-decoration: line-through; opacity: .45; }
+.opt-btn.c-ok { border-color: var(--ok-bd); background: var(--ok-bg); }
+.opt-btn.c-err { border-color: var(--err-bd); background: var(--err-bg); }
+.opt-btn.c-miss { border-color: var(--miss-bd); background: var(--miss-bg); border-style: dashed; }
+.opt-k {
+  width: 24px; height: 24px; border-radius: 6px; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700;
+  background: var(--surface-3); border: 1px solid var(--border); color: var(--text);
+}
+.opt-btn.sel .opt-k { background: var(--primary); color: #fff; border-color: var(--primary); }
+.opt-btn.c-ok .opt-k { background: var(--ok); color: #fff; border-color: var(--ok); }
+.opt-btn.c-err .opt-k { background: var(--err); color: #fff; border-color: var(--err); }
+.opt-btn.c-miss .opt-k { background: var(--miss); color: #fff; border-color: var(--miss); }
+.elim-btn {
+  width: 34px; border-radius: var(--rs); border: 1px solid var(--border);
+  background: var(--surface-2); color: var(--muted); cursor: pointer;
+  font-size: 12px; font-weight: 700; flex-shrink: 0;
+}
+.elim-btn.on { background: var(--surface-3); color: var(--text); border-color: var(--muted); }
+.q-foot {
+  margin-top: 12px; display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; flex-wrap: wrap;
+}
+.exp-wrap {
+  margin-top: 14px; border-top: 1px dashed var(--border); padding-top: 12px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.exp-summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  padding: 8px 12px; border-radius: var(--rs); font-size: 13px; font-weight: 600;
+  background: var(--surface-2); border: 1px solid var(--border);
+}
+.exp-summary.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+.exp-summary.miss { background: var(--miss-bg); color: var(--miss); border-color: var(--miss-bd); }
+.exp-summary.err { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); }
+.note-box {
+  font-size: 12px; padding: 8px 10px; border-radius: var(--rs);
+  background: var(--miss-bg); color: var(--miss); border: 1px solid var(--miss-bd);
+}
+.tb-box {
+  font-size: 12px; padding: 8px 10px; border-radius: var(--rs);
+  background: var(--info-bg); color: var(--info); border: 1px solid var(--border);
+}
+.exp-list { display: flex; flex-direction: column; gap: 6px; }
+.exp-card {
+  padding: 9px 11px; border-radius: var(--rs);
+  border: 1px solid var(--border); background: var(--surface-2);
+  font-size: 13px; line-height: 1.5;
+}
+.exp-card.is-ok { border-left: 4px solid var(--ok); }
+.exp-card.is-err { border-left: 4px solid var(--err); }
+.exp-card.is-miss { border-left: 4px solid var(--miss); }
+.exp-card-head {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 3px; font-weight: 700;
+}
+.tag-mini {
+  font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 99px;
+}
+.meta-editor {
+  margin-top: 8px; padding: 10px; border-radius: var(--rs);
+  background: var(--surface-2); border: 1px solid var(--border);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.err-tags { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.err-tag {
+  font-size: 11px; padding: 3px 8px; border-radius: 99px;
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--muted); cursor: pointer;
+}
+.err-tag.on { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); font-weight: 700; }
+textarea, input[type="text"], input[type="email"], input[type="password"], select {
+  font-family: inherit; font-size: 13px; color: var(--text);
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--rs); padding: 7px 10px;
+}
+textarea { width: 100%; resize: vertical; min-height: 54px; }
+.grid-nav {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 6px;
+}
+.cell {
+  height: 36px; border-radius: 7px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); font-size: 11px; font-weight: 700;
+  cursor: pointer; position: relative; display: flex; align-items: center; justify-content: center;
+}
+.cell.cur { outline: 2px solid var(--primary); outline-offset: 1px; }
+.cell.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-bd); }
+.cell.miss { background: var(--miss-bg); color: var(--miss); border-color: var(--miss-bd); }
+.cell.err { background: var(--err-bg); color: var(--err); border-color: var(--err-bd); }
+.cell.star::after {
+  content: "★"; position: absolute; top: -4px; right: 1px; font-size: 9px; color: var(--star);
+}
+.stats-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px;
+}
+.stat-box {
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: var(--rs); padding: 8px 10px; text-align: center;
+}
+.stat-v { font-size: 18px; font-weight: 700; }
+.stat-l { font-size: 11px; color: var(--muted); }
+.topic-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 6px 8px; border-radius: var(--rs); border: 1px solid var(--border);
+  background: var(--surface-2); font-size: 12px; cursor: pointer;
+}
+.topic-row:hover { border-color: var(--primary); }
+.round-chip {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px;
+  border-radius: var(--rs); border: 1px solid var(--border); background: var(--surface-2);
+  font-size: 12px; cursor: pointer;
+}
+.round-chip.active { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); font-weight: 700; }
+.single-nav {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 14px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r);
+}
+.study-item {
+  border: 1px solid var(--border); border-radius: var(--rs);
+  padding: 12px; background: var(--surface-2); margin-bottom: 8px;
+}
+.study-q { font-weight: 700; font-size: 14px; margin-bottom: 6px; }
+.study-a { font-size: 13px; white-space: pre-line; color: var(--text); }
+.modal-bg {
+  position: fixed; inset: 0; background: rgba(0, 0, 0, 0.5);
+  display: none; align-items: center; justify-content: center; padding: 14px; z-index: 100;
+}
+.modal-bg.open { display: flex; }
+.modal {
+  width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 18px; box-shadow: 0 20px 50px rgba(0,0,0,0.28);
+}
+.modal h3 { margin: 0 0 8px; font-size: 16px; }
+.modal-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+.hidden { display: none !important; }
+.muted { color: var(--muted); font-size: 12px; }
+.row-wrap { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+@media (max-width: 640px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .q-stem { font-size: 15px; }
+  .opt-btn { font-size: 13.5px; padding: 9px 10px; }
+  .card, .q-card { padding: 12px; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="top-row1">
+      <div class="brand-wrap">
+        <a class="btn" href="./index.html" style="text-decoration:none;padding:4px 9px;font-size:12px;" title="返回刷题总目录">← 目录</a>
+        <span class="title">分细二-8章-常用分子操作技术</span>
+        <span class="sync-pill" id="syncPill" title="点击重试同步或查看状态">📱 已暂存本地</span>
+        <span class="badge" id="roundBadge">第 1 轮 · 0/177</span>
+      </div>
+      <div class="top-actions">
+        <button class="btn btn-icon" id="btnTheme" title="切换浅色/深色模式" aria-label="切换主题">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <button class="btn" id="btnAuth">云端登录</button>
+      </div>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+    <div class="top-row2">
+      <div class="top-subrow">
+        <button class="btn" id="btnPanelStats" style="border-color:var(--primary);color:var(--primary);">题卡</button>
+        <div class="seg" id="modeSeg">
+          <button class="btn btn-active" data-mode="quiz">刷题</button>
+          <button class="btn" data-mode="review">背题复盘</button>
+          <button class="btn" data-mode="focus">错题与重点</button>
+          <button class="btn" data-mode="terms">名解(30)</button>
+          <button class="btn" data-mode="essay">问答(24)</button>
+        </div>
+      </div>
+      <div class="top-subrow">
+        <button class="btn btn-p" id="btnNewRound">+ 新一轮</button>
+        <button class="btn" id="btnSubmitAll">整卷交卷</button>
+        <button class="btn" id="btnViewToggle">切换单题专注</button>
+        <button class="btn" id="btnPanelBackup">备份/数据</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- Collapsible Filter Banner -->
+  <div class="card hidden" id="filterBanner" style="padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+    <span id="filterBannerText" style="font-size:13px;font-weight:600;"></span>
+    <button class="btn" id="btnClearFilter">清除筛选</button>
+  </div>
+
+  <!-- Stats & Navigation Grid Panel -->
+  <section class="card" id="statsPanel">
+    <div class="row-wrap" style="justify-content:space-between;margin-bottom:10px;">
+      <strong>轮次对比与历史快照</strong>
+      <button class="btn" id="btnCloseStats">收起</button>
+    </div>
+    <div class="row-wrap" id="roundsBar" style="margin-bottom:12px;"></div>
+    <div class="stats-grid">
+      <div class="stat-box"><div class="stat-v" id="stDone">0/177</div><div class="stat-l">本轮已交</div></div>
+      <div class="stat-box"><div class="stat-v" id="stAcc">-</div><div class="stat-l">本轮全对率</div></div>
+      <div class="stat-box"><div class="stat-v" id="stMiss" style="color:var(--miss);">0</div><div class="stat-l">漏选(X型)</div></div>
+      <div class="stat-box"><div class="stat-v" id="stErr" style="color:var(--err);">0</div><div class="stat-l">错选/多选</div></div>
+    </div>
+    <div style="margin-bottom:10px;">
+      <div class="row-wrap" style="justify-content:space-between;margin-bottom:6px;">
+        <strong style="font-size:13px;">题卡导航宫格（点击跳题）</strong>
+        <div class="row-wrap" id="gridFilter">
+          <button class="btn btn-active" data-gf="all">全部</button>
+          <button class="btn" data-gf="A">A型</button>
+          <button class="btn" data-gf="X">X型</button>
+          <button class="btn" data-gf="unanswered">未做</button>
+          <button class="btn" data-gf="wrong">错/漏</button>
+          <button class="btn" data-gf="star">重点</button>
+        </div>
+      </div>
+      <div class="grid-nav" id="gridNav"></div>
+    </div>
+    <div>
+      <strong style="font-size:13px;display:block;margin-bottom:6px;">考点薄弱分析（点击筛选该考点题目）</strong>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px;" id="topicStats"></div>
+    </div>
+  </section>
+
+  <!-- Quiz / Review Container -->
+  <div id="quizArea" style="display:flex;flex-direction:column;gap:12px;"></div>
+
+  <!-- Single View Footer Nav -->
+  <div class="single-nav hidden" id="singleNav">
+    <button class="btn" id="btnPrev">← 上一题</button>
+    <span class="muted" id="singlePos" style="font-weight:700;">1 / 177</span>
+    <button class="btn btn-p" id="btnNext">下一题 →</button>
+  </div>
+
+  <!-- Study Area (名词解释 & 问答题) -->
+  <section class="card hidden" id="studyArea"></section>
+
+  <div class="muted" style="text-align:center;padding:6px 0;">
+    快捷键：<code>A–E</code> 选择 · <code>Shift+A–E</code> 排除 · <code>Enter</code> 提交/下一题 · <code>←/→</code> 切题 · <code>F</code> 标为重点
+  </div>
+</main>
+
+<!-- Modal: Start New Round -->
+<div class="modal-bg" id="newRoundModal">
+  <div class="modal">
+    <h3>开启新一轮复习（保留全部历史记录）</h3>
+    <p class="muted">之前各轮的作答、正确率快照、错因与笔记都会完整保留。请选择本轮刷题范围：</p>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;" id="scopeOpts">
+      <label class="round-chip"><input type="radio" name="rscope" value="all" checked> 全卷重刷（177 题）</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="wrong"> 仅刷错题（历史错过或上一轮未全对）</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="x_miss_err"> 仅刷 X 型漏选或错选题</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="star"> 仅刷重点收藏题</label>
+      <label class="round-chip"><input type="radio" name="rscope" value="smart"> 智能复盘池（错题 + 重点 + 尚未连对2次）</label>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" data-close="newRoundModal">取消</button>
+      <button class="btn btn-p" id="btnConfirmNewRound">开始新轮次</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Backup / Data / Bulk Answer / Clear -->
+<div class="modal-bg" id="backupModal">
+  <div class="modal">
+    <h3>备份、标答校对与数据管理</h3>
+    <div style="display:flex;flex-direction:column;gap:12px;margin-top:10px;">
+      <div style="padding:10px;border:1px solid var(--border);border-radius:var(--rs);background:var(--surface-2);">
+        <strong style="font-size:13px;">进度备份（JSON）</strong>
+        <div class="row-wrap" style="margin-top:8px;">
+          <button class="btn" id="btnExportJson">导出 JSON 备份</button>
+          <label class="btn" style="margin:0;">导入 JSON 备份<input type="file" id="importJsonFile" accept=".json" class="hidden"></label>
+        </div>
+      </div>
+
+      <div style="padding:10px;border:1px solid var(--border);border-radius:var(--rs);background:var(--surface-2);">
+        <strong style="font-size:13px;">Markdown 复盘报告</strong>
+        <div class="row-wrap" style="margin-top:8px;">
+          <button class="btn btn-p" id="btnGenMd">一键复制复盘报告</button>
+        </div>
+        <textarea id="mdPreview" class="hidden" style="margin-top:8px;min-height:110px;" readonly></textarea>
+      </div>
+
+      <div style="padding:10px;border:1px solid var(--border);border-radius:var(--rs);background:var(--surface-2);">
+        <strong style="font-size:13px;">批量粘贴标答（校对书后答案）</strong>
+        <div class="muted" style="margin:4px 0;">格式示例：<code>A1:B A2:D X3:ABDE</code>（空格或换行分隔，留空不改）</div>
+        <textarea id="bulkAnsInput" placeholder="例如：&#10;A26:E&#10;X3:ABDE&#10;X18:ABCD"></textarea>
+        <div class="row-wrap" style="margin-top:6px;">
+          <button class="btn" id="btnApplyBulkAns">应用批量标答</button>
+          <button class="btn" id="btnResetAnsOverrides">恢复默认标答</button>
+          <span class="muted" id="bulkAnsMsg"></span>
+        </div>
+      </div>
+
+      <div style="padding:10px;border:1px solid var(--err-bd);border-radius:var(--rs);background:var(--err-bg);">
+        <strong style="font-size:13px;color:var(--err);">危险区域（彻底抹除，与「开启新一轮」不同）</strong>
+        <div class="muted" style="margin:4px 0 8px;">仅当你确定要删除全部轮次、错题、笔记与收藏时使用。</div>
+        <button class="btn btn-d" id="btnAskClear">清空作答记录</button>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" data-close="backupModal">关闭</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Double-Confirm Clear -->
+<div class="modal-bg" id="clearConfirmModal">
+  <div class="modal">
+    <h3 style="color:var(--err);">二次确认：清空全部作答记录</h3>
+    <p class="muted">此操作会永久清空本套题所有轮次的历史快照、作答、错因标签与个人笔记，无法撤销。如只是想重刷，请点取消并改用「+ 新一轮」。</p>
+    <div class="modal-foot">
+      <button class="btn" data-close="clearConfirmModal">取消</button>
+      <button class="btn btn-d" id="btnDoClear">确定彻底清空</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Manual Edit Answer for Single Question -->
+<div class="modal-bg" id="editAnsModal">
+  <div class="modal">
+    <h3 id="editAnsTitle">修改标答</h3>
+    <p class="muted">对照书后参考答案勾选本题正确选项，保存后将立即按新标答重新判分。</p>
+    <div class="row-wrap" id="editAnsChecks" style="margin:10px 0;"></div>
+    <div class="modal-foot">
+      <button class="btn" data-close="editAnsModal">取消</button>
+      <button class="btn btn-p" id="btnSaveSingleAns">保存标答</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Cloud Auth (Login / Register / Password Reset) -->
+<div class="modal-bg" id="authModal">
+  <div class="modal">
+    <h3 id="authTitle">云端同步账号</h3>
+    <p class="muted" id="authDesc">登录或免费注册邮箱账号，实现手机与电脑跨设备云端同步（每人进度完全独立、互不可见）。未登录也可离线完整使用。</p>
+    <div id="authErr" class="note-box hidden" style="margin-bottom:10px;background:var(--err-bg);color:var(--err);border-color:var(--err-bd);"></div>
+    <div id="authOk" class="note-box hidden" style="margin-bottom:10px;background:var(--ok-bg);color:var(--ok);border-color:var(--ok-bd);"></div>
+    <div id="authTabs" class="seg" style="margin-bottom:12px;">
+      <button type="button" class="btn btn-active" id="tabLogin">登录</button>
+      <button type="button" class="btn" id="tabSignup">注册新账号</button>
+    </div>
+    <form id="authForm">
+      <div style="margin-bottom:8px;">
+        <div class="muted" style="margin-bottom:3px;">邮箱</div>
+        <input type="email" id="authEmail" required style="width:100%;" placeholder="your@email.com" autocomplete="email">
+      </div>
+      <div style="margin-bottom:6px;">
+        <div class="muted" style="margin-bottom:3px;">密码</div>
+        <input type="password" id="authPass" required minlength="6" style="width:100%;" placeholder="至少 6 位" autocomplete="current-password">
+      </div>
+      <div id="authResetRow" style="text-align:right;margin-bottom:10px;">
+        <button type="button" id="btnResetPass" style="background:none;border:none;color:var(--pri);font-size:12px;cursor:pointer;padding:2px 0;">忘记密码？发送重置邮件</button>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" data-close="authModal">取消</button>
+        <button type="submit" class="btn btn-p" id="btnLoginSubmit">登录同步</button>
+      </div>
+    </form>
+    <div id="authSignedIn" class="hidden">
+      <div class="tb-box" style="margin-bottom:10px;">当前已登录：<strong id="authUserLabel"></strong></div>
+      <div class="modal-foot">
+        <button class="btn" data-close="authModal">关闭</button>
+        <button class="btn btn-d" id="btnLogout">退出登录</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// =========================================================================
+// 1. 独立题库区（QUESTIONS）— 方便后续核对、勘误或追加
+// =========================================================================
+const STORAGE_KEY = "quiz_molcell2_ch08_ax_v1";
+const APP_ID = "med-quiz-molcell2-ch08";
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyB-cPNJswjxIxMDrpO90zhWvgZi35LtHH0",
+  authDomain: "homework-1ed6a.firebaseapp.com",
+  projectId: "homework-1ed6a",
+  storageBucket: "homework-1ed6a.firebasestorage.app",
+  messagingSenderId: "30011273248",
+  appId: "1:30011273248:web:e80a38bb0e2bf5006fcc45",
+  measurementId: "G-1MVZ40WLJB"
+};
+
+const QUESTIONS = [
+  {
+    "id": "A1",
+    "type": "A",
+    "num": "1",
+    "q": "DNA变性的本质是哪种化学键的断裂",
+    "options": {
+      "A": "离子键",
+      "B": "氢键",
+      "C": "离子键（原书重复印刷）",
+      "D": "共价键",
+      "E": "3',5'-磷酸二酯键"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "DNA变性",
+      "核酸结构"
+    ],
+    "explanations": {
+      "A": "错误，DNA双链互补配对靠碱基间的氢键维持，不是离子键。",
+      "B": "正确。DNA就像一条拉链，两条链中间靠碱基A-T、G-C之间的「氢键」拉在一起；DNA变性就是加热或加碱把氢键拉开，双链变成两条单链，但每条链自身不断裂。",
+      "C": "错误（原书选项A与C重复印为离子键），DNA变性破坏的是氢键。",
+      "D": "错误，DNA变性不破坏共价键，核苷酸链骨架保持完整。",
+      "E": "错误，3',5'-磷酸二酯键是连接相邻核苷酸的共价骨架键，变性时不断裂（断裂叫DNA降解或水解）。"
+    }
+  },
+  {
+    "id": "A2",
+    "type": "A",
+    "num": "2",
+    "q": "一般影响核酸变性的温度可选在",
+    "options": {
+      "A": "60～70℃",
+      "B": "70～80℃",
+      "C": "80～90℃",
+      "D": "90～100℃",
+      "E": "50～60℃"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "DNA变性",
+      "PCR温度"
+    ],
+    "explanations": {
+      "A": "错误，60～70℃温度偏低，通常接近PCR退火或延伸温度，不足以使双链DNA彻底解链。",
+      "B": "错误，70～80℃常接近DNA的解链温度Tm或延伸温度（72℃），不能确保完全变性。",
+      "C": "错误，80～90℃对GC含量较高的DNA片段可能变性不完全。",
+      "D": "正确。实验室（包括PCR反应）常用90～100℃（如94～95℃）高温使双链DNA之间的氢键彻底断裂、解开为单链。",
+      "E": "错误，50～60℃是PCR中引物与模板结合的「退火」温度，不会引起变性。"
+    }
+  },
+  {
+    "id": "A3",
+    "type": "A",
+    "num": "3",
+    "q": "DNA印迹分析正确的操作步骤是",
+    "options": {
+      "A": "样品制备→电泳分离→变性→转膜→预杂交→杂交→检测",
+      "B": "样品制备→电泳分离→转膜→变性→预杂交→杂交→检测",
+      "C": "样品制备→电泳分离→变性→预杂交→杂交→转膜→检测",
+      "D": "样品制备→变性→电泳分离→转膜→预杂交→杂交→检测",
+      "E": "样品制备→变性→电泳分离→预杂交→转膜→杂交→检测"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "Southern印迹",
+      "分子杂交步骤"
+    ],
+    "explanations": {
+      "A": "正确。Southern印迹（DNA印迹）标准流程：先提取并酶切DNA（样品制备）→琼脂糖凝胶电泳按大小分开→碱处理变性成单链→转移固定到尼龙膜/硝酸纤维素膜上（转膜）→预杂交封闭非特异位点→加标记探针杂交→洗膜并显影检测。",
+      "B": "错误，DNA需先在凝胶中变性成单链后再转膜（单链才能与膜牢固结合并供探针杂交）。",
+      "C": "错误，杂交必须在转膜固定之后进行，不能在转膜之前杂交。",
+      "D": "错误，双链DNA应先按大小电泳分离，再在胶中碱变性，而不是先变性再电泳。",
+      "E": "错误，变性与转膜顺序均颠倒。"
+    }
+  },
+  {
+    "id": "A4",
+    "type": "A",
+    "num": "4",
+    "q": "在将固定于膜上的DNA片段与探针进行杂交之前，必须将膜上所有能与DNA结合的位点全部封闭，称为",
+    "options": {
+      "A": "杂交",
+      "B": "封阻或预杂交",
+      "C": "杂交前处理",
+      "D": "Northern印迹杂交",
+      "E": "固定"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "分子杂交",
+      "预杂交"
+    ],
+    "explanations": {
+      "A": "错误，杂交是指正式加入特异性标记探针与靶核酸配对结合的步骤。",
+      "B": "正确。膜上空余的位置如果不先堵上，后面加的探针就会乱粘在膜上造成背景黑糊糊一片；先用不含探针的封闭液（如鲑鱼精DNA）把空位占满，这步就叫「预杂交」（或封阻）。",
+      "C": "错误，「杂交前处理」不是规范专业术语。",
+      "D": "错误，Northern印迹是检测RNA的杂交技术名称，不是封闭步骤的名称。",
+      "E": "错误，固定是指将转到膜上的DNA通过烘烤或紫外交联牢牢粘在膜上的步骤。"
+    }
+  },
+  {
+    "id": "A5",
+    "type": "A",
+    "num": "5",
+    "q": "在Southern印迹杂交中用来标记核酸探针最常用的放射性同位素是",
+    "options": {
+      "A": "³²P",
+      "B": "³H",
+      "C": "³⁵S",
+      "D": "¹²⁵I",
+      "E": "¹⁵N"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "探针标记",
+      "Southern印迹"
+    ],
+    "explanations": {
+      "A": "正确。核酸骨架本身就富含磷酸基团，用放射性磷 ³²P 替换核苷酸上的磷原子非常方便，且 ³²P 发射高能β射线、灵敏度极高，是核酸探针最常用的放射性同位素。",
+      "B": "错误，³H（氚）能量极弱、放射自显影时间过长，较少用于常规Southern探针。",
+      "C": "错误，³⁵S 主要用于标记含硫氨基酸（蛋白质）或部分原位杂交/测序，不如 ³²P 常用。",
+      "D": "错误，¹²⁵I 主要用于标记蛋白质（酪氨酸残基），不用于常规核酸探针。",
+      "E": "错误，¹⁵N 是稳定重同位素，没有放射性。"
+    }
+  },
+  {
+    "id": "A6",
+    "type": "A",
+    "num": "6",
+    "q": "免疫印迹是指",
+    "options": {
+      "A": "Southern印迹",
+      "B": "Western印迹",
+      "C": "Northern印迹",
+      "D": "Eastern印迹",
+      "E": "ChIP"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "Western印迹",
+      "免疫印迹"
+    ],
+    "explanations": {
+      "A": "错误，Southern印迹是检测DNA的核酸杂交技术，不依赖抗体免疫反应。",
+      "B": "正确。Western印迹（蛋白质印迹）是把蛋白质转到膜上后，用特异性抗体（抗原-抗体免疫反应）去检测目的蛋白，因此又称为「免疫印迹」（immunoblot）。",
+      "C": "错误，Northern印迹是检测RNA的核酸杂交技术。",
+      "D": "错误，Eastern印迹用于检测蛋白质翻译后修饰，非常规免疫印迹简称。",
+      "E": "错误，ChIP是染色质免疫沉淀，用于研究体内蛋白质与DNA的结合。"
+    }
+  },
+  {
+    "id": "A7",
+    "type": "A",
+    "num": "7",
+    "q": "蛋白质印迹中基本原理是",
+    "options": {
+      "A": "DNA与蛋白质作用",
+      "B": "DNA与探针作用",
+      "C": "抗原-抗体作用",
+      "D": "RNA与探针作用",
+      "E": "DNA与RNA相互作用"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "Western印迹"
+    ],
+    "explanations": {
+      "A": "错误，DNA与蛋白质作用是EMSA或ChIP的原理。",
+      "B": "错误，DNA与核酸探针作用是Southern印迹的原理。",
+      "C": "正确。蛋白质印迹（Western blot）把待测蛋白当作「抗原」固定在膜上，再用特异性「抗体」去结合识别，靠抗原-抗体特异性结合来显色检测。",
+      "D": "错误，RNA与核酸探针作用是Northern印迹的原理。",
+      "E": "错误，DNA与RNA互补配对属于核酸分子杂交，不是蛋白质印迹的原理。"
+    }
+  },
+  {
+    "id": "A8",
+    "type": "A",
+    "num": "8",
+    "q": "DNA合成的原料是",
+    "options": {
+      "A": "dNMP",
+      "B": "dNDP",
+      "C": "dNTP",
+      "D": "NTP",
+      "E": "NMP"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "DNA复制",
+      "PCR成分"
+    ],
+    "explanations": {
+      "A": "错误，dNMP只有1个磷酸（一磷酸脱氧核苷），没有高能磷酸键提供合成能量。",
+      "B": "错误，dNDP是二磷酸脱氧核苷，不是DNA聚合酶的直接底物。",
+      "C": "正确。DNA的组成单位是「脱氧核糖核苷酸（d开头）」，且合成时需要三个磷酸（T=tri）水解提供能量，所以原料必须是4种脱氧核糖核苷三磷酸：dNTP（dATP、dTTP、dGTP、dCTP）。",
+      "D": "错误，NTP（核糖核苷三磷酸）是合成「RNA」的原料，不是DNA的原料。",
+      "E": "错误，NMP是一磷酸核糖核苷，既不是脱氧的也不带高能三磷酸键。"
+    }
+  },
+  {
+    "id": "A9",
+    "type": "A",
+    "num": "9",
+    "q": "合成cDNA需要的逆转录酶是",
+    "options": {
+      "A": "DNA指导的DNA聚合酶",
+      "B": "核酸酶",
+      "C": "RNA指导的RNA聚合酶",
+      "D": "DNA指导的RNA聚合酶",
+      "E": "RNA指导的DNA聚合酶"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "逆转录酶",
+      "RT-PCR",
+      "cDNA"
+    ],
+    "explanations": {
+      "A": "错误，DNA指导的DNA聚合酶是以DNA为模板合成DNA（正常DNA复制）。",
+      "B": "错误，核酸酶是负责切开/降解核酸的酶，不是合成酶。",
+      "C": "错误，RNA指导的RNA聚合酶用于RNA病毒的RNA复制，不合成DNA。",
+      "D": "错误，DNA指导的RNA聚合酶是正常「转录」（DNA→RNA）所用的酶。",
+      "E": "正确。cDNA（互补DNA）是以mRNA为模板逆向合成的DNA，所以逆转录酶的本质是「以RNA为指导（模板）的DNA聚合酶」。"
+    }
+  },
+  {
+    "id": "A10",
+    "type": "A",
+    "num": "10",
+    "q": "关于PCR技术的叙述，错误的是",
+    "options": {
+      "A": "以DNA复制为基础建立起来的技术",
+      "B": "利用PCR技术可完全无误地扩增基因",
+      "C": "反应体系需模板、一对引物、dNTP、Taq酶和缓冲液",
+      "D": "以变性-退火-延伸为基本反应步骤",
+      "E": "PCR过程中也会和复制一样出现碱基错配"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "PCR原理",
+      "Taq酶"
+    ],
+    "explanations": {
+      "A": "错误（叙述正确），PCR相当于把细胞内的DNA半保留复制搬到了试管里自动循环。",
+      "B": "正确（本题选错误）。常规PCR使用的Taq DNA聚合酶缺乏3'→5'外切酶校对活性，扩增过程中不可避免会出现少量碱基错配，不可能「完全无误」。",
+      "C": "错误（叙述正确），这五样正是常规PCR反应体系的标准成分。",
+      "D": "错误（叙述正确），PCR每一轮循环都由高温变性、低温退火、中温延伸三步组成。",
+      "E": "错误（叙述正确），由于Taq酶缺乏校对功能，PCR过程确实会产生碱基错配。"
+    }
+  },
+  {
+    "id": "A11",
+    "type": "A",
+    "num": "11",
+    "q": "PCR反应中，决定产物特异性扩增的最关键因素是",
+    "options": {
+      "A": "酶",
+      "B": "Mg²⁺",
+      "C": "模板",
+      "D": "引物",
+      "E": "缓冲液"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "PCR引物",
+      "PCR特异性"
+    ],
+    "explanations": {
+      "A": "错误，Taq酶只管沿着引物往后延伸，本身不挑序列。",
+      "B": "错误，Mg²⁺是Taq酶的必需辅助因子，虽会影响退火严谨度，但不是决定扩增哪一段序列的核心。",
+      "C": "错误，模板里可能包含整个基因组上万个基因，决定只放大其中哪一小段的是引物。",
+      "D": "正确。上下游一对引物（约18～22nt）与目标DNA两端精准碱基互补，像两个定位夹子框定出要扩增的特定片段，因此引物是决定PCR特异性的最关键因素。",
+      "E": "错误，缓冲液只负责维持合适的pH和离子环境。"
+    }
+  },
+  {
+    "id": "A12",
+    "type": "A",
+    "num": "12",
+    "q": "下列选项中，属于PCR技术的主要用途的是",
+    "options": {
+      "A": "目的基因的克隆",
+      "B": "基因突变",
+      "C": "DNA和RNA的微量分析",
+      "D": "DNA序列测定",
+      "E": "以上均正确"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "PCR应用"
+    ],
+    "explanations": {
+      "A": "片面，PCR可以大量扩增目的基因片段用于克隆。",
+      "B": "片面，通过设计带突变碱基的引物，PCR可用于定点诱变。",
+      "C": "片面，PCR（及RT-PCR）灵敏度极高，可用于微量DNA/RNA检测（如病毒核酸检测）。",
+      "D": "片面，现代Sanger测序和二代测序都依赖PCR扩增。",
+      "E": "正确。A、B、C、D全部是PCR技术在分子生物学和临床中的核心用途。"
+    }
+  },
+  {
+    "id": "A13",
+    "type": "A",
+    "num": "13",
+    "q": "以5'-AGTCCGTAAT……GCTAATCGATGCA-3'为基准，设计的引物可能是",
+    "options": {
+      "A": "AGTCCGTAAT和GCTAATCGATGCA一对引物",
+      "B": "TCAGGCATTA和CGATTAGCTACGT一对引物",
+      "C": "AGTCCGTAAT和CGATTAGCTACGT一对引物",
+      "D": "TCAGGCATTA和GCTAATCGATGCA一对引物",
+      "E": "AGTCCGTAAT和TGCATCGATTAGC一对引物"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "PCR引物设计",
+      "反向互补"
+    ],
+    "explanations": {
+      "A": "错误，下游引物不能与正链末端同向相同，必须取其「反向互补」序列。",
+      "B": "错误，上游引物应与正链5'端序列相同（结合在负链上），且下游引物方向写反了。",
+      "C": "错误，CGATTAGCTACGT 只是 GCTAATCGATGCA 的互补链（3'→5'方向），没有反过来写成 5'→3'！引物书写默认均为 5'→3'。",
+      "D": "错误，上下游引物均设计错误。",
+      "E": "正确！手把手教你算：①上游引物直接照抄正链5'端：5'-AGTCCGTAAT-3'；②下游引物要与正链3'端（5'-GCTAATCGATGCA-3'）反向互补：先逐个互补得 3'-CGATTAGCTACGT-5'，再倒过来从5'往3'读，就是 5'-TGCATCGATTAGC-3'！"
+    }
+  },
+  {
+    "id": "A14",
+    "type": "A",
+    "num": "14",
+    "q": "下列关于DNA测序的叙述中，正确的是",
+    "options": {
+      "A": "Sanger法测的是双链DNA，化学测序法测的单链",
+      "B": "Sanger法测的是单链DNA，化学测序法测的双链",
+      "C": "二者测的都是单链DNA",
+      "D": "二者测的都是双链DNA",
+      "E": "二者都不需要进行标记"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "DNA测序",
+      "Sanger测序",
+      "化学测序法"
+    ],
+    "explanations": {
+      "A": "错误，Sanger法和化学测序法测序时的模板/待测对象本质都是单链DNA。",
+      "B": "错误，化学测序法（Maxam-Gilbert法）也是先标记单链DNA再化学切割。",
+      "C": "正确。无论Sanger双脱氧链终止法还是Maxam-Gilbert化学裂解法，最终电泳读取序列的都是单链DNA片段（即使起始样品是双链，也必须变性成单链才能测序）。",
+      "D": "错误，双链无法直接作为Sanger延伸模板或化学测序的单链片段电泳读取。",
+      "E": "错误，两种经典测序法都需要对引物、ddNTP或DNA末端进行放射性或荧光标记以便检测。"
+    }
+  },
+  {
+    "id": "A15",
+    "type": "A",
+    "num": "15",
+    "q": "Sanger法测序时4个反应体系中加入的相同组分有",
+    "options": {
+      "A": "模板、引物、酶、dNTP",
+      "B": "模板、引物、酶、dNDP",
+      "C": "模板、引物、酶、ddNTP",
+      "D": "引物、酶、ddNTP、dNTP",
+      "E": "模板、引物、酶、ddNTP、dNTP"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "Sanger测序"
+    ],
+    "explanations": {
+      "A": "正确。经典Sanger测序分4管进行，4管里「相同」的组分是：单链模板DNA、引物、DNA聚合酶、以及全部4种正常的dNTP；唯一「不同」的是每管只加入4种双脱氧终止剂（ddATP、ddTTP、ddGTP、ddCTP）中的某一种。",
+      "B": "错误，DNA合成原料是dNTP（三磷酸），不是dNDP。",
+      "C": "错误，ddNTP在4个反应管中各不相同（分别加ddA、ddT、ddG、ddC），不是相同组分。",
+      "D": "错误，缺少模板，且ddNTP在4管中不同。",
+      "E": "错误，4个反应管加入的ddNTP种类不同，不属于相同组分。"
+    }
+  },
+  {
+    "id": "A16",
+    "type": "A",
+    "num": "16",
+    "q": "Sanger法测序时各个反应中加入的ddNTP:dNTP一般为",
+    "options": {
+      "A": "1:100",
+      "B": "1:5",
+      "C": "1:50",
+      "D": "1:10",
+      "E": "1:1"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "Sanger测序"
+    ],
+    "explanations": {
+      "A": "错误，1:100时ddNTP过少，长片段太多而短片段信号太弱。",
+      "B": "错误，1:5时ddNTP偏多，合成容易过早终止，测不到较长序列。",
+      "C": "错误，教材标准比例为1:10。",
+      "D": "正确。ddNTP因为缺少3'-OH，一旦掺入链就立刻终止；因此ddNTP必须远少于正常dNTP（经典比例约1:10），这样才能在每个对应碱基位置随机终止，得到相差1个碱基的完整梯度片段。",
+      "E": "错误，1:1时ddNTP过多，合成几乎一开始就会终止。"
+    }
+  },
+  {
+    "id": "A17",
+    "type": "A",
+    "num": "17",
+    "q": "有关马克萨姆-吉尔伯特法（Maxam-Gilbert DNA sequencing，又称DNA化学测序法、化学降解法）的叙述，错误的是",
+    "options": {
+      "A": "DMS在中性pH环境中，主要作用于G",
+      "B": "甲酸具有脱嘌呤作用",
+      "C": "肼在酸性条件下，作用于嘧啶",
+      "D": "肼在碱性条件下，加入高浓度的盐，主要作用于胞嘧啶"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "化学测序法",
+      "Maxam-Gilbert法"
+    ],
+    "explanations": {
+      "A": "错误（叙述正确），硫酸二甲酯（DMS）在中性条件下优先甲基化鸟嘌呤（G），用于G特异性裂解。",
+      "B": "错误（叙述正确），甲酸（酸性条件）使嘌呤（A和G）质子化脱落，实现A+G裂解。",
+      "C": "正确（本题选错误）。肼（hydrazine）本身呈碱性，是在「碱性」条件下作用于嘧啶（C+T），而不是在酸性条件下。",
+      "D": "错误（叙述正确），肼在碱性条件下加入高浓度盐（NaCl）可抑制T的反应，从而特异性作用于胞嘧啶（C）。"
+    }
+  },
+  {
+    "id": "A18",
+    "type": "A",
+    "num": "18",
+    "q": "Sanger法和Maxam-Gilbert化学裂解法DNA测序法中，都必须依赖于哪种电泳方式",
+    "options": {
+      "A": "琼脂糖凝胶电泳",
+      "B": "双向电泳",
+      "C": "醋酸纤维素薄膜电泳",
+      "D": "变性聚丙烯酰胺凝胶电泳",
+      "E": "非变性聚丙烯酰胺凝胶电泳"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "DNA测序",
+      "聚丙烯酰胺凝胶电泳"
+    ],
+    "explanations": {
+      "A": "错误，琼脂糖凝胶孔径大、分辨率低，无法分辨仅相差1个核苷酸的DNA片段。",
+      "B": "错误，双向电泳（2-DE）用于分离复杂蛋白质混合物（按等电点和分子量）。",
+      "C": "错误，醋酸纤维素薄膜电泳常用于血清蛋白粗分离，分辨率远不够测序。",
+      "D": "正确。测序需要把仅差「1个碱基」的单链DNA精准分开，必须使用高分辨率且含尿素等变性剂的「变性聚丙烯酰胺凝胶电泳」（防止单链自身折叠影响跑胶速度）。",
+      "E": "错误，非变性胶无法打开单链DNA的二级结构（发夹等），会导致条带位置错乱。"
+    }
+  },
+  {
+    "id": "A19",
+    "type": "A",
+    "num": "19",
+    "q": "下列关于建立cDNA文库的叙述中，哪一项是错误的",
+    "options": {
+      "A": "从特定组织或细胞中提取RNA",
+      "B": "用逆转录酶合成mRNA对应的单链DNA",
+      "C": "以新合成的单链DNA为模板合成双链DNA",
+      "D": "新合成的双链DNA甲基化",
+      "E": "合成的cDNA还要插入合适的载体中"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "cDNA文库"
+    ],
+    "explanations": {
+      "A": "错误（叙述正确），构建cDNA文库第一步就是提取特定组织/细胞的mRNA。",
+      "B": "错误（叙述正确），用逆转录酶将mRNA逆转录成第一链cDNA。",
+      "C": "错误（叙述正确），降解mRNA后以第一链cDNA为模板合成第二链，形成双链cDNA。",
+      "D": "正确（本题选错误）。常规构建cDNA文库的基本流程是提取mRNA→逆转录合成双链cDNA→加上接头连接载体→转化宿主菌，并非必须将新合成的双链DNA甲基化。",
+      "E": "错误（叙述正确），双链cDNA必须连接到质粒或噬菌体载体中才能转入宿主菌扩增保存成文库。"
+    }
+  },
+  {
+    "id": "A20",
+    "type": "A",
+    "num": "20",
+    "q": "下列关于探针的叙述中，错误的是",
+    "options": {
+      "A": "定量PCR技术不需要探针",
+      "B": "用于核酸分子杂交",
+      "C": "用于Southern印迹或Northern印迹",
+      "D": "探针序列已知，故可通过对探针的检测而获取或判断待检核酸样品的相关信息",
+      "E": "探针的标记是为了方便后续的检测"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "探针",
+      "实时定量PCR"
+    ],
+    "explanations": {
+      "A": "正确（本题选错误）。实时定量PCR有两大类方法：SYBR Green染料法确实不用探针，但「TaqMan探针法、分子信标法、FRET法」都需要特异性荧光探针，所以不能笼统说定量PCR不需要探针。",
+      "B": "错误（叙述正确），探针就是核酸分子杂交中用来「钓」目标核酸的鱼饵。",
+      "C": "错误（叙述正确），Southern（测DNA）和Northern（测RNA）都必须用标记探针进行杂交显影。",
+      "D": "错误（叙述正确），探针是序列已知的标记单链，结合到哪条带就说明那里有互补序列。",
+      "E": "错误（叙述正确），给探针贴上同位素、荧光或生物素标签，就是为了杂交后能被仪器「看见」。"
+    }
+  },
+  {
+    "id": "A21",
+    "type": "A",
+    "num": "21",
+    "q": "下列关于RNAi的叙述，错误的是",
+    "options": {
+      "A": "RNAi技术具有特异性高和基因沉默效率高的显著优点",
+      "B": "RNAi引发的基因沉默主要发生于转录后水平",
+      "C": "RNAi也称为序列特异性转录后基因沉默",
+      "D": "RNAi仅在个别物种上出现，不是一种进化上保守的生物学现象",
+      "E": "RNAi技术在基因功能研究和基因治疗上具有重要应用"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "RNA干扰",
+      "RNAi"
+    ],
+    "explanations": {
+      "A": "错误（叙述正确），RNAi（RNA干扰）靠siRNA精准配对降解目标mRNA，特异性高且沉默效率高。",
+      "B": "错误（叙述正确），RNAi是直接把已经转录出来的mRNA切碎降解，所以发生在转录后水平。",
+      "C": "错误（叙述正确），「序列特异性转录后基因沉默」正是RNAi的学名定义。",
+      "D": "正确（本题选错误）。RNAi从线虫、果蝇、植物到人类等绝大多数真核生物中都普遍存在，是一种「在进化上高度保守」的生物学现象。",
+      "E": "错误（叙述正确），RNAi既能敲低基因研究功能，也已开发出多款siRNA核酸药物用于临床治疗。"
+    }
+  },
+  {
+    "id": "A22",
+    "type": "A",
+    "num": "22",
+    "q": "有关分子杂交与印迹技术的叙述中，错误的是",
+    "options": {
+      "A": "分子杂交技术和印迹技术是两个密切联系的技术，往往联合使用",
+      "B": "分子杂交一般是指核酸分子杂交",
+      "C": "Western印迹技术中一般不和分子杂交联用",
+      "D": "斑点杂交时，核酸样品同样需要酶切处理和电泳分离",
+      "E": "核酸和蛋白质大分子都可以使用印迹技术进行转印"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "分子杂交",
+      "斑点杂交",
+      "印迹技术"
+    ],
+    "explanations": {
+      "A": "错误（叙述正确），如Southern和Northern都是先印迹转膜、再核酸杂交。",
+      "B": "错误（叙述正确），分子杂交通常特指互补核酸单链间的配对杂交。",
+      "C": "错误（叙述正确），Western印迹检测蛋白质，联用的是抗原-抗体免疫反应而非核酸分子杂交。",
+      "D": "正确（本题选错误）。斑点杂交（Dot blot）最大的优点就是省事快捷——直接把变性核酸样品「点」在滤膜上杂交，「不需要」酶切和电泳分离（但也因此测不出片段大小）。",
+      "E": "错误（叙述正确），DNA（Southern）、RNA（Northern）、蛋白质（Western）都可以转印到膜上。"
+    }
+  },
+  {
+    "id": "A23",
+    "type": "A",
+    "num": "23",
+    "q": "下列哪种技术或方法不可能使用DNA聚合酶",
+    "options": {
+      "A": "RT-PCR",
+      "B": "Western印迹",
+      "C": "DNA测序",
+      "D": "实时定量PCR",
+      "E": "探针的标记与合成"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "DNA聚合酶",
+      "Western印迹"
+    ],
+    "explanations": {
+      "A": "错误，RT-PCR第二步以cDNA为模板做PCR扩增，必须使用耐热DNA聚合酶。",
+      "B": "正确。Western印迹从头到尾操作的对象都是「蛋白质」（SDS-PAGE电泳→转膜→一抗/二抗孵育→显色），完全不涉及DNA合成，因此不可能用到DNA聚合酶。",
+      "C": "错误，Sanger法和边合成边测序（NGS）都需要DNA聚合酶合成新链。",
+      "D": "错误，实时定量PCR的核心扩增步骤依赖Taq DNA聚合酶。",
+      "E": "错误，随机引物法、切口平移法（Klenow酶）和PCR法标记探针都需要DNA聚合酶。"
+    }
+  },
+  {
+    "id": "A24",
+    "type": "A",
+    "num": "24",
+    "q": "基因芯片是建立在哪种技术基础之上的",
+    "options": {
+      "A": "核酸分子杂交",
+      "B": "酵母双杂交",
+      "C": "免疫印迹",
+      "D": "EMSA",
+      "E": "定量PCR"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "基因芯片",
+      "核酸分子杂交"
+    ],
+    "explanations": {
+      "A": "正确。基因芯片（DNA微阵列）本质上就是「高通量、微型化的核酸分子杂交」：把成千上万条已知探针整齐排在一小片玻璃/硅片上，一次性与荧光标记的待测样品杂交。",
+      "B": "错误，酵母双杂交用于研究蛋白质-蛋白质相互作用。",
+      "C": "错误，免疫印迹（Western blot）是抗原-抗体反应检测蛋白质。",
+      "D": "错误，EMSA用于体外研究蛋白质与核酸结合。",
+      "E": "错误，定量PCR是荧光监测的核酸扩增技术，不是基因芯片的原理基础。"
+    }
+  },
+  {
+    "id": "A25",
+    "type": "A",
+    "num": "25",
+    "q": "基因芯片是将哪种成分以何种方式固定于单位面积的支持物上",
+    "options": {
+      "A": "许多特定的多肽片段有规律地紧密排列",
+      "B": "许多特定的探针有规律地紧密排列",
+      "C": "许多特定的DNA片段有规律地紧密排列",
+      "D": "许多特定的DNA片段随机地紧密排列",
+      "E": "许多特定的蛋白质有规律地紧密排列"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "基因芯片"
+    ],
+    "explanations": {
+      "A": "错误，固定多肽的是多肽芯片，不是基因芯片。",
+      "B": "错误，探针概念较宽泛（包括抗体探针等），教材对基因芯片（DNA微阵列）的精准定义是固定许多特定的DNA片段（寡核苷酸或cDNA）。",
+      "C": "正确。基因芯片（DNA芯片）就是将成千上万个特定的DNA片段（寡核苷酸/cDNA）按固定坐标「有规律地」高密度紧密排列在玻片或硅片上，这样扫描仪才能根据坐标知道哪个亮点对应哪个基因。",
+      "D": "错误，如果随机排列，扫描出荧光亮点后根本不知道它是哪个基因。",
+      "E": "错误，固定蛋白质的是蛋白质芯片，不是基因芯片。"
+    }
+  },
+  {
+    "id": "A26",
+    "type": "A",
+    "num": "26",
+    "q": "下列不属于生物芯片范畴的是",
+    "options": {
+      "A": "DNA芯片",
+      "B": "半导体芯片",
+      "C": "蛋白质芯片",
+      "D": "组织芯片",
+      "E": "以上都不属于"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "生物芯片"
+    ],
+    "explanations": {
+      "A": "错误（属于），DNA芯片（基因芯片）是最经典的生物芯片。",
+      "B": "正确（本题选不属于）。半导体芯片是电子计算机用的集成电路芯片（硅晶体管电路），不属于检测生物大分子的「生物芯片」范畴。",
+      "C": "错误（属于），蛋白质芯片用于高通量检测蛋白质表达与互作。",
+      "D": "错误（属于），组织芯片将数十上百份病理组织微阵列排在一张载玻片上同时检测。",
+      "E": "错误，A、C、D均属于生物芯片。"
+    }
+  },
+  {
+    "id": "A27",
+    "type": "A",
+    "num": "27",
+    "q": "盐析法沉淀蛋白质的原理是",
+    "options": {
+      "A": "降低蛋白质溶液的介电常数",
+      "B": "中和表面电荷，破坏水化膜",
+      "C": "与蛋白质结合形成不溶性蛋白",
+      "D": "将蛋白质溶液pH调整到等电点",
+      "E": "破坏蛋白质高级结构，使其变性"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "蛋白质纯化",
+      "盐析"
+    ],
+    "explanations": {
+      "A": "错误，降低溶液介电常数是「有机溶剂（如乙醇、丙酮）沉淀蛋白」的原理。",
+      "B": "正确。蛋白质之所以能稳稳溶在水里，靠两层保护：表面同种电荷互相排斥 + 外围包着一层水化膜。加入大量中性盐（如硫酸铵）后，盐离子一方面中和表面电荷、另一方面抢走水分子破坏水化膜，蛋白质就乖乖沉淀下来，且不变性！",
+      "C": "错误，与蛋白质结合形成不溶性盐沉淀的是「重金属盐或生物碱试剂」，且会导致变性。",
+      "D": "错误，调pH到等电点属于「等电点沉淀法」，不是盐析原理。",
+      "E": "错误，盐析非常温和，不破坏蛋白质的空间高级结构，加水稀释后仍能重新溶解保持活性。"
+    }
+  },
+  {
+    "id": "A28",
+    "type": "A",
+    "num": "28",
+    "q": "以下哪一种蛋白质分离、纯化方法与其他的方法原理不同",
+    "options": {
+      "A": "透析",
+      "B": "盐析",
+      "C": "离心",
+      "D": "凝胶过滤",
+      "E": "超滤"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "蛋白质分离纯化原理"
+    ],
+    "explanations": {
+      "A": "错误，透析是根据分子大小（大分子出不去透析袋，小分子能透出）分离。",
+      "B": "正确。透析、离心、凝胶过滤、超滤都是利用蛋白质的「分子大小/分子量（或沉降系数）」差异进行分离；唯有「盐析」是利用不同蛋白质在高盐溶液中的「溶解度」不同（电荷与水化膜稳定性）来沉淀分离。",
+      "C": "错误，超速离心也是根据分子大小（质量/密度）差异分离。",
+      "D": "错误，凝胶过滤（分子筛层析）是根据分子大小分离。",
+      "E": "错误，超滤是通过特定孔径滤膜按分子大小分离。"
+    }
+  },
+  {
+    "id": "A29",
+    "type": "A",
+    "num": "29",
+    "q": "下列关于聚丙烯酰胺凝胶电泳的叙述，错误的是",
+    "options": {
+      "A": "通过蛋白质分子大小、所带电荷不同在电场中泳动而达到分离各种蛋白质的技术",
+      "B": "向聚丙烯酰胺凝胶电泳系统中加入SDS，可导致蛋白质分子间的电荷差异消失",
+      "C": "蛋白质在电场中泳动时还叠加了分子筛效应",
+      "D": "在电场作用下，蛋白质分子由正极向负极泳动",
+      "E": "电泳结束后，经染色可以看到不同的条带，代表不同种类的蛋白质分子"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "聚丙烯酰胺凝胶电泳",
+      "SDS-PAGE"
+    ],
+    "explanations": {
+      "A": "错误（叙述正确），天然PAGE同时受电荷、分子大小和形状影响。",
+      "B": "错误（叙述正确），SDS是阴离子去污剂，均匀包裹在蛋白质表面使所有蛋白带上成比例的大量负电荷，从而消除原本电荷差异，只按分子量大小分离。",
+      "C": "错误（叙述正确），聚丙烯酰胺交联成细密网孔，具有很强的分子筛效应，因此分辨率极高。",
+      "D": "正确（本题选错误）。在常规碱性缓冲液或SDS-PAGE中，蛋白质带「负电荷」，异性相吸，因此是从「负极向正极」泳动，而不是由正极向负极。",
+      "E": "错误（叙述正确），常用考马斯亮蓝或银染显色即可看到一条条清晰的蛋白条带。"
+    }
+  },
+  {
+    "id": "A30",
+    "type": "A",
+    "num": "30",
+    "q": "蛋白质在电场中的泳动方向取决于",
+    "options": {
+      "A": "蛋白质的分子量",
+      "B": "蛋白质分子所带的净电荷",
+      "C": "蛋白质的空间构象",
+      "D": "蛋白质所在溶液的浓度",
+      "E": "蛋白质所在溶液的温度"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "电泳原理"
+    ],
+    "explanations": {
+      "A": "错误，分子量影响的是泳动「速度」快慢，不决定往正极还是负极跑。",
+      "B": "正确。同性相斥、异性相吸：带正净电荷往负极跑，带负净电荷往正极跑，净电荷为零（等电点）则原地不动。所以泳动方向完全由所带净电荷的正负决定。",
+      "C": "错误，空间构象影响阻力（速度），不决定移动方向。",
+      "D": "错误，溶液浓度不影响蛋白质在电场中的移动方向。",
+      "E": "错误，温度影响扩散和黏度，不决定泳动方向。"
+    }
+  },
+  {
+    "id": "A31",
+    "type": "A",
+    "num": "31",
+    "q": "聚丙烯酰胺凝胶电泳分辨率比一般的电泳更高是因其具有",
+    "options": {
+      "A": "梯度浓缩效应",
+      "B": "分子筛效应",
+      "C": "电荷聚集效应",
+      "D": "黏度效应",
+      "E": "等电点效应"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "聚丙烯酰胺凝胶电泳",
+      "分子筛效应"
+    ],
+    "explanations": {
+      "A": "错误，不连续电泳虽有浓缩胶效应，但PAGE整体高分辨率最核心的机制是分子筛效应。",
+      "B": "正确。聚丙烯酰胺凝胶内部像立体渔网一样布满可调节大小的微小孔洞，电泳时小分子钻网快、大分子阻力大，叠加这种「分子筛效应」后分辨率远高于滤纸或醋酸纤维素薄膜电泳。",
+      "C": "错误，电荷聚集效应不是PAGE分辨率高的主要原因。",
+      "D": "错误，黏度不是提高分辨率的核心机制。",
+      "E": "错误，等电点效应属于等电聚焦电泳（IEF）的原理。"
+    }
+  },
+  {
+    "id": "A32",
+    "type": "A",
+    "num": "32",
+    "q": "在蛋白质分离纯化中，具有分子筛效应的层析方法是",
+    "options": {
+      "A": "吸附层析",
+      "B": "离子交换层析",
+      "C": "凝胶过滤层析",
+      "D": "亲和层析",
+      "E": "纸层析"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "凝胶过滤层析",
+      "分子筛层析"
+    ],
+    "explanations": {
+      "A": "错误，吸附层析依据物质在固定相表面吸附力强弱分离。",
+      "B": "错误，离子交换层析依据蛋白质所带电荷性质和多少分离。",
+      "C": "正确。凝胶过滤层析直接又叫「分子筛层析」或「尺寸排阻层析」，靠带微孔的凝胶珠把大分子挡在外面先流走、让小分子钻进孔里绕远路后流出。",
+      "D": "错误，亲和层析依据特定配体与目标蛋白之间的生物特异性结合（如抗原-抗体、His标签-镍柱）分离。",
+      "E": "错误，纸层析属于分配层析，依据在固定相和流动相中的分配系数不同分离。"
+    }
+  },
+  {
+    "id": "A33",
+    "type": "A",
+    "num": "33",
+    "q": "下列不是根据蛋白质分子量的不同来分离、纯化蛋白质的方法是",
+    "options": {
+      "A": "透析",
+      "B": "聚丙烯酰胺凝胶电泳",
+      "C": "离子交换层析",
+      "D": "凝胶过滤层析",
+      "E": "超滤"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "离子交换层析",
+      "蛋白质分离纯化"
+    ],
+    "explanations": {
+      "A": "错误（依据分子量），透析靠半透膜截留大分子蛋白、滤除小分子盐。",
+      "B": "错误（依据分子量），SDS-PAGE及PAGE的分子筛效应均按分子量分离。",
+      "C": "正确（本题选不是）。离子交换层析是利用蛋白质在特定pH下所带「电荷性质和电荷量」的差异（静电吸引）来分离的，与分子量大小无关。",
+      "D": "错误（依据分子量），凝胶过滤层析纯粹按分子大小/分子量分离。",
+      "E": "错误（依据分子量），超滤靠不同截留分子量的滤膜分离。"
+    }
+  },
+  {
+    "id": "A34",
+    "type": "A",
+    "num": "34",
+    "q": "用离子交换层析进行蛋白质纯化的原理，正确的是",
+    "options": {
+      "A": "离子交换层析利用了蛋白质具有两性解离的特性",
+      "B": "当溶液pH>pI时，蛋白质表面带有阳离子，可以通过阳离子交换层析得以分离",
+      "C": "阴离子交换层析其离子交换剂上带负电荷，能与蛋白质溶液中带有阳离子的蛋白质通过静电作用结合",
+      "D": "阳离子交换层析，其离子交换剂上带正电荷，用于分离携带正电荷的蛋白质样品",
+      "E": "阴离子交换层析，用含阴离子的溶液洗脱，含负电量大的蛋白质首先被洗脱下来"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "离子交换层析"
+    ],
+    "explanations": {
+      "A": "正确。蛋白质是两性电解质，在不同pH溶液中可解离带正电或带负电，离子交换层析正是利用这一特性通过静电吸附分离。",
+      "B": "错误，当pH > pI（溶液偏碱，H⁺少）时，蛋白质失去质子带「负电荷」（阴离子），应使用阴离子交换层析。",
+      "C": "错误，口诀记住「交换谁，柱子就带相反的电」：阴离子交换剂结合的是带负电的阴离子蛋白，所以交换剂本身带「正电荷」。",
+      "D": "错误，阳离子交换剂用来结合带正电的蛋白质，因此交换剂本身带「负电荷」。",
+      "E": "错误，带负电量越大的蛋白质被带正电的柱子吸得越死，应该「最后」才被高盐洗脱下来；带负电少的先洗脱。"
+    }
+  },
+  {
+    "id": "A35",
+    "type": "A",
+    "num": "35",
+    "q": "凝胶过滤法分离蛋白质时，从层析柱上先被洗脱下来的是",
+    "options": {
+      "A": "分子量小的",
+      "B": "分子量大的",
+      "C": "带电荷多的",
+      "D": "带电荷少的",
+      "E": "肽链短的"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "凝胶过滤层析"
+    ],
+    "explanations": {
+      "A": "错误，分子量小的蛋白质会钻进凝胶颗粒的微孔里「迷路绕远」，最后才出来。",
+      "B": "正确！很多同学容易凭直觉选错，记住这个比喻：凝胶珠像路边全是小巷子的街道，大胖子（分子量大的蛋白）钻不进小巷子，只能走大马路一路直达，所以「最先」流出层析柱！",
+      "C": "错误，凝胶过滤层析不依赖电荷分离。",
+      "D": "错误，凝胶过滤层析与电荷多少无关。",
+      "E": "错误，肽链短意味着分子量小，会进入微孔滞留，后被洗脱。"
+    }
+  },
+  {
+    "id": "A36",
+    "type": "A",
+    "num": "36",
+    "q": "主要根据所带电量不同分离蛋白质的方法是",
+    "options": {
+      "A": "盐析",
+      "B": "透析",
+      "C": "电泳",
+      "D": "离心",
+      "E": "超滤"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "电泳",
+      "蛋白质分离纯化"
+    ],
+    "explanations": {
+      "A": "错误，盐析主要依据蛋白质在高盐中的溶解度差异。",
+      "B": "错误，透析依据分子大小差异。",
+      "C": "正确。电泳是带电粒子在电场中向相反电极泳动，所带净电荷的种类和电量多少直接决定了泳动方向与泳动速度。",
+      "D": "错误，离心依据分子质量/密度（沉降系数）差异。",
+      "E": "错误，超滤依据分子大小差异。"
+    }
+  },
+  {
+    "id": "A37",
+    "type": "A",
+    "num": "37",
+    "q": "常用于测定多肽N端氨基酸的试剂是",
+    "options": {
+      "A": "溴化氰",
+      "B": "丹磺酰氯",
+      "C": "羟胺",
+      "D": "过甲酸",
+      "E": "尿素"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "蛋白质测序",
+      "N端测定"
+    ],
+    "explanations": {
+      "A": "错误，溴化氰（CNBr）用于特异性切割甲硫氨酸（Met）羧基端的肽键，不是测N端试剂。",
+      "B": "正确。丹磺酰氯（DNS-Cl，以及Sanger试剂FDNB、Edman试剂PITC）能特异性与多肽链游离的N端α-氨基结合产生荧光标记，水解后即可鉴定N端氨基酸。",
+      "C": "错误，羟胺用于切割Asn-Gly肽键，不用于常规N端鉴定。",
+      "D": "错误，过甲酸用于氧化断开蛋白质中的二硫键。",
+      "E": "错误，尿素是破坏氢键的变性剂，不能标记N端氨基酸。"
+    }
+  },
+  {
+    "id": "A38",
+    "type": "A",
+    "num": "38",
+    "q": "某蛋白质的等电点为7.5，在pH 6.0的条件下进行电泳，它的泳动方向是",
+    "options": {
+      "A": "原点不动",
+      "B": "向正极移动",
+      "C": "向负极移动",
+      "D": "向下移动",
+      "E": "无法预测"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "等电点",
+      "电泳方向"
+    ],
+    "explanations": {
+      "A": "错误，只有当溶液pH恰好等于等电点（pH=7.5）时才在原点不动。",
+      "B": "错误，只有当pH > pI（蛋白带负电）时才会向正极移动。",
+      "C": "正确！超好记口诀：「酸正碱负」——这里溶液pH 6.0 < pI 7.5（相对等电点偏酸，周围H⁺多，蛋白抢了H⁺带正电），异性相吸，带正电的蛋白质自然向「负极」移动！",
+      "D": "错误，电泳方向按电极正负极描述，不按上下描述。",
+      "E": "错误，已知pI和溶液pH即可准确判断净电荷正负及泳动方向。"
+    }
+  },
+  {
+    "id": "A39",
+    "type": "A",
+    "num": "39",
+    "q": "用凝胶过滤层析柱分离蛋白质时，下列哪项是正确的",
+    "options": {
+      "A": "分子体积最大的蛋白质最先洗脱下来",
+      "B": "分子体积最小的蛋白质最先洗脱下来",
+      "C": "不带电荷的蛋白质最先洗脱下来",
+      "D": "带电荷的蛋白质最先洗脱下来",
+      "E": "没有被吸附的蛋白质最先洗脱下来"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "凝胶过滤层析"
+    ],
+    "explanations": {
+      "A": "正确。凝胶过滤层析中，分子体积最大的蛋白质进不去凝胶珠微孔，只在颗粒间隙随流动相直线流出，因此最先被洗脱下来。",
+      "B": "错误，分子体积最小的蛋白质进出微孔路径最长，最后洗脱下来。",
+      "C": "错误，凝胶过滤不按电荷分离。",
+      "D": "错误，凝胶过滤与蛋白质是否带电荷无关。",
+      "E": "错误，凝胶过滤介质对蛋白质无吸附作用（靠吸附分离的是离子交换或亲和层析）。"
+    }
+  },
+  {
+    "id": "A40",
+    "type": "A",
+    "num": "40",
+    "q": "盐析法沉淀蛋白质的原理是",
+    "options": {
+      "A": "盐与蛋白质结合成不溶性盐蛋白",
+      "B": "降低蛋白质溶液的介电常数",
+      "C": "调节蛋白质溶液的等电点",
+      "D": "改变蛋白质分子大小",
+      "E": "中和电荷、破坏水化膜"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "盐析"
+    ],
+    "explanations": {
+      "A": "错误，中性盐不会与蛋白质形成不溶性共价/络合盐蛋白，这属于重金属盐变性沉淀。",
+      "B": "错误，降低介电常数是乙醇、丙酮等有机溶剂沉淀的原理。",
+      "C": "错误，调pH至等电点属于等电点沉淀法。",
+      "D": "错误，盐析不改变蛋白质分子的大小和共价结构。",
+      "E": "正确。高浓度中性盐（如硫酸铵）中和蛋白质表面电荷并夺去其水化膜，使蛋白质分子聚集沉淀析出（且不破坏空间构象）。"
+    }
+  },
+  {
+    "id": "A41",
+    "type": "A",
+    "num": "41",
+    "q": "下列哪种因素处理蛋白质后仍然可以保持蛋白质的天然活性",
+    "options": {
+      "A": "高温有机溶剂",
+      "B": "重金属盐",
+      "C": "加热振荡",
+      "D": "强酸强碱",
+      "E": "透析"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "蛋白质分离纯化",
+      "透析"
+    ],
+    "explanations": {
+      "A": "错误，高温有机溶剂会严重破坏蛋白质空间结构导致不可逆变性失活。",
+      "B": "错误，重金属盐（如Hg²⁺、Pb²⁺）与蛋白质结合使其变性沉淀失活。",
+      "C": "错误，加热和剧烈振荡都会破坏氢键与疏水作用导致蛋白变性。",
+      "D": "错误，强酸强碱破坏离子键和氢键，引起蛋白质不可逆变性。",
+      "E": "正确。透析是在温和低温缓冲液中利用半透膜除去小分子盐类，完全不破坏蛋白质的天然构象和生物活性。"
+    }
+  },
+  {
+    "id": "A42",
+    "type": "A",
+    "num": "42",
+    "q": "下列哪种因素处理蛋白质后仍然可以保持蛋白质的天然活性",
+    "options": {
+      "A": "高温有机溶剂",
+      "B": "重金属盐",
+      "C": "加热振荡",
+      "D": "强酸强碱",
+      "E": "亲和层析"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "蛋白质分离纯化",
+      "亲和层析"
+    ],
+    "explanations": {
+      "A": "错误，高温有机溶剂会导致蛋白质变性失活。",
+      "B": "错误，重金属盐会导致蛋白质变性失活。",
+      "C": "错误，加热振荡会导致蛋白质变性失活。",
+      "D": "错误，强酸强碱会导致蛋白质变性失活。",
+      "E": "正确。亲和层析利用蛋白质与特定配体的天然生物亲和力进行温和结合与洗脱，不仅纯化效率极高，还能很好地保持蛋白质的天然活性。"
+    }
+  },
+  {
+    "id": "A43",
+    "type": "A",
+    "num": "43",
+    "q": "不是主要用于研究蛋白质相互作用的方法是",
+    "options": {
+      "A": "酵母双杂交",
+      "B": "各种亲和分析",
+      "C": "EMSA",
+      "D": "免疫共沉淀",
+      "E": "荧光共振能量转换效应分析"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "蛋白质相互作用",
+      "EMSA"
+    ],
+    "explanations": {
+      "A": "错误（属于），酵母双杂交是研究细胞内蛋白质-蛋白质相互作用的经典方法。",
+      "B": "错误（属于），如GST pull-down等亲和沉淀用于研究蛋白质间直接相互作用。",
+      "C": "正确（本题选不是）。EMSA（电泳迁移率变动分析/凝胶阻滞实验）主要用于体外研究「蛋白质与核酸（DNA/RNA）」的相互作用，而不是蛋白质-蛋白质相互作用。",
+      "D": "错误（属于），免疫共沉淀（Co-IP）是检测细胞内生理性蛋白质-蛋白质相互作用的金标准之一。",
+      "E": "错误（属于），FRET（荧光共振能量转移）常用于活细胞内检测两个蛋白质是否近距离相互作用。"
+    }
+  },
+  {
+    "id": "A44",
+    "type": "A",
+    "num": "44",
+    "q": "不是主要用于研究DNA-蛋白质相互作用的技术是",
+    "options": {
+      "A": "EMSA",
+      "B": "ChIP技术",
+      "C": "染色质免疫共沉淀技术",
+      "D": "双向电泳",
+      "E": "酵母单杂交"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "DNA-蛋白质相互作用",
+      "双向电泳"
+    ],
+    "explanations": {
+      "A": "错误（属于），EMSA用于体外研究蛋白质与DNA/RNA的结合。",
+      "B": "错误（属于），ChIP用于体内研究蛋白质（如转录因子、组蛋白）与基因组DNA的结合。",
+      "C": "错误（属于），染色质免疫共沉淀技术就是ChIP的中文全称。",
+      "D": "正确（本题选不是）。双向电泳（2-DE）是按等电点和分子量分离复杂「蛋白质混合物」的蛋白质组学技术，不用于研究DNA-蛋白质相互作用。",
+      "E": "错误（属于），酵母单杂交用于筛选与特定DNA顺式元件结合的蛋白质（转录因子）。"
+    }
+  },
+  {
+    "id": "A45",
+    "type": "A",
+    "num": "45",
+    "q": "有关酵母双杂交技术的叙述中，正确的是",
+    "options": {
+      "A": "不能用于证明两种已知蛋白的相互作用",
+      "B": "将拟研究蛋白的编码基因与BD基因融合成为“诱饵”表达质粒",
+      "C": "将拟研究蛋白的编码基因与AD基因融合成为“诱饵”表达质粒",
+      "D": "只能用于筛选与“诱饵”蛋白有相互作用的未知蛋白",
+      "E": "酵母双杂交主要用于研究DNA与蛋白质之间的相互作用"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "酵母双杂交"
+    ],
+    "explanations": {
+      "A": "错误，酵母双杂交既能筛选未知互作蛋白，也能验证两种已知蛋白之间是否存在相互作用。",
+      "B": "正确。酵母双杂交把转录因子拆成BD（DNA结合域）和AD（转录激活域）两半：把已知的目标蛋白挂在BD上固定到DNA处当「诱饵」（bait），把待测蛋白挂在AD上当「猎物」（prey），俩蛋白碰上结合就能激活报告基因发光/长菌落。",
+      "C": "错误，与AD基因融合构建的是「猎物」（prey）质粒，不是诱饵质粒。",
+      "D": "错误，也可用于验证两个已知蛋白之间的相互作用。",
+      "E": "错误，酵母「单」杂交才研究DNA-蛋白质相互作用，酵母「双」杂交研究蛋白质-蛋白质相互作用。"
+    }
+  },
+  {
+    "id": "A46",
+    "type": "A",
+    "num": "46",
+    "q": "TALEN是",
+    "options": {
+      "A": "兆核酸酶",
+      "B": "锌指核酸酶",
+      "C": "转录激活蛋白样效应分子核酸酶",
+      "D": "成簇规律间隔短回文重复序列",
+      "E": "核酸酶"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "基因编辑",
+      "TALEN"
+    ],
+    "explanations": {
+      "A": "错误，兆核酸酶英文为Meganuclease。",
+      "B": "错误，锌指核酸酶缩写为ZFN。",
+      "C": "正确。TALEN = Transcription Activator-Like Effector Nuclease，中文即「转录激活蛋白样效应分子核酸酶」，是第二代人工基因编辑工具。",
+      "D": "错误，成簇规律间隔短回文重复序列是CRISPR的中文全称。",
+      "E": "错误，过于笼统，C项为准确全称。"
+    }
+  },
+  {
+    "id": "A47",
+    "type": "A",
+    "num": "47",
+    "q": "CRISPR是指",
+    "options": {
+      "A": "成簇规律间隔短回文重复序列",
+      "B": "转录激活蛋白样效应分子核酸酶",
+      "C": "转录激活蛋白样效应分子",
+      "D": "锌指核酸酶",
+      "E": "兆核酸酶"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "基因编辑",
+      "CRISPR"
+    ],
+    "explanations": {
+      "A": "正确。CRISPR = Clustered Regularly Interspaced Short Palindromic Repeats，直译就是「成簇规律间隔短回文重复序列」，原本是细菌记录病毒DNA的「通缉令档案库」。",
+      "B": "错误，这是TALEN的中文全称。",
+      "C": "错误，这是TALE的中文全称。",
+      "D": "错误，这是ZFN的中文全称。",
+      "E": "错误，兆核酸酶英文是Meganuclease。"
+    }
+  },
+  {
+    "id": "A48",
+    "type": "A",
+    "num": "48",
+    "q": "ZFN是指",
+    "options": {
+      "A": "成簇规律间隔短回文重复序列",
+      "B": "转录激活蛋白样效应分子核酸酶",
+      "C": "转录激活蛋白样效应分子",
+      "D": "锌指核酸酶",
+      "E": "兆核酸酶"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "基因编辑",
+      "ZFN"
+    ],
+    "explanations": {
+      "A": "错误，这是CRISPR。",
+      "B": "错误，这是TALEN。",
+      "C": "错误，这是TALE。",
+      "D": "正确。ZFN = Zinc Finger Nuclease，中文即「锌指核酸酶」，由识别DNA的锌指蛋白和切割DNA的FokI核酸酶拼接而成。",
+      "E": "错误，这是Meganuclease。"
+    }
+  },
+  {
+    "id": "A49",
+    "type": "A",
+    "num": "49",
+    "q": "含有锌指结构的是",
+    "options": {
+      "A": "兆核酸酶",
+      "B": "ZFN",
+      "C": "TALEN",
+      "D": "CRISPR",
+      "E": "Cas9"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "基因编辑",
+      "ZFN"
+    ],
+    "explanations": {
+      "A": "错误，兆核酸酶不含串联锌指结构。",
+      "B": "正确。ZFN（锌指核酸酶）的DNA结合结构域正是由多个「锌指模体」串联而成，每个锌指特异识别3个碱基（3 bp）。",
+      "C": "错误，TALEN靠TALE重复模块识别DNA（每个模块识别1个碱基），不含锌指。",
+      "D": "错误，CRISPR是一段DNA重复序列阵列，不是蛋白质。",
+      "E": "错误，Cas9靠sgRNA碱基配对定位，不含锌指DNA识别域。"
+    }
+  },
+  {
+    "id": "A50",
+    "type": "A",
+    "num": "50",
+    "q": "由RNA引导识别靶DNA序列的是哪种酶",
+    "options": {
+      "A": "兆核酸酶",
+      "B": "ZFN",
+      "C": "TALEN",
+      "D": "限制性内切酶",
+      "E": "Cas9"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "CRISPR/Cas9",
+      "基因编辑"
+    ],
+    "explanations": {
+      "A": "错误，兆核酸酶靠自身蛋白质结构直接识别靶DNA。",
+      "B": "错误，ZFN靠锌指蛋白质结构域识别靶DNA。",
+      "C": "错误，TALEN靠TALE蛋白质模块识别靶DNA。",
+      "D": "错误，经典限制性内切酶靠蛋白质本身识别固定4～8 bp回文序列。",
+      "E": "正确。Cas9是一把听从「RNA导航（sgRNA / crRNA）」指挥的分子剪刀：想剪哪个基因，只需换一段20 nt的引导RNA即可，非常方便！"
+    }
+  },
+  {
+    "id": "A51",
+    "type": "A",
+    "num": "51",
+    "q": "哪种技术是通过RNA引导来识别靶DNA序列",
+    "options": {
+      "A": "兆核酸酶",
+      "B": "ZFN",
+      "C": "TALEN",
+      "D": "CRISPR/Cas9",
+      "E": "RNAi"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "CRISPR/Cas9"
+    ],
+    "explanations": {
+      "A": "错误，兆核酸酶通过蛋白质识别DNA。",
+      "B": "错误，ZFN通过锌指蛋白识别DNA。",
+      "C": "错误，TALEN通过TALE蛋白识别DNA。",
+      "D": "正确。CRISPR/Cas9通过sgRNA与靶DNA互补配对实现精准定位，再由Cas9切断双链DNA。",
+      "E": "错误，RNAi虽然也用小RNA引导，但它的靶标是「mRNA」（转录后降解），不是基因组靶DNA。"
+    }
+  },
+  {
+    "id": "A52",
+    "type": "A",
+    "num": "52",
+    "q": "最为简便高效的基因组编辑技术是",
+    "options": {
+      "A": "兆核酸酶",
+      "B": "ZFN",
+      "C": "TALEN",
+      "D": "CRISPR/Cas9",
+      "E": "RNAi"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "CRISPR/Cas9",
+      "基因编辑"
+    ],
+    "explanations": {
+      "A": "错误，兆核酸酶改造蛋白质识别位点极其困难。",
+      "B": "错误，ZFN每换一个靶点都要重新设计和组装复杂蛋白质，费时费钱。",
+      "C": "错误，TALEN虽比ZFN容易，但仍需组装冗长的TALE蛋白模块。",
+      "D": "正确。CRISPR/Cas9只需要合成一小段20 nt的引导RNA就能切换靶点，设计简单、成本低、效率极高，是目前最简便高效的基因编辑技术（获2020年诺贝尔化学奖）。",
+      "E": "错误，RNAi只沉默mRNA，不改变基因组DNA序列，不属于基因组编辑技术。"
+    }
+  },
+  {
+    "id": "A53",
+    "type": "A",
+    "num": "53",
+    "q": "ZFN和TALEN技术主要使用的典型蛋白质结构域是",
+    "options": {
+      "A": "RNA结合结构域和DNA切割结构域",
+      "B": "RNA结合结构域和DNA切割结构域（原书重复印刷）",
+      "C": "DNA结合结构域和RNA切割结构域",
+      "D": "DNA结合结构域和RNA切割结构域（原书重复印刷）",
+      "E": "DNA结合结构域和DNA切割结构域"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "ZFN",
+      "TALEN"
+    ],
+    "explanations": {
+      "A": "错误，ZFN和TALEN识别的是DNA而非RNA。",
+      "B": "错误（原书A与B重复印刷），识别结构域结合的是DNA。",
+      "C": "错误，切割结构域（FokI）切割的是DNA而非RNA。",
+      "D": "错误（原书C与D重复印刷），切割结构域切割的是DNA。",
+      "E": "正确。ZFN和TALEN都是由「特异性DNA结合结构域」（锌指或TALE，负责导航）+「非特异性DNA切割结构域」（来自限制酶FokI，负责下剪刀）拼接而成。"
+    }
+  },
+  {
+    "id": "A54",
+    "type": "A",
+    "num": "54",
+    "q": "基因组编辑技术中造成的DNA链断裂主要引发的DNA修复是",
+    "options": {
+      "A": "非同源末端连接修复或同源重组修复",
+      "B": "非同源末端连接修复或错配修复",
+      "C": "切除修复或同源重组修复",
+      "D": "切除修复或错配修复",
+      "E": "直接修复或同源重组修复"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "基因编辑原理",
+      "DNA双链断裂修复"
+    ],
+    "explanations": {
+      "A": "正确。核酸酶把DNA双链剪断（DSB）后，细胞会启动两条修复途径：①非同源末端连接（NHEJ，直接乱接，容易多/少几个碱基引起移码突变→实现基因敲除）；②同源重组修复（HR/HDR，按人为给的模板精准修补→实现定点突变或基因敲入）。",
+      "B": "错误，错配修复用于修复复制时的单个碱基错配，不修复双链断裂。",
+      "C": "错误，碱基/核苷酸切除修复用于修复单链局部碱基损伤（如嘧啶二聚体），不是双链断裂的主要修复方式。",
+      "D": "错误，切除修复和错配修复均非双链断裂主要修复途径。",
+      "E": "错误，直接修复（如光复活酶）不用于修复DNA双链断裂。"
+    }
+  },
+  {
+    "id": "A55",
+    "type": "A",
+    "num": "55",
+    "q": "基因组编辑技术可以实现",
+    "options": {
+      "A": "移码突变，导致被编辑的基因破坏失活",
+      "B": "基因定点突变",
+      "C": "突变基因或缺陷基因纠正",
+      "D": "定点转入外源基因",
+      "E": "以上均可以"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "基因编辑应用"
+    ],
+    "explanations": {
+      "A": "片面，通过NHEJ修复产生indel可造成移码突变实现基因敲除。",
+      "B": "片面，通过提供含特定碱基改变的同源模板经HR修复可实现定点突变。",
+      "C": "片面，通过提供正常同源模板经HR修复可纠正致病缺陷基因。",
+      "D": "片面，通过提供带外源基因的同源模板经HR修复可实现定点敲入。",
+      "E": "正确。借助NHEJ和HR两种修复途径，A、B、C、D四种基因组定向改造均可实现。"
+    }
+  },
+  {
+    "id": "A56",
+    "type": "A",
+    "num": "56",
+    "q": "Cas9实际上属于",
+    "options": {
+      "A": "核酸外切酶",
+      "B": "限制性内切酶",
+      "C": "RNase",
+      "D": "DNase",
+      "E": "DNA连接酶"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "Cas9",
+      "CRISPR/Cas9"
+    ],
+    "explanations": {
+      "A": "错误，Cas9是在DNA双链「内部」定点切断，不是从末端逐个啃掉的核酸外切酶。",
+      "B": "错误，经典限制性内切酶靠自身蛋白识别固定回文序列，而Cas9靠RNA引导（本题在5个选项中侧重其切割DNA的本质，即DNase）。",
+      "C": "错误，RNase是切割RNA的酶，Cas9切割的是双链DNA。",
+      "D": "正确。Cas9（含RuvC和HNH两个核酸酶结构域）是RNA引导的脱氧核糖核酸内切酶，本质上属于切割DNA的DNase（脱氧核糖核酸酶）。",
+      "E": "错误，DNA连接酶负责把断口粘起来，与Cas9切割作用相反。"
+    }
+  },
+  {
+    "id": "A57",
+    "type": "A",
+    "num": "57",
+    "q": "Cas9实际上属于",
+    "options": {
+      "A": "核酸外切酶",
+      "B": "DNA聚合酶",
+      "C": "RNase",
+      "D": "核酸内切酶",
+      "E": "DNA连接酶"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "Cas9",
+      "CRISPR/Cas9"
+    ],
+    "explanations": {
+      "A": "错误，Cas9从DNA链内部切割，不是核酸外切酶。",
+      "B": "错误，DNA聚合酶负责合成DNA，不是切割酶。",
+      "C": "错误，RNase降解RNA，Cas9切割DNA。",
+      "D": "正确。Cas9在引导RNA定位下从靶DNA双链内部切开磷酸二酯键，属于典型的「核酸内切酶」。",
+      "E": "错误，DNA连接酶用于连接DNA断口。"
+    }
+  },
+  {
+    "id": "A58",
+    "type": "A",
+    "num": "58",
+    "q": "CRISPR-Cas9系统主要涉及哪两种RNA",
+    "options": {
+      "A": "siRNA和miRNA",
+      "B": "tracrRNA和crRNA",
+      "C": "siRNA和shRNA",
+      "D": "mRNA和tRNA",
+      "E": "lncRNA和miRNA"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "CRISPR/Cas9",
+      "tracrRNA与crRNA"
+    ],
+    "explanations": {
+      "A": "错误，siRNA和miRNA是参与RNA干扰（RNAi）的小RNA。",
+      "B": "正确。天然CRISPR-Cas9系统需要两种RNA配合：crRNA（负责识别靶DNA序列）+ tracrRNA（反式激活crRNA，负责搭桥并结合Cas9）；人工改造时把这两者连成一条，就叫sgRNA（单一引导RNA）。",
+      "C": "错误，siRNA和shRNA均属于RNAi系统。",
+      "D": "错误，mRNA和tRNA是蛋白质翻译过程中的常规RNA。",
+      "E": "错误，lncRNA和miRNA是真核细胞内源非编码调控RNA，不参与细菌CRISPR-Cas9系统。"
+    }
+  },
+  {
+    "id": "A59",
+    "type": "A",
+    "num": "59",
+    "q": "CRISPR-Cas9系统不涉及哪种RNA",
+    "options": {
+      "A": "siRNA",
+      "B": "tracrRNA",
+      "C": "crRNA",
+      "D": "pre-crRNA",
+      "E": "sgRNA"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "CRISPR/Cas9",
+      "RNAi鉴别"
+    ],
+    "explanations": {
+      "A": "正确（本题选不涉及）。siRNA（小干扰RNA）属于RNA干扰（RNAi）技术，与CRISPR-Cas9基因编辑系统无关。",
+      "B": "错误（涉及），tracrRNA是天然CRISPR-Cas9系统的核心RNA组分之一。",
+      "C": "错误（涉及），crRNA负责识别靶DNA序列。",
+      "D": "错误（涉及），pre-crRNA是CRISPR阵列转录出的前体RNA，经加工成为成熟crRNA。",
+      "E": "错误（涉及），sgRNA是人工将crRNA与tracrRNA融合成的单一引导RNA。"
+    }
+  },
+  {
+    "id": "A60",
+    "type": "A",
+    "num": "60",
+    "q": "CRISPR-Cas9系统不涉及哪种RNA",
+    "options": {
+      "A": "miRNA",
+      "B": "tracrRNA",
+      "C": "crRNA",
+      "D": "pre-crRNA",
+      "E": "sgRNA"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "CRISPR/Cas9",
+      "RNAi鉴别"
+    ],
+    "explanations": {
+      "A": "正确（本题选不涉及）。miRNA（微RNA）是真核生物内源性转录后调控小RNA（与RNAi通路相关），不参与CRISPR-Cas9系统。",
+      "B": "错误（涉及），tracrRNA参与CRISPR-Cas9系统。",
+      "C": "错误（涉及），crRNA参与CRISPR-Cas9系统。",
+      "D": "错误（涉及），pre-crRNA是crRNA的前体。",
+      "E": "错误（涉及），sgRNA是人工改造的引导RNA。"
+    }
+  },
+  {
+    "id": "A61",
+    "type": "A",
+    "num": "61",
+    "q": "CRISPRi技术主要用于",
+    "options": {
+      "A": "抑制目的基因转录",
+      "B": "激活目的基因转录",
+      "C": "导致目的基因定点突变",
+      "D": "使目的基因发生移码突变",
+      "E": "修复突变的目的基因"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "CRISPRi",
+      "dCas9"
+    ],
+    "explanations": {
+      "A": "正确。CRISPRi里的「i」就是 interference（干扰/抑制）：把Cas9的剪刀磨钝变成不会切DNA的「dCas9」，让它带着sgRNA死死趴在基因启动子上（常再挂个抑制域KRAB），挡住RNA聚合酶的路，从而「抑制目的基因转录」而不改变DNA序列。",
+      "B": "错误，激活目的基因转录的是CRISPRa（a = activation）。",
+      "C": "错误，CRISPRi使用的是失活型dCas9，不会切断DNA，也不引起定点突变。",
+      "D": "错误，移码突变是由活性Cas9切断DNA经NHEJ修复引起的。",
+      "E": "错误，CRISPRi不切割也不修复DNA序列。"
+    }
+  },
+  {
+    "id": "A62",
+    "type": "A",
+    "num": "62",
+    "q": "CRISPRa技术主要用于",
+    "options": {
+      "A": "抑制目的基因转录",
+      "B": "激活目的基因转录",
+      "C": "导致目的基因定点突变",
+      "D": "使目的基因发生移码突变",
+      "E": "修复突变的目的基因"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "CRISPRa",
+      "dCas9"
+    ],
+    "explanations": {
+      "A": "错误，抑制转录的是CRISPRi（i = interference）。",
+      "B": "正确。CRISPRa里的「a」就是 activation（激活）：把不切DNA的dCas9挂上转录激活域（如VP64），在sgRNA引导下精准带到目的基因启动子旁，把RNA聚合酶招过来，强力「激活目的基因转录」。",
+      "C": "错误，CRISPRa不切割DNA，不产生定点突变。",
+      "D": "错误，CRISPRa不造成DNA断裂或移码突变。",
+      "E": "错误，CRISPRa调控转录水平，不修改DNA碱基序列。"
+    }
+  },
+  {
+    "id": "A63",
+    "type": "A",
+    "num": "63",
+    "q": "有关转基因动物的叙述中，正确的是",
+    "options": {
+      "A": "是指用人工方法将外源基因导入或整合到基因组内，并能稳定传代的一类动物",
+      "B": "是指用远缘杂交获得新性状并能稳定传代的一类动物",
+      "C": "绵羊“多莉”就是一头转基因羊",
+      "D": "转基因动物不安全，没有研究的必要",
+      "E": "转基因动物是能够执行转基因功能的一类动物"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "转基因动物"
+    ],
+    "explanations": {
+      "A": "正确。转基因动物的核心定义：人工将外源目的基因导入受精卵或胚胎干细胞并整合进动物染色体基因组，使其能表达并稳定遗传给后代。",
+      "B": "错误，远缘杂交（如马和驴生骡子）属于传统杂交育种，不是转基因技术。",
+      "C": "错误，克隆羊“多莉”是通过「体细胞核移植」（克隆技术）诞生的，并没有转入外源基因，不是转基因羊。",
+      "D": "错误，转基因动物是研究基因功能、建立人类疾病模型、生产生物药的重要工具，极具研究价值。",
+      "E": "错误，该表述不准确，转基因动物是携带并稳定遗传外源基因的动物，并非“执行转基因功能”。"
+    }
+  },
+  {
+    "id": "A64",
+    "type": "A",
+    "num": "64",
+    "q": "基因敲除技术是指",
+    "options": {
+      "A": "采用RNAi技术使细胞内的目的基因失活",
+      "B": "将目的基因导入动物体细胞内，使其表达",
+      "C": "采用同源重组技术有目的地去除动物体内某种基因",
+      "D": "将动物的体细胞核导入另一个体的去除了胞核的卵细胞内，使其发育成个体",
+      "E": "将目的基因整合入受精卵细胞或胚胎干细胞，导入动物子宫使之发育成个体"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "基因敲除"
+    ],
+    "explanations": {
+      "A": "错误，RNAi只降解mRNA，属于「基因敲低（knockdown）」而非DNA水平的基因敲除（knockout）。",
+      "B": "错误，向体细胞导入目的基因表达属于瞬时/体细胞转染或基因治疗，不是基因敲除。",
+      "C": "正确。经典基因敲除技术就是利用DNA同源重组（基因打靶）原理，有目的地把动物基因组中某个内源基因删掉或破坏失活。",
+      "D": "错误，这是体细胞核移植「动物克隆」技术（如克隆羊多莉）。",
+      "E": "错误，这是「转基因技术」的定义。"
+    }
+  },
+  {
+    "id": "A65",
+    "type": "A",
+    "num": "65",
+    "q": "转基因技术是指",
+    "options": {
+      "A": "采用RNAi技术使细胞内的目的基因失活",
+      "B": "将目的基因导入动物体细胞内，使其表达",
+      "C": "采用同源重组技术有目的地去除动物体内某种基因",
+      "D": "将动物的体细胞核导入另一个体的去除了胞核的卵细胞内，使其发育成个体",
+      "E": "将目的基因整合入受精卵细胞或胚胎干细胞，导入动物子宫使之发育成个体"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "转基因技术"
+    ],
+    "explanations": {
+      "A": "错误，这是RNA干扰（基因敲低）。",
+      "B": "错误，仅导入体细胞不能遗传给后代，无法培育转基因动物个体。",
+      "C": "错误，这是基因敲除技术的定义。",
+      "D": "错误，这是体细胞核移植克隆技术。",
+      "E": "正确。将外源目的基因显微注射或转染整合入受精卵/胚胎干细胞，再移植到代孕母体子宫发育成能稳定传代的个体，正是转基因技术。"
+    }
+  },
+  {
+    "id": "A66",
+    "type": "A",
+    "num": "66",
+    "q": "下面哪项信息无法从cDNA克隆中获得",
+    "options": {
+      "A": "外显子序列",
+      "B": "编码产物的氨基酸序列",
+      "C": "mRNA序列",
+      "D": "启动子序列",
+      "E": "序列的相似性"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "cDNA文库",
+      "基因结构"
+    ],
+    "explanations": {
+      "A": "错误（可以获得），成熟mRNA保留了全部外显子，所以逆转录来的cDNA含有外显子序列。",
+      "B": "错误（可以获得），根据cDNA编码区序列和密码子表即可推导出蛋白质的氨基酸序列。",
+      "C": "错误（可以获得），cDNA就是以mRNA为模板逆转录而来的互补DNA，直接对应mRNA序列。",
+      "D": "正确（无法获得）。启动子位于基因上游DNA调控区，根本「不被转录成mRNA」，所以由成熟mRNA逆转录得到的cDNA里绝对没有启动子（也没有内含子）！",
+      "E": "错误（可以获得），拿到cDNA序列后可在数据库中比对分析同源性和序列相似性。"
+    }
+  },
+  {
+    "id": "A67",
+    "type": "A",
+    "num": "67",
+    "q": "用寡脱氧胸腺嘧啶核苷酸纤维素（oligo-dT纤维素）分离纯化mRNA的层析方法称为",
+    "options": {
+      "A": "亲和层析",
+      "B": "离子交换层析",
+      "C": "排阻层析",
+      "D": "疏水层析",
+      "E": "反相层析"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "亲和层析",
+      "mRNA纯化"
+    ],
+    "explanations": {
+      "A": "正确。真核生物mRNA尾巴上有一长串腺嘌呤Poly(A)尾，把它流过挂满oligo-dT（一串T）的层析柱时，A和T特异碱基互补「亲和结合」把mRNA单独抓下来，而rRNA/tRNA直接流走，这是典型的亲和层析。",
+      "B": "错误，离子交换层析靠静电电荷吸附，而所有RNA都带负电，不能单靠电荷把mRNA挑出来。",
+      "C": "错误，排阻层析（凝胶过滤）按分子大小分离。",
+      "D": "错误，疏水层析按分子表面疏水性强弱分离。",
+      "E": "错误，反相层析也是依据极性/疏水性差异分离。"
+    }
+  },
+  {
+    "id": "A68",
+    "type": "A",
+    "num": "68",
+    "q": "第一个作为重组DNA载体的质粒是",
+    "options": {
+      "A": "pBR322",
+      "B": "pUC18",
+      "C": "pSC101",
+      "D": "pBEU1",
+      "E": "ColE1"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "质粒载体",
+      "分子生物学史"
+    ],
+    "explanations": {
+      "A": "错误，pBR322是最经典、应用极广的人工改造质粒，但晚于pSC101。",
+      "B": "错误，pUC18是带蓝白斑筛选（lacZ）的新一代高拷贝质粒，出现更晚。",
+      "C": "正确。1973年Cohen和Boyer首次用质粒pSC101（SC即Stanley Cohen缩写，含四环素抗性基因）构建了历史上第一个重组DNA分子。",
+      "D": "错误，pBEU1不是第一个作为重组DNA载体的质粒。",
+      "E": "错误，ColE1是天然大肠杆菌素基因质粒，作为载体改造使用晚于pSC101。"
+    }
+  },
+  {
+    "id": "A69",
+    "type": "A",
+    "num": "69",
+    "q": "下列哪种载体对外源DNA的容量最大",
+    "options": {
+      "A": "质粒",
+      "B": "酵母人工染色体（YAC）",
+      "C": "BAC载体",
+      "D": "噬菌体载体",
+      "E": "黏粒"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "克隆载体容量"
+    ],
+    "explanations": {
+      "A": "错误，普通质粒容量最小，一般不超过10～15 kb。",
+      "B": "正确。常见载体容量从小到大排个队：质粒(<10 kb) < λ噬菌体(~20 kb) < 黏粒(~45 kb) < 细菌人工染色体BAC(100～300 kb) < 酵母人工染色体YAC(可达1000～2000 kb，即1～2 Mb，容量最大！)。",
+      "C": "错误，BAC（细菌人工染色体）容量约100～300 kb，小于YAC。",
+      "D": "错误，λ噬菌体载体容量约15～25 kb。",
+      "E": "错误，黏粒（cosmid）容量约35～45 kb。"
+    }
+  },
+  {
+    "id": "A70",
+    "type": "A",
+    "num": "70",
+    "q": "当用过量的RNA探针与有限的DNA杂交时",
+    "options": {
+      "A": "所有的RNA杂交",
+      "B": "所有的DNA杂交",
+      "C": "50%的RNA杂交",
+      "D": "50%的DNA杂交",
+      "E": "25%的DNA杂交"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "核酸分子杂交"
+    ],
+    "explanations": {
+      "A": "错误，RNA探针是过量的，不可能全部杂交完。",
+      "B": "错误，DNA原本是双链（一条编码链、一条模板链），变性成两条单链后，单链RNA探针只能和其中与它互补的那「一半」（模板链）配对！",
+      "C": "错误，RNA是过量的，杂交比例不固定为50%。",
+      "D": "正确。双链DNA解链后两条单链各占50%，而特定序列的单链RNA探针只能与互补的那一条链杂交，因此在RNA探针过量的情况下，最多只能有50%的DNA单链发生杂交。",
+      "E": "错误，单链RNA探针可与双链DNA中互补的整条链（50%）杂交，而非25%。"
+    }
+  },
+  {
+    "id": "A71",
+    "type": "A",
+    "num": "71",
+    "q": "检测蛋白质-蛋白质直接相互作用的技术是",
+    "options": {
+      "A": "免疫共沉淀（CoIP）",
+      "B": "GST pull down实验",
+      "C": "Western印迹",
+      "D": "PCR",
+      "E": "EMSA"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "蛋白质相互作用",
+      "GST pull-down"
+    ],
+    "explanations": {
+      "A": "错误，Co-IP是在细胞裂解液（复杂混合体系）中沉淀复合物，如果A和B中间还夹着第三个蛋白C搭桥，也能一起被拉下来，所以Co-IP不能区分是「直接」还是「间接」相互作用。",
+      "B": "正确。GST pull-down（标签融合蛋白沉降实验）使用体外「纯化」的GST-A融合蛋白和纯化的B蛋白在试管里单独孵育，没有第三者蛋白捣乱，拉下来就铁定证明两者有「直接」相互作用！",
+      "C": "错误，Western印迹只用于检测单个蛋白的表达量或分子量，不能直接测互作。",
+      "D": "错误，PCR用于扩增DNA，不检测蛋白质相互作用。",
+      "E": "错误，EMSA用于体外检测蛋白质与核酸的相互作用。"
+    }
+  },
+  {
+    "id": "A72",
+    "type": "A",
+    "num": "72",
+    "q": "体外检测DNA-蛋白质相互作用的技术是",
+    "options": {
+      "A": "酵母双杂交实验",
+      "B": "ChIP",
+      "C": "EMSA",
+      "D": "GST pull down实验",
+      "E": "免疫共沉淀（CoIP）"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "DNA-蛋白质相互作用",
+      "EMSA"
+    ],
+    "explanations": {
+      "A": "错误，酵母双杂交是体内检测蛋白质-蛋白质相互作用。",
+      "B": "错误，ChIP（染色质免疫沉淀）是「体内」（活细胞状态）检测DNA-蛋白质相互作用。",
+      "C": "正确。EMSA（电泳迁移率变动分析）是在试管「体外」把标记DNA探针和蛋白质混匀后跑非变性胶，看条带是否变重跑慢（阻滞），是体外检测DNA-蛋白质结合的经典方法。",
+      "D": "错误，GST pull-down用于体外检测蛋白质-蛋白质直接相互作用。",
+      "E": "错误，Co-IP用于体内/细胞裂解液检测蛋白质-蛋白质相互作用。"
+    }
+  },
+  {
+    "id": "A73",
+    "type": "A",
+    "num": "73",
+    "q": "识别4个碱基序列的限制性核酸内切酶，大约每隔多少个碱基进行一次切割",
+    "options": {
+      "A": "2⁴",
+      "B": "4²",
+      "C": "4⁴",
+      "D": "10⁴",
+      "E": "20⁴"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "限制性核酸内切酶",
+      "切割频率计算"
+    ],
+    "explanations": {
+      "A": "错误，每个位置有A、T、G、C共4种碱基可能，不是2种。",
+      "B": "错误，识别4个碱基位置，指数应为4而不是2。",
+      "C": "正确！超简单的概率题：DNA每个位置随机出现A/T/G/C的概率各是 1/4，连续4个位置正好凑出指定序列的概率是 (1/4)⁴ = 1/4⁴ = 1/256，所以平均每隔 4⁴（256）个碱基就切一次！",
+      "D": "错误，碱基种类是4种，不是10种。",
+      "E": "错误，20是氨基酸种类数，DNA碱基只有4种。"
+    }
+  },
+  {
+    "id": "A74",
+    "type": "A",
+    "num": "74",
+    "q": "对DNA片段作物理图谱分析，需要用",
+    "options": {
+      "A": "DNA聚合酶Ⅱ",
+      "B": "DNA连接酶",
+      "C": "核酸外切酶",
+      "D": "限制性核酸内切酶",
+      "E": "DNase I"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "限制性核酸内切酶",
+      "物理图谱"
+    ],
+    "explanations": {
+      "A": "错误，DNA聚合酶Ⅱ参与DNA修复合成，不用于切割绘制限制性酶切物理图谱。",
+      "B": "错误，DNA连接酶用于连接DNA片段，不能切出特征片段图谱。",
+      "C": "错误，核酸外切酶从末端无选择地逐个降解核苷酸，无法定位内部切点。",
+      "D": "正确。用不同种类的限制性核酸内切酶（识别特定序列的分子剪刀）单酶切或双酶切DNA并电泳测片段长度，即可画出各个酶切位点的相对位置图，即限制性酶切物理图谱。",
+      "E": "错误，DNase I随机非特异性切割DNA，无法用于绘制特异性物理图谱。"
+    }
+  },
+  {
+    "id": "A75",
+    "type": "A",
+    "num": "75",
+    "q": "SDS-PAGE测定蛋白质的分子量是根据各种蛋白质的",
+    "options": {
+      "A": "分子极性不同",
+      "B": "分子大小不同",
+      "C": "溶解度不同",
+      "D": "在一定条件下所带的净电荷不同",
+      "E": "等电点不同"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "SDS-PAGE"
+    ],
+    "explanations": {
+      "A": "错误，SDS-PAGE不按分子极性分离。",
+      "B": "正确。SDS（十二烷基硫酸钠）把所有蛋白质拆成直链并均匀涂满负电荷，彻底抹平了原本的电荷和形状差异，因此电泳速度只取决于「分子大小（分子量）」！",
+      "C": "错误，溶解度不同是盐析或有机溶剂沉淀的依据。",
+      "D": "错误，SDS已经掩盖了蛋白质原本的净电荷差异，使荷质比基本一致。",
+      "E": "错误，按等电点分离的是等电聚焦电泳（IEF）。"
+    }
+  },
+  {
+    "id": "A76",
+    "type": "A",
+    "num": "76",
+    "q": "PCR反应体系中必须含有下列哪种金属离子",
+    "options": {
+      "A": "Ca²⁺",
+      "B": "Mg²⁺",
+      "C": "Na⁺",
+      "D": "Cu²⁺",
+      "E": "Fe²⁺"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "PCR反应体系",
+      "Taq酶"
+    ],
+    "explanations": {
+      "A": "错误，Ca²⁺不是Taq DNA聚合酶的必需辅助因子，过高反而抑制酶活。",
+      "B": "正确。Mg²⁺是Taq DNA聚合酶的必需辅助因子（并与dNTP形成可被酶识别的复合物），没有Mg²⁺，PCR根本无法扩增；Mg²⁺浓度还直接影响反应特异性和产量。",
+      "C": "错误，Na⁺不是DNA聚合酶催化活性的必需二价金属离子。",
+      "D": "错误，Cu²⁺等重金属离子反而会抑制酶活性。",
+      "E": "错误，Fe²⁺不是PCR反应体系的必需金属离子。"
+    }
+  },
+  {
+    "id": "A77",
+    "type": "A",
+    "num": "77",
+    "q": "PCR反应的基本原理与下列生物体内哪一合成过程最为类似",
+    "options": {
+      "A": "DNA复制",
+      "B": "转录",
+      "C": "翻译",
+      "D": "逆转录",
+      "E": "核苷酸的从头合成途径"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "PCR原理"
+    ],
+    "explanations": {
+      "A": "正确。PCR本质上就是在体外试管中模拟细胞内的「DNA半保留复制」（解链→引物结合→DNA聚合酶沿5'→3'方向以dNTP为原料合成新链）。",
+      "B": "错误，转录是以DNA为模板合成RNA。",
+      "C": "错误，翻译是以mRNA为模板合成蛋白质。",
+      "D": "错误，逆转录是以RNA为模板合成cDNA（仅RT-PCR第一步用到）。",
+      "E": "错误，核苷酸从头合成是用氨基酸、CO₂等小分子合成核苷酸单体的代谢过程。"
+    }
+  },
+  {
+    "id": "A78",
+    "type": "A",
+    "num": "78",
+    "q": "下列关于常规PCR反应体系的基本成分错误的是",
+    "options": {
+      "A": "模板DNA",
+      "B": "特异引物",
+      "C": "ddNTP",
+      "D": "DNA聚合酶",
+      "E": "含有Mg²⁺的缓冲液"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "PCR反应体系"
+    ],
+    "explanations": {
+      "A": "错误（是基本成分），模板DNA是待扩增的目标序列来源。",
+      "B": "错误（是基本成分），上下游一对特异引物限定扩增区间。",
+      "C": "正确（本题选错误）。ddNTP（双脱氧核苷三磷酸）是「Sanger测序」用来故意终止链延伸的试剂；常规PCR加的是正常的「dNTP」作原料！",
+      "D": "错误（是基本成分），耐热DNA聚合酶（如Taq酶）催化DNA链延伸。",
+      "E": "错误（是基本成分），含Mg²⁺的缓冲液维持酶活性和反应环境。"
+    }
+  },
+  {
+    "id": "A79",
+    "type": "A",
+    "num": "79",
+    "q": "1993年，美国科学家K.B.Mullis因下列哪项技术而获得了诺贝尔化学奖",
+    "options": {
+      "A": "ChIP",
+      "B": "PCR",
+      "C": "EMSA",
+      "D": "GST pull down实验",
+      "E": "CRISPR/Cas9基因编辑"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "PCR",
+      "诺贝尔奖"
+    ],
+    "explanations": {
+      "A": "错误，ChIP并非Mullis发明的诺奖成果。",
+      "B": "正确。Kary Mullis于1983年发明聚合酶链反应（PCR），彻底改变了生命科学和医学检验，于1993年荣获诺贝尔化学奖。",
+      "C": "错误，EMSA未获1993年诺贝尔化学奖。",
+      "D": "错误，GST pull-down不是Mullis的发明。",
+      "E": "错误，CRISPR/Cas9基因编辑是2020年诺贝尔化学奖（Charpentier与Doudna）。"
+    }
+  },
+  {
+    "id": "A80",
+    "type": "A",
+    "num": "80",
+    "q": "下列关于对PCR引物设计的一般原则叙述错误的是",
+    "options": {
+      "A": "引物长度常为20bp左右",
+      "B": "GC含量以40%～60%为宜，ATGC最好随机分布",
+      "C": "引物的5'-端可以进行化学修饰",
+      "D": "引物内部或上下游引物之间不应出现互补序列",
+      "E": "常在引物的3'-端进行化学修饰"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "PCR引物设计"
+    ],
+    "explanations": {
+      "A": "错误（原则正确），引物一般18～25 nt（20 bp左右），既保证特异性又易结合。",
+      "B": "错误（原则正确），GC含量40%～60%且分布均匀可保证合适的退火温度Tm。",
+      "C": "错误（原则正确），5'-端不参与DNA聚合酶延伸，可以自由加上酶切位点、荧光基团或生物素等修饰。",
+      "D": "错误（原则正确），引物内部互补会形成发夹，上下游引物互补会形成「引物二聚体」，严重干扰扩增。",
+      "E": "正确（本题选错误）。DNA聚合酶是从引物的「3'-端游离羟基（3'-OH）」往后接新碱基的，3'-端必须与模板严格配对且保留游离3'-OH，绝不能随便在3'-端做化学修饰（修饰都在5'-端）！"
+    }
+  },
+  {
+    "id": "A81",
+    "type": "A",
+    "num": "81",
+    "q": "用下列哪种PCR技术可获取大量单链DNA",
+    "options": {
+      "A": "多重PCR",
+      "B": "不对称PCR",
+      "C": "巢式PCR",
+      "D": "锚定PCR",
+      "E": "反向PCR"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "PCR衍生技术",
+      "不对称PCR"
+    ],
+    "explanations": {
+      "A": "错误，多重PCR是在同一管里加多对引物同时扩增多个双链目的片段。",
+      "B": "正确。不对称PCR故意把上下游两条引物的浓度配成悬殊比例（如50:1或100:1），前期双链指数扩增，等少的那条引物用光后，多的那条引物就独自一直延伸，从而产生大量「单链DNA」。",
+      "C": "错误，巢式PCR用外侧+内侧两套引物连续扩增，目的是提高特异性和灵敏度。",
+      "D": "错误，锚定PCR用于扩增一端已知、一端未知的DNA序列。",
+      "E": "错误，反向PCR用于扩增已知序列「两侧」的未知DNA序列。"
+    }
+  },
+  {
+    "id": "A82",
+    "type": "A",
+    "num": "82",
+    "q": "欲扩增已知序列两侧的未知DNA序列，应用下列哪种PCR",
+    "options": {
+      "A": "多重PCR",
+      "B": "不对称PCR",
+      "C": "原位PCR",
+      "D": "锚定PCR",
+      "E": "反向PCR"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "PCR衍生技术",
+      "反向PCR"
+    ],
+    "explanations": {
+      "A": "错误，多重PCR同时扩增多个已知序列。",
+      "B": "错误，不对称PCR用于制备大量单链DNA。",
+      "C": "错误，原位PCR是在组织切片或细胞原位直接扩增定位核酸。",
+      "D": "错误，锚定PCR用于扩增「单侧」未知序列（一端已知、一端未知，靠末端转移酶加尾）。",
+      "E": "正确。反向PCR（inverse PCR）先把含已知序列的DNA酶切并首尾连接成「圆环」，再在已知序列上设计「背靠背朝外」的一对引物绕圆环扩增，就能把原本位于已知序列「两侧」的未知序列全扩增出来！"
+    }
+  },
+  {
+    "id": "A83",
+    "type": "A",
+    "num": "83",
+    "q": "有关TaqMan探针法实时定量PCR的叙述错误的是",
+    "options": {
+      "A": "TaqMan探针特异结合在引物对之间的序列",
+      "B": "每次循环后与模板特异结合的TaqMan探针都被DNA聚合酶降解",
+      "C": "TaqMan探针可大大提高PCR反应的特异性",
+      "D": "每次循环后TaqMan探针存留在扩增产物中",
+      "E": "探针的5'-端有一个荧光报告基团，3'-端有一个荧光淬灭基团"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "实时定量PCR",
+      "TaqMan探针"
+    ],
+    "explanations": {
+      "A": "错误（叙述正确），TaqMan探针结合在上下游引物之间的靶序列上。",
+      "B": "错误（叙述正确），Taq酶延伸到探针处时，靠它的5'→3'外切酶活性把探针「切碎水解」，使荧光报告基团脱离淬灭基团而发光。",
+      "C": "错误（叙述正确），因为除了两头引物，中间探针也必须精准配对才能发光，所以特异性极高。",
+      "D": "正确（本题选错误）。TaqMan探针属于「水解型探针」，每完成一次扩增循环，结合上去的探针就会被Taq酶水解破坏释放荧光，不会完整存留在扩增产物中。",
+      "E": "错误（叙述正确），完整时5'端报告基团紧挨3'端淬灭基团不发光，被切开分离后才发光。"
+    }
+  },
+  {
+    "id": "A84",
+    "type": "A",
+    "num": "84",
+    "q": "有关分子信标（molecular beacon）探针法实时定量PCR的叙述错误的是",
+    "options": {
+      "A": "探针呈发夹状结构",
+      "B": "探针的环部序列与靶序列特异结合",
+      "C": "探针的5'-端有一个荧光报告基团，3'-端有一个荧光淬灭基团",
+      "D": "不能对靶序列进行点突变或单核苷酸多态性（SNP）分析",
+      "E": "分子信标与靶序列互补结合后产生荧光"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "实时定量PCR",
+      "分子信标"
+    ],
+    "explanations": {
+      "A": "错误（叙述正确），游离态分子信标两端茎部互补配对，折成发夹（茎环）状，把报告基团和淬灭基团拉在一起不发光。",
+      "B": "错误（叙述正确），中间的环部序列与靶DNA互补，结合后把发夹拉开，报告基团远离淬灭基团从而发光。",
+      "C": "错误（叙述正确），两端分别标记荧光报告基团和淬灭基团。",
+      "D": "正确（本题选错误）。分子信标的发夹结构对碱基错配极其敏感，只要靶序列差「1个碱基」就打不开它的发夹，因此「非常适合」用于点突变和SNP分析！",
+      "E": "错误（叙述正确），与靶序列杂交打开茎环结构后即可发出强烈荧光。"
+    }
+  },
+  {
+    "id": "A85",
+    "type": "A",
+    "num": "85",
+    "q": "有关FRET（fluorescence resonance energy transfer）探针法实时定量PCR的叙述错误的是",
+    "options": {
+      "A": "由两条能与模板DNA互补的特异探针组成",
+      "B": "探针属于水解类探针",
+      "C": "检测到的信号是实时信号，是可逆的",
+      "D": "检测到的信号是累计的，不可逆的",
+      "E": "一般上游探针的3'端标记有荧光供体基团"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "实时定量PCR",
+      "FRET探针"
+    ],
+    "textbookNote": "原书标答为 D。严格来说，FRET（双杂交探针）属于非水解型杂交探针（探针结合靠近时发生荧光能量转移、变性解离后消失，故信号是实时可逆的，不是累计不可逆的），因此 B（称为水解类探针）与 D 在机理上均有误，但原书唯一标答为 D，特此说明。",
+    "explanations": {
+      "A": "错误（叙述正确），FRET双杂交探针由紧邻的两条特异性探针组成。",
+      "B": "注意：FRET探针实际属于非水解型杂交探针（TaqMan才是水解型），原书此处将D作为唯一标答。",
+      "C": "错误（叙述正确），两条探针退火结合时靠近发光、升温变性分开即熄灭，因此信号是实时可逆的。",
+      "D": "正确（原书标答）。累计且不可逆的荧光信号是TaqMan水解探针的特点；FRET探针不被水解，信号是实时可逆的。",
+      "E": "错误（叙述正确），上游探针3'端标荧光供体，下游探针5'端标荧光受体，两者结合在模板上头尾紧挨时发生能量转移发光。"
+    }
+  },
+  {
+    "id": "A86",
+    "type": "A",
+    "num": "86",
+    "q": "下列哪种测序技术既不需要进行电泳也不需要DNA片段的荧光标记",
+    "options": {
+      "A": "Sanger测序",
+      "B": "Maxam-Gilbert化学裂解法测序",
+      "C": "Roche 454焦磷酸测序",
+      "D": "Illumina公司Solexa的边合成边测序技术",
+      "E": "ABI公司的SOLiD测序技术"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "二代测序",
+      "焦磷酸测序"
+    ],
+    "explanations": {
+      "A": "错误，Sanger测序需要变性PAGE或毛细管电泳以及荧光/同位素标记。",
+      "B": "错误，化学裂解法需要放射性标记和变性PAGE电泳。",
+      "C": "正确。Roche 454焦磷酸测序每掺入一个dNTP就释放焦磷酸（PPi），经级联酶促反应让荧光素酶发出「化学发光」信号，既不需要跑电泳，也不需要对DNA或dNTP做荧光标记！",
+      "D": "错误，Illumina Solexa边合成边测序虽然不用电泳，但需要4种不同颜色的可逆终止荧光标记dNTP。",
+      "E": "错误，ABI SOLiD连接法测序需要荧光标记的二碱基探针。"
+    }
+  },
+  {
+    "id": "A87",
+    "type": "A",
+    "num": "87",
+    "q": "下列关于cDNA文库的叙述错误的是",
+    "options": {
+      "A": "cDNA文库含有组织或细胞的mRNA信息",
+      "B": "可以从cDNA文库中获得某一基因的编码信息",
+      "C": "可以从cDNA文库中获得某一基因的启动子信息",
+      "D": "可用核酸分子杂交法从cDNA文库中筛选含有目的基因的克隆",
+      "E": "cDNA文库具有组织或细胞特异性"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "cDNA文库"
+    ],
+    "explanations": {
+      "A": "错误（叙述正确），cDNA文库是由某组织/细胞的全部mRNA逆转录建成的。",
+      "B": "错误（叙述正确），mRNA包含完整编码区（外显子），因此能拿到基因编码信息。",
+      "C": "正确（本题选错误）。启动子位于基因转录起始位点上游，不会被转录进mRNA，因此cDNA文库里绝对没有启动子（也没有内含子）。",
+      "D": "错误（叙述正确），常用标记探针进行菌落/噬菌斑原位核酸杂交筛选目的克隆。",
+      "E": "错误（叙述正确），不同组织（如肝和脑）表达的基因不同，mRNA种类不同，所以cDNA文库有明显的组织、细胞和发育阶段特异性。"
+    }
+  },
+  {
+    "id": "A88",
+    "type": "A",
+    "num": "88",
+    "q": "下列关于基因文库的叙述错误的是",
+    "options": {
+      "A": "基因文库指的是一个包含了某一生物体全部DNA序列的克隆群体",
+      "B": "基因文库可分为基因组DNA文库和cDNA文库",
+      "C": "可用核酸分子杂交法从基因文库中筛选含有目的基因的克隆",
+      "D": "基因文库指一定条件下某一组织细胞的所有cDNA序列的克隆群体",
+      "E": "对某一基因的结构或功能进行研究时，可从基因文库中获得该基因"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "基因文库",
+      "基因组文库与cDNA文库"
+    ],
+    "explanations": {
+      "A": "错误（此处按广义/基因组文库概念，教材认作正确项）。",
+      "B": "错误（叙述正确），基因文库主要分为基因组DNA文库和cDNA文库两大类。",
+      "C": "错误（叙述正确），核酸分子杂交是筛选基因文库最经典的手段。",
+      "D": "正确（本题选错误）。“一定条件下某一组织细胞的所有cDNA序列的克隆群体”只是「cDNA文库」的定义，不能以偏概全等同于整个「基因文库」。",
+      "E": "错误（叙述正确），从文库中钓取目的基因是研究基因结构与功能的经典途径。"
+    }
+  },
+  {
+    "id": "A89",
+    "type": "A",
+    "num": "89",
+    "q": "下列关于基因组文库的叙述错误的是",
+    "options": {
+      "A": "基因组文库含有组织或细胞的全部基因组DNA信息",
+      "B": "可以从基因组文库中获得某一基因的编码信息",
+      "C": "可以从基因组文库中获得某一基因的非编码信息",
+      "D": "λ噬菌体、酵母人工染色体等可用作构建基因组文库的载体",
+      "E": "基因组文库具有组织或细胞特异性"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "基因组文库"
+    ],
+    "explanations": {
+      "A": "错误（叙述正确），基因组文库把生物体的全套染色体DNA切碎克隆保存。",
+      "B": "错误（叙述正确），基因组DNA里自然包含全部外显子编码信息。",
+      "C": "错误（叙述正确），基因组DNA也包含内含子、启动子、增强子等非编码调控信息。",
+      "D": "错误（叙述正确），基因组DNA庞大，常用λ噬菌体、黏粒、BAC、YAC等大容量载体。",
+      "E": "正确（本题选错误）。同一个人身上肝细胞、脑细胞、皮肤细胞里的基因组DNA都是一模一样的（全套23对染色体），所以「基因组文库没有组织或细胞特异性」！（有组织特异性的是cDNA文库）。"
+    }
+  },
+  {
+    "id": "A90",
+    "type": "A",
+    "num": "90",
+    "q": "利用Poly(A)引物制备的某一细胞的cDNA文库包含",
+    "options": {
+      "A": "该细胞的全部基因信息",
+      "B": "该细胞来源个体的全部基因信息",
+      "C": "该细胞的全部RNA信息",
+      "D": "该细胞来源个体的全部RNA信息",
+      "E": "在获取该细胞时，其所转录的mRNA信息"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "cDNA文库",
+      "mRNA"
+    ],
+    "explanations": {
+      "A": "错误，细胞里大量基因处于沉默不表达状态，且不含启动子/内含子，因此不是全部基因信息。",
+      "B": "错误，cDNA文库只反映当前细胞表达的基因，不是个体全部基因信息。",
+      "C": "错误，细胞总RNA里80%以上是rRNA和tRNA，它们没有Poly(A)尾，不会被oligo(dT)/Poly(A)体系逆转录进来。",
+      "D": "错误，既不包含其他组织，也不包含无Poly(A)尾的rRNA/tRNA。",
+      "E": "正确。只有成熟真核mRNA带有Poly(A)尾，所以这样建出的cDNA文库只包含「取材那一刻该细胞正在转录表达的mRNA信息」。"
+    }
+  },
+  {
+    "id": "A91",
+    "type": "A",
+    "num": "91",
+    "q": "基因芯片事实上就是高通量的",
+    "options": {
+      "A": "EMSA",
+      "B": "ChIP",
+      "C": "蛋白质印迹",
+      "D": "核酸分子杂交",
+      "E": "实时荧光定量PCR"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "基因芯片"
+    ],
+    "explanations": {
+      "A": "错误，EMSA是凝胶迁移阻滞电泳，用于测DNA-蛋白结合。",
+      "B": "错误，ChIP是染色质免疫沉淀。",
+      "C": "错误，蛋白质印迹（Western blot）是抗原-抗体反应。",
+      "D": "正确。基因芯片（DNA微阵列）把成千上万条探针排在芯片上并行杂交，本质就是高通量、微型化的「核酸分子杂交」。",
+      "E": "错误，实时定量PCR是扩增监测技术，不是基因芯片的原理。"
+    }
+  },
+  {
+    "id": "A92",
+    "type": "A",
+    "num": "92",
+    "q": "基因芯片检测的原理是基于",
+    "options": {
+      "A": "双色荧光标记探针系统的应用",
+      "B": "化学发光信号标记系统的应用",
+      "C": "放射性核素标记系统的应用",
+      "D": "抗原-抗体系统的应用",
+      "E": "生物素-亲和素标记系统的应用"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "基因芯片",
+      "双色荧光标记"
+    ],
+    "explanations": {
+      "A": "正确。经典基因表达谱芯片把对照组和实验组cDNA分别用两种不同颜色的荧光染料（如绿色Cy3、红色Cy5）标记，等量混合上样杂交，通过共聚焦激光扫描比较红/绿荧光比值来判断每个基因是升高还是降低。",
+      "B": "错误，化学发光常用于Western blot或焦磷酸测序，不是经典双色基因芯片的主要原理。",
+      "C": "错误，放射性核素分辨率不够高且有辐射污染，不用于高密度基因芯片。",
+      "D": "错误，抗原-抗体系统用于Western blot或抗体/蛋白芯片，不是基因芯片。",
+      "E": "错误，虽然Affymetrix单色芯片用到生物素-亲和素-藻红蛋白，但教材经典基因芯片检测以双色荧光标记系统为代表。"
+    }
+  },
+  {
+    "id": "A93",
+    "type": "A",
+    "num": "93",
+    "q": "酵母双杂交实验可用来检测",
+    "options": {
+      "A": "蛋白质-DNA相互作用",
+      "B": "蛋白质-蛋白质相互作用",
+      "C": "蛋白质-RNA相互作用",
+      "D": "DNA-DNA相互作用",
+      "E": "DNA-RNA相互作用"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "酵母双杂交"
+    ],
+    "explanations": {
+      "A": "错误，蛋白质-DNA相互作用用酵母「单」杂交、EMSA或ChIP检测。",
+      "B": "正确。酵母「双」杂交顾名思义就是让「两个蛋白质」在酵母细胞核里相遇握手（一个挂BD，一个挂AD），从而检测蛋白质-蛋白质相互作用。",
+      "C": "错误，蛋白质-RNA相互作用可用酵母三杂交或RIP/CLIP检测。",
+      "D": "错误，DNA-DNA相互作用用Southern杂交等核酸杂交检测。",
+      "E": "错误，DNA-RNA相互作用用Northern杂交等核酸杂交检测。"
+    }
+  },
+  {
+    "id": "A94",
+    "type": "A",
+    "num": "94",
+    "q": "用于体内检测蛋白质-DNA相互作用的技术是",
+    "options": {
+      "A": "EMSA",
+      "B": "GST pull down实验",
+      "C": "染色质免疫共沉淀（ChIP）",
+      "D": "酵母双杂交实验",
+      "E": "免疫共沉淀（CoIP）"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "ChIP",
+      "DNA-蛋白质相互作用"
+    ],
+    "explanations": {
+      "A": "错误，EMSA是「体外」检测DNA-蛋白质相互作用。",
+      "B": "错误，GST pull-down是「体外」检测蛋白质-蛋白质直接相互作用。",
+      "C": "正确。ChIP（染色质免疫沉淀）直接用甲醛把「活细胞内」正在结合的蛋白质和染色质DNA原地定格交联，再超声打断、用抗体拉下来PCR测序，因此反映的是真实「体内」生理状态下的DNA-蛋白质相互作用！",
+      "D": "错误，酵母双杂交检测的是蛋白质-蛋白质相互作用。",
+      "E": "错误，Co-IP检测的是蛋白质-蛋白质相互作用。"
+    }
+  },
+  {
+    "id": "A95",
+    "type": "A",
+    "num": "95",
+    "q": "可用于基因及表达产物定位分析的杂交技术是",
+    "options": {
+      "A": "ChIP",
+      "B": "FISH",
+      "C": "Southern印迹技术",
+      "D": "Northern印迹技术",
+      "E": "Western印迹技术"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "FISH",
+      "原位杂交"
+    ],
+    "explanations": {
+      "A": "错误，ChIP通过裂解细胞提取DNA测序，不能在显微镜下直接看到空间位置。",
+      "B": "正确。FISH（荧光原位杂交，Fluorescence In Situ Hybridization）直接在完整的染色体涂片或组织细胞切片上用荧光探针杂交，在荧光显微镜下直接「看见」基因在几号染色体的哪个位置（定位分析）！",
+      "C": "错误，Southern印迹已把细胞捣碎提取DNA跑胶，丢失了细胞/染色体原位空间信息。",
+      "D": "错误，Northern印迹需提取总RNA跑胶，无法做细胞内定位。",
+      "E": "错误，Western印迹需裂解提取蛋白跑胶，无法做原位定位。"
+    }
+  },
+  {
+    "id": "A96",
+    "type": "A",
+    "num": "96",
+    "q": "印迹技术中最常用的固相介质是",
+    "options": {
+      "A": "琼脂胶",
+      "B": "琼脂糖凝胶",
+      "C": "聚丙烯酰胺凝胶",
+      "D": "硝酸纤维素薄膜",
+      "E": "醋酸纤维素薄膜"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "印迹技术",
+      "固相支持物"
+    ],
+    "explanations": {
+      "A": "错误，琼脂胶用于微生物培养或粗电泳，不是转印用的固相膜。",
+      "B": "错误，琼脂糖凝胶是核酸「电泳分离」的介质，转印就是把条带从胶里吸到膜上。",
+      "C": "错误，聚丙烯酰胺凝胶是蛋白质或小片段核酸「电泳」的介质，不是印迹膜。",
+      "D": "正确。Southern/Northern/Western印迹最常用的固相转印膜是「硝酸纤维素膜（NC膜）」（此外还有尼龙膜、PVDF膜）。",
+      "E": "错误，醋酸纤维素薄膜常用于血清蛋白电泳，不作为常规分子印迹固相膜。"
+    }
+  },
+  {
+    "id": "A97",
+    "type": "A",
+    "num": "97",
+    "q": "一般不会用作探针的物质是",
+    "options": {
+      "A": "蛋白质分子",
+      "B": "单链DNA分子",
+      "C": "氨基酸分子",
+      "D": "RNA分子",
+      "E": "化学合成的寡核苷酸片段"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "探针"
+    ],
+    "explanations": {
+      "A": "错误，特异性抗体（本质是蛋白质分子）在Western印迹中就充当蛋白质探针。",
+      "B": "错误，标记的单链DNA是最经典的核酸探针。",
+      "C": "正确。单个氨基酸分子太小、没有任何序列特异性，无法用来特异识别某一个特定基因或蛋白质，因此绝不会用作分子探针。",
+      "D": "错误，反义RNA分子常用作Northern、原位杂交或RPA的RNA探针。",
+      "E": "错误，人工化学合成的短链寡核苷酸是最常用的DNA探针。"
+    }
+  },
+  {
+    "id": "A98",
+    "type": "A",
+    "num": "98",
+    "q": "下列关于DNA测序技术中，说法错误的是",
+    "options": {
+      "A": "DNA测序是分析基因结构的核心技术",
+      "B": "DNA测序有双脱氧链终止法和化学裂解法",
+      "C": "目前自动化测序技术已经广泛使用",
+      "D": "自动化测序技术主要是从化学裂解法衍生而来的",
+      "E": "自动化测序技术中通常需要用到4种荧光标记的ddNTP"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "DNA测序",
+      "Sanger测序"
+    ],
+    "explanations": {
+      "A": "错误（说法正确），读出碱基序列是分析基因结构、突变与功能的核心手段。",
+      "B": "错误（说法正确），这两者是第一代DNA测序的两大经典方法。",
+      "C": "错误（说法正确），自动化毛细管荧光测序和高通量二代测序已广泛普及。",
+      "D": "正确（本题选错误）。经典自动化DNA测序是从「Sanger双脱氧链终止法」衍生而来的（把4种ddNTP标上4种不同颜色荧光，一管反应+毛细管电泳自动读数），而不是从剧毒繁琐的化学裂解法衍生的。",
+      "E": "错误（说法正确），4种不同荧光标记的ddNTP（红绿蓝黄）让4个碱基的终止反应可以合并在同一个管子里完成。"
+    }
+  },
+  {
+    "id": "A99",
+    "type": "A",
+    "num": "99",
+    "q": "通常用于高通量研究细胞在RNA水平整体基因表达谱改变的技术是",
+    "options": {
+      "A": "ChIP-on-chip",
+      "B": "Northern印迹技术",
+      "C": "蛋白质芯片",
+      "D": "RT-PCR",
+      "E": "cDNA芯片"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "cDNA芯片",
+      "基因表达谱"
+    ],
+    "explanations": {
+      "A": "错误，ChIP-on-chip是高通量研究转录因子在全基因组DNA上的结合位点。",
+      "B": "错误，Northern印迹一次只能测1个或极少数RNA，不是高通量技术。",
+      "C": "错误，蛋白质芯片研究的是蛋白质水平，不是RNA水平。",
+      "D": "错误，RT-PCR通量有限，通常一次测几个到几十个基因，不适合全基因组表达谱筛选。",
+      "E": "正确。cDNA芯片（表达谱基因芯片）可一次性高通量平行检测成千上万个基因的mRNA表达水平变化。"
+    }
+  },
+  {
+    "id": "A100",
+    "type": "A",
+    "num": "100",
+    "q": "PCR扩增时不需要加入下列哪种成分",
+    "options": {
+      "A": "DNA聚合酶",
+      "B": "RNA聚合酶",
+      "C": "NTP",
+      "D": "模板DNA",
+      "E": "引物"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "PCR反应体系"
+    ],
+    "textbookNote": "原书标答为 B（RNA聚合酶）。注：选项 C 印为 NTP（应为印刷漏印了小写字母 d，实际 PCR 需加入的是 dNTP 而非 NTP）。本题保留原书标答 B。",
+    "explanations": {
+      "A": "错误（需要加入），PCR必须加入耐热DNA聚合酶（如Taq酶）。",
+      "B": "正确（原书标答）。PCR是在体外扩增DNA，只需要DNA聚合酶，不需要催化RNA合成的RNA聚合酶。",
+      "C": "提示：原书此处疑将 dNTP 误印为 NTP（常规PCR需要的是4种dNTP，不需要NTP）。",
+      "D": "错误（需要加入），模板DNA是PCR扩增的对象。",
+      "E": "错误（需要加入），上下游引物是启动DNA合成和保证特异性的必需成分。"
+    }
+  },
+  {
+    "id": "A101",
+    "type": "A",
+    "num": "101",
+    "q": "PCR技术不能用于",
+    "options": {
+      "A": "基因的体外突变",
+      "B": "DNA的微量分析",
+      "C": "DNA序列测定",
+      "D": "蛋白质含量测定",
+      "E": "目的基因的克隆"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "PCR应用"
+    ],
+    "explanations": {
+      "A": "错误（可以用于），利用带突变碱基的引物可实现PCR定点诱变。",
+      "B": "错误（可以用于），PCR指数级放大信号，最擅长微量DNA检测。",
+      "C": "错误（可以用于），PCR广泛用于测序文库扩增和循环测序。",
+      "D": "正确（不能用于）。PCR扩增和检测的对象是「核酸（DNA，或经逆转录的RNA）」，蛋白质不能被PCR扩增，测蛋白质含量要用Western blot、ELISA或BCA/Bradford法。",
+      "E": "错误（可以用于），PCR扩增目的基因片段后插入载体是最常用的基因克隆方式。"
+    }
+  },
+  {
+    "id": "A102",
+    "type": "A",
+    "num": "102",
+    "q": "目前确定样品中DNA或cDNA拷贝数最敏感、最准确的方法是",
+    "options": {
+      "A": "Southern印迹技术",
+      "B": "普通PCR",
+      "C": "FISH",
+      "D": "实时定量PCR",
+      "E": "cDNA芯片"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "实时定量PCR"
+    ],
+    "explanations": {
+      "A": "错误，Southern印迹灵敏度低、耗时长、定量不够精确。",
+      "B": "错误，普通PCR只看跑胶终点产物（此时往往已进入平台期饱和），无法准确推算起始拷贝数。",
+      "C": "错误，FISH主要用于染色体/细胞原位定性定位，不用于精确测定拷贝数。",
+      "D": "正确。实时定量PCR（qPCR）在指数扩增期通过循环阈值Ct值与起始模板对数的严格线性关系进行定量，是目前定量DNA/cDNA拷贝数最灵敏、最准确的方法。",
+      "E": "错误，cDNA芯片擅长高通量筛查成千上万个基因的相对趋势，单个基因定量的灵敏度和准确度不如qPCR（芯片筛完后通常都要用qPCR验证）。"
+    }
+  },
+  {
+    "id": "A103",
+    "type": "A",
+    "num": "103",
+    "q": "欲研究某一转录因子在细胞内是否对多个基因进行表达调控，常用的高通量研究方法是",
+    "options": {
+      "A": "Northern印迹技术",
+      "B": "ChIP",
+      "C": "ChIP-on-chip",
+      "D": "实时定量PCR",
+      "E": "Western印迹技术"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "ChIP-on-chip",
+      "高通量技术"
+    ],
+    "explanations": {
+      "A": "错误，Northern印迹一次只测一个基因的RNA，不是高通量方法，也不直接测转录因子结合。",
+      "B": "错误，常规ChIP（ChIP-PCR）一次只能验证1个或少数几个已知靶基因启动子，不是全基因组高通量筛查。",
+      "C": "正确。ChIP-on-chip（染色质免疫沉淀-芯片技术，现也常用升级版ChIP-seq）把ChIP拉下来的所有DNA片段直接杂交到全基因组芯片上，可一次性「高通量」找出该转录因子在细胞内结合调控的所有靶基因！",
+      "D": "错误，实时定量PCR一次测少数基因，不属于高通量筛选。",
+      "E": "错误，Western印迹测单个蛋白质的量，不能高通量找转录因子调控的多个基因。"
+    }
+  },
+  {
+    "id": "A104",
+    "type": "A",
+    "num": "104",
+    "q": "下列有关核酸分子杂交的叙述，错误的是",
+    "options": {
+      "A": "对某一已知基因，可利用核酸分子杂交技术进行染色体定位",
+      "B": "可定性或定量检测特异DNA或RNA序列片段",
+      "C": "用核酸分子杂交技术可从cDNA文库或基因组文库中筛选出特定的克隆",
+      "D": "可用于遗传病的基因诊断",
+      "E": "不需要探针即可进行核酸分子杂交"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "核酸分子杂交",
+      "探针"
+    ],
+    "explanations": {
+      "A": "错误（叙述正确），如FISH荧光原位杂交可实现基因的染色体精确定位。",
+      "B": "错误（叙述正确），如Southern/Northern/基因芯片均可定性或定量检测特异核酸。",
+      "C": "错误（叙述正确），利用标记探针杂交是筛选基因文库的经典方法。",
+      "D": "错误（叙述正确），如等位基因特异性寡核苷酸（ASO）杂交广泛用于遗传病基因诊断。",
+      "E": "正确（本题选错误）。核酸分子杂交的核心就是用「已知序列的标记探针」去寻找互补的待测核酸，没有探针根本无法进行检测和杂交！"
+    }
+  },
+  {
+    "id": "A105",
+    "type": "A",
+    "num": "105",
+    "q": "Southern印迹技术的基本过程是",
+    "options": {
+      "A": "将RNA转到膜上，用DNA探针杂交",
+      "B": "将RNA转到膜上，用RNA探针杂交",
+      "C": "将DNA转到膜上，用DNA探针杂交",
+      "D": "将蛋白质转移到膜上，用抗体做探针杂交",
+      "E": "将DNA转到膜上，用RNA探针杂交"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "Southern印迹"
+    ],
+    "explanations": {
+      "A": "错误，将RNA转到膜上用cDNA/DNA探针杂交是「Northern印迹」。",
+      "B": "错误，检测膜上RNA属于Northern印迹。",
+      "C": "正确！经典口诀「SNOW DROP」帮你秒记三大印迹：S(Southern)-D(DNA)，N(Northern)-R(RNA)，W(Western)-P(Protein)！所以Southern是把DNA转到膜上，用标记DNA探针杂交。",
+      "D": "错误，把蛋白质转到膜上用抗体检测是「Western印迹」。",
+      "E": "错误，经典Southern印迹通常使用标记的DNA探针与膜上DNA杂交。"
+    }
+  },
+  {
+    "id": "A106",
+    "type": "A",
+    "num": "106",
+    "q": "Western印迹技术的基本过程包括",
+    "options": {
+      "A": "将RNA转到膜上，用DNA探针杂交",
+      "B": "将RNA转到膜上，用RNA探针杂交",
+      "C": "将DNA转到膜上，用DNA探针杂交",
+      "D": "将蛋白质转移到膜上，用抗体做探针杂交",
+      "E": "将DNA转到膜上，用RNA探针杂交"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "Western印迹"
+    ],
+    "explanations": {
+      "A": "错误，这是Northern印迹。",
+      "B": "错误，这是用RNA探针进行的Northern印迹。",
+      "C": "错误，这是Southern印迹。",
+      "D": "正确。Western印迹（蛋白质印迹/免疫印迹）先用SDS-PAGE分离蛋白质，转到NC/PVDF膜上，再用特异性抗体结合显色。",
+      "E": "错误，检测膜上DNA不是Western印迹。"
+    }
+  },
+  {
+    "id": "A107",
+    "type": "A",
+    "num": "107",
+    "q": "Northern印迹技术的基本过程包括",
+    "options": {
+      "A": "将RNA转到膜上，用cDNA探针杂交",
+      "B": "将RNA转到膜上，用RNA探针杂交",
+      "C": "将DNA转到膜上，用DNA探针杂交",
+      "D": "将蛋白质转移到膜上，用抗体做探针杂交",
+      "E": "将DNA转到膜上，用RNA探针杂交"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "Northern印迹"
+    ],
+    "explanations": {
+      "A": "正确。Northern印迹是把电泳分离后的RNA转移到膜上，最经典的是用标记的cDNA（或DNA）探针进行分子杂交，分析mRNA的大小和表达丰度。",
+      "B": "错误，虽然实际实验有时也用反义RNA探针，但经典教科书定义和原书标答强调的是用标记的cDNA探针（A）。",
+      "C": "错误，这是Southern印迹。",
+      "D": "错误，这是Western印迹。",
+      "E": "错误，Northern检测的对象是RNA，不是DNA。"
+    }
+  },
+  {
+    "id": "A108",
+    "type": "A",
+    "num": "108",
+    "q": "RT-PCR可用于",
+    "options": {
+      "A": "RNA结构分析",
+      "B": "蛋白质表达分析",
+      "C": "蛋白质氨基酸序列分析",
+      "D": "DNA序列测定",
+      "E": "基因表达分析"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "RT-PCR"
+    ],
+    "explanations": {
+      "A": "错误，RT-PCR扩增的是cDNA序列丰度，不能解析RNA的空间高级结构。",
+      "B": "错误，蛋白质表达分析应用Western印迹或ELISA，RT-PCR测的是mRNA转录水平。",
+      "C": "错误，蛋白质氨基酸序列分析应用Edman降解或质谱。",
+      "D": "错误，DNA序列测定用Sanger测序或NGS。",
+      "E": "正确。RT-PCR（逆转录PCR）把细胞里的mRNA逆转录成cDNA再扩增，专门用于检测某个基因在mRNA（转录）水平上的表达高低，即「基因表达分析」。"
+    }
+  },
+  {
+    "id": "A109",
+    "type": "A",
+    "num": "109",
+    "q": "在分子杂交中，最常用的DNA变性方式是",
+    "options": {
+      "A": "热变性",
+      "B": "化学试剂变性，如尿素、甲醛等",
+      "C": "酸变性",
+      "D": "碱变性",
+      "E": "紫外线照射"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "分子杂交",
+      "DNA变性"
+    ],
+    "explanations": {
+      "A": "错误，热变性最常用于PCR扩增；而在Southern印迹等凝胶转膜分子杂交中，不能把琼脂糖凝胶煮沸（会融化！），所以不用热变性。",
+      "B": "错误，甲醛/尿素常用于RNA电泳变性以打开RNA二级结构，不是DNA印迹杂交最常用变性方式。",
+      "C": "错误，强酸会导致DNA脱嘌呤断裂，不能用来温和变性。",
+      "D": "正确。DNA在碱性条件下非常稳定（不像RNA会被碱水解），用NaOH溶液浸泡琼脂糖凝胶就能迅速破坏碱基氢键使双链DNA变性为单链，且凝胶完好无损，是Southern印迹分子杂交中最常用的DNA变性方式。",
+      "E": "错误，紫外线照射会引起嘧啶二聚体损伤或交联固定，不是变性方式。"
+    }
+  },
+  {
+    "id": "A110",
+    "type": "A",
+    "num": "110",
+    "q": "关于RNA酶保护分析法（RNase protection assay, RPA），下列叙述错误的是",
+    "options": {
+      "A": "可用于mRNA定量、确定内含子在相应基因的位置等",
+      "B": "常用反义RNA作探针",
+      "C": "不能用来确定内含子在相应基因中的位置",
+      "D": "属于核酸分子杂交",
+      "E": "用RNase T1和RNase H消化单链RNA，杂交体则不被消化"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "RPA",
+      "RNA酶保护分析法"
+    ],
+    "explanations": {
+      "A": "错误（叙述正确），RPA灵敏度远高于Northern blot，既可定量mRNA，也能定位内含子边界和转录起始位点。",
+      "B": "错误（叙述正确），RPA通常用体外转录合成的标记反义RNA作探针与待测mRNA液相杂交。",
+      "C": "正确（本题选错误）。A和C直接矛盾：RPA恰恰可以精确确定内含子/外显子剪接位点在基因中的位置！",
+      "D": "错误（叙述正确），RPA本质上是一种液相核酸分子杂交技术。",
+      "E": "错误（叙述正确），加入只切单链RNA的核糖核酸酶把未配对的单链RNA全切掉，形成双链的杂交体被「保护」下来，再跑胶检测。"
+    }
+  },
+  {
+    "id": "A111",
+    "type": "A",
+    "num": "111",
+    "q": "有关探针制备的方法，下列叙述错误的是",
+    "options": {
+      "A": "可用随机引物法合成探针",
+      "B": "可用PCR反应合成探针",
+      "C": "利用Klenow酶进行切口平移法合成探针",
+      "D": "利用T4核苷酸激酶将[α-³²P]ATP标记到探针的5'-端",
+      "E": "可用体外转录法合成探针"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "探针制备与标记"
+    ],
+    "explanations": {
+      "A": "错误（叙述正确），随机六核苷酸引物法是制备高比活度DNA探针的常用方法。",
+      "B": "错误（叙述正确），PCR体系中掺入标记dNTP即可直接合成大量标记探针。",
+      "C": "错误（叙述正确），切口平移法（nick translation）可用DNA聚合酶Ⅰ/Klenow酶进行探针标记。",
+      "D": "正确（本题选错误）。T4多核苷酸激酶（PNK）转移的是ATP最外侧的「γ-磷酸基团」，所以5'-末端标记必须使用 **[γ-³²P]ATP**，而不是 [α-³²P]ATP！",
+      "E": "错误（叙述正确），用T7/SP6 RNA聚合酶体外转录可制备高灵敏度单链RNA探针。"
+    }
+  },
+  {
+    "id": "A112",
+    "type": "A",
+    "num": "112",
+    "q": "基因芯片不应用于下述哪个方面",
+    "options": {
+      "A": "检测基因突变",
+      "B": "基因表达分析",
+      "C": "基因测序及基因图绘制",
+      "D": "微生物菌种鉴定",
+      "E": "蛋白表达谱分析"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "基因芯片应用"
+    ],
+    "explanations": {
+      "A": "错误（可以应用），SNP芯片/突变检测芯片广泛用于检测基因突变。",
+      "B": "错误（可以应用），基因表达谱分析是基因芯片最经典的应用。",
+      "C": "错误（可以应用），杂交测序芯片可用于基因测序及基因图谱分析。",
+      "D": "错误（可以应用），针对微生物特征16S rRNA等序列的基因芯片可用于菌种鉴定。",
+      "E": "正确（不适用）。基因芯片检测的是核酸（DNA/mRNA），分析「蛋白表达谱」需要使用「蛋白质芯片」或质谱技术。"
+    }
+  },
+  {
+    "id": "A113",
+    "type": "A",
+    "num": "113",
+    "q": "下列关于探针的标记叙述，不正确的是",
+    "options": {
+      "A": "可用放射性或非放射性物质标记",
+      "B": "生物素标记属于非放射性标记",
+      "C": "可用荧光素进行标记",
+      "D": "探针标记后不需要纯化",
+      "E": "非放射性标记具有标记稳定、安全、探针寿命较长的优点"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "探针标记"
+    ],
+    "explanations": {
+      "A": "错误（叙述正确），探针标记分为放射性同位素标记（如³²P）和非放射性标记（如生物素、地高辛、荧光素）两大类。",
+      "B": "错误（叙述正确），生物素（biotin）是最经典的非放射性标记物之一。",
+      "C": "错误（叙述正确），荧光素（如Cy3、Cy5、FITC）广泛用于FISH和基因芯片探针标记。",
+      "D": "正确（本题选不正确）。标记反应结束后，反应液里还残留大量「没掺进去的游离标记核苷酸」，如果不纯化除掉，杂交时会产生极高的非特异性背景噪声，因此标记后「必须纯化」！",
+      "E": "错误（叙述正确），非放射性标记无辐射危害、保质期长（³²P半衰期仅14.3天）。"
+    }
+  },
+  {
+    "id": "A114",
+    "type": "A",
+    "num": "114",
+    "q": "2006年两名美国科学家安德鲁·法尔（Andrew Fire）和克雷格·梅洛（Craig C. Mello）因下列哪项成就获得诺贝尔医学奖",
+    "options": {
+      "A": "ChIP",
+      "B": "RNAi",
+      "C": "PCR技术",
+      "D": "CRISPR/Cas9",
+      "E": "EMSA"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "RNAi",
+      "诺贝尔奖"
+    ],
+    "explanations": {
+      "A": "错误，ChIP未获2006年诺贝尔奖。",
+      "B": "正确。Fire和Mello在线虫中发现了双链RNA介导的基因沉默现象——RNA干扰（RNAi），于2006年荣获诺贝尔生理学或医学奖。",
+      "C": "错误，PCR是1993年诺贝尔化学奖（Mullis）。",
+      "D": "错误，CRISPR/Cas9是2020年诺贝尔化学奖（Charpentier与Doudna）。",
+      "E": "错误，EMSA未获2006年诺贝尔奖。"
+    }
+  },
+  {
+    "id": "A115",
+    "type": "A",
+    "num": "115",
+    "q": "在RNAi中，长的双链RNA（dsRNA）在哪种酶的作用下首先切割成21～23nt的小干扰RNA",
+    "options": {
+      "A": "Dicer",
+      "B": "RISC",
+      "C": "解旋酶",
+      "D": "核酸外切酶",
+      "E": "拓扑异构酶Ⅱ"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "RNAi机制",
+      "Dicer酶"
+    ],
+    "explanations": {
+      "A": "正确。Dicer（直译“切丁机”）是一种RNase Ⅲ家族核酸内切酶，专门把长的双链RNA（dsRNA）切成21～23 nt长短一致的小段（siRNA），随后再交给RISC复合体去降解靶mRNA。",
+      "B": "错误，RISC（RNA诱导沉默复合体）是接手siRNA后去识别并切碎靶mRNA的下一步执行者，不是切dsRNA的酶。",
+      "C": "错误，解旋酶负责解开双链，不负责把dsRNA切成21～23 nt。",
+      "D": "错误，核酸外切酶从末端逐个切除，不是Dicer内切酶。",
+      "E": "错误，拓扑异构酶Ⅱ负责松弛DNA超螺旋，不参与RNAi。"
+    }
+  },
+  {
+    "id": "A116",
+    "type": "A",
+    "num": "116",
+    "q": "RNAi不具有下列哪项特点",
+    "options": {
+      "A": "属于转录后水平的基因沉默",
+      "B": "具有较高的特异性",
+      "C": "高效性",
+      "D": "RNAi效应可以突破细胞的界限，在细胞间传递",
+      "E": "没有off-target效应"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "RNAi特点",
+      "脱靶效应"
+    ],
+    "explanations": {
+      "A": "错误（具有此特点），RNAi降解已转录的mRNA，属于转录后基因沉默。",
+      "B": "错误（具有此特点），siRNA依赖碱基互补配对，具有较高特异性。",
+      "C": "错误（具有此特点），极少量siRNA即可经RISC循环催化降解大量靶mRNA，高效性强。",
+      "D": "错误（具有此特点），在线虫、植物等生物中RNAi效应可跨细胞长距离传递（系统性RNAi）。",
+      "E": "正确（本题选不具有）。RNAi同样存在「脱靶效应（off-target effect）」——如果某条无关mRNA碰巧有部分序列和siRNA相似，也可能被误伤降解，因此说“没有脱靶效应”是错的。"
+    }
+  },
+  {
+    "id": "A117",
+    "type": "A",
+    "num": "117",
+    "q": "已知一个有效的siRNA序列，需要维持较长时间的基因沉默，最好用下列哪种方法制备siRNA",
+    "options": {
+      "A": "化学合成法",
+      "B": "体外转录法",
+      "C": "长片段双链RNA经RNase Ⅲ降解",
+      "D": "病毒载体表达siRNA",
+      "E": "siRNA表达组件（siRNA expression cassette）"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "RNAi技术",
+      "siRNA制备"
+    ],
+    "explanations": {
+      "A": "错误，化学合成的siRNA直接转入细胞后几天内就会被降解或随细胞分裂稀释，只能维持短期瞬时沉默。",
+      "B": "错误，体外转录制备的siRNA同样是外源瞬时转染，维持时间短。",
+      "C": "错误，酶切降解法得到的siRNA混合物也是瞬时作用，无法长期维持。",
+      "D": "正确。用慢病毒、逆转录病毒等「病毒载体」携带shRNA/siRNA表达框感染细胞，可整合到宿主基因组中持续稳定转录产生siRNA，从而实现「长期甚至稳定传代的基因沉默」！",
+      "E": "错误，线性PCR产物的siRNA表达组件未整合进基因组，维持时间明显短于病毒载体。"
+    }
+  },
+  {
+    "id": "A118",
+    "type": "A",
+    "num": "118",
+    "q": "下列有关RNAi的叙述不正确的是",
+    "options": {
+      "A": "siRNA序列可设计在启动子区域，也可在编码区",
+      "B": "可从mRNA水平、蛋白质水平、细胞表型水平层次来检测干扰效率",
+      "C": "只能从mRNA水平、蛋白质水平检测干扰效率",
+      "D": "可用Western印迹、ELISA检测蛋白水平的变化",
+      "E": "可用定量PCR、Northern blot印迹检测mRNA水平的变化"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "RNAi检测"
+    ],
+    "explanations": {
+      "A": "错误（原书认作正确，注：常规siRNA主要设计在mRNA编码区/3'UTR，部分研究也探索靶向启动子区诱导转录沉默）。",
+      "B": "错误（叙述正确），验证基因敲低成功与否，可以从mRNA、蛋白质以及细胞功能表型三个层次综合检测。",
+      "C": "正确（本题选不正确）。B和C直接矛盾：除了mRNA和蛋白水平，完全还可以从「细胞表型水平」（如增殖变慢、凋亡增加等）检测干扰效果，说“只能”太绝对了！",
+      "D": "错误（叙述正确），Western blot和ELISA都是检测目的蛋白含量下降的标准方法。",
+      "E": "错误（叙述正确），qPCR和Northern blot都是检测靶mRNA降解程度的标准方法。"
+    }
+  },
+  {
+    "id": "A119",
+    "type": "A",
+    "num": "119",
+    "q": "下列哪种技术或方法不是直接从RNA水平抑制或阻断基因表达的",
+    "options": {
+      "A": "反义寡核苷酸技术",
+      "B": "核酶技术",
+      "C": "miRNA",
+      "D": "RNAi",
+      "E": "CRISPR-Cas9"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "基因表达沉默",
+      "CRISPR/Cas9"
+    ],
+    "explanations": {
+      "A": "错误（作用于RNA水平），反义寡核苷酸与靶mRNA互补结合阻断翻译或诱导RNase H降解mRNA。",
+      "B": "错误（作用于RNA水平），核酶（ribozyme）是具有催化活性的RNA，可直接切割靶mRNA。",
+      "C": "错误（作用于RNA水平），miRNA结合靶mRNA的3'UTR抑制翻译或促进mRNA降解。",
+      "D": "错误（作用于RNA水平），RNAi通过siRNA/RISC直接切割降解靶mRNA。",
+      "E": "正确（本题选不是）。CRISPR-Cas9是直接在「基因组DNA水平」切断并永久改写基因序列，而不是在RNA水平起作用。"
+    }
+  },
+  {
+    "id": "A120",
+    "type": "A",
+    "num": "120",
+    "q": "下列关于对转基因技术与基因敲除技术的应用的叙述，不正确的是",
+    "options": {
+      "A": "研究基因的功能及表达调控机制",
+      "B": "建立疾病动物模型",
+      "C": "制备生物活性蛋白",
+      "D": "改良动物品种",
+      "E": "目前已经用于人的ES细胞进行基因治疗的研究"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "转基因与基因敲除应用",
+      "生物伦理"
+    ],
+    "explanations": {
+      "A": "错误（应用正确），敲除或过表达某基因后观察表型是研究基因功能的金标准。",
+      "B": "错误（应用正确），如构建肿瘤、糖尿病、神经退行性疾病基因工程小鼠模型。",
+      "C": "错误（应用正确），如乳腺生物反应器转基因山羊/奶牛生产药用蛋白。",
+      "D": "错误（应用正确），可培育生长更快、抗病力更强的家畜新品种。",
+      "E": "正确（本题选不正确）。由于涉及严峻的医学伦理和安全风险（可遗传给后代的生殖系编辑），国际与我国法律严格禁止对人类胚胎/ES细胞进行可生殖遗传的转基因或基因敲除临床治疗。"
+    }
+  },
+  {
+    "id": "A121",
+    "type": "A",
+    "num": "121",
+    "q": "下列关于Cre/LoxP系统的叙述，不正确的是",
+    "options": {
+      "A": "可用来构建某一组织或细胞基因敲除的动物模型",
+      "B": "可用来构建特定阶段某一组织或细胞基因敲除的动物模型",
+      "C": "可用来研究特定基因的功能",
+      "D": "常用来构建整体性基因敲除的动物模型",
+      "E": "通过控制Cre在不同组织或细胞的表达实现基因的条件性敲除"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "条件性基因敲除",
+      "Cre/LoxP系统"
+    ],
+    "explanations": {
+      "A": "错误（叙述正确），例如用肝细胞特异启动子驱动Cre表达，就能只在肝脏敲除目的基因。",
+      "B": "错误（叙述正确），使用他莫昔芬诱导型Cre-ERT2还能精确控制敲除的「时间阶段」。",
+      "C": "错误（叙述正确），条件性敲除可绕开胚胎致死问题，深入研究特定基因在成年器官中的功能。",
+      "D": "正确（本题选不正确）。Cre/LoxP系统的最大价值就是实现「条件性（组织特异性/时间特异性）基因敲除」，避免某些关键基因全身敲除导致胚胎死亡，而不是用来构建普通整体性敲除模型。",
+      "E": "错误（叙述正确），Cre重组酶识别夹在目的基因两侧的两个LoxP位点并将其切除，控制Cre在哪表达就在哪敲除。"
+    }
+  },
+  {
+    "id": "A122",
+    "type": "A",
+    "num": "122",
+    "q": "研究人员利用下面哪种原理构建基因敲除动物模型",
+    "options": {
+      "A": "同源重组",
+      "B": "非同源重组",
+      "C": "转座",
+      "D": "基因扩增",
+      "E": "RNAi"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "基因敲除原理",
+      "同源重组"
+    ],
+    "explanations": {
+      "A": "正确。传统基因敲除（基因打靶）的核心原理就是在胚胎干细胞中利用「DNA同源重组」，把带有筛选标记的打靶载体精准替换掉染色体上的内源靶基因。",
+      "B": "错误，非同源重组是随机插入，无法定点敲除特定基因。",
+      "C": "错误，转座子跳跃插入也是随机的，不用于经典定点基因敲除。",
+      "D": "错误，基因扩增是增加基因拷贝数，与敲除相反。",
+      "E": "错误，RNAi只能瞬时或转录后降低mRNA水平（敲低），不是基因组敲除原理。"
+    }
+  },
+  {
+    "id": "A123",
+    "type": "A",
+    "num": "123",
+    "q": "酵母单杂交用于检测",
+    "options": {
+      "A": "蛋白质-DNA相互作用",
+      "B": "蛋白质-蛋白质相互作用",
+      "C": "DNA-DNA相互作用",
+      "D": "DNA-RNA相互作用",
+      "E": "蛋白质-RNA相互作用"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "酵母单杂交"
+    ],
+    "explanations": {
+      "A": "正确。对比秒记：酵母「单」杂交 = 1个DNA序列（放报告基因上游当诱饵）+ 找能结合它的「蛋白质」（转录因子），即检测「蛋白质-DNA相互作用」；酵母「双」杂交才测蛋白质-蛋白质相互作用。",
+      "B": "错误，蛋白质-蛋白质相互作用用酵母「双」杂交检测。",
+      "C": "错误，DNA-DNA相互作用用核酸分子杂交检测。",
+      "D": "错误，DNA-RNA相互作用用核酸分子杂交检测。",
+      "E": "错误，蛋白质-RNA相互作用常用酵母三杂交或RIP检测。"
+    }
+  },
+  {
+    "id": "A124",
+    "type": "A",
+    "num": "124",
+    "q": "下列关于探针的叙述不正确的是",
+    "options": {
+      "A": "用于核酸分子杂交",
+      "B": "标记探针是为了方便后续的检测",
+      "C": "用于Southern印迹技术或Northern印迹技术",
+      "D": "已知探针序列就可通过对探针的检测来判断核酸样品的相关信息",
+      "E": "实时定量PCR技术总是需要使用探针"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "探针",
+      "实时定量PCR"
+    ],
+    "explanations": {
+      "A": "错误（叙述正确），探针是核酸分子杂交的必备工具。",
+      "B": "错误（叙述正确），标记（荧光/同位素/生物素）使杂交信号可被仪器检测。",
+      "C": "错误（叙述正确），Southern和Northern印迹均需使用核酸探针。",
+      "D": "错误（叙述正确），探针序列已知，结合信号即可反推待测样品中是否含有互补序列及含量。",
+      "E": "正确（本题选不正确）。实时定量PCR中的「SYBR Green荧光染料法」直接嵌入双链DNA发光，完全「不需要」探针，因此说“总是需要使用探针”是错的（和A20题的“不需要探针”刚好正反对比！）。"
+    }
+  },
+  {
+    "id": "A2_1",
+    "type": "A",
+    "num": "A2-1",
+    "q": "某研究小组发现X转录因子在乳腺癌组织中高表达，为了进一步研究该因子在乳腺癌发生发展中的作用及分子机制，想从寻找X因子所调控的靶基因入手分析。下列哪种方法可以高通量筛选X因子的靶基因",
+    "options": {
+      "A": "Southern印迹技术",
+      "B": "Northern印迹技术",
+      "C": "实时定量PCR",
+      "D": "FISH",
+      "E": "RNA-seq"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "RNA-seq",
+      "高通量筛选"
+    ],
+    "explanations": {
+      "A": "错误，Southern印迹只能低通量检测已知的单个DNA片段。",
+      "B": "错误，Northern印迹一次只测已知单个RNA，不能全基因组高通量筛选。",
+      "C": "错误，实时定量PCR适合验证少数已知候选靶基因，无法盲筛全基因组。",
+      "D": "错误，FISH是荧光原位杂交定位技术，不是高通量转录组筛查技术。",
+      "E": "正确。RNA-seq（高通量转录组测序）可以在过表达或敲低X转录因子后，一次性无偏倚地检测细胞内全部数万个基因mRNA表达的变化，从而高通量筛选出受X调控的下游靶基因！"
+    }
+  },
+  {
+    "id": "A2_2",
+    "type": "A",
+    "num": "A2-2",
+    "q": "某研究小组通过免疫组化染色发现B基因所表达的蛋白质在胃癌组织中升高。还可用下面哪种方法从蛋白水平检测该基因在胃癌组织中有高表达",
+    "options": {
+      "A": "Southern印迹技术",
+      "B": "Northern印迹技术",
+      "C": "Western印迹技术",
+      "D": "FISH",
+      "E": "实时定量PCR"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "Western印迹"
+    ],
+    "explanations": {
+      "A": "错误，Southern印迹检测的是DNA水平。",
+      "B": "错误，Northern印迹检测的是RNA（mRNA）水平。",
+      "C": "正确。Western印迹（蛋白质印迹）利用特异性抗体直接定量/半定量检测组织裂解液中目的「蛋白质」的表达量，与免疫组化互相印证。",
+      "D": "错误，FISH检测的是染色体或细胞内的核酸（DNA/RNA）。",
+      "E": "错误，实时定量PCR检测的是DNA或mRNA水平，不直接测蛋白质。"
+    }
+  },
+  {
+    "id": "A2_3",
+    "type": "A",
+    "num": "A2-3",
+    "q": "一科研工作者用含有F转录因子的核蛋白提取物与标记的探针进行了EMSA实验【图示说明：泳道1仅加标记探针（仅底部有游离探针带）；泳道2加标记探针+核蛋白（上方出现阻滞条带）；泳道3加标记探针+核蛋白+转录因子F抗体（阻滞条带进一步上移出现超滞后带Supershift）；泳道4加标记探针+核蛋白+无关IgG（阻滞条带位置不变）】。有关该实验结果的叙述最能说明下列哪种情况",
+    "options": {
+      "A": "转录因子F与探针之间有相互作用",
+      "B": "转录因子F与探针之间无相互作用",
+      "C": "不能确定转录因子F与探针之间的相互作用",
+      "D": "不能用ChIP技术进一步证实转录因子F与探针之间的相互作用",
+      "E": "IgG的作用是阳性对照"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "EMSA",
+      "超滞后实验"
+    ],
+    "explanations": {
+      "A": "正确。EMSA中出现阻滞带说明有核蛋白结合了DNA探针；加入特异性抗F抗体后条带进一步变重跑更慢（超滞后/Supershift），而加无关IgG不变，铁证了结合在探针上的正是转录因子F！",
+      "B": "错误，阻滞带与超滞后带的出现直接证明两者存在特异性结合。",
+      "C": "错误，加入特异性抗体出现超滞后带（Supershift）正是EMSA确认特定蛋白结合的金标准。",
+      "D": "错误，体外EMSA证实后，非常推荐再用ChIP技术进一步在「体内」活细胞水平证实。",
+      "E": "错误，无关IgG是用来排除抗体非特异性结合干扰的「阴性对照」，不是阳性对照。"
+    }
+  },
+  {
+    "id": "A2_4",
+    "type": "A",
+    "num": "A2-4",
+    "q": "凝胶过滤层析是最常用的蛋白质分离纯化的方法，层析柱内填满带有微孔的胶粒（如葡聚糖凝胶颗粒）制成。蛋白质溶液加于柱顶部，随着溶液向下渗漏，分管收集不同时间段流出的洗脱液就可使混合蛋白质样品得以分离。对于这种方法的原理，下列描述正确的是",
+    "options": {
+      "A": "根据蛋白质等电点的不同来分离",
+      "B": "根据蛋白质分子量的不同来分离蛋白",
+      "C": "分子量小的蛋白质首先从凝胶中分离出来，分子量大的蛋白质随后从凝胶中分离出来",
+      "D": "在一定pH的溶液中，酸性蛋白质可以吸附在凝胶上，而碱性蛋白质无法吸附，因此将酸性蛋白质和碱性蛋白质分离",
+      "E": "两种分子量接近、酸碱性差异的蛋白质可以用凝胶过滤的方法分离"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "凝胶过滤层析"
+    ],
+    "explanations": {
+      "A": "错误，按等电点分离的是等电聚焦电泳（IEF）。",
+      "B": "正确。凝胶过滤层析（分子筛层析/尺寸排阻层析）纯粹根据蛋白质「分子大小（分子量）」的差异进行分离。",
+      "C": "错误，顺序说反了！大分子进不去微孔走捷径「最先」流出，小分子钻微孔绕远路「最后」流出。",
+      "D": "错误，靠酸碱性/电荷吸附分离的是「离子交换层析」，凝胶过滤珠子不吸附蛋白。",
+      "E": "错误，分子量接近但酸碱性不同的蛋白质无法靠凝胶过滤分开，应改用离子交换层析或电泳。"
+    }
+  },
+  {
+    "id": "A2_5",
+    "type": "A",
+    "num": "A2-5",
+    "q": "一研究生用免疫荧光染色实验发现A蛋白和B蛋白共定位在细胞某一特定的位置，于是他想体外证明这两种蛋白之间是否有直接相互作用，可以用下列哪种技术",
+    "options": {
+      "A": "CoIP",
+      "B": "GST pull down",
+      "C": "酵母双杂交",
+      "D": "ChIP",
+      "E": "EMSA"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "蛋白质相互作用",
+      "GST pull-down"
+    ],
+    "explanations": {
+      "A": "错误，Co-IP是从细胞裂解液中拉取蛋白复合物，不能区分是直接结合还是靠第三方蛋白间接搭桥，且属于细胞内/裂解液体系。",
+      "B": "正确。抓住题干两个关键词：「体外」+「直接相互作用」→ 秒选 GST pull-down（标签融合蛋白沉降实验），用纯化的GST-A蛋白和纯化的B蛋白在体外直接孵育结合。",
+      "C": "错误，酵母双杂交是在活的酵母细胞「体内」进行的，不是体外实验。",
+      "D": "错误，ChIP是体内研究蛋白质-DNA相互作用。",
+      "E": "错误，EMSA是体外研究蛋白质-核酸相互作用。"
+    }
+  },
+  {
+    "id": "A2_6",
+    "type": "A",
+    "num": "A2-6",
+    "q": "如图是正常肝组织与肝癌组织的基因芯片的局部扫描结果图（注：正常肝组织的mRNA经逆转录成cDNA后用绿色荧光标记，肝癌组织的用红色荧光标记，二者cDNA等量混合后进行芯片实验）【图示说明：芯片上8个位点a～h中，c、h呈红色荧光，b、d、e呈黄色荧光，a、f、g呈绿色荧光】。请问哪几种基因在癌组织中表达升高",
+    "options": {
+      "A": "a, f, g",
+      "B": "b, d, e",
+      "C": "c, h",
+      "D": "b, d, c, e, h",
+      "E": "a, b, e, f, g"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "基因芯片",
+      "双色荧光判读"
+    ],
+    "explanations": {
+      "A": "错误，a、f、g呈绿色，说明正常肝组织（绿标）cDNA占优势，即在癌组织中表达「降低」。",
+      "B": "错误，b、d、e呈黄色（红+绿等量叠加呈黄色），说明在癌组织与正常组织中表达量「无明显变化」。",
+      "C": "正确！双色芯片看颜色秒判：肝癌标红色、正常标绿色→「红升绿降黄不变」，所以呈红色的 c、h 在肝癌组织中表达升高！",
+      "D": "错误，b、d、e为黄色，表达无明显升高。",
+      "E": "错误，包含绿色（降低）和黄色（不变）点，未选出纯红色（升高）点。"
+    }
+  },
+  {
+    "id": "A2_7",
+    "type": "A",
+    "num": "A2-7",
+    "q": "研究人员想快速、简单地研究某一基因在乳腺癌组织的表达情况，可以采用下列哪种杂交技术",
+    "options": {
+      "A": "Southern印迹技术",
+      "B": "Northern印迹技术",
+      "C": "Western印迹技术",
+      "D": "Dot印迹技术",
+      "E": "FISH"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "斑点杂交",
+      "Dot blot"
+    ],
+    "explanations": {
+      "A": "错误，Southern印迹测的是基因组DNA而非基因表达，且流程繁琐耗时。",
+      "B": "错误，Northern印迹虽可测mRNA表达，但需跑变性胶和转膜，不够“快速、简单”。",
+      "C": "错误，Western印迹需SDS-PAGE电泳、转膜和抗体孵育，流程较长，且不属于核酸杂交。",
+      "D": "正确。Dot印迹（斑点印迹/斑点杂交）省去了酶切和凝胶电泳步骤，直接把样品点样到膜上杂交，最大特点就是「快速、简单、高灵敏度」（缺点是不能测定分子大小）。",
+      "E": "错误，FISH需制片、变性、杂交和荧光显微镜观察，操作不如斑点杂交简单快捷。"
+    }
+  },
+  {
+    "id": "A2_8",
+    "type": "A",
+    "num": "A2-8",
+    "q": "下列杂交技术中没有与印迹技术联用的是",
+    "options": {
+      "A": "Southern印迹技术",
+      "B": "Northern印迹技术",
+      "C": "Western印迹技术",
+      "D": "免疫电泳印迹技术",
+      "E": "FISH"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "FISH",
+      "印迹技术"
+    ],
+    "explanations": {
+      "A": "错误，Southern印迹联用了转膜印迹和核酸杂交。",
+      "B": "错误，Northern印迹联用了转膜印迹和核酸杂交。",
+      "C": "错误，Western印迹本身就是蛋白质转膜印迹技术。",
+      "D": "错误，免疫电泳印迹技术也包含电泳转印步骤。",
+      "E": "正确。FISH（荧光原位杂交）是直接在载玻片上的完整细胞、组织切片或中期染色体「原位」直接加探针杂交，完全不需要把核酸转移（印迹）到膜上！"
+    }
+  },
+  {
+    "id": "A2_9",
+    "type": "A",
+    "num": "A2-9",
+    "q": "欲研究G基因在肝细胞再生过程中的作用，下面哪种技术和方法可以建立只在肝细胞而不在其他细胞或组织脏器敲除G基因的小鼠动物模型",
+    "options": {
+      "A": "注射siRNA序列",
+      "B": "注射表达siRNA序列的载体",
+      "C": "注射miRNA",
+      "D": "Cre-LoxP系统",
+      "E": "注射核酶"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "条件性基因敲除",
+      "Cre/LoxP系统"
+    ],
+    "explanations": {
+      "A": "错误，注射siRNA是瞬时RNA水平敲低，无法实现稳定基因组敲除。",
+      "B": "错误，siRNA载体属于转录后基因沉默（敲低），不是基因敲除动物模型。",
+      "C": "错误，注射miRNA不能特异性从DNA水平敲除G基因。",
+      "D": "正确。构建条件性基因敲除小鼠的标准工具就是「Cre-LoxP系统」：把G基因两端加上LoxP位点的小鼠（G-flox）与肝细胞特异性表达Cre的小鼠（如Alb-Cre）交配，后代就只在肝细胞中把G基因精准切掉！",
+      "E": "错误，注射核酶仅在RNA水平切割，不能构建组织特异性基因敲除小鼠。"
+    }
+  },
+  {
+    "id": "A2_10",
+    "type": "A",
+    "num": "A2-10",
+    "q": "聚合酶链反应（polymerase chain reaction, PCR）可将微量的目的DNA片段大量扩增，是分子生物学研究中应用最为广泛的方法，可分为常规PCR和实时定量PCR。下列PCR技术中没有使用荧光标记物质的是",
+    "options": {
+      "A": "Molecular beacon探针法",
+      "B": "SYBR Green荧光染料实时PCR",
+      "C": "TaqMan探针法",
+      "D": "常规PCR",
+      "E": "FRET探针法"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "常规PCR",
+      "实时定量PCR"
+    ],
+    "explanations": {
+      "A": "错误，分子信标（Molecular beacon）属于实时定量PCR，两端标有荧光报告和淬灭基团。",
+      "B": "错误，SYBR Green本身就是嵌入双链DNA发光的荧光染料。",
+      "C": "错误，TaqMan探针标有5'荧光报告基团和3'荧光淬灭基团。",
+      "D": "正确。常规PCR反应管里只加模板、引物、dNTP、Taq酶和缓冲液，全程不加荧光标记物，扩增完后再跑琼脂糖凝胶电泳看条带。",
+      "E": "错误，FRET双杂交探针标记了荧光供体和荧光受体基团。"
+    }
+  },
+  {
+    "id": "A2_11",
+    "type": "A",
+    "num": "A2-11",
+    "q": "已知某核酸内切酶在一双链环状DNA上有5个切点，如果用该酶切割此DNA，可以产生几个片段",
+    "options": {
+      "A": "7",
+      "B": "6",
+      "C": "5",
+      "D": "4",
+      "E": "3"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "限制性核酸内切酶",
+      "环状DNA酶切"
+    ],
+    "explanations": {
+      "A": "错误，环状DNA切n刀产生n个片段，不是n+2。",
+      "B": "错误，「线状」DNA切5刀才会产生 5+1 = 6 个片段！本题是「环状」DNA，注意审题。",
+      "C": "正确！像切甜甜圈一样：在封闭圆环上切1刀变成1条线，切5刀正好分成 5 段！",
+      "D": "错误，切5刀不会只得到4个片段。",
+      "E": "错误，切5刀得到5个片段而非3个。"
+    }
+  },
+  {
+    "id": "A2_12",
+    "type": "A",
+    "num": "A2-12",
+    "q": "对于肝组织的cDNA文库和基因组DNA文库比较的叙述不正确的是",
+    "options": {
+      "A": "cDNA文库不含基因的启动子序列，但含有编码序列",
+      "B": "基因组DNA文库含有基因的启动子序列、非编码序列和编码序列",
+      "C": "cDNA文库不含内含子序列，而基因组DNA文库则含有",
+      "D": "cDNA文库和基因组DNA文库都含有外显子序列",
+      "E": "cDNA文库不含有基因的启动子序列，但含有内含子序列"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "cDNA文库",
+      "基因组DNA文库"
+    ],
+    "explanations": {
+      "A": "错误（叙述正确），cDNA来自成熟mRNA，无启动子但含完整编码区。",
+      "B": "错误（叙述正确），基因组DNA文库包含染色体上全部序列（启动子、外显子、内含子等）。",
+      "C": "错误（叙述正确），成熟mRNA在剪接时已经把内含子全切掉了，所以cDNA不含内含子。",
+      "D": "错误（叙述正确），外显子既保留在基因组DNA里，也保留在成熟mRNA/cDNA里。",
+      "E": "正确（本题选不正确）。cDNA是以剪接成熟的mRNA为模板逆转录而来的，既「不含启动子」，也「不含内含子」！"
+    }
+  },
+  {
+    "id": "A2_13",
+    "type": "A",
+    "num": "A2-13",
+    "q": "用限制性核酸内切酶切割DNA时，所得片段的长度与该酶所专一性作用的核苷酸序列的碱基对有关。如果用限制性核酸内切酶HaeⅢ（特异性识别序列为GGCC）切割一含有50% GC含量的高分子量DNA分子的均一群体，并假定DNA核苷酸序列是随机分布的，片段的平均长度应该是多少bp",
+    "options": {
+      "A": "32",
+      "B": "64",
+      "C": "128",
+      "D": "256",
+      "E": "512"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "限制性核酸内切酶",
+      "切割频率计算"
+    ],
+    "explanations": {
+      "A": "错误，32远小于 4⁴。",
+      "B": "错误，64 是 4³（对应3碱基识别位点）。",
+      "C": "错误，128不是4的整数次幂。",
+      "D": "正确！因为GC含量为50%，所以A、T、G、C各占 1/4。HaeⅢ识别4个碱基（GGCC），随机出现GGCC的概率 = (1/4)⁴ = 1/256，因此平均每隔 256 bp 切一次，片段平均长度为 256 bp！",
+      "E": "错误，512计算有误（若为6碱基酶如EcoRI则是 4⁶ = 4096 bp）。"
+    }
+  },
+  {
+    "id": "A2_14",
+    "type": "A",
+    "num": "A2-14",
+    "q": "临床发现一组患者因无法清除体内的代谢废物而造成代谢紊乱。其可能的发病机制与X基因有关，其编码的蛋白产物为Y。对样本进行分组诊断：A是正常人，B是隐性携带者（其后代表现出代谢异常），C、D、E是患者。【3种印迹结果示意图说明：①Southern印迹：A有1条上部正常带；B有1条上部正常带+1条下部突变带；C仅有1条下部突变带；D、E均有1条上部正常带。②Northern印迹：A、B、E有条带，C、D无条带。③Western印迹：A、B有条带，C、D、E无条带。】有关对这组患者的下述分析，不正确的是",
+    "options": {
+      "A": "患者B的一个等位基因正常，另外一个发生突变，但X基因可正常转录和翻译",
+      "B": "患者C的等位基因正常，但X基因既不转录也不翻译",
+      "C": "患者D的基因正常，但不转录、不翻译",
+      "D": "患者E的基因正常，转录但不翻译",
+      "E": "患者B不表现出临床症状"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "Southern印迹",
+      "Northern印迹",
+      "Western印迹综合判读"
+    ],
+    "explanations": {
+      "A": "错误（分析正确），B的Southern有正常+突变两条带（杂合子），Northern和Western都有正常条带，说明正常等位基因可正常转录和翻译。",
+      "B": "正确（本题选不正确）。看Southern印迹（测DNA）：患者C的DNA条带在「下方突变位置」，与正常人A位置不同，说明患者C的「等位基因发生了突变（纯合突变）」，并不是“等位基因正常”！",
+      "C": "错误（分析正确），D的Southern带位置正常，但Northern（mRNA）和Western（蛋白）均无条带，说明DNA大结构正常但既不转录也不翻译（如启动子点突变）。",
+      "D": "错误（分析正确），E的Southern和Northern均有正常条带，但Western无条带，说明能转录出mRNA但不能翻译出正常蛋白（如无义突变）。",
+      "E": "错误（分析正确），B是隐性携带者且有正常蛋白Y表达，因此不表现出临床症状。"
+    }
+  },
+  {
+    "id": "A2_15",
+    "type": "A",
+    "num": "A2-15",
+    "q": "镰状细胞贫血是由于β-珠蛋白基因的第6位密码子由GAA突变为GUA，导致HbS的β链第6位的谷氨酸被缬氨酸替代。下述关于从分子水平诊断镰状细胞贫血的技术或方法的叙述，不正确的是",
+    "options": {
+      "A": "PCR/限制酶谱分析",
+      "B": "PCR/DNA sequencing",
+      "C": "用特异的寡核苷酸探针进行Southern印迹技术分析",
+      "D": "测定异常血红蛋白患者的珠蛋白mRNA的RT-PCR产物序列",
+      "E": "Western印迹技术检测珠蛋白分子量的变化"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "基因诊断",
+      "镰状细胞贫血",
+      "Western印迹"
+    ],
+    "explanations": {
+      "A": "错误（方法正确），该点突变恰好破坏了限制酶MstⅡ的切点，可用PCR-RFLP（限制酶谱）精准诊断。",
+      "B": "错误（方法正确），PCR扩增后直接DNA测序是检测点突变的金标准。",
+      "C": "错误（方法正确），用等位基因特异性寡核苷酸（ASO）探针杂交可区分单个碱基突变。",
+      "D": "错误（方法正确），反转录测序mRNA同样能查出GAA→GUA的突变。",
+      "E": "正确（本题选不正确）。谷氨酸（分子量147）换成缬氨酸（分子量117），整个146个氨基酸的β珠蛋白分子量只差了区区30道尔顿（约0.2%），SDS-PAGE/Western印迹根本看不出分子量差别！（注：因为谷氨酸带负电而缬氨酸中性，可用「电泳电荷差异」区分，但不是测分子量变化）。"
+    }
+  },
+  {
+    "id": "A2_16",
+    "type": "A",
+    "num": "A2-16",
+    "q": "2018年12月，世界顶尖学术期刊、英国《自然》杂志（Nature）发布了本年度影响世界的十大科学人物，其中，因世界首例基因编辑婴儿饱受争议的中国学者贺建奎名列其中。他运用CRISPR-Cas9基因编辑技术获得了免疫艾滋病的基因编辑婴儿。有关CRISPR-Cas9技术和该事件的叙述，不正确的是",
+    "options": {
+      "A": "CRISPR-Cas9技术是从DNA水平上敲除目的基因",
+      "B": "CRISPR-Cas9技术存在脱靶效应",
+      "C": "CRISPR-Cas9技术不能用于人类生殖细胞的研究",
+      "D": "在该例基因编辑婴儿中，靶基因是CCR5基因",
+      "E": "基因编辑技术用于人类传染性疾病的预防是可行的，他的做法也是完全可以接受的"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "CRISPR/Cas9",
+      "基因编辑伦理"
+    ],
+    "explanations": {
+      "A": "错误（叙述正确），CRISPR-Cas9直接在基因组DNA水平切割并敲除目的基因。",
+      "B": "错误（叙述正确），sgRNA可能误结合相似序列引起不可预测的脱靶突变。",
+      "C": "错误（按教材与法规态度，严格禁止对人类生殖细胞/胚胎进行可妊娠的临床基因编辑）。",
+      "D": "错误（叙述正确），CCR5是HIV病毒入侵T细胞的辅助受体，该事件敲除的就是CCR5基因。",
+      "E": "正确（本题选不正确）。对人类胚胎进行可遗传的生殖系基因编辑存在严重的脱靶安全隐患与伦理红线（且艾滋病母婴阻断已有成熟安全手段），该做法严重违反科研伦理与法律法规，绝不可接受。"
+    }
+  },
+  {
+    "id": "B1",
+    "type": "A",
+    "subType": "B",
+    "num": "B1",
+    "groupLabel": "B型题（1～3题共用备选答案：A. DNA  B. RNA  C. 蛋白质  D. 脂肪  E. 糖）",
+    "q": "Southern印迹检测的物质是",
+    "options": {
+      "A": "DNA",
+      "B": "RNA",
+      "C": "蛋白质",
+      "D": "脂肪",
+      "E": "糖"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "Southern印迹"
+    ],
+    "explanations": {
+      "A": "正确。口诀「SNOW DROP」：Southern 对应 DNA。",
+      "B": "错误，RNA对应Northern印迹。",
+      "C": "错误，蛋白质对应Western印迹。",
+      "D": "错误，三大印迹均不用于检测脂肪。",
+      "E": "错误，三大印迹均不用于检测糖类。"
+    }
+  },
+  {
+    "id": "B2",
+    "type": "A",
+    "subType": "B",
+    "num": "B2",
+    "groupLabel": "B型题（1～3题共用备选答案：A. DNA  B. RNA  C. 蛋白质  D. 脂肪  E. 糖）",
+    "q": "Northern印迹检测的物质是",
+    "options": {
+      "A": "DNA",
+      "B": "RNA",
+      "C": "蛋白质",
+      "D": "脂肪",
+      "E": "糖"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "Northern印迹"
+    ],
+    "explanations": {
+      "A": "错误，DNA对应Southern印迹。",
+      "B": "正确。口诀「SNOW DROP」：Northern 对应 RNA。",
+      "C": "错误，蛋白质对应Western印迹。",
+      "D": "错误，Northern印迹不检测脂肪。",
+      "E": "错误，Northern印迹不检测糖类。"
+    }
+  },
+  {
+    "id": "B3",
+    "type": "A",
+    "subType": "B",
+    "num": "B3",
+    "groupLabel": "B型题（1～3题共用备选答案：A. DNA  B. RNA  C. 蛋白质  D. 脂肪  E. 糖）",
+    "q": "Western印迹检测的物质是",
+    "options": {
+      "A": "DNA",
+      "B": "RNA",
+      "C": "蛋白质",
+      "D": "脂肪",
+      "E": "糖"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "Western印迹"
+    ],
+    "explanations": {
+      "A": "错误，DNA对应Southern印迹。",
+      "B": "错误，RNA对应Northern印迹。",
+      "C": "正确。口诀「SNOW DROP」：Western 对应 Protein（蛋白质）。",
+      "D": "错误，Western印迹不检测脂肪。",
+      "E": "错误，Western印迹不检测糖类。"
+    }
+  },
+  {
+    "id": "B4",
+    "type": "A",
+    "subType": "B",
+    "num": "B4",
+    "groupLabel": "B型题（4～8题共用备选答案）",
+    "q": "主要用于研究蛋白质与蛋白质相互作用的技术是",
+    "options": {
+      "A": "EMSA或ChIP",
+      "B": "酵母双杂交技术",
+      "C": "PCR技术",
+      "D": "基因芯片技术",
+      "E": "RNAi技术"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "酵母双杂交"
+    ],
+    "explanations": {
+      "A": "错误，EMSA和ChIP用于研究DNA与蛋白质的相互作用。",
+      "B": "正确。酵母双杂交是研究蛋白质-蛋白质相互作用的经典高通量方法。",
+      "C": "错误，PCR用于核酸扩增与微量分析。",
+      "D": "错误，基因芯片用于大规模基因表达水平分析。",
+      "E": "错误，RNAi用于特异性抑制内源基因表达。"
+    }
+  },
+  {
+    "id": "B5",
+    "type": "A",
+    "subType": "B",
+    "num": "B5",
+    "groupLabel": "B型题（4～8题共用备选答案）",
+    "q": "主要用于研究DNA与蛋白质相互作用的技术是",
+    "options": {
+      "A": "EMSA或ChIP",
+      "B": "酵母双杂交技术",
+      "C": "PCR技术",
+      "D": "基因芯片技术",
+      "E": "RNAi技术"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "EMSA",
+      "ChIP"
+    ],
+    "explanations": {
+      "A": "正确。EMSA（体外）和ChIP（体内）是研究DNA-蛋白质相互作用的两大核心技术。",
+      "B": "错误，酵母双杂交研究蛋白质-蛋白质相互作用。",
+      "C": "错误，PCR用于核酸扩增。",
+      "D": "错误，基因芯片用于高通量基因表达分析。",
+      "E": "错误，RNAi用于转录后基因沉默。"
+    }
+  },
+  {
+    "id": "B6",
+    "type": "A",
+    "subType": "B",
+    "num": "B6",
+    "groupLabel": "B型题（4～8题共用备选答案）",
+    "q": "能够对核酸进行微量分析的技术是",
+    "options": {
+      "A": "EMSA或ChIP",
+      "B": "酵母双杂交技术",
+      "C": "PCR技术",
+      "D": "基因芯片技术",
+      "E": "RNAi技术"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "PCR技术"
+    ],
+    "explanations": {
+      "A": "错误，EMSA/ChIP用于研究核酸-蛋白结合。",
+      "B": "错误，酵母双杂交研究蛋白互作。",
+      "C": "正确。PCR可在几小时内将极微量（甚至单拷贝）的目标DNA指数级扩增数百万倍，最适合核酸微量分析。",
+      "D": "错误，基因芯片用于大规模平行表达谱分析。",
+      "E": "错误，RNAi用于抑制基因表达。"
+    }
+  },
+  {
+    "id": "B7",
+    "type": "A",
+    "subType": "B",
+    "num": "B7",
+    "groupLabel": "B型题（4～8题共用备选答案）",
+    "q": "能够对基因表达水平进行大规模分析的技术是",
+    "options": {
+      "A": "EMSA或ChIP",
+      "B": "酵母双杂交技术",
+      "C": "PCR技术",
+      "D": "基因芯片技术",
+      "E": "RNAi技术"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "基因芯片"
+    ],
+    "explanations": {
+      "A": "错误，EMSA/ChIP不直接用于大规模基因表达谱分析。",
+      "B": "错误，酵母双杂交研究蛋白互作。",
+      "C": "错误，常规PCR一次只能分析少量基因，不是大规模高通量分析。",
+      "D": "正确。基因芯片可在一张芯片上同时平行检测数万个基因的表达水平，实现大规模高通量分析。",
+      "E": "错误，RNAi用于敲低基因表达。"
+    }
+  },
+  {
+    "id": "B8",
+    "type": "A",
+    "subType": "B",
+    "num": "B8",
+    "groupLabel": "B型题（4～8题共用备选答案）",
+    "q": "能够抑制细胞内源性目的基因表达的技术是",
+    "options": {
+      "A": "EMSA或ChIP",
+      "B": "酵母双杂交技术",
+      "C": "PCR技术",
+      "D": "基因芯片技术",
+      "E": "RNAi技术"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "RNAi"
+    ],
+    "explanations": {
+      "A": "错误，EMSA/ChIP是检测结合的技术，不抑制基因表达。",
+      "B": "错误，酵母双杂交用于检测蛋白互作。",
+      "C": "错误，PCR是体外核酸扩增技术。",
+      "D": "错误，基因芯片是检测技术。",
+      "E": "正确。RNAi（RNA干扰）利用siRNA诱导靶mRNA特异性降解，从而高效抑制细胞内源性目的基因的表达。"
+    }
+  },
+  {
+    "id": "B9",
+    "type": "A",
+    "subType": "B",
+    "num": "B9",
+    "groupLabel": "B型题（9～13题共用备选答案）",
+    "q": "可以分析mRNA表达水平的PCR技术是",
+    "options": {
+      "A": "RT-PCR",
+      "B": "甲基化特异性PCR",
+      "C": "巢式PCR",
+      "D": "原位PCR",
+      "E": "多重PCR"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "RT-PCR",
+      "PCR衍生技术"
+    ],
+    "explanations": {
+      "A": "正确。RT-PCR（逆转录PCR）先将mRNA逆转录为cDNA再扩增，专门用于检测和分析mRNA表达水平。",
+      "B": "错误，甲基化特异性PCR（MSP）用于检测DNA启动子区CpG岛甲基化状态。",
+      "C": "错误，巢式PCR用内外两套引物提高扩增特异性和灵敏度。",
+      "D": "错误，原位PCR用于在组织切片或细胞内原位定位扩增核酸。",
+      "E": "错误，多重PCR在同一反应管同时扩增多个基因。"
+    }
+  },
+  {
+    "id": "B10",
+    "type": "A",
+    "subType": "B",
+    "num": "B10",
+    "groupLabel": "B型题（9～13题共用备选答案）",
+    "q": "用于研究基因甲基化状态的PCR技术是",
+    "options": {
+      "A": "RT-PCR",
+      "B": "甲基化特异性PCR",
+      "C": "巢式PCR",
+      "D": "原位PCR",
+      "E": "多重PCR"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "甲基化特异性PCR",
+      "MSP"
+    ],
+    "explanations": {
+      "A": "错误，RT-PCR用于分析mRNA表达。",
+      "B": "正确。甲基化特异性PCR（MSP）先用亚硫酸氢钠处理DNA（未甲基化的C变成U，甲基化的C不变），再用特异性引物扩增以判断基因甲基化状态。",
+      "C": "错误，巢式PCR用于提高扩增特异性。",
+      "D": "错误，原位PCR用于细胞内定位扩增。",
+      "E": "错误，多重PCR用于同时扩增多个基因。"
+    }
+  },
+  {
+    "id": "B11",
+    "type": "A",
+    "subType": "B",
+    "num": "B11",
+    "groupLabel": "B型题（9～13题共用备选答案）",
+    "q": "使用两套引物的PCR技术是",
+    "options": {
+      "A": "RT-PCR",
+      "B": "甲基化特异性PCR",
+      "C": "巢式PCR",
+      "D": "原位PCR",
+      "E": "多重PCR"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "巢式PCR"
+    ],
+    "explanations": {
+      "A": "错误，常规RT-PCR使用一对特异性PCR引物。",
+      "B": "错误，MSP针对甲基化/非甲基化设计引物，不是经典“内外两套套娃引物”定义。",
+      "C": "正确。巢式PCR（nested PCR）像套娃一样使用「外侧」和「内侧」两套引物进行两轮扩增，极大降低非特异性扩增、提高灵敏度。",
+      "D": "错误，原位PCR强调在细胞原位扩增。",
+      "E": "错误，多重PCR使用「多对」针对不同基因的引物，而非针对同一目标的内外两套引物。"
+    }
+  },
+  {
+    "id": "B12",
+    "type": "A",
+    "subType": "B",
+    "num": "B12",
+    "groupLabel": "B型题（9～13题共用备选答案）",
+    "q": "可以直接对组织细胞内的核酸进行扩增检测的PCR技术是",
+    "options": {
+      "A": "RT-PCR",
+      "B": "甲基化特异性PCR",
+      "C": "巢式PCR",
+      "D": "原位PCR",
+      "E": "多重PCR"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "原位PCR"
+    ],
+    "explanations": {
+      "A": "错误，RT-PCR需先裂解提取RNA在试管中反应。",
+      "B": "错误，MSP需先提取基因组DNA进行亚硫酸氢钠处理。",
+      "C": "错误，巢式PCR在反应管中进行。",
+      "D": "正确。原位PCR（in situ PCR）直接把固定在载玻片上的完整组织或细胞作为反应微室进行PCR扩增，兼顾高灵敏度和细胞定位。",
+      "E": "错误，多重PCR是在试管中同时扩增多个基因。"
+    }
+  },
+  {
+    "id": "B13",
+    "type": "A",
+    "subType": "B",
+    "num": "B13",
+    "groupLabel": "B型题（9～13题共用备选答案）",
+    "q": "可以同时扩增检测多个基因的PCR技术是",
+    "options": {
+      "A": "RT-PCR",
+      "B": "甲基化特异性PCR",
+      "C": "巢式PCR",
+      "D": "原位PCR",
+      "E": "多重PCR"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "多重PCR"
+    ],
+    "explanations": {
+      "A": "错误，RT-PCR主要解决RNA模板的逆转录扩增。",
+      "B": "错误，MSP用于检测甲基化状态。",
+      "C": "错误，巢式PCR两套引物扩增的是同一个目的基因。",
+      "D": "错误，原位PCR侧重细胞内定位扩增。",
+      "E": "正确。多重PCR（multiplex PCR）在同一管中加入多对特异性引物，一次反应同时扩增出多个不同长度的目的基因片段。"
+    }
+  },
+  {
+    "id": "B14",
+    "type": "A",
+    "subType": "B",
+    "num": "B14",
+    "groupLabel": "B型题（14～18题共用备选答案）",
+    "q": "RNAi是指",
+    "options": {
+      "A": "RNA干扰",
+      "B": "双链RNA",
+      "C": "短发夹状RNA",
+      "D": "小干扰RNA",
+      "E": "微RNA"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "RNAi术语"
+    ],
+    "explanations": {
+      "A": "正确。RNAi = RNA interference，即RNA干扰。",
+      "B": "错误，双链RNA缩写为dsRNA。",
+      "C": "错误，短发夹状RNA缩写为shRNA。",
+      "D": "错误，小干扰RNA缩写为siRNA。",
+      "E": "错误，微RNA缩写为miRNA。"
+    }
+  },
+  {
+    "id": "B15",
+    "type": "A",
+    "subType": "B",
+    "num": "B15",
+    "groupLabel": "B型题（14～18题共用备选答案）",
+    "q": "dsRNA是指",
+    "options": {
+      "A": "RNA干扰",
+      "B": "双链RNA",
+      "C": "短发夹状RNA",
+      "D": "小干扰RNA",
+      "E": "微RNA"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "RNAi术语"
+    ],
+    "explanations": {
+      "A": "错误，RNA干扰缩写为RNAi。",
+      "B": "正确。dsRNA = double-stranded RNA，即双链RNA。",
+      "C": "错误，短发夹状RNA缩写为shRNA。",
+      "D": "错误，小干扰RNA缩写为siRNA。",
+      "E": "错误，微RNA缩写为miRNA。"
+    }
+  },
+  {
+    "id": "B16",
+    "type": "A",
+    "subType": "B",
+    "num": "B16",
+    "groupLabel": "B型题（14～18题共用备选答案）",
+    "q": "shRNA是指",
+    "options": {
+      "A": "RNA干扰",
+      "B": "双链RNA",
+      "C": "短发夹状RNA",
+      "D": "小干扰RNA",
+      "E": "微RNA"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "RNAi术语"
+    ],
+    "explanations": {
+      "A": "错误，RNA干扰缩写为RNAi。",
+      "B": "错误，双链RNA缩写为dsRNA。",
+      "C": "正确。shRNA = short hairpin RNA，即短发夹状RNA（常通过质粒/病毒载体在细胞内表达后经Dicer切成siRNA）。",
+      "D": "错误，小干扰RNA缩写为siRNA。",
+      "E": "错误，微RNA缩写为miRNA。"
+    }
+  },
+  {
+    "id": "B17",
+    "type": "A",
+    "subType": "B",
+    "num": "B17",
+    "groupLabel": "B型题（14～18题共用备选答案）",
+    "q": "siRNA是指",
+    "options": {
+      "A": "RNA干扰",
+      "B": "双链RNA",
+      "C": "短发夹状RNA",
+      "D": "小干扰RNA",
+      "E": "微RNA"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "RNAi术语"
+    ],
+    "explanations": {
+      "A": "错误，RNA干扰缩写为RNAi。",
+      "B": "错误，双链RNA缩写为dsRNA。",
+      "C": "错误，短发夹状RNA缩写为shRNA。",
+      "D": "正确。siRNA = small interfering RNA，即小干扰RNA（长约21～23 nt）。",
+      "E": "错误，微RNA缩写为miRNA。"
+    }
+  },
+  {
+    "id": "B18",
+    "type": "A",
+    "subType": "B",
+    "num": "B18",
+    "groupLabel": "B型题（14～18题共用备选答案）",
+    "q": "miRNA是指",
+    "options": {
+      "A": "RNA干扰",
+      "B": "双链RNA",
+      "C": "短发夹状RNA",
+      "D": "小干扰RNA",
+      "E": "微RNA"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "RNAi术语"
+    ],
+    "explanations": {
+      "A": "错误，RNA干扰缩写为RNAi。",
+      "B": "错误，双链RNA缩写为dsRNA。",
+      "C": "错误，短发夹状RNA缩写为shRNA。",
+      "D": "错误，小干扰RNA缩写为siRNA。",
+      "E": "正确。miRNA = microRNA，即微RNA（内源性小分子非编码调控RNA）。"
+    }
+  },
+  {
+    "id": "B19",
+    "type": "A",
+    "subType": "B",
+    "num": "B19",
+    "groupLabel": "B型题（19～22题共用备选答案）",
+    "q": "体外研究蛋白质-蛋白质直接相互作用技术的是",
+    "options": {
+      "A": "EMSA",
+      "B": "ChIP",
+      "C": "GST pull down",
+      "D": "FISH",
+      "E": "酵母双杂交"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "GST pull-down"
+    ],
+    "explanations": {
+      "A": "错误，EMSA是体外研究DNA-蛋白质相互作用。",
+      "B": "错误，ChIP是体内研究DNA-蛋白质相互作用。",
+      "C": "正确。GST pull-down使用体外纯化的融合蛋白直接孵育沉淀，专门用于体外证实蛋白质-蛋白质直接相互作用。",
+      "D": "错误，FISH用于基因染色体定位。",
+      "E": "错误，酵母双杂交是在酵母细胞「体内」研究蛋白互作。"
+    }
+  },
+  {
+    "id": "B20",
+    "type": "A",
+    "subType": "B",
+    "num": "B20",
+    "groupLabel": "B型题（19～22题共用备选答案）",
+    "q": "体外研究DNA-蛋白质相互作用技术的是",
+    "options": {
+      "A": "EMSA",
+      "B": "ChIP",
+      "C": "GST pull down",
+      "D": "FISH",
+      "E": "酵母双杂交"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "EMSA"
+    ],
+    "explanations": {
+      "A": "正确。EMSA（凝胶迁移阻滞分析）是在体外检测蛋白质与标记DNA探针结合的经典方法。",
+      "B": "错误，ChIP是「体内」研究DNA-蛋白质相互作用。",
+      "C": "错误，GST pull-down研究蛋白质-蛋白质相互作用。",
+      "D": "错误，FISH用于染色体原位定位。",
+      "E": "错误，酵母双杂交研究蛋白质-蛋白质相互作用。"
+    }
+  },
+  {
+    "id": "B21",
+    "type": "A",
+    "subType": "B",
+    "num": "B21",
+    "groupLabel": "B型题（19～22题共用备选答案）",
+    "q": "体内研究DNA-蛋白质相互作用技术的是",
+    "options": {
+      "A": "EMSA",
+      "B": "ChIP",
+      "C": "GST pull down",
+      "D": "FISH",
+      "E": "酵母双杂交"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "ChIP"
+    ],
+    "explanations": {
+      "A": "错误，EMSA是体外技术。",
+      "B": "正确。ChIP（染色质免疫沉淀）在活细胞内直接交联固定染色质DNA与结合蛋白，真实反映体内DNA-蛋白质相互作用。",
+      "C": "错误，GST pull-down是体外蛋白互作技术。",
+      "D": "错误，FISH用于染色体基因定位。",
+      "E": "错误，酵母双杂交研究蛋白-蛋白互作。"
+    }
+  },
+  {
+    "id": "B22",
+    "type": "A",
+    "subType": "B",
+    "num": "B22",
+    "groupLabel": "B型题（19～22题共用备选答案）",
+    "q": "研究某一基因在染色体上定位的技术是",
+    "options": {
+      "A": "EMSA",
+      "B": "ChIP",
+      "C": "GST pull down",
+      "D": "FISH",
+      "E": "酵母双杂交"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "FISH"
+    ],
+    "explanations": {
+      "A": "错误，EMSA不能做染色体定位。",
+      "B": "错误，ChIP用于检测蛋白结合DNA序列，不直接在染色体形态上显像定位。",
+      "C": "错误，GST pull-down用于蛋白互作。",
+      "D": "正确。FISH（荧光原位杂交）将荧光探针直接杂交到中期染色体涂片上，荧光显微镜下直接定位基因在染色体上的精确区带。",
+      "E": "错误，酵母双杂交用于蛋白互作。"
+    }
+  },
+  {
+    "id": "B23",
+    "type": "A",
+    "subType": "B",
+    "num": "B23",
+    "groupLabel": "B型题（23～27题共用备选答案）",
+    "q": "高通量研究蛋白质表达谱、蛋白质功能、蛋白质相互作用的技术是",
+    "options": {
+      "A": "组织芯片",
+      "B": "cDNA芯片",
+      "C": "ChIP-on-chip",
+      "D": "蛋白质芯片",
+      "E": "RNA-seq"
+    },
+    "ans": [
+      "D"
+    ],
+    "topics": [
+      "蛋白质芯片"
+    ],
+    "explanations": {
+      "A": "错误，组织芯片用于高通量研究基因/蛋白在不同组织样本中的分布表达。",
+      "B": "错误，cDNA芯片用于高通量研究mRNA表达水平。",
+      "C": "错误，ChIP-on-chip用于高通量研究转录因子结合的DNA片段。",
+      "D": "正确。蛋白质芯片（抗体/蛋白微阵列）可高通量平行分析蛋白质表达谱、功能修饰及蛋白间相互作用。",
+      "E": "错误，RNA-seq是高通量RNA转录组测序。"
+    }
+  },
+  {
+    "id": "B24",
+    "type": "A",
+    "subType": "B",
+    "num": "B24",
+    "groupLabel": "B型题（23～27题共用备选答案）",
+    "q": "高通量研究mRNA表达水平的技术是",
+    "options": {
+      "A": "组织芯片",
+      "B": "cDNA芯片",
+      "C": "ChIP-on-chip",
+      "D": "蛋白质芯片",
+      "E": "RNA-seq"
+    },
+    "ans": [
+      "B"
+    ],
+    "topics": [
+      "cDNA芯片"
+    ],
+    "explanations": {
+      "A": "错误，组织芯片侧重多样本组织切片上的原位分布研究。",
+      "B": "正确。cDNA芯片专门用于高通量检测已知基因的mRNA表达水平（与第27题能发现未知基因的RNA-seq相区分）。",
+      "C": "错误，ChIP-on-chip研究转录因子结合的基因组DNA区域。",
+      "D": "错误，蛋白质芯片研究蛋白质水平。",
+      "E": "错误，RNA-seq对应第27题（除定性定量外还能发现未知新基因/新剪接体）。"
+    }
+  },
+  {
+    "id": "B25",
+    "type": "A",
+    "subType": "B",
+    "num": "B25",
+    "groupLabel": "B型题（23～27题共用备选答案）",
+    "q": "高通量研究基因在不同组织表达水平、分布情况的技术是",
+    "options": {
+      "A": "组织芯片",
+      "B": "cDNA芯片",
+      "C": "ChIP-on-chip",
+      "D": "蛋白质芯片",
+      "E": "RNA-seq"
+    },
+    "ans": [
+      "A"
+    ],
+    "topics": [
+      "组织芯片"
+    ],
+    "explanations": {
+      "A": "正确。组织芯片把成百上千例不同器官或临床病理组织微阵列整合到一张玻片上，一次染色即可高通量观察基因在不同组织中的表达水平与细胞分布。",
+      "B": "错误，cDNA芯片需要裂解组织提取RNA，无法观察组织形态学分布。",
+      "C": "错误，ChIP-on-chip用于研究DNA-蛋白结合。",
+      "D": "错误，蛋白质芯片不保留组织切片形态分布。",
+      "E": "错误，常规RNA-seq不直接呈现组织内空间分布。"
+    }
+  },
+  {
+    "id": "B26",
+    "type": "A",
+    "subType": "B",
+    "num": "B26",
+    "groupLabel": "B型题（23～27题共用备选答案）",
+    "q": "高通量研究转录因子所结合的DNA片段或所调控的基因的技术是",
+    "options": {
+      "A": "组织芯片",
+      "B": "cDNA芯片",
+      "C": "ChIP-on-chip",
+      "D": "蛋白质芯片",
+      "E": "RNA-seq"
+    },
+    "ans": [
+      "C"
+    ],
+    "topics": [
+      "ChIP-on-chip"
+    ],
+    "explanations": {
+      "A": "错误，组织芯片不用于筛选转录因子结合的DNA片段。",
+      "B": "错误，cDNA芯片测mRNA表达谱，不直接测转录因子结合DNA位点。",
+      "C": "正确。ChIP-on-chip（染色质免疫沉淀联合DNA芯片）专门用于高通量鉴定转录因子在全基因组上结合的DNA片段及靶基因。",
+      "D": "错误，蛋白质芯片研究蛋白质本身。",
+      "E": "错误，RNA-seq测转录组RNA序列，不直接测转录因子结合DNA。"
+    }
+  },
+  {
+    "id": "B27",
+    "type": "A",
+    "subType": "B",
+    "num": "B27",
+    "groupLabel": "B型题（23～27题共用备选答案）",
+    "q": "高通量定性、定量检测基因表达水平并能发现未知基因的技术是",
+    "options": {
+      "A": "组织芯片",
+      "B": "cDNA芯片",
+      "C": "ChIP-on-chip",
+      "D": "蛋白质芯片",
+      "E": "RNA-seq"
+    },
+    "ans": [
+      "E"
+    ],
+    "topics": [
+      "RNA-seq"
+    ],
+    "explanations": {
+      "A": "错误，组织芯片需用已知探针/抗体检测，不能发现未知新基因。",
+      "B": "错误，cDNA芯片只能检测芯片上事先点好的「已知」基因探针，无法发现未知新基因。",
+      "C": "错误，ChIP-on-chip用于研究蛋白-DNA结合。",
+      "D": "错误，蛋白质芯片检测蛋白质。",
+      "E": "正确。RNA-seq（转录组高通量测序）不需要事先知道序列，直接把细胞里所有RNA都测一遍，既能精确定量基因表达，还能发现「未知新基因、新转录本和可变剪接」！"
+    }
+  },
+  {
+    "id": "X1",
+    "type": "X",
+    "num": "1",
+    "q": "用于研究蛋白质-蛋白质相互作用的技术有",
+    "options": {
+      "A": "酵母双杂交",
+      "B": "GST pull down",
+      "C": "CoIP",
+      "D": "ChIP",
+      "E": "EMSA"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C"
+    ],
+    "topics": [
+      "蛋白质相互作用"
+    ],
+    "explanations": {
+      "A": "正确。酵母双杂交用于酵母细胞内筛选和验证蛋白质-蛋白质相互作用。",
+      "B": "正确。GST pull-down用于体外检测蛋白质-蛋白质直接相互作用。",
+      "C": "正确。Co-IP（免疫共沉淀）用于细胞内生理状态下蛋白质-蛋白质相互作用研究。",
+      "D": "错误，ChIP（染色质免疫沉淀）研究的是体内「DNA-蛋白质」相互作用。",
+      "E": "错误，EMSA研究的是体外「DNA/RNA-蛋白质」相互作用。"
+    }
+  },
+  {
+    "id": "X2",
+    "type": "X",
+    "num": "2",
+    "q": "用于研究DNA-蛋白质相互作用的技术有",
+    "options": {
+      "A": "酵母单杂交",
+      "B": "GST pull down",
+      "C": "CoIP",
+      "D": "ChIP",
+      "E": "EMSA"
+    },
+    "ans": [
+      "A",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "DNA-蛋白质相互作用"
+    ],
+    "explanations": {
+      "A": "正确。酵母单杂交专门用于筛选与特定DNA序列结合的蛋白质（如转录因子）。",
+      "B": "错误，GST pull-down用于研究蛋白质-蛋白质相互作用。",
+      "C": "错误，Co-IP用于研究蛋白质-蛋白质相互作用。",
+      "D": "正确。ChIP是体内研究蛋白质-DNA结合的经典技术。",
+      "E": "正确。EMSA是体外研究蛋白质-DNA结合的经典技术。"
+    }
+  },
+  {
+    "id": "X3",
+    "type": "X",
+    "num": "3",
+    "q": "PCR技术的用途有",
+    "options": {
+      "A": "DNA序列测定",
+      "B": "目的基因的克隆",
+      "C": "DNA和RNA的微量分析",
+      "D": "基因的体外突变",
+      "E": "蛋白质含量的测定"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "topics": [
+      "PCR应用"
+    ],
+    "explanations": {
+      "A": "正确。循环测序及二代测序建库均依赖PCR技术。",
+      "B": "正确。PCR扩增目的基因片段是基因克隆最快捷的来源。",
+      "C": "正确。PCR及RT-PCR是微量核酸检测的王牌技术。",
+      "D": "正确。通过突变引物可实现PCR定点诱变。",
+      "E": "错误，PCR扩增的是核酸，不能用于测定蛋白质含量。"
+    }
+  },
+  {
+    "id": "X4",
+    "type": "X",
+    "num": "4",
+    "q": "构建基因组DNA文库的基本流程包括",
+    "options": {
+      "A": "用限制性内切酶消化基因组DNA",
+      "B": "基因组DNA的酶切片段与载体连接",
+      "C": "重组载体感染宿主菌",
+      "D": "用探针进行杂交获得目的基因",
+      "E": "可对目的基因进行测序做进一步的鉴定"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "topics": [
+      "基因组DNA文库"
+    ],
+    "explanations": {
+      "A": "正确。首先将高分子量基因组DNA用限制性内切酶部分酶切成合适长度片段。",
+      "B": "正确。将酶切片段与大容量载体（如λ噬菌体、黏粒、BAC等）用连接酶连接。",
+      "C": "正确。重组载体经体外包装后感染（或转化）宿主菌形成文库。",
+      "D": "正确。通过噬菌斑/菌落原位杂交，用标记探针筛选出含目的基因的阳性克隆。",
+      "E": "正确。筛选出阳性克隆后常通过DNA测序进行最终确认鉴定。"
+    }
+  },
+  {
+    "id": "X5",
+    "type": "X",
+    "num": "5",
+    "q": "核酸分子杂交可以发生在",
+    "options": {
+      "A": "DNA与DNA之间",
+      "B": "DNA与RNA之间",
+      "C": "RNA与RNA之间",
+      "D": "蛋白质与蛋白质之间",
+      "E": "DNA与蛋白质之间"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C"
+    ],
+    "topics": [
+      "核酸分子杂交"
+    ],
+    "explanations": {
+      "A": "正确。如Southern印迹杂交。",
+      "B": "正确。如Northern印迹（RNA与cDNA探针杂交）。",
+      "C": "正确。如反义RNA探针与mRNA的RNA酶保护分析（RPA）。",
+      "D": "错误，蛋白质之间是抗原-抗体或配体-受体结合，不是碱基互补配对的核酸分子杂交。",
+      "E": "错误，DNA与蛋白质之间靠空间结构/静电结合，不属于核酸分子杂交。"
+    }
+  },
+  {
+    "id": "X6",
+    "type": "X",
+    "num": "6",
+    "q": "使用限制性内切酶FokⅠ的DNA切割结构域的技术是",
+    "options": {
+      "A": "兆核酸酶",
+      "B": "ZFN",
+      "C": "TALEN",
+      "D": "CRISPR/Cas9",
+      "E": "RNAi"
+    },
+    "ans": [
+      "B",
+      "C"
+    ],
+    "topics": [
+      "ZFN",
+      "TALEN",
+      "基因编辑"
+    ],
+    "explanations": {
+      "A": "错误，兆核酸酶自身一体化兼具识别与切割功能，不使用FokⅠ。",
+      "B": "正确。ZFN（锌指核酸酶）= 锌指DNA结合域 + FokⅠ切割域。",
+      "C": "正确。TALEN = TALE DNA结合域 + FokⅠ切割域。",
+      "D": "错误，CRISPR/Cas9使用Cas9蛋白自身的RuvC和HNH核酸酶结构域切割DNA。",
+      "E": "错误，RNAi靠RISC中的Ago2切割mRNA，不涉及FokⅠ。"
+    }
+  },
+  {
+    "id": "X7",
+    "type": "X",
+    "num": "7",
+    "q": "其“导航系统”是通过蛋白质来识别靶DNA序列的技术是",
+    "options": {
+      "A": "兆核酸酶",
+      "B": "ZFN",
+      "C": "TALEN",
+      "D": "CRISPR/Cas9",
+      "E": "RNAi"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C"
+    ],
+    "topics": [
+      "基因编辑工具比较"
+    ],
+    "explanations": {
+      "A": "正确。兆核酸酶通过自身蛋白质结构识别12～40 bp靶DNA。",
+      "B": "正确。ZFN通过锌指蛋白质模块识别靶DNA。",
+      "C": "正确。TALEN通过TALE蛋白质重复模块识别靶DNA。",
+      "D": "错误，CRISPR/Cas9的“导航系统”是「RNA」（sgRNA/crRNA），而非蛋白质！",
+      "E": "错误，RNAi通过小RNA（siRNA）识别靶mRNA，既非蛋白导航也不靶向DNA。"
+    }
+  },
+  {
+    "id": "X8",
+    "type": "X",
+    "num": "8",
+    "q": "属于基因组编辑技术的是",
+    "options": {
+      "A": "兆核酸酶",
+      "B": "ZFN",
+      "C": "TALEN",
+      "D": "CRISPR/Cas9",
+      "E": "RNAi"
+    },
+    "ans": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "topics": [
+      "基因组编辑技术"
+    ],
+    "explanations": {
+      "A": "正确。兆核酸酶是最早的一代基因编辑工具。",
+      "B": "正确。ZFN（锌指核酸酶）属于基因组编辑技术。",
+      "C": "正确。TALEN属于基因组编辑技术。",
+      "D": "正确。CRISPR/Cas9是目前最主流高效的基因组编辑技术。",
+      "E": "错误，RNAi在转录后水平降解mRNA，不修改基因组DNA序列，不属于基因组编辑技术。"
+    }
+  },
+  {
+    "id": "X9",
+    "type": "X",
+    "num": "9",
+    "q": "基因组编辑技术中造成的DNA链断裂主要引发的DNA修复是",
+    "options": {
+      "A": "非同源末端连接修复",
+      "B": "同源重组修复",
+      "C": "错配修复",
+      "D": "切除修复",
+      "E": "直接修复"
+    },
+    "ans": [
+      "A",
+      "B"
+    ],
+    "topics": [
+      "基因编辑原理",
+      "DNA修复"
+    ],
+    "explanations": {
+      "A": "正确。非同源末端连接（NHEJ）直接拼接断口，易引入碱基插入或缺失（indel）导致移码敲除。",
+      "B": "正确。同源重组修复（HR/HDR）依据人为提供的同源模板精准修复，实现定点突变或基因敲入。",
+      "C": "错误，错配修复用于修复单碱基错配，不修复双链断裂。",
+      "D": "错误，切除修复用于修复单链局部损伤（如嘧啶二聚体）。",
+      "E": "错误，直接修复不参与双链断裂修复。"
+    }
+  },
+  {
+    "id": "X10",
+    "type": "X",
+    "num": "10",
+    "q": "CRISPR-Cas9系统涉及哪种RNA",
+    "options": {
+      "A": "siRNA",
+      "B": "tracrRNA",
+      "C": "crRNA",
+      "D": "shRNA",
+      "E": "miRNA"
+    },
+    "ans": [
+      "B",
+      "C"
+    ],
+    "topics": [
+      "CRISPR/Cas9"
+    ],
+    "explanations": {
+      "A": "错误，siRNA属于RNAi系统。",
+      "B": "正确。tracrRNA（反式激活crRNA）是天然CRISPR-Cas9系统的必需RNA组分之一。",
+      "C": "正确。crRNA（CRISPR RNA）负责与靶DNA序列互补配对导航。",
+      "D": "错误，shRNA属于RNAi系统。",
+      "E": "错误，miRNA属于真核内源小RNA调控通路。"
+    }
+  }
+];
+
+const BLANKS = [];
+
+const TERMS = [
+  {
+    "t": "1. PCR",
+    "a": "即聚合酶链式反应（polymerase chain reaction, PCR）的英文缩写，是一种在体外对特定的DNA片段进行高效扩增的技术，基本原理类似于DNA的体内复制过程。"
+  },
+  {
+    "t": "2. PCR引物（primer）",
+    "a": "通常是一对长18～22nt的寡核苷酸片段，分别与待扩增区域DNA的两个末端部分的碱基序列互补，称为上游引物和下游引物，可以限定待扩增的DNA区域。"
+  },
+  {
+    "t": "3. Ct",
+    "a": "即循环阈值（cycle threshold, Ct），是指在PCR扩增过程中，扩增产物的荧光信号达到设定的荧光阈值时所经历的循环数。它与PCR扩增的起始模板量存在线性对数关系，由此可以对扩增样品中的目的基因的模板量进行准确的绝对和/或相对定量。"
+  },
+  {
+    "t": "4. 核酸分子杂交",
+    "a": "是指核酸分子在变性后再复性的过程中，来源不同但互补配对的核酸单链（包括DNA和DNA、DNA和RNA及RNA和RNA）相互结合形成杂合双链的特性或现象，依据此特性建立的一种对目的核酸分子进行定性和定量分析的技术则称为分子杂交技术。"
+  },
+  {
+    "t": "5. 印迹或转印",
+    "a": "是指将核酸或蛋白质等生物大分子通过一定方式转移并固定至尼龙膜等支持载体上的一种方法，该技术类似于用吸墨纸吸收纸张上的墨迹。"
+  },
+  {
+    "t": "6. 探针",
+    "a": "是一种用同位素或非同位素标记的核酸单链，通常是人工合成的寡核苷酸片段。"
+  },
+  {
+    "t": "7. 盐析",
+    "a": "采用高浓度中性盐溶液破坏蛋白质在水溶液中的稳定因素（破坏蛋白质表面的水化膜并中和其电荷），使蛋白质颗粒相互聚集而沉淀的现象。"
+  },
+  {
+    "t": "8. 透析",
+    "a": "利用透析袋将大分子蛋白质与小分子化合物分开的方法。"
+  },
+  {
+    "t": "9. 电泳",
+    "a": "溶液中带电粒子在电场力作用下向着其所带电荷相反的方向泳动的现象。"
+  },
+  {
+    "t": "10. 层析",
+    "a": "也称色谱，是基于不同物质在流动相和固定相之间的分配系数不同而将混合组分分离的技术。"
+  },
+  {
+    "t": "11. Southern blot",
+    "a": "Southern印迹（或Southern blotting），或称Southern杂交，是由E.M. Southern于1975年建立的用于基因组DNA样品检测的技术。"
+  },
+  {
+    "t": "12. Northern blot",
+    "a": "Northern印迹（或Northern blotting），一种与Southern blot相类似的、用于分析样品中RNA分子大小和丰度的分子杂交技术，为了与Southern杂交相对应，科学家们将这种RNA印迹方法趣称为Northern印迹。"
+  },
+  {
+    "t": "13. Western blot",
+    "a": "印迹技术不仅可用于核酸分子的检测，也可以用于蛋白质的检测。蛋白质在电泳分离之后也可以转移并固定于膜上，相对应于DNA的Southern印迹和RNA的Northern印迹，该印迹方法被称为Western印迹（Western blot或Western blotting）。"
+  },
+  {
+    "t": "14. dot blot",
+    "a": "斑点印迹，也称斑点杂交，是先将被测的DNA或RNA变性后固定在滤膜上，然后加入过量的标记好的DNA或RNA探针进行杂交。"
+  },
+  {
+    "t": "15. 原位杂交（in situ hybridization）",
+    "a": "是以特异性探针与细菌、细胞或组织切片中的核酸进行杂交并对其进行检测的一种方法。"
+  },
+  {
+    "t": "16. 蛋白质免疫共沉淀（Co-IP）",
+    "a": "蛋白质免疫共沉淀（co-immunoprecipitation, Co-IP）是以抗体和抗原之间的特异性作用为基础建立的用于研究蛋白质相互作用的经典方法，是确定两种蛋白质在细胞内生理性相互作用的有效方法。"
+  },
+  {
+    "t": "17. EMSA",
+    "a": "电泳迁移率变动分析（electrophoretic mobility shift assay, EMSA），也称凝胶迁移分析（gel shift assay）或凝胶阻滞分析（gel retardation assay），是一种在体外研究蛋白质与核酸相互作用的技术，是基因转录调控研究的经典方法。这一技术最初用于研究DNA结合蛋白和特定DNA序列的相互作用，目前也已用于研究RNA结合蛋白和特定的RNA序列的相互作用。"
+  },
+  {
+    "t": "18. ChIP",
+    "a": "染色质免疫沉淀（chromatin immunoprecipitation, ChIP）是一种主要用来研究细胞内基因组DNA的某一区域与特定蛋白质（包括组蛋白如H3和非组蛋白如各种转录因子）相互作用的技术。"
+  },
+  {
+    "t": "19. 酵母双杂交",
+    "a": "是一种根据真核生物转录激活因子的转录激活作用是由其功能相对独立的DNA结合结构域和转录激活结构域共同完成这一原理而建立的在酵母细胞内分析蛋白质-蛋白质相互作用的研究方法。"
+  },
+  {
+    "t": "20. 基因芯片",
+    "a": "又称DNA芯片或DNA微阵列，是基于核酸分子杂交原理建立的一种对DNA进行高通量、大规模、并行分析的技术，其基本原理是将大量寡核苷酸分子固定于支持物上，然后与标记的待测样品进行杂交，通过检测杂交信号的强弱进而对待测样品中的核酸进行定性和定量分析。"
+  },
+  {
+    "t": "21. RNAi",
+    "a": "即RNA干扰，是一种进化上保守的、通常由小分子RNA诱发的能介导基因沉默的机制，因其主要发生于转录后水平，故也称为序列特异性转录后基因沉默。"
+  },
+  {
+    "t": "22. 基因组编辑",
+    "a": "是一种在基因组水平上对某个基因或某些基因的序列进行有目的的定向改造的遗传操作技术，也称基因组工程，或简称基因编辑。包括兆核酸酶、锌指核酸酶（ZFN）、转录激活蛋白样效应分子核酸酶（TALEN）和CRISPR/Cas 4种。"
+  },
+  {
+    "t": "23. 兆核酸酶",
+    "a": "是一类识别位点序列较长（12～40bp）的DNA双链序列的内切脱氧核糖核酸酶。"
+  },
+  {
+    "t": "24. 锌指核酸酶（ZFN）",
+    "a": "是一种人工改造的限制性核酸内切酶，由特异性的DNA结合结构域和非特异性的DNA切割结构域两部分构成。DNA结合结构域部分是由多个锌指模体结构单元串联而成，每个锌指结构单元可特异识别3bp长的DNA序列；非特异性的DNA切割结构域则是来自海床黄杆菌限制性内切酶FokⅠ的C端96个氨基酸残基组成的活性中心结构域。"
+  },
+  {
+    "t": "25. 转录激活蛋白样效应分子核酸酶（TALEN）",
+    "a": "是一种人工改造的限制性核酸内切酶，由特异性的DNA结合结构域和非特异性的DNA切割结构域两部分构成。TALEN技术与ZFN技术非常类似，其DNA切割结构域也是来自FokⅠ，不同之处在于其DNA结合结构域是采用人工改造的转录激活蛋白样效应分子（TALE）。"
+  },
+  {
+    "t": "26. CRISPR",
+    "a": "即成簇规律间隔短回文重复序列（Clustered regularly interspaced short palindromic repeats, CRISPR），是存在于细菌和古菌基因组中的由一段富含AT的前导序列及相同的短重复序列和来自噬菌体等外源核酸的间隔序列相互间隔、重复串联、成簇排列所形成的短片段微阵列，也称CRISPR阵列。CRISPR与Cas组成的CRISPR/Cas系统是在细菌和古菌中发现的适应性免疫系统，用于抵抗噬菌体感染或其他外源核酸入侵，也被改造为一种简单高效的基因组编辑技术。"
+  },
+  {
+    "t": "27. Cas9",
+    "a": "是一种Cas9基因编码的蛋白，具有核酸酶活性，存在于细菌和古菌，能在RNA的引导下对靶DNA进行切割，是CRISPR/Cas9适应性免疫系统和基因组编辑技术的重要效应核酸酶。"
+  },
+  {
+    "t": "28. 基因打靶（gene targeting）",
+    "a": "是一种利用同源重组原理对哺乳动物细胞中特定的内源基因进行改造的技术。"
+  },
+  {
+    "t": "29. 转基因技术与转基因动物",
+    "a": "转基因技术是指将外源基因导入受体动物染色体基因组内，使外源基因稳定整合并能遗传给后代的技术。由此构建的动物，则称为转基因动物。"
+  },
+  {
+    "t": "30. 基因敲除与基因敲除动物",
+    "a": "基因敲除，或称基因剔除，是一种主要建立在DNA同源重组原理基础上的新型分子生物学技术，是通过一定的操作使机体特定的基因失活或缺失即被敲除的技术。通过基因敲除技术建立的动物称为基因敲除动物。"
+  }
+];
+
+const ESSAYS = [
+  {
+    "q": "1. 简述PCR技术的基本原理。",
+    "a": "【原书参考答案】参见讲义要点（一）。\n【核心要点补充】PCR是在体外模拟细胞内DNA半保留复制过程：通过高温使双链DNA模板变性解链为单链，降温后一对特异性寡核苷酸引物分别与两条模板单链互补结合（退火），在耐热DNA聚合酶（如Taq酶）催化下以4种dNTP为原料，沿5'→3'方向延伸合成互补新链。经过变性—退火—延伸的反复循环（25～35个循环），使位于两引物之间的靶DNA片段呈指数级（2ⁿ）高效扩增。"
+  },
+  {
+    "q": "2. 简述PCR的基本过程。",
+    "a": "【原书参考答案】参见讲义要点（一）。\n【核心要点补充】每个PCR循环包括3个基本步骤：\n① 变性（Denaturation）：94～95℃加热，使双链模板DNA氢键断裂解链成单链；\n② 退火（Annealing）：降温至50～65℃，上下游引物分别与互补模板单链特异结合；\n③ 延伸（Extension）：升温至72℃（Taq酶最适温度），DNA聚合酶从引物3'-OH端开始，按碱基互补原则以dNTP为原料沿5'→3'方向合成新链。"
+  },
+  {
+    "q": "3. 简述PCR的反应体系的基本成分。",
+    "a": "【原书参考答案】参见讲义要点（一）。\n【核心要点补充】常规PCR反应体系的5个基本成分：\n① 模板DNA（待扩增的目的DNA或cDNA）；\n② 一对特异性引物（上游引物与下游引物，长约18～25nt）；\n③ 4种脱氧核糖核苷三磷酸（dNTP：dATP、dTTP、dGTP、dCTP）；\n④ 耐热DNA聚合酶（如Taq DNA聚合酶）；\n⑤ 含Mg²⁺的反应缓冲液（提供适宜pH、离子强度及酶必需辅助因子Mg²⁺）。"
+  },
+  {
+    "q": "4. 探针的标记方法有哪几种？",
+    "a": "【原书参考答案】参见讲义要点（二）。\n【核心要点补充】\n按标记物性质分为两类：① 放射性同位素标记（如³²P、³⁵S、³H）；② 非放射性标记（如生物素、地高辛、荧光素等）。\n按酶促反应方法分为：① 切口平移法（DNaseⅠ+DNA聚合酶Ⅰ）；② 随机引物法（随机六核苷酸引物+Klenow酶）；③ 末端标记法（T4多核苷酸激酶5'端标记[γ-³²P]ATP，或末端转移酶3'端加尾标记）；④ PCR标记法；⑤ 体外转录标记法（制备RNA探针）。"
+  },
+  {
+    "q": "5. 简述Sanger测序法的基本原理。",
+    "a": "【原书参考答案】参见讲义要点（三）。\n【核心要点补充】Sanger双脱氧链终止法的核心是利用2',3'-双脱氧核苷三磷酸（ddNTP）作为链终止剂：ddNTP的3'位缺少羟基（-OH），一旦在DNA聚合酶催化下掺入正在延伸的新链，就无法与下一个dNTP形成3',5'-磷酸二酯键，导致链合成立即终止。将单链模板、引物、DNA聚合酶、4种dNTP及适量分别带4种标记的ddATP/ddTTP/ddGTP/ddCTP反应，产生一系列以特定碱基结尾、长度仅差1个核苷酸的片段，经变性PAGE或毛细管电泳按大小分离并检测标记信号，即可读出DNA碱基序列。"
+  },
+  {
+    "q": "6. 简述Southern印迹的基本流程。",
+    "a": "【原书参考答案】参见讲义要点（二）。\n【核心要点补充】Southern印迹（DNA印迹）基本流程：\n① 样品制备：提取基因组DNA并用限制性核酸内切酶消化；\n② 电泳分离：琼脂糖凝胶电泳按片段大小分离DNA；\n③ 变性：用碱液（NaOH）浸泡凝胶使双链DNA变性为单链，再中和；\n④ 转膜固定：通过毛细管虹吸或电转将DNA转移至硝酸纤维素膜或尼龙膜并烘烤/紫外交联固定；\n⑤ 预杂交：封闭膜上非特异性结合位点；\n⑥ 杂交与洗膜：加入标记特异性探针杂交，洗去未结合探针；\n⑦ 检测：放射自显影或化学发光/显色检测杂交条带。"
+  },
+  {
+    "q": "7. 简述Western blot的主要步骤。",
+    "a": "【原书参考答案】参见讲义要点（二）。\n【核心要点补充】Western blot（蛋白质免疫印迹）主要步骤：\n① 蛋白质提取与定量；\n② SDS-PAGE凝胶电泳按分子量大小分离蛋白质；\n③ 转膜：电转将凝胶中的蛋白质转移至PVDF膜或硝酸纤维素膜（NC膜）；\n④ 封闭：用脱脂奶粉或BSA封闭膜上非特异性蛋白结合位点；\n⑤ 孵育一抗：加入针对目的蛋白的特异性一抗结合目标抗原；洗膜；\n⑥ 孵育二抗：加入酶标（如HRP）或荧光标记的二抗结合一抗；洗膜；\n⑦ 显色/化学发光检测（ECL曝光成像）。"
+  },
+  {
+    "q": "8. 简述EMSA的基本原理和应用。",
+    "a": "蛋白质与带有标记的核酸（DNA或RNA）探针结合形成复合物，这种复合物在电泳时比无蛋白结合的游离探针在凝胶中的泳动速度慢，即表现为相对滞后（凝胶阻滞），据此即可研究蛋白质与核酸的相互作用。\n【应用】主要用于体外研究转录因子等DNA结合蛋白与特定顺式作用元件（如启动子、增强子序列）的结合，以及RNA结合蛋白与特定RNA序列的相互作用（加入特异性抗体出现超滞后带Supershift可确证特定蛋白）。"
+  },
+  {
+    "q": "9. 简述ChIP的基本原理和应用。",
+    "a": "在活细胞状态下固定（甲醛交联）蛋白质-DNA复合物，用超声波将其随机切断为200～1000bp范围的染色质片段，然后用针对蛋白质的特异性抗体沉淀此复合物，解交联纯化DNA后再用PCR技术（或芯片/测序）特异性地扩增与目的蛋白质结合的DNA片段，从而得到DNA与蛋白质相互作用的信息。\n此法主要用于研究体内（活细胞生理状态下）基因组DNA与蛋白质（组蛋白修饰、转录因子等）之间的相互作用。"
+  },
+  {
+    "q": "10. 什么是RNAi？简述RNAi的机制。",
+    "a": "【原书参考答案】参见讲义要点（七）。\n【核心要点补充】RNAi（RNA干扰）是指由小分子双链RNA诱发的序列特异性转录后基因沉默现象。\n基本机制：① 起始阶段：外源或内源长双链RNA（dsRNA）被细胞质中的RNase Ⅲ家族内切酶Dicer切割成21～23nt的小干扰RNA（siRNA）；② 效应阶段：siRNA与Argonaute（Ago）等蛋白组装成RNA诱导沉默复合体（RISC），解链保留反义引导链；引导链与细胞内同源靶mRNA碱基互补配对，由RISC中的Ago2核酸内切酶定点切割靶mRNA使其迅速降解，从而阻断该基因的蛋白质翻译。"
+  },
+  {
+    "q": "11. 简述RNAi技术的应用。",
+    "a": "【原书参考答案】参见讲义要点（七）。\n【核心要点补充】① 基因功能研究（通过敲低特定基因观察细胞/生物体表型变化，也可用于全基因组功能筛选）；② 信号转导通路研究；③ 药物靶点发现与验证；④ 疾病基因治疗（如开发siRNA药物用于抗病毒感染、抗肿瘤、遗传代谢病治疗）。"
+  },
+  {
+    "q": "12. 简述酵母双杂交的原理。",
+    "a": "利用转录因子激活报告基因的表达来检测蛋白质-蛋白质相互作用。通常是将编码某一蛋白X的编码序列与DNA结合结构域（BD）的编码序列构建融合表达载体（诱饵），将编码另一蛋白Y的编码序列与转录激活结构域（AD）的编码序列构建融合表达载体（猎物）。当两个融合表达载体共转化酵母细胞（含报告基因）后，在酵母中表达并分布于细胞核中。若X和Y没有相互作用，则BD和AD彼此分离，不能激活报告基因的转录；若X与Y之间有相互作用时，BD与AD在空间上靠近重新构成有活性的转录因子，则报告基因得到表达。"
+  },
+  {
+    "q": "13. 何谓标签融合蛋白实验？简述其原理。",
+    "a": "标签融合蛋白实验（如GST pull-down实验）是指利用一种带有特殊标签（如His、Flag、GST等）的纯化融合蛋白作为诱饵，在体外与另外一种待检测的纯化蛋白或含有待测蛋白的细胞裂解液温育，然后用可以结合蛋白标签的琼脂糖珠将融合蛋白沉淀回收，洗脱液经过电泳分离并染色。与融合蛋白有直接相互作用的待测蛋白在电泳胶中可以检测到相应的条带，或电泳后用抗待检测蛋白的抗体直接进行Western印迹检测。"
+  },
+  {
+    "q": "14. 简述酵母单杂交的原理。",
+    "a": "类似于酵母双杂交系统，但将目的DNA顺式作用元件（诱饵DNA）构建在报告基因上游，并将酵母转录因子GAL4的DNA结合结构域（BD）置换为待测蛋白（与GAL4转录激活结构域AD融合）。只要这种蛋白能与目的DNA序列相互作用并结合上去，就可以通过GAL4的转录激活结构域激活RNA聚合酶，并启动对下游报告基因的转录，从而筛选或验证蛋白质-DNA相互作用。"
+  },
+  {
+    "q": "15. 什么是定量PCR？和常规PCR技术相比，有什么优势？",
+    "a": "定量PCR，也称实时定量PCR或实时荧光PCR，是在20世纪90年代末期发展起来的一种全新技术。它将荧光信号强弱与PCR扩增情况结合在一起，通过监测PCR反应管内荧光信号的变化来实时检测PCR反应进行的情况。因为反应管内的荧光信号强度到达设定阈值所经历的循环数（即Ct）与扩增的起始模板量存在线性对数关系，所以可以对扩增样品中的目的基因的模板量进行准确的绝对和/或相对定量。\n【与常规PCR相比的优势】常规PCR只能对扩增终产物进行定性或半定量分析，无法对起始模板准确定量，也无法实时监测。实时定量PCR不仅解决了起始模板精确定量的难题，而且具有快速、灵敏度高、闭管检测避免交叉污染等特点，广泛应用于基因表达分析与临床基因诊断。"
+  },
+  {
+    "q": "16. 简述凝胶过滤层析的基本原理。",
+    "a": "凝胶过滤层析，又称分子筛层析或尺寸排阻层析，主要依据分子大小进行分离。常用的层析介质有葡聚糖凝胶等。层析柱内填满带有小孔的凝胶颗粒，蛋白质溶液加于柱上部，向下流动时，小分子可进入孔内，故在柱中移动速度较慢、滞留时间较长；而大分子则不能进入孔内，只在颗粒间隙流动、移动速度快，故先被洗脱下来。该法常用于蛋白质盐析沉淀后的脱盐，也可用于计算蛋白质的分子量。"
+  },
+  {
+    "q": "17. 简述离子交换层析的基本原理。",
+    "a": "离子交换层析主要依据蛋白质所带总电荷进行分离，包括阴离子交换层析和阳离子交换层析。蛋白质是两性电解质，在特定pH时，不同蛋白质电荷量及性质不同，故可通过离子交换层析得以分离。以阴离子交换层析为例，将带正电荷的阴离子交换剂填入层析柱内，溶液中带正电荷的蛋白质分子可直接通过柱子，而带负电的蛋白质分子则被吸附，随后可用不同浓度的阴离子洗脱液（如Cl⁻）将结合的蛋白质分子逐级取代洗脱下来。"
+  },
+  {
+    "q": "18. 什么是基因组编辑？简述基因组编辑技术的基本原理。",
+    "a": "基因组编辑是一种在基因组水平上对某个基因或某些基因的序列进行有目的的定向改造的遗传操作技术，也称基因组工程，或简称为基因编辑。已经建立的基因组编辑技术主要有兆核酸酶、锌指核酸酶（ZFN）、转录激活蛋白样效应分子核酸酶（TALEN）和CRISPR/Cas 4种。\n【基本原理】利用人工构建或天然的核酸酶，在预定的基因组位置切开DNA双链，切断的DNA链在被细胞内的DNA修复系统修复过程中会产生序列变化，从而达到定向改造基因组的目的。DNA断裂后细胞主要启动两条修复途径：\n① 非同源末端连接（NHEJ）：使断裂处出现碱基插入或缺失（indel），造成移码突变，导致被编辑基因破坏失活（基因敲除）；\n② 同源重组修复（HR）：人为提供一段含改造序列的同源模板，经同源重组替代断裂处序列，实现基因定点突变、缺陷基因纠正、定点转入外源基因等目的。"
+  },
+  {
+    "q": "19. 简述CRISPR/Cas适应性免疫机制。",
+    "a": "CRISPR/Cas适应性免疫机制包括以下3个阶段：\n① 适应（Adaptation）：当噬菌体等入侵时，细菌检测到外源核酸，由Cas1-Cas2复合物将外源DNA的一部分序列即原间隔序列（protospacer）整合入细菌的CRISPR阵列中，成为新的间隔序列；\n② 表达（Expression）：CRISPR阵列转录成为一段长的crRNA前体（pre-crRNA），被Cas蛋白或RNA酶加工为成熟的crRNA，Cas效应核酸酶与成熟crRNA结合形成监视复合物（surveillance complex）；\n③ 干扰（Interference）：当噬菌体再次入侵时，成熟crRNA引导Cas核酸酶识别同源的噬菌体外源核酸，一旦crRNA与靶序列互补结合，Cas核酸酶即切割外源核酸，实施靶向干扰和免疫。"
+  },
+  {
+    "q": "20. 简述利用同源重组构建基因敲除小鼠模型的基本流程。",
+    "a": "【原书参考答案】参见讲义要点（九）。\n【核心要点补充】① 构建基因打靶载体（含与靶基因两侧同源的臂序列及正/负筛选标记基因，如Neoʳ和HSV-tk）；② 将打靶载体电转导入小鼠胚胎干细胞（ES细胞），使其发生同源重组；③ 用G418和更昔洛韦进行正负筛选，并通过PCR/Southern鉴定阳性同源重组ES细胞克隆；④ 将阳性ES细胞显微注射入正常小鼠囊胚，移植入代孕母鼠子宫，生出嵌合体小鼠；⑤ 嵌合体小鼠与野生型交配获得杂合子（+/-），杂合子自交筛选得到纯合基因敲除小鼠（-/-）。"
+  },
+  {
+    "q": "21. 简述转基因技术与基因敲除技术的应用。",
+    "a": "【原书参考答案】参见讲义要点（九）。\n【核心要点补充】本书第276页要点归纳为6大应用：\n① 研究基因的功能及其表达调控机制；\n② 建立人类疾病动物模型；\n③ 制备生物活性蛋白（如乳腺生物反应器生产药用蛋白）；\n④ 人类疾病基因治疗研究；\n⑤ 扩大器官移植供体来源（异种移植改造）；\n⑥ 改良动物品种。"
+  },
+  {
+    "q": "22.【分析论述题1】列举几种PCR衍生技术及其基本原理。",
+    "a": "① RT-PCR（逆转录PCR）：将RNA逆转录和PCR联合应用，先以RNA为模板在逆转录酶作用下合成cDNA，再以cDNA为模板PCR扩增目的基因，用于获取目的基因或分析RNA表达水平。\n② 锚定PCR（anchored PCR）：用于扩增一端已知、一端未知的DNA片段。用DNA末端转移酶给未知端加上多聚dG尾巴，再用多聚dC引物和已知端引物进行PCR扩增。\n③ 反向PCR（inverse PCR）：用于扩增已知序列两侧的未知序列。选已知序列内无切点而两侧有切点的限制酶酶切后，用连接酶环化使已知序列位于环上，再从已知序列两端设计向外延伸的一对引物绕环扩增。\n④ 原位PCR：将原位杂交的细胞定位与PCR的高灵敏度结合，直接固定组织细胞后在细胞原位扩增DNA/RNA并用特异探针原位杂交检测。\n⑤ 实时定量PCR（real-time PCR）：将荧光信号与PCR扩增结合实时监测，根据Ct值与起始模板对数的线性关系进行精准定量。\n⑥ 巢式PCR（nested PCR）：先用外侧引物扩增含目的基因的大片段，再以大片段为模板用内侧引物进行第二轮扩增，显著提高特异性和灵敏度。\n⑦ 多重PCR：一次反应中加入多对针对不同基因的引物，同时扩增出多个不同长度片段，用于检测多基因缺失或突变。\n⑧ 不对称PCR：两条引物采用悬殊浓度，低浓度引物耗尽后高浓度引物继续线性延伸产生大量单链DNA。"
+  },
+  {
+    "q": "23.【分析论述题2】比较正常人乳腺上皮细胞系和乳腺癌细胞系中基因表达差异时的DNA芯片的主要步骤。DNA芯片有哪些应用？",
+    "a": "① 主要步骤：提取正常人乳腺上皮细胞系和乳腺癌细胞系的总mRNA，在逆转录时分别以两种不同颜色的荧光染料（如Cy3绿色、Cy5红色）标记合成cDNA，然后等量混匀，上样到DNA芯片（DNA chip）。芯片上每个基因探针与其互补的标记cDNA杂交，洗脱除去未杂交的cDNA；用计算机控制的扫描共聚焦激光显微镜扫描芯片上每个斑点，测定各斑点的红/绿荧光强度并将数据储存于计算机中进行生物信息学差异分析。\n② 应用：可用于全基因组范围的高通量基因表达分析，研究特定生理反应、发育过程及不同组织器官的转录特征；比较疾病细胞（如肿瘤）与正常细胞的基因表达差异，为肿瘤发生机制、临床诊断和个性化治疗提供数据；还可用于分析细胞对药物的反应，以及感染性疾病和基因突变型疾病的诊断。"
+  },
+  {
+    "q": "24.【分析论述题3】某研究人员采用分子生物学技术检测了基因X和Y在肺癌组织及其癌旁正常组织的表达水平，结果表明，与癌旁正常组织相比，基因X和Y在肺癌组织的mRNA和蛋白表达水平均显著升高。生物信息学分析结果提示，基因X的编码蛋白属于转录因子，研究人员推测基因X的编码蛋白可能直接调控基因Y的转录。\n（1）研究人员最有可能使用哪种分子生物学技术检测了基因X和Y在肺癌组织及其癌旁正常组织的mRNA和蛋白表达水平？简述其主要操作步骤。\n（2）研究人员应该采用什么分子生物学技术检测转录因子X与基因Y启动子区的结合？简述其基本原理。",
+    "a": "（1）检测基因mRNA水平的分子生物学方法主要有实时定量RT-PCR和Northern印迹；检测蛋白质水平的方法主要是Western印迹（操作步骤参见简答题第7、15题及Northern印迹流程：提取总RNA→变性电泳→转膜→标记探针杂交显影；或提取总RNA→逆转录合成cDNA→加荧光染料/探针实时定量PCR扩增并计算Ct值；蛋白水平则提取总蛋白→SDS-PAGE→转膜→封闭→一抗/二抗孵育→ECL显色）。\n（2）采用EMSA技术检测转录因子X与基因Y启动子区的体外（in vitro）结合，采用ChIP技术检测其在体（in vivo）结合（原理参见简答题第8、9题：EMSA利用蛋白结合标记DNA探针后分子量变大、电泳泳动变慢产生阻滞带及抗体超滞后带；ChIP利用甲醛在活细胞内交联蛋白与染色质DNA→超声打断→抗X蛋白抗体免疫沉淀→解交联后用基因Y启动子特异性引物PCR检测）。"
+  }
+];
+
+const ERR_TAG_OPTIONS = ["概念混淆", "审题失误", "漏选", "记忆模糊", "口径差异"];
+
+// =========================================================================
+// 2. 容错本地持久化与多轮次状态
+// =========================================================================
+function makeRound(id, name, poolIds) {
+  return {
+    id, name,
+    createdAt: Date.now(),
+    updatedAt: Date.now(),
+    poolIds: poolIds || QUESTIONS.map(q => q.id),
+    drafts: {},     // { qId: ["A"] }
+    elims: {},      // { qId: ["C"] }
+    results: {}     // { qId: { sel, status: 'ok'|'miss'|'err', ts } }
+  };
+}
+
+function emptyState() {
+  const r1 = makeRound("r1", "第 1 轮");
+  return {
+    version: 1,
+    theme: "light",
+    updatedAt: 0,
+    activeRoundId: r1.id,
+    rounds: [r1],
+    stars: [],
+    notes: {},        // { qId: "note text" }
+    errTags: {},      // { qId: ["概念混淆"] }
+    ansOverrides: {}  // { qId: ["B"] }
+  };
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return emptyState();
+    const p = JSON.parse(raw);
+    if (!p || !Array.isArray(p.rounds) || p.rounds.length === 0) return emptyState();
+    p.stars = Array.isArray(p.stars) ? p.stars : [];
+    p.notes = p.notes || {};
+    p.errTags = p.errTags || {};
+    p.ansOverrides = p.ansOverrides || {};
+    p.theme = p.theme === "dark" ? "dark" : "light";
+    p.rounds.forEach(r => {
+      r.drafts = r.drafts || {};
+      r.elims = r.elims || {};
+      r.results = r.results || {};
+      if (!Array.isArray(r.poolIds) || r.poolIds.length === 0) r.poolIds = QUESTIONS.map(q => q.id);
+    });
+    return p;
+  } catch (e) {
+    return emptyState();
+  }
+}
+
+function saveLocal() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {}
+}
+
+let state = loadState();
+let studyMode = "quiz";   // 'quiz' | 'review' | 'focus' | 'terms' | 'essay'
+let viewMode = "list";    // 'list' | 'single'
+let gridFilter = "all";
+let topicFilter = null;
+let focusQId = QUESTIONS[0].id;
+let editTargetQId = null;
+
+document.documentElement.setAttribute("data-theme", state.theme);
+
+function getRound() {
+  let r = state.rounds.find(x => x.id === state.activeRoundId);
+  if (!r) { r = state.rounds[0]; state.activeRoundId = r.id; }
+  return r;
+}
+
+function getAns(q) {
+  return (state.ansOverrides && state.ansOverrides[q.id]) ? state.ansOverrides[q.id] : q.ans;
+}
+
+function gradeQuestion(q, selected) {
+  const ans = getAns(q);
+  const selSet = new Set(selected || []);
+  const ansSet = new Set(ans);
+  if (q.type === "A") {
+    return (selSet.size === 1 && ansSet.has([...selSet][0])) ? "ok" : "err";
+  }
+  // X type strict grading: ok / miss / err
+  if (selSet.size === 0) return "err";
+  let hasWrong = false;
+  for (const k of selSet) if (!ansSet.has(k)) hasWrong = true;
+  if (hasWrong) return "err";
+  if (selSet.size === ansSet.size) return "ok";
+  return "miss";
+}
+
+function regradeAll() {
+  state.rounds.forEach(r => {
+    for (const [qid, res] of Object.entries(r.results || {})) {
+      const q = QUESTIONS.find(x => x.id === qid);
+      if (q) res.status = gradeQuestion(q, res.sel);
+    }
+  });
+}
+
+function getHistoryStats(qid) {
+  const seq = [];
+  let wrongCnt = 0;
+  let consecOk = 0;
+  state.rounds.forEach((r, idx) => {
+    const res = r.results[qid];
+    if (res) {
+      const label = res.status === "ok" ? "全对" : (res.status === "miss" ? "漏选" : "错选");
+      seq.push(`R${idx+1}${label}`);
+      if (res.status !== "ok") { wrongCnt++; consecOk = 0; }
+      else consecOk++;
+    }
+  });
+  return { seq, wrongCnt, consecOk };
+}
+
+function getVisibleQuestions() {
+  const r = getRound();
+  let list = QUESTIONS.filter(q => r.poolIds.includes(q.id));
+  if (studyMode === "focus") {
+    list = QUESTIONS.filter(q => {
+      const h = getHistoryStats(q.id);
+      return state.stars.includes(q.id) || h.wrongCnt > 0;
+    });
+  } else if (studyMode === "review") {
+    list = QUESTIONS;
+  }
+  if (topicFilter) {
+    list = list.filter(q => q.topics.includes(topicFilter));
+  }
+  return list;
+}
+
+// =========================================================================
+// 3. 同步状态与后台非阻塞云端连接（4秒超时，失败静默降级纯本地）
+// =========================================================================
+let fb = { ready: false, user: null, auth: null, db: null, fns: null };
+let syncTimer = null;
+
+function setSyncPill(kind, txt) {
+  const el = document.getElementById("syncPill");
+  el.className = "sync-pill" + (kind ? " " + kind : "");
+  el.textContent = txt;
+}
+
+function touchState() {
+  state.updatedAt = Date.now();
+  saveLocal();
+  if (fb.user && fb.db) {
+    setSyncPill("syncing", "🔄 同步中...");
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(() => pushCloud(), 700);
+  } else {
+    setSyncPill("", "📱 已暂存本地");
+  }
+}
+
+function totalAnsweredCount(st) {
+  return (st.rounds || []).reduce((s, r) => s + Object.keys(r.results || {}).length, 0);
+}
+
+function mergeStates(local, remote) {
+  const lc = totalAnsweredCount(local), rc = totalAnsweredCount(remote);
+  if (rc === 0 && lc > 0) return { merged: local, needPush: true };
+  if (lc === 0 && rc > 0) return { merged: remote, needPush: false };
+  const rMap = new Map();
+  (remote.rounds || []).forEach(r => rMap.set(r.id, JSON.parse(JSON.stringify(r))));
+  let needPush = false;
+  (local.rounds || []).forEach(lr => {
+    if (!rMap.has(lr.id)) {
+      rMap.set(lr.id, JSON.parse(JSON.stringify(lr)));
+      needPush = true;
+    } else {
+      const mr = rMap.get(lr.id);
+      mr.results = mr.results || {};
+      mr.drafts = mr.drafts || {};
+      mr.elims = mr.elims || {};
+      for (const [k, v] of Object.entries(lr.results || {})) {
+        if (!mr.results[k] || (v.ts || 0) > (mr.results[k].ts || 0)) {
+          mr.results[k] = v; needPush = true;
+        }
+      }
+      for (const [k, v] of Object.entries(lr.elims || {})) {
+        if (!mr.elims[k]) { mr.elims[k] = v; needPush = true; }
+      }
+    }
+  });
+  const stars = Array.from(new Set([...(remote.stars || []), ...(local.stars || [])]));
+  if (stars.length !== (remote.stars || []).length) needPush = true;
+  const notes = Object.assign({}, remote.notes || {}, local.notes || {});
+  const errTags = Object.assign({}, remote.errTags || {}, local.errTags || {});
+  const ansOverrides = Object.assign({}, remote.ansOverrides || {}, local.ansOverrides || {});
+  const rounds = Array.from(rMap.values()).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+  const useLocal = (local.updatedAt || 0) >= (remote.updatedAt || 0);
+  return {
+    merged: {
+      version: 1,
+      theme: local.theme,
+      updatedAt: Math.max(local.updatedAt || 0, remote.updatedAt || 0),
+      activeRoundId: useLocal ? local.activeRoundId : (remote.activeRoundId || rounds[0].id),
+      rounds, stars, notes, errTags, ansOverrides
+    },
+    needPush
+  };
+}
+
+async function pullCloud() {
+  if (!fb.user || !fb.db) return;
+  setSyncPill("syncing", "🔄 同步中...");
+  try {
+    const ref = fb.fns.doc(fb.db, "artifacts", APP_ID, "users", fb.user.uid, "progress", "state");
+    const snap = await Promise.race([
+      fb.fns.getDoc(ref),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 4000))
+    ]);
+    if (snap && snap.exists()) {
+      const remote = snap.data().payload;
+      if (remote) {
+        const { merged, needPush } = mergeStates(state, remote);
+        state = merged;
+        saveLocal();
+        renderAll();
+        if (needPush) await pushCloud();
+        else setSyncPill("ok", "☁️ 云端已保存");
+      }
+    } else {
+      await pushCloud();
+    }
+  } catch (e) {
+    setSyncPill("err", "⚠️ 同步失败·重试");
+  }
+}
+
+async function pushCloud() {
+  if (!fb.user || !fb.db) return;
+  try {
+    const ref = fb.fns.doc(fb.db, "artifacts", APP_ID, "users", fb.user.uid, "progress", "state");
+    await Promise.race([
+      fb.fns.setDoc(ref, {
+        payload: state,
+        totalAnswered: totalAnsweredCount(state),
+        updatedAt: fb.fns.serverTimestamp()
+      }, { merge: true }),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 4000))
+    ]);
+    setSyncPill("ok", "☁️ 云端已保存");
+  } catch (e) {
+    setSyncPill("err", "⚠️ 同步失败·重试");
+  }
+}
+
+async function initFirebaseBackground() {
+  try {
+    const loadWithTimeout = (url) => Promise.race([
+      import(url),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("cdn timeout")), 4000))
+    ]);
+    const [appMod, authMod, fsMod] = await Promise.all([
+      loadWithTimeout("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"),
+      loadWithTimeout("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js"),
+      loadWithTimeout("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js")
+    ]);
+    const app = appMod.initializeApp(FIREBASE_CONFIG);
+    fb.auth = authMod.getAuth(app);
+    fb.db = fsMod.getFirestore(app);
+    fb.fns = {
+      signInWithEmailAndPassword: authMod.signInWithEmailAndPassword,
+      createUserWithEmailAndPassword: authMod.createUserWithEmailAndPassword,
+      sendPasswordResetEmail: authMod.sendPasswordResetEmail,
+      signOut: authMod.signOut,
+      onAuthStateChanged: authMod.onAuthStateChanged,
+      doc: fsMod.doc,
+      getDoc: fsMod.getDoc,
+      setDoc: fsMod.setDoc,
+      serverTimestamp: fsMod.serverTimestamp
+    };
+    fb.ready = true;
+    fb.fns.onAuthStateChanged(fb.auth, async (u) => {
+      fb.user = u;
+      document.getElementById("btnAuth").textContent = u ? "已登录云端" : "云端登录";
+      if (u) await pullCloud();
+      else setSyncPill("", "📱 已暂存本地");
+    });
+  } catch (e) {
+    // Offline or blocked CDN: silently remain in pure localStorage mode
+    fb.ready = false;
+    setSyncPill("", "📱 已暂存本地");
+  }
+}
+
+// =========================================================================
+// 4. 渲染逻辑（首屏同步快渲染，零阻塞）
+// =========================================================================
+function escapeHtml(s) {
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+
+function renderTopStats() {
+  const r = getRound();
+  const total = r.poolIds.length;
+  const doneIds = r.poolIds.filter(id => r.results[id]);
+  const okCnt = doneIds.filter(id => r.results[id].status === "ok").length;
+  const missCnt = doneIds.filter(id => r.results[id].status === "miss").length;
+  const errCnt = doneIds.filter(id => r.results[id].status === "err").length;
+  const pct = total ? Math.round((doneIds.length / total) * 100) : 0;
+
+  document.getElementById("roundBadge").textContent = `${r.name} · ${doneIds.length}/${total}`;
+  document.getElementById("progFill").style.width = pct + "%";
+  document.getElementById("stDone").textContent = `${doneIds.length}/${total}`;
+  document.getElementById("stAcc").textContent = doneIds.length ? Math.round((okCnt / doneIds.length) * 100) + "%" : "-";
+  document.getElementById("stMiss").textContent = String(missCnt);
+  document.getElementById("stErr").textContent = String(errCnt);
+
+  // Rounds bar
+  const rb = document.getElementById("roundsBar");
+  rb.innerHTML = "";
+  state.rounds.forEach(rd => {
+    const d = rd.poolIds.filter(id => rd.results[id]);
+    const ok = d.filter(id => rd.results[id].status === "ok").length;
+    const acc = d.length ? Math.round((ok / d.length) * 100) + "%" : "未做";
+    const chip = document.createElement("button");
+    chip.className = "round-chip" + (rd.id === r.id ? " active" : "");
+    chip.textContent = `${rd.name} (${d.length}/${rd.poolIds.length} · ${acc})`;
+    chip.onclick = () => {
+      state.activeRoundId = rd.id;
+      touchState(); renderAll();
+    };
+    rb.appendChild(chip);
+  });
+
+  // Nav grid
+  const gn = document.getElementById("gridNav");
+  gn.innerHTML = "";
+  const poolQs = QUESTIONS.filter(q => r.poolIds.includes(q.id));
+  const filtered = poolQs.filter(q => {
+    const res = r.results[q.id];
+    if (gridFilter === "A") return q.type === "A";
+    if (gridFilter === "X") return q.type === "X";
+    if (gridFilter === "unanswered") return !res;
+    if (gridFilter === "wrong") return res && res.status !== "ok";
+    if (gridFilter === "star") return state.stars.includes(q.id);
+    return true;
+  });
+  filtered.forEach(q => {
+    const cell = document.createElement("button");
+    cell.className = "cell";
+    const res = r.results[q.id];
+    if (res) cell.classList.add(res.status);
+    if (state.stars.includes(q.id)) cell.classList.add("star");
+    if (q.id === focusQId) cell.classList.add("cur");
+    cell.textContent = q.id;
+    cell.onclick = () => {
+      focusQId = q.id;
+      if (studyMode === "terms" || studyMode === "essay" || studyMode === "blanks") setMode("quiz");
+      renderAll();
+      setTimeout(() => {
+        const el = document.getElementById("qc_" + q.id);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 30);
+    };
+    gn.appendChild(cell);
+  });
+
+  // Topic stats
+  const tMap = {};
+  QUESTIONS.forEach(q => {
+    const h = getHistoryStats(q.id);
+    q.topics.forEach(t => {
+      if (!tMap[t]) tMap[t] = { total: 0, attempts: 0, errors: 0 };
+      tMap[t].total++;
+      state.rounds.forEach(rd => {
+        const rs = rd.results[q.id];
+        if (rs) {
+          tMap[t].attempts++;
+          if (rs.status !== "ok") tMap[t].errors++;
+        }
+      });
+    });
+  });
+  const ts = document.getElementById("topicStats");
+  ts.innerHTML = "";
+  Object.entries(tMap)
+    .sort((a, b) => b[1].errors - a[1].errors)
+    .forEach(([t, v]) => {
+      const row = document.createElement("div");
+      row.className = "topic-row";
+      const acc = v.attempts ? Math.round(((v.attempts - v.errors) / v.attempts) * 100) + "%" : "未测";
+      row.innerHTML = `<span><strong>${escapeHtml(t)}</strong> (${v.total}题)</span><span class="muted">错${v.errors} · ${acc}</span>`;
+      row.onclick = () => {
+        topicFilter = (topicFilter === t) ? null : t;
+        renderAll();
+      };
+      ts.appendChild(row);
+    });
+
+  // Filter banner
+  const fbEl = document.getElementById("filterBanner");
+  if (topicFilter) {
+    fbEl.classList.remove("hidden");
+    document.getElementById("filterBannerText").textContent = `当前筛选考点：${topicFilter}`;
+  } else {
+    fbEl.classList.add("hidden");
+  }
+}
+
+function buildQuestionCard(q) {
+  const r = getRound();
+  const res = r.results[q.id];
+  const ans = getAns(q);
+  const isReview = (studyMode === "review");
+  const showExp = !!res || isReview;
+  const sel = res ? res.sel : (r.drafts[q.id] || []);
+  const elims = r.elims[q.id] || [];
+  const isStar = state.stars.includes(q.id);
+  const hist = getHistoryStats(q.id);
+  const isOverride = !!state.ansOverrides[q.id];
+
+  const card = document.createElement("article");
+  card.className = "card q-card";
+  card.id = "qc_" + q.id;
+  if (q.id === focusQId) card.style.borderColor = "var(--primary)";
+
+  let statusBadge = "";
+  if (res) {
+    if (res.status === "ok") statusBadge = `<span class="badge b-ok">全对</span>`;
+    else if (res.status === "miss") statusBadge = `<span class="badge b-miss">漏选</span>`;
+    else if (res.giveup) statusBadge = `<span class="badge b-err">不会/未答</span>`;
+    else statusBadge = `<span class="badge b-err">错选</span>`;
+  }
+  let histBadge = "";
+  if (hist.consecOk >= 2) histBadge = `<span class="badge b-ok">连对${hist.consecOk}次已掌握</span>`;
+  else if (hist.seq.length) histBadge = `<span class="badge">${hist.seq.join(" → ")}</span>`;
+  if (hist.wrongCnt >= 2) histBadge += `<span class="badge b-err">累计错${hist.wrongCnt}次</span>`;
+
+  const topicHtml = q.topics.map(t => `<span class="badge b-topic" data-topic="${escapeHtml(t)}">#${escapeHtml(t)}</span>`).join("");
+
+  let optsHtml = "";
+  ["A","B","C","D","E"].forEach(k => {
+    if (!q.options[k]) return;
+    const isSel = sel.includes(k);
+    const isAns = ans.includes(k);
+    const isElim = elims.includes(k);
+    let cls = "opt-btn";
+    if (showExp) {
+      if (isAns && (isSel || isReview)) cls += " c-ok";
+      else if (isAns && !isSel) cls += " c-miss";
+      else if (!isAns && isSel) cls += " c-err";
+    } else {
+      if (isSel) cls += " sel";
+    }
+    if (isElim && !showExp) cls += " elim";
+    optsHtml += `
+      <div class="opt-row">
+        <button class="${cls}" data-opt="${k}" ${showExp && !isReview ? "disabled" : ""}>
+          <span class="opt-k">${k}</span>
+          <span class="opt-txt">${escapeHtml(q.options[k])}</span>
+        </button>
+        ${!showExp ? `<button class="elim-btn ${isElim ? "on" : ""}" data-elim="${k}" title="排除选项 (Shift+${k})">✕</button>` : ""}
+      </div>
+    `;
+  });
+
+  let expHtml = "";
+  if (showExp) {
+    const sumCls = res ? res.status : "";
+    const sumTxt = res
+      ? (res.status === "ok" ? "✓ 全对" : (res.status === "miss" ? "△ 漏选（未选全正确答案）" : (res.giveup ? "✗ 不会/直接看答案（已记入错题与重点）" : "✗ 错选（含多选或错项）")))
+      : "背题复盘模式";
+    const cards = ["A","B","C","D","E"].filter(k => q.options[k]).map(k => {
+      const isAns = ans.includes(k);
+      const isSel = sel.includes(k);
+      let badge = "";
+      let cardCls = "exp-card";
+      if (res) {
+        if (isAns && isSel) { badge = `<span class="tag-mini b-ok">已选且正确</span>`; cardCls += " is-ok"; }
+        else if (isAns && !isSel) { badge = `<span class="tag-mini b-miss">你漏选了</span>`; cardCls += " is-miss"; }
+        else if (!isAns && isSel) { badge = `<span class="tag-mini b-err">你误选了</span>`; cardCls += " is-err"; }
+        else { badge = `<span class="tag-mini badge">未选且非答案</span>`; }
+      } else {
+        if (isAns) { badge = `<span class="tag-mini b-ok">标准答案</span>`; cardCls += " is-ok"; }
+      }
+      return `
+        <div class="${cardCls}">
+          <div class="exp-card-head">
+            <span>${k}.</span>
+            ${badge}
+          </div>
+          <div>${escapeHtml(q.explanations[k] || "暂无解析")}</div>
+        </div>
+      `;
+    }).join("");
+
+    const vNote = q.verifyNote ? `<div class="note-box">${escapeHtml(q.verifyNote)}</div>` : "";
+    const tNote = q.textbookNote ? `<div class="tb-box">📘 教材口径提示：${escapeHtml(q.textbookNote)}</div>` : "";
+
+    const curTags = state.errTags[q.id] || [];
+    const tagsHtml = ERR_TAG_OPTIONS.map(tg => `<button class="err-tag ${curTags.includes(tg) ? "on" : ""}" data-etag="${tg}">${tg}</button>`).join("");
+    const noteVal = state.notes[q.id] || "";
+
+    expHtml = `
+      <div class="exp-wrap">
+        <div class="exp-summary ${sumCls}">
+          <span>${sumTxt}</span>
+          <span>标答：<strong>${ans.join("、")}</strong>${isOverride ? "（已手动修改）" : ""} ${res ? `｜ 你的选择：${sel.join("、") || "未选"}` : ""}</span>
+        </div>
+        ${vNote}${tNote}
+        <div class="exp-list">${cards}</div>
+        <div class="meta-editor">
+          <div class="err-tags"><span class="muted">错因标签：</span>${tagsHtml}</div>
+          <textarea data-note="${q.id}" placeholder="跨轮次个人笔记（自动保存）...">${escapeHtml(noteVal)}</textarea>
+        </div>
+      </div>
+    `;
+  }
+
+  card.innerHTML = `
+    <div class="q-head">
+      <div class="badges">
+        <span class="badge">${q.id}</span>
+        <span class="badge ${q.subType === "B" ? "b-b" : (q.subType === "TF" ? "b-tf" : (q.type === "A" ? "b-a" : "b-x"))}">${q.subType === "B" ? "B型单选" : (q.subType === "TF" ? "判断题" : (q.type === "A" ? "A型单选" : "X型多选"))}</span>
+        ${statusBadge}
+        ${histBadge}
+        ${topicHtml}
+      </div>
+      <div class="row-wrap">
+        <button class="btn" data-edit-ans="${q.id}" title="手动修改本题标答">改标答</button>
+        <button class="btn ${isStar ? "b-star" : ""}" data-star="${q.id}" title="收藏为重点 (F)">${isStar ? "★ 重点" : "☆ 重点"}</button>
+      </div>
+    </div>
+    <div class="q-stem">${q.num}. ${escapeHtml(q.q)}</div>
+    <div class="opts">${optsHtml}</div>
+    ${!showExp ? `
+      <div class="q-foot">
+        <span class="muted">已选：<strong>${sel.length ? [...sel].sort().join("、") : "未选"}</strong></span>
+        <div class="row-wrap">
+          ${studyMode === "quiz" ? `<button class="btn" data-giveup="${q.id}" title="不会做，直接记为错题并查看答案与解析">不会/看答案</button>` : ""}
+          <button class="btn btn-p" data-submit="${q.id}" ${sel.length === 0 ? "disabled" : ""}>提交本题</button>
+        </div>
+      </div>
+    ` : (res ? `
+      <div class="q-foot" style="justify-content:flex-end;">
+        <button class="btn" data-redo="${q.id}">重做本题（本轮）</button>
+      </div>
+    ` : "")}
+    ${expHtml}
+  `;
+
+  // Bind events
+  card.addEventListener("click", () => { focusQId = q.id; });
+  card.querySelectorAll("[data-topic]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const t = b.dataset.topic;
+      topicFilter = (topicFilter === t) ? null : t;
+      renderAll();
+    };
+  });
+  card.querySelectorAll("[data-opt]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      if (res || isReview) return;
+      const k = b.dataset.opt;
+      r.drafts[q.id] = r.drafts[q.id] || [];
+      if (q.type === "A") {
+        r.drafts[q.id] = [k];
+      } else {
+        const s = new Set(r.drafts[q.id]);
+        if (s.has(k)) s.delete(k); else s.add(k);
+        r.drafts[q.id] = Array.from(s).sort();
+      }
+      touchState(); renderAll();
+    };
+  });
+  card.querySelectorAll("[data-elim]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const k = b.dataset.elim;
+      const s = new Set(r.elims[q.id] || []);
+      if (s.has(k)) s.delete(k); else s.add(k);
+      r.elims[q.id] = Array.from(s);
+      touchState(); renderAll();
+    };
+  });
+  const giveupBtn = card.querySelector("[data-giveup]");
+  if (giveupBtn) giveupBtn.onclick = (e) => {
+    e.stopPropagation();
+    giveUpQuestion(q.id);
+  };
+  const subBtn = card.querySelector("[data-submit]");
+  if (subBtn) subBtn.onclick = (e) => {
+    e.stopPropagation();
+    submitQuestion(q.id);
+  };
+  const redoBtn = card.querySelector("[data-redo]");
+  if (redoBtn) redoBtn.onclick = (e) => {
+    e.stopPropagation();
+    delete r.results[q.id];
+    touchState(); renderAll();
+  };
+  card.querySelector("[data-star]").onclick = (e) => {
+    e.stopPropagation();
+    const idx = state.stars.indexOf(q.id);
+    if (idx >= 0) state.stars.splice(idx, 1); else state.stars.push(q.id);
+    touchState(); renderAll();
+  };
+  card.querySelector("[data-edit-ans]").onclick = (e) => {
+    e.stopPropagation();
+    openEditAnsModal(q);
+  };
+  card.querySelectorAll("[data-etag]").forEach(b => {
+    b.onclick = (e) => {
+      e.stopPropagation();
+      const tg = b.dataset.etag;
+      const s = new Set(state.errTags[q.id] || []);
+      if (s.has(tg)) s.delete(tg); else s.add(tg);
+      state.errTags[q.id] = Array.from(s);
+      touchState(); renderAll();
+    };
+  });
+  const ta = card.querySelector("[data-note]");
+  if (ta) {
+    ta.oninput = () => {
+      state.notes[q.id] = ta.value;
+      touchState();
+    };
+  }
+  return card;
+}
+
+function giveUpQuestion(qid) {
+  const r = getRound();
+  const q = QUESTIONS.find(x => x.id === qid);
+  if (!q || r.results[qid]) return;
+  r.results[qid] = {
+    sel: [],
+    status: "err",
+    giveup: true,
+    ts: Date.now()
+  };
+  delete r.drafts[qid];
+  r.updatedAt = Date.now();
+  touchState();
+  renderAll();
+}
+
+function submitQuestion(qid) {
+  const r = getRound();
+  const q = QUESTIONS.find(x => x.id === qid);
+  if (!q) return;
+  const picked = r.drafts[qid] || [];
+  if (picked.length === 0) return;
+  r.results[qid] = {
+    sel: [...picked].sort(),
+    status: gradeQuestion(q, picked),
+    ts: Date.now()
+  };
+  delete r.drafts[qid];
+  r.updatedAt = Date.now();
+  touchState();
+  renderAll();
+}
+
+function renderMainArea() {
+  const qa = document.getElementById("quizArea");
+  const sa = document.getElementById("studyArea");
+  const sn = document.getElementById("singleNav");
+
+  if (studyMode === "blanks") {
+    qa.classList.add("hidden"); sn.classList.add("hidden");
+    sa.classList.remove("hidden");
+    const formatBlank = (str) => escapeHtml(str).replace(/\{\{([\s\S]*?)\}\}/g, (_, ans) => `<span class="blank-ans${window._maskBlanks ? " masked" : ""}">${ans}</span>`);
+    sa.innerHTML = `<div class="study-head-bar"><strong>填空题完整版（${BLANKS.length} 题 · 蓝色为填空答案）</strong><button class="btn" id="btnToggleBlanks">${window._maskBlanks ? "显示蓝色答案" : "隐藏答案自测"}</button></div>` +
+      BLANKS.map((line, idx) => `<div class="study-item"><div class="study-a" style="font-size:14.5px;line-height:1.75;"><strong>${idx + 1}. </strong>${formatBlank(line)}</div></div>`).join("");
+    const tb = document.getElementById("btnToggleBlanks");
+    if (tb) tb.onclick = () => { window._maskBlanks = !window._maskBlanks; renderMainArea(); };
+    return;
+  }
+
+  if (studyMode === "terms" || studyMode === "essay") {
+    qa.classList.add("hidden"); sn.classList.add("hidden");
+    sa.classList.remove("hidden");
+    const items = studyMode === "terms" ? TERMS : ESSAYS;
+    sa.innerHTML = `<strong style="display:block;margin-bottom:10px;">${studyMode === "terms" ? "一、名词解释（30 题）" : "三、问答题（24 题）"}</strong>` +
+      items.map((it, idx) => `<div class="study-item"><div class="study-q">${idx + 1}. ${escapeHtml(it.t || it.term || it.q || "")}</div><div class="study-a">${escapeHtml(it.a || it.answer || "")}</div></div>`).join("");
+    return;
+  }
+
+  sa.classList.add("hidden");
+  qa.classList.remove("hidden");
+  qa.innerHTML = "";
+  const list = getVisibleQuestions();
+
+  if (list.length === 0) {
+    qa.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);padding:32px;">当前筛选/模式下暂无题目</div>`;
+    sn.classList.add("hidden");
+    return;
+  }
+
+  if (viewMode === "single") {
+    sn.classList.remove("hidden");
+    let idx = list.findIndex(q => q.id === focusQId);
+    if (idx < 0) { idx = 0; focusQId = list[0].id; }
+    qa.appendChild(buildQuestionCard(list[idx]));
+    document.getElementById("singlePos").textContent = `${idx + 1} / ${list.length}`;
+    document.getElementById("btnPrev").disabled = idx === 0;
+    document.getElementById("btnNext").disabled = idx === list.length - 1;
+  } else {
+    sn.classList.add("hidden");
+    list.forEach(q => qa.appendChild(buildQuestionCard(q)));
+  }
+}
+
+function renderAll() {
+  document.querySelectorAll("#modeSeg [data-mode]").forEach(b => {
+    b.classList.toggle("btn-active", b.dataset.mode === studyMode);
+  });
+  document.getElementById("btnViewToggle").textContent = viewMode === "list" ? "切换单题专注" : "切换整卷列表";
+  renderTopStats();
+  renderMainArea();
+}
+
+function setMode(m) {
+  studyMode = m;
+  renderAll();
+}
+
+// =========================================================================
+// 5. 交互事件与弹窗逻辑
+// =========================================================================
+document.getElementById("btnTheme").onclick = () => {
+  state.theme = state.theme === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", state.theme);
+  touchState();
+};
+
+document.getElementById("modeSeg").onclick = (e) => {
+  const b = e.target.closest("[data-mode]");
+  if (b) setMode(b.dataset.mode);
+};
+
+document.getElementById("btnViewToggle").onclick = () => {
+  viewMode = viewMode === "list" ? "single" : "list";
+  renderAll();
+};
+
+document.getElementById("btnPanelStats").onclick = () => {
+  document.getElementById("statsPanel").classList.toggle("hidden");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
+document.getElementById("btnCloseStats").onclick = () => {
+  document.getElementById("statsPanel").classList.add("hidden");
+};
+document.getElementById("btnClearFilter").onclick = () => {
+  topicFilter = null; renderAll();
+};
+
+document.getElementById("gridFilter").onclick = (e) => {
+  const b = e.target.closest("[data-gf]");
+  if (!b) return;
+  gridFilter = b.dataset.gf;
+  document.querySelectorAll("#gridFilter [data-gf]").forEach(x => x.classList.toggle("btn-active", x === b));
+  renderTopStats();
+};
+
+document.getElementById("btnSubmitAll").onclick = () => {
+  const r = getRound();
+  let count = 0;
+  r.poolIds.forEach(id => {
+    if (!r.results[id] && r.drafts[id] && r.drafts[id].length > 0) {
+      const q = QUESTIONS.find(x => x.id === id);
+      r.results[id] = { sel: [...r.drafts[id]].sort(), status: gradeQuestion(q, r.drafts[id]), ts: Date.now() };
+      delete r.drafts[id];
+      count++;
+    }
+  });
+  if (count > 0) { touchState(); renderAll(); }
+  else alert("当前没有已勾选但未提交的题目。");
+};
+
+document.getElementById("btnPrev").onclick = () => {
+  const list = getVisibleQuestions();
+  const idx = list.findIndex(q => q.id === focusQId);
+  if (idx > 0) { focusQId = list[idx - 1].id; renderAll(); window.scrollTo(0, 0); }
+};
+document.getElementById("btnNext").onclick = () => {
+  const list = getVisibleQuestions();
+  const idx = list.findIndex(q => q.id === focusQId);
+  if (idx < list.length - 1) { focusQId = list[idx + 1].id; renderAll(); window.scrollTo(0, 0); }
+};
+
+// Modals open/close
+document.querySelectorAll("[data-close]").forEach(b => {
+  b.onclick = () => document.getElementById(b.dataset.close).classList.remove("open");
+});
+document.querySelectorAll(".modal-bg").forEach(bg => {
+  bg.addEventListener("click", (e) => { if (e.target === bg) bg.classList.remove("open"); });
+});
+
+// New Round
+document.getElementById("btnNewRound").onclick = () => {
+  document.getElementById("newRoundModal").classList.add("open");
+};
+document.getElementById("btnConfirmNewRound").onclick = () => {
+  const scope = document.querySelector('input[name="rscope"]:checked').value;
+  let ids = QUESTIONS.map(q => q.id);
+  if (scope === "wrong") {
+    ids = QUESTIONS.filter(q => getHistoryStats(q.id).wrongCnt > 0).map(q => q.id);
+  } else if (scope === "x_miss_err") {
+    ids = QUESTIONS.filter(q => q.type === "X" && getHistoryStats(q.id).wrongCnt > 0).map(q => q.id);
+  } else if (scope === "star") {
+    ids = QUESTIONS.filter(q => state.stars.includes(q.id)).map(q => q.id);
+  } else if (scope === "smart") {
+    ids = QUESTIONS.filter(q => {
+      const h = getHistoryStats(q.id);
+      return h.wrongCnt > 0 || state.stars.includes(q.id) || h.consecOk < 2;
+    }).map(q => q.id);
+  }
+  if (ids.length === 0) {
+    alert("该筛选范围内暂时没有符合条件的题目，请换个范围。");
+    return;
+  }
+  const n = state.rounds.length + 1;
+  const nr = makeRound("r" + Date.now(), `第 ${n} 轮`, ids);
+  state.rounds.push(nr);
+  state.activeRoundId = nr.id;
+  focusQId = ids[0];
+  studyMode = "quiz";
+  document.getElementById("newRoundModal").classList.remove("open");
+  touchState(); renderAll(); window.scrollTo(0, 0);
+};
+
+// Edit Single Answer
+function openEditAnsModal(q) {
+  editTargetQId = q.id;
+  document.getElementById("editAnsTitle").textContent = `修改 ${q.id} 标答（${q.type === "A" ? "单选" : "多选"}）`;
+  const cur = getAns(q);
+  const box = document.getElementById("editAnsChecks");
+  box.innerHTML = ["A","B","C","D","E"].filter(k => q.options[k]).map(k => `
+    <label class="round-chip"><input type="${q.type === "A" ? "radio" : "checkbox"}" name="edans" value="${k}" ${cur.includes(k) ? "checked" : ""}> ${k}</label>
+  `).join("");
+  document.getElementById("editAnsModal").classList.add("open");
+}
+document.getElementById("btnSaveSingleAns").onclick = () => {
+  const picked = Array.from(document.querySelectorAll('input[name="edans"]:checked')).map(x => x.value).sort();
+  if (!picked.length) return alert("请至少勾选 1 个正确选项。");
+  state.ansOverrides[editTargetQId] = picked;
+  regradeAll();
+  document.getElementById("editAnsModal").classList.remove("open");
+  touchState(); renderAll();
+};
+
+// Backup / Bulk Answers / Markdown / Clear
+document.getElementById("btnPanelBackup").onclick = () => {
+  document.getElementById("backupModal").classList.add("open");
+};
+document.getElementById("btnExportJson").onclick = () => {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `${STORAGE_KEY}_backup.json`;
+  a.click();
+};
+document.getElementById("importJsonFile").onchange = (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    try {
+      const p = JSON.parse(rd.result);
+      if (!p || !Array.isArray(p.rounds)) throw new Error("格式无效");
+      state = p;
+      regradeAll();
+      touchState(); renderAll();
+      alert("导入成功！");
+    } catch (err) {
+      alert("导入失败：" + err.message);
+    }
+  };
+  rd.readAsText(file);
+};
+document.getElementById("btnApplyBulkAns").onclick = () => {
+  const raw = document.getElementById("bulkAnsInput").value.trim();
+  const tokens = raw.split(/\s+/).filter(Boolean);
+  let ok = 0;
+  tokens.forEach(tok => {
+    const m = tok.match(/^([AX]\d+)[:=：]([A-E]+)$/i);
+    if (m) {
+      const id = m[1].toUpperCase();
+      const q = QUESTIONS.find(x => x.id === id);
+      if (q) {
+        state.ansOverrides[id] = Array.from(new Set(m[2].toUpperCase().split(""))).sort();
+        ok++;
+      }
+    }
+  });
+  regradeAll();
+  touchState(); renderAll();
+  document.getElementById("bulkAnsMsg").textContent = `已更新 ${ok} 题标答`;
+};
+document.getElementById("btnResetAnsOverrides").onclick = () => {
+  state.ansOverrides = {};
+  regradeAll();
+  touchState(); renderAll();
+  document.getElementById("bulkAnsMsg").textContent = "已恢复默认标答";
+};
+
+document.getElementById("btnGenMd").onclick = () => {
+  const lines = [`# 分细二-8章-常用分子操作技术 · 复盘报告`, ""];
+  lines.push("## 各轮战绩");
+  state.rounds.forEach(r => {
+    const d = r.poolIds.filter(id => r.results[id]);
+    const ok = d.filter(id => r.results[id].status === "ok").length;
+    lines.push(`- ${r.name}：${d.length}/${r.poolIds.length} 题，全对 ${ok}（${d.length ? Math.round(ok/d.length*100) : 0}%）`);
+  });
+  lines.push("", "## 错题 / 漏选 / 重点题汇总");
+  QUESTIONS.forEach(q => {
+    const h = getHistoryStats(q.id);
+    const st = state.stars.includes(q.id);
+    const note = state.notes[q.id] || "";
+    const tags = (state.errTags[q.id] || []).join("、");
+    if (h.wrongCnt > 0 || st || note) {
+      lines.push(`- **${q.id}** ${q.q}｜标答：**${getAns(q).join("")}**｜${h.seq.join(" → ") || "未做"}${st ? " ★重点" : ""}${tags ? `｜错因：${tags}` : ""}${note ? `\n  笔记：${note}` : ""}`);
+    }
+  });
+  const md = lines.join("\n");
+  const ta = document.getElementById("mdPreview");
+  ta.value = md; ta.classList.remove("hidden");
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(md).then(() => alert("已复制 Markdown 复盘报告到剪贴板！")).catch(() => { ta.select(); });
+  } else {
+    ta.select();
+  }
+};
+
+document.getElementById("btnAskClear").onclick = () => {
+  document.getElementById("clearConfirmModal").classList.add("open");
+};
+document.getElementById("btnDoClear").onclick = () => {
+  state = emptyState();
+  touchState();
+  document.getElementById("clearConfirmModal").classList.remove("open");
+  document.getElementById("backupModal").classList.remove("open");
+  focusQId = QUESTIONS[0].id;
+  renderAll();
+};
+
+// Sync Pill & Auth Modal
+document.getElementById("syncPill").onclick = () => {
+  if (fb.user) pullCloud();
+  else openAuthModal();
+};
+document.getElementById("btnAuth").onclick = openAuthModal;
+let authMode = "login";
+function setAuthMode(mode) {
+  authMode = mode;
+  document.getElementById("authErr").classList.add("hidden");
+  document.getElementById("authOk").classList.add("hidden");
+  document.getElementById("tabLogin").classList.toggle("btn-active", mode === "login");
+  document.getElementById("tabSignup").classList.toggle("btn-active", mode === "signup");
+  document.getElementById("authResetRow").classList.toggle("hidden", mode !== "login");
+  document.getElementById("btnLoginSubmit").textContent = mode === "login" ? "登录同步" : "注册并登录";
+  document.getElementById("authPass").setAttribute("autocomplete", mode === "login" ? "current-password" : "new-password");
+}
+function formatAuthErr(err) {
+  const map = {
+    "auth/invalid-credential": "邮箱或密码不正确，请检查后再试。",
+    "auth/user-not-found": "该邮箱尚未注册，请切换到「注册新账号」。",
+    "auth/wrong-password": "密码不正确，如忘记可点下方重置密码。",
+    "auth/email-already-in-use": "该邮箱已经注册过，请直接切换到「登录」。",
+    "auth/weak-password": "密码至少需要 6 位。",
+    "auth/invalid-email": "邮箱格式不正确。",
+    "auth/too-many-requests": "操作太频繁，请稍后再试。"
+  };
+  return map[err && err.code] || (err && (err.message || err.code)) || "未知错误";
+}
+document.getElementById("tabLogin").onclick = () => setAuthMode("login");
+document.getElementById("tabSignup").onclick = () => setAuthMode("signup");
+document.getElementById("btnResetPass").onclick = async () => {
+  const errEl = document.getElementById("authErr");
+  const okEl = document.getElementById("authOk");
+  errEl.classList.add("hidden"); okEl.classList.add("hidden");
+  if (!fb.ready) {
+    errEl.textContent = "当前环境无法连接云端，请检查网络后再试。";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  const email = document.getElementById("authEmail").value.trim();
+  if (!email) {
+    errEl.textContent = "请先在上方填写你的邮箱地址。";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  try {
+    await fb.fns.sendPasswordResetEmail(fb.auth, email);
+    okEl.textContent = "重置密码邮件已发送至 " + email + "（请留意垃圾箱）。";
+    okEl.classList.remove("hidden");
+  } catch (err) {
+    errEl.textContent = "发送失败：" + formatAuthErr(err);
+    errEl.classList.remove("hidden");
+  }
+};
+function openAuthModal() {
+  document.getElementById("authErr").classList.add("hidden");
+  document.getElementById("authOk").classList.add("hidden");
+  if (fb.user) {
+    document.getElementById("authTabs").classList.add("hidden");
+    document.getElementById("authForm").classList.add("hidden");
+    document.getElementById("authSignedIn").classList.remove("hidden");
+    document.getElementById("authUserLabel").textContent = fb.user.email || fb.user.uid;
+  } else {
+    setAuthMode("login");
+    document.getElementById("authTabs").classList.remove("hidden");
+    document.getElementById("authForm").classList.remove("hidden");
+    document.getElementById("authSignedIn").classList.add("hidden");
+  }
+  document.getElementById("authModal").classList.add("open");
+}
+document.getElementById("authForm").onsubmit = async (e) => {
+  e.preventDefault();
+  const errEl = document.getElementById("authErr");
+  const okEl = document.getElementById("authOk");
+  errEl.classList.add("hidden"); okEl.classList.add("hidden");
+  if (!fb.ready) {
+    errEl.textContent = "当前环境无法连接 Firebase 云端（离线或网络受限），已自动使用本地存储模式。";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  const email = document.getElementById("authEmail").value.trim();
+  const pass = document.getElementById("authPass").value;
+  const btn = document.getElementById("btnLoginSubmit");
+  btn.disabled = true; btn.textContent = authMode === "login" ? "登录中..." : "注册中...";
+  try {
+    if (authMode === "login") {
+      await fb.fns.signInWithEmailAndPassword(fb.auth, email, pass);
+    } else {
+      await fb.fns.createUserWithEmailAndPassword(fb.auth, email, pass);
+    }
+    document.getElementById("authPass").value = "";
+    document.getElementById("authModal").classList.remove("open");
+  } catch (err) {
+    errEl.textContent = (authMode === "login" ? "登录失败：" : "注册失败：") + formatAuthErr(err);
+    errEl.classList.remove("hidden");
+  } finally {
+    btn.disabled = false; btn.textContent = authMode === "login" ? "登录同步" : "注册并登录";
+  }
+};
+document.getElementById("btnLogout").onclick = async () => {
+  if (fb.ready) await fb.fns.signOut(fb.auth);
+  document.getElementById("authModal").classList.remove("open");
+};
+
+// Desktop Shortcuts
+window.addEventListener("keydown", (e) => {
+  if (document.querySelector(".modal-bg.open")) return;
+  if (["INPUT","TEXTAREA","SELECT"].includes(e.target.tagName)) return;
+  if (studyMode === "terms" || studyMode === "essay") return;
+  const q = QUESTIONS.find(x => x.id === focusQId);
+  if (!q) return;
+  const r = getRound();
+  const k = e.key.toUpperCase();
+  if (["A","B","C","D","E"].includes(k) && q.options[k]) {
+    if (e.shiftKey) {
+      if (!r.results[q.id]) {
+        const s = new Set(r.elims[q.id] || []);
+        if (s.has(k)) s.delete(k); else s.add(k);
+        r.elims[q.id] = Array.from(s);
+        touchState(); renderAll();
+      }
+    } else if (!r.results[q.id] && studyMode !== "review") {
+      r.drafts[q.id] = r.drafts[q.id] || [];
+      if (q.type === "A") r.drafts[q.id] = [k];
+      else {
+        const s = new Set(r.drafts[q.id]);
+        if (s.has(k)) s.delete(k); else s.add(k);
+        r.drafts[q.id] = Array.from(s).sort();
+      }
+      touchState(); renderAll();
+    }
+  } else if (k === "F") {
+    const idx = state.stars.indexOf(q.id);
+    if (idx >= 0) state.stars.splice(idx, 1); else state.stars.push(q.id);
+    touchState(); renderAll();
+  } else if (e.key === "Enter") {
+    if (!r.results[q.id] && (r.drafts[q.id] || []).length) submitQuestion(q.id);
+    else if (viewMode === "single") document.getElementById("btnNext").click();
+  } else if (e.key === "ArrowLeft") {
+    const list = getVisibleQuestions();
+    const idx = list.findIndex(x => x.id === focusQId);
+    if (idx > 0) { focusQId = list[idx-1].id; renderAll(); }
+  } else if (e.key === "ArrowRight") {
+    const list = getVisibleQuestions();
+    const idx = list.findIndex(x => x.id === focusQId);
+    if (idx < list.length - 1) { focusQId = list[idx+1].id; renderAll(); }
+  }
+});
+
+// =========================================================================
+// 6. 首屏立即同步渲染 + 后台非阻塞启动云端同步
+// =========================================================================
+renderAll();
+setTimeout(initFirebaseBackground, 50);
+</script>
+</body>
+</html>
